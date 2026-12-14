@@ -38,7 +38,7 @@ TEXT = (
     "  credit-note  an invoice that refunds an earlier one\n"
     "  invoice  a bill issued to a customer for goods or services\n"
 )
-REFUSAL = "fgraph: error: --format 'xml' is not text or json, the two formats of terms"
+REFUSAL = "fgraph: error: --format 'xml' is not text, json or mermaid, the three formats of terms"
 
 
 def made(tmp_path_factory: pytest.TempPathFactory, script: tuple[tuple[str, ...], ...]) -> Path:

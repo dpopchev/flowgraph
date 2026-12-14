@@ -9,15 +9,17 @@ from collections.abc import Sequence
 from enum import StrEnum
 
 from flowgraph.across.term_item import TermShown, terms_held, terms_text
+from flowgraph.across.term_mermaid import terms_mermaid
 from flowgraph.knowledge import knowledge_fields
 from flowgraph.store.store import Store
 
 
 class TermsFormat(StrEnum):
-    """The two formats of fgraph terms."""
+    """The three formats of fgraph terms."""
 
     TEXT = "text"
     JSON = "json"
+    MERMAID = "mermaid"
 
 
 class TermsFormatError(ValueError):
@@ -65,15 +67,17 @@ def terms_json(store: Store, names: Sequence[str] = ()) -> str:
 def terms_output(format_: str, store: Store, names: Sequence[str] = ()) -> str:
     """What fgraph terms prints in that format; the format is chosen before the record is read.
 
-    The names alone, when given. Raises TermsFormatError naming the word and the two formats when
-    it is neither.
+    The names alone, when given. Raises TermsFormatError naming the word and the three formats when
+    it is none of them.
     """
     match format_:
         case TermsFormat.TEXT:
             return terms_text(store, names)
         case TermsFormat.JSON:
             return terms_json(store, names)
+        case TermsFormat.MERMAID:
+            return terms_mermaid(store, names)
     raise TermsFormatError(
-        f"--format {format_!r} is not {TermsFormat.TEXT} or {TermsFormat.JSON}, "
-        "the two formats of terms"
+        f"--format {format_!r} is not {TermsFormat.TEXT}, {TermsFormat.JSON} or "
+        f"{TermsFormat.MERMAID}, the three formats of terms"
     )

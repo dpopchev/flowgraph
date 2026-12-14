@@ -22,6 +22,24 @@ fgraph show S-0001#1        # the knowledge line of that ref, whole, with what s
 name, means, is_a (the terms it is a kind of) and part_of (the terms it is part of), [] for a
 record with no term.
 
+`fgraph terms --format mermaid` draws the same terms as a Mermaid flowchart. For the three terms
+invoice, credit-note (a kind of invoice) and invoice-line (part of invoice) it prints:
+
+```mermaid
+flowchart TD
+  t_credit_note["credit-note"]
+  t_invoice["invoice"]
+  t_invoice_line["invoice-line"]
+  t_credit_note -->|is-a| t_invoice
+  t_invoice_line -->|part-of| t_invoice
+```
+
+Each term is one node, its id the prefix `t_` and its name with each `-` written `_`, its label the
+name in quotes. Each relation is one edge labelled `is-a` or `part-of`. The node lines come by name;
+the edge lines by source, then kind (`is-a` before `part-of`), then target. The names given narrow
+the diagram as they narrow the list, and an edge to a term not drawn is left out. A record with no
+term prints `flowchart TD` alone. The output is checked by its lines; no Mermaid renderer is run.
+
 `fgraph terms NAME...` lists only the terms named, in the same groups, order and JSON shape as the
 whole list; a name given twice is listed once, and a name that is no term is refused as `fgraph
 show` refuses it, with nothing on stdout.

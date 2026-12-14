@@ -1,0 +1,46 @@
+"""The Mermaid flowchart of the terms of fgraph terms --format mermaid (S-0296).
+
+One node per term, its id the prefix t_ and the name with each - written _, its label the name in
+quotes; one edge per relation whose two ends are drawn, is-a before part-of. The lines are checked
+by their text, no renderer being run.
+"""
+
+from collections.abc import Sequence
+
+from flowgraph.across.term_item import terms_held
+from flowgraph.store.store import Store
+from flowgraph.term import Term
+
+HEADER = "flowchart TD"
+
+
+def node_id(name: str) -> str:
+    """The id of the node of a term: the prefix t_, then the name with _ for each -."""
+    return "t_" + name.replace("-", "_")
+
+
+def terms_mermaid(store: Store, names: Sequence[str] = ()) -> str:
+    """The flowchart of the terms of the record, or of the names given, one line each and a newline.
+
+    Raises TermNotFoundError for a name the record holds no term of.
+    """
+    terms = terms_held(store, names)
+    drawn = {term.name for term in terms}
+    lines = [HEADER]
+    lines += [f'  {node_id(term.name)}["{term.name}"]' for term in sorted(terms, key=_name)]
+    edges = sorted(
+        (term.name, kind, target)
+        for term in terms
+        for kind, targets in (("is-a", term.is_a), ("part-of", term.part_of))
+        for target in targets
+        if target in drawn
+    )
+    lines += [
+        f"  {node_id(source)} -->|{kind}| {node_id(target)}" for source, kind, target in edges
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def _name(term: Term) -> str:
+    """The name of a term, the key of its node's order."""
+    return term.name

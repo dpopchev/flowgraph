@@ -24,40 +24,52 @@ invariants = [
 
 [[tasks]]
 id = "T-1691"
-state = "backlog"
+state = "completed"
 title = "Write the criterion of S-0296 as a strict xfail test -> tests/functional/test_terms_mermaid.py holds its Given, When and three invariants"
 description = "Changes tests/functional/test_terms_mermaid.py alone, a new file. The record of the test holds the terms invoice, credit-note and invoice-line, credit-note is-a invoice and invoice-line part-of invoice. Invariant 1: fgraph terms --format mermaid exits 0 and prints exactly the line \"flowchart TD\", then one node line per term sorted by name, written as the id t_ and the name with each - as _, and the name as its label in quotes (  t_credit_note[\"credit-note\"]), then one edge line per relation sorted by its source, its kind and its target (  t_credit_note -->|is-a| t_invoice); every line is ASCII and no label holds a line break. With the name invoice given, the diagram holds that node alone and no edge whose other end is not drawn. Invariant 2: a record with no term prints \"flowchart TD\" alone, exit 0. Invariant 3: --format xml is refused, exit 2, the error line naming text, json and mermaid. A test that would pass before the format exists is asserted outside the mark or with a positive assert, so the strict mark holds. The mark stays on until the last Task of S-0296 removes it.\nOut of bounds: every file under src and docs, and the other test files."
 check = "uv run pytest -q tests/functional/test_terms_mermaid.py"
 guard = true
 expected_output = "The functional test tests/functional/test_terms_mermaid.py, marked pytest.mark.xfail(strict=True), that runs fgraph terms --format mermaid on a record of its own and asserts the three invariants of S-0296."
 created = 2026-12-14 08:33:13+00:00
+started = 2026-12-14 08:34:11+00:00
+completed = 2026-12-14 08:34:54+00:00
+commit = "c0033d7c4f806bef5fe569b3b87eb15c505a666c"
 
 [[tasks]]
 id = "T-1692"
-state = "backlog"
+state = "completed"
 title = "Write the diagram of the terms -> terms_mermaid returns the flowchart text of the terms named"
 description = "Changes src/flowgraph/across/term_mermaid.py and tests/across/test_term_mermaid.py, both new. terms_mermaid reads the terms as the list of fgraph terms reads them, the names given narrowing them the same way, and returns text that ends with a newline: the line \"flowchart TD\"; one node line per term, sorted by name, two spaces, the id t_ and the name with each - written _, then the name in quotes in square brackets; one edge line per relation whose two ends are drawn, sorted by the name of its source, then its kind with is-a before part-of, then its target, written SOURCE -->|KIND| TARGET with the two ids. The prefix keeps a word of Mermaid out of an id, and a name holds no underscore, so two names never share an id. A record with no term gives \"flowchart TD\" alone. Tests, each seen failing first: the three terms of the criterion, the exact text; no term; one name given, its node alone and no edge; two names given with the edge between them; a term with both an is-a and a part-of, the order of its edges.\nOut of bounds: the format is not wired here; the documents of the terms, the parser and the command line are not changed."
 check = "uv run pytest -q tests/across/test_term_mermaid.py"
 expected_output = "The module src/flowgraph/across/term_mermaid.py with terms_mermaid(store, names), which returns the Mermaid flowchart of the terms of the record, or of the terms named, and its tests in tests/across/test_term_mermaid.py."
 created = 2026-12-14 08:33:21+00:00
+started = 2026-12-14 08:34:56+00:00
+completed = 2026-12-14 08:36:06+00:00
+commit = "407fd2f499555b2d3660f0f5d226600e96a6dfeb"
 
 [[tasks]]
 id = "T-1693"
-state = "backlog"
+state = "completed"
 title = "Write the mermaid format of fgraph terms in the docs -> docs/reference.md and docs/domain-model.md name it"
 description = "Changes docs/reference.md and docs/domain-model.md. In docs/reference.md, where fgraph terms and its JSON are described: a paragraph on --format mermaid with the diagram of the three terms the functional test of S-0296 asserts, how a node id is written, the order of the lines, that the names given narrow the diagram and an edge to a term not drawn is left out, that a record with no term prints the first line alone, and that the text is checked by its lines, no renderer being run. In docs/domain-model.md, where the formats of fgraph terms are stated: the format mermaid beside text and json, and the refusal of any other naming the three. Plain ASCII, the lines wrapped as the lines around them.\nOut of bounds: the readme, which states no format of fgraph terms; every file under src and tests."
 check = "grep -q -F -- 'fgraph terms --format mermaid' docs/reference.md && grep -q -F -- 'fgraph terms --format mermaid' docs/domain-model.md"
 expected_output = "docs/reference.md shows fgraph terms --format mermaid with the diagram of three terms, and docs/domain-model.md names the format beside text and json where it states the formats of fgraph terms."
 created = 2026-12-14 08:33:28+00:00
+started = 2026-12-14 08:36:08+00:00
+completed = 2026-12-14 08:36:35+00:00
+commit = "f2653e74991b2da5c32b7b55a17068f3422372e2"
 
 [[tasks]]
 id = "T-1694"
-state = "backlog"
+state = "completed"
 title = "Wire --format mermaid into fgraph terms and remove the xfail mark -> the criterion of S-0296 runs green"
 description = "Changes src/flowgraph/across/term_document.py, src/flowgraph/parser/terms.py, tests/functional/test_terms_mermaid.py, tests/across/test_terms_document.py and tests/functional/test_terms_json.py. In src/flowgraph/across/term_document.py the formats of terms gain mermaid, the output of terms hands it to the diagram of the terms, and the refusal of another format names text, json and mermaid as the three formats of terms. In src/flowgraph/parser/terms.py the help line of --format names mermaid. In tests/across/test_terms_document.py and tests/functional/test_terms_json.py the one test of each that pins the wording of the refusal takes the new wording, the two tests the draft saw fail. In tests/functional/test_terms_mermaid.py the xfail mark is removed in this same commit, since the wiring is what makes the marked tests pass; nothing the test asserts is weakened. It is the last Task of S-0296: make check is run before its commit.\nOut of bounds: the command line module, which stands at 248 of 250 lines and is not changed; the module of the diagram and the docs; the tool terms of fgraph mcp, which keeps answering JSON; a fix to the output of an earlier Task is a new Task asked of the coordinator."
 check = "uv run pytest -q --runxfail tests/functional/test_terms_mermaid.py tests/across/test_terms_document.py tests/functional/test_terms_json.py && ! grep -q 'xfail' tests/functional/test_terms_mermaid.py"
 expected_output = "fgraph terms --format mermaid prints the diagram of the terms; a format that is none of text, json and mermaid is refused naming the three; the help of fgraph terms names mermaid; tests/functional/test_terms_mermaid.py holds no xfail mark and passes; the text and the JSON of fgraph terms are unchanged."
 created = 2026-12-14 08:33:37+00:00
+started = 2026-12-14 08:36:37+00:00
+completed = 2026-12-14 08:43:27+00:00
+commit = "6ffdee81b423dfd48c7b5d0d6c331889f96390a5"
 
 [[knowledge]]
 kind = "finding"

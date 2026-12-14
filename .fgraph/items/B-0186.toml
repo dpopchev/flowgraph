@@ -21,13 +21,14 @@ seen_on = "ad649fe93"
 
 [[tasks]]
 id = "T-1784"
-state = "backlog"
+state = "started"
 title = "Write the test of the add line printed for a Spike counterpart"
 description = "Changes tests/functional/test_printed_spike_line.py alone, a new file run in process through tests/functional/command.py, the line built by add_line of src/flowgraph/tracker/new_lines.py with a counterpart made in the test; no test reaches a tracker. Run it once with --runxfail before the commit and see the marked test fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_printed_spike_line.py"
 guard = true
 expected_output = "tests/functional/test_printed_spike_line.py, three tests on the line fgraph prints for a counterpart of the kind spike, the line run in process as the arguments of fgraph add spike: for a text that lacks both lines, the --description of the printed line is the text, then a line \"falsified by:\" and a line \"budget:\", each with no text after the colon, marked pytest.mark.xfail(strict=True); that printed line is refused by fgraph add spike, exit 2, unmarked; the printed line of a text holding both lines is taken, exit 0, unmarked."
 created = 2026-12-14 22:36:06+00:00
+started = 2026-12-14 22:36:59+00:00
 
 [[tasks]]
 id = "T-1785"

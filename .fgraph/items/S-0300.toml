@@ -18,7 +18,7 @@ then = "a line says that b.py names no file and gives the path to write from the
 
 [[tasks]]
 id = "T-1724"
-state = "started"
+state = "completed"
 title = "Write the criterion of S-0300 as a strict xfail test -> tests/functional/test_add_task_bare_name.py pins the warning of a bare name"
 description = "Changes tests/functional/test_add_task_bare_name.py alone, a new file in the style of tests/functional/test_add_task_unguarded.py, run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see it fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_add_task_bare_name.py"
@@ -26,6 +26,8 @@ guard = true
 expected_output = "tests/functional/test_add_task_bare_name.py, one test marked pytest.mark.xfail(strict=True) that adds, in process on a record in tmp_path, a Story then a Task whose description is \"Changes tests/item/a.py, b.py\", and asserts exit 0, \"added T-0001 to S-0001\" on stdout, and \"b.py names no file\" and \"tests/item/b.py\" on stderr."
 created = 2026-12-14 16:16:30+00:00
 started = 2026-12-14 16:17:03+00:00
+completed = 2026-12-14 16:18:23+00:00
+commit = "f99a9743279356a37a8b614f2ecb1bff97622eb1"
 
 [[tasks]]
 id = "T-1725"

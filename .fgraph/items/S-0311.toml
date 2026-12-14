@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "Q-0021"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0311 on 2026-12-15 on main after 119939f40 (fgraph 0.58.0, jq and fgraph on the PATH), in a throwaway record with the development on, the Spike Q-0001 and the Story S-0001 in Backlog with no Task, each command once. Invariant 1: fgraph add task \"Write the proposed answer\" --parent Q-0001 --output \"a progress note\" exits 0, \"added T-0001 to Q-0001\"; fgraph show T-0001 reads guard yes and the check fgraph show Q-0001 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))', the JSON \"guard\": true with the same check. Invariant 2: a second add on Q-0001, with no --check and with --check true, each exits 2 with \"fgraph: error: Q-0001 holds its one Task, T-0001: a Spike holds one Task\", and fgraph show Q-0001 lists Tasks (1). Invariant 3: fgraph add task on S-0001 with no --check exits 2 with \"fgraph: error: the development is on, so a Task is added with --check COMMAND\". The built check end to end: after fgraph start Q-0001 and fgraph start T-0001 in its worktree, the check run by hand exits 4 with no output; fgraph note Q-0001 --progress \"Proposed answer: yes. Decision: take it.\" exits 0; the check then exits 0 and prints that entry; fgraph complete T-0001 --commit with the sha of the note exits 0, \"completed T-0001 of Q-0001 at 6fe0fa2698ec0c1b3b96959224eb46e066b49b55\"."
+on = 2026-12-14 22:28:18+00:00
+
 [criterion]
 given = "a record with the development on and a Spike in Backlog with no Task"
 when = "the developer runs fgraph add task TITLE --parent Q-nnnn --output TEXT, with no --check"

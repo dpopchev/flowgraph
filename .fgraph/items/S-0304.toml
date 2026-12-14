@@ -29,6 +29,15 @@ guard = true
 expected_output = "tests/functional/test_shortfall_parts.py, run in process on a record built as the Given says with src/order.py, the subjects of term-no-module read from fgraph shortfall --format json, five tests: order-line is not listed and line-note, part of order-line part of order, is not listed, each marked pytest.mark.xfail(strict=True); order is not listed, order-tag stays listed and note stays listed, unmarked since they hold today."
 created = 2026-12-14 19:54:29+00:00
 
+[[tasks]]
+id = "T-1749"
+state = "backlog"
+title = "Add the reader of the wholes of a term and of the types of a module"
+description = "Changes src/flowgraph/shortfall/parts.py (new) and tests/shortfall/test_parts.py (new). Cases: the three spellings agree; a chain of two levels, nearest first; a term part of two wholes; a cycle of part-of ends; a source that is not valid Python raises SyntaxError. Write the tests first and see the check fail. normal() of src/flowgraph/shortfall/modules.py is not changed. S-0305 will import matches and wholes_of from this module, so keep those two names and their arguments. Nothing calls the module until the next Task. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
+check = "uv run pytest -q tests/shortfall/test_parts.py"
+expected_output = "src/flowgraph/shortfall/parts.py, a pure module with squashed(name) (lowercase, - and _ removed, one trailing s dropped), matches(type_name, term) (OrderLine, order-line and order_lines agree), wholes_of(term, part_of) (the part-of ancestors of a term, nearest first, each once, to any depth, is-a not read) and class_names(source) (the names of the top-level classes of a Python source); tests/shortfall/test_parts.py with its cases, passing."
+created = 2026-12-14 19:54:32+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Left open by the inbox note of 2026-12-14, for the developer when S-0304 is ordered: whether a part-of term whose whole has a module, but whose type is not found in that module, is listed as term-no-module or as a finding of its own kind."

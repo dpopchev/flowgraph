@@ -21,7 +21,6 @@ PHRASES = [
 ]
 
 
-@pytest.mark.xfail(strict=True, reason="B-0179: the help of land does not yet say what a landing prints")
 def test_the_help_of_land_says_what_a_landing_prints_after_its_merge() -> None:
     outcome: Outcome = fgraph(
         ["land", "--help"], Path("/work"), record=False, is_dir=lambda _: False

@@ -16,6 +16,17 @@ PULL_REQUEST = (
     'with "landed ID at SHA".'
 )
 
+# What a landing prints after its merge, which the help of land prints after the paragraph above.
+LANDING = (
+    'A landing prints "landed ID at SHA", then "run: WHEN -> THEN" for the criterion to run on '
+    "main at that commit: one line per invariant, a case reading "
+    '"run: WHEN with INPUT -> OUTPUT", the expected of a Bug, nothing for a Spike. Then it starts '
+    "the next work item of the Feature the landed one is under, or prints "
+    '"not started: WHY" when that one cannot start. Then it prints what the delivery did: '
+    '"pushed main to REMOTE" under delivery.push, "tagged TAG at SHA" under delivery.tag, '
+    '"installed: CMD passed" under delivery.install.'
+)
+
 
 def land_command(commands: Commands) -> argparse.ArgumentParser:
     """The parser of land, under the commands; its decision options are those of complete."""
@@ -24,7 +35,7 @@ def land_command(commands: Commands) -> argparse.ArgumentParser:
         "land",
         "land a started work item on main: merge its branch, run its gate and complete it",
     )
-    land.description = PULL_REQUEST
+    land.description = f"{PULL_REQUEST}\n\n{LANDING}"
     land.add_argument("id", metavar="ID", help="the id of the work item")
     land.add_argument(
         "--message",

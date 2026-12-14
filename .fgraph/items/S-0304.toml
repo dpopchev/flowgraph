@@ -23,40 +23,52 @@ invariants = [
 
 [[tasks]]
 id = "T-1748"
-state = "backlog"
+state = "completed"
 title = "Write the criterion test of S-0304"
 description = "Changes tests/functional/test_shortfall_parts.py alone, a new file run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see the two marked tests fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_shortfall_parts.py"
 guard = true
 expected_output = "tests/functional/test_shortfall_parts.py, run in process on a record built as the Given says with src/order.py, the subjects of term-no-module read from fgraph shortfall --format json, five tests: order-line is not listed and line-note, part of order-line part of order, is not listed, each marked pytest.mark.xfail(strict=True); order is not listed, order-tag stays listed and note stays listed, unmarked since they hold today."
 created = 2026-12-14 19:54:29+00:00
+started = 2026-12-14 20:21:54+00:00
+completed = 2026-12-14 20:22:23+00:00
+commit = "a6f2bb9486ae5d115fda728d4ab15d0f78b3f8a1"
 
 [[tasks]]
 id = "T-1749"
-state = "backlog"
+state = "completed"
 title = "Add the reader of the wholes of a term and of the types of a module"
 description = "Changes src/flowgraph/shortfall/parts.py (new) and tests/shortfall/test_parts.py (new). Cases: the three spellings agree; a chain of two levels, nearest first; a term part of two wholes; a cycle of part-of ends; a source that is not valid Python raises SyntaxError. Write the tests first and see the check fail. normal() of src/flowgraph/shortfall/modules.py is not changed. S-0305 will import matches and wholes_of from this module, so keep those two names and their arguments. Nothing calls the module until the next Task. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
 check = "uv run pytest -q tests/shortfall/test_parts.py"
 expected_output = "src/flowgraph/shortfall/parts.py, a pure module with squashed(name) (lowercase, - and _ removed, one trailing s dropped), matches(type_name, term) (OrderLine, order-line and order_lines agree), wholes_of(term, part_of) (the part-of ancestors of a term, nearest first, each once, to any depth, is-a not read) and class_names(source) (the names of the top-level classes of a Python source); tests/shortfall/test_parts.py with its cases, passing."
 created = 2026-12-14 19:54:32+00:00
+started = 2026-12-14 20:22:24+00:00
+completed = 2026-12-14 20:23:13+00:00
+commit = "42a2b99abed18912baf42e2304b23100bed96859"
 
 [[tasks]]
 id = "T-1750"
-state = "backlog"
+state = "completed"
 title = "Read the types of the module of a whole into the terms with no module"
 description = "Changes src/flowgraph/shortfall/modules.py (the modules read gain, for each module or folder that defines a class, the names of its top-level classes, a folder read whole, a file that is not valid Python skipped; terms_no_module takes the part-of relations and drops a term covered through src/flowgraph/shortfall/parts.py), src/flowgraph/shortfall/document.py (the part-of relations of the terms of the record passed in), tests/shortfall/test_modules.py (new cases, written first: a part of two wholes, a whole that is a folder, a module that is not valid Python, a part with a module of its own) and tests/functional/test_shortfall_parts.py (the xfail marks removed in this same commit). Keep no entry for a module or a folder with no class: tests/shortfall/test_modules.py::test_read_modules_reads_packages_and_names_and_skips_underscore_and_dot fails otherwise. Nothing is stored on a term (F-0050#2); no kind is added (S-0304#2). Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters.\nOut of bounds: src/flowgraph/shortfall/parts.py, src/flowgraph/cli.py, every file under src/flowgraph/about and src/flowgraph/parser, the docs."
 check = "uv run pytest -q --runxfail tests/functional/test_shortfall_parts.py"
 expected_output = "fgraph shortfall lists under term-no-module no part-of term for which a module named after one of its part-of ancestors, nearest first to any depth, defines a type named after it; a part whose type no such module holds stays listed, its line unchanged; a term with no part-of relation is listed as today; tests/functional/test_shortfall_parts.py holds no xfail mark and passes."
 created = 2026-12-14 19:54:35+00:00
+started = 2026-12-14 20:23:15+00:00
+completed = 2026-12-14 20:28:47+00:00
+commit = "167ec697f9634a2b832113d168b4082438933b3b"
 
 [[tasks]]
 id = "T-1751"
-state = "backlog"
+state = "completed"
 title = "Write the part-of read of term-no-module into the reference"
 description = "Changes docs/reference.md alone, near its lines 59-64. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q \"defines a type named after\" -- docs/reference.md"
 expected_output = "docs/reference.md, in its paragraph on the kind term-no-module of fgraph shortfall, says that a part-of term is not listed when a module named after one of its part-of ancestors, nearest first to any depth, \"defines a type named after\" it; how a type is matched to a term (lowercase, - and _ removed, one trailing s dropped); that a folder is read whole and a module that is not valid Python is skipped; and that the line of a part still listed does not say where it looked."
 created = 2026-12-14 19:54:38+00:00
+started = 2026-12-14 20:28:48+00:00
+completed = 2026-12-14 20:33:03+00:00
+commit = "8b0d4b182513b68692045ce62676036368464d25"
 
 [[knowledge]]
 kind = "finding"

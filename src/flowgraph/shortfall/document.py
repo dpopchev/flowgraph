@@ -80,7 +80,10 @@ def _term_no_module(
     store: Store, exists: Exists, listing: Listing, modules: Modules
 ) -> list[Finding]:
     """The project terms no module is named after; no module known, nothing is listed."""
-    return terms_no_module(_project_terms(store), modules) if modules.names else []
+    part_of = {
+        name: store.terms.load_term(name).part_of for name in sorted(store.terms.find_term_names())
+    }
+    return terms_no_module(_project_terms(store), modules, part_of) if modules.names else []
 
 
 def _package_no_term(

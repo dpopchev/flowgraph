@@ -19,13 +19,14 @@ then = "the run prints what it printed before the change and starts at most 10 g
 
 [[tasks]]
 id = "T-1704"
-state = "backlog"
+state = "started"
 title = "Write the count of the asks that locate the record as a strict xfail test -> tests/functional/test_locate_reads.py holds it"
 description = "Changes tests/functional/fake_git.py and tests/functional/test_locate_reads.py (new). Why: no test counts the asks of the port of git, and an Upkeep lands with its count pinned; the behavior of locating the record on main, in a worktree, with -d, from a subfolder and with an ignored record is already pinned by existing tests the drafter named in U-0124#1's draft. The list locates is added beside the counters the fake already keeps, which stay as they are. Run the test once without the mark before committing and quote the count each run makes at the parent: it must be above 10, or the test pins nothing.\nOut of bounds: every file under src; the existing assertions of tests/functional/fake_git.py and its other counters."
 check = "uv run pytest -q tests/functional/test_locate_reads.py"
 guard = true
 expected_output = "The fake git of tests/functional/fake_git.py records one entry per ask of open_git, current_branch, ignores, find_branches, find_worktree and find_worktrees in a list locates; the test tests/functional/test_locate_reads.py, marked pytest.mark.xfail(strict=True), builds a repository on main with 12 terms and 3 Stories started in their worktrees, runs fgraph flow --about TERM --weeks 4 and fgraph status on the fake, and asserts the output each printed and that locates holds at most 10 entries per run."
 created = 2026-12-14 10:13:28+00:00
+started = 2026-12-14 10:17:42+00:00
 
 [[tasks]]
 id = "T-1705"

@@ -40,3 +40,12 @@ check = "uv run pytest -q tests/mcp/tools/test_listed_size.py"
 guard = true
 expected_output = "CEILING of tests/mcp/tools/test_listed_size.py is 19644, with a comment line that says \"19644 with the side of the tool amend, S-0308\"; the test passes."
 created = 2026-12-14 21:29:29+00:00
+
+[[tasks]]
+id = "T-1768"
+state = "backlog"
+title = "Keep the side of a term in its file"
+description = "Changes src/flowgraph/term/model.py (the field side of a term, read from and written to its file), src/flowgraph/term/process.py (term_of takes the side held, the project by default, so every call of today stays valid; its docstrings no longer say that nothing in the file says the side) and tests/term/test_term_side.py (new: the side written for the process, read back whole, no key written for the project, a file with no key read as the project, a file with side = \"x\" refused naming the file, one of the 22 names of the process whatever its file says, a name that is none of them taking the side held). The cases are written first and seen failing. Nothing reads the stored side until the next Task. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: every file under src/flowgraph/across, src/flowgraph/context, src/flowgraph/shortfall, src/flowgraph/parser and src/flowgraph/mcp, the docs, and every other test file."
+check = "uv run pytest -q tests/term/test_term_side.py"
+expected_output = "A term holds its side, a TermOf, the project by default; its file holds the key side = \"process\" for a term of the process and no key for one of the project; a file with no key, or with side = \"project\", reads as of the project, so no file of a record changes; a file with another side is refused naming the file; term_of of src/flowgraph/term/process.py answers the process for one of the 22 names whatever is held, and else the side held. tests/term/test_term_side.py holds its cases, passing."
+created = 2026-12-14 21:29:30+00:00

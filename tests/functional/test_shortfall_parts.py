@@ -36,12 +36,10 @@ def listed(cwd: Path) -> list[object]:
     return [each["subject"] for each in found]
 
 
-@pytest.mark.xfail(strict=True, reason="S-0304: the types of a module are not read yet")
 def test_a_part_whose_type_is_in_the_module_of_its_whole_is_not_listed(tmp_path: Path) -> None:
     assert "order-line" not in listed(record(tmp_path))
 
 
-@pytest.mark.xfail(strict=True, reason="S-0304: the types of a module are not read yet")
 def test_a_part_covered_further_up_its_part_of_chain_is_not_listed(tmp_path: Path) -> None:
     assert "line-note" not in listed(record(tmp_path))
 

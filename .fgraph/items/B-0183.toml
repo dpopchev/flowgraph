@@ -20,13 +20,14 @@ seen_on = "0.58.0"
 
 [[tasks]]
 id = "T-1742"
-state = "backlog"
+state = "started"
 title = "Write the steps test of B-0183"
 description = "Changes tests/functional/test_complete_guard_brief_words.py alone, a new file run in process through tests/functional/command.py and tests/functional/fake_git.py, as tests/functional/test_complete_names_sha.py does. Name the three marked tests so that -k refused_naming, -k spike_guard_warns and -k amended_then_completed each select one. Run it once with --runxfail before the commit and see the three fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_complete_guard_brief_words.py"
 guard = true
 expected_output = "tests/functional/test_complete_guard_brief_words.py, run in process with the steps of B-0183, three tests each marked pytest.mark.xfail(strict=True): the add of the guard Task of a Spike whose output holds wi/ exits 0 and writes \"fgraph: warning: T-0001 is a guard Task of a Spike whose brief reads as paths: wi/; fgraph complete asks its commit to change one of them: write the brief without them\"; fgraph complete at the commit of the note exits 2 with the last line ending \"changes none of the files its brief names; its brief reads as paths: wi/\"; fgraph amend of its output with a deviation exits 0 with \"amended T-0001 of Q-0001\" and fgraph complete then exits 0. One unmarked test, holding today: the add of a guard Task of a Story that names a test file writes no such warning."
 created = 2026-12-14 19:49:39+00:00
+started = 2026-12-14 19:51:14+00:00
 
 [[tasks]]
 id = "T-1743"

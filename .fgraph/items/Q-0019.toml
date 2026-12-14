@@ -1,5 +1,5 @@
 id = "Q-0019"
-state = "started"
+state = "completed"
 title = "Settled: how the record holds the business model of a project beyond the meaning, is-a and part-of of its terms"
 description = "Asked by the developer on 2026-12-14: whether fgraph tracks the business model a project builds as it tracks its development. Seen that day: a term holds its name, its meaning, is-a and part-of alone (the tool terms), and fgraph relate takes no third kind. The standing lines the answer holds, or names as the one it proposes to supersede: F-0050#2 (a concept is a term; the role of a type in the model stays in the code that defines it; no link from a term to a module or a doc is stored; every other read is derived) and Q-0010#3 (the modules that model a term are read from their names). Not taken already, F-0050#3: a bounded context stored on a node, a weight or an enforcement word on an edge. An option that stores an attribute or a role on a term is not compared: it reopens F-0050#2, on the word of the developer alone. The five questions of the first measure, asked of a domain word X of a project: (1) what kinds of X exist; (2) what X is made of; (3) which code models X; (4) which rules hold for X; (5) how X relates to another word Y other than as a kind or a part. Each option is read on the record of flowgraph and on one seeded record, read-only on the tracked files; a probe is kept in the untracked scratch folder of the repository. The answer names what would follow in the skills of the developer that model a domain, as a sentence, not as work.\nfalsified by: no option answers more of the five questions than the glossary answers today; the answer is then glossary and the comparison stops there.\nbudget: one run of each read per option, on the record of flowgraph and on one seeded record.\nHalt at the landing: the developer picks the option; the lane proposes it."
 about = [
@@ -9,9 +9,13 @@ about = [
 complexity = "medium"
 created = 2026-12-14 06:54:16+00:00
 started = 2026-12-14 06:54:44+00:00
+completed = 2026-12-14 07:08:21+00:00
 agent = "sonnet-q0019"
+commit = "3029ed74c"
 
 [criterion]
+decision = "The business model of a project is read from its code under its terms, and the record stores nothing more for it: the record keeps its glossary (name, meaning, is-a, part-of) and gains one read that lists, under a term, the types of the module or package named after it, each with its bases and fields. Why: of five questions about a domain word (its kinds, its parts, the code that models it, its rules, its relation to another word) the glossary answers 3, a third kind of relation between terms 4 and the derived read 4 and a half, with nothing written by hand and no fact kept twice; it holds F-0050#2 and extends Q-0010#3 from the modules to the types in them. Limits accepted with it: the read is of Python types alone, lists nothing before the code exists, and gives the relation of two words as a field of a type, never as a verb. Not taken: a third kind of relation between terms, a fact kept beside the code that changes 10 to 13 files and widens F-0050#2, reopened if a model must be read before its code exists; the glossary alone. The scores are the readings of the lane and the counts of files its estimates from the code, nothing built. Follows: a Story that builds the read, and a note to the instructions of the developer that a type is named after its term and kept in the module named after it. Decided by the developer on 2026-12-14 (derive), from the progress note of lane sonnet-q0019 at 6b50dd993."
+answer = "derived read: a read lists the types of the code under the term their module is named after, nothing stored"
 options = [
     "glossary: terms with their meaning, is-a and part-of as today, the model in the code",
     "relation: one or more kinds of relation between terms beside is-a and part-of, nothing else stored",
@@ -44,6 +48,16 @@ noted = 2026-12-14 07:02:58+00:00
 mark = "open"
 about = [
     "lane",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "The business model of a project is read from its code under its terms, and the record stores nothing more for it: the record keeps its glossary (name, meaning, is-a, part-of) and gains one read that lists, under a term, the types of the module or package named after it, each with its bases and fields. Why: of five questions about a domain word (its kinds, its parts, the code that models it, its rules, its relation to another word) the glossary answers 3, a third kind of relation between terms 4 and the derived read 4 and a half, with nothing written by hand and no fact kept twice; it holds F-0050#2 and extends Q-0010#3 from the modules to the types in them. Limits accepted with it: the read is of Python types alone, lists nothing before the code exists, and gives the relation of two words as a field of a type, never as a verb. Not taken: a third kind of relation between terms, a fact kept beside the code that changes 10 to 13 files and widens F-0050#2, reopened if a model must be read before its code exists; the glossary alone. The scores are the readings of the lane and the counts of files its estimates from the code, nothing built. Follows: a Story that builds the read, and a note to the instructions of the developer that a type is named after its term and kept in the module named after it. Decided by the developer on 2026-12-14 (derive), from the progress note of lane sonnet-q0019 at 6b50dd993. (answer derived read: a read lists the types of the code under the term their module is named after, nothing stored)"
+noted = 2026-12-14 07:08:21+00:00
+mark = "standing"
+about = [
+    "term",
+    "graph",
 ]
 
 [[progress]]

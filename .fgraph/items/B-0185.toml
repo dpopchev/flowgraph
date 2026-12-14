@@ -15,3 +15,9 @@ observed = "fgraph sync in the worktree of a started work item whose started Tas
 expected = "not decided, one of two: fgraph sync of a work tree whose Task is blocked merges main and keeps the uncommitted edit; or the refusal tells only what lets the sync run, with no advice to block the Task (the open Finding of this Bug holds the choice)"
 steps = "git init; an empty commit; fgraph init; fgraph config set development.enabled true; fgraph add story with one Task naming README.md; fgraph start the story; in its worktree fgraph start the Task; edit README.md; fgraph block the Task --reason x --waiting-on coordinator; fgraph sync in the worktree"
 seen_on = "49e9475f0"
+
+[[knowledge]]
+kind = "finding"
+text = "The fix of B-0185 is not decided, for the developer when it is ordered: fgraph sync of a work tree whose Task is blocked merges main and keeps the uncommitted edit (git merge refuses only a file the merge itself changes); or the refusal drops its advice to block the Task and names only committing the Task's work. Today a lane whose last Task's commit is refused can get main's changes only by setting its edit aside outside git, as S-0299 did on 2026-12-14."
+noted = 2026-12-14 12:42:30+00:00
+mark = "open"

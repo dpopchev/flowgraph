@@ -43,13 +43,15 @@ commit = "5bed59beff46d801911537c45bd8023c01638ef7"
 
 [[tasks]]
 id = "T-1754"
-state = "started"
+state = "completed"
 title = "Show the types of a part read from its whole in the text and the JSON of a term"
 description = "Changes src/flowgraph/about/view.py (after the model of the term itself, the modules of its part-of ancestors are read through src/flowgraph/about/modelled.py, a path already read not listed twice, the unread merged), src/flowgraph/about/text.py (the line of a type ends with the via as the lines of items and knowledge do), src/flowgraph/about/document.py (the key via on each entry of model), tests/about/test_model_text.py and tests/functional/test_about_model.py (the test of each that pins the JSON of model exactly gains \"via\": None and nothing else; new cases of the text with a via) and tests/functional/test_about_part_model.py (the xfail marks removed in this same commit, and new cases: a part with a module of its own, a chain of two levels, two wholes, a type in no module of its wholes). src/flowgraph/about/view.py is governed by B-0126#3, which this change does not touch. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters.\nOut of bounds: src/flowgraph/about/modelled.py, src/flowgraph/about/model.py, src/flowgraph/shortfall/parts.py, src/flowgraph/mcp/reads.py and every tool description, src/flowgraph/cli.py, the docs."
 check = "uv run pytest -q --runxfail tests/functional/test_about_part_model.py"
 expected_output = "fgraph about order-line prints \"    OrderLine  src/order.py  (via order)\" with its fields under \"model (1)\"; --format json holds the key via on every entry of model, the name of the whole or null for the module of the term itself; a part with a module of its own lists that module first, with no via; a part whose type is in no module of its wholes prints no model, exit 0, as today; tests/functional/test_about_part_model.py holds no xfail mark and passes."
 created = 2026-12-14 20:37:01+00:00
 started = 2026-12-14 20:39:16+00:00
+completed = 2026-12-14 20:43:50+00:00
+commit = "fc19ecb11b7a9b5639be259cae79dfb86dfa3535"
 
 [[tasks]]
 id = "T-1755"

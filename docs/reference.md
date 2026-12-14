@@ -272,6 +272,40 @@ fgraph about shipment
 #     src/freight/shipment.py  (S-0001)
 ```
 
+`fgraph about` of a term ends with its model, `model (N)`, the types of the
+modules named after it, with their bases and fields. A term is matched to a
+module or a package by the name rule `fgraph shortfall` uses: the names are
+compared in lowercase, a hyphen read as an underscore, one trailing `s` dropped,
+so `purchase-order` matches `purchase_order.py` and `orders.py` matches `order`.
+A file whose stem matches is read; a folder whose name matches is a package,
+read whole at any depth; a name that starts with `_` or `.` is skipped. A type
+is a class defined at the top level of a module, its bases the positional bases
+of its class line as written, its fields the annotated names of its class body
+(`total: int`, `total: int = 0`). The model is read from the code each time and
+nothing is stored. The text prints the section only for a model that is not
+empty, one line of a type with its bases and its path and one of each field under
+it; `--format json` holds `model` as a list of `path` and `types`, each type a
+`name`, its `bases` and its `fields`, each field a `name` and an `annotation`,
+`[]` for none. The tool `about` of `fgraph mcp` answers the same JSON.
+
+```sh
+fgraph about order
+# order
+#   means  a request to buy
+#   model (2)
+#     Entity  src/shop/order.py
+#     Order(Entity)  src/shop/order.py
+#       total: int
+#       lines: list[Line]
+```
+
+A module that is not valid Python is left out of the model and named on the
+error stream, the exit status staying 0:
+
+```text
+fgraph: warning: src/shop/order.py is not valid Python: left out of the model of order
+```
+
 `fgraph about` of the path of a file lists the completed work items and Tasks
 whose commits changed it, newest first, each on a line of its id, its commit and
 its title, a Task under its work item. Nothing is stored for a file: the answer

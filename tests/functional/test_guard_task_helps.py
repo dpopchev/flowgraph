@@ -4,6 +4,7 @@ Run through `fgraph` in a directory that holds no record: the help of a command 
 """
 
 from pathlib import Path
+from typing import Never
 
 import pytest
 
@@ -12,7 +13,7 @@ from tests.functional.command import Outcome, fgraph
 pytestmark = pytest.mark.functional
 
 
-def never(*_: object) -> None:
+def never(*_: object) -> Never:
     """The store or the git work tree of a record, which the help of a command never opens."""
     raise AssertionError("the help of a command opens no record")
 
@@ -31,12 +32,10 @@ def helped(command: str) -> str:
     return " ".join(outcome.out.split())
 
 
-@pytest.mark.xfail(strict=True, reason="B-0181 T-1719 says what a guard Task changes")
 def test_the_help_of_commit_says_it_refuses_a_task_that_changes_no_file() -> None:
     assert "fgraph refuses a Task that changes no file" in helped("commit")
 
 
-@pytest.mark.xfail(strict=True, reason="B-0181 T-1719 says what a guard Task changes")
 def test_the_help_of_complete_says_the_red_proof_takes_the_test_paths_files() -> None:
     text = helped("complete")
     assert (
@@ -44,7 +43,6 @@ def test_the_help_of_complete_says_the_red_proof_takes_the_test_paths_files() ->
     )
 
 
-@pytest.mark.xfail(strict=True, reason="B-0181 T-1719 says what a guard Task changes")
 def test_the_help_of_complete_says_a_guard_task_is_completed_at_a_commit_of_the_record() -> None:
     text = helped("complete")
     assert (

@@ -31,13 +31,15 @@ commit = "a897ad2d3d60a26b5c2e639b7512daa9b78836ea"
 
 [[tasks]]
 id = "T-1777"
-state = "started"
+state = "completed"
 title = "Match the packages of package-no-term to the terms of both sides"
 description = "Changes src/flowgraph/shortfall/document.py (the kind package-no-term is given the names of every term of the record, not those of the project alone; the two kinds S-0244#1 rules keep the terms of the project alone) and tests/functional/test_shortfall_process_packages.py (the xfail marks removed in this same commit). The draft of this Task was not sampled against the suite: run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/terms.py, src/flowgraph/term/process.py, src/flowgraph/term/model.py, the docs, and every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_shortfall_process_packages.py"
 expected_output = "fgraph shortfall lists under package-no-term no package named after a term of the record, of the project or of the process, one of the 22 names and a term put there alike, matched by the rule the kind uses today for a term of the project; term-nothing-is-about and term-no-module are unchanged; tests/functional/test_shortfall_process_packages.py holds no xfail mark and passes."
 created = 2026-12-14 21:53:06+00:00
 started = 2026-12-14 21:54:30+00:00
+completed = 2026-12-14 21:57:30+00:00
+commit = "e92e7ccaee7a854507bf10f86cea871e281dad44"
 
 [[tasks]]
 id = "T-1778"

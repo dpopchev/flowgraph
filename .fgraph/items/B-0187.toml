@@ -15,6 +15,16 @@ expected = "fgraph add task --help exits 0 and describes the title as an action 
 steps = "fgraph add task --help"
 seen_on = "9a4bad6e7"
 
+[[tasks]]
+id = "T-1788"
+state = "backlog"
+title = "Write the steps test of B-0187"
+description = "Changes tests/functional/test_add_task_title_help.py alone, a new file run in process through tests/functional/command.py, in the style of tests/functional/test_spike_options_added.py. Run it once with --runxfail before the commit and see both tests fail.\nOut of bounds: every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/functional/test_add_task_title_help.py"
+guard = true
+expected_output = "tests/functional/test_add_task_title_help.py, the steps of B-0187 run in process, two tests each marked pytest.mark.xfail(strict=True): fgraph add task --help exits 0 and its help of the title holds \"an action verb and its work object, with no arrow or target state\"; it exits 0 and its help of --output holds \"the result of the Task, written once here\". Each reads the help with its line breaks folded, so a wrapped line still matches."
+created = 2026-12-14 22:51:41+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Also stating the old form, from the note of the session of ~/.claude of 2026-12-14 (its S-0069) and the schema of the tool: the tool add_task of fgraph mcp describes its title as \"what is true once done\", the words every add tool uses, while S-0301#3 makes the title of a Task an action verb and its work object. Not in the steps of B-0187, which run the command line alone: its drafter says whether the tool description joins this Bug (the ceiling of tests/mcp/tools/test_listed_size.py then moves by the size measured, B-0154#2) or is filed on its own."

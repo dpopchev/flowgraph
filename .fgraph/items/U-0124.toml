@@ -61,3 +61,11 @@ about = [
 kind = "deviation"
 text = "T-1705 answers find_branches and find_worktree from one listing each instead of once per arguments: with the memo per arguments the guard counted 11 asks for fgraph flow --about and 12 for fgraph status, 3 started Stories on their own branches, one find_branches and one find_worktree per started item (lane sonnet-u0124, 2026-12-14). Its check, its files and the target of U-0124 are unchanged; the how of the memo changes, within the file the Task names. Decided by the coordinator under the word of the developer of 2026-12-14 to go through the Backlog one item at a time."
 noted = 2026-12-14 10:26:39+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "Of the two folds U-0124#2 asked, T-1705 made one: every find_branches(pattern) of a work tree is answered from one listing of its branches, but find_worktree(branch) is still asked once per branch, so one ask per started item on its own branch remains. Why: find_worktrees answers paths alone with no branch, and the worktree of a branch is read from the branch lines of git worktree list --porcelain, so a map from branch to path would need one current_branch per worktree or a guess from the folder name (lane sonnet-u0124, reading src/flowgraph/development/git.py, 2026-12-14). With 3 started Stories on their own branches the guard counts 9 asks for fgraph flow --about and 10 for fgraph status, each at the target; a record with more started items would pass it by one per item. Not taken: a new adapter of git that lists the worktrees with their branches, out of the bounds of T-1705. The lane matched a pattern of branch --list against fnmatch from memory of wildmatch, not run; a pattern with a class, a question mark, a backslash or a double star goes to git unchanged."
+noted = 2026-12-14 10:37:19+00:00
+about = [
+    "worktree",
+]

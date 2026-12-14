@@ -16,6 +16,16 @@ expected = "fgraph add task exits 0, prints \"added T-0001 to Q-0001\", and writ
 steps = "git init; git commit --allow-empty -m init; fgraph init; fgraph config set development.enabled true; fgraph add spike \"Settle the probe\" --hypothesis \"if the probe runs, then the answer is yes\" --description with the lines \"falsified by: the probe fails\" and \"budget: one run\"; fgraph add task \"Write the progress note of the probe\" --parent Q-0001 --output \"a progress note on Q-0001 that opens with its answer, written in wi/\" --check true --guard; fgraph start Q-0001; in its worktree fgraph start T-0001; fgraph note Q-0001 --progress \"Proposed answer: x\"; fgraph complete T-0001 --commit SHA of that note; fgraph amend T-0001 --output \"a progress note on Q-0001 that opens with its answer\" --deviation \"the output drops the directory word\"; fgraph complete T-0001 --commit SHA again"
 seen_on = "0.58.0"
 
+[[tasks]]
+id = "T-1742"
+state = "backlog"
+title = "Write the steps test of B-0183"
+description = "Changes tests/functional/test_complete_guard_brief_words.py alone, a new file run in process through tests/functional/command.py and tests/functional/fake_git.py, as tests/functional/test_complete_names_sha.py does. Name the three marked tests so that -k refused_naming, -k spike_guard_warns and -k amended_then_completed each select one. Run it once with --runxfail before the commit and see the three fail.\nOut of bounds: every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/functional/test_complete_guard_brief_words.py"
+guard = true
+expected_output = "tests/functional/test_complete_guard_brief_words.py, run in process with the steps of B-0183, three tests each marked pytest.mark.xfail(strict=True): the add of the guard Task of a Spike whose output holds wi/ exits 0 and writes \"fgraph: warning: T-0001 is a guard Task of a Spike whose brief reads as paths: wi/; fgraph complete asks its commit to change one of them: write the brief without them\"; fgraph complete at the commit of the note exits 2 with the last line ending \"changes none of the files its brief names; its brief reads as paths: wi/\"; fgraph amend of its output with a deviation exits 0 with \"amended T-0001 of Q-0001\" and fgraph complete then exits 0. One unmarked test, holding today: the add of a guard Task of a Story that names a test file writes no such warning."
+created = 2026-12-14 19:49:39+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The fix of B-0183 is not decided, for the developer when it is ordered: the refusal prints the words it read as paths; or a one-segment directory word such as wi/ is not read as a path; or a guard Task is exempt at a commit of the record alone; or fgraph add task warns. Also open: whether fgraph amend of a started Task takes its expected output with a deviation, as it takes its description. The answer of Q-0021 bears on it: under the option built-in check the Task of a Spike gets its check from fgraph and names no path."

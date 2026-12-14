@@ -56,3 +56,13 @@ description = "Changes src/flowgraph/across/term_document.py, src/flowgraph/pars
 check = "uv run pytest -q --runxfail tests/functional/test_terms_mermaid.py tests/across/test_terms_document.py tests/functional/test_terms_json.py && ! grep -q 'xfail' tests/functional/test_terms_mermaid.py"
 expected_output = "fgraph terms --format mermaid prints the diagram of the terms; a format that is none of text, json and mermaid is refused naming the three; the help of fgraph terms names mermaid; tests/functional/test_terms_mermaid.py holds no xfail mark and passes; the text and the JSON of fgraph terms are unchanged."
 created = 2026-12-14 08:33:37+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks T-1691 to T-1694 of S-0296 are filed from the draft of drafter haiku-s0296 on main at 928adffc4, agreed by the coordinator on 2026-12-14 as the Tasks of the next work item of F-0053, for the review of the developer at its close. Assumptions kept open: (1) a node is written as the id t_ and the name with each - as _, its label the name in quotes; (2) the node lines are sorted by name, then the edge lines by source, kind (is-a before part-of) and target; (3) with names given, an edge whose other end is not drawn is left out, the reading of the names narrowing the diagram that the description of S-0296 gives and no invariant states; (4) the terms of the process are drawn like the others, in no group; (5) the refusal of another format changes its wording to name three formats, and the help of fgraph terms names mermaid, the two texts that change beside the new output. Changed by the coordinator at the filing: the docs Task comes before the wiring, and the wiring removes the xfail mark in its own commit and checks that no mark is left, as S-0295 was built. Not tried by the drafter: a throwaway record to run fgraph terms on the three terms, its command refused by the permission of its session and not retried, so the diagram of the draft is derived from the code and not from a run; no Mermaid renderer was used. Run by the drafter in a clone since removed: with the wording of the refusal changed, the suite gave 2 failed, 9704 passed, the two failures the tests of that wording, named in T-1694; the checks of T-1691 and T-1692 exit 4 (the files absent) and the grep of T-1693 exit 1. Also said by the drafter: this repository holds no landing target that refuses an xfail mark left on, its gate being make check, where a strict mark left on a passing test fails the suite."
+noted = 2026-12-14 08:33:45+00:00
+mark = "open"
+about = [
+    "term",
+    "graph",
+]

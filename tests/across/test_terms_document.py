@@ -62,6 +62,7 @@ def test_a_term_is_listed_with_its_name_meaning_is_a_and_part_of() -> None:
         "means": "an invoice that refunds an earlier one",
         "is_a": ["invoice"],
         "part_of": [],
+        "side": "project",
     }
 
 

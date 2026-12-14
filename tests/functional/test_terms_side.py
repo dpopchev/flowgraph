@@ -77,12 +77,10 @@ def parsed(line: str) -> Any:
         return None
 
 
-@pytest.mark.xfail(strict=True, reason="S-0307: the side is not in the JSON list yet (T-1763)")
 def test_the_command_gives_the_side_of_each_term(record: Path) -> None:
     assert parsed(fgraph(["terms", "--format", "json"], record).out) == LISTED
 
 
-@pytest.mark.xfail(strict=True, reason="S-0307: the side is not in the tool answer yet (T-1763)")
 def test_the_tool_terms_gives_the_side_of_each_term(record: Path) -> None:
     session: Outcome = mcp_session(messages(record), record)
     reply = next(

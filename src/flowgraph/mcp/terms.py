@@ -44,8 +44,8 @@ def _relate(given: RelateArguments) -> list[str]:
 TERM_TOOLS = (
     Tool(
         "terms",
-        "List the terms of the record, each with its name, means, is_a and part_of; with names, "
-        "only those terms",
+        "List the terms of the record, each with its name, means, is_a, part_of and side; "
+        "with names, only those terms",
         TermsArguments,
         _terms,
     ),

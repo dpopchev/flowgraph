@@ -1,6 +1,6 @@
 id = "F-0053"
 state = "started"
-title = "A developer reads how a term moves, the vocabulary as a diagram and the types no term names, from the record and the code"
+title = "A developer reads how a term moves and the vocabulary as a diagram, from the record and the code"
 description = "The three reads taken from the plan of a stored domain graph the developer pasted on 2026-12-14 and did not adopt (the Decision of that day on Q-0019), each derived from the record, git and the code with nothing stored; agreed by the developer as shown that day (go). Seen on main that day: fgraph flow takes --weeks, --last and --format alone; fgraph graph prints JSON alone and fgraph terms text or JSON; no kind of fgraph shortfall lists a type.\nLeft out: any stored domain node with an id of its own, any index or SQLite projection, a query language or a catalog of metrics, a diagram of the whole graph of the record, and the types of a language other than Python."
 about = [
     "term",
@@ -12,5 +12,9 @@ started = 2026-12-14 08:06:31+00:00
 criteria = [
     "A developer sees, for one term, the work items completed about it and the commits that changed its files per week, and the open Bugs and the work about it that can start",
     "A developer sees the vocabulary, its terms and their is-a and part-of relations, as a Mermaid diagram that renders",
-    "A developer sees the types of the code that no term names",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "The third criterion of F-0053, a developer sees the types of the code that no term names, is taken out with its Story S-0297, and the title no longer names it. Why: measured before any Task of S-0297, the kind would list 447 types on the record of flowgraph and no narrowing counted brings it under 161 (S-0297#1), too long to read and act on. The first two criteria are unchanged and are realized by S-0295 and S-0296, both landed and verified. Decided by the developer on 2026-12-14 (remove), amended by the coordinator."
+noted = 2026-12-14 08:57:46+00:00

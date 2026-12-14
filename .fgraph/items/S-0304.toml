@@ -60,13 +60,15 @@ commit = "167ec697f9634a2b832113d168b4082438933b3b"
 
 [[tasks]]
 id = "T-1751"
-state = "started"
+state = "completed"
 title = "Write the part-of read of term-no-module into the reference"
 description = "Changes docs/reference.md alone, near its lines 59-64. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q \"defines a type named after\" -- docs/reference.md"
 expected_output = "docs/reference.md, in its paragraph on the kind term-no-module of fgraph shortfall, says that a part-of term is not listed when a module named after one of its part-of ancestors, nearest first to any depth, \"defines a type named after\" it; how a type is matched to a term (lowercase, - and _ removed, one trailing s dropped); that a folder is read whole and a module that is not valid Python is skipped; and that the line of a part still listed does not say where it looked."
 created = 2026-12-14 19:54:38+00:00
 started = 2026-12-14 20:28:48+00:00
+completed = 2026-12-14 20:33:03+00:00
+commit = "8b0d4b182513b68692045ce62676036368464d25"
 
 [[knowledge]]
 kind = "finding"

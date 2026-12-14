@@ -19,22 +19,28 @@ seen_on = "0.58.0"
 
 [[tasks]]
 id = "T-1796"
-state = "backlog"
+state = "completed"
 title = "Write the steps test of B-0189"
 description = "Changes tests/parser/test_seed_task_title.py alone, a new file that uses the helpers of tests/parser/seed_run.py (seeded_in, ran) and the marker the tests of tests/parser/test_seed.py carry. It lives beside the tests of seed, which run real git, and not under tests/functional, whose helper runs a fake git. Run it once with --runxfail before the commit and see it fail on the title \"Write seed-1.txt -> committed\".\nOut of bounds: every file under src and docs, tests/parser/seed_run.py, and every other test file."
 check = "uv run pytest -q tests/parser/test_seed_task_title.py"
 guard = true
 expected_output = "tests/parser/test_seed_task_title.py, the steps of B-0189 run in process on a real git repository as tests/parser/test_seed.py runs fgraph seed: one test marked pytest.mark.xfail(strict=True) that seeds with --landed 1, sees exit 0, reads T-0001 with -d naming the record of the seeded directory and --format json, and asserts that its title holds no \" -> \"."
 created = 2026-12-14 23:14:44+00:00
+started = 2026-12-14 23:15:23+00:00
+completed = 2026-12-14 23:16:11+00:00
+commit = "97848725c7ec8da1be9e67d35068da752276f412"
 
 [[tasks]]
 id = "T-1797"
-state = "backlog"
+state = "completed"
 title = "Drop the arrow from the Task title fgraph seed writes"
 description = "Changes src/flowgraph/command/seed.py (the one title, near its line 158, \"Write {name} -> committed\" to \"Write {name}\"; the module stands at 250 lines, the limit, and must not grow) and tests/parser/test_seed_task_title.py (the xfail mark removed in this same commit). This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters.\nOut of bounds: every other line of src/flowgraph/command/seed.py, every other file under src, the docs, and every other test file."
 check = "uv run pytest -q --runxfail tests/parser/test_seed_task_title.py"
 expected_output = "fgraph seed gives each Task it adds the title \"Write NAME\", NAME the file the Task writes, and prints it so in the line of its add step; the expected output and the check of the seeded Task are unchanged; tests/parser/test_seed_task_title.py holds no xfail mark and passes."
 created = 2026-12-14 23:14:45+00:00
+started = 2026-12-14 23:16:15+00:00
+completed = 2026-12-14 23:19:31+00:00
+commit = "7a022a7614bd00216f36f623d64bb1e98a5bddb8"
 
 [[knowledge]]
 kind = "finding"

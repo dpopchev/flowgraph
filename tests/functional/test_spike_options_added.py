@@ -8,7 +8,7 @@ from tests.functional.command import fgraph
 
 pytestmark = pytest.mark.functional
 
-BASE = ["add", "spike", "T"]
+BASE = ["add", "spike", "T", "--description", "falsified by: x\nbudget: one run"]
 
 
 def test_the_add_of_options_on_a_measure_prints_the_id(tmp_path: Path) -> None:

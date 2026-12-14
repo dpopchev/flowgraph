@@ -13,7 +13,15 @@ pytestmark = pytest.mark.functional
 
 STARTED = [
     ["add", "term", "index", "--means", "a store beside the record"],
-    ["add", "spike", "a spike title", "--hypothesis", "Is an index built?"],
+    [
+        "add",
+        "spike",
+        "a spike title",
+        "--hypothesis",
+        "Is an index built?",
+        "--description",
+        "falsified by: x\nbudget: one run",
+    ],
     ["add", "task", "a task title", "--parent", "Q-0001", "--output", "an output"],
     ["start", "Q-0001"],
     ["start", "T-0001"],

@@ -32,7 +32,18 @@ KINDS = [
         ],
         id="bug",
     ),
-    pytest.param(["add", "spike", "a spike title", "--hypothesis", "a guess"], id="spike"),
+    pytest.param(
+        [
+            "add",
+            "spike",
+            "a spike title",
+            "--hypothesis",
+            "a guess",
+            "--description",
+            "falsified by: x\nbudget: one run",
+        ],
+        id="spike",
+    ),
     pytest.param(
         ["add", "feature", "a feature title", "--criterion", "a developer sees every item"],
         id="feature",

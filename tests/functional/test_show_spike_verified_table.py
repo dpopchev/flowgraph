@@ -24,7 +24,15 @@ REFUSAL = (
 )
 
 SPIKE_OF_YES_OR_NO: tuple[Argv, ...] = (
-    ["add", "spike", "Q", "--hypothesis", "H. Yes or no?"],
+    [
+        "add",
+        "spike",
+        "Q",
+        "--hypothesis",
+        "H. Yes or no?",
+        "--description",
+        "falsified by: x\nbudget: one run",
+    ],
     ADD_SPIKE_TASK,
     ["start", "Q-0001"],
     ["start", "T-0002"],
@@ -33,7 +41,19 @@ SPIKE_OF_YES_OR_NO: tuple[Argv, ...] = (
 )
 
 SPIKE_OF_OPTIONS: tuple[Argv, ...] = (
-    ["add", "spike", "Q", "--option", "A", "--option", "B", "--measure", "M"],
+    [
+        "add",
+        "spike",
+        "Q",
+        "--option",
+        "A",
+        "--option",
+        "B",
+        "--measure",
+        "M",
+        "--description",
+        "falsified by: x\nbudget: one run",
+    ],
     ADD_SPIKE_TASK,
     ["start", "Q-0001"],
     ["start", "T-0002"],

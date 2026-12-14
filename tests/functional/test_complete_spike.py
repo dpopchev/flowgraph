@@ -18,6 +18,7 @@ ADD_STORY = [
 ADD_SPIKE = [
     *("add", "spike", "a spike title"),
     *("--hypothesis", "Can one file per item hold the record?"),
+    *("--description", "falsified by: the check fails\nbudget: one run"),
 ]
 ADD_TASK = ["add", "task", "a task title", "--parent", "Q-0001", "--output", "an output"]
 STARTED = [ADD_SPIKE, ADD_TASK, ["start", "Q-0001"], ["start", "T-0001"]]
@@ -43,10 +44,12 @@ class TestAStartedSpikeWhoseTaskIsCompletedCompletedWithACommitAndItsDecision:
     def test_show_prints_the_decision_under_its_hypothesis(
         self, completed: Outcome, tmp_path: Path
     ) -> None:
-        assert fgraph(["show", "Q-0001"], tmp_path).out.splitlines()[:5] == [
+        assert fgraph(["show", "Q-0001"], tmp_path).out.splitlines()[:7] == [
             "Q-0001  a spike title",
             "  bucket       completed",
             "  commit       def5678",
+            "  description  falsified by: the check fails",
+            "               budget: one run",
             "  hypothesis   Can one file per item hold the record?",
             "  decision     yes: one file per work item, its Tasks inside",
         ]
@@ -64,6 +67,8 @@ def test_a_spike_in_backlog_is_shown_with_its_hypothesis_alone(tmp_path: Path) -
     assert fgraph(["show", "Q-0001"], tmp_path).out == (
         "Q-0001  a spike title\n"
         "  bucket       backlog\n"
+        "  description  falsified by: the check fails\n"
+        "               budget: one run\n"
         "  hypothesis   Can one file per item hold the record?\n"
         "Tasks (0)\n"
     )
@@ -71,7 +76,7 @@ def test_a_spike_in_backlog_is_shown_with_its_hypothesis_alone(tmp_path: Path) -
 
 def test_the_hypothesis_of_a_spike_is_amended(tmp_path: Path) -> None:
     runs(tmp_path, ADD_SPIKE, ["amend", "Q-0001", "--hypothesis", "Can one file hold it?"])
-    assert fgraph(["show", "Q-0001"], tmp_path).out.splitlines()[2] == (
+    assert fgraph(["show", "Q-0001"], tmp_path).out.splitlines()[4] == (
         "  hypothesis   Can one file hold it?"
     )
 
@@ -79,7 +84,20 @@ def test_the_hypothesis_of_a_spike_is_amended(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("argvs", "error"),
     [
-        ([["add", "spike", "a spike title", "--hypothesis", " "]], "hypothesis is empty"),
+        (
+            [
+                [
+                    "add",
+                    "spike",
+                    "a spike title",
+                    "--hypothesis",
+                    " ",
+                    "--description",
+                    "falsified by: the check fails\nbudget: one run",
+                ]
+            ],
+            "hypothesis is empty",
+        ),
         (
             [*STARTED, TASK_DONE, ["complete", "Q-0001", "--commit", "def5678"]],
             "Q-0001 is completed with its decision: it states a hypothesis",

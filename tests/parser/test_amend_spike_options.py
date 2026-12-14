@@ -11,8 +11,20 @@ from tests.functional.command import fgraph, runs
 
 pytestmark = pytest.mark.functional
 
-ADD_SPIKE = ["add", "spike", "a spike", "--hypothesis", "Can it?"]
-ADD_OPTIONS = ["add", "spike", "a spike", "--option", "A", "--option", "B", "--measure", "M"]
+DESCRIPTION = ["--description", "falsified by: x\nbudget: one run"]
+ADD_SPIKE = ["add", "spike", "a spike", "--hypothesis", "Can it?", *DESCRIPTION]
+ADD_OPTIONS = [
+    "add",
+    "spike",
+    "a spike",
+    "--option",
+    "A",
+    "--option",
+    "B",
+    "--measure",
+    "M",
+    *DESCRIPTION,
+]
 ADD_STORY = ["add", "story", "a title", "--given", "g", "--when", "w", "--then", "t"]
 AMEND = ["amend", "Q-0001", "--option", "A", "--option", "B", "--measure", "M"]
 

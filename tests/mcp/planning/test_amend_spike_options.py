@@ -31,7 +31,18 @@ def test_an_amend_of_options_and_a_measure_gives_them() -> None:
 
 @pytest.mark.functional
 def test_a_run_of_it_on_a_spike_of_yes_or_no_states_it_as_options(tmp_path: Path) -> None:
-    runs(tmp_path, ["add", "spike", "a spike", "--hypothesis", "Can it?"])
+    runs(
+        tmp_path,
+        [
+            "add",
+            "spike",
+            "a spike",
+            "--hypothesis",
+            "Can it?",
+            "--description",
+            "falsified by: x\nbudget: one run",
+        ],
+    )
     amended = fgraph(argv("amend", **GIVEN), tmp_path)
     shown = fgraph(["show", "Q-0001"], tmp_path).out
     assert (amended.status, "  option 2     B" in shown, "  measure 1    M" in shown) == (

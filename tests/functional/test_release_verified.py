@@ -37,7 +37,15 @@ ADD_BUG = [
     "--seen-on",
     "fgraph 0.37.0",
 ]
-ADD_SPIKE = ["add", "spike", "a spike title", "--hypothesis", "Can one file hold it?"]
+ADD_SPIKE = [
+    "add",
+    "spike",
+    "a spike title",
+    "--hypothesis",
+    "Can one file hold it?",
+    "--description",
+    "falsified by: x\nbudget: one run",
+]
 TAG_AT_CLOSE = '[development]\nenabled = true\n[delivery]\ntag = "close"\n'
 CLOSING_SPIKE = ("--decision", "a decision", "--answer", "yes")
 NOT_VERIFIED = "fgraph: error: {} not verified{}: no release -- run fgraph verify on each first"

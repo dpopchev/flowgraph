@@ -25,9 +25,25 @@ from flowgraph.work_item import (
 from tests.functional.command import Outcome, fgraph_on_fake
 from tests.functional.fake_git import FakeGit
 
-ADD = ["add", "spike", "T", "--option", "A", "--option", "B", "--measure", "M"]
+DESCRIPTION = "falsified by: x\nbudget: one run"
+ADD = [
+    "add",
+    "spike",
+    "T",
+    "--option",
+    "A",
+    "--option",
+    "B",
+    "--measure",
+    "M",
+    "--description",
+    "falsified by: x\nbudget: one run",
+]
 OPTIONS = "  option 1     A\n  option 2     B\n  measure 1    M\n"
-SHOWN = f"Q-0001  T\n  bucket       backlog\n{OPTIONS}Tasks (0)\n"
+SHOWN = (
+    "Q-0001  T\n  bucket       backlog\n  description  falsified by: x\n"
+    f"               budget: one run\n{OPTIONS}Tasks (0)\n"
+)
 ON = datetime(2026, 1, 1, tzinfo=UTC)
 
 
@@ -84,7 +100,11 @@ def test_the_json_criterion_of_another_form_holds_null_options_and_measures(
     tmp_path: Path, command: str
 ) -> None:
     repo = FakeGit(tmp_path / "project")
-    fgraph_on_fake(["add", "spike", "T", "--hypothesis", "is it so?"], repo.checkout, repo)
+    fgraph_on_fake(
+        ["add", "spike", "T", "--hypothesis", "is it so?", "--description", DESCRIPTION],
+        repo.checkout,
+        repo,
+    )
     held = json.loads(
         fgraph_on_fake([command, "Q-0001", "--format", "json"], repo.checkout, repo).out
     )["criterion"]
@@ -93,7 +113,18 @@ def test_the_json_criterion_of_another_form_holds_null_options_and_measures(
 
 @pytest.mark.functional
 def test_the_add_of_one_option_exits_2_and_adds_nothing(recorded: tuple[Path, FakeGit]) -> None:
-    refused = run(recorded, "add", "spike", "U", "--option", "A", "--measure", "M")
+    refused = run(
+        recorded,
+        "add",
+        "spike",
+        "U",
+        "--option",
+        "A",
+        "--measure",
+        "M",
+        "--description",
+        "falsified by: x\nbudget: one run",
+    )
     assert (refused.status, run(recorded, "show", "Q-0002").status) == (2, 2)
 
 

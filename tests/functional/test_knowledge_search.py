@@ -19,7 +19,18 @@ DECIDED = ["--decision", "one file per item", "--answer", "yes"]
 # Each command with the day of January 2026 it is run on: the lines are noted on different days.
 SCRIPT = [
     (1, ["add", "story", "a title", "--given", "a", "--when", "b", "--then", "c"]),
-    (1, ["add", "spike", "a spike title", "--hypothesis", "Can one file hold it?"]),
+    (
+        1,
+        [
+            "add",
+            "spike",
+            "a spike title",
+            "--hypothesis",
+            "Can one file hold it?",
+            "--description",
+            "falsified by: x\nbudget: one run",
+        ],
+    ),
     (1, ["add", "task", "a task title", "--parent", "Q-0001", "--output", "an output"]),
     (1, ["add", "term", "gate", "--means", "a check before a landing"]),
     (2, ["note", "S-0001", "--finding", "the Store is plain files"]),

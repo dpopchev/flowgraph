@@ -47,6 +47,7 @@ def repository(base: Path) -> tuple[FakeGit, Path]:
     repo.commit_all(path, "chore: turn the development on")
     spike = ["add", "spike", "Does the landing keep a decision?"]
     spike += ["--hypothesis", "Is the decision of a Spike kept by its landing?"]
+    spike += ["--description", "falsified by: x\nbudget: one run"]
     task = ["add", "task", "a task title", "--parent", "Q-0001"]
     task += ["--output", "changed: work.txt", "--check", "test -f work.txt"]
     worktree = path.parent / f"{path.name}.worktrees" / LEAF

@@ -19,13 +19,14 @@ seen_on = "9a4bad6e7"
 
 [[tasks]]
 id = "T-1788"
-state = "backlog"
+state = "started"
 title = "Write the steps test of B-0187"
 description = "Changes tests/functional/test_add_task_title_help.py alone, a new file run in process through tests/functional/command.py, in the style of tests/functional/test_spike_options_added.py. Run it once with --runxfail before the commit and see both tests fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_add_task_title_help.py"
 guard = true
 expected_output = "tests/functional/test_add_task_title_help.py, the steps of B-0187 run in process, two tests each marked pytest.mark.xfail(strict=True): fgraph add task --help exits 0 and its help of the title holds \"an action verb and its work object, with no arrow or target state\"; it exits 0 and its help of --output holds \"the result of the Task, written once here\". Each reads the help with its line breaks folded, so a wrapped line still matches."
 created = 2026-12-14 22:51:41+00:00
+started = 2026-12-14 22:54:26+00:00
 
 [[tasks]]
 id = "T-1789"

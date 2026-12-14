@@ -29,17 +29,27 @@ class Commands(Protocol):
     """The commands a parser holds, as argparse makes them: each is added as a parser of its own."""
 
     def add_parser(
-        self, name: str, *, help: str, add_help: bool, color: bool
+        self,
+        name: str,
+        *,
+        help: str,
+        add_help: bool,
+        color: bool,
+        description: str | None = None,
     ) -> argparse.ArgumentParser: ...
 
 
-def new_command(parsers: Commands, name: str, summary: str) -> argparse.ArgumentParser:
-    """A command of that name under the parsers, with its help option.
+def new_command(
+    parsers: Commands, name: str, summary: str, description: str | None = None
+) -> argparse.ArgumentParser:
+    """A command of that name under the parsers, with its help option and its description.
 
     The help option only marks the call: `run` writes the help through its own writer, where
     argparse's built-in one prints and exits. Color is off so the help is the same text on
-    every stream.
+    every stream. The description, when given, is the text the help of the command prints first.
     """
-    made = parsers.add_parser(name, help=summary, add_help=False, color=False)
+    made = parsers.add_parser(
+        name, help=summary, add_help=False, color=False, description=description
+    )
     made.add_argument(*HELP, action="store_true", help="show the help of this command and exit")
     return made

@@ -73,3 +73,9 @@ about = [
 supersedes = [
     "S-0304#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "What the draft of sonnet-s0304 on 2026-12-14 chose for the points S-0304 leaves open, agreed by the coordinator and kept as built until the lack is felt. The Given was reworded from order.py to src/order.py, as S-0305#1: fgraph shortfall reads modules under src/ alone, and with the module at the root it lists nothing at all, note included. The Given also gained the term line-note and the type LineNote, the case of the second invariant. A part is covered when the module of ANY part-of ancestor, nearest first to any depth, defines a type named after it; is-a is not followed; a part with a module of its own is covered by its name as today; a whole that is a folder is read whole, so a broad folder covers a type of that name anywhere below it; a module that is not valid Python is skipped and the part stays listed, with no line saying so; the line of a part still listed is unchanged and does not say where it looked. On the record of flowgraph the kind goes from 20 lines to 18: counterpart (Counterpart in src/flowgraph/tracker/port.py) and pull-request (PullRequest in src/flowgraph/development/way.py, reached through landing and development, process terms) leave. The match and the walk live in src/flowgraph/shortfall/parts.py, since about imports shortfall and never the reverse; S-0305 imports them and its drafted Task of the match and the walk shrinks to that import. Sample: the full suite green, 9857 passed. Not tried: a type defined in an __init__ file, a type that is no top-level class."
+noted = 2026-12-14 19:54:40+00:00
+mark = "open"

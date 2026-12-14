@@ -61,12 +61,13 @@ commit = "f2653e74991b2da5c32b7b55a17068f3422372e2"
 
 [[tasks]]
 id = "T-1694"
-state = "backlog"
+state = "started"
 title = "Wire --format mermaid into fgraph terms and remove the xfail mark -> the criterion of S-0296 runs green"
 description = "Changes src/flowgraph/across/term_document.py, src/flowgraph/parser/terms.py, tests/functional/test_terms_mermaid.py, tests/across/test_terms_document.py and tests/functional/test_terms_json.py. In src/flowgraph/across/term_document.py the formats of terms gain mermaid, the output of terms hands it to the diagram of the terms, and the refusal of another format names text, json and mermaid as the three formats of terms. In src/flowgraph/parser/terms.py the help line of --format names mermaid. In tests/across/test_terms_document.py and tests/functional/test_terms_json.py the one test of each that pins the wording of the refusal takes the new wording, the two tests the draft saw fail. In tests/functional/test_terms_mermaid.py the xfail mark is removed in this same commit, since the wiring is what makes the marked tests pass; nothing the test asserts is weakened. It is the last Task of S-0296: make check is run before its commit.\nOut of bounds: the command line module, which stands at 248 of 250 lines and is not changed; the module of the diagram and the docs; the tool terms of fgraph mcp, which keeps answering JSON; a fix to the output of an earlier Task is a new Task asked of the coordinator."
 check = "uv run pytest -q --runxfail tests/functional/test_terms_mermaid.py tests/across/test_terms_document.py tests/functional/test_terms_json.py && ! grep -q 'xfail' tests/functional/test_terms_mermaid.py"
 expected_output = "fgraph terms --format mermaid prints the diagram of the terms; a format that is none of text, json and mermaid is refused naming the three; the help of fgraph terms names mermaid; tests/functional/test_terms_mermaid.py holds no xfail mark and passes; the text and the JSON of fgraph terms are unchanged."
 created = 2026-12-14 08:33:37+00:00
+started = 2026-12-14 08:36:37+00:00
 
 [[knowledge]]
 kind = "finding"

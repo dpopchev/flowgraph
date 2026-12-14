@@ -18,6 +18,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-14 08:46:53+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "verified: at 7b139b32c on main (checkout head b2f118f3f, fgraph 0.57.0), by runner haiku-s0296 on 2026-12-14 in throwaway repositories of its own. Invariant 1, on a record with invoice, credit-note is-a invoice and invoice-line part-of invoice: fgraph terms --format mermaid exit 0, nothing on the error stream, printed \"flowchart TD\", then t_credit_note[\"credit-note\"], t_invoice[\"invoice\"], t_invoice_line[\"invoice-line\"], then \"t_credit_note -->|is-a| t_invoice\" and \"t_invoice_line -->|part-of| t_invoice\"; fgraph terms on the same record exit 0 printed \"project (3)\" and the three terms with their meanings, the text as before. Invariant 2, on a record with no term: exit 0, printed \"flowchart TD\" alone. Invariant 3: fgraph terms --format xml exit 2, nothing on the output, \"fgraph: error: --format 'xml' is not text, json or mermaid, the three formats of terms\". One run per invariant, none retried. No Mermaid renderer was run on the text."
+on = 2026-12-14 08:48:35+00:00
+
 [criterion]
 given = "a record with three terms, one is-a another and one part-of another"
 when = "the developer runs fgraph terms --format mermaid"

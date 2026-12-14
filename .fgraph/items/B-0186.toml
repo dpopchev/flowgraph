@@ -26,3 +26,12 @@ check = "uv run pytest -q tests/functional/test_printed_spike_line.py"
 guard = true
 expected_output = "tests/functional/test_printed_spike_line.py, three tests on the line fgraph prints for a counterpart of the kind spike, the line run in process as the arguments of fgraph add spike: for a text that lacks both lines, the --description of the printed line is the text, then a line \"falsified by:\" and a line \"budget:\", each with no text after the colon, marked pytest.mark.xfail(strict=True); that printed line is refused by fgraph add spike, exit 2, unmarked; the printed line of a text holding both lines is taken, exit 0, unmarked."
 created = 2026-12-14 22:36:06+00:00
+
+[[tasks]]
+id = "T-1785"
+state = "backlog"
+title = "Print the lines a Spike counterpart's text lacks in its add line"
+description = "Changes src/flowgraph/tracker/new_lines.py (the description of the add line of a Spike gains the lines its text lacks, read from the rule of src/flowgraph/spike/description.py, never written again), tests/functional/test_printed_spike_line.py (the xfail mark removed in this same commit) and tests/tracker/test_new_lines.py (new cases, written first and seen failing: a text lacking both lines, one lacking budget: alone, one holding both, and the line of a Story unchanged). Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test or a refused import this Task does not name is a block waiting on coordinator, with what it printed. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: src/flowgraph/spike/description.py, src/flowgraph/tracker/said.py, src/flowgraph/command/tracker_pull.py, the docs, and every other test file."
+check = "uv run pytest -q --runxfail tests/functional/test_printed_spike_line.py"
+expected_output = "The add line fgraph tracker drift and fgraph tracker pull print for a counterpart of the kind spike holds, in its --description, the text of the counterpart then each of the lines \"falsified by:\" and \"budget:\" the text lacks, with no text after the colon and no TODO, so fgraph add spike refuses the line as printed with the line that says how to write them, and takes it once they are filled in; a text holding both lines is printed as today; the lines of the other kinds are unchanged. tests/functional/test_printed_spike_line.py holds no xfail mark and passes."
+created = 2026-12-14 22:36:07+00:00

@@ -31,13 +31,15 @@ commit = "f99a9743279356a37a8b614f2ecb1bff97622eb1"
 
 [[tasks]]
 id = "T-1725"
-state = "started"
+state = "completed"
 title = "Add the rule of the bare names of a brief -> src/flowgraph/parser/bare_name.py gives each bare name after a group the path it means"
 description = "Changes src/flowgraph/parser/bare_name.py (new) and tests/parser/test_bare_name.py (new). A bare name is a word with a known extension (py md toml json txt sh yml yaml ini cfg lock csv html ts js rs) and no slash that follows a path with a slash after a comma, \"and\" or \"or\"; the texts are cut at \"Out of bounds:\" and read as src/flowgraph/work_item/paths.py reads a brief; a name whose full path is written elsewhere in the texts, or that is a file at the root of the repository, is not bare. The path it means is the name in the folder of the group's first path. The cases: a comma, and, or, the full path named elsewhere, a name after Out of bounds, a root file, a dotted name that is no file, a repeated name. Nothing calls the module until the last Task of this item. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
 check = "uv run pytest -q tests/parser/test_bare_name.py"
 expected_output = "src/flowgraph/parser/bare_name.py with bare_names(texts, root), the pairs of each bare name and the path it means, and bare_warning, the line of each; tests/parser/test_bare_name.py with its cases, passing."
 created = 2026-12-14 16:16:33+00:00
 started = 2026-12-14 16:18:30+00:00
+completed = 2026-12-14 16:20:41+00:00
+commit = "8fbb9f01b9a6a7f1e71cb934f09904c922e4ac71"
 
 [[tasks]]
 id = "T-1726"

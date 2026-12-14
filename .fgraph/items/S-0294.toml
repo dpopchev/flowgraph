@@ -72,12 +72,13 @@ commit = "0225f6d2e0f685708233ca2256dc08093bce7554"
 
 [[tasks]]
 id = "T-1681"
-state = "backlog"
+state = "started"
 title = "Name a module that is not valid Python on the error stream -> fgraph about of its term exits 0 with a warning line and the rest of the model"
 description = "Changes src/flowgraph/about/said.py (new), src/flowgraph/about/__init__.py, src/flowgraph/parser/views.py and tests/about/test_model_unread.py (new). src/flowgraph/about/said.py holds about_said, which builds what the command says for one id: the text or the JSON that about_item gives today as its output, and one warning line per path of the unread list of the links of a term. src/flowgraph/about/__init__.py exports it. In src/flowgraph/parser/views.py the branch of about for a single id returns it, so the warning reaches the error stream; about_item keeps its signature and its callers. With --format json the output stays the JSON alone and the warning goes on the error stream. Tests, each seen failing first: one broken module gives one line with its path and the term, two give two lines, none gives no line, exit 0 each time, the JSON on the output unchanged by the warning.\nOut of bounds: the tool about answers the JSON alone and carries no warning, kept as the open Finding of S-0294; fgraph about of several ids is not changed."
 check = "uv run pytest -q tests/about/test_model_unread.py"
 expected_output = "fgraph about TERM, where a module named after the term is not valid Python, exits 0, prints the types of the other modules, and writes one line per such path on the error stream: \"fgraph: warning: PATH is not valid Python: left out of the model of TERM\"."
 created = 2026-12-14 07:20:34+00:00
+started = 2026-12-14 07:33:30+00:00
 
 [[tasks]]
 id = "T-1682"

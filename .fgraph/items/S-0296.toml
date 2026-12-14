@@ -1,5 +1,5 @@
 id = "S-0296"
-state = "started"
+state = "completed"
 title = "A developer reads the vocabulary as a Mermaid diagram from fgraph terms"
 description = "A developer who wants to see the shape of the vocabulary reads today a list of terms with their relations as text or JSON, and no picture. The diagram is of the terms and their two relations alone, the names given with the command narrowing it as they narrow the list; it is text a Mermaid renderer draws, checked by its lines and not by a renderer. Left out: a diagram of the whole graph of the record, whose edges number over a thousand; the tool terms of fgraph mcp, which answers JSON; the meaning of a term in a node."
 parent = "F-0053"
@@ -11,7 +11,9 @@ about = [
 complexity = "low"
 created = 2026-12-14 07:57:30+00:00
 started = 2026-12-14 08:33:48+00:00
+completed = 2026-12-14 08:46:51+00:00
 agent = "haiku-s0296"
+commit = "7b139b32c"
 
 [criterion]
 given = "a record with three terms, one is-a another and one part-of another"

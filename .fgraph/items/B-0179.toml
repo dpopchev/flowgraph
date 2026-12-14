@@ -1,5 +1,5 @@
 id = "B-0179"
-state = "backlog"
+state = "started"
 title = "Cut what a landing prints and does after its merge that fgraph land --help does not say from every line to none"
 description = "Filed as written from an inbox note of the session of the instructions of the developer, of 2026-12-14 (align fgraph), second of its five lines of what is broken today. The note names the code of the command land as where the three steps are read today (its lines 111 and 186 to 198 on fgraph 0.57.0), not run by this session. Constraint of the note: the help describes what fgraph does today, and no behavior changes with it."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-14 09:07:08+00:00
+started = 2026-12-14 09:45:28+00:00
+agent = "haiku-b0179"
 
 [criterion]
 observed = "Exit 0. The help says nothing of what a landing prints or does after the merge."

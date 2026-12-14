@@ -15,3 +15,13 @@ criteria = [
     "A developer lists the knowledge lines of one side alone with fgraph knowledge.",
     "A developer reads the side of each term and each line from fgraph graph, so an edge that crosses from one side to the other can be told.",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The side of a term stops being its name alone: a developer puts a term of their own on the side of the process, the 22 names of the process stay on theirs, and the reads of the record carry the side (fgraph terms as JSON, fgraph knowledge, fgraph graph). Why: the developer asked on 2026-12-14 that fgraph separate the project itself from its building process, and the review of that day on main at b0aa36fc1 found the split to be a list of 22 names used by fgraph terms, fgraph context and fgraph shortfall alone, with words of a process that are none of the 22 listed under project. What says the side of a knowledge line is not decided here: Q-0022 decides it before S-0309 and S-0310 are built, since two lines about the same term can be a rule of the domain and a note on a plan. Not taken: the side kept derived from the name with filters alone; a specification of a term beyond its glossary entry, which Q-0019#2 rules; fgraph context and fgraph brief grouped by side. S-0193#2 is superseded when S-0308 lands. Tree of F-0054 (S-0307, S-0308, Q-0022, S-0309, S-0310) and the term side, part of term, agreed by the developer on 2026-12-14 (split, then agree)."
+noted = 2026-12-14 11:35:28+00:00
+about = [
+    "side",
+    "term",
+    "knowledge-line",
+]

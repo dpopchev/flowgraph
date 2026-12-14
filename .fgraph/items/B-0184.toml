@@ -32,3 +32,12 @@ description = "Changes src/flowgraph/shortfall/document.py (the kind package-no-
 check = "uv run pytest -q --runxfail tests/functional/test_shortfall_process_packages.py"
 expected_output = "fgraph shortfall lists under package-no-term no package named after a term of the record, of the project or of the process, one of the 22 names and a term put there alike, matched by the rule the kind uses today for a term of the project; term-nothing-is-about and term-no-module are unchanged; tests/functional/test_shortfall_process_packages.py holds no xfail mark and passes."
 created = 2026-12-14 21:53:06+00:00
+
+[[tasks]]
+id = "T-1778"
+state = "backlog"
+title = "Write the terms of both sides into the reference of package-no-term"
+description = "Changes docs/reference.md alone, near its lines 62-63. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q -F \"named after no term of the project or of the process\" -- docs/reference.md"
+expected_output = "docs/reference.md, where it describes the kind package-no-term, says it lists each package \"named after no term of the project or of the process\"."
+created = 2026-12-14 21:53:06+00:00

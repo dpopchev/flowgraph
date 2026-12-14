@@ -25,6 +25,16 @@ guard = true
 expected_output = "tests/functional/test_add_task_title_help.py, the steps of B-0187 run in process, two tests each marked pytest.mark.xfail(strict=True): fgraph add task --help exits 0 and its help of the title holds \"an action verb and its work object, with no arrow or target state\"; it exits 0 and its help of --output holds \"the result of the Task, written once here\". Each reads the help with its line breaks folded, so a wrapped line still matches."
 created = 2026-12-14 22:51:41+00:00
 
+[[tasks]]
+id = "T-1789"
+state = "backlog"
+title = "Raise the ceiling of the listed tools by the measured forty-three characters"
+description = "Changes tests/mcp/tools/test_listed_size.py alone, as the standing line B-0154#2 rules: the ceiling is raised by the measured size, 19663 to 19706, in a Task that changes only that file. The forty-three characters are those of the description of the argument title of the tool add_task, \"an action verb and its work object, with no arrow or target state\", in place of the one every add tool shares, measured by the draft of haiku-b0187 on main at 4ff0efd4d.\nOut of bounds: every tool description, every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/mcp/tools/test_listed_size.py"
+guard = true
+expected_output = "CEILING of tests/mcp/tools/test_listed_size.py is 19706, with a comment line that says \"19706 with the title of the tool add_task named by its rule, B-0187\"; the test passes."
+created = 2026-12-14 22:51:43+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Also stating the old form, from the note of the session of ~/.claude of 2026-12-14 (its S-0069) and the schema of the tool: the tool add_task of fgraph mcp describes its title as \"what is true once done\", the words every add tool uses, while S-0301#3 makes the title of a Task an action verb and its work object. Not in the steps of B-0187, which run the command line alone: its drafter says whether the tool description joins this Bug (the ceiling of tests/mcp/tools/test_listed_size.py then moves by the size measured, B-0154#2) or is filed on its own."

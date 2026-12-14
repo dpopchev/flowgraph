@@ -10,7 +10,7 @@ complexity = "medium"
 created = 2026-12-14 11:32:23+00:00
 
 [criterion]
-given = "a record with the term order, the terms order-line and order-tag each related part-of order, and the term note related to no term, and a module order.py defining the types Order and OrderLine and no module named after note"
+given = "a record with the term order, the terms order-line and order-tag each related part-of order, the term line-note related part-of order-line, and the term note related to no term, and a module src/order.py defining the types Order, OrderLine and LineNote and no module named after note"
 when = "the developer runs fgraph shortfall"
 invariants = [
     "no term-no-module line is printed for order nor for order-line",

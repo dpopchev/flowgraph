@@ -23,3 +23,16 @@ kind = "finding"
 text = "Two choices the inbox note of 2026-12-14 leaves open, for the developer when S-0303 is ordered. (1) How fgraph knows the gate passed on that tree: it runs the gate itself at the commit of the last Task; or it reads a marker the gate leaves (the ~/.claude hook keeps a sha256 of git diff HEAD and git status --porcelain at the path git rev-parse --git-path check-passed prints). (2) Whether fgraph land then skips its own run of the gate when the last commit was gated. Not decided by the sender."
 noted = 2026-12-14 11:32:34+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph commit of the last open Task of a work item runs the gate of development.gate itself, in the worktree as it stands, and refuses the commit while it exits non-zero; fgraph land keeps its own run of the gate. Why: the command fgraph already runs at a landing serves any gate and every client, with no file format of a Makefile copied into fgraph; the run at the landing is the only check of the merged tree, since main has usually moved since the last commit. The Given and the first two invariants of S-0303 were reworded for it before its first Task: the line names the gate and the status it exited with, where it said \"the gate to run first\". Measured by the draft of sonnet-s0303 on 2026-12-14: 3 source files, 6 errors in tests/functional/test_land_conflict_named.py fixed by one line, the suite else green (9806 passed). Not taken: reading the check-passed marker make check leaves (a gate other than make check would refuse every last commit, and the digest would live in three places); skipping the gate at the landing (3 to 4 minutes saved per landing). Open and not tried: whether a tool commit that runs 3 to 4 minutes times out in a lane, and the commit hook of ~/.claude, which makes the gate run twice at that commit until it is retired. Decided by the developer on 2026-12-14 (the recommended resolution, run)."
+noted = 2026-12-14 19:21:49+00:00
+about = [
+    "gate",
+    "task",
+    "landing",
+]
+supersedes = [
+    "S-0303#1",
+]

@@ -147,7 +147,10 @@ tests/item/b.py` (S-0300). An add of a Task whose title opens with `Handle`, `Up
 writes one line on stderr naming that verb and asking for the verb of the change in its place: `fgraph: warning: T-0001: the title opens with Update, which names no change: write the verb of the change in its place, as Add or Change` (S-0301). An add of a term of the process (`fgraph add term gate`, a name of the process)
 is taken and writes one line on stderr, naming it and saying what it cannot be
 (`fgraph: warning: gate is a term of the process: it cannot be removed, renamed or amended, so
-the meaning given with --means stays`, B-0136). A term of the project is never warned.
+the meaning given with --means stays`, B-0136). A term of the project is never warned. An add of
+a guard Task of a Spike whose title, output or description holds a word that `fgraph complete`
+reads as a path, with the development on, writes one line on stderr, exit 0, naming the words:
+`fgraph: warning: T-0001 is a guard Task of a Spike whose brief reads as paths: wi/; fgraph complete asks its commit to change one of them: write the brief without them` (B-0183).
 
 An item and a line of knowledge name the terms they are about, with `--about`
 once per term. `fgraph note`, `fgraph add` of a work item or a Feature and
@@ -631,7 +634,7 @@ fgraph complete T-0001 --commit 3e9ae5c
 
 A `fgraph complete` at a sha whose brief names a file is refused, exit 2, when the commit
 changes none of the files its brief names: a sha of an older commit or of the record alone, as
-`T-0001 cannot complete: the commit SHA changes none of the files its brief names` (B-0135); a
+`T-0001 cannot complete: the commit SHA changes none of the files its brief names; its brief reads as paths: WORDS` (B-0135, B-0183), WORDS being each word read as a path, sorted and joined by `, `; a
 brief that names no file is not judged.
 
 A commit made in the worktree of a work item also reads the checkout of main: each file changed
@@ -4893,9 +4896,12 @@ description with `--description`, a blank one clearing it. A part without its
 option stays, and so do its id and its place among the Tasks. The Task of a
 work item in Backlog, started or blocked is taken; a Task that is started or
 blocked, of a started or blocked work item, takes `--description` with
-`--deviation`, the deviation kept on the work item that holds it (B-0052);
-given its title, its output or its check it is refused, since
-its title, its output and its check are amended in Backlog alone. A completed
+`--deviation`, the deviation kept on the work item that holds it (B-0052), and a
+started one takes `--output` with `--deviation` the same way (B-0183);
+a started Task given its title or its check is refused, since
+its title and its check are amended in Backlog alone, and a blocked one given its
+title, its output or its check, since its title, its output and its check are
+amended in Backlog alone. A completed
 Task is refused naming its state, and so is a part of a work item given to a
 Task. `--check` is refused with the development off, as `fgraph add task`
 refuses it:
@@ -4907,8 +4913,11 @@ fgraph amend T-0001 --output "fgraph status lists both kinds under Backlog"
 fgraph amend T-0001 --description "name one more file" --deviation "the description names one more file"
 # amended T-0001 of S-0001
 
+fgraph amend T-0001 --output "the output without the directory word" --deviation "the output drops the word"
+# amended T-0001 of S-0001
+
 fgraph amend T-0001 --title "List both kinds"
-# fgraph: error: T-0001 is started: its title, its output and its check are amended in Backlog alone
+# fgraph: error: T-0001 is started: its title and its check are amended in Backlog alone
 ```
 
 A work item filed by mistake or superseded is removed from the Backlog with

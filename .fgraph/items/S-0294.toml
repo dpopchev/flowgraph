@@ -84,12 +84,13 @@ commit = "bc3a7cf1f9e6c6692d8def5de2fbdb461b183f4f"
 
 [[tasks]]
 id = "T-1682"
-state = "backlog"
+state = "started"
 title = "Write the model of a term in the docs -> docs/reference.md, docs/domain-model.md and README.md show it"
 description = "Changes docs/reference.md, docs/domain-model.md and README.md. In docs/reference.md, after the paragraph on the files of a term under fgraph about: the text and the JSON of the model, an example whose heading is model (2), the rule that matches a term to a module or package as shipped, what a type, a base and a field are (a top-level class, its positional bases, its annotated names), and the warning line for a module that is not valid Python. In docs/domain-model.md, in the contract of about of a term: the model is derived and nothing is stored (the decision of Q-0019), it reads Python types alone, the relation of two words shows as a field, and what is left out: the members of an Enum, a field set in a method, a type defined only in the init module of a package, a type whose name matches a term while its module is named after another. In README.md, where fgraph about is described: one sentence that a term lists the types of its module with their bases and fields. Plain ASCII, the lines wrapped as the lines around them.\nOut of bounds: no file under src or tests."
 check = "grep -q 'model (2)' docs/reference.md && grep -q 'bases and fields' docs/domain-model.md && grep -q 'bases and fields' README.md"
 expected_output = "docs/reference.md shows the section model (2) of fgraph about of a term with an example in text and JSON; docs/domain-model.md and README.md say a term lists the types of its module with their bases and fields."
 created = 2026-12-14 07:20:42+00:00
+started = 2026-12-14 07:35:23+00:00
 
 [[tasks]]
 id = "T-1683"

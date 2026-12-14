@@ -35,12 +35,13 @@ commit = "86f7ef12c81329c5690bfd1b2b8c40c37ee10935"
 
 [[tasks]]
 id = "T-1739"
-state = "backlog"
+state = "started"
 title = "Run the gate at the commit of the last open Task"
 description = "Changes src/flowgraph/development/commit_gate.py (new: the check that returns unless the development is enabled and a gate is set, unless the Task is started and every other Task of its work item is completed or removed, and unless the work item is not blocked; else it runs the gate through the injected gate runner in the worktree of the work item and raises the refusal on a non-zero status), src/flowgraph/parser/checks.py (check_command takes the gate runner and calls the new check right after the run of the Task's own check, so a red check is said before the gate is waited for), src/flowgraph/parser/command.py (passes the gate runner to check_command), tests/functional/test_land_conflict_named.py (its fixture gives a gate runner that returns 0: its last Task is committed under a gate) and tests/functional/test_commit_last_task_gate.py (the xfail mark removed in this same commit). fgraph land keeps its own run of the gate, unchanged (S-0303#2). Write a unit test only where the functional test does not reach a branch, in tests/development/test_commit_gate.py (new). Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: src/flowgraph/cli.py, src/flowgraph/command/land.py, src/flowgraph/mcp/moves.py and every tool description, src/flowgraph/parser/commit.py, tests/mcp/tools/test_listed_size.py, the docs."
 check = "uv run pytest -q --runxfail tests/functional/test_commit_last_task_gate.py"
 expected_output = "fgraph commit of the one Task still open of its work item, and the tool commit, run the gate of development.gate in the worktree of the work item after the Task's own check, and while it exits non-zero refuse with exit 2 and 'T-nnnn cannot commit: it is the last open Task of S-nnnn and its gate development.gate = \"COMMAND\" exited with status N -- nothing is committed', no commit made; with another Task open, no gate, or the development off, no gate is run; tests/functional/test_commit_last_task_gate.py holds no xfail mark and passes."
 created = 2026-12-14 19:21:55+00:00
+started = 2026-12-14 19:24:38+00:00
 
 [[tasks]]
 id = "T-1740"

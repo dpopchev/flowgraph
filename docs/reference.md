@@ -60,7 +60,7 @@ a path is gone when no file or folder of that name is there, a trailing `/` igno
 governs, the docs being `README.md` and every `docs/**/*.md`, by its path and its first heading,
 with no bucket (S-0267). The sixth kind, `term-no-module`, lists each project term that no module
 is named after, by name with its meaning and no bucket, and the seventh, `package-no-term`, each
-package named after no project term, by name; the modules are read from the disk under `src/`
+package named after no term of the project or of the process, by name; the modules are read from the disk under `src/`
 (each folder directly under a folder of `src/` is a package; every file stem and folder name at
 any depth, but those starting with `_` or `.`, is a name), and a term and a name match when they
 are equal after lowercase, a hyphen read as an underscore and one trailing `s` dropped; a record

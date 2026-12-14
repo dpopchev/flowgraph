@@ -1,0 +1,19 @@
+id = "S-0304"
+state = "backlog"
+title = "fgraph shortfall lists no part-of term as term-no-module when a module is named after its whole"
+description = "Filed as written from the inbox note of the session of ~/.claude of 2026-12-14: the developer decided there (S-0068#3 of ~/.claude) one module per aggregate, named after the term of its aggregate, the type of a value-object term part-of it kept in that module; fgraph shortfall then lists each such part-of term as term-no-module although its type is where the rule puts it. Constraints: the match of a term to a module stays Q-0010#3; nothing is stored on a term (F-0050#2), coverage is read from the part-of relation the record holds."
+about = [
+    "term",
+    "model",
+]
+complexity = "medium"
+created = 2026-12-14 11:32:23+00:00
+
+[criterion]
+given = "a record with the term order, the term order-line related part-of order, and the term note related to no term, and a module order.py defining the types Order and OrderLine and no module named after note"
+when = "the developer runs fgraph shortfall"
+invariants = [
+    "no term-no-module line is printed for order nor for order-line",
+    "a part-of term whose whole is covered further up its part-of chain is not listed as term-no-module either",
+    "note, with no part-of relation and no module of its own, stays listed as term-no-module",
+]

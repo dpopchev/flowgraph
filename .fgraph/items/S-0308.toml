@@ -75,12 +75,13 @@ commit = "def629fe78ee67285e638e766b31cf7835bbc257"
 
 [[tasks]]
 id = "T-1770"
-state = "backlog"
+state = "started"
 title = "Add the move of a term to a side in the store of a record"
 description = "Changes src/flowgraph/across/term_amend.py (the move, and the amend of a term taking a side; the refusal of an amend of one of the 22 names stays by the name alone, so a term of the developer's own on the side of the process is still amended, renamed and removed), src/flowgraph/across/term_rename.py (the renamed term takes the side of the old one: without it a term put on the process goes back to the project at its rename) and tests/across/test_term_side_put.py (new). The cases are written first and seen failing. src/flowgraph/across/term_remove.py is not changed. Nothing calls the move until the next Task. Lines at most 100 characters; a module at most 250 lines.\nOut of bounds: every file under src/flowgraph/parser, src/flowgraph/mcp, src/flowgraph/development and src/flowgraph/term, the docs, and every other test file."
 check = "uv run pytest -q tests/across/test_term_side_put.py"
 expected_output = "A function of src/flowgraph/across/term_amend.py puts a term of the record on a side and saves it; it refuses one of the 22 names of the process, either side, with \"NAME cannot be put on a side: it is a term of the process\", and a term already on the side given with \"NAME is of the process already\" or \"NAME is of the project already\"; a renamed term keeps its side. tests/across/test_term_side_put.py holds its cases, passing."
 created = 2026-12-14 21:29:31+00:00
+started = 2026-12-14 21:33:48+00:00
 
 [[tasks]]
 id = "T-1771"

@@ -33,12 +33,13 @@ commit = "042aabf916f91088fab434a49dcd975ebf561be8"
 
 [[tasks]]
 id = "T-1743"
-state = "backlog"
+state = "started"
 title = "Print the words fgraph complete reads as paths in its refusal"
 description = "Changes src/flowgraph/development/named_sha.py (the message of check_sha_names_task gains the words), tests/development/named_sha/test_named_sha.py (its test of the message expects the new line, and one new test of the words, written first), tests/functional/test_complete_names_sha.py (its expected line gains the words) and tests/functional/test_complete_guard_brief_words.py (the xfail mark of the one test removed in this same commit). No outcome changes: what is refused today is refused, what completes completes. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_complete_guard_brief_words.py -k refused_naming"
 expected_output = "The refusal of fgraph complete at a commit that changes none of the files a brief names ends with \"; its brief reads as paths: \" and the words read as paths, sorted, joined by \", \"; the test selected by -k refused_naming in tests/functional/test_complete_guard_brief_words.py holds no xfail mark and passes."
 created = 2026-12-14 19:49:48+00:00
+started = 2026-12-14 19:53:23+00:00
 
 [[tasks]]
 id = "T-1744"

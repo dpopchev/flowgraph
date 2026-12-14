@@ -69,12 +69,13 @@ commit = "fde8de194dcd541f52718d062c1aefa172c7b803"
 
 [[tasks]]
 id = "T-1746"
-state = "backlog"
+state = "started"
 title = "Write the words of the refusal and the amend of an output into the domain model"
 description = "Changes docs/domain-model.md alone, near its lines 1170-1176 and wherever it states that the output of a started Task is amended in Backlog alone. Plain ASCII, wrapped as the lines around it, the searched words kept on one line.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q \"reads as paths: \" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md says, in its paragraph on the files a commit must change at fgraph complete, that the refusal names the words read as paths, with the words \"reads as paths: \"; that the add of a guard Task of a Spike warns of such a word; and, where it says what of a started Task is amended, that its expected output is amended with a deviation while its title and its check are amended in Backlog alone."
 created = 2026-12-14 19:50:03+00:00
+started = 2026-12-14 20:10:43+00:00
 
 [[tasks]]
 id = "T-1747"

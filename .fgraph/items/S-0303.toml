@@ -1,0 +1,19 @@
+id = "S-0303"
+state = "backlog"
+title = "fgraph commit refuses the last open Task of a work item until the gate has passed on its tree"
+description = "Filed as written from the inbox note of the session of ~/.claude of 2026-12-14 (its Bug B-0173): the rule that make check runs once per work item on its last Task, before that Task's commit (B-0166#3 of ~/.claude), did not hold when only written in the lane's instructions (5 of 8 lanes, and one more on 2026-12-14, ran it after the last commit). ~/.claude now enforces it by a hook on the tool commit and a marker make check leaves in the git dir; fgraph commit typed in Bash and other clients are not covered. Constraint: the gate is the one development.gate names, run on the worktree as it is at the commit."
+about = [
+    "gate",
+    "task",
+]
+complexity = "medium"
+created = 2026-12-14 11:32:19+00:00
+
+[criterion]
+given = "a started work item with one open Task, its check green, the gate of development.gate not yet passed on the tree of its worktree"
+when = "the developer runs fgraph commit T-nnnn --message TEXT in that worktree, or the tool commit of fgraph mcp"
+invariants = [
+    "the commit is refused, exit 2, with one line naming the gate of development.gate to run first, and nothing is committed",
+    "after the gate passes on the same tree, the same command commits the Task as today",
+    "a Task that is not the last open Task of its work item commits as today, with no gate asked",
+]

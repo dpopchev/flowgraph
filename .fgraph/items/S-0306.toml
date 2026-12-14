@@ -47,3 +47,12 @@ description = "Changes docs/reference.md alone, in its paragraph on fgraph amend
 check = "git grep -q \"amend refuses a Spike's description without\" -- docs/reference.md"
 expected_output = "docs/reference.md, where it says that fgraph amend --description \"\" clears a description, says that \"amend refuses a Spike's description without\" its falsified by: and budget: lines, a blank one included, exit 2, nothing written, with the line fgraph add spike gives."
 created = 2026-12-14 20:51:03+00:00
+
+[[tasks]]
+id = "T-1760"
+state = "backlog"
+title = "Write the amend refusal of a Spike's description into the domain model"
+description = "Changes docs/domain-model.md alone, near its line 692. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q \"a Spike's description is refused unless\" -- docs/domain-model.md"
+expected_output = "docs/domain-model.md, where it says that the description of a work item is optional free text that a blank one clears, says that \"a Spike's description is refused unless\" it holds both lines, at the add and at an amend; its rule for the description of a Task is unchanged."
+created = 2026-12-14 20:51:04+00:00

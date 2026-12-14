@@ -39,3 +39,17 @@ kind = "finding"
 text = "Left open by B-0183#2, for the developer before the first Task of B-0183: under the fix decided, a started guard Task whose brief holds such a word is still refused at fgraph complete, now with a line naming the word, and the way out is still to remove the Task and add a copy; so the title of B-0183, the locked-out Tasks cut \"from every one to none\", holds only for a Task whose warning at the add was heeded. Two ways to close it: fgraph amend of a started Task takes its expected output with a deviation, as it takes its description (the question B-0183#1 left open), so a locked-out Task is amended and completed; or the title is reworded to what the fix gives. The coordinator did not name this when recommending the fix; the comparison of haiku-b0183 gives the cost of the amend."
 noted = 2026-12-14 19:41:07+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "B-0183 is fixed by three changes: the refusal of fgraph complete names each word it read as a path; fgraph add task warns, exit 0, when a guard Task of a Spike holds such a word in its brief; and fgraph amend of a started Task takes its expected output with a deviation, as it takes its description, so a locked-out Task is amended and completed. Why: the draft of haiku-b0183 on 2026-12-14 found that a warning on every guard Task with a path word would fire on 63 of the 75 guard Tasks of the record of flowgraph, each naming the test file its commit does change, and would reverse the test that a guard naming only test files does not warn; the lock-out comes from a commit of the record alone, the commit of the Task of a Spike, where 2 of 14 hold a path word and stay exposed after S-0311. The amend costs 4 lines of src/flowgraph/task/amend.py and 2 tests, and in the sample one amend then fgraph complete exited 0; with it the title of B-0183 holds. Not taken: the warning on every guard Task (B-0183#2 as first worded); a one-segment directory word not read as a path; a guard Task exempt at a commit of the record alone, which completed a guard naming src/a.py at a commit that lacks it; rewording the title. The title and the check of a started Task stay amended in Backlog alone. Decided by the developer on 2026-12-14 (spike and amend)."
+noted = 2026-12-14 19:48:00+00:00
+about = [
+    "guard",
+    "task",
+    "spike",
+]
+supersedes = [
+    "B-0183#2",
+    "B-0183#3",
+]

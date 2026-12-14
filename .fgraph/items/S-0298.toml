@@ -18,3 +18,12 @@ invariants = [
     "the class that is no Enum lists its annotated fields as today and no member, its key members empty",
     "an Enum with no member is listed with none, exit 0",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The members of an Enum are a key of their own on each type of the model of a term, members, a list of name and value, empty for a class that is no Enum; the text prints each as \"NAME = VALUE\" under its type, before its fields, and the name alone when the value is no literal. Why: a member's value is not a type, so as a field with the value for annotation it would read as a field typed by the value; and a member stays with its Enum. Its cost: every type of the JSON of S-0294 gains \"members\": [], and two tests that pin that JSON gain the key. The Given was amended to hold an Enum with no member, since its third invariant could not be seen under a Given with one Enum of two members. Not taken: members as fields, a list per module. Decided by the developer on 2026-12-14 (go), from the draft of haiku-s0298."
+noted = 2026-12-14 10:50:34+00:00
+about = [
+    "model",
+    "term",
+]

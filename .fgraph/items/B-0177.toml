@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "Q-0020"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0177 on 2026-12-14 on main after fe88fa347 (fgraph 0.58.0), the steps as written from an empty run directory. fgraph seed rec --landed 0: exit 0, printed \"git init --initial-branch main\", \"fgraph init\", \"fgraph config set development.enabled true\" and the path of rec. fgraph -d rec status: exit 2, printed \"usage: fgraph [-h] [-d PATH] [--version] COMMAND ...\" and \"fgraph: error: --dir rec holds no record: no config.toml and no items in it; its record is rec/.fgraph\". The md5 listing of the files under rec outside .git, before and after the second command, identical: one file, rec/.fgraph/config.toml 165cb0699459b7deb46f3ad89cc8d7d1."
+on = 2026-12-14 11:22:54+00:00
+
 [criterion]
 observed = "The first command exits 0 and prints \"git init --initial-branch main\", \"fgraph init\", \"fgraph config set development.enabled true\" and the path of the folder it built. The second exits 2 and prints \"usage: fgraph [-h] [-d PATH] [--version] COMMAND ...\" and \"fgraph: error: --dir /tmp/claude-1000/s/350004844150/scratchpad/close-probe/rec holds no record: no config.toml and no items in it\"; no file is changed."
 expected = "The first command exits 0 and prints the same four lines. The second exits 2 and prints \"usage: fgraph [-h] [-d PATH] [--version] COMMAND ...\" and \"fgraph: error: --dir rec holds no record: no config.toml and no items in it; its record is rec/.fgraph\", the folder written as it was given; no file is changed."

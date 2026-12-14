@@ -95,3 +95,15 @@ about = [
 kind = "deviation"
 text = "Deviations of lane haiku-s0296 from the drafted descriptions, read by the coordinator at its hand-back of 2026-12-14 and kept as built: (T-1691) the strict xfail mark is on each of the four tests and not on the module; (T-1692) the module of the diagram holds one small private helper for the sort key; (T-1694) the help line of --format listed its formats by name and not from the enum, so the parser module was edited to name mermaid, as its Task says. Corrected by the coordinator: the hand-back said the diagram of the whole vocabulary of flowgraph holds 96 nodes; counted in the worktree of S-0296 before the landing, it holds 60 node lines with 60 distinct ids and 52 edge lines. One run of make check by the lane sent its output to a stray file under the system temporary folder by mistake; the lane removed the file and ran the gate again, 9715 passed."
 noted = 2026-12-14 08:47:31+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The diagram of fgraph terms --format mermaid renders, and the assumptions of S-0296#1 are kept as built and are no longer open. Run by runner haiku-s0296 on 2026-12-14 on main after 7b139b32c with the Mermaid renderer installed on this machine (mmdc): the diagram of the three terms of the criterion, mmdc exit 0, an SVG of 198387 bytes with 3 node elements for 3 node lines; the diagram of the whole vocabulary of flowgraph, mmdc exit 0, an SVG of 285003 bytes with 60 node elements for 60 node lines and 52 edge lines; no parse error, the browser of the renderer launched at the first try. It closes what the verify of S-0296 left unsaid, the second criterion of F-0053 asking a diagram that renders. Kept by the developer at the close of F-0053 (go): a node id is t_ and the name with each - as _; the lines are sorted; with names given an edge to a term not drawn is left out; the terms of the process are drawn in no group; the refusal of another format names three formats."
+noted = 2026-12-14 09:04:28+00:00
+about = [
+    "term",
+    "graph",
+]
+supersedes = [
+    "S-0296#1",
+]

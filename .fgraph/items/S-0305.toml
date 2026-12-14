@@ -13,3 +13,12 @@ created = 2026-12-14 11:32:25+00:00
 given = "a record with the term order and the term order-line related part-of order, and a module src/order.py defining the types Order and OrderLine"
 when = "the developer runs fgraph about order-line"
 then = "its model lists the type OrderLine with its path src/order.py, read from the module of its whole, exit 0"
+
+[[knowledge]]
+kind = "decision"
+text = "The model of a part-of term is read from the module of its whole where fgraph about reads every model today, under src/ of the repository, and the path it prints is the one from the repository root, src/order.py; the Given and the Then of S-0305 were reworded from order.py to src/order.py in Backlog. Why: the draft of sonnet-s0305 on 2026-12-14 found that a module at the root of the repository is not read by fgraph about (read_model of src/flowgraph/about/modelled.py looks under src/ alone), so the criterion as written could not hold without widening where every model is read. Not taken: reading modules at the root of the repository. Decided by the developer on 2026-12-14 (go with the recommendations)."
+noted = 2026-12-14 19:40:27+00:00
+about = [
+    "term",
+    "model",
+]

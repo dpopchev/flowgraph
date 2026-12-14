@@ -19,6 +19,9 @@ def terms_command(commands: Commands) -> argparse.ArgumentParser:
         "--format",
         default=TermsFormat.TEXT,
         metavar="FORMAT",
-        help=f"the format it prints: {TermsFormat.TEXT}, the default, or {TermsFormat.JSON}",
+        help=(
+            f"the format it prints: {TermsFormat.TEXT}, the default, {TermsFormat.JSON} "
+            f"or {TermsFormat.MERMAID}"
+        ),
     )
     return terms

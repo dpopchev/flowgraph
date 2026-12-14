@@ -1,8 +1,7 @@
 """The criterion of S-0296: fgraph terms --format mermaid reads the vocabulary as a Mermaid diagram.
 
 Run end to end as a process on a record in a temporary directory: the terms invoice, credit-note
-and invoice-line, credit-note is-a invoice and invoice-line part-of invoice. The strict mark holds
-every test until the format is wired by T-1694; each test asserts what the format must give.
+and invoice-line, credit-note is-a invoice and invoice-line part-of invoice.
 """
 
 from pathlib import Path
@@ -12,8 +11,6 @@ import pytest
 from tests.functional.command import fgraph
 
 pytestmark = pytest.mark.functional
-
-MARK = pytest.mark.xfail(strict=True, reason="fgraph terms takes no --format mermaid until T-1694")
 
 SCRIPT = (
     ("add", "term", "invoice", "--means", "a bill issued to a customer for goods or services"),
@@ -48,7 +45,6 @@ def empty(tmp_path: Path) -> Path:
     return tmp_path
 
 
-@MARK
 def test_the_command_prints_the_diagram_of_the_three_terms_and_their_relations(
     record: Path,
 ) -> None:
@@ -56,7 +52,6 @@ def test_the_command_prints_the_diagram_of_the_three_terms_and_their_relations(
     assert (outcome.status, outcome.out) == (0, DIAGRAM)
 
 
-@MARK
 def test_the_names_given_narrow_the_diagram_to_their_node_and_no_edge_to_an_undrawn_term(
     record: Path,
 ) -> None:
@@ -64,7 +59,6 @@ def test_the_names_given_narrow_the_diagram_to_their_node_and_no_edge_to_an_undr
     assert (outcome.status, outcome.out) == (0, ONE_TERM)
 
 
-@MARK
 def test_a_record_with_no_term_prints_the_first_line_alone_and_exits_with_zero(
     empty: Path,
 ) -> None:
@@ -72,7 +66,6 @@ def test_a_record_with_no_term_prints_the_first_line_alone_and_exits_with_zero(
     assert (outcome.status, outcome.out) == (0, EMPTY)
 
 
-@MARK
 def test_another_format_is_refused_with_exit_two_naming_text_json_and_mermaid(
     record: Path,
 ) -> None:

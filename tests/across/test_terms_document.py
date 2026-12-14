@@ -86,6 +86,6 @@ def test_terms_output_of_json_is_terms_json() -> None:
 def test_another_format_is_refused_naming_both() -> None:
     with pytest.raises(
         TermsFormatError,
-        match=re.escape("--format 'xml' is not text or json, the two formats of terms"),
+        match=re.escape("--format 'xml' is not text, json or mermaid, the three formats of terms"),
     ):
         terms_output("xml", store([]))

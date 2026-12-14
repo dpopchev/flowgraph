@@ -48,13 +48,15 @@ commit = "20dbe8530caf9ac6dadd08f13bd1466092193388"
 
 [[tasks]]
 id = "T-1679"
-state = "started"
+state = "completed"
 title = "Add the read of the model of a term from the disk -> read_model returns the types of each matched module and the paths left out"
 description = "Changes src/flowgraph/about/modelled.py and tests/about/test_modelled.py, both new. read_model(name: str, root: Path) -> tuple[list[ModelFile], list[str]] is the one effect of the model: it reads the Python files under the src folder of root. The match of a term to a module is the shipped rule of fgraph shortfall, its function normal imported and never copied: a file whose stem agrees with the term is read; a folder whose name agrees is a package and every Python file under it, at any depth, is read; a name that starts with _ or . is skipped as the shipped rule skips it, written here in one small private function. Each file read is one ModelFile, its path a posix path from root, the list sorted by path, its types those of types_of. A file that is not valid Python gives no ModelFile and its path joins the second list; the others are kept. A root with no src folder gives two empty lists. Tests on tmp_path, each seen failing first: a file by its stem, the trailing s, the hyphen read as an underscore, a package by its folder, a name starting with _ skipped, a broken file left out and listed, no src.\nOut of bounds: the modules of fgraph shortfall are imported and not changed; if importing them from the about package closes a pair of subpackages that the test of subpackage imports refuses, block this Task with that line and change nothing else."
 check = "uv run pytest -q tests/about/test_modelled.py"
 expected_output = "The module src/flowgraph/about/modelled.py with the frozen ModelFile (path, types) and read_model(name, root), which returns the ModelFile list of the modules named after the term and the list of the paths that are not valid Python, and its tests in tests/about/test_modelled.py."
 created = 2026-12-14 07:20:15+00:00
 started = 2026-12-14 07:23:25+00:00
+completed = 2026-12-14 07:24:17+00:00
+commit = "f607963c437d0d52728eda7fa1f3210e22e665bd"
 
 [[tasks]]
 id = "T-1680"

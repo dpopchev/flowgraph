@@ -4,6 +4,7 @@ of a Task."""
 import argparse
 from pathlib import Path
 
+from flowgraph.development.named_sha import words_read_as_paths
 from flowgraph.parser.bare_name import bare_names, bare_warning
 from flowgraph.parser.process_term import process_term_warning
 from flowgraph.parser.title_verb import title_verb_warning
@@ -30,7 +31,33 @@ def add_warnings(args: argparse.Namespace, config: Config, out: str, root: Path)
     bare = bare_warnings(args.kind, getattr(args, "description", "") or "", out, root)
     verb = title_verb_warning(args.kind, getattr(args, "title", "") or "", out)
     process = process_term_warning(args.kind, getattr(args, "name", "") or "", out)
-    return untagged + unguarded + bare + verb + process
+    spike = spike_guard_warning(
+        args.kind, getattr(args, "guard", False), texts, config.development.enabled, out
+    )
+    return untagged + unguarded + bare + verb + process + spike
+
+
+SPIKE_GUARD = (
+    "fgraph: warning: {task} is a guard Task of a Spike whose brief reads as paths: {words}; "
+    "fgraph complete asks its commit to change one of them: write the brief without them\n"
+)
+
+
+def spike_guard_warning(
+    kind: str, guard: bool, texts: tuple[str, ...], enabled: bool, out: str
+) -> str:
+    """The warning of the add of a guard Task of a Spike whose brief reads as paths, else "".
+
+    The development is on, the Task a guard and its added line `added T-nnnn to Q-nnnn`; the words
+    are those fgraph complete reads, so it warns of what that would refuse (B-0183).
+    """
+    if not enabled or not guard or kind != "task":
+        return ""
+    added = next((line.split() for line in out.splitlines() if line.startswith("added ")), [])
+    words = words_read_as_paths(texts)
+    if len(added) < 4 or not added[3].startswith("Q-") or not words:
+        return ""
+    return SPIKE_GUARD.format(task=added[1], words=", ".join(words))
 
 
 def bare_warnings(kind: str, description: str, out: str, root: Path) -> str:

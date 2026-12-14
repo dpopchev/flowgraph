@@ -80,7 +80,6 @@ def complete(where: Path, repo: FakeGit, sha: str) -> Outcome:
     return fgraph(["complete", "T-0001", "--commit", sha], where, repo)
 
 
-@pytest.mark.xfail(strict=True, reason="B-0183: the add does not warn of a path word")
 def test_the_add_of_a_spike_guard_warns_of_the_path_word(repo: FakeGit) -> None:
     added = add_guard(turned_on(repo), repo, f"{OUTPUT}, written in wi/")
     assert (added.status, added.out, added.err) == (0, "added T-0001 to Q-0001\n", WARNING)

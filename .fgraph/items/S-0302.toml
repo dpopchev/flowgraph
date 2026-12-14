@@ -93,6 +93,16 @@ started = 2026-12-14 18:52:34+00:00
 completed = 2026-12-14 18:59:16+00:00
 commit = "5c45a72fe01c292937092bbd1600f0e8db0e3207"
 
+[[tasks]]
+id = "T-1737"
+state = "backlog"
+title = "Restore the blank steps case of the reproduced Bug test"
+description = "Changes tests/parser/test_add_bug_reproduced.py alone. T-1734 turned its case of blank steps with the seen on \"v\" into a case of the seen on form, so no test of that file refuses blank steps any more: the seen on is checked first. Give the blank steps a seen on that is taken, 0.58.0, and expect the refusal of the steps as before T-1734 (EmptyPartError, match \"^steps is empty$\"); drop the pair (\" \", \"v\") from the test of the seen on form. If blank steps with a taken seen on is not refused so, block this Task waiting on coordinator with what it raised. This is now the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/parser/test_add_bug_reproduced.py -k blank_steps"
+guard = true
+expected_output = "tests/parser/test_add_bug_reproduced.py holds a test named test_a_blank_steps_is_refused_naming_the_part: an add with blank steps and a seen on of 0.58.0 is refused with EmptyPartError, \"steps is empty\"; the test of a seen on that is no form keeps the blank seen on case alone, with steps \"s\"."
+created = 2026-12-14 19:01:01+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "What the draft of haiku-s0302 on 2026-12-14 (main at 8ccc62922) chose for the points S-0302 leaves to its drafter, agreed by the coordinator and kept as built until the lack is felt. A version is 0.58.0, v0.58.0 or \"fgraph 0.58.0\", the whole text; a sha is 7 to 40 lowercase hex digits, checked by its form alone, never against the repository, so an add works in a clone that lacks the commit. A blank gets the line of the two forms in place of \"seen_on is empty\". The rule is checked at an add and an amend alone, never at a read: of the 188 Bugs of the record of flowgraph, 119 hold no seen on, 32 a form taken and 37 a text the rule would refuse if typed again, as B-0145 \"fgraph 0.48.0 (main at a7982c2d)\" and B-0165 \"0.55.0 at 72e47ae73\"; they stay as written, show and status read them, and an amend of another part keeps the old value. The Bug that fgraph verify files holds the sha of its commit, a form taken. 16 existing tests in 8 files use a seen on such as v1 or \"a commit\" and are given a version in T-1734. Not run by the drafter: fgraph verify --no live, a live session of fgraph mcp, make check."

@@ -85,20 +85,38 @@ def test_the_work_item_under_a_feature_keeps_the_deviation(tmp_path: Path) -> No
 
 
 @pytest.mark.parametrize(
-    ("argvs", "state"),
-    [(STARTED, "started"), (BLOCKED, "blocked")],
-    ids=["started", "blocked"],
+    ("argvs", "state", "option", "parts"),
+    [
+        (STARTED, "started", ["--title", "x"], "title and its check"),
+        (BLOCKED, "blocked", ["--title", "x"], "title, its output and its check"),
+        (BLOCKED, "blocked", ["--output", "x"], "title, its output and its check"),
+    ],
+    ids=["title-started", "title-blocked", "output-blocked"],
 )
-@pytest.mark.parametrize("option", [["--title", "x"], ["--output", "x"]], ids=["title", "output"])
-def test_a_title_or_an_output_is_refused_naming_the_three_parts(
-    argvs: list[list[str]], state: str, option: list[str], tmp_path: Path
+def test_a_part_left_to_backlog_is_refused_naming_the_parts(
+    argvs: list[list[str]], state: str, option: list[str], parts: str, tmp_path: Path
 ) -> None:
     amend = ["amend", "T-0001", *option, "--deviation", D]
     assert refusal(runs(tmp_path, *argvs, amend, **CONFIGURED)) == (
         2,
+        [f"fgraph: error: T-0001 is {state}: its {parts} are amended in Backlog alone"],
+    )
+
+
+def test_the_output_of_a_started_task_is_rewritten_with_a_deviation(tmp_path: Path) -> None:
+    amend = ["amend", "T-0001", "--output", "a new output", "--deviation", D]
+    item = shown(tmp_path, [*STARTED, amend], "S-0001")
+    tasks: list[dict[str, str]] = item["tasks"]  # type: ignore[assignment]
+    assert tasks[0]["expected_output"] == "a new output"
+
+
+def test_the_output_of_a_started_task_is_refused_without_a_deviation(tmp_path: Path) -> None:
+    amend = ["amend", "T-0001", "--output", "a new output"]
+    assert refusal(runs(tmp_path, *STARTED, amend, **CONFIGURED)) == (
+        2,
         [
-            f"fgraph: error: T-0001 is {state}: its title, its output and its check"
-            " are amended in Backlog alone"
+            "fgraph: error: T-0001 is started: amend it with --deviation TEXT,"
+            " what changes in what it was agreed to do"
         ],
     )
 

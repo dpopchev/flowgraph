@@ -36,6 +36,7 @@ ITEM_BLOCKED = [
 SHOW = ["show", "S-0001"]
 AMEND_FIRST = ["amend", "T-0001", "--title", "a new title"]
 ALONE = "its title, its output and its check are amended in Backlog alone"
+STARTED_ALONE = "its title and its check are amended in Backlog alone"
 AMEND_SECOND = ["amend", "T-0002", "--title", "a new title"]
 ONLY_A_TASK = "a Task is amended by its title, its output, its check, its guard and its description"
 ON = "[development]\nenabled = true\n"
@@ -102,7 +103,7 @@ def test_a_blank_description_clears_it(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("argvs", "state"),
     [
-        (STARTED, f"T-0001 is started: {ALONE}"),
+        (STARTED, f"T-0001 is started: {STARTED_ALONE}"),
         (BLOCKED, f"T-0001 is blocked: {ALONE}"),
         (COMPLETED, "T-0001 is completed already"),
         (ITEM_DONE, "T-0001 is completed already"),

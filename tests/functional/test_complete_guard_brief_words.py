@@ -91,7 +91,6 @@ def test_complete_at_a_record_commit_is_refused_naming_the_words(repo: FakeGit) 
     assert (refused.status, refused.err.splitlines()[-1:]) == (2, [REFUSAL.format(sha=sha)])
 
 
-@pytest.mark.xfail(strict=True, reason="B-0183: a started Task takes no output")
 def test_a_spike_guard_amended_then_completed(repo: FakeGit) -> None:
     worktree, sha = started(repo, f"{OUTPUT}, written in wi/")
     complete(worktree, repo, sha)

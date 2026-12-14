@@ -77,7 +77,7 @@ def test_a_task_in_backlog_of_a_blocked_work_item_is_amended_and_every_other_par
 
 @pytest.mark.model
 def test_the_started_task_of_a_started_work_item_is_refused() -> None:
-    alone = "its title, its output and its check are amended in Backlog alone"
+    alone = "its title and its check are amended in Backlog alone"
     with pytest.raises(StartedAlreadyError, match=f"^T-0001 is started: {alone}$"):
         amended_task(STARTED, FIRST, AMENDMENT, LINE)
 

@@ -11,6 +11,9 @@ started = 2026-12-14 17:00:31+00:00
 completed = 2026-12-14 17:10:26+00:00
 agent = "haiku-b0188"
 commit = "58852a2b0"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-14 17:10:27+00:00 },
+]
 
 [criterion]
 observed = "with an untracked file u.txt in the tree, make check passes and the marker at git rev-parse --git-path check-passed holds the sha256 of git diff HEAD then git status --porcelain alone; the commit hook of ~/.claude (at 5527d7cb) also hashes the content of each untracked file, so the two differ and fgraph commit of the last Task is refused with \"[FAIL] the last Task of a work item is committed after make check passes on the tree\""

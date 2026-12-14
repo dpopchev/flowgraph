@@ -40,3 +40,15 @@ about = [
     "term",
     "model",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The measurement of S-0297#1 is settled by the removal of S-0297 and is no longer open: a kind of fgraph shortfall that lists the types no term names would print 447 lines on the record of flowgraph (457 top-level classes, 19 named by a term), and no narrowing counted brings it under 161, so the developer removed the Story on 2026-12-14 (remove) and F-0053 was amended to its two criteria (F-0053#1). The numbers and the six narrowings stay in S-0297#1 for a later filing on a repository of few types."
+noted = 2026-12-14 09:03:26+00:00
+about = [
+    "term",
+    "model",
+]
+supersedes = [
+    "S-0297#1",
+]

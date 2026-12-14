@@ -26,3 +26,12 @@ description = "Changes mk/aggregates.mk (the line of the template of ~/.claude, 
 check = "uv run pytest -q tests/development/gate/test_check_marker.py"
 expected_output = "A passing make check leaves at git rev-parse --git-path check-passed the sha256 of the raw bytes of git diff HEAD then git status --porcelain, as lowercase hex and one newline, and a tracked file changed after it no longer matches; tests/development/gate/test_check_marker.py holds the two tests that show it, and passes."
 created = 2026-12-14 12:28:42+00:00
+
+[[tasks]]
+id = "T-1721"
+state = "backlog"
+title = "Clear the marker before the checks of make check -> a failing check leaves no marker"
+description = "Changes mk/aggregates.mk (a target check-unmark that removes the file git rev-parse --git-path check-passed prints inside a work tree and ends with the log helper, as the rules of the Makefile ask of every recipe; check takes it as its first prerequisite, and each check of CHECKS takes it as an order-only prerequisite, so it runs first under make -j too) and tests/development/gate/test_check_marker.py (a test that passes the check once, makes the fake layer fail with no change to the tree, runs make check again and asserts no marker is left; the fake layer fails on a file outside the repository, so the tree and its digest stay the same). Write the test first and see the check fail on the stale marker. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; it now leaves the marker the commit hook reads.\nOut of bounds: every other file under mk, the Makefile, src, pyproject.toml, the docs, and everything under ~/.claude."
+check = "uv run pytest -q tests/development/gate/test_check_marker.py"
+expected_output = "make check removes the marker before any of its checks runs, so a failing make check leaves none even when the tree is unchanged since a pass; tests/development/gate/test_check_marker.py holds a third test that shows it, and its three tests pass."
+created = 2026-12-14 12:28:44+00:00

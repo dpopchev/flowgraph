@@ -76,3 +76,12 @@ description = "Changes src/flowgraph/parser/amend.py (the option --side, its cho
 check = "uv run pytest -q --runxfail tests/functional/test_term_side_put.py"
 expected_output = "fgraph amend TERM --side process prints \"put TERM on the side of the process\", exit 0, in a commit of the term file alone, and --side project puts it back; one of the 22 names, a term on that side already, --side beside another part of the amend, --side on the id of an item and a call on the branch of a work item are each refused, exit 2, nothing written, with one line; the tool amend takes side, its description \"project or process\"; tests/functional/test_term_side_put.py holds no xfail mark and passes."
 created = 2026-12-14 21:29:32+00:00
+
+[[tasks]]
+id = "T-1772"
+state = "backlog"
+title = "Write the move of a term to a side into the reference"
+description = "Changes docs/reference.md alone, near its lines 21-24, 129-144 and 848. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q -F \"fgraph amend widget --side process\" -- docs/reference.md"
+expected_output = "docs/reference.md, after its paragraph on the rename of a term, holds the example \"fgraph amend widget --side process\", what it prints, how it is taken back, and each refusal with its line; where it says the side of the JSON of fgraph terms is read from the name alone it says the process for the 22 names and for a term put there, else the project; its line on the tool amend names side."
+created = 2026-12-14 21:29:33+00:00

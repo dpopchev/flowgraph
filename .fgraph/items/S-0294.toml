@@ -73,3 +73,13 @@ description = "Changes docs/reference.md, docs/domain-model.md and README.md. In
 check = "grep -q 'model (2)' docs/reference.md && grep -q 'bases and fields' docs/domain-model.md && grep -q 'bases and fields' README.md"
 expected_output = "docs/reference.md shows the section model (2) of fgraph about of a term with an example in text and JSON; docs/domain-model.md and README.md say a term lists the types of its module with their bases and fields."
 created = 2026-12-14 07:20:42+00:00
+
+[[tasks]]
+id = "T-1683"
+state = "backlog"
+title = "Remove the xfail mark of the criterion of S-0294 -> tests/functional/test_about_model.py runs green"
+description = "Changes tests/functional/test_about_model.py alone: the mark is removed and nothing of what the test asserts is weakened. A part of the test that does not pass is a defect of an earlier Task of S-0294 and is reported in the hand-back, never fixed by editing the assert. It is the last Task of S-0294, so the gate of the landing finds no criterion mark left; make check is run before its commit.\nOut of bounds: every file under src and docs."
+check = "uv run pytest --runxfail -q tests/functional/test_about_model.py && ! grep -q 'xfail' tests/functional/test_about_model.py"
+guard = true
+expected_output = "tests/functional/test_about_model.py without its xfail mark, passing: the Given, the When and the four invariants of S-0294 hold end to end, in the text, the JSON and the tool about."
+created = 2026-12-14 07:20:49+00:00

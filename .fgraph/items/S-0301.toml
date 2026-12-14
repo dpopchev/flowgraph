@@ -33,13 +33,15 @@ commit = "0a1356ce29a00e397187ad4c0879cda17ab24853"
 
 [[tasks]]
 id = "T-1728"
-state = "started"
+state = "completed"
 title = "Add the rule of the verb a Task title opens with"
 description = "Changes src/flowgraph/parser/title_verb.py (new) and tests/parser/test_title_verb.py (new). Cases: Handle, Update and Work on each name their verb; \"Updates the reader\" and \"Workshop notes\" open with no such verb; a title with or without an arrow is treated alike; another kind has no line; an output with no added line has none. The line reads \"the title opens with VERB, which names no change: write the verb of the change in its place, as Add or Change\". Write the tests first and see the check fail. Nothing calls the module until the last Task of this item. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
 check = "uv run pytest -q tests/parser/test_title_verb.py"
 expected_output = "src/flowgraph/parser/title_verb.py with the function that gives, for the add of a Task, the warning line of a title that opens with Handle, Update or Work on followed by a space, and none for any other title, another kind or an output with no added line; tests/parser/test_title_verb.py with its cases, passing."
 created = 2026-12-14 16:59:31+00:00
 started = 2026-12-14 17:13:54+00:00
+completed = 2026-12-14 17:14:58+00:00
+commit = "ec5ce113468278b3cb13837b57855a5e20283a2b"
 
 [[tasks]]
 id = "T-1729"

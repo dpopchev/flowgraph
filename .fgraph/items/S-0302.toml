@@ -59,12 +59,13 @@ commit = "ecbed3f8aeb317b3fbc7d733109a7e8977d0dba7"
 
 [[tasks]]
 id = "T-1734"
-state = "backlog"
+state = "started"
 title = "Wire the seen on form check into add bug and amend"
 description = "Changes src/flowgraph/parser/stated.py (the criterion of an added Bug passes its seen on through make_seen_on of src/flowgraph/criterion/seen_on.py), src/flowgraph/parser/refusals.py (SeenOnError joins the refused errors), src/flowgraph/work_item/amend_criterion.py (an amend that gives a seen on to a Bug checks it, after the check that the item is a Bug), src/flowgraph/parser/add.py and src/flowgraph/parser/amend.py (the help of --seen-on), src/flowgraph/mcp/adds.py and src/flowgraph/mcp/planning.py (the descriptions of seen_on, the listed size then 19578) and tests/functional/test_bug_seen_on_form.py (the xfail marks removed in this same commit). The existing tests whose Bugs hold a seen on such as v1, v, \"a version\" or \"a commit\" get a version or a sha, with nothing asserted anew: tests/functional/test_add_external_name.py, tests/functional/test_add_external_name_held.py, tests/functional/test_bug_test.py, tests/functional/test_flow_about.py, tests/functional/test_mcp_bug_test.py, tests/parser/test_add_bug_reproduced.py, tests/parser/test_add_bug_test.py and tests/work_item/test_work_item_amend_steps.py; the two blank cases of tests/parser/test_add_bug_reproduced.py now expect the line of the two forms. The rule is checked on what is given at an add or an amend alone: a read of the record never checks it, and the Bug that fgraph verify files keeps the sha of its commit. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id.\nOut of bounds: src/flowgraph/cli.py, src/flowgraph/held/file.py, src/flowgraph/work_item/verify.py, the docs."
 check = "uv run pytest -q --runxfail tests/functional/test_bug_seen_on_form.py"
 expected_output = "fgraph add bug, fgraph amend of a Bug, and the tools add_bug and amend refuse a seen on that is neither a version nor a commit sha, exit 2, with \"fgraph: error: --seen-on takes a version (0.58.0, v0.58.0 or fgraph 0.58.0) or a commit sha of 7 to 40 hex digits, not 'TEXT'\", nothing added or changed; a version or a sha is taken as today; the help of --seen-on and the two tool descriptions name both forms; tests/functional/test_bug_seen_on_form.py holds no xfail mark and passes."
 created = 2026-12-14 18:29:06+00:00
+started = 2026-12-14 18:33:50+00:00
 
 [[tasks]]
 id = "T-1735"

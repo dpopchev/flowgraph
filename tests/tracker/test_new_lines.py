@@ -76,6 +76,39 @@ def test_the_add_line_of_a_feature() -> None:
     assert made("feature").startswith("fgraph add feature --criterion TODO --description ")
 
 
+def spike_with(description: str) -> str:
+    """The add line of a new Spike whose counterpart holds that description."""
+    return add_line("spike", New("AB#9", "Made by hand", "Issue", "fgraph; spike", description))
+
+
+def test_a_spike_text_lacking_both_lines_gets_both_words_after_it() -> None:
+    assert spike_with("what it is") == (
+        "fgraph add spike --hypothesis TODO --description 'what it is\nfalsified by:\nbudget:' "
+        "--external-name 'AB#9' -- 'Made by hand'"
+    )
+
+
+def test_a_spike_text_lacking_budget_gets_the_budget_word_alone() -> None:
+    assert spike_with("what it is\nfalsified by: one fact") == (
+        "fgraph add spike --hypothesis TODO --description "
+        "'what it is\nfalsified by: one fact\nbudget:' --external-name 'AB#9' -- 'Made by hand'"
+    )
+
+
+def test_a_spike_text_holding_both_lines_is_printed_as_it_is() -> None:
+    assert spike_with("what it is\nfalsified by: x\nbudget: one run") == (
+        "fgraph add spike --hypothesis TODO --description "
+        "'what it is\nfalsified by: x\nbudget: one run' --external-name 'AB#9' -- 'Made by hand'"
+    )
+
+
+def test_a_story_text_lacking_both_lines_gets_no_line_added() -> None:
+    assert add_line("story", New("AB#9", "Made by hand", "Issue", "fgraph", "what it is")) == (
+        "fgraph add story --given TODO --when TODO --then TODO "
+        "--description 'what it is' --external-name 'AB#9' -- 'Made by hand'"
+    )
+
+
 def test_a_title_with_a_quote_and_a_dash_is_quoted_after_the_double_dash() -> None:
     assert made("story", title="-it's here").endswith(" -- '-it'\"'\"'s here'")
 

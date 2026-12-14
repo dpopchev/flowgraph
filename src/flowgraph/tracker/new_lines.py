@@ -7,6 +7,7 @@ import shlex
 from collections.abc import Container, Iterable
 
 from flowgraph.record.tracker import Tracker
+from flowgraph.spike.description import missing_lines
 from flowgraph.tracker.drift import Drift, New
 from flowgraph.tracker.plain_text import taken_text
 from flowgraph.tracker.port import Seen
@@ -41,11 +42,21 @@ def kind_of(type_: str, tags: str, tracker: Tracker) -> str | None:
     return told[0] if len(told) == 1 else FALLBACK
 
 
+def _description(kind: str, new: New) -> str:
+    """The plain text of the counterpart; for a Spike, each line its text lacks, as its word with
+    nothing after the colon, so fgraph add spike refuses the line until they are written."""
+    text = taken_text(new.description)
+    if kind != "spike":
+        return text
+    lacking = [line.value for line in missing_lines(text)]
+    return "\n".join(part for part in [text, *lacking] if part)
+
+
 def add_line(kind: str, new: New) -> str:
     """The fgraph add line of the kind that raises the new item: the parts of its criterion as
-    TODO, its plain description, its external name and its title, each argument quoted."""
+    TODO, its description, its external name and its title, each argument quoted."""
     parts = " ".join(f"--{part} TODO" for part in _PARTS[kind])
-    description = shlex.quote(taken_text(new.description))
+    description = shlex.quote(_description(kind, new))
     name = shlex.quote(new.name)
     return (
         f"fgraph add {kind} {parts} --description {description} --external-name {name} "

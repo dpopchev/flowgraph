@@ -39,7 +39,6 @@ def run_printed(line: str, cwd: Path) -> Outcome:
 
 
 class TestAPrintedLineForATextWithNeitherLine:
-    @pytest.mark.xfail(strict=True, reason="the printed description lacks its two lines yet")
     def test_the_description_ends_with_the_lines_it_lacks(self) -> None:
         assert description_of(printed(TEXT)).splitlines()[-2:] == ["falsified by:", "budget:"]
 

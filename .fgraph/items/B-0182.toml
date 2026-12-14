@@ -1,5 +1,5 @@
 id = "B-0182"
-state = "backlog"
+state = "started"
 title = "Cut the helps of fgraph add term and fgraph relate that do not say they write on main alone from two to none"
 description = "Filed as written from an inbox note of the session of the instructions of the developer, of 2026-12-14 (align fgraph), last of its five lines of what is broken today. The note says the rule is told today only by one line of the module of the worktrees of the development (\"A term is written on main alone\"), and that its sender did not find the refusal itself by a search of the commands and of the development on fgraph 0.57.0. Its steps also run fgraph add term in a wi/ worktree; that run is not in the steps here, and its drafter makes it first, since a help that promises a refusal fgraph does not make would be wrong. Constraint of the note: the helps describe what fgraph does today, and no behavior changes with them."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-14 09:07:14+00:00
+started = 2026-12-14 13:46:36+00:00
+agent = "haiku-b0182"
 
 [criterion]
 observed = "Each exits 0. Neither help says where a term or a relation may be written."

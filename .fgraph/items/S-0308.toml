@@ -20,3 +20,13 @@ invariants = [
     "one of the 22 names of the process given --side project is refused with exit 2 and nothing is written",
     "on a wi/ branch the command is refused, as every write of a term is",
 ]
+
+[[tasks]]
+id = "T-1766"
+state = "backlog"
+title = "Write the criterion test of S-0308"
+description = "Changes tests/functional/test_term_side_put.py alone, a new file run in process through tests/functional/command.py, its fixture and helpers as those of tests/functional/test_term_amend.py. Each refusal is pinned by its line, never by its exit status alone, since argparse refuses the unknown flag with exit 2 today. Run it once with --runxfail before the commit and see the six fail.\nOut of bounds: every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/functional/test_term_side_put.py"
+guard = true
+expected_output = "tests/functional/test_term_side_put.py, run in process on a record with the term sprint, of the project, and the term gate, of the process, six tests each marked pytest.mark.xfail(strict=True): after fgraph amend sprint --side process, exit 0, fgraph terms lists sprint under process; after --side project it is listed under project again; a term put on process is still amended, renamed and removed, each exit 0; a term put on process and renamed stays under process; fgraph amend gate --side project exits 2 with the last line \"fgraph: error: gate cannot be put on a side: it is a term of the process\" and the head of the repository unchanged; on the branch of a work item the command exits 2 with the last line \"fgraph: error: sprint is not put on a side here: the branch wi/S-0001-the-title writes S-0001 alone\"."
+created = 2026-12-14 21:29:28+00:00

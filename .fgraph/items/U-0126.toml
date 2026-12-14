@@ -33,13 +33,14 @@ commit = "2edca08f79a215257749b76af2fbc6e71092a691"
 
 [[tasks]]
 id = "T-1795"
-state = "backlog"
+state = "started"
 title = "Add the functional test of fgraph commit on an id that is no Task"
 description = "Changes tests/functional/test_commit_no_task_gate.py alone, a new file run in process through tests/functional/command.py and tests/functional/fake_git.py, its gate fake copied as in tests/functional/test_commit_blocked_gate.py. A guard: it passes on its first run. Before the commit, see it fail once by turning by hand the return of check_commit_gate of src/flowgraph/development/commit_gate.py for an id that is no Task into a pass, then put that line back, and commit the test file alone with the source as it was. This is the last Task: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_commit_no_task_gate.py"
 guard = true
 expected_output = "tests/functional/test_commit_no_task_gate.py, run in process with a gate that records its calls, in the worktree of a started work item: fgraph commit S-0001 asks no gate and exits 2 with \"fgraph: error: 'S-0001' is no Task id: it is T- and a number\"; fgraph commit T-9999 asks no gate and exits 2 with \"fgraph: error: no Task T-9999 in the record\"; four tests, one assert each, passing."
 created = 2026-12-14 23:03:09+00:00
+started = 2026-12-14 23:07:31+00:00
 
 [[knowledge]]
 kind = "finding"

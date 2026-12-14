@@ -1,5 +1,5 @@
 id = "U-0124"
-state = "backlog"
+state = "started"
 title = "Cut the git processes one run of fgraph starts to locate its record and work tree from 272 to at most 10"
 description = "Seen once on 2026-12-14 by lane sonnet-s0295 in its worktree, with a shim on the path that logged each git process, and not re-run by the coordinator: one run of fgraph flow --about term --weeks 4 started 275 git processes, 3 of them the reads of the term and the others 71 rev-parse --show-toplevel, 69 branch --show-current, 69 check-ignore, 62 worktree list and 1 config. The lane read them as the cost of composing the record on every run, older than S-0295; it did not measure fgraph flow with no --about nor another command, and the cause is not known: what the counts follow (the items, the worktrees, the terms) is the first thing its drafter measures. The target of 10 is the coordinator's guess that each of the four kinds is needed once or twice; the drafter says the number the code allows and the title is amended to it in the Backlog. B-0139 cut the same kind of cost for fgraph about of a file."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-14 08:27:32+00:00
+started = 2026-12-14 10:17:15+00:00
+agent = "sonnet-u0124"
 filed_during = "S-0295"
 
 [criterion]

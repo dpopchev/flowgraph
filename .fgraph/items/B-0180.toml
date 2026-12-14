@@ -19,19 +19,25 @@ seen_on = "fgraph 0.57.0"
 
 [[tasks]]
 id = "T-1700"
-state = "backlog"
+state = "completed"
 title = "Write the criterion of B-0180 as two strict xfail tests -> tests/functional/test_land_approval_wording.py pins where the approval of a landing is given"
 description = "Changes tests/functional/test_land_approval_wording.py alone, a new file. The first test runs fgraph land --help with no record, as the criterion tests of B-0178 and B-0179 do; the second reads the description of the tool land from the listed tools of the closing tools of fgraph mcp. Each asserts its words on the line of --approved or in the description alone, never the whole help or the whole array. Under the marks both tests are collected and reported xfailed.\nOut of bounds: every file under src and docs, every other test file, and the ceiling of the size of the tools array."
 check = "uv run pytest -q tests/functional/test_land_approval_wording.py"
 guard = true
 expected_output = "The functional test file tests/functional/test_land_approval_wording.py with two tests, each marked pytest.mark.xfail(strict=True): one asserts the words \"given on the command line alone\" and \"pull request\" in the help fgraph land --help prints, joined on whitespace, exit 0; one asserts the same words in the description of the tool land as fgraph mcp lists it."
 created = 2026-12-14 09:33:46+00:00
+started = 2026-12-14 09:54:08+00:00
+completed = 2026-12-14 09:54:55+00:00
+commit = "994d1161590cea58677505c4e9dde923e271ebcf"
 
 [[tasks]]
 id = "T-1701"
-state = "backlog"
+state = "completed"
 title = "Say where the approval of a landing is given -> the help of --approved and the description of the tool land both say it"
 description = "Changes src/flowgraph/parser/land_command.py, src/flowgraph/mcp/closing.py, tests/mcp/tools/test_listed_size.py and tests/functional/test_land_approval_wording.py. The help of --approved becomes, to keep or tighten while the words of the test stay: the developer approved the landing, given on the command line alone or by the merge of a pull request: needed under development.approver = developer. The description of the tool land becomes: Land a work item on main; approval is given on the command line alone, or by a pull request's merge -- the shortest wording the drafter measured that keeps the exception, 75 characters more in the compact tools array. The ceiling is raised to the compact size measured on this main with that description, by B-0154#2, with one comment line; the drafter measured 19550 from 19475 on the main before B-0178. The xfail marks leave the test in the same commit. The existing tests of the help of land assert the key development.approver on that line and must still pass. No behavior changes: the tool land still takes no approval. Run make check before the commit.\nOut of bounds: src/flowgraph/cli.py; src/flowgraph/parser/item_commands.py; the opening docstring of the module of the closing tools; the description of any other tool; the docs, which quote neither text."
 check = "uv run pytest -q --runxfail tests/functional/test_land_approval_wording.py"
 expected_output = "The help of --approved in fgraph land --help and the description of the tool land of fgraph mcp both hold \"given on the command line alone\" and the merge of a pull request; tests/functional/test_land_approval_wording.py holds no xfail mark and passes; the ceiling of tests/mcp/tools/test_listed_size.py is the size measured, with a comment line that names B-0180."
 created = 2026-12-14 09:33:48+00:00
+started = 2026-12-14 09:55:01+00:00
+completed = 2026-12-14 09:59:27+00:00
+commit = "b382b089b4e3561262738a19e7999c65f672d3c9"

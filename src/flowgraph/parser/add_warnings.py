@@ -6,6 +6,7 @@ from pathlib import Path
 
 from flowgraph.parser.bare_name import bare_names, bare_warning
 from flowgraph.parser.process_term import process_term_warning
+from flowgraph.parser.title_verb import title_verb_warning
 from flowgraph.parser.unguarded import unguarded_warning
 from flowgraph.parser.untagged import untagged_warning
 from flowgraph.record import Config
@@ -27,8 +28,9 @@ def add_warnings(args: argparse.Namespace, config: Config, out: str, root: Path)
         out,
     )
     bare = bare_warnings(args.kind, getattr(args, "description", "") or "", out, root)
+    verb = title_verb_warning(args.kind, getattr(args, "title", "") or "", out)
     process = process_term_warning(args.kind, getattr(args, "name", "") or "", out)
-    return untagged + unguarded + bare + process
+    return untagged + unguarded + bare + verb + process
 
 
 def bare_warnings(kind: str, description: str, out: str, root: Path) -> str:

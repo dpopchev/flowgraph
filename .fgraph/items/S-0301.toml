@@ -20,31 +20,40 @@ invariants = [
 
 [[tasks]]
 id = "T-1727"
-state = "backlog"
+state = "completed"
 title = "Write the criterion test of S-0301"
 description = "Changes tests/functional/test_add_task_title_verb.py alone, a new file in the style of tests/functional/test_add_task_unguarded.py, run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see the marked test fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_add_task_title_verb.py"
 guard = true
 expected_output = "tests/functional/test_add_task_title_verb.py with two tests run in process on a record with a Story: a title opening with Update is added, exit 0, with a line on stderr naming that verb, marked pytest.mark.xfail(strict=True); a title opening with Updates is added, exit 0, with no such line, unmarked."
 created = 2026-12-14 16:52:46+00:00
+started = 2026-12-14 17:11:18+00:00
+completed = 2026-12-14 17:13:47+00:00
+commit = "0a1356ce29a00e397187ad4c0879cda17ab24853"
 
 [[tasks]]
 id = "T-1728"
-state = "backlog"
+state = "completed"
 title = "Add the rule of the verb a Task title opens with"
 description = "Changes src/flowgraph/parser/title_verb.py (new) and tests/parser/test_title_verb.py (new). Cases: Handle, Update and Work on each name their verb; \"Updates the reader\" and \"Workshop notes\" open with no such verb; a title with or without an arrow is treated alike; another kind has no line; an output with no added line has none. The line reads \"the title opens with VERB, which names no change: write the verb of the change in its place, as Add or Change\". Write the tests first and see the check fail. Nothing calls the module until the last Task of this item. Lines at most 100 characters.\nOut of bounds: every other file under src and docs, and every other test file."
 check = "uv run pytest -q tests/parser/test_title_verb.py"
 expected_output = "src/flowgraph/parser/title_verb.py with the function that gives, for the add of a Task, the warning line of a title that opens with Handle, Update or Work on followed by a space, and none for any other title, another kind or an output with no added line; tests/parser/test_title_verb.py with its cases, passing."
 created = 2026-12-14 16:59:31+00:00
+started = 2026-12-14 17:13:54+00:00
+completed = 2026-12-14 17:14:58+00:00
+commit = "ec5ce113468278b3cb13837b57855a5e20283a2b"
 
 [[tasks]]
 id = "T-1729"
-state = "backlog"
+state = "completed"
 title = "Wire the title verb warning into fgraph add task"
 description = "Changes src/flowgraph/parser/add_warnings.py (adds the line of src/flowgraph/parser/title_verb.py after the lines it writes today), docs/reference.md (one sentence after the sentence of a bare file name, in the paragraph of the lines an add writes on stderr) and tests/functional/test_add_task_title_verb.py (the xfail mark removed in this same commit). The tool add_task keeps its description. Run make check with PYTHONDONTWRITEBYTECODE=1 after the last edit and before the commit; a test this Task does not name that fails by the new line is a block waiting on coordinator, with its id, never an edit.\nOut of bounds: src/flowgraph/parser/refusals.py, src/flowgraph/item/commands.py, src/flowgraph/parser/add.py, fgraph amend, every file under src/flowgraph/mcp, src/flowgraph/cli.py."
 check = "uv run pytest -q --runxfail tests/functional/test_add_task_title_verb.py"
 expected_output = "fgraph add task with a title opening with Handle, Update or Work on exits 0, prints its added line and writes \"fgraph: warning: T-nnnn: the title opens with VERB, which names no change: write the verb of the change in its place, as Add or Change\" on stderr; any other title writes no such line; docs/reference.md names the line; tests/functional/test_add_task_title_verb.py holds no xfail mark and passes."
 created = 2026-12-14 16:59:32+00:00
+started = 2026-12-14 17:15:04+00:00
+completed = 2026-12-14 17:22:10+00:00
+commit = "bbff9e602bc3a94f78ff48e3018b2e5feb23e540"
 
 [[knowledge]]
 kind = "finding"

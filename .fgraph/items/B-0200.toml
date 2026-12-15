@@ -51,3 +51,14 @@ description = "Changes README.md (the sentence on delivery.install), docs/refere
 check = "bash -c 'for f in README.md docs/reference.md docs/domain-model.md; do grep -q install_at $f || exit 1; done'"
 expected_output = "README.md, docs/reference.md and docs/domain-model.md say what delivery.install_at is, its two values and its default, and what installed answers under each."
 created = 2026-12-15 14:41:30+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The help of fgraph land still says that a landing prints its installed line under delivery.install, with no word of delivery.install_at release, under which it prints none. Left out of B-0200, since the help is pinned by two test files the Stories of F-0055 change too, worked beside it. From the draft of sonnet-b0200 of 2026-12-15; settled once F-0055 is done. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 14:41:32+00:00
+mark = "open"
+side = "project"
+about = [
+    "landing",
+    "delivery",
+]

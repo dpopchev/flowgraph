@@ -16,7 +16,7 @@ import pytest
 from flowgraph.cli import read_config
 from tests.functional.command import Effects, mcp_session
 from tests.functional.fake_git import FakeGit
-from tests.functional.risk_setup import begin, fgraph, finish, plan
+from tests.functional.risk_setup import STORY, begin, fgraph, finish, plan
 from tests.mcp.tools.test_listed_size import CEILING
 
 pytestmark = pytest.mark.functional
@@ -38,6 +38,10 @@ CALLS = {
     5: ("complete", {"id": "R-0002", "answer": "resolved", "decision": "the disk is mirrored"}),
     6: ("complete", {"id": "R-0003", "answer": "mitigated", "decision": "the queue is bounded"}),
     7: ("land", {"id": "R-0001", "answer": "mitigated", "decision": "keyed", "message": "feat: x"}),
+    8: ("amend", {"id": "R-0004", "trigger": "a late read"}),
+    9: ("amend", {"id": "R-0004", "impact": "a late answer"}),
+    10: ("amend", {"id": "R-0004", "response": "expire the cache"}),
+    11: ("amend", {"id": "S-0001", "trigger": "a late read"}),
 }
 
 
@@ -69,7 +73,7 @@ def replies(tmp_path_factory: pytest.TempPathFactory) -> dict[int, dict[str, Any
     """What the server answered, by request id, to the session on a record with three Risks."""
     repo = FakeGit(tmp_path_factory.mktemp("risk") / "project")
     path = finish(begin(plan(repo), repo), repo)
-    for argv in (SPIKE_RISK, WAITING):
+    for argv in (SPIKE_RISK, WAITING, STORY):
         assert fgraph(argv, path, repo).status == 0
     out = mcp_session(messages(path), path, **effects(repo)).out
     return {each["id"]: each for each in map(json.loads, out.splitlines())}
@@ -129,3 +133,20 @@ def test_land_answers_a_risk_with_its_answer_and_decision(
     replies: dict[int, dict[str, Any]],
 ) -> None:
     assert text_of(replies[7]).startswith("landed R-0001 at ")
+
+
+@pytest.mark.parametrize("request_id", [8, 9, 10])
+def test_amend_answers_each_part_of_a_risk_as_its_command_prints(
+    replies: dict[int, dict[str, Any]], request_id: int
+) -> None:
+    assert text_of(replies[request_id]) == "amended R-0004\n"
+
+
+def test_amend_of_a_part_of_a_risk_on_a_story_is_an_error_with_the_text_of_the_command(
+    replies: dict[int, dict[str, Any]],
+) -> None:
+    refused = replies[11]["result"]
+    assert (refused["isError"], text_of(replies[11])) == (
+        True,
+        "fgraph: error: S-0001 has no trigger, impact or response: it states a Given / When / Then",
+    )

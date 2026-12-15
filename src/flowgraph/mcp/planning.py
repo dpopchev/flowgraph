@@ -43,6 +43,9 @@ class AmendArguments(ItemArguments):
     seen_on: str | None = Field(
         default=None, description="a version or a commit sha it was seen on, of a Bug"
     )
+    trigger: str | None = None
+    impact: str | None = None
+    response: str | None = Field(default=None, description="a blank clears it")
     hypothesis: str | None = Field(default=None, description="the question, of a Spike")
     option: list[str] = Field(default_factory=list)
     measure: list[str] = Field(default_factory=list)

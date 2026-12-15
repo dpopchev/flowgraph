@@ -33,3 +33,12 @@ noted = 2026-11-25 08:20:56+00:00
 kind = "decision"
 text = "The developer ordered on 2026-12-01 (q3) F-0026 started with its Spike Q-0003, in the third lane beside U-0041 and B-0048, outside the goal line of F-0035 and F-0039; the answer of Q-0003 is confirmed by the developer before it lands."
 noted = 2026-12-01 19:00:10+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: F-0026#1 closed with F-0026, a Feature completed; nothing of the line waits on a review (review of sonnet-openfindings, 2026-12-15, which read its state). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:52:32+00:00
+side = "process"
+supersedes = [
+    "F-0026#1",
+]

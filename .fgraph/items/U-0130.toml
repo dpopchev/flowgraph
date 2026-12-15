@@ -17,6 +17,16 @@ given = "a started work item with every Task completed and a gate named by devel
 when = "an agent calls the tool land of fgraph mcp for that work item"
 then = "the answer is an error that holds the last lines the gate printed, then the refusal of the landing, and nothing is merged into main"
 
+[[tasks]]
+id = "T-1854"
+state = "backlog"
+title = "Write the test of the tool land on a failing gate"
+description = "Changes tests/functional/test_land_gate_output.py alone, a new file. A guard, since the behavior holds already. To show the test is not empty, bind run_gate in place of run_gate_tail once in the test, see the test of the lines fail, and take that back before the commit.\nRead only: tests/functional/command.py, tests/functional/fake_git.py, tests/functional/test_mcp_commit.py, tests/functional/test_commit_gate_output.py, src/flowgraph/development/gate.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_land_gate_output.py"
+guard = true
+expected_output = "tests/functional/test_land_gate_output.py, a new file of four tests, one assert each, that call the tool land in process on a started Story whose Tasks are completed and whose gate, a real script, prints 25 lines and exits 3: the answer holds the last 20 lines and not the first five, its last text is the refusal of the landing, it is a tool error, and main does not move."
+created = 2026-12-15 11:53:28+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The tool land of fgraph mcp answers a failing gate with its last 20 lines and then the refusal, so U-0130 is no Bug: run over stdio by drafter haiku-u0130 on 2026-12-15 (fgraph 0.58.0, main at 2d11a16eb) with a gate that prints 25 lines, one more on stderr, and exits 3, the answer was gate-line-7 to gate-line-25, gate-err-line and \"S-0001 cannot land: development.gate = \\\"./gate.sh\\\" exited with status 3\", isError true, main not moved. Left as built, by the coordinator: ran_result of src/flowgraph/mcp/tools.py puts what a command printed on stdout before the answer of a call that succeeds too. By the code read no call that exits 0 prints there today, since the adapter of the server prints only when its command fails, so narrowing it changes nothing a client sees; filed as a Bug when a succeeding answer is seen with such lines. Not tried: a failing delivery.install through the tool land."

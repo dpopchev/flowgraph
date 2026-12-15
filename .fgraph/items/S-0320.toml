@@ -42,13 +42,15 @@ commit = "0fcb3422f022db993f016d9bfb3ae3c7b495c683"
 
 [[tasks]]
 id = "T-1894"
-state = "started"
+state = "completed"
 title = "Take a Risk as the parent in fgraph add task"
 description = "The Tasks of a Risk count for the next Task id as those of any item do. Changes src/flowgraph/item/commands.py, src/flowgraph/store/store.py, src/flowgraph/parser/unread.py (add task --parent is refused no more), tests/functional/test_risk_start.py (the ADDS marks), tests/functional/test_add_risk.py, tests/functional/test_add_task.py and tests/functional/test_wrong_kind_id.py (the refusal names the Risk among the kinds). The first two are at 250 lines, the most the gate takes.\nRead only: src/flowgraph/item/id.py, src/flowgraph/work_item/task_commands.py, tests/functional/command.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q --runxfail tests/functional/test_risk_start.py -k 'add_task or no_id or another_item' && ! grep -q '^@ADDS' tests/functional/test_risk_start.py"
 expected_output = "src/flowgraph/item/commands.py adds a Task to a Risk and src/flowgraph/store/store.py counts its id; the tests of tests/functional/test_risk_start.py named add_task, no_id and another_item hold no ADDS mark and pass."
 created = 2026-12-15 19:36:32+00:00
 started = 2026-12-15 19:38:48+00:00
+completed = 2026-12-15 19:40:27+00:00
+commit = "fdf66ba13e1fa826ae55d58ab129938502a55048"
 
 [[tasks]]
 id = "T-1895"

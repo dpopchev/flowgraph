@@ -16,6 +16,11 @@ progress = [
 ]
 filed_during = "S-0316"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0197 on 2026-12-15 on main at e2007d24b, the installed fgraph, two throwaway records with v0.1.0 the last tag. The steps as written, one Story completed and verified after the tag: fgraph release --version v0.0.5 exit 2, after the usage line \"fgraph: error: v0.0.5 is below v0.1.0, the last tag -- name a version above it with --version\", git tag --list v0.1.0 alone. One commit alone after the tag, nothing completed: the same. Then fgraph release --version v0.1.1 in each: \"tagged v0.1.1 at 86ff2c9\" and \"tagged v0.1.1 at 8bd70a1\", exit 0, so a version above the last tag is still taken. Not run: the tool release of fgraph mcp."
+on = 2026-12-15 12:20:15+00:00
+
 [criterion]
 observed = "With v0.1.0 the last tag and one Story completed and verified after it, fgraph release --version v0.0.5 prints \"tagged v0.0.5 at <sha>\", the head of main, exit 0, and git tag --list then lists v0.0.5 beside v0.1.0. The same with commits alone after the tag. A plain fgraph release after it still reads v0.1.0 as the last tag and prints \"next v0.2.0 (minor: S-0001 is a Story); tag with --yes, --patch, --minor or --version\". Run by drafter haiku-b0197 on 2026-12-15 on main at d517e99c4."
 expected = "The same fgraph release --version v0.0.5 exits 2 and prints, after its usage line, \"fgraph: error: v0.0.5 is below v0.1.0, the last tag -- name a version above it with --version\"; no tag is made, and git tag --list prints v0.1.0 alone. With commits alone after the tag it is the same."

@@ -13,7 +13,7 @@ from flowgraph.development.scope import (
     scope_in,
     worktree_of_item,
 )
-from flowgraph.store.store import KINDS, Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.task import TaskIdError, parse_task_id, task_id_text
 from flowgraph.work_item import IN_PROGRESS, WorkItemId, parse_work_item_id, work_item_id_text
 
@@ -24,7 +24,7 @@ def _holder_in_progress(task: str, store: Store) -> WorkItemId | None:
     The rows are read, not the copy of the item: a Task added in the worktree after the start is
     found on main too.
     """
-    for kind in KINDS:
+    for kind in HELD_KINDS:
         for row in store.find_work_item_rows(kind):
             if row.state in IN_PROGRESS and any(held.id == task for held in row.tasks):
                 return parse_work_item_id(kind, row.id)

@@ -31,7 +31,7 @@ A type exists because the work ends differently, never because of its size.
 | `Bug` | a behavior that fails | the fixed behavior is on `main` |
 | `Spike` | a question to answer | the decision and the yes or no are written, the decision kept as a standing knowledge line |
 | `Upkeep` | work that keeps the behavior and changes the inside | the behavior is proven unchanged on `main` |
-| `Risk` | an event that may happen | with no Task, its decision and its answer, resolved, mitigated, accepted or occurred, are written (S-0319); the decision of an accepted Risk alone is a standing knowledge line |
+| `Risk` | an event that may happen | with no Task, its decision and its answer, resolved, mitigated, accepted or occurred, are written (S-0319); the decision of an accepted Risk alone is a standing knowledge line; with Tasks it is started by its id and lands with the answer mitigated alone, one of its Tasks at least completed (S-0320) |
 
 A `Feature` groups work items toward one bigger outcome. It is not worked on
 directly, so it holds no Task.
@@ -512,7 +512,9 @@ of work item. The developer said so on 2026-11-21.
   it is read from the store apart from the rows the buckets list, so it is in no count, no
   `can_start` and no next to start, and `fgraph start` with no id never takes it. A removed
   Risk is a row of Removed, and a completed one a row of Completed with its answer in the place
-  of a commit, `R-0001  accepted  title`, its flow none as it was never started (S-0319).
+  of a commit, `R-0001  accepted  title`, its flow none as it was never started (S-0319). A
+  started Risk is a row of InProgress, counted by `limits.started` and `development.parallel` as
+  any started item (S-0320).
   `fgraph watch` leaves the block out until a later Story reads it.
 - `fgraph status` lists the top of each heading, the developer's decision of
   2026-11-21. The tops are those of the configuration, the developer's decision
@@ -3537,7 +3539,8 @@ and its merge tool.
   kind keeps only its kind, its id functions and those names; the kinds are
   listed once, in `src/flowgraph/store/store.py`: `KINDS`, the four every command
   reads, and `HELD_KINDS`, those and the Risk, read by the commands taught to read a
-  Risk (S-0317).
+  Risk (S-0317): `start`, `land`, `block`, `unblock`, `hand` and the moves of a Task take
+  it since S-0320.
 - An amend rewrites the parts of the criterion the work item has: `--given`,
   `--when` and `--then`, `--observed`, `--expected`, `--steps` and `--seen-on`, or
   `--hypothesis`, or `--option` and `--measure` (S-0276), which state a Spike of yes or
@@ -3567,7 +3570,7 @@ and its merge tool.
 - `fgraph start`, `fgraph complete`, `fgraph amend` and `fgraph remove` take
   a Feature too, so their refusal of a wrong id names it (B-0018): start and
   complete, which take a Task as well, `'X-1' is no Story, Upkeep, Bug,
-  Spike, Task or Feature id`; amend and remove `'X-1' is no Story, Upkeep,
+  Spike, Risk, Task or Feature id`; amend and remove `'X-1' is no Story, Upkeep,
   Bug, Spike or Feature id`. A text written `F-` and a number below 1 goes to
   the Feature and is refused as a Feature id by each of the four, `a Feature
   id counts from 1: 0 is below 1`.
@@ -3768,7 +3771,7 @@ and its merge tool.
   is not blocked`. No refusal is a new one: each is that of a Task, naming
   the Feature. A text that is the id of no work item, Task or Feature is
   refused by both commands naming every kind (B-0015, S-0138), `'X-0001' is
-  no Story, Upkeep, Bug, Spike, Task or Feature id`, and one written `F-` or
+  no Story, Upkeep, Bug, Spike, Risk, Task or Feature id`, and one written `F-` or
   `T-` and a number below 1 as an id of its kind, `a Feature id counts from
   1: 0 is below 1`.
 - While a Feature is blocked no further work item of it starts, and its

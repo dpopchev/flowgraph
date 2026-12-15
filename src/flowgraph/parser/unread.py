@@ -21,9 +21,6 @@ from flowgraph.work_item import WorkItemRow, parse_work_item_id
 # The commands that only read and, given a Risk, do not read it yet.
 READERS = ("about", "brief")
 
-# The commands that would change the Risk they are given.
-CHANGERS = ("start", "block", "unblock", "land", "hand")
-
 # The answer of a complete of a Risk that is not taken yet: it writes nothing and exits 2.
 NOT_TAKEN = "occurred"
 
@@ -60,11 +57,8 @@ def _named(args: argparse.Namespace) -> list[tuple[str, str]]:
     The option is empty for the item the command is given and the parent of a Task, and is the
     option of a relation, as --depends-on, for a Risk that one names.
     """
-    progress = args.command == "note" and args.progress is not None
-    takes = args.command in (*READERS, *CHANGERS) or progress
+    takes = args.command in READERS
     named = [("", text) for text in _texts(getattr(args, "id", None))] if takes else []
-    if args.command == "add" and args.kind == "task":
-        named += [("", text) for text in _texts(args.parent)]
     for relation in RELATIONS:
         option = "--" + relation.replace("_", "-")
         named += [(option, text) for text in _texts(getattr(args, relation, None))]
@@ -151,8 +145,6 @@ def _refused(args: argparse.Namespace) -> str:
     """
     named = _named(args)
     command = f"add {args.kind}" if args.command == "add" else args.command
-    if args.command == "note":
-        return "note --progress"
     if any(not option for option, _ in named):
         return command
     return f"{command} {named[0][0]}"

@@ -135,4 +135,4 @@ def parse_moved_id(text: str) -> ItemId | FeatureId:
         return parse_feature_id(text)
     if re.fullmatch(r"T-\d+", text) is not None:
         return parse_task_id(text)
-    return parse_item_id(text)
+    return parse_item_id(text, HELD_KINDS)

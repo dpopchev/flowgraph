@@ -3671,7 +3671,8 @@ Then, as `run: <when> -> <then>`; a Story stated in invariants prints one line
 per invariant, `run: <when> -> <invariant>`, and a Story stated in cases one line per case,
 `run: <when> with <input> -> <output>`. `fgraph verify S-0001 --yes` or
 `fgraph verify S-0001 --no` keeps the answer. A Bug prints its expected alone,
-as `run: <expected>`; a Spike lands with its answer and prints no such line; a
+as `run: <expected>`; a Spike lands with its answer, and a Risk with its answer mitigated, and
+print no such line; a
 part written over several lines is printed on one.
 
 It merges the branch `wi/S-0001-*` into `main` as one merge commit under
@@ -4149,13 +4150,36 @@ The rest of fgraph does not read a Risk yet (S-0317), and each command says so o
   term it is about. `show` and `about` of that term list it.
 - A command that only reads, given the Risk, `about` or `brief`, prints `[WARN] not implemented
   yet: fgraph brief of a Risk: nothing is done with R-0001` alone, exit 0.
-- A command that would change the Risk, `start`, `block`, `unblock`, `land`,
-  `note --progress` or `hand`, or write an item that names it, `add task --parent`, `--depends-on`,
-  `--filed-during`, `--amends` or `--superseded-by`, writes nothing and exits 2:
-  `fgraph: error: fgraph start does not take a Risk yet: nothing is done with R-0001`.
+- A command that would write an item that names the Risk, `--depends-on`, `--filed-during`,
+  `--amends` or `--superseded-by`, writes nothing and exits 2:
+  `fgraph: error: fgraph add story --depends-on does not take a Risk yet: nothing is done with
+  R-0001`.
 - `goal`, `reorder` and `commit` take no Risk: they refuse its id with exit 2, as any text that is
   no id they take. A `start` with no id never starts one. `verify` refuses a completed Risk as a
   Spike: `fgraph: error: R-0001 is a Risk: fgraph verify takes a completed Story, Bug or Upkeep`.
+
+A Risk takes Tasks (S-0320): `fgraph add task --parent R-0001 --output TEXT --check COMMAND` adds
+one as to a Story, and `fgraph start R-0001` starts the Risk by its id alone, as it starts a Story:
+it makes the branch `wi/R-0001-slug` and its worktree, and exits 2 with `R-0001 has no Task to
+start with` while it holds none, and with `R-0001 has no complexity to start with` under
+`development.driver = agent` while it has none. A Risk waits for what it depends on as a Story
+does, and a Risk under a Feature starts whatever the state of the Feature, since it is no work item
+of it. A `start` with no id, and a landing or a completion of another item, never start a Risk.
+The Tasks of a Risk are started, committed, blocked and completed in its worktree as those of a
+Story; `fgraph block`, `unblock`, `hand` and `note --progress` take the Risk. `fgraph status`
+lists a Risk started in In Progress as any started item, `R-0001  0/1 T  title`, in the text, the
+board and the JSON, under `limits.started` and `development.parallel` as any started item.
+`fgraph land R-0001 --answer mitigated --decision TEXT --message TEXT` merges its branch as it
+does a Story's, under each `development.merge`, completes the Risk with the answer mitigated, its
+Tasks being what mitigates it, so no item it depends on is read, keeps the decision as a plain
+line, and prints `landed R-0001 at SHA` and no `run:` line. A Risk that holds Tasks lands with the
+answer mitigated alone, and one of its Tasks at least is completed: a landing with no answer, with
+another than mitigated, with a Task not completed, or with every Task removed exits 2 with main
+and the branch where they were, `R-0001 lands with the answer mitigated alone, not the answer
+resolved` or `R-0001 has no completed Task: the answer mitigated needs one`; `fgraph complete
+R-0001 --answer mitigated` of a started Risk whose Tasks are all removed is refused the same way.
+`fgraph verify` refuses the landed Risk as a completed Spike, `fgraph release` counts it as a patch
+and asks no answer of it, and `fgraph show` prints its Done block with `verified none`.
 
 A Risk with no Task is closed by `fgraph complete R-0001 --decision TEXT --answer WORD` (S-0319),
 the flags a Spike takes, with the answer `resolved` (its cause is gone), `mitigated` (what handles
@@ -4205,9 +4229,8 @@ no criterion`. `--depends-on` names the Story, Upkeep, Bug or Spike the Risk wai
 of those it had, and `none` takes them away; a Risk, a Feature or an id the record lacks exits 2.
 
 `fgraph note` keeps a finding, a decision or a deviation on a Risk as on a Story, and `fgraph
-show` prints the line under Knowledge (S-0326). A progress line, `fgraph note R-0001 --progress`,
-exits 2 as `fgraph note --progress does not take a Risk yet: nothing is done with R-0001`: a
-Risk takes no Task yet. `fgraph knowledge` lists the lines of a completed Risk, its decision among
+show` prints the line under Knowledge (S-0326). A progress line, `fgraph note R-0001 --progress TEXT`,
+is kept on a Risk as on a Story (S-0320). `fgraph knowledge` lists the lines of a completed Risk, its decision among
 them (S-0319), and not those of an open or a removed one (S-0325): it prints its output, then
 `[WARN] not implemented yet: fgraph knowledge of a Risk: R-0001 is left out` for each such Risk
 that keeps a line, exit 0. `fgraph show R-0001#1` of one of them prints `[WARN] not

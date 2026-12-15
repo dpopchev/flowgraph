@@ -135,7 +135,7 @@ class TestATaskAddedToAParentThatIsNoStory:
 
     def test_names_the_parent(self, outcome: Outcome) -> None:
         assert outcome.err.endswith(
-            "fgraph: error: 'X-0001' is no Story, Upkeep, Bug or Spike id\n"
+            "fgraph: error: 'X-0001' is no Story, Upkeep, Bug, Spike or Risk id\n"
         )
 
 

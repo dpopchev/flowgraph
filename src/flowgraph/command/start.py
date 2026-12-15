@@ -31,9 +31,10 @@ from flowgraph.item.commands import MESSAGE, ItemIdError, ToBranch, Written, par
 from flowgraph.item.happened import FeatureStarted
 from flowgraph.parent import FeatureId, Standalone, feature_id_text, parse_feature_id
 from flowgraph.record import Config, Now
+from flowgraph.risk import RISK
 from flowgraph.status import backlog_as_added, rows_under
 from flowgraph.store.queue import queued
-from flowgraph.store.store import Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.task import BlockedError, NoTaskError, TaskId, completed_already
 from flowgraph.work_item import (
     BlockedWorkItem,
@@ -178,6 +179,8 @@ def start_feature_item(
 def _awaited_feature(item: WorkItemState) -> FeatureId | None:
     """The Feature a work item in Backlog is under; None for one standing alone or past Backlog."""
     match item:
+        case WorkItem() if item.id.kind == RISK:
+            return None
         case WorkItem():
             match item.parent:
                 case FeatureId():
@@ -205,7 +208,7 @@ def check_start_under_feature(item: str, store: Store) -> None:
     WorkItemNotFoundError when the record holds no such work item, as its start does.
     """
     try:
-        item_id = parse_item_id(item)
+        item_id = parse_item_id(item, HELD_KINDS)
     except ItemIdError:
         return
     match item_id:

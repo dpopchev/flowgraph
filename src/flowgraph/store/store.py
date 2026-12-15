@@ -174,7 +174,7 @@ OpenStore = Callable[[Path], Store]
 
 def read_every_task_id(record: Path, parse: Parse = tomllib.loads) -> list[str]:
     """Adapter: the ids of every Task of every kind in the record, as written, in no order."""
-    return [task for kind in KINDS for task in work_item.read_task_ids(record, kind, parse)]
+    return [task for kind in HELD_KINDS for task in work_item.read_task_ids(record, kind, parse)]
 
 
 def open_files(record: Path, parse: Parse = tomllib.loads) -> Store:

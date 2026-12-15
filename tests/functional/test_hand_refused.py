@@ -22,7 +22,7 @@ ADD_TASK = [
 SETUP = (ADD_STORY, ADD_TASK)
 STARTED = [*SETUP, ["start", "S-0001"]]
 HAND = ["hand", "S-0001", "--agent", "sonnet-a1"]
-NOT_AN_ITEM = "fgraph: error: {name!r} is no Story, Upkeep, Bug or Spike id"
+NOT_AN_ITEM = "fgraph: error: {name!r} is no Story, Upkeep, Bug, Spike or Risk id"
 NO_AGENT = (
     "fgraph: error: {name!r} is no agent: it is one word of at most 32 letters, digits and"
     " . _ : / -"

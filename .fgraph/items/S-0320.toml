@@ -29,67 +29,88 @@ invariants = [
 
 [[tasks]]
 id = "T-1893"
-state = "backlog"
+state = "completed"
 title = "Write the criterion tests of a Risk that takes Tasks, starts and lands"
 description = "Changes tests/functional/risk_setup.py (new: the setup the two test files share, on the fake git), tests/functional/test_risk_start.py (new) and tests/functional/test_risk_land.py (new). The marks are named ADDS and STARTS in the first test file, WORKS, LANDS and AFTER in the second; each later Task takes its own off. The first covers add task on a Risk; the start, its branch and worktree; a Risk with no Task refused; a Risk that waits for an open item refused; the row of status; the count in limits.started; a start with no id and the landing of another item, neither of which starts a Risk, also where it alone could start; a Risk under a completed Feature. The second covers block, unblock, hand and note --progress; the landing with its decision and no run line; a landing with no answer, with another than mitigated, with an open Task, and, named landing_with_every_task_removed, with no completed Task, each refused with main and the branch where they were; verify refused; release counting a patch; the block Done of show. That the close of a Risk starts no other item is B-0201 and is not tested here. Run both files once with --runxfail before the commit and see each marked test fail.\nRead only: tests/functional/command.py, tests/functional/fake_git.py, tests/functional/test_land_work_item.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_risk_start.py tests/functional/test_risk_land.py && grep -q xfail tests/functional/test_risk_land.py"
 guard = true
 expected_output = "tests/functional/risk_setup.py, tests/functional/test_risk_start.py and tests/functional/test_risk_land.py, three new files, hold the four invariants of S-0320 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0320."
 created = 2026-12-15 19:36:29+00:00
+started = 2026-12-15 19:37:34+00:00
+completed = 2026-12-15 19:38:47+00:00
+commit = "0fcb3422f022db993f016d9bfb3ae3c7b495c683"
 
 [[tasks]]
 id = "T-1894"
-state = "backlog"
+state = "completed"
 title = "Take a Risk as the parent in fgraph add task"
 description = "The Tasks of a Risk count for the next Task id as those of any item do. Changes src/flowgraph/item/commands.py, src/flowgraph/store/store.py, src/flowgraph/parser/unread.py (add task --parent is refused no more), tests/functional/test_risk_start.py (the ADDS marks), tests/functional/test_add_risk.py, tests/functional/test_add_task.py and tests/functional/test_wrong_kind_id.py (the refusal names the Risk among the kinds). The first two are at 250 lines, the most the gate takes.\nRead only: src/flowgraph/item/id.py, src/flowgraph/work_item/task_commands.py, tests/functional/command.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q --runxfail tests/functional/test_risk_start.py -k 'add_task or no_id or another_item' && ! grep -q '^@ADDS' tests/functional/test_risk_start.py"
 expected_output = "src/flowgraph/item/commands.py adds a Task to a Risk and src/flowgraph/store/store.py counts its id; the tests of tests/functional/test_risk_start.py named add_task, no_id and another_item hold no ADDS mark and pass."
 created = 2026-12-15 19:36:32+00:00
+started = 2026-12-15 19:38:48+00:00
+completed = 2026-12-15 19:40:27+00:00
+commit = "fdf66ba13e1fa826ae55d58ab129938502a55048"
 
 [[tasks]]
 id = "T-1895"
-state = "backlog"
+state = "completed"
 title = "Start a Risk by its id and list it in In Progress of fgraph status"
 description = "Each reader the start of an item goes through reads the five kinds held. A Risk waits for what it depends on, is counted by limits.started and development.parallel, shares files as any item does, owns its branch and its Tasks in its worktree, and starts whatever the state of its Feature. Changes src/flowgraph/item/moves.py, src/flowgraph/command/start.py, src/flowgraph/command/start_branch.py, src/flowgraph/across/relation_depends.py, src/flowgraph/status/rows.py, src/flowgraph/status/view.py, src/flowgraph/development/driver.py, src/flowgraph/development/limits.py, src/flowgraph/development/parallel.py, src/flowgraph/development/overlap.py, src/flowgraph/development/scope.py, src/flowgraph/development/task_scope.py, src/flowgraph/development/worktrees.py, src/flowgraph/brief/path_scope.py, src/flowgraph/parser/unread.py, tests/functional/test_risk_start.py, tests/functional/test_risk_unread.py, tests/functional/test_add_risk.py, tests/functional/test_wrong_kind_id.py, tests/functional/test_start_story.py, tests/functional/test_complete_upkeep.py and tests/development/overlap/test_shared_files.py.\nRead only: src/flowgraph/status/waits.py, src/flowgraph/status/placed.py, src/flowgraph/risk/model.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q --runxfail tests/functional/test_risk_start.py && ! grep -q '^@STARTS' tests/functional/test_risk_start.py"
 expected_output = "src/flowgraph/item/moves.py and src/flowgraph/command/start.py start a Risk and src/flowgraph/status/view.py lists it; tests/functional/test_risk_start.py holds no STARTS mark and passes."
 created = 2026-12-15 19:36:34+00:00
+started = 2026-12-15 19:40:29+00:00
+completed = 2026-12-15 19:48:42+00:00
+commit = "e87297bc051d066de76fccc3d171fd9c61e3b775"
 
 [[tasks]]
 id = "T-1896"
-state = "backlog"
+state = "completed"
 title = "Take a started Risk in fgraph block, unblock, hand and note --progress"
 description = "A lane that works a Risk is blocked and handed as one that works a Story. Changes src/flowgraph/item/id.py, src/flowgraph/item/hand.py, src/flowgraph/item/moves.py (block and unblock), src/flowgraph/parser/unread.py, tests/functional/test_risk_land.py, tests/functional/test_risk_unread.py, tests/functional/test_risk_work.py, tests/functional/test_add_risk.py, tests/functional/test_block_work_item.py, tests/functional/test_block_feature.py, tests/functional/test_remove_task.py, tests/functional/test_hand_refused.py, tests/functional/test_wrong_kind_id.py and tests/item/test_item_id.py (the refusal of a wrong id names the Risk).\nRead only: src/flowgraph/item/progress.py, src/flowgraph/command/block.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q --runxfail tests/functional/test_risk_land.py -k 'blocked_and_unblocked or handed_and_noted' && ! grep -q '^@WORKS' tests/functional/test_risk_land.py"
 expected_output = "src/flowgraph/item/id.py and src/flowgraph/item/hand.py take a Risk; the tests of tests/functional/test_risk_land.py named blocked_and_unblocked and handed_and_noted hold no WORKS mark and pass."
 created = 2026-12-15 19:36:37+00:00
+started = 2026-12-15 19:48:44+00:00
+completed = 2026-12-15 19:57:39+00:00
+commit = "0f65c63cd11fa983be9b496676ee18319da6ec94"
 
 [[tasks]]
 id = "T-1897"
-state = "backlog"
+state = "completed"
 title = "Land a Risk with the answer mitigated alone"
 description = "The refusals are read before the merge is kept: read after it, main has moved. A Risk that holds Tasks is mitigated by them, so no item it depends on is read, and one of its Tasks at least is completed: with every Task removed the answer mitigated is refused, at the landing and at fgraph complete, with a line that says so. A Risk that holds a Task is completed with the commit the development needs, one with none keeps none. The decision is a plain line. Changes src/flowgraph/command/land.py, src/flowgraph/command/land_checks.py, src/flowgraph/development/approval.py, src/flowgraph/item/risk_complete.py, src/flowgraph/item/moves.py, src/flowgraph/parser/unread.py, tests/functional/test_risk_land.py, tests/functional/test_add_risk.py and tests/functional/test_land_work_item.py.\nRead only: src/flowgraph/work_item/moves.py, src/flowgraph/criterion/hazard.py, src/flowgraph/command/land_pull.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q --runxfail tests/functional/test_risk_land.py -k 'landing_completes or landing_with' && ! grep -q '^@LANDS' tests/functional/test_risk_land.py"
 expected_output = "src/flowgraph/command/land.py lands a Risk and src/flowgraph/item/risk_complete.py holds its refusals; the tests of tests/functional/test_risk_land.py named landing_completes and landing_with hold no LANDS mark and pass."
 created = 2026-12-15 19:36:40+00:00
+started = 2026-12-15 19:57:41+00:00
+completed = 2026-12-15 20:04:53+00:00
+commit = "739a3fb944552b803c9ca4edbe207a6066e209db"
 
 [[tasks]]
 id = "T-1898"
-state = "backlog"
+state = "completed"
 title = "Count a landed Risk as a patch that waits for no answer in fgraph release"
 description = "fgraph verify refuses a Risk, so a release that asked its answer would refuse every release after it. Changes src/flowgraph/development/release_since.py, src/flowgraph/across/done_item.py, tests/functional/test_risk_start.py and tests/functional/test_risk_land.py (the AFTER marks, and the sentence of each module docstring on the marks).\nRead only: src/flowgraph/development/version.py, src/flowgraph/status/done.py.\nOut of bounds: src/flowgraph/command/react.py (B-0201) and src/flowgraph/mcp/."
 check = "uv run pytest -q --runxfail tests/functional/test_risk_start.py tests/functional/test_risk_land.py && ! grep -q xfail tests/functional/test_risk_start.py tests/functional/test_risk_land.py"
 expected_output = "src/flowgraph/development/release_since.py reads a landed Risk and asks no answer of it, and src/flowgraph/across/done_item.py prints verified none for it; tests/functional/test_risk_start.py and tests/functional/test_risk_land.py hold no xfail and pass."
 created = 2026-12-15 19:36:42+00:00
+started = 2026-12-15 20:04:56+00:00
+completed = 2026-12-15 20:06:56+00:00
+commit = "ba26ab09dd70b7a340676d1cf1640a68aa489b01"
 
 [[tasks]]
 id = "T-1899"
-state = "backlog"
+state = "completed"
 title = "Document the Tasks, the start and the landing of a Risk in the reference and the domain model"
 description = "Changes docs/reference.md (the section on the Risk, the list of what refuses one, note --progress, the landing that prints no run line) and docs/domain-model.md (the row of the Risk, the paragraph on status, the note on the kinds held, the two refusals that name every kind). That the close of a Risk starts no other item is B-0201 and is not written here. The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: tests/functional/risk_setup.py, tests/functional/test_risk_start.py, tests/functional/test_risk_land.py, src/flowgraph/item/commands.py, src/flowgraph/item/moves.py, src/flowgraph/item/id.py, src/flowgraph/item/hand.py, src/flowgraph/item/risk_complete.py, src/flowgraph/store/store.py, src/flowgraph/parser/unread.py, src/flowgraph/command/start.py, src/flowgraph/command/start_branch.py, src/flowgraph/command/land.py, src/flowgraph/command/land_checks.py, src/flowgraph/across/relation_depends.py, src/flowgraph/across/done_item.py, src/flowgraph/status/rows.py, src/flowgraph/status/view.py, src/flowgraph/brief/path_scope.py, src/flowgraph/development/driver.py, src/flowgraph/development/limits.py, src/flowgraph/development/parallel.py, src/flowgraph/development/overlap.py, src/flowgraph/development/scope.py, src/flowgraph/development/task_scope.py, src/flowgraph/development/worktrees.py, src/flowgraph/development/approval.py, src/flowgraph/development/release_since.py, tests/functional/test_add_risk.py, tests/functional/test_risk_unread.py, tests/functional/test_wrong_kind_id.py.\nRead only: docs/agents.md.\nOut of bounds: src/flowgraph/mcp/."
 check = "grep -q 'fgraph land R-0001 --answer' docs/reference.md && grep -q 'lands with the answer mitigated alone' docs/reference.md && grep -q 'since S-0320' docs/domain-model.md && uv run pytest -q tests/functional/test_risk_start.py tests/functional/test_risk_land.py tests/functional/test_risk_unread.py"
 expected_output = "docs/reference.md and docs/domain-model.md say how a Risk takes Tasks, is started and lands, its refusals, and what status, release, verify and show say of it."
 created = 2026-12-15 19:36:44+00:00
+started = 2026-12-15 20:06:57+00:00
+completed = 2026-12-15 20:10:59+00:00
+commit = "89b25c27e727aa4d9042ba5cc3bf462c266771e8"
 
 [[knowledge]]
 kind = "finding"

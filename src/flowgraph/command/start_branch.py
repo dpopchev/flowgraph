@@ -22,7 +22,7 @@ from flowgraph.feature import (
 from flowgraph.item.commands import ItemIdError, parse_item_id
 from flowgraph.parent import FeatureIdError, feature_id_text, parse_feature_id
 from flowgraph.record import Config, branched
-from flowgraph.store.store import Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.task import TaskId
 from flowgraph.work_item import (
     BlockedWorkItem,
@@ -128,7 +128,7 @@ def check_branch_free(
         _check_feature(item, slug, store, record, open_git)
         return
     try:
-        item_id = parse_item_id(item)
+        item_id = parse_item_id(item, HELD_KINDS)
     except ItemIdError:
         return
     match item_id:

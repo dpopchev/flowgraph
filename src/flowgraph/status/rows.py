@@ -6,7 +6,7 @@ The rows are read under their id by kind and then by number; the Backlog is in t
 from collections.abc import Mapping
 
 from flowgraph.parent import FeatureId, feature_id_text
-from flowgraph.store.store import KINDS, Store
+from flowgraph.store.store import HELD_KINDS, KINDS, Store
 from flowgraph.work_item import WorkItemId, WorkItemRow, parse_work_item_id
 
 # The state of a row in Backlog, as the record writes it.
@@ -21,6 +21,15 @@ def rows_by_id(store: Store) -> dict[WorkItemId, WorkItemRow]:
     return {
         parse_work_item_id(kind, row.id): row
         for kind in KINDS
+        for row in store.find_work_item_rows(kind)
+    }
+
+
+def held_rows_by_id(store: Store) -> dict[WorkItemId, WorkItemRow]:
+    """The row of every work item and every Risk under its id; for what a start waits for alone."""
+    return {
+        parse_work_item_id(kind, row.id): row
+        for kind in HELD_KINDS
         for row in store.find_work_item_rows(kind)
     }
 

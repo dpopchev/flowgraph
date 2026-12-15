@@ -11,6 +11,7 @@ from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.record import Config
 from flowgraph.record.config import DEVELOPMENT_APPROVER
 from flowgraph.record.layers import Approver, Merge, branched
+from flowgraph.store.store import HELD_KINDS
 from flowgraph.work_item import WorkItemIdError, work_item_id_text
 
 # The refusal of a landing held for the developer, with the id of the work item in both places.
@@ -49,7 +50,7 @@ def check_approved(item: str, approved: bool, config: Config) -> None:
         case _ as unreachable:
             assert_never(unreachable)
     try:
-        item_id = parse_work_item_id_of_any_kind(item)
+        item_id = parse_work_item_id_of_any_kind(item, HELD_KINDS)
     except WorkItemIdError:
         return
     raise ApprovalError(HELD.format(id=work_item_id_text(item_id)))

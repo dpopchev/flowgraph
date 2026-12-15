@@ -22,7 +22,7 @@ from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import OpenGit, kept_in
 from flowgraph.development.scope import scope_of, worktree_of_item
 from flowgraph.record.lock import LockRecord
-from flowgraph.store.store import KINDS, OpenStore, Store
+from flowgraph.store.store import HELD_KINDS, OpenStore, Store
 from flowgraph.term import Term
 from flowgraph.work_item import (
     STARTED,
@@ -51,7 +51,7 @@ def held_elsewhere(record: Path, open_git: OpenGit, open_store: OpenStore) -> fr
     return frozenset(
         row.id
         for other in others
-        for kind in KINDS
+        for kind in HELD_KINDS
         for row in open_store(other).find_work_item_rows(kind)
     )
 

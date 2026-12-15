@@ -199,5 +199,5 @@ def test_a_land_of_a_task_exits_with_two(ready: Path, repo: FakeGit) -> None:
     outcome = fgraph(["land", "T-0001", "--message", "feat: land a Task"], ready, repo)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
-        ["fgraph: error: 'T-0001' is no Story, Upkeep, Bug or Spike id"],
+        ["fgraph: error: 'T-0001' is no Story, Upkeep, Bug, Spike or Risk id"],
     )

@@ -28,7 +28,7 @@ from flowgraph.item.risk_complete import check_mitigated, decision_mark, risk_ev
 from flowgraph.knowledge import DECISION, KnowledgeLine, Mark, make_knowledge_line
 from flowgraph.record import DEVELOPMENT_ENABLED, Config, Now
 from flowgraph.risk import RISK
-from flowgraph.store.store import HELD_KINDS, KINDS, Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.task import TaskId, task_id_text
 from flowgraph.work_item import WorkItemId, parse_work_item_id, work_item_id_text
 from flowgraph.work_item.agent import NO_AGENT, AgentError, make_agent
@@ -41,7 +41,7 @@ def load_holder(store: Store) -> work_item.LoadHolder:
     def holder(task_id: TaskId) -> work_item.WorkItemState:
         ids = [
             parse_work_item_id(kind, row.id)
-            for kind in KINDS
+            for kind in HELD_KINDS
             for row in store.find_work_item_rows(kind)
         ]
         return work_item.holder_of(task_id, ids, store.load_work_item)
@@ -60,7 +60,7 @@ def start_item(
     AgentError when the agent is none or is given for a Task, or the refusal of the start;
     nothing is saved.
     """
-    match parse_item_id(item):
+    match parse_item_id(item, HELD_KINDS):
         case WorkItemId() as item_id:
             title = store.load_work_item(item_id).title
             named = make_slug(slug) if slug is not None else slug_of_title(title)
@@ -98,7 +98,7 @@ def block_item(item: str, reason: str, waiting_on: str, store: Store, now: Now) 
     A work item is named alone, a Task with its work item. Raises ItemIdError when the text is
     no id, or the refusal of the block; nothing is saved.
     """
-    match parse_item_id(item):
+    match parse_item_id(item, HELD_KINDS):
         case WorkItemId() as item_id:
             work_item.block_work_item(
                 item_id=item_id,
@@ -130,7 +130,7 @@ def unblock_item(item: str, store: Store) -> Written:
     A work item is named alone, a Task with its work item. Raises ItemIdError when the text is
     no id, or the refusal of the unblock; nothing is saved.
     """
-    match parse_item_id(item):
+    match parse_item_id(item, HELD_KINDS):
         case WorkItemId() as item_id:
             work_item.unblock_work_item(
                 item_id=item_id,
@@ -215,11 +215,11 @@ def complete_item(
     match parse_item_id(item, HELD_KINDS):
         case WorkItemId() as item_id:
             text = work_item_id_text(item_id)
-            if item_id.kind == RISK:
+            held = store.load_work_item(item_id)
+            if item_id.kind == RISK and not held.tasks:
                 evidence = risk_evidence(text, sha)
             else:
                 evidence = _evidence_given(text, sha, config)
-            held = store.load_work_item(item_id)
             check_mitigated(held, decision, store)
             when = now()
             line = None

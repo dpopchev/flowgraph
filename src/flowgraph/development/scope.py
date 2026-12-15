@@ -17,7 +17,7 @@ from flowgraph.item.commands import parse_work_item_id_of_any_kind
 from flowgraph.parent import feature_id_text
 from flowgraph.record import Settings
 from flowgraph.store.queue import Queue
-from flowgraph.store.store import Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term import Term
 from flowgraph.work_item import (
     BlockedWorkItem,
@@ -74,7 +74,7 @@ def scope_of(branch: str) -> Scope | None:
     if named is None:
         return None
     try:
-        owner = parse_work_item_id_of_any_kind(named.group(1))
+        owner = parse_work_item_id_of_any_kind(named.group(1), HELD_KINDS)
     except WorkItemIdError:
         return None
     return Scope(branch, owner)

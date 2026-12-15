@@ -54,13 +54,15 @@ commit = "2abfec0a3b15205408bc70331f6c8c4f88f2f4ae"
 
 [[tasks]]
 id = "T-1809"
-state = "started"
+state = "completed"
 title = "Add the option --side to fgraph knowledge and to the tool knowledge"
 description = "Changes src/flowgraph/across/knowledge_list.py (listed_knowledge, knowledge_text and show_knowledge take the side; the filter follows the live read, as the mark does; 244 lines today, 250 in the sample), src/flowgraph/across/knowledge_day.py (the line of none listed takes the side), src/flowgraph/across/knowledge_document.py (the output takes the side for both formats), src/flowgraph/across/knowledge_unreached.py (its one call of knowledge_text follows the new argument), src/flowgraph/parser/views.py (passes the side), src/flowgraph/parser/knowledge.py (the option, its choices those of SIDES, its help \"list the lines of one side alone: project or process\"), src/flowgraph/mcp/reads.py (the argument side of the tool knowledge, described \"one side alone\", those words exactly, so the listed tools measure the ceiling of T-1808) and tests/functional/test_knowledge_side.py (all seven xfail marks removed in this same commit). If src/flowgraph/across/knowledge_list.py goes over 250 lines, the filter and the pass of the side go to a new src/flowgraph/across/knowledge_sided.py, as B-0115#5 did, said in the hand-back. Governed by Q-0022#2 and B-0115#4. Left out: --side given with --unreached, which is ignored as a mark is, and a read that lists the lines placed on no side. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id.\nOut of bounds: every file under src/flowgraph/knowledge, src/flowgraph/held, src/flowgraph/work_item, src/flowgraph/feature, src/flowgraph/command and src/flowgraph/item, src/flowgraph/cli.py, tests/mcp/tools/test_listed_size.py, the docs."
 check = "uv run pytest -q --runxfail tests/functional/test_knowledge_side.py"
 expected_output = "fgraph knowledge --side project and --side process list the lines of that side alone, in text and in JSON; a line with no side is in neither list; fgraph knowledge with no --side lists every line as before. Another word is refused with exit 2 by the choices of the option, its last line naming project and process. With no line of the side the text reads \"no project knowledge lines in the record\", the word of the side after the word of a mark or of --live where one is given. The tool knowledge takes side, described \"one side alone\". tests/functional/test_knowledge_side.py holds no xfail mark and passes."
 created = 2026-12-15 06:01:26+00:00
 started = 2026-12-15 06:03:42+00:00
+completed = 2026-12-15 06:11:23+00:00
+commit = "7a4509f92dbbfc688c5635b9f0d8bad3ec742878"
 
 [[tasks]]
 id = "T-1810"

@@ -62,6 +62,15 @@ check = "uv run pytest -q --runxfail tests/functional/test_risk_land.py -k 'bloc
 expected_output = "src/flowgraph/item/id.py and src/flowgraph/item/hand.py take a Risk; the tests of tests/functional/test_risk_land.py named blocked_and_unblocked and handed_and_noted hold no WORKS mark and pass."
 created = 2026-12-15 19:36:37+00:00
 
+[[tasks]]
+id = "T-1897"
+state = "backlog"
+title = "Land a Risk with the answer mitigated alone"
+description = "The refusals are read before the merge is kept: read after it, main has moved. A Risk that holds Tasks is mitigated by them, so no item it depends on is read, and one of its Tasks at least is completed: with every Task removed the answer mitigated is refused, at the landing and at fgraph complete, with a line that says so. A Risk that holds a Task is completed with the commit the development needs, one with none keeps none. The decision is a plain line. Changes src/flowgraph/command/land.py, src/flowgraph/command/land_checks.py, src/flowgraph/development/approval.py, src/flowgraph/item/risk_complete.py, src/flowgraph/item/moves.py, src/flowgraph/parser/unread.py, tests/functional/test_risk_land.py, tests/functional/test_add_risk.py and tests/functional/test_land_work_item.py.\nRead only: src/flowgraph/work_item/moves.py, src/flowgraph/criterion/hazard.py, src/flowgraph/command/land_pull.py.\nOut of bounds: src/flowgraph/mcp/."
+check = "uv run pytest -q --runxfail tests/functional/test_risk_land.py -k 'landing_completes or landing_with' && ! grep -q '^@LANDS' tests/functional/test_risk_land.py"
+expected_output = "src/flowgraph/command/land.py lands a Risk and src/flowgraph/item/risk_complete.py holds its refusals; the tests of tests/functional/test_risk_land.py named landing_completes and landing_with hold no LANDS mark and pass."
+created = 2026-12-15 19:36:40+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of S-0320 are the draft of sonnet-s0320 of 2026-12-15 on main at f152afc8a (seven sample commits, make check exit 0, 10380 passed), agreed by the coordinator with two changes. (1) The answer mitigated of a Risk that holds Tasks needs one completed Task, at the landing and at fgraph complete: a removed Task mitigates nothing, as a removed item it depends on does not (F-0055#1 (2)); the sample took a landing with every Task removed. (2) The close of a Risk that starts the next work item of its Feature is a defect of main, filed as a Bug of its own and not mended here. Chosen with the draft: a started Risk counts in limits.started and development.parallel and is listed in In Progress; a Risk under a Feature starts whatever the state of the Feature; block, unblock, hand and note --progress take it, as no other Story of F-0055 teaches them. Left out: fgraph flow and fgraph watch of a Risk, a landing through a pull request with a tracker set (S-0324), fgraph brief (S-0325). Noted by the coordinator on 2026-12-15."

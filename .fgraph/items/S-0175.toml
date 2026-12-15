@@ -64,3 +64,12 @@ kind = "finding"
 text = "Open at the review of its first-pass Tasks, from their draft of 2026-11-25: (1) On this shape S-0175 needs S-0174: the rows of is a and part of come only from term files read through the index. phase4.json says S-0175 waits for S-0173 alone. Work S-0174 before S-0175, as the order given does, or route the terms in S-0175 itself. Its first Task stops when S-0174 has not landed. (2) The supersedes and the governs of the knowledge lines are drafted as no rows, the smallest reading, since the graph lists those lines apart. The test states there are none. If they should be rows, the subject of a line is its ref (S-0002#2), which no edge has today. (3) file_edges reads the raw keys of the TOML, a second place that knows the keys of the held files. Only the functional test of S-0175 catches a renamed key. Phase 3 (F-0030, the state types) may move them. The alternative derives the edges from the domain rows, which needs the index at the Store level. (4) Worktrees: the index of main holds the copy of main of a started work item, while fgraph graph run on main prints the edges of its worktree's copy. The Then holds on a record with no worktree copy, as the test is. (5) Nothing of fgraph reads the table: the Then is a developer's query. A reader inside fgraph, such as graph or the check of the relations answered from the rows, is not drafted. (6) The removal of the rows of deleted files runs at every open of an index: a stat per row. One command opens many stores across the worktrees (Q-0005 counts them), so the review should weigh it against the count Q-0005 gives. (7) U-0018: nodes_and_edges of src/flowgraph/graph/view.py is changed by it (the rows read once). No Task of S-0175 touches that module, but the edge set fgraph graph prints is what the test compares, so a change in the kinds of edge there is caught there."
 noted = 2026-11-25 11:02:52+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0175#2 closed with the removal of S-0175, a Story of F-0034 removed after Q-0005 was answered no; no work is left on a removed item (review of sonnet-openfindings, 2026-12-15, which read its state). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:52:14+00:00
+side = "process"
+supersedes = [
+    "S-0175#2",
+]

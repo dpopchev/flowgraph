@@ -20,7 +20,6 @@ NOW = datetime(2026, 1, 1, tzinfo=UTC)
 CONFIG = ".fgraph/config.toml"
 SET_BACKLOG = ["config", "set", "status.backlog", "5"]
 UNSET_GATE = ["config", "unset", "development.gate"]
-REASON = "B-0194: an unset of an absent key over a hand-edited file makes no commit"
 
 
 @pytest.fixture
@@ -44,7 +43,6 @@ def repo(tmp_path: Path) -> FakeGit:
     return repo
 
 
-@pytest.mark.xfail(strict=True, reason=REASON)
 def test_the_history_holds_the_unset_commit_over_first(repo: FakeGit) -> None:
     assert [message for _, message in reversed(repo.subjects("main"))] == [
         "fgraph: unset development.gate in the record",
@@ -52,11 +50,9 @@ def test_the_history_holds_the_unset_commit_over_first(repo: FakeGit) -> None:
     ]
 
 
-@pytest.mark.xfail(strict=True, reason=REASON)
 def test_nothing_is_left_uncommitted_after_the_unset(repo: FakeGit) -> None:
     assert repo.uncommitted(repo.checkout) == []
 
 
-@pytest.mark.xfail(strict=True, reason=REASON)
 def test_the_commit_holds_the_config_file_alone(repo: FakeGit) -> None:
     assert repo.changed_files(repo.head(repo.checkout).sha) == [CONFIG]

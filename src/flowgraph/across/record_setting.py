@@ -224,5 +224,7 @@ def unset_setting(
     after = without_setting(load_settings(), name)
     config = make_config(settings_text(after))
     save_settings(after)
-    written = Written(f"unset {_line(key, config)}\n", f"chore: unset {name} in the record")
+    written = Written(
+        f"unset {_line(key, config)}\n", f"chore: unset {name} in the record", also=(CONFIG,)
+    )
     return SettingSet(written, config)

@@ -20,3 +20,4 @@ kind = "finding"
 text = "Confirmed by the coordinator on 2026-12-05: fgraph start B-0082 was refused as sharing src/flowgraph/status/feature_lines.py with S-0198 while the title of T-1063 held 'its table of src/flowgraph/ subpackages', and started at once after that title alone was reworded without src/flowgraph/ (its description and output had already been reworded, the refusal holding). So the title of a Task is read as naming files, and a folder word in it names every file under the folder. Not checked: whether the description and the output are read the same way."
 noted = 2026-12-05 12:57:24+00:00
 mark = "standing"
+side = "project"

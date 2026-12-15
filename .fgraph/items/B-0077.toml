@@ -44,3 +44,12 @@ kind = "finding"
 text = "First-draft Tasks B-0077, drafted on 2026-12-04 by read-only subagent sonnet-b0082 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of B-0077 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) only the one passage near line 3346 is stale: the sibling passage near line 3322-3330 (Written.happened, reacted of src/flowgraph/command/react.py restores the files) is already right, and the Task leaves it Stale in the item against main on 2026-12-04: (1) the item cites src/flowgraph/item/react.py: the file is src/flowgraph/command/react.py on main (reacted at line 138, restore_files at 47 and following); complete_item is in src/flowgraph/item/moves.py:177 (2) the passage reads only 'The Feature is saved before the work item, and on `main`' with no clause on a refused save; the true order is the opposite"
 noted = 2026-12-04 17:40:21+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0077#1 is answered by B-0077 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:48:58+00:00
+side = "process"
+supersedes = [
+    "B-0077#1",
+]

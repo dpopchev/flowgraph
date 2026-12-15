@@ -105,13 +105,11 @@ class TestACommitAfterTheTagWithNothingCompleted:
         tagged.commit_all(tagged.checkout, "docs: a commit on main after the tag")
         return tagged
 
-    @pytest.mark.xfail(strict=True)
     def test_patch_tags_the_next_patch_on_the_head_of_main(self, committed: FakeGit) -> None:
         released = fgraph(["release", "--patch"], committed.checkout, committed)
         expected = (0, f"tagged v0.1.1 at {committed.heads['main'][:7]}\n")
         assert (released.status, released.out) == expected
 
-    @pytest.mark.xfail(strict=True)
     def test_version_tags_the_version_above_the_last_tag(self, committed: FakeGit) -> None:
         released = fgraph(["release", "--version", "v0.2.0"], committed.checkout, committed)
         assert (released.status, version_tags(committed)) == (0, ["v0.1.0", "v0.2.0"])

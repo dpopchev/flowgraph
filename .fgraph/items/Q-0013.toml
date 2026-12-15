@@ -46,6 +46,7 @@ kind = "decision"
 text = "An item created in the tracker is listed by fgraph with a ready fgraph add line of its kind, its title, description and external name filled and the parts of its criterion left for the developer, and fgraph never adds it itself: it keeps every item of the record valid with one step left to the developer and about 6 files changed, where reading acceptance criteria refuses items that have none on every pull (about 7 files) and a new unshaped kind costs about 30 files and two steps. Compared by lane sonnet-q0013 on 2026-12-11 from the code; decided by the coordinator under F-0052#3. (answer It is listed with a ready fgraph add line and never added by fgraph.)"
 noted = 2026-12-11 21:09:27+00:00
 mark = "standing"
+side = "project"
 
 [[knowledge]]
 kind = "decision"

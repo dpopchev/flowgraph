@@ -25,3 +25,12 @@ description = "Changes src/flowgraph/status/show.py (show_text leaves the decisi
 check = "uv run pytest -q tests/functional/test_show_decision_once.py tests/functional/test_complete_spike.py tests/functional/test_complete_spike_answer.py"
 expected_output = "The text of fgraph show of a Spike whose knowledge line holds its decision prints that decision once, on the line under Knowledge with its ref, and its answer stays under the hypothesis; a decision no line holds is printed under the hypothesis as before; the JSON form does not change. tests/functional/test_show_decision_once.py, a new file, shows it, a line superseded later included, and docs/reference.md says it."
 created = 2026-12-15 11:42:00+00:00
+
+[[tasks]]
+id = "T-1853"
+state = "backlog"
+title = "Skip the reason of a removal its knowledge line holds in the text of fgraph show"
+description = "Changes src/flowgraph/status/show.py (show_text leaves the reason out when a decision line of the item holds it, by the helper of the Task before it; its docstring says it), tests/functional/test_show_reason_once.py (new, written first and seen failing) and docs/reference.md (the passage on a removal with --about or --governs near its line 5088).\nThe last Task of the work item: its commit runs the gate make check. It also names tests/functional/test_show_decision_once.py, tests/functional/test_complete_spike.py and tests/functional/test_complete_spike_answer.py, so a failure of the gate in one of them is fixed within it.\nOut of bounds: every other file, the JSON form and every writer of the record."
+check = "uv run pytest -q tests/functional/test_show_reason_once.py"
+expected_output = "The text of fgraph show of a removed work item whose knowledge line holds its reason prints that reason once, on the line under Knowledge with its ref; a reason no line holds is printed under reason as before; the JSON form does not change. tests/functional/test_show_reason_once.py, a new file, shows it, a line superseded later included, and docs/reference.md says it."
+created = 2026-12-15 11:42:00+00:00

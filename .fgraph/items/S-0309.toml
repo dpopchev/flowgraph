@@ -41,13 +41,14 @@ commit = "603577c44bf81d70328b1917495224f52359158c"
 
 [[tasks]]
 id = "T-1808"
-state = "backlog"
+state = "started"
 title = "Raise the ceiling of the listed tools for the side of the tool knowledge"
 description = "Changes tests/mcp/tools/test_listed_size.py alone, as B-0154#2 rules: the ceiling goes from 19785 to 19870. The 85 characters were measured by drafter sonnet-s0309 on main at b5b0322ce: they are the argument side of the tool knowledge, a choice of project or process or none, described \"one side alone\", those words exactly.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/mcp/tools/test_listed_size.py"
 guard = true
 expected_output = "CEILING of tests/mcp/tools/test_listed_size.py is 19870, with the comment line \"19870 with the side of the tool knowledge, S-0309\", and the test passes."
 created = 2026-12-15 06:01:16+00:00
+started = 2026-12-15 06:03:24+00:00
 
 [[tasks]]
 id = "T-1809"

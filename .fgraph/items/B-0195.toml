@@ -33,13 +33,15 @@ commit = "06f4f0d3ff17d4b411c2698aeaae93c649653272"
 
 [[tasks]]
 id = "T-1851"
-state = "started"
+state = "completed"
 title = "Write the mark of a cited file into the two docs"
 description = "Changes docs/reference.md (the passage on the files a Task names, near its line 1284) and docs/domain-model.md (the passage on the commit of a Task near its line 2876, and the passage on the start overlap near its line 4116).\nThe last Task of the work item: its commit runs the gate make check. It also names src/flowgraph/work_item/paths.py, tests/work_item/test_overlap_files.py and tests/development/named_files/test_files_not_named.py, so a failure of the gate in one of them is fixed within it.\nOut of bounds: every other file."
 check = "git grep -q -F \"Read only:\" -- docs/reference.md && git grep -q -F \"Read only:\" -- docs/domain-model.md"
 expected_output = "docs/reference.md and docs/domain-model.md, where each says a text is read up to the words \"Out of bounds\" alone, say in a sentence of its own that the words \"Read only\" and a colon end it the same way, for a file a Task cites and does not change: a start beside a work item that changes it is not refused, and a commit that changes it is. The lines added are wrapped as the lines around them are."
 created = 2026-12-15 11:35:00+00:00
 started = 2026-12-15 11:36:18+00:00
+completed = 2026-12-15 11:39:03+00:00
+commit = "bddaf21e148407d93bac3a5eaa623871e6b8a56b"
 
 [[knowledge]]
 kind = "finding"

@@ -16,3 +16,14 @@ observed = "fgraph release with a flag that tags, under delivery.push = true and
 expected = "The line of fgraph release that says main is not pushed names the command that pushes it, as the last push of a landing does since B-0148; the tag made is kept and the exit status is as today."
 steps = "Not run yet, so written as the recipe to try: git init a repository beside a bare remote whose pre-receive hook exits 1; fgraph init; fgraph config set delivery.push true; add, start, commit, complete and land one Story with one Task; fgraph release --yes; read the line that says main is not pushed."
 seen_on = "0.58.0"
+
+[[knowledge]]
+kind = "finding"
+text = "The steps of B-0191 as filed never reach the line it names, so it is neither shown nor refuted and no Task is drafted: fgraph release pushes main only when delivery.push is on and delivery.bump made a commit or delivery.install committed its note (read by drafter haiku-b0191 on 2026-12-15 in src/flowgraph/development/release.py and src/flowgraph/development/release_install.py, not run), and the steps set neither key. Run by that drafter on fgraph 0.58.0, three throwaway records with a bare remote whose pre-receive hook refuses main once a file is set: with main refused before the landing and the Story landed, fgraph release --yes exit 2, \"git push --quiet origin refs/tags/v0.1.0:refs/tags/v0.1.0 failed ... -- v0.1.0 is tagged at d5f534e, it is not pushed\", the tag kept and no command named for the tag either; with nothing refused, tagged and pushed, exit 0. The steps also lacked development.enabled, a first accepted push and fgraph verify before the release. Seen beside it and not explained: two refused pushes of a landing answered differently, once \"S-0001 is landed at f22aa3b, main is not pushed -- run git push origin refs/heads/main:refs/heads/main\" with the Story completed, once \"main is not pushed -- S-0001 is merged at ecf0e35 and not completed -- run fgraph land S-0001 again\". The next smallest run: the same record with delivery.bump set to a command that takes {version}, main refused at the release. Open for the developer: run that and rewrite the steps, widen the Bug to the refused push of the tag, which is shown, or remove it."
+noted = 2026-12-15 10:01:33+00:00
+mark = "open"
+side = "project"
+about = [
+    "release",
+    "delivery",
+]

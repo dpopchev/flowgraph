@@ -29,13 +29,14 @@ invariants = [
 
 [[tasks]]
 id = "T-1893"
-state = "backlog"
+state = "started"
 title = "Write the criterion tests of a Risk that takes Tasks, starts and lands"
 description = "Changes tests/functional/risk_setup.py (new: the setup the two test files share, on the fake git), tests/functional/test_risk_start.py (new) and tests/functional/test_risk_land.py (new). The marks are named ADDS and STARTS in the first test file, WORKS, LANDS and AFTER in the second; each later Task takes its own off. The first covers add task on a Risk; the start, its branch and worktree; a Risk with no Task refused; a Risk that waits for an open item refused; the row of status; the count in limits.started; a start with no id and the landing of another item, neither of which starts a Risk, also where it alone could start; a Risk under a completed Feature. The second covers block, unblock, hand and note --progress; the landing with its decision and no run line; a landing with no answer, with another than mitigated, with an open Task, and, named landing_with_every_task_removed, with no completed Task, each refused with main and the branch where they were; verify refused; release counting a patch; the block Done of show. That the close of a Risk starts no other item is B-0201 and is not tested here. Run both files once with --runxfail before the commit and see each marked test fail.\nRead only: tests/functional/command.py, tests/functional/fake_git.py, tests/functional/test_land_work_item.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_risk_start.py tests/functional/test_risk_land.py && grep -q xfail tests/functional/test_risk_land.py"
 guard = true
 expected_output = "tests/functional/risk_setup.py, tests/functional/test_risk_start.py and tests/functional/test_risk_land.py, three new files, hold the four invariants of S-0320 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0320."
 created = 2026-12-15 19:36:29+00:00
+started = 2026-12-15 19:37:34+00:00
 
 [[tasks]]
 id = "T-1894"

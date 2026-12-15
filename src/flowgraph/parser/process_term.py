@@ -3,8 +3,8 @@
 from flowgraph.term.process import TermOf, term_of
 
 LINE = (
-    "fgraph: warning: {} is a term of the process: it cannot be removed, renamed or amended, "
-    "so the meaning given with --means stays\n"
+    "fgraph: warning: {} is a term of the process: it cannot be removed or renamed, "
+    "and it stays on the side of the process\n"
 )
 
 

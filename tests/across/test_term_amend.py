@@ -13,6 +13,7 @@ from flowgraph.item.commands import Written
 from flowgraph.store.queue import make_queue
 from flowgraph.store.store import Store, TermStore
 from flowgraph.term import Term, TermNotFoundError, make_term, relate
+from flowgraph.term.process import TermOf
 from flowgraph.work_item import NoPartError, NoSuchPartError
 
 pytestmark = pytest.mark.command
@@ -66,11 +67,10 @@ def test_a_term_the_record_holds_none_of_is_not_found() -> None:
         amend_term_item("widget", "new", (), store([], []))
 
 
-def test_a_term_of_the_process_is_refused() -> None:
-    with pytest.raises(
-        ProcessTermError, match=re.escape("story cannot be amended: it is a term of the process")
-    ):
-        amend_term_item("story", "new", (), store([STORY_TERM], []))
+def test_a_term_of_the_process_has_its_meaning_amended() -> None:
+    saved: list[Term] = []
+    amend_term_item("story", "new", (), store([STORY_TERM], saved))
+    assert saved == [make_term("story", "new", ADDED)]
 
 
 def test_a_blank_meaning_is_refused() -> None:
@@ -91,10 +91,10 @@ def test_an_option_beside_the_meaning_is_refused() -> None:
         amend_term_item("widget", "new", ("--title", "--about"), store([WIDGET], []))
 
 
-def test_a_refused_amend_saves_nothing() -> None:
+def test_a_refused_side_of_a_term_of_the_process_saves_nothing() -> None:
     saved: list[Term] = []
     with pytest.raises(ProcessTermError):
-        amend_term_item("story", "new", (), store([STORY_TERM], saved))
+        amend_term_item("story", None, (), store([STORY_TERM], saved), side=TermOf.PROJECT)
     assert saved == []
 
 

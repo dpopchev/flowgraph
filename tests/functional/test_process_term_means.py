@@ -1,8 +1,8 @@
 """The criterion of B-0190: the meaning of a term of the process is reworded, its name and side kept.
 
 Run in process on a record in a temporary directory, through tests/functional/command.py, with no
-git process started (F-0047#1). The four tests marked xfail fail until the amend is taken; the
-four refusals stay.
+git process started (F-0047#1). The meaning of a term of the process is amended; its name and its
+side are refused as before.
 """
 
 from pathlib import Path
@@ -40,15 +40,12 @@ class TestTheMeaningOfAProcessTermAmended:
     def amended(self, record: Path) -> Outcome:
         return fgraph(AMEND, record)
 
-    @pytest.mark.xfail(strict=True)
     def test_amend_exits_with_zero(self, amended: Outcome) -> None:
         assert amended.status == 0
 
-    @pytest.mark.xfail(strict=True)
     def test_amend_says_the_term_is_amended(self, amended: Outcome) -> None:
         assert amended.out == "amended knowledge-line\n"
 
-    @pytest.mark.xfail(strict=True)
     def test_terms_lists_the_reworded_meaning(self, amended: Outcome, record: Path) -> None:
         assert f"  knowledge-line  {REWORDED}\n" in fgraph(["terms"], record).out
 
@@ -58,7 +55,6 @@ class TestTheWarningOfAProcessTermAdded:
     def added(self, tmp_path: Path) -> Outcome:
         return fgraph(ADD, tmp_path)
 
-    @pytest.mark.xfail(strict=True)
     def test_add_warns_with_the_new_words_on_stderr(self, added: Outcome) -> None:
         assert added.err == WARNING
 

@@ -123,13 +123,10 @@ def test_a_refused_amend_exits_two_and_writes_nothing(
     assert (last_error(outcome), repo.head(checkout).sha) == ((2, said), head)
 
 
-def test_a_term_of_the_process_is_refused(checkout: Path, repo: FakeGit) -> None:
+def test_a_term_of_the_process_has_its_meaning_amended(checkout: Path, repo: FakeGit) -> None:
     fgraph(["add", "term", "gate", "--means", "a check"], checkout, repo)
     outcome = fgraph(["amend", "gate", "--means", "x"], checkout, repo)
-    assert last_error(outcome) == (
-        2,
-        "fgraph: error: gate cannot be amended: it is a term of the process",
-    )
+    assert outcome.out == "amended gate\n"
 
 
 def test_a_branch_of_a_work_item_refuses_it(checkout: Path, repo: FakeGit, tmp_path: Path) -> None:

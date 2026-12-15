@@ -87,3 +87,12 @@ about = [
     "side",
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "One full gate of lane haiku-s0310 on 2026-12-15 failed on a timeout that the change did not cause: the setup of two tests of tests/functional/test_quickstart.py (test_the_commands_each_exit_0 and test_the_page_says_how_many_commands_it_has) ran past 120 s, 10054 passed and 2 errors, while a drafter of this session ran a full suite on the same machine. The file alone passes, 9 tests in 14.30 s, and the gate on the final tree passed, 10056. Kept as found and not filed as a work item by the coordinator, since the load was two suites this session ran at once; filed as a Bug if it is met with one suite running alone."
+noted = 2026-12-15 06:46:19+00:00
+mark = "open"
+about = [
+    "gate",
+]

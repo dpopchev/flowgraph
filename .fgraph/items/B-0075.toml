@@ -72,6 +72,7 @@ kind = "decision"
 text = "The developer agreed on 2026-12-03 (agree-all) the Tasks of B-0075 drafted by read-only subagent sonnet-b0075: the new words for a work item the record does not hold alone (an amend, a Task for another Story or a remove keeps its words); --filed-during names the work item the branch writes; no MCP test, as the MCP add tools run the same run() of cli.py; the guards (exit 2, nothing written) named inside T-1037. T-1037 the red test, T-1038 the refusal in development/scope.py and docs/reference.md. Complexity low."
 noted = 2026-12-03 16:22:48+00:00
 mark = "standing"
+side = "process"
 
 [[knowledge]]
 kind = "decision"

@@ -1,5 +1,5 @@
 id = "S-0313"
-state = "backlog"
+state = "started"
 title = "A developer places a knowledge line already noted on the side of the project or of the process"
 description = "What Q-0022#2 left to the items that build it: a line noted before S-0312 holds no side, so on a record of today every read of one side lists nothing (the record of flowgraph: 1010 live lines, 136 of them standing, none with a side, counted by drafter sonnet-s0309 on 2026-12-15). Governed by S-0313#3: the side is set once on the line itself, the one exception to a knowledge line never being amended, and the passages that state that rule are reworded with it; the meaning of the term knowledge-line is reworded by the coordinator on main at the landing. The comparison of the two routes is S-0313#2. Left out: giving the standing lines of a record their sides in one run, and a tool of fgraph mcp for it. Its Tasks are drafted before its start."
 parent = "F-0054"
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-15 05:10:22+00:00
+started = 2026-12-15 06:57:31+00:00
+agent = "sonnet-s0313"
 depends_on = [
     "S-0309",
 ]

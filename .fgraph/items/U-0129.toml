@@ -18,6 +18,11 @@ progress = [
 filed_during = "S-0306"
 amends = "S-0306"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-u0129 on 2026-12-15 on main at 39bc6262c, the installed fgraph mcp over stdio (initialize, tools/list), beside the server of 8fb9a6dec, the main before it, run from a plain clone. Both list 33 tools with the same names in the same order; one difference alone: the argument description of the tool amend, \"a blank clears it\" before and \"a blank clears it, not a Spike's\" after. The compact size of the tools array is 19885, 19870 before, against the ceiling of 19885 in tests/mcp/tools/test_listed_size.py: equal to it and not above, which is what that test asks, where the Then says under. The size was measured from the list answered, the test itself run by the gate of the landing."
+on = 2026-12-15 10:40:46+00:00
+
 [criterion]
 given = "the server of fgraph mcp of this repository"
 when = "a client lists its tools"

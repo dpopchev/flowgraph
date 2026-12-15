@@ -23,6 +23,16 @@ invariants = [
     "once the Risk is completed its counterpart is in the state the mapping gives a completed item",
 ]
 
+[[tasks]]
+id = "T-1919"
+state = "backlog"
+title = "Write the criterion tests of the counterpart of a Risk"
+description = "On the fakes of the tests of the tracker, with no call to a real one. Changes tests/tracker/test_push_risk.py, tests/tracker/test_risk_moves.py, tests/tracker/test_pull_risk.py, tests/record/config/test_config_tracker_risk.py and tests/tracker/risk_pushed.py (all new, the last their setup). The marks are named by the Task that takes them off. Run the four once with --runxfail before the commit and say how many fail.\nRead only: tests/tracker/pushed.py, tests/tracker/started.py, tests/functional/command.py, tests/functional/fake_git.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/tracker/test_push_risk.py tests/tracker/test_risk_moves.py tests/tracker/test_pull_risk.py tests/record/config/test_config_tracker_risk.py && grep -q xfail tests/tracker/test_push_risk.py"
+guard = true
+expected_output = "tests/tracker/test_push_risk.py, tests/tracker/test_risk_moves.py, tests/tracker/test_pull_risk.py and tests/record/config/test_config_tracker_risk.py, new files, hold the three invariants of S-0324 and the moves and the pull of a Risk as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0324."
+created = 2026-12-15 22:36:12+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of S-0324 are the draft of sonnet-s0324 of 2026-12-16 on main at 2a7801e8f (make check exit 0 on its last state), agreed by the coordinator with checks that refuse a mark left on. Invariant 2 is read by its words as for each other kind: no kind has a type or a tag by default, so with tracker.type-risk unset the plan and the push of a record with a Risk are refused, naming the key, as with a Story and tracker.type-story unset, and with tracker.tag-risk unset the counterpart has no tag. Its cost: a record of fgraph 0.60.0 with a tracker and a Risk, whose push warns and leaves the Risk out today, is refused until the key is set, and an fgraph of 0.60.0 or older refuses every command on a record whose configuration holds a new key; both are said in the docs. Not taken: to skip a Risk with no type with a warning, which hides what is not mirrored; the type of a Story in its place. The trigger, the impact and the response are not sent, as the criterion of no other kind is (B-0175). A counterpart of the type of a Risk made in the tracker is listed by the pull with no add line, since fgraph add risk takes no external name. A counterpart on a real tracker is not seen by the draft. Noted by the coordinator on 2026-12-16."

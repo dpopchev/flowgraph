@@ -19,6 +19,11 @@ depends_on = [
     "S-0326",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0319 on 2026-12-15 with the code of main at f152afc8a, which holds the landing 786badd6f, in throwaway repositories, 1 run of each; every refusal exited 2 and left .fgraph with the same checksum. (1) resolved and accepted: \"completed R-0001\", status lists \"R-0001  resolved  A\" and \"R-0002  accepted  B\" under Completed, the JSON each answer, and knowledge each decision with its answer; the same with the development on, one commit on main for each. (2) The decision of the accepted Risk is listed by knowledge --mark standing and by context, that of the resolved one holds no mark; a Story's line that supersedes it left status, knowledge and graph at exit 0. (3) mitigated was refused with no item it depends on, with one in Backlog and with one removed, each named, and taken with one completed of two. (4) No answer, no decision, a blank decision, the word maybe and the word occurred were each refused and the Risk stayed open."
+on = 2026-12-15 18:31:38+00:00
+
 [criterion]
 given = "a record with an open Risk that holds no Task"
 when = "fgraph complete R-0001 --answer WORD --decision TEXT is run, then fgraph status and fgraph knowledge"

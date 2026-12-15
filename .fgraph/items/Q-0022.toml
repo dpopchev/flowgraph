@@ -55,6 +55,7 @@ kind = "decision"
 text = "The side of a knowledge line is written on the line by whoever notes it, project or process, the two sides a term has (S-0308#2), and the reads of lines of F-0054 filter by that field; a line that holds no side is listed as unplaced, never guessed. This line replaces Q-0022#1 for one word alone: that line named the sides domain or process, and the record names them project and process. The answer of the Spike, its counts and what it left to the items that build it stand as Q-0022#1 gives them: 47 of 50 lines classed alike by two readers, against 25 and 31 for the two rules that read the side from what the record holds. Corrected by the coordinator on 2026-12-15; the decision is the developer's of 2026-12-15 (check)."
 noted = 2026-12-15 04:53:36+00:00
 mark = "standing"
+side = "project"
 about = [
     "knowledge-line",
     "side",

@@ -133,6 +133,15 @@ kind = "deviation"
 text = "Layout only, on the word of the developer of 2026-12-05 (s197 widen), unchanged in scope: the widened paragraph of T-1080 is moved before 'Out of bounds:', since fgraph reads the files a Task names only up to those words (B-0053), so its whole paths and tests/functional/test_mcp_closing.py are named."
 noted = 2026-12-05 07:53:34+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0197#4 is answered by S-0197 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:47:41+00:00
+side = "process"
+supersedes = [
+    "S-0197#4",
+]
+
 [[progress]]
 text = "red: exit 4 (check fails before the file exists: pytest finds no file); 4 tests fail under --runxfail on the missing UTC word"
 noted = 2026-12-05 06:04:10+00:00

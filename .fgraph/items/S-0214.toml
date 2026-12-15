@@ -66,6 +66,15 @@ text = "First-draft Tasks T-1131, T-1132, T-1133, drafted with the Story on 2026
 noted = 2026-12-04 18:36:14+00:00
 mark = "open"
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0214#1 is answered by S-0214 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:47:31+00:00
+side = "process"
+supersedes = [
+    "S-0214#1",
+]
+
 [[progress]]
 text = "red: exit 1 (--runxfail: 7 failed, 5 passed)"
 noted = 2026-12-05 06:38:50+00:00

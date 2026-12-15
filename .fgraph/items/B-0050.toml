@@ -93,6 +93,15 @@ supersedes = [
     "B-0050#2",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0050#4 is answered by B-0050 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on its text alone, not checked against the code: it is the reading of a dirty work tree as tracked files alone. Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:50:12+00:00
+side = "process"
+supersedes = [
+    "B-0050#4",
+]
+
 [[progress]]
 text = "red: exit 1 (file absent before the Write: pytest found no file); then 2 passed, 4 xfailed"
 noted = 2026-12-01 12:03:04+00:00

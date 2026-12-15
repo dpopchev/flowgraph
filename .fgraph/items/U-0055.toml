@@ -76,6 +76,15 @@ kind = "deviation"
 text = "The commit of T-1101 (23f83090), docs-only by its description, also carries a 2-line reflow of the module docstring of src/flowgraph/command/block.py (+2 -2): the docstring T-1190 wrote (73e1ce12) failed ruff E501 at the make check gate, and lane sonnet-u0055 put the wrap into the next commit. A file named by the brief of U-0055, out of T-1101's own bounds; kept as committed (forward-only history), no behavior change."
 noted = 2026-12-06 10:37:37+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0055#1 is answered by U-0055 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:47:48+00:00
+side = "process"
+supersedes = [
+    "U-0055#1",
+]
+
 [[progress]]
 text = "red: exit 2 (import of FeatureUnblocked fails at collection)"
 noted = 2026-12-06 10:03:39+00:00

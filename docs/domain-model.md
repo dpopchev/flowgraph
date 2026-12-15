@@ -702,6 +702,10 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   optional free text: a blank one clears it; a Spike's description is refused unless
   it holds both lines, `falsified by:` and `budget:`, at the add and at an amend.
   The description of a Task is unchanged.
+- A Risk is amended by its title, its description, its complexity, its parent, its terms, what it
+  depends on and its trigger, its impact and its response (S-0326); a blank trigger or impact is
+  refused and a blank response clears it, a part of another form of criterion and a criterion it
+  realizes are refused naming it.
 - An amendment that names no part is refused.
 - Only a work item in Backlog is amended: a started or blocked one is amended
   with its deviation, a completed or removed one refused.

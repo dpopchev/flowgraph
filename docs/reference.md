@@ -4141,7 +4141,7 @@ The rest of fgraph does not read a Risk yet (S-0317), and each command says so o
   term it is about. `show` and `about` of that term list it.
 - A command that only reads, given the Risk, `about` or `brief`, prints `[WARN] not implemented
   yet: fgraph brief of a Risk: nothing is done with R-0001` alone, exit 0.
-- A command that would change the Risk, `amend`, `start`, `block`, `unblock`, `complete`, `land`,
+- A command that would change the Risk, `start`, `block`, `unblock`, `complete`, `land`,
   `remove`, `note` or `hand`, or write an item that names it, `add task --parent`, `--depends-on`,
   `--filed-during`, `--amends` or `--superseded-by`, writes nothing and exits 2:
   `fgraph: error: fgraph start does not take a Risk yet: nothing is done with R-0001`. So does the
@@ -4149,6 +4149,17 @@ The rest of fgraph does not read a Risk yet (S-0317), and each command says so o
   a Risk yet: F-0001 is kept, R-0001 is under it`.
 - `goal`, `verify`, `reorder` and `commit` take no Risk: they refuse its id with exit 2, as any
   text that is no id they take. A `start` with no id never starts one.
+
+`fgraph amend` rewrites a Risk in Backlog as it rewrites a Story (S-0326): `--title`,
+`--description`, `--complexity`, `--parent`, `--about` and `--depends-on`, and the parts of its
+criterion, `--trigger`, `--impact` and `--response`, one alone or several together. A blank
+`--trigger` or `--impact` exits 2 with `trigger is empty` or `impact is empty`, and a blank
+`--response` clears the response. A part of another kind, `--given`, `--when`, `--then`,
+`--invariant`, `--case`, `--hypothesis`, `--option`, `--measure`, `--observed`, `--expected`,
+`--steps`, `--seen-on` or `--test`, exits 2 naming it and the parts a Risk states, as does
+`--realizes`, which a Risk has no criterion to realize: `R-0001 has no realizes: a Risk realizes
+no criterion`. `--depends-on` names the Story, Upkeep, Bug or Spike the Risk waits for, in place
+of those it had, and `none` takes them away; a Risk, a Feature or an id the record lacks exits 2.
 
 A Feature groups work items toward one bigger outcome. It states one or more
 criteria, what the user experiences, and holds no Task. A work item is added

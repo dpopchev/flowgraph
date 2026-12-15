@@ -9,9 +9,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, replace
 from typing import assert_never
 
-from flowgraph.criterion import (
-    said,
-)
+from flowgraph.criterion import Hazard, said
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.parent import NO_CRITERION, Parent, Realizes, realizes_under
 from flowgraph.relation import with_depends_on
@@ -66,6 +64,9 @@ class Amendment:
     options: tuple[str, ...] | None = None
     measures: tuple[str, ...] | None = None
     test: str | None = None
+    trigger: str | None = None
+    impact: str | None = None
+    response: str | None = None
     parent: Parent | None = None
     depends_on: tuple[WorkItemId, ...] | None = None
     about: tuple[str, ...] | None = None
@@ -111,6 +112,12 @@ def _check_task_parts(named: str, amendment: Amendment) -> None:
     given = tuple(part for part in TASK_PARTS if getattr(amendment, part) is not None)
     if given:
         raise NoSuchPartError(f"{named} has no {listed(given)}: only a Task states them")
+
+
+def _check_risk_parts(named: str, item: WorkItem, amendment: Amendment) -> None:
+    """Raise NoSuchPartError when the amendment gives a Risk the criterion it realizes."""
+    if isinstance(item.criterion, Hazard) and amendment.realizes is not None:
+        raise NoSuchPartError(f"{named} has no realizes: a Risk realizes no criterion")
 
 
 def _amended_started(
@@ -160,6 +167,7 @@ def amended_work_item(
         case WorkItem():
             check_deviation(named, False, deviation)
             _check_task_parts(named, amendment)
+            _check_risk_parts(named, item, amendment)
             if amendment == Amendment():
                 raise NoPartError(f"amend rewrites no part of {named}: name one")
             criterion = amended_criterion(named, item.criterion, amendment)

@@ -9,7 +9,6 @@ from tests.functional.command import Outcome, fgraph, files_of, runs
 
 pytestmark = pytest.mark.functional
 
-AMEND = pytest.mark.xfail(strict=True, reason="S-0326: fgraph amend does not take a Risk yet")
 ADD = pytest.mark.xfail(strict=True, reason="S-0326: fgraph add risk takes no --depends-on yet")
 NOTE = pytest.mark.xfail(strict=True, reason="S-0326: fgraph note does not take a Risk yet")
 REMOVE = pytest.mark.xfail(strict=True, reason="S-0326: fgraph remove does not take a Risk yet")
@@ -34,7 +33,6 @@ def error_of(outcome: Outcome) -> tuple[int, str]:
     return outcome.status, outcome.err.splitlines()[-1]
 
 
-@AMEND
 def test_amend_rewrites_the_title_the_parts_the_complexity_and_the_terms(held: Path) -> None:
     parts = ("--trigger", "land exits 2", "--impact", "the push lags", "--response", "read it")
     text = ("--title", "The push is refused", "--description", "a note", "--complexity", "low")
@@ -56,7 +54,6 @@ def test_amend_rewrites_the_title_the_parts_the_complexity_and_the_terms(held: P
     )
 
 
-@AMEND
 @pytest.mark.parametrize(
     ("option", "said"),
     [("--trigger", "trigger is empty"), ("--impact", "impact is empty")],
@@ -74,14 +71,12 @@ def test_amend_of_a_risk_with_a_blank_part_is_refused_and_writes_nothing(
     )
 
 
-@AMEND
 def test_amend_of_a_risk_with_a_blank_response_clears_it(held: Path) -> None:
     runs(held, ("amend", "R-0001", "--response", "read it"))
     cleared = fgraph(("amend", "R-0001", "--response", ""), held)
     assert (cleared.status, "response" in fgraph(SHOWN, held).out) == (0, False)
 
 
-@AMEND
 @pytest.mark.parametrize(
     ("option", "said"),
     [
@@ -100,13 +95,11 @@ def test_amend_of_a_risk_given_a_part_of_another_kind_is_refused(
     assert (refused.status, said in refused.err, files_of(held / ".fgraph")) == (2, True, before)
 
 
-@AMEND
 def test_amend_of_a_story_given_a_trigger_is_refused(held: Path) -> None:
     refused = fgraph(("amend", "S-0001", "--trigger", "t"), held)
     assert (refused.status, "S-0001 has no trigger, impact or response" in refused.err) == (2, True)
 
 
-@AMEND
 def test_amend_depends_on_names_the_story_a_risk_waits_for_and_none_frees_it(held: Path) -> None:
     waits = fgraph(("amend", "R-0001", "--depends-on", "S-0001"), held)
     shown = "  depends on   S-0001 (backlog)\n" in fgraph(SHOWN, held).out

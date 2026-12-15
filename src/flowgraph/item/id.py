@@ -72,16 +72,18 @@ def parse_item_id(text: str) -> ItemId:
 
 
 def parse_amended_id(text: str) -> WorkItemId:
-    """The id of a work item of any kind, as fgraph amend and remove read the text.
+    """The id of a work item of any kind, as fgraph amend, note and remove read the text.
 
-    Raises ItemIdError naming every kind and the Feature when the text is none of them: amend and
-    remove take a Feature too, read before it.
+    Raises ItemIdError naming every kind and the Feature when the text is none of them: amend, note
+    and remove take a Feature too, read before it. A Risk is read here, which amend takes.
     """
-    try:
-        return parse_work_item_id_of_any_kind(text)
-    except WorkItemIdError:
-        nouns = ", ".join(kind.noun for kind in KINDS)
-        raise ItemIdError(f"{text!r} is no {nouns} or Feature id") from None
+    for kind in HELD_KINDS:
+        try:
+            return parse_work_item_id(kind, text)
+        except WorkItemIdError:
+            continue
+    nouns = ", ".join(kind.noun for kind in HELD_KINDS)
+    raise ItemIdError(f"{text!r} is no {nouns} or Feature id") from None
 
 
 def parse_placed_id(text: str, kinds: Sequence[Kind] = KINDS) -> Placed:

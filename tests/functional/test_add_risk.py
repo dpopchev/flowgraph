@@ -152,7 +152,6 @@ def test_a_command_that_only_reads_given_the_risk_warns_alone(
 @pytest.mark.parametrize(
     "argv",
     [
-        ("amend", "R-0001", "--title", "Another"),
         ("start", "R-0001"),
         ("block", "R-0001", "--reason", "r", "--waiting-on", "w"),
         ("unblock", "R-0001"),

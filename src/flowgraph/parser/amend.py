@@ -118,6 +118,15 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
         metavar="ID",
         help="the id of the test that fails, PATH::NAME on one line, of a Bug filed with one",
     )
+    amend.add_argument(
+        "--trigger", metavar="TEXT", help="what is observed when it happens, of a Risk"
+    )
+    amend.add_argument("--impact", metavar="TEXT", help="what it costs once it happens, of a Risk")
+    amend.add_argument(
+        "--response",
+        metavar="TEXT",
+        help="what is planned for it while it is open, of a Risk; a blank one clears it",
+    )
     amend.add_argument("--hypothesis", metavar="TEXT", help="the question, of a Spike")
     amend.add_argument(
         "--option",

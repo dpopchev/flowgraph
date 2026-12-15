@@ -22,7 +22,6 @@ READERS = ("about", "brief")
 
 # The commands that would change the Risk they are given.
 CHANGERS = (
-    "amend",
     "start",
     "block",
     "unblock",

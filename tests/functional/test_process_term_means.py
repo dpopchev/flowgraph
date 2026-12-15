@@ -1,4 +1,4 @@
-"""The criterion of B-0190: the meaning of a term of the process is reworded, its name and side kept.
+"""The criterion of B-0190: the meaning of a term of the process is reworded, its name kept.
 
 Run in process on a record in a temporary directory, through tests/functional/command.py, with no
 git process started (F-0047#1). The meaning of a term of the process is amended; its name and its

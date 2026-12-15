@@ -21,3 +21,12 @@ invariants = [
     "the Feature completes while the Risk is open, and the Risk stays open",
     "a Risk added with --realizes is refused with exit 2, since it realizes no criterion",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks of S-0322 are the draft of sonnet-s0322 of 2026-12-15 on main at d0e3f45db (make check exit 0, 10415 passed), agreed by the coordinator with two changes. (1) The block lists every Risk under the Feature that is neither completed nor removed, each line with its bucket as a line of Work items has: the draft listed those in Backlog alone, so a started or blocked Risk was on no line of show and no warning said so. (2) The JSON always holds the key risks, an empty list for none, as work_items does: the draft left the key out. Invariants 2 and 3 hold on main already and are pinned by tests that pass on their first run. Kept as it is: fgraph add risk --realizes is refused as an argument not known, with no word of why, while fgraph amend says a Risk realizes no criterion. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 21:14:57+00:00
+about = [
+    "risk",
+    "feature",
+]

@@ -1,5 +1,5 @@
 id = "S-0320"
-state = "started"
+state = "completed"
 title = "Extend the work items fgraph starts and lands from the four kinds to a Risk that holds Tasks"
 description = "The rule of the landing is F-0055#1 (8). The Tasks of a Risk keep every behavior that runs, as those of an Upkeep; new behavior that answers a Risk is a Story in the Backlog."
 parent = "F-0055"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-15 12:57:04+00:00
 started = 2026-12-15 19:36:48+00:00
+completed = 2026-12-15 20:15:45+00:00
 agent = "sonnet-s0320"
+commit = "f9e055367"
 depends_on = [
     "S-0317",
 ]

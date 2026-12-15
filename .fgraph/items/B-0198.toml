@@ -15,3 +15,13 @@ observed = "fgraph config unset status.backlog, over a config.toml written by ha
 expected = "The same unset exits 0, prints \"unset status.backlog = 1\" and leaves the config.toml as the store writes it without that key; where that is the file already committed, no commit is made and git status --short prints nothing."
 steps = "In an empty throwaway directory, the git identity given by the environment: git init -q -b main . ; echo \"# r\" > README.md ; git add README.md ; git commit -qm init ; fgraph init ; printf '[status]\\nbacklog = 10\\n' > .fgraph/config.toml ; fgraph config unset status.backlog ; git status --short ; git log --oneline"
 seen_on = "0.58.0"
+
+[[tasks]]
+id = "T-1860"
+state = "backlog"
+title = "Write the criterion test of B-0198"
+description = "Changes tests/functional/test_config_equal_to_main.py alone, a new file. Real git, as F-0047#1 allows for the few tests a fake cannot serve: the fake never refuses a commit with nothing in it; its module docstring says so. Run the file once with --runxfail before the commit and see the five fail.\nRead only: tests/functional/command.py, whose fgraph_on_git runs it, and tests/functional/test_commit_deletions.py, the model of its fixture.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_config_equal_to_main.py && grep -q xfail tests/functional/test_config_equal_to_main.py"
+guard = true
+expected_output = "tests/functional/test_config_equal_to_main.py, a new file of seven tests, one assert each, run on a real git repository in tmp_path. Five are marked pytest.mark.xfail(strict=True) with a reason naming B-0198: fgraph config unset status.backlog that puts a hand-edited config.toml back to the committed one exits 0, prints \"unset status.backlog = 1\" and leaves git status --short empty; fgraph config set of the committed value over a hand edit exits 0 and leaves it empty. Two hold today: that unset makes no commit, and that set makes none."
+created = 2026-12-15 12:31:35+00:00

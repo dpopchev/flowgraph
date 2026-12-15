@@ -837,7 +837,7 @@ unreached and mark (standing or open), so a session reads the live standing line
 live and mark; the tool status gives the short document of
 `fgraph status --format json --short`, so a big record is answered in the result itself, with
 backlog true the whole Backlog in its order (`fgraph status --backlog --format json --short`), and
-a work item is read whole with the tool show; every knowledge line of the JSON of brief, show and about holds its ref, as S-0001#2, null where a line has none, and its mark, null where it has none; the text of brief, show and about lists each line with its ref and, after its text, its mark. Beside them, the moves of fgraph mcp
+a work item is read whole with the tool show; every knowledge line of the JSON of brief, show and about holds its ref, as S-0001#2, null where a line has none, its mark, null where it has none, and its side, project, process or null; the text of brief, show and about lists each line with its ref and, after its text, its mark and its side. Beside them, the moves of fgraph mcp
 are start, hand, block, unblock, note, commit (directory, id, message) and complete, each called in
 the directory its command is run in, main for the start of a work item, its worktree for its Tasks.
 The commit runs `fgraph commit` in the worktree the call names and answers with its line, which ends
@@ -845,8 +845,8 @@ with the sha the tool complete takes; the warning of a dirty checkout of main fo
 second text. The tool sync, with directory alone, runs `fgraph sync` in the worktree the call names
 and answers with its line: the merge of main into its branch, or the line that the branch holds
 main already.
-Also, the tool note takes the options of fgraph note: mark, standing or open, and about, governs
-and supersedes, each a list (B-0048).
+Also, the tool note takes the options of fgraph note: mark, standing or open, side, project or
+process, and about, governs and supersedes, each a list (B-0048).
 Also, the tool about takes through, a boolean false by default: true leaves out the touched_by of a file, so its answer holds the lines that govern it and the terms they reach, as `fgraph about ID --format json --through` prints them. Also, the tool brief takes not_named, a boolean false by default: true lists the files changed in the worktree that its started Task does not name, as `fgraph brief ID --format json --not-named` prints them.
 The id of the tool start is optional:
 with no id the tool start takes the first line of the Backlog that can start, as `fgraph start --agent NAME` does, and answers with the line that names it; the status tool holds `next_to_start`, the line it would take.
@@ -3157,8 +3157,9 @@ structure note, the red line of a Task. `fgraph note ID --progress TEXT` keeps
 one on a work item in any state, or on a Task of it, kept on its work item and
 naming the Task, as one write and one commit. A progress line is no knowledge:
 `fgraph knowledge` never lists it, and it takes no `--about`, no `--governs`,
-no `--mark` and no `--supersedes`, each refused naming the option, as
-`a progress line takes no --mark: it is no knowledge line` and
+no `--mark`, no `--side` and no `--supersedes`, each refused naming the option, as
+`a progress line takes no --mark: it is no knowledge line`,
+`a progress line takes no --side: it is no knowledge line` and
 `a progress line takes no --supersedes: it is no knowledge line`; a Feature takes
 none. `fgraph show` lists the lines of a Task under it, and
 those of the work item under `Progress (n)` after the knowledge lines:
@@ -3198,6 +3199,29 @@ fgraph show S-0001
 # Knowledge (2)
 #   finding  2026-11-22 UTC  is the queue one file too  (open)
 #   decision  2026-11-22 UTC  keep one file per item  (standing)
+```
+
+A line of knowledge may also be placed on a side when it is noted, `--side
+project` for the domain of what the repository builds and `--side process` for
+the way it is built. `fgraph show`, `fgraph about`, `fgraph brief` and
+`fgraph knowledge` end the line with `(side project)` or `(side process)` right
+after its mark, and with nothing for a line noted with no side, which stays
+unplaced and is never guessed. The JSON of each holds the key `side`, the word
+or null. Another word exits 2 naming `project` and `process`, and a progress
+line takes no `--side`:
+
+```sh
+fgraph note S-0001 --finding TEXT --side project
+# noted S-0001
+
+fgraph knowledge
+# 2026-11-22 UTC  finding  S-0001#3  TEXT  (side project)
+
+fgraph note S-0001 --finding TEXT --side nothing
+# fgraph note: error: argument --side: invalid choice: 'nothing' (choose from 'project', 'process')
+
+fgraph note S-0001 --progress TEXT --side project
+# fgraph: error: a progress line takes no --side: it is no knowledge line
 ```
 
 `fgraph knowledge` lists the lines of every work item and every Feature of the

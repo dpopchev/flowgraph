@@ -88,3 +88,13 @@ noted = 2026-12-05 08:32:19+00:00
 kind = "decision"
 text = "The developer decided on 2026-12-05 (redraft): T-1027 is redrafted on complete S-0001 with S-0002 next, its check unchanged, the scenario in its description (fgraph keeps the output of a started Task); the fix stays in run() of src/flowgraph/cli.py (T-1028), and T-1029 as agreed."
 noted = 2026-12-05 08:32:28+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0073#2 and B-0073#3 are answered by B-0073 as landed, completed and verified yes, with no part of its draft reports left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:47:14+00:00
+side = "process"
+supersedes = [
+    "B-0073#2",
+    "B-0073#3",
+]

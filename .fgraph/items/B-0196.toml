@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "S-0262"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0196 on 2026-12-15 on main at d517e99c4, the installed fgraph, the steps as written in an empty throwaway directory: grep -c D1 over fgraph show Q-0001 printed 1, the line \"decision  2026-12-15 UTC  Q-0001#1  D1 (answer yes)  (standing)  (about record)\" under Knowledge, the answer yes still under the hypothesis; grep -c R1 over fgraph show S-0001 printed 1, the line \"decision  2026-12-15 UTC  S-0001#1  R1  (about record)\". The JSON form still holds criterion.decision D1 and reason R1. In the record of flowgraph fgraph show U-0120 prints its reason once under reason and fgraph show Q-0005 its decision once under decision, no knowledge line holding either."
+on = 2026-12-15 11:54:29+00:00
+
 [criterion]
 observed = "fgraph show Q-0001 of a Spike landed with --answer yes --decision \"D1\" --about record prints D1 on two lines: \"  decision     D1\" under its hypothesis, and \"  decision  <date>  Q-0001#1  D1 (answer yes)  (standing)  (about record)\" under Knowledge. fgraph show S-0001 of a Story removed with --reason \"R1\" --about record prints R1 on two lines: \"  reason       R1\", and \"  decision  <date>  S-0001#1  R1  (about record)\" under Knowledge. Each grep -c of the steps prints 2."
 expected = "Each grep -c of the steps prints 1: the line under Knowledge, with its ref, is the copy that stays. A decision or a reason no knowledge line holds is printed under decision or reason as before. The JSON form of fgraph show and the files of the record do not change."

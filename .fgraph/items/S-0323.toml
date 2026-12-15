@@ -23,6 +23,16 @@ invariants = [
     "the tools array stays within the ceiling tests/mcp/tools/test_listed_size.py holds",
 ]
 
+[[tasks]]
+id = "T-1912"
+state = "backlog"
+title = "Write the criterion tests of the Risk in the tools of fgraph mcp"
+description = "Changes tests/functional/test_mcp_risk.py (new), one session of the server on the fake git. Marked: add_risk answers what its command prints; a call the command refuses is an error with its text; a missing trigger is refused naming it; the listing holds add_risk and is within the ceiling. Passing on main: complete of a Risk as resolved, the refusal of mitigated with nothing it depends on, and land of a started Risk as mitigated, each with the text of its command. That the answer accepted is refused is tested by its own Task. Run it once with --runxfail before the commit and say which fail.\nRead only: tests/functional/risk_setup.py, tests/functional/fake_git.py, tests/functional/command.py, tests/mcp/tools/test_listed_size.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_mcp_risk.py && grep -q xfail tests/functional/test_mcp_risk.py"
+guard = true
+expected_output = "tests/functional/test_mcp_risk.py, a new file, holds the three invariants of S-0323 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0323."
+created = 2026-12-15 21:54:04+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of S-0323 are the draft of sonnet-s0323 of 2026-12-15 on main at 403585fc7 (make check exit 0, 10457 passed), agreed by the coordinator with one change: the tool complete refuses the answer accepted of a Risk alone, by its id, since a Spike may name an option accepted. Measured: add_risk is 851 characters of the tools array and the Risk in the text of complete 38; 913 are freed from descriptions that repeat the name of their argument or what the refusal says, the id of eleven tools among them, said once in the instructions of the server; the array ends at 19861 under the ceiling of 19885, which is not raised. The refusal of accepted follows the request of the Feature, that this answer is never an agent's (F-0055#4), and the way of config_set and land (B-0150#3); the command line stays open to whoever has a shell. Not taken: the tools taking it as any answer, which leaves the rule to each session; a mark the command reads, code outside the server for the same refusal; a flag (F-0055#1). The developer is told and may turn it back: one Task holds it. Noted by the coordinator on 2026-12-15."

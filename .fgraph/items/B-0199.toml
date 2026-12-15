@@ -1,5 +1,5 @@
 id = "B-0199"
-state = "backlog"
+state = "started"
 title = "Cut the runs of fgraph in other repositories that an install of fgraph breaks from four seen in a day to none"
 description = "Filed from the inbox note of ~/.claude of 2026-12-15 (mcp commit connection closed), as its sender wrote it; its observed and its steps were made exact on that day from the draft of sonnet-b0199, run on an fgraph installed apart. The two recipes first filed, an install that ends before the next call, do not fail: the failure needs a call or a start inside the install."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-15 12:32:16+00:00
+started = 2026-12-15 13:51:46+00:00
+agent = "sonnet-b0199"
 
 [criterion]
 observed = "While uv tool install --force --reinstall runs, the folder of fgraph is removed and made again at the same path, and for 46 to 237 ms (five installs measured) its files are missing or partial. A command started then exits 1 with \"ModuleNotFoundError: No module named 'flowgraph.entry'\" or another module of flowgraph, flowgraph.tracker.pull_moves among them, or 127 with \"bin/fgraph: No such file or directory\": 43 of 44, 50 of 58 and 3 of 16 commands in three runs. A server of fgraph mcp called then gives no answer and exits 1, its last line \"importlib.metadata.PackageNotFoundError: No package metadata was found for flowgraph\": 6 of 6 runs; nothing starts it again. A tool commit whose gate runs fgraph was refused with that traceback in 7 of 10 runs, and its server ended in 1. In 2 of 8 installs beside running commands uv itself exited 2 with \"failed to remove directory .../flowgraph/lib: Directory not empty\", and every fgraph then failed until the next install."

@@ -53,12 +53,13 @@ commit = "5b0d1c14c45d5cf7ba7800da5ad80c442ff87ca6"
 
 [[tasks]]
 id = "T-1864"
-state = "backlog"
+state = "started"
 title = "Add the form Hazard to the criteria"
 description = "A Hazard is a trigger, an impact and a response, empty for none; make_hazard refuses a blank trigger or impact, naming it. Every exhaustive match on a criterion takes it: it has no run line, settles no decision yet, and is refused by verify as that of a Risk. The criterion table of the item file reads trigger, impact and an optional response. Changes src/flowgraph/criterion/hazard.py (new), src/flowgraph/criterion/__init__.py, src/flowgraph/criterion/model.py, src/flowgraph/criterion/settle.py, src/flowgraph/criterion/parts.py, src/flowgraph/criterion/run.py, src/flowgraph/held/criterion_file.py, src/flowgraph/held/file.py, src/flowgraph/work_item/amend_criterion.py, src/flowgraph/work_item/verify.py, tests/criterion/test_hazard.py (new) and docs/domain-model.md (the criterion table and the list of forms).\nRead only: src/flowgraph/criterion/blank.py.\nOut of bounds: the answers of a Risk (S-0319)."
 check = "uv run pytest -q tests/criterion/test_hazard.py"
 expected_output = "src/flowgraph/criterion/hazard.py, a new file, holds Hazard and make_hazard, and tests/criterion/test_hazard.py pins them."
 created = 2026-12-15 13:38:20+00:00
+started = 2026-12-15 13:42:42+00:00
 
 [[tasks]]
 id = "T-1865"

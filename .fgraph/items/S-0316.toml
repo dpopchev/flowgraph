@@ -59,12 +59,13 @@ commit = "c05a4064a46332a12a1dc9f8d86849cb72c28bc7"
 
 [[tasks]]
 id = "T-1841"
-state = "backlog"
+state = "started"
 title = "Remove the xfail marks of the criterion test of S-0316"
 description = "Changes tests/functional/test_release.py: the two pytest.mark.xfail(strict=True) marks of the first Task are removed, and an import left unused with them. The check fails before it, since a strict xfail that passes is a failure.\nThe last Task of the work item: it also names src/flowgraph/development/steps.py, src/flowgraph/development/tag_git.py, src/flowgraph/development/work_tree.py, src/flowgraph/development/release.py, tests/development/release/test_release.py, tests/functional/fake_git.py, docs/reference.md and docs/domain-model.md, so a failure of the gate make check in one of them is fixed within it.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_release.py"
 expected_output = "tests/functional/test_release.py holds no xfail mark and passes whole, the four tests of TestACommitAfterTheTagWithNothingCompleted included."
 created = 2026-12-15 10:10:32+00:00
+started = 2026-12-15 10:16:25+00:00
 
 [[knowledge]]
 kind = "finding"

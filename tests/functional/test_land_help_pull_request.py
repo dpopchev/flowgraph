@@ -17,6 +17,7 @@ PHRASES = [
     "opened its pull request: URL",
     "ID is not completed: it waits for the merge of its pull request"
     " -- run fgraph land ID again once it is merged",
+    "its pull request URL is open: ID waits for its merge",
     "exits 0",
     "landed ID at SHA",
 ]

@@ -13,7 +13,9 @@ PULL_REQUEST = (
     'developer the first run prints "pushed BRANCH to REMOTE", "opened its pull request: URL" '
     'and "ID is not completed: it waits for the merge of its pull request -- run fgraph land ID '
     'again once it is merged", and exits 0; the run once it is merged completes the work item, '
-    'with "landed ID at SHA".'
+    'with "landed ID at SHA". A run again while its pull request is open, under '
+    'development.approver = developer, prints "its pull request URL is open: ID waits for its '
+    'merge" and opens none.'
 )
 
 # What a landing prints after its merge, which the help of land prints after the paragraph above.

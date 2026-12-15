@@ -20,13 +20,14 @@ then = "the description of the tool amend says nothing untrue of a Spike -- \"a 
 
 [[tasks]]
 id = "T-1844"
-state = "backlog"
+state = "started"
 title = "Raise the ceiling of the listed tools"
 description = "Changes tests/mcp/tools/test_listed_size.py alone: the ceiling, and the comment that says why it was raised, in the form of the comments already there. A guard, since a Task that changes a test file alone shows no red to fgraph complete. Run the check once before the edit and see its grep fail.\nOut of bounds: every other file."
 check = "grep -qx 'CEILING = 19885' tests/mcp/tools/test_listed_size.py && uv run pytest -q tests/mcp/tools/test_listed_size.py"
 guard = true
 expected_output = "tests/mcp/tools/test_listed_size.py holds CEILING = 19885, 15 above the 19870 of today, with a comment naming U-0129 as its reason, and passes."
 created = 2026-12-15 10:33:31+00:00
+started = 2026-12-15 10:33:56+00:00
 
 [[tasks]]
 id = "T-1845"

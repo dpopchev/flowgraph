@@ -29,3 +29,13 @@ kind = "finding"
 text = "Seen by lane sonnet-u0091 on 2026-12-09 after T-1268 of U-0091 moved the four adds at one time to threads: tests/functional/test_writes_at_one_time.py passed 3 of 3 runs alone and 12 of 12 under six busy-loop processes. No proof B-0124 is gone: it was seen at process start under load, and the threads start no process."
 noted = 2026-12-09 12:34:24+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0124#1 and B-0124#2 closed with the removal of B-0124, whose reason answers them; no work is left on a removed item (review of sonnet-openfindings, 2026-12-15, which read its state). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:51:51+00:00
+side = "process"
+supersedes = [
+    "B-0124#1",
+    "B-0124#2",
+]

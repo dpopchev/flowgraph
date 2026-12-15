@@ -21,12 +21,13 @@ seen_on = "0.58.0"
 
 [[tasks]]
 id = "T-1850"
-state = "backlog"
+state = "started"
 title = "Read a text up to the words that mark a cited file"
 description = "Changes src/flowgraph/work_item/paths.py, tests/work_item/test_overlap_files.py and tests/development/named_files/test_files_not_named.py. The three tests are written first and seen failing. path_words cuts its text at the first of the words before it splits it, and its docstring says so with B-0195; every reader of the named files goes through it, so no other source file changes. The start overlap check and the overlap module of the work item are such readers.\nOut of bounds: every other file, src/flowgraph/development/overlap.py and src/flowgraph/work_item/overlap.py included."
 check = "uv run pytest -q tests/work_item/test_overlap_files.py tests/development/named_files/test_files_not_named.py -k read_only"
 expected_output = "path_words of src/flowgraph/work_item/paths.py reads a text up to a constant READ_ONLY, held beside OUT_OF_BOUNDS, so a file after those words is named by no reader. New tests whose names hold read_only show it: in tests/work_item/test_overlap_files.py such a file is shared by no two work items, and a file both change is still shared beside one; in tests/development/named_files/test_files_not_named.py a commit that changes such a file is told it is not named. The constant is the two words \"Read only\" and a colon."
 created = 2026-12-15 11:34:58+00:00
+started = 2026-12-15 11:35:20+00:00
 
 [[tasks]]
 id = "T-1851"

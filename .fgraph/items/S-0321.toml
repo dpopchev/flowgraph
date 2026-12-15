@@ -39,13 +39,15 @@ commit = "b8d2204046b5e90249e2d99f5440c22981b2c5fd"
 
 [[tasks]]
 id = "T-1903"
-state = "started"
+state = "completed"
 title = "Take an open Risk as the item --filed-during names"
 description = "The relation takes an item in any state but removed, so an open Risk needs no rule of its own. The trap: the check of the relations of the record knows no Risk, so with the add alone taught every later command exits 2. Changes src/flowgraph/across/relation_depends.py, src/flowgraph/store/store.py, src/flowgraph/graph/read.py, src/flowgraph/parser/unread.py, tests/functional/test_filed_during_risk.py (new: the add of a Bug, a Story, an Upkeep, a Spike and a Risk filed during a Risk, show of both sides, the commands that read the record after it, a removed Risk, one the record lacks and an item file that names a Task, each of the three refused), tests/functional/test_add_risk.py, tests/functional/test_risk_unread.py and tests/functional/test_filed_during_refused.py. The store module is at 250 lines, the most the gate takes.\nRead only: src/flowgraph/parser/added.py, src/flowgraph/work_item/depends.py, src/flowgraph/status/rows.py, tests/functional/command.py.\nOut of bounds: src/flowgraph/item/ and src/flowgraph/mcp/."
 check = "uv run pytest -q tests/functional/test_filed_during_risk.py"
 expected_output = "src/flowgraph/across/relation_depends.py takes a Risk for --filed-during and src/flowgraph/graph/read.py reads a record that holds that relation, as tests/functional/test_filed_during_risk.py, a new file, pins."
 created = 2026-12-15 20:38:54+00:00
 started = 2026-12-15 20:40:01+00:00
+completed = 2026-12-15 20:41:42+00:00
+commit = "b6e50aaf6c808987f9d1eec3c7398db57f5e9d8d"
 
 [[tasks]]
 id = "T-1904"

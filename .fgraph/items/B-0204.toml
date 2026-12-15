@@ -17,6 +17,15 @@ expected = "It answers amended R-0001, as fgraph amend R-0001 --trigger TEXT pri
 steps = "With the identity of git given by the environment, in an empty throwaway directory: git init -q -b main . ; git commit -q --allow-empty -m init ; fgraph init ; fgraph add risk \"The cache goes stale\" --trigger \"a stale read\" --impact \"wrong output\" ; then serve fgraph mcp in it, initialize it, and call the tool amend with the arguments {\"directory\": \".\", \"id\": \"R-0001\", \"trigger\": \"a late read\"}"
 seen_on = "403585fc7"
 
+[[tasks]]
+id = "T-1917"
+state = "backlog"
+title = "Add the parts of a Risk to the arguments of the tool amend"
+description = "trigger and impact with no description, response with: a blank clears it. Room: the descriptions of backlog in status and of not_named in brief go, since the text of each tool says the same; no other text is cut and the ceiling is not changed. Changes src/flowgraph/mcp/planning.py, src/flowgraph/mcp/reads.py, tests/mcp/planning/test_amend_risk.py (new: the argv of the three, a blank response given as it is) and tests/functional/test_mcp_risk.py (through the server: amend of each of the three answers amended R-0001; on a Story the refusal is the text of the command).\nRead only: tests/mcp/tools/test_listed_size.py, src/flowgraph/mcp/tools.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/mcp/planning/test_amend_risk.py tests/functional/test_mcp_risk.py tests/mcp/tools/test_listed_size.py tests/mcp/reads && grep -q trigger src/flowgraph/mcp/planning.py"
+expected_output = "src/flowgraph/mcp/planning.py takes trigger, impact and response in amend, as tests/mcp/planning/test_amend_risk.py, a new file, and tests/functional/test_mcp_risk.py pin, and the tools array stays within its ceiling."
+created = 2026-12-15 22:18:24+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of B-0204 are the draft of sonnet-b0204 of 2026-12-16 on main at 75bd79d95 (full suite 10473 passed), agreed by the coordinator with two changes. Its steps on main print the refusal of the server for trigger, impact and response, on a Risk and on a Story alike; they are the only options fgraph amend takes of a Risk that the tool lacks. The three cost 118 characters of the tools array, which has 24 free, and two descriptions that the text of their own tool says already, backlog of status and not_named of brief, free 124. Changed: the descriptions of given, when and then of amend stay, since they are not needed for the room and S-0325 may need them; the Bug is pinned by a call through the server too, beside the argv. Noted by the coordinator on 2026-12-16."

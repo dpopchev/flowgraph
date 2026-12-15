@@ -833,8 +833,8 @@ and ends when the session closes its input; the seven reads of fgraph mcp are
 status, brief, show, knowledge, about, context and shortfall, the six given the JSON its command prints
 with `--format json`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
 kind, about, search, live,
-unreached and mark (standing or open), so a session reads the live standing lines alone with
-live and mark; the tool status gives the short document of
+unreached, mark (standing or open) and side (project or process), so a session reads the live
+standing lines alone with live and mark; the tool status gives the short document of
 `fgraph status --format json --short`, so a big record is answered in the result itself, with
 backlog true the whole Backlog in its order (`fgraph status --backlog --format json --short`), and
 a work item is read whole with the tool show; every knowledge line of the JSON of brief, show and about holds its ref, as S-0001#2, null where a line has none, its mark, null where it has none, and its side, project, process or null; the text of brief, show and about lists each line with its ref and, after its text, its mark and its side. Beside them, the moves of fgraph mcp
@@ -3255,6 +3255,22 @@ record`; `--unreached --mark open` lists none, its lines being standing.
 ```sh
 fgraph knowledge --live --mark standing
 # 2026-11-24 UTC  decision  S-0001#2  keep one file per item  (standing)
+```
+
+`fgraph knowledge --side project` lists the lines noted on the side of the project alone and
+`--side process` those of the other side, in text or JSON, the one option as `fgraph note --side`;
+a line placed on no side is in neither list, never guessed, and another word exits 2 naming
+`project` and `process`. It narrows with `--kind`, `--about`, `--search`, `--live` and `--mark`,
+the supersede being read over every line before it narrows. With no such line it prints one
+line naming the side and exits 0, as `no project knowledge lines in the record`; `--unreached`
+ignores it.
+
+```sh
+fgraph knowledge --side project
+# 2026-11-22 UTC  finding  S-0001#3  TEXT  (side project)
+
+fgraph knowledge --side process
+# no process knowledge lines in the record
 ```
 
 `fgraph knowledge --unreached` lists the live standing lines of completed or removed work

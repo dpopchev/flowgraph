@@ -61,12 +61,13 @@ commit = "513cd8b376a94b15cc70843153ebf64a941a3737"
 
 [[tasks]]
 id = "T-1837"
-state = "backlog"
+state = "started"
 title = "Write the last lines of a failing gate into docs/domain-model.md"
 description = "Changes docs/domain-model.md alone, at the passage its output names; the words of the check are written on one line of the file.\nThe last Task of the work item: it also names tests/functional/test_commit_gate_output.py, src/flowgraph/development/gate.py, src/flowgraph/entry.py, src/flowgraph/mcp/stdio.py, src/flowgraph/mcp/tools.py and docs/reference.md, so a failure of the gate in one of them is fixed within it. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit, since a refused commit prints none of the gate's output until this item lands.\nOut of bounds: every other file."
 check = "git grep -q -F 'holds the last 20 lines the gate printed' -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, in its paragraph on the commit of a Task near its lines 1249 to 1257, says what the answer of the tool commit and of the tool land carries on a failing gate before the refusal."
 created = 2026-12-15 09:12:56+00:00
+started = 2026-12-15 09:31:23+00:00
 
 [[knowledge]]
 kind = "finding"

@@ -30,7 +30,8 @@ NAME = "fgraph"
 INSTRUCTIONS = (
     "Call the tool context at the start of a session: it answers the status, the terms and the "
     "standing lines of the record, as fgraph context prints them; every tool takes the directory "
-    "to run in, the checkout of main or the worktree of a work item."
+    "to run in, the checkout of main or the worktree of a work item, and an id is as S-0001, "
+    "T-0001 or R-0001."
 )
 PARSE_ERROR = -32700
 INVALID_REQUEST = -32600

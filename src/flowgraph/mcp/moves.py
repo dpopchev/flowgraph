@@ -13,14 +13,13 @@ from pydantic import Field
 
 from flowgraph.mcp.tools import Tool, ToolArguments
 
-ID = "S-0001 or T-0001"
 AGENT = "agent name, one word of 32 characters or fewer"
 
 
 class ItemArguments(ToolArguments):
     """The arguments of a move: the directory and the id of the item it moves."""
 
-    id: str = Field(description=ID)
+    id: str
 
 
 class StartArguments(ToolArguments):
@@ -42,8 +41,8 @@ class HandArguments(ItemArguments):
 class BlockArguments(ItemArguments):
     """The arguments of block: why the item waits and on whom."""
 
-    reason: str = Field(description="why it cannot go on")
-    waiting_on: str = Field(description="who or what it waits on")
+    reason: str
+    waiting_on: str
 
 
 class NoteArguments(ItemArguments):

@@ -51,12 +51,13 @@ commit = "5475ba204ebc3fe01465ec39146c7535f2e2f147"
 
 [[tasks]]
 id = "T-1909"
-state = "backlog"
+state = "started"
 title = "Add the Risks of a Feature to the JSON of fgraph show"
 description = "Each Risk of the block is an object of bucket, id and title, as one of work_items. Changes src/flowgraph/status/show_document.py, src/flowgraph/across/feature_item.py, tests/functional/test_feature_risks.py (the last marks, and the sentence of its docstring on them), and the tests that pin the whole JSON of a Feature, where one fails: tests/status/test_show_document.py and tests/functional/test_show_json.py.\nRead only: src/flowgraph/status/risks.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q tests/functional/test_feature_risks.py && ! grep -q xfail tests/functional/test_feature_risks.py"
 expected_output = "src/flowgraph/status/show_document.py writes the key risks of a Feature, an empty list for none; tests/functional/test_feature_risks.py holds no xfail and passes."
 created = 2026-12-15 21:15:04+00:00
+started = 2026-12-15 21:20:45+00:00
 
 [[tasks]]
 id = "T-1910"

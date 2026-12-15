@@ -40,12 +40,13 @@ commit = "64889674f7ecc86d942820c1a1aafe8b519c5ac4"
 
 [[tasks]]
 id = "T-1920"
-state = "backlog"
+state = "started"
 title = "Add the type and the tag of a Risk to the keys of the tracker"
 description = "Changes src/flowgraph/record/config_key.py, src/flowgraph/record/config_file.py, src/flowgraph/record/tracker.py, src/flowgraph/record/config_refusal.py, src/flowgraph/record/config_text.py, tests/record/config/test_config_tracker_risk.py and tests/tracker/test_risk_moves.py (the marks of the keys), tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py and tests/record/config/test_config_tracker_blank.py. Beyond a listing that gains the two keys no assertion of an existing test changes.\nRead only: src/flowgraph/across/tracker_keys.py, src/flowgraph/mcp/record.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/record/config/test_config_tracker_risk.py tests/tracker/test_risk_moves.py tests/record/config/test_config_tracker_blank.py tests/across/test_show_config.py tests/functional/test_config_command.py tests/functional/test_status_configured.py && ! grep -q xfail tests/record/config/test_config_tracker_risk.py"
 expected_output = "fgraph config show lists tracker.type-risk and tracker.tag-risk, none by default, and config set and unset take them; src/flowgraph/record/config_key.py, src/flowgraph/record/config_file.py and src/flowgraph/record/tracker.py hold them, and tests/record/config/test_config_tracker_risk.py holds no xfail."
 created = 2026-12-15 22:36:14+00:00
+started = 2026-12-15 22:38:35+00:00
 
 [[tasks]]
 id = "T-1921"

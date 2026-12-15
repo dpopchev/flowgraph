@@ -1,5 +1,5 @@
 id = "B-0202"
-state = "started"
+state = "completed"
 title = "Cut the completes of a removed Risk as mitigated that ask for an item it depends on from every one to none"
 description = "Found by drafter sonnet-s0321 on 2026-12-15. Worked after S-0321, which changes the same module of the close of a Risk."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-15 20:38:52+00:00
 started = 2026-12-15 21:02:09+00:00
+completed = 2026-12-15 21:14:40+00:00
 agent = "haiku-b0202"
+commit = "bea5444b7"
 filed_during = "S-0321"
 amends = "S-0319"
 

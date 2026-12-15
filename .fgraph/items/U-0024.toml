@@ -17,3 +17,12 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: The count is at its target already: two functional tests land a Spike with its decision and its answer on a real git repository, both added on 2026-11-24, the day after the item was filed -- test_a_spike_landed_with_its_decision_prints_no_run_line of tests/functional/test_land_run_line.py (1ce43fc3, S-0151) and test_a_spike_closes_on_its_own_answer_and_the_release_tags of tests/functional/test_release_verified.py (be6d798e, S-0149). So no Task; I propose removing U-0024 as done by those two. I would keep it if the developer wants what neither states: that fgraph show lists the answer after the land, or that a land of a Spike without --answer is refused (both are stated for fgraph complete alone, tests/functional/test_complete_spike_answer.py). Such a test would pass on its first run, the land sharing the code of the complete (not run by me), so its Task cannot be seen failing first."
 noted = 2026-11-30 08:40:27+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0024#1 closed with the removal of U-0024, whose reason answers it; no work is left on a removed item (review of sonnet-openfindings, 2026-12-15, which read its state). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:52:12+00:00
+side = "process"
+supersedes = [
+    "U-0024#1",
+]

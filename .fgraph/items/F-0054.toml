@@ -28,3 +28,13 @@ about = [
     "term",
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The close of F-0054 is acknowledged, each of its work items landed and verified yes on main, the last at 1f90a627d. Of its open findings, five are settled (S-0307#2, S-0308#3, S-0312#3, S-0313#5), one is filed (S-0309#2 as S-0315, the read of the lines placed on no side), and two are kept open as they are (S-0310#1, the nine decisions of the oldest Spikes with no ref; S-0310#2, one gate that timed out beside another suite). Q-0023 is filed to give the live standing lines of this record their sides. The line the Feature replaced, S-0193#2, is superseded by S-0308#2. No tag was asked. Acknowledged by the developer on 2026-12-15 (close)."
+noted = 2026-12-15 08:09:47+00:00
+about = [
+    "side",
+    "term",
+    "knowledge-line",
+]

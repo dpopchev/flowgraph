@@ -35,6 +35,8 @@ push = true
 bump = "uv version {version}"
 # The command line a landing and a release end by running; none until set with fgraph config set.
 install = "make wheel install"
+# When the install runs: landing-and-release, or release alone.
+install_at = "release"
 
 # [archive]
 # The path of the .board/ of board 1 the record points at; none until set with fgraph config set.
@@ -63,3 +65,53 @@ backlog = 5
 [time]
 # The IANA zone every time is shown in, as Europe/Sofia; none until set with fgraph config set.
 zone = "Europe/Sofia"
+
+# [tracker]
+# The tracker the record mirrors its items in: azure-devops; none until set with fgraph config set.
+# name = none
+# The type of the counterpart of a Feature; none until set with fgraph config set.
+# type-feature = none
+# The type of the counterpart of a Story; none until set with fgraph config set.
+# type-story = none
+# The type of the counterpart of a Bug; none until set with fgraph config set.
+# type-bug = none
+# The type of the counterpart of a Spike; none until set with fgraph config set.
+# type-spike = none
+# The type of the counterpart of an Upkeep; none until set with fgraph config set.
+# type-upkeep = none
+# The state of the counterpart of an item in backlog; none until set with fgraph config set.
+# state-backlog = none
+# The state of the counterpart of an item in-progress; none until set with fgraph config set.
+# state-in-progress = none
+# The state of the counterpart of a completed item; none until set with fgraph config set.
+# state-completed = none
+# The state of the counterpart of a removed item; none until set with fgraph config set.
+# state-removed = none
+# The area path every counterpart is put in; none until set with fgraph config set.
+# area = none
+# The iteration path every counterpart is put in; none until set with fgraph config set.
+# iteration = none
+# The organization of Azure DevOps of the counterparts; none until set with fgraph config set.
+# organization = none
+# The project of that organization the counterparts are in; none until set with fgraph config set.
+# project = none
+# The file the token of the tracker is read from; none until set with fgraph config set.
+# token-file = none
+# The tag of the counterpart of a Feature; none until set with fgraph config set.
+# tag-feature = none
+# The tag of the counterpart of a Story; none until set with fgraph config set.
+# tag-story = none
+# The tag of the counterpart of a Bug; none until set with fgraph config set.
+# tag-bug = none
+# The tag of the counterpart of a Spike; none until set with fgraph config set.
+# tag-spike = none
+# The tag of the counterpart of an Upkeep; none until set with fgraph config set.
+# tag-upkeep = none
+# The tag a blocked counterpart carries.
+# tag-blocked = "blocked"
+# The tag an item of the tracker carries to be listed as new.
+# tag-new = "fgraph"
+# What a pull does with an edited text: record, tracker or ask.
+# resolution-text = "ask"
+# The Azure DevOps team whose board shows the counterparts; none until set with fgraph config set.
+# team = none

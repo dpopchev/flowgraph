@@ -77,13 +77,15 @@ commit = "2ee080f1ac8605496ab7218704bb81430483d3d7"
 
 [[tasks]]
 id = "T-1882"
-state = "started"
+state = "completed"
 title = "Take a Risk in fgraph remove, and the Risks under a Feature with it"
 description = "--superseded-by of a Risk is refused. A Risk removed before keeps its own reason when its Feature is removed, and a Risk of no Feature stays. Changes src/flowgraph/command/remove.py, src/flowgraph/parser/unread.py (remove and the check of the Feature leave it), tests/functional/test_risk_work.py, tests/functional/test_add_risk.py (the row of remove goes), tests/functional/test_risk_unread.py (the test of the refused remove of the Feature goes), docs/reference.md and docs/domain-model.md (the sentence on a removed Feature). The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: src/flowgraph/command/note.py, src/flowgraph/item/id.py, src/flowgraph/parser/add.py, src/flowgraph/parser/amend.py, src/flowgraph/parser/stated.py, src/flowgraph/parser/untagged.py, src/flowgraph/work_item/amend.py, src/flowgraph/work_item/amend_criterion.py, tests/functional/test_note_progress.py, tests/functional/test_note_refused.py, tests/functional/test_wrong_kind_id.py.\nRead only: src/flowgraph/across/relation_depends.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q tests/functional/test_risk_work.py tests/functional/test_add_risk.py tests/functional/test_risk_unread.py && ! grep -q xfail tests/functional/test_risk_work.py"
 expected_output = "src/flowgraph/command/remove.py removes a Risk with its reason, and each open Risk under a Feature with the Feature, and tests/functional/test_risk_work.py holds no xfail mark and passes."
 created = 2026-12-15 15:54:30+00:00
 started = 2026-12-15 16:09:19+00:00
+completed = 2026-12-15 16:14:11+00:00
+commit = "95a412f2027399033094ff7e7a7ef6cc57f1bbd8"
 
 [[knowledge]]
 kind = "finding"

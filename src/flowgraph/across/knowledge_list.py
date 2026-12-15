@@ -156,6 +156,7 @@ def knowledge_text(
     search: str | None = None,
     live: bool = False,
     mark: str | None = None,
+    side: str | None = None,
     zone: tzinfo = UTC,
 ) -> str:
     """The entries as the lines fgraph knowledge writes, or one line saying there are none.
@@ -164,7 +165,7 @@ def knowledge_text(
     in the zone.
     """
     if not entries:
-        return none_listed(kind, about, search, live, mark)
+        return none_listed(kind, about, search, live, mark, side)
     return "".join(
         f"{zoned_day(entry.noted, zone)}  {entry.kind}  {entry.ref or entry.item}  {entry.text}"
         f"{mark_text(entry.mark)}{side_text(entry.side)}{about_text(entry.about)}"
@@ -206,12 +207,14 @@ def listed_knowledge(
     search: str | None = None,
     live: bool = False,
     mark: str | None = None,
+    side: str | None = None,
 ) -> list[KnowledgeEntry]:
     """The entries fgraph knowledge lists for the options, newest first: both formats read them.
 
     With live the live lines alone: the supersede is read over every line of the record before
-    the kind, the term, the search and the mark narrow the list. Raises KindListedError, MarkError,
-    TermError for a term the record lacks and EmptyPartError for a blank search.
+    the kind, the term, the search, the mark and the side narrow the list; a line of no side is
+    in no side's list. Raises KindListedError, MarkError, TermError for a term the record lacks
+    and EmptyPartError for a blank search.
     """
     narrowed = chosen_kind(kind)
     marked = chosen_mark(mark)
@@ -220,7 +223,8 @@ def listed_knowledge(
     lines = collected(store)
     if live:
         lines = live_entries(lines)
-    return newest_first(holding(lines, text), narrowed, term, marked)
+    placed = [line for line in lines if side is None or line.side == side]
+    return newest_first(holding(placed, text), narrowed, term, marked)
 
 
 def show_knowledge(
@@ -230,15 +234,17 @@ def show_knowledge(
     search: str | None = None,
     live: bool = False,
     mark: str | None = None,
+    side: str | None = None,
     zone: tzinfo = UTC,
 ) -> str:
     """The text fgraph knowledge gives: the text of listed_knowledge for the same options."""
     return knowledge_text(
-        listed_knowledge(kind, about, store, search, live, mark),
+        listed_knowledge(kind, about, store, search, live, mark, side),
         kind,
         about,
         search,
         live,
         chosen_mark(mark),
+        side,
         zone,
     )

@@ -53,4 +53,4 @@ def unreached_text(
     entries: list[KnowledgeEntry], kind: str | None, search: str | None, zone: tzinfo = UTC
 ) -> str:
     """The entries as fgraph knowledge writes them, or the one line saying there are none."""
-    return knowledge_text(entries, kind, None, search, True, None, zone) if entries else NONE
+    return knowledge_text(entries, kind, None, search, True, None, None, zone) if entries else NONE

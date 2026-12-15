@@ -58,6 +58,7 @@ def knowledge_output(
     live: bool = False,
     unreached: bool = False,
     mark: str | None = None,
+    side: str | None = None,
     zone: tzinfo = UTC,
 ) -> str:
     """The output of fgraph knowledge in the format asked for: the same lines in either format.
@@ -76,5 +77,5 @@ def knowledge_output(
             knowledge_json(found) if chosen == JSON else unreached_text(found, kind, search, zone)
         )
     if chosen == JSON:
-        return knowledge_json(listed_knowledge(kind, about, store, search, live, mark))
-    return show_knowledge(kind, about, store, search, live, mark, zone)
+        return knowledge_json(listed_knowledge(kind, about, store, search, live, mark, side))
+    return show_knowledge(kind, about, store, search, live, mark, side, zone)

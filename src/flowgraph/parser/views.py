@@ -69,6 +69,7 @@ def view_said(
                     args.live,
                     args.unreached,
                     args.mark,
+                    args.side,
                     config.time.zone,
                 )
             )

@@ -12,10 +12,15 @@ def sought(text: str | None) -> str | None:
 
 
 def none_listed(
-    kind: str | None, about: str | None, search: str | None, live: bool, mark: str | None
+    kind: str | None,
+    about: str | None,
+    search: str | None,
+    live: bool,
+    mark: str | None,
+    side: str | None = None,
 ) -> str:
     """The one line fgraph knowledge says when its options keep no line."""
     about_it = "" if about is None else f" about {about}"
     held = "" if search is None else f" holding {search!r}"
-    only = ("live " if live else "") + (f"{mark} " if mark else "")
+    only = ("live " if live else "") + (f"{mark} " if mark else "") + (f"{side} " if side else "")
     return f"no {only}{kind or 'knowledge'} lines{about_it}{held} in the record\n"

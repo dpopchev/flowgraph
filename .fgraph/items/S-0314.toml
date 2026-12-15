@@ -49,13 +49,15 @@ commit = "11817951541d05e4a72b9a13bf30eadd9b95379b"
 
 [[tasks]]
 id = "T-1836"
-state = "started"
+state = "completed"
 title = "Write the last lines of a failing gate into docs/reference.md"
 description = "Changes docs/reference.md alone, at the passage its output names; the words of the check are written on one line of the file.\nOut of bounds: every file under src and tests, every other doc."
 check = "git grep -q -F 'holds the last 20 lines the gate printed' -- docs/reference.md"
 expected_output = "docs/reference.md, in its paragraph on fgraph commit near its lines 664 to 670, says what the answer of the tool commit and of the tool land carries on a failing gate before the refusal, and that the command line prints the gate as it runs, as before."
 created = 2026-12-15 09:12:50+00:00
 started = 2026-12-15 09:30:53+00:00
+completed = 2026-12-15 09:31:19+00:00
+commit = "513cd8b376a94b15cc70843153ebf64a941a3737"
 
 [[tasks]]
 id = "T-1837"

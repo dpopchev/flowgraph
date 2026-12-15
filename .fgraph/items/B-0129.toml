@@ -96,3 +96,16 @@ mark = "open"
 about = [
     "worktree",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed: the refusal of B-0129#4, a start refused for a file a Task only cites, met twice (S-0209#1 on 2026-12-05 and S-0250 on 2026-12-10), is the Bug B-0195 and is no longer open here. B-0129#3 stays open beside it. Filed on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:55:49+00:00
+side = "project"
+about = [
+    "development",
+    "task",
+]
+supersedes = [
+    "B-0129#4",
+]

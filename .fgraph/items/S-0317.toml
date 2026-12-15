@@ -65,12 +65,13 @@ commit = "89ca3e21ad2007ca3146873635187dc4c2e12d85"
 
 [[tasks]]
 id = "T-1865"
-state = "backlog"
+state = "started"
 title = "Add the kind Risk beside the four kinds"
 description = "KINDS stays the four kinds every command loops over, so no command lists, counts or starts a Risk before it is taught to. HELD_KINDS adds RISK and is read by the id spellings, by kind_named and by fgraph show; parse_placed_id and parse_shown_id take the kinds as an argument, KINDS by default, so reorder and about keep their refusals. The refusal of fgraph show then reads: no Story, Upkeep, Bug, Spike, Risk or Feature id. Changes src/flowgraph/risk/__init__.py (new), src/flowgraph/risk/model.py (new), src/flowgraph/store/store.py, src/flowgraph/item/id.py, src/flowgraph/across/feature_item.py, tests/risk/test_risk.py (new), tests/functional/test_archive_board.py, tests/functional/test_id_spellings.py, tests/functional/test_show_wrong_id.py, docs/domain-model.md (Levels, Work item types, Titles, where the title of a Risk names the event that may happen, Attributes, the table of ids, the item file R-0001.toml, the sentence that the kinds are listed once, the refusal of fgraph show) and README.md (the rows of the kinds and of the subpackages).\nRead only: src/flowgraph/spike/model.py.\nOut of bounds: KINDS, and the refusals of every command but show."
 check = "uv run pytest -q tests/risk/test_risk.py"
 expected_output = "src/flowgraph/risk/model.py, a new file, holds RISK and its id R-0001, src/flowgraph/store/store.py holds HELD_KINDS, and tests/risk/test_risk.py pins the item file of a Risk."
 created = 2026-12-15 13:38:22+00:00
+started = 2026-12-15 13:49:34+00:00
 
 [[tasks]]
 id = "T-1866"

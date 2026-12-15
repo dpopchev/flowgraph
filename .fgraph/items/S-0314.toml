@@ -17,6 +17,11 @@ progress = [
 ]
 amends = "S-0303"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0314 on 2026-12-15 on main at 9febcdc14, the installed fgraph, four throwaway records under the session scratchpad (s0314-run), each with development.gate = ./gate.sh, one Story started and its one Task started with its file written; the tool commit called over stdio on the real fgraph mcp (initialize, then tools/call commit). (1) A gate that prints gate-line-1 and gate-line-2 and exits 3: isError true, text \"gate-line-1\\ngate-line-2\\nfgraph: error: T-0001 cannot commit: it is the last open Task of S-0001 and its gate development.gate = \\\"./gate.sh\\\" exited with status 3 -- nothing is committed\"; no new commit, the file still untracked. (2) A gate that prints line-1 to line-30 and exits 4: isError true, text line-11 to line-30 in order, line-1 to line-10 absent, then the refusal with status 4; no new commit. (3) A gate that prints nothing and exits 5: isError true, the refusal line alone with status 5; no new commit. (4) fgraph commit T-0001 on the command line, a gate that prints cli-line-1 and cli-line-2 and exits 6: both lines, then the usage line and the refusal with status 6, exit 2, no new commit -- the usage line before the refusal is what S-0314#3 saw on main before the change. Every invariant holds."
+on = 2026-12-15 09:45:49+00:00
+
 [criterion]
 given = "a started work item with one open Task, its check green, and a gate named by development.gate that prints lines and exits non-zero"
 when = "an agent calls the tool commit of fgraph mcp for that Task in its worktree"

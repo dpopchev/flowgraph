@@ -1,0 +1,16 @@
+id = "S-0314"
+state = "backlog"
+title = "A developer reads the last lines the gate printed when fgraph commit refuses the last open Task on a failing gate"
+description = "Filed from an inbox note of the coordinator session of ~/.claude of 2026-12-15 (commit gate and spike task), as written: the lane of its U-0033 had the first fgraph commit of its last Task refused with \"development.gate = make check landing exited with status 2 -- nothing is committed\" and none of the gate's output, so it could not see what failed; make check landing then passed in the worktree and the same commit went through unchanged. The note leaves whether to build it to this repository; the developer orders it. How many lines are printed, and on which stream, are settled by the drafter from a run. The same holds for the tool commit of fgraph mcp. Left out: the gate of fgraph land, which already prints what it runs. Its Tasks are drafted before its start."
+about = [
+    "gate",
+    "task",
+]
+complexity = "low"
+created = 2026-12-15 07:47:10+00:00
+amends = "S-0303"
+
+[criterion]
+given = "a started work item with one open Task, its check green, and a gate named by development.gate that prints lines and exits non-zero"
+when = "the developer runs fgraph commit T-nnnn --message TEXT in its worktree"
+then = "the commit is refused, exit 2, with the line naming the gate and the status it exited with as today, and with the last lines the gate printed, and nothing is committed"

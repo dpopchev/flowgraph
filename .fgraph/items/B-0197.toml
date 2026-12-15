@@ -32,13 +32,15 @@ commit = "634df85a20943c8eabcf45e09e8f9ab54a2e5892"
 
 [[tasks]]
 id = "T-1857"
-state = "started"
+state = "completed"
 title = "Refuse a version below the last tag in fgraph release"
 description = "Changes src/flowgraph/development/release.py (the refusal after that of a tag that exists and before that of nothing completed; the docstrings that list the refusals name it), tests/development/release/test_release.py (two unit tests, written first and seen failing) and tests/functional/test_release.py (the xfail mark of the class removed, and an import left unused with it). The file release.py stays within the limit of 250 lines. The sample of drafter haiku-b0197 is 12 lines and broke no test.\nRead only: src/flowgraph/development/version.py, whose Version orders its numbers and whose last_version takes the highest.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/development/release/test_release.py tests/functional/test_release.py -k \"VersionBelowTheLastTag or below_the_last_tag\" && ! grep -q xfail tests/functional/test_release.py"
 expected_output = "release_trunk of src/flowgraph/development/release.py raises a ReleaseError for a version asked for below the last tag, \"v0.0.5 is below v0.1.0, the last tag -- name a version above it with --version\", before anything is tagged, bumped or pushed, with commits alone after the tag too. tests/development/release/test_release.py holds a test of each of those two cases whose name holds below_the_last_tag. The class TestAVersionBelowTheLastTag of tests/functional/test_release.py holds no xfail mark and passes."
 created = 2026-12-15 12:07:46+00:00
 started = 2026-12-15 12:08:40+00:00
+completed = 2026-12-15 12:09:45+00:00
+commit = "ac7998e4c8752b74845cae1bbd43b7dea11b3bd4"
 
 [[tasks]]
 id = "T-1858"

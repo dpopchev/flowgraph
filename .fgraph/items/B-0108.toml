@@ -16,3 +16,12 @@ kind = "finding"
 text = "Not seen again: make check by lane haiku-b0091 on 2026-12-07 in the worktree of B-0091, at 95c852f4 before its sync with main, exited 0 with 7446 passed in 1008.38s. The description of this Bug is wrong that the gate of the landing of B-0091 runs the test again: development.gate is none, so the landing ran no test. Its cause is still not known."
 noted = 2026-12-07 18:29:13+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0108#1 closed with the removal of B-0108, whose reason answers it; no work is left on a removed item (review of sonnet-openfindings, 2026-12-15, which read its state). What the line says of development.gate no longer holds: fgraph config show gives development.gate = \"make check\" on 2026-12-15. Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:51:57+00:00
+side = "process"
+supersedes = [
+    "B-0108#1",
+]

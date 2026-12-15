@@ -47,3 +47,13 @@ side = "project"
 about = [
     "release",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The layout of one folder per version held in its trial: no command and no server failed while a second version was installed. From the second draft of sonnet-b0199 of 2026-12-15 at 29668ec37, on homes of its own: 106 commands in three runs and three servers of about 100 calls each, 0 failed; a failed install left the link and no folder; 0.10.0 ranked above 0.9.0; 54 commands and one server started from the uv tool folder of today went on through the first switch; its sample passed make check (10168 passed). The old folder is removed by deleting it, once the sessions started from it are closed, and never by uv tool uninstall flowgraph, which deleted the new link fgraph too. A server started from the old folder says nothing of a newer version, so each open session is reconnected once by hand. The server learns the latest version from the folders beside its own and needs no PATH. Not tried: two installs at one time, an install killed half-way, a real release."
+noted = 2026-12-15 13:51:30+00:00
+side = "project"
+about = [
+    "delivery",
+    "mcp-server",
+]

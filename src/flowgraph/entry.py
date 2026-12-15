@@ -21,7 +21,8 @@ def main() -> None:
     """Run the command in the working directory of the process, on its arguments and streams.
 
     Each write to stdout is flushed, so a frame of watch reaches a pipe as it is written. A call of
-    a tool of fgraph mcp is a run on these same effects, given its own two streams.
+    a tool of fgraph mcp is a run on these same effects, given its own two streams, and what it
+    prints on stdout is taken too, as the text which its answer takes.
     """
     fgraph = partial(
         run,

@@ -21,22 +21,28 @@ then = "the answer is an error that holds the last lines the gate printed, then 
 
 [[tasks]]
 id = "T-1854"
-state = "backlog"
+state = "completed"
 title = "Write the test of the tool land on a failing gate"
 description = "Changes tests/functional/test_land_gate_output.py alone, a new file. A guard, since the behavior holds already. To show the test is not empty, bind run_gate in place of run_gate_tail once in the test, see the test of the lines fail, and take that back before the commit.\nRead only: tests/functional/command.py, tests/functional/fake_git.py, tests/functional/test_mcp_commit.py, tests/functional/test_commit_gate_output.py, src/flowgraph/development/gate.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_land_gate_output.py"
 guard = true
 expected_output = "tests/functional/test_land_gate_output.py, a new file of four tests, one assert each, that call the tool land in process on a started Story whose Tasks are completed and whose gate, a real script, prints 25 lines and exits 3: the answer holds the last 20 lines and not the first five, its last text is the refusal of the landing, it is a tool error, and main does not move."
 created = 2026-12-15 11:53:28+00:00
+started = 2026-12-15 11:54:03+00:00
+completed = 2026-12-15 11:54:46+00:00
+commit = "5ebbca0e5e7cc201308fddb466b215e048462632"
 
 [[tasks]]
 id = "T-1855"
-state = "backlog"
+state = "completed"
 title = "Name the stdout a call takes in the docstring of the entry point"
 description = "Changes src/flowgraph/entry.py alone, the last sentence of the docstring of main, no code.\nThe last Task of the work item: its commit runs the gate make check. It also names tests/functional/test_land_gate_output.py, so a failure of the gate there is fixed within it.\nRead only: src/flowgraph/mcp/stdio.py.\nOut of bounds: every other file."
 check = "git grep -q -F 'which its answer takes' -- src/flowgraph/entry.py"
 expected_output = "The docstring of main in src/flowgraph/entry.py says that a call of a tool of fgraph mcp is given its own two streams and that what it prints on stdout is taken too, with the words \"which its answer takes\" on one line."
 created = 2026-12-15 11:53:29+00:00
+started = 2026-12-15 11:54:52+00:00
+completed = 2026-12-15 11:57:42+00:00
+commit = "18f81c18340bf228653e3461acdcf50b2c45c576"
 
 [[knowledge]]
 kind = "finding"

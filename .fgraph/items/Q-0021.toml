@@ -44,6 +44,7 @@ kind = "decision"
 text = "fgraph makes the one Task of a Spike itself: fgraph add task on a Spike with no --check gives the Task the read of the Spike's progress entries for \"Proposed answer: \" as its check and makes it a guard, a second Task of a Spike is refused, and the instructions of the developer cite that rule in place of stating it. Why: it holds 3 of the 4 rules the instructions state (one Task, guard, check; the fourth, no path in its text, falls away since no check reads the text) against 2 for a flag, in about 5 files of the package against about 11 and no new stored form (the comparison of haiku-q0021, estimated from the code at 2050315ee, not run). Not taken: a flag of fgraph add task that makes a progress-only Task, which leaves a second Task allowed. Decided by the developer on 2026-12-14 (built-in). (answer built-in check: fgraph provides the check of the one Task of a Spike)"
 noted = 2026-12-14 11:45:00+00:00
 mark = "standing"
+side = "project"
 about = [
     "spike",
     "task",

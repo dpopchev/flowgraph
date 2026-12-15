@@ -96,3 +96,39 @@ def test_a_release_with_nothing_completed_since_exits_with_two_and_tags_nothing(
 ) -> None:
     refused = fgraph(["release", "--yes"], tagged.checkout, tagged)
     assert (refused.status, version_tags(tagged)) == (2, ["v0.1.0"])
+
+
+class TestACommitAfterTheTagWithNothingCompleted:
+    @pytest.fixture
+    def committed(self, tagged: FakeGit) -> FakeGit:
+        """The tagged repository with one commit on main after the tag and nothing completed."""
+        tagged.commit_all(tagged.checkout, "docs: a commit on main after the tag")
+        return tagged
+
+    def test_patch_tags_the_next_patch_on_the_head_of_main(self, committed: FakeGit) -> None:
+        released = fgraph(["release", "--patch"], committed.checkout, committed)
+        expected = (0, f"tagged v0.1.1 at {committed.heads['main'][:7]}\n")
+        assert (released.status, released.out) == expected
+
+    def test_version_tags_the_version_above_the_last_tag(self, committed: FakeGit) -> None:
+        released = fgraph(["release", "--version", "v0.2.0"], committed.checkout, committed)
+        assert (released.status, version_tags(committed)) == (0, ["v0.1.0", "v0.2.0"])
+
+    @pytest.mark.parametrize("flags", [[], ["--yes"], ["--minor"]], ids=["plain", "yes", "minor"])
+    def test_the_plain_call_yes_and_minor_keep_the_refusal_and_tag_nothing(
+        self, committed: FakeGit, flags: list[str]
+    ) -> None:
+        refused = fgraph(["release", *flags], committed.checkout, committed)
+        named = "nothing is completed since v0.1.0" in refused.err
+        assert (refused.status, named, version_tags(committed)) == (2, True, ["v0.1.0"])
+
+    @pytest.mark.parametrize(
+        "flags",
+        [["--patch"], ["--version", "v0.2.0"], ["--yes"], []],
+        ids=["patch", "version", "yes", "plain"],
+    )
+    def test_with_no_commit_since_the_tag_every_flag_is_refused_and_tags_nothing(
+        self, tagged: FakeGit, flags: list[str]
+    ) -> None:
+        refused = fgraph(["release", *flags], tagged.checkout, tagged)
+        assert (refused.status, version_tags(tagged)) == (2, ["v0.1.0"])

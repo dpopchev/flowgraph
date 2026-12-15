@@ -35,6 +35,14 @@ def holds_commit(work_tree: Path, tag: str, commit: str) -> bool | None:
     return done.returncode == 0
 
 
+def commits_since(work_tree: Path, tag: str) -> int:
+    """Adapter: the number of commits the head of the work tree has that the tag does not hold.
+
+    Raises GitError naming the command when git cannot count them, as of a tag that is none.
+    """
+    return int(run_git(work_tree, "rev-list", "--count", f"refs/tags/{tag}..HEAD"))
+
+
 def tagged_at(work_tree: Path, tag: str) -> datetime:
     """Adapter: when the tag was made, the time of its commit for a tag that is not annotated.
 

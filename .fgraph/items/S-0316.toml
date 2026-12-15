@@ -22,40 +22,76 @@ invariants = [
 
 [[tasks]]
 id = "T-1838"
-state = "backlog"
+state = "completed"
 title = "Write the criterion test of S-0316"
 description = "Changes tests/functional/test_release.py alone, driven as the tests already in that file are. Run the class once with --runxfail before the commit and see the two marked tests fail on the refusal \"nothing is completed since\". Run ruff check and ruff format --check on the file before the commit.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_release.py -k TestACommitAfterTheTagWithNothingCompleted"
 guard = true
 expected_output = "tests/functional/test_release.py holds a class TestACommitAfterTheTagWithNothingCompleted of four tests, one per invariant of S-0316, one assert each. Two marked pytest.mark.xfail(strict=True), failing today: fgraph release --patch tags the next patch on the head of main and prints its tagged line; fgraph release --version with a version above the last tag tags that version. Two unmarked, holding today: no flag, --yes and --minor are refused naming that nothing is completed since the tag, with no tag made; with no commit on main since the last tag every flag is refused and no tag is made."
 created = 2026-12-15 10:10:27+00:00
+started = 2026-12-15 10:11:03+00:00
+completed = 2026-12-15 10:12:02+00:00
+commit = "0a12a39cd7fba28b2c970ff4de8cb992561df5f8"
 
 [[tasks]]
 id = "T-1839"
-state = "backlog"
+state = "completed"
 title = "Tag a release of commits alone under --patch and --version"
 description = "Changes src/flowgraph/development/steps.py (ReleaseSteps takes commits_since, a callable with a default), src/flowgraph/development/tag_git.py (answers it from git rev-list --count refs/tags/TAG..HEAD), src/flowgraph/development/work_tree.py (wires it), src/flowgraph/development/release.py (release_trunk raises the refusal today before any flag is read; it skips it only for --patch or --version with a last tag and a commit since it), tests/development/release/test_release.py (the unit tests, written first and seen failing) and tests/functional/fake_git.py (answers the new git call). The sample of drafter haiku-s0316 made this change and broke no existing test (S-0316#4). A further failing test is a block naming it, never an edit; the two criterion tests marked xfail strict in the functional release test pass after this Task and are turned on by the last one, so their strict failure is expected here.\nOut of bounds: every other file under src, the help text of fgraph release, every doc."
 check = "uv run pytest -q tests/development/release/test_release.py -k NothingCompletedButCommitsSinceTheLastTag"
 expected_output = "With a last tag, at least one commit on main since it and no work item completed since it, the release of src/flowgraph/development/release.py goes on under --patch and under --version and tags the head of main; with no flag, --yes or --minor it is refused as today, and with no commit since the tag, or with no tag, every flag is refused as today. tests/development/release/test_release.py holds a class whose name contains NothingCompletedButCommitsSinceTheLastTag that shows each of these."
 created = 2026-12-15 10:10:29+00:00
+started = 2026-12-15 10:12:06+00:00
+completed = 2026-12-15 10:15:25+00:00
+commit = "b25f8e26f6ebad76ddfcf0c9698f7978909909e8"
 
 [[tasks]]
 id = "T-1840"
-state = "backlog"
+state = "completed"
 title = "Write the release of commits alone into the two docs"
 description = "Changes docs/reference.md and docs/domain-model.md alone, at the passage on fgraph release that names the refusal; the words of the check are written on one line of each file.\nOut of bounds: every file under src and tests, every other doc."
 check = "git grep -q -F 'on a commit on main since the tag' -- docs/reference.md && git grep -q -F 'on a commit on main since the tag' -- docs/domain-model.md"
 expected_output = "docs/reference.md and docs/domain-model.md, where each says a release with nothing completed since the tag is refused, say that --patch and --version tag it all the same on a commit on main since the tag, and that the plain call, --yes and --minor keep the refusal."
 created = 2026-12-15 10:10:31+00:00
+started = 2026-12-15 10:15:31+00:00
+completed = 2026-12-15 10:16:18+00:00
+commit = "c05a4064a46332a12a1dc9f8d86849cb72c28bc7"
 
 [[tasks]]
 id = "T-1841"
-state = "backlog"
+state = "removed"
 title = "Remove the xfail marks of the criterion test of S-0316"
 description = "Changes tests/functional/test_release.py: the two pytest.mark.xfail(strict=True) marks of the first Task are removed, and an import left unused with them. The check fails before it, since a strict xfail that passes is a failure.\nThe last Task of the work item: it also names src/flowgraph/development/steps.py, src/flowgraph/development/tag_git.py, src/flowgraph/development/work_tree.py, src/flowgraph/development/release.py, tests/development/release/test_release.py, tests/functional/fake_git.py, docs/reference.md and docs/domain-model.md, so a failure of the gate make check in one of them is fixed within it.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_release.py"
 expected_output = "tests/functional/test_release.py holds no xfail mark and passes whole, the four tests of TestACommitAfterTheTagWithNothingCompleted included."
 created = 2026-12-15 10:10:32+00:00
+removed = 2026-12-15 10:26:27+00:00
+reason = "Filed without --guard though it changes a test file alone: the red proof of fgraph complete takes the files under development.test_paths from the commit given, so its check passes before its first work commit a8222dee7 and it can never complete. Added again as a guard with the same output and check. Removed on the word of the developer of 2026-12-15 (replace)."
+
+[[tasks]]
+id = "T-1842"
+state = "completed"
+title = "Reword the release of commits alone in docs/domain-model.md"
+description = "Changes docs/domain-model.md alone, at the passage T-1840 changed near its line 4869: the clause on --patch and --version put inside the list of refusals makes the unverified refusal read as part of what --patch tags. The words of the check are each written on one line of the file.\nThe last Task of the work item: its commit runs the gate make check.\nOut of bounds: every other file."
+check = "git grep -q -F 'A release of commits alone is tagged by' -- docs/domain-model.md && git grep -q -F 'on a commit on main since the tag' -- docs/domain-model.md"
+expected_output = "docs/domain-model.md lists the refusals of fgraph release unbroken, as before T-1840 (\"when nothing is completed since the last tag, or nothing at all without one, and while a work item completed since the last tag holds no answer of fgraph verify\"), and says in a sentence of its own after that list that a release of commits alone is tagged by --patch and --version on a commit on main since the tag, the plain call, --yes and --minor keeping the refusal."
+created = 2026-12-15 10:22:57+00:00
+started = 2026-12-15 10:26:59+00:00
+completed = 2026-12-15 10:29:59+00:00
+commit = "0dd9a9a063a600f43ddd769854d8b8aea7151416"
+
+[[tasks]]
+id = "T-1843"
+state = "completed"
+title = "Remove the xfail marks of the criterion test of S-0316"
+description = "Changes tests/functional/test_release.py alone: the two pytest.mark.xfail(strict=True) marks of the first Task are removed. The work is already committed at a8222dee755a75cba36088601618b077032b6913 under T-1841, which this Task replaces as a guard, since a Task that changes a test file alone shows no red to fgraph complete. It is completed at that commit, with no new one.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_release.py"
+guard = true
+expected_output = "tests/functional/test_release.py holds no xfail mark and passes whole, the four tests of TestACommitAfterTheTagWithNothingCompleted included."
+created = 2026-12-15 10:26:34+00:00
+started = 2026-12-15 10:26:46+00:00
+completed = 2026-12-15 10:26:54+00:00
+commit = "a8222dee755a75cba36088601618b077032b6913"
 
 [[knowledge]]
 kind = "finding"
@@ -100,3 +136,13 @@ about = [
 supersedes = [
     "S-0316#3",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "A fifth Task is added to S-0316 after its start: the sentence T-1840 wrote into docs/domain-model.md sits inside the list of refusals of fgraph release and makes the refusal of an unverified work item read as something --patch tags. The scope and the criterion do not change. Added by the coordinator at the check of the hand-back on 2026-12-15."
+noted = 2026-12-15 10:22:59+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1841 is removed and added again as a guard, with the same output and check: a Task that changes a file under development.test_paths alone always passes its check before its first work commit, since the red proof of fgraph complete takes the test files from the commit given, so such a Task is filed with --guard. Not taken: removing T-1841 alone and letting T-1842 close the work item, which leaves the commit a8222dee7 to no completed Task. Decided by the developer on 2026-12-15 (replace)."
+noted = 2026-12-15 10:26:36+00:00

@@ -95,6 +95,12 @@ def _releases_nothing(*_: object) -> Never:
     raise AssertionError("a work tree built without the steps of a release takes none")
 
 
+def _counts_nothing(*_: object) -> int:
+    """The `commits_since` of a work tree built without it: no commit since the tag, so none is
+    released alone."""
+    return 0
+
+
 @dataclass(frozen=True)
 class ReleaseSteps:
     """The steps only a release takes in a work tree, each bound to it.
@@ -117,6 +123,10 @@ class ReleaseSteps:
     push_tag: Callable[[str, str], str]
     """push_tag(branch, tag) -> the name of the remote the branch tracks | raises GitError("<branch>
     tracks no branch of a remote to push to") | refuses: the remote holds a tag of that name."""
+    commits_since: Callable[[str], int] = _counts_nothing
+    """commits_since(tag) -> the number of commits on main since the tag, the head of main
+    included when it is not the tag's | raises GitError when git cannot count them, as of a tag
+    that is none."""
 
 
 # The steps of a release in a work tree built without them: each one refuses.

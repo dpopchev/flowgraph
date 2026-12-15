@@ -12,7 +12,7 @@ from flowgraph.development import GitError
 from flowgraph.development.commit import ReleaseSteps, Said, WorkTree
 from flowgraph.development.release import ReleaseError, UnverifiedError, release_trunk
 from flowgraph.development.scope import NotOnMainError
-from flowgraph.development.version import VersionError
+from flowgraph.development.version import Bump, VersionError
 from flowgraph.record import Config, make_config
 from flowgraph.store.store import Store
 from flowgraph.work_item import Kind, WorkItemRow
@@ -79,9 +79,10 @@ def store(rows: Mapping[str, Sequence[WorkItemRow]]) -> Store:
 
 
 def work_tree(
-    steps: list[object], tags: Sequence[str] = (), held: Collection[str] = ()
+    steps: list[object], tags: Sequence[str] = (), held: Collection[str] = (), commits: int = 0
 ) -> WorkTree:
-    """A work tree at TOP on main with the tags, the last of which holds the commits held.
+    """A work tree at TOP on main with the tags, the last of which holds the commits held, and
+    `commits` commits on main since it.
 
     It notes each tag it makes and each tag it pushes.
     """
@@ -108,6 +109,7 @@ def work_tree(
             tagged_at=lambda _: TAGGED,
             make_tag=make_tag,
             push_tag=push_tag,
+            commits_since=lambda _: commits,
         ),
     )
 
@@ -199,6 +201,59 @@ def test_a_work_item_that_is_not_completed_is_not_released(state: str) -> None:
     rows = {"S": [row("S-0001", "c0000a1", state=state)]}
     with pytest.raises(ReleaseError, match=r"^nothing is completed since v0\.1\.0: no release"):
         released(rows, work_tree([], ["v0.1.0"]))
+
+
+def released_by(
+    rows: Mapping[str, Sequence[WorkItemRow]],
+    tree: WorkTree,
+    *,
+    asked: str | None = None,
+    bump_asked: Bump | None = None,
+    yes: bool = False,
+) -> Said:
+    """Release the trunk of the record holding the rows in the work tree, with the flags given."""
+    return release_trunk(
+        asked, store(rows), RECORD, lambda _: tree, OFF, bump_asked=bump_asked, yes=yes
+    )
+
+
+class TestNothingCompletedButCommitsSinceTheLastTag:
+    @pytest.fixture
+    def steps(self) -> list[object]:
+        return []
+
+    def test_patch_tags_the_next_patch_on_main(self, steps: list[object]) -> None:
+        released_by({}, work_tree(steps, ["v0.1.0"], commits=1), bump_asked=Bump.PATCH)
+        assert steps == [("tag", "v0.1.1", "release v0.1.1", "main")]
+
+    def test_version_asked_for_is_tagged_on_main(self, steps: list[object]) -> None:
+        released_by({}, work_tree(steps, ["v0.1.0"], commits=1), asked="v0.2.0")
+        assert steps == [("tag", "v0.2.0", "release v0.2.0", "main")]
+
+    def test_the_plain_call_is_refused_naming_the_last_tag(self, steps: list[object]) -> None:
+        with pytest.raises(ReleaseError, match=r"^nothing is completed since v0\.1\.0: no release"):
+            released_by({}, work_tree(steps, ["v0.1.0"], commits=1))
+        assert steps == []
+
+    def test_yes_is_refused_naming_the_last_tag(self, steps: list[object]) -> None:
+        with pytest.raises(ReleaseError, match=r"^nothing is completed since v0\.1\.0: no release"):
+            released_by({}, work_tree(steps, ["v0.1.0"], commits=1), yes=True)
+        assert steps == []
+
+    def test_minor_is_refused_naming_the_last_tag(self, steps: list[object]) -> None:
+        with pytest.raises(ReleaseError, match=r"^nothing is completed since v0\.1\.0: no release"):
+            released_by({}, work_tree(steps, ["v0.1.0"], commits=1), bump_asked=Bump.MINOR)
+        assert steps == []
+
+    def test_patch_with_no_commit_since_the_tag_is_refused(self, steps: list[object]) -> None:
+        with pytest.raises(ReleaseError, match=r"^nothing is completed since v0\.1\.0: no release"):
+            released_by({}, work_tree(steps, ["v0.1.0"], commits=0), bump_asked=Bump.PATCH)
+        assert steps == []
+
+    def test_patch_with_no_tag_is_refused(self, steps: list[object]) -> None:
+        with pytest.raises(ReleaseError, match=r"^nothing is completed: no release"):
+            released_by({}, work_tree(steps, [], commits=1), bump_asked=Bump.PATCH)
+        assert steps == []
 
 
 class TestNothingCompletedSinceTheLastTag:

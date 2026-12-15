@@ -57,3 +57,14 @@ description = "Changes docs/domain-model.md, in its section on the graph, near i
 check = "git grep -q -F \"a term node and a line node hold a side\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, where it describes the graph and its nodes, says that a term node and a line node hold a side, project or process, null for a line placed on no side, and that an edge whose two ends differ in side crosses from one side to the other."
 created = 2026-12-15 06:14:16+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "What the draft of S-0310 by haiku-s0310 on 2026-12-15 (main at 579434a03, baseline 10043 passed) found and chose, agreed by the coordinator and reviewed at the close of F-0054: fgraph graph --format json holds a node for every knowledge line that has a ref, 1231 on this record, and for each of its 61 terms, none with a side today; json is the one format of the graph, so no other shows a side; fgraph mcp has no tool for the graph, so the ceiling of the listed tools does not move. Chosen: the key is side, as in fgraph terms and fgraph knowledge; a term node always holds project or process (39 and 22 on this record); a line node holds its side or null for a line placed on no side, which is every line node of this record today. The sample of the code Task with its five new tests ran 10048 passed and broke no test once tests/graph/test_rule_parts.py expects the key. Not covered by the criterion as it is written: nine decisions of the Spikes Q-0001 to Q-0009 are kept with no ref, so they are in the knowledge array but are no node, and hold no side; kept as found, not filed, since the criterion speaks of line nodes. Not checked: which way an edge crosses, only that its two ends differ; an edge from a work item to a term, the item end having no side; a term named after one of the 22 words of the process; make check as a whole; pyright."
+noted = 2026-12-15 06:14:27+00:00
+mark = "open"
+about = [
+    "graph",
+    "side",
+    "knowledge-line",
+]

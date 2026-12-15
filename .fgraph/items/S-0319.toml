@@ -99,13 +99,15 @@ created = 2026-12-15 17:40:51+00:00
 
 [[tasks]]
 id = "T-1892"
-state = "started"
+state = "completed"
 title = "End the show of a Risk completed with no commit without the block Done"
 description = "A Risk closed with its answer has no work to merge, to test, to tag or to install, and the block said merged no, record no. A Risk that lands with a commit, from S-0320 on, keeps the block. Worked after T-1890 and before T-1891, whose commit runs the gate and whose text of the reference says it. Changes src/flowgraph/across/done_item.py and tests/status/test_show_done.py.\nRead only: src/flowgraph/status/done.py, src/flowgraph/across/feature_item.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/status/test_show_done.py -k risk"
 expected_output = "src/flowgraph/across/done_item.py gives no steps of done for a Risk completed with no commit, so fgraph show prints no Done and its JSON holds done null, as a test of tests/status/test_show_done.py named risk pins."
 created = 2026-12-15 18:09:33+00:00
 started = 2026-12-15 18:17:44+00:00
+completed = 2026-12-15 18:19:18+00:00
+commit = "9547b9bb580ebf2a4f1d3c6e730f647e4203068c"
 
 [[knowledge]]
 kind = "finding"

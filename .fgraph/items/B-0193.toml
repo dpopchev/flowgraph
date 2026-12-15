@@ -1,5 +1,5 @@
 id = "B-0193"
-state = "started"
+state = "completed"
 title = "Cut the lines a rerun of fgraph land prints while its pull request is open that fgraph land --help does not name from one to none"
 description = "Filed from the open line B-0178#1 on the word of the developer of 2026-12-15 (all), after the review of the open lines by sonnet-openfindings. Also left open by that line and looked at by the draft: docs/reference.md says such a landing \"takes no --approved\", the wording B-0178 corrected in the help alone. Its Tasks are drafted before its start."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-15 09:54:16+00:00
 started = 2026-12-15 10:50:47+00:00
+completed = 2026-12-15 10:55:59+00:00
 agent = "haiku-b0193"
+commit = "589d3705c"
 filed_during = "B-0178"
 amends = "B-0178"
 

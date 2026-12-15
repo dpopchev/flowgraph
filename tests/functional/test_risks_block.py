@@ -103,7 +103,6 @@ def test_a_risk_before_a_story_leaves_the_story_the_next_to_start(tmp_path: Path
     )
 
 
-@TODO
 def test_the_json_holds_the_open_risks_under_a_key_of_their_own(held: Path) -> None:
     document = json.loads(fgraph(("status", "--format", "json"), held).out)
     risks = document["risks"]
@@ -130,7 +129,6 @@ def test_the_json_holds_the_open_risks_under_a_key_of_their_own(held: Path) -> N
     )
 
 
-@TODO
 def test_the_short_json_holds_the_open_risks_whole_and_with_no_tasks(held: Path) -> None:
     short = json.loads(fgraph(("status", "--format", "json", "--short"), held).out)
     assert ([r["id"] for r in short["risks"]], "tasks" in short["risks"][0]) == (
@@ -145,7 +143,6 @@ def test_with_no_open_risk_no_block_is_printed(tmp_path: Path) -> None:
     assert ("Risks" in listed.out, listed.err) == (False, "")
 
 
-@TODO
 def test_with_no_open_risk_the_json_key_is_an_empty_list(tmp_path: Path) -> None:
     runs_ticking(tmp_path, TERM, story("Story one"))
     document = json.loads(fgraph(("status", "--format", "json"), tmp_path).out)

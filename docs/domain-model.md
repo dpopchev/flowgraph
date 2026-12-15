@@ -1581,10 +1581,14 @@ that holds nothing is `null`, never an empty text; a list that holds nothing is 
   items of a started Feature first (S-0110, which adds it to the reading of S-0087), `[]`
   for none; `next_to_start`, the first of them, or `null`; `ready_for_review`, the ids of
   every work item the text marks `@`, in the order it lists them, a work item under a
-  started Feature in its place (S-0114), `[]` for none.
+  started Feature in its place (S-0114), `[]` for none; `risks`, the open Risks, each shaped as
+  a work item of a bucket, in the order they were filed, whole under `--short` too but with no
+  `tasks`, `[]` for none (S-0318). A Risk is in none of the four buckets while it is open, and
+  `can_start`, `next_to_start` and `ready_for_review` never name it; one removed is an item of
+  the bucket `removed`, its `kind` `risk`.
 - Bucket: `name`; `count`, the number of its items; `items`, every one of them, in the
   order the text lists them.
-- Work item (an item of kind `story`, `upkeep`, `bug` or `spike`): `id`; `kind`; `title`;
+- Work item (an item of kind `story`, `upkeep`, `bug`, `spike` or `risk`): `id`; `kind`; `title`;
   `state`, as the record writes it (`backlog`, `started`, `blocked`, `completed`,
   `removed`); `commit`, the one it was completed in; `reason`, the one it was removed
   for; `superseded_by`, the id that supersedes it; `progress`, an object `completed` and

@@ -23,6 +23,7 @@ from flowgraph.status.document import JSON, chosen_format, status_json, status_s
 from flowgraph.status.frame import frame_head, record_progress
 from flowgraph.status.next import NEXT_ONLY, StartLimit, with_start_now
 from flowgraph.status.placed import PlacedFeature, placed_features, waiting_features, with_features
+from flowgraph.status.risks import open_risks
 from flowgraph.status.rows import BACKLOG, COMPLETED, backlog_as_added, rows_by_id
 from flowgraph.status.text import cut_lines, status_text
 from flowgraph.status.tops import WHOLE, Tops
@@ -171,6 +172,6 @@ def status_output(
             status_rows(store, limit), tops, width, limit.started_most, store.find_inbox()
         )
     if chosen_format(format_) == JSON:
-        rows = status_rows(store, limit)
-        return status_short_json(rows, tops) if short else status_json(rows)
+        rows, risks = status_rows(store, limit), open_risks(store)
+        return status_short_json(rows, tops, risks) if short else status_json(rows, risks)
     return cut_lines(status_item(store, tops, limit, limited=True), width)

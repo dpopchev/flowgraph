@@ -1427,6 +1427,11 @@ whole; `--short` changes nothing for text.
 The keys are sorted, so two runs on one record at one time of the clock print the same bytes; every key is
 listed in `docs/domain-model.md`, section Status as JSON.
 
+The document holds the open Risks under `risks`, a list of items shaped as a work item of a
+bucket, `kind` `risk`, in the order they were filed, `[]` for none (S-0318). A Risk is in no
+bucket while it is open, so no `count` and no `can_start` holds it; under `--short` the list is
+whole and a Risk holds no `tasks`. A Risk removed is an item of the bucket `removed`.
+
 The document lists in `can_start` the ids of every work item that can start now, in
 the order of the Backlog, and `[]` for none; `next_to_start`
 stays, the first of them or `null`. It lists in `ready_for_review` the ids of every work
@@ -1615,7 +1620,8 @@ fgraph status --format json
 #   ],
 #   "can_start": [],
 #   "next_to_start": null,
-#   "ready_for_review": []
+#   "ready_for_review": [],
+#   "risks": []
 # }
 ```
 

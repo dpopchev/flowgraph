@@ -39,3 +39,13 @@ about = [
 supersedes = [
     "S-0316#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Not tried: whether fgraph release computes its next version from a tag fgraph did not write, as the annotated v2.38.1 of ~/.claude made by hand with git tag -a and the message \"release v2.38.1\", the form fgraph gave v2.38.0. Carried from the inbox note of ~/.claude of 2026-12-15 and from S-0316#1, whose first question the decision of that day answers. Closed by a run in a throwaway record with a tag made by hand, which the draft of S-0316 is asked for, or by the first release of ~/.claude after its next landing."
+noted = 2026-12-15 09:58:46+00:00
+mark = "open"
+side = "project"
+about = [
+    "release",
+]

@@ -6,7 +6,13 @@ from flowgraph.criterion.blank import said
 from flowgraph.criterion.cases import Cases
 from flowgraph.criterion.comparison import Chosen, Comparison, options_listed
 from flowgraph.criterion.failing import Failing
-from flowgraph.criterion.hazard import Hazard
+from flowgraph.criterion.hazard import (
+    ANSWERS_LISTED,
+    AnsweredHazard,
+    Hazard,
+    RiskAnswer,
+    make_answered_hazard,
+)
 from flowgraph.criterion.invariants import Invariants
 from flowgraph.criterion.model import (
     STATES,
@@ -25,10 +31,11 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
     """The criterion as the completion of its work item leaves it, for the item of that name.
 
     A hypothesis is answered by the decision and its yes or no, a comparison by the decision and
-    the one of its options given as the answer; every other criterion stays as it is. Raises
-    DecisionError when a hypothesis or a comparison is given no decision, a comparison is given
-    no answer or an answer that is none of its options, or another criterion is given a decision,
-    and EmptyPartError when the decision is blank.
+    the one of its options given as the answer, a hazard by the decision and one of the answers of
+    a Risk; every other criterion stays as it is. Raises DecisionError when a hypothesis, a
+    comparison or a hazard is given no decision, a comparison or a hazard is given no answer or
+    an answer that is none of its options or of the answers of a Risk, or another criterion is
+    given a decision, and EmptyPartError when the decision is blank.
     """
     match criterion:
         case Hypothesis():
@@ -50,6 +57,15 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
                     raise DecisionError(
                         f"{named} is completed with one of its options as its answer: {listed}"
                     )
+        case Hazard():
+            given = _decided(criterion, decision, named)
+            try:
+                word = RiskAnswer(given.answer)
+            except ValueError:
+                raise DecisionError(
+                    f"{named} is completed with its answer: {ANSWERS_LISTED}"
+                ) from None
+            return make_answered_hazard(criterion, given.text, word)
         case (
             Scenario()
             | Invariants()
@@ -59,19 +75,21 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
             | Failing()
             | Answer()
             | Chosen()
-            | Hazard()
+            | AnsweredHazard()
         ):
             if decision is not None:
                 raise DecisionError(
-                    f"{named} takes no decision: only a Spike is completed with one"
+                    f"{named} takes no decision: only a Spike or a Risk is completed with one"
                 )
             return criterion
         case _ as unreachable:
             assert_never(unreachable)
 
 
-def _decided(criterion: Hypothesis | Comparison, decision: Decision | None, named: str) -> Decision:
-    """The decision given to the criterion of that Spike; raises DecisionError when none is."""
+def _decided(
+    criterion: Hypothesis | Comparison | Hazard, decision: Decision | None, named: str
+) -> Decision:
+    """The decision given to the criterion of that Spike or Risk; raises DecisionError if none."""
     if decision is None:
         stated = STATES[type(criterion)]
         raise DecisionError(f"{named} is completed with its decision: it states {stated}")

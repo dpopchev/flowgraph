@@ -33,6 +33,7 @@ from flowgraph.criterion import (
     make_scenario,
 )
 from flowgraph.held.criterion_file import (
+    AnsweredHazardFile,
     AnswerFile,
     AnyCriterionFile,
     CasesFile,
@@ -85,7 +86,7 @@ def criterion_held(held: AnyCriterionFile) -> OpenCriterion:
             return make_hypothesis(held.hypothesis)
         case ComparisonFile() | ChosenFile():
             return make_comparison(held.options, held.measures)
-        case HazardFile():
+        case HazardFile() | AnsweredHazardFile():
             return make_hazard(held.trigger, held.impact, held.response)
         case _ as unreachable:
             assert_never(unreachable)
@@ -99,7 +100,7 @@ def decision_held(held: AnyCriterionFile) -> Decision | None:
     match held:
         case AnswerFile():
             return Decision(held.decision, NO_REPLY if held.answer is None else held.answer)
-        case ChosenFile():
+        case ChosenFile() | AnsweredHazardFile():
             return Decision(held.decision, held.answer)
         case (
             CriterionFile()

@@ -150,5 +150,5 @@ def test_a_story_completed_with_a_decision_is_refused(tmp_path: Path) -> None:
     )
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
-        ["fgraph: error: S-0001 takes no decision: only a Spike is completed with one"],
+        ["fgraph: error: S-0001 takes no decision: only a Spike or a Risk is completed with one"],
     )

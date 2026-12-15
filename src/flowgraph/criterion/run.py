@@ -5,7 +5,7 @@ from typing import assert_never
 from flowgraph.criterion.cases import Cases
 from flowgraph.criterion.comparison import Chosen, Comparison
 from flowgraph.criterion.failing import Failing
-from flowgraph.criterion.hazard import Hazard
+from flowgraph.criterion.hazard import AnsweredHazard, Hazard
 from flowgraph.criterion.invariants import Invariants
 from flowgraph.criterion.model import Answer, Criterion, Defect, Hypothesis, Reproduced, Scenario
 
@@ -41,7 +41,7 @@ def run_line(criterion: Criterion) -> str:
             )
         case Defect() | Reproduced() | Failing():
             return f"{RUN}{_on_one_line(criterion.expected)}\n"
-        case Hypothesis() | Answer() | Comparison() | Chosen() | Hazard():
+        case Hypothesis() | Answer() | Comparison() | Chosen() | Hazard() | AnsweredHazard():
             return ""
         case _ as unreachable:
             assert_never(unreachable)

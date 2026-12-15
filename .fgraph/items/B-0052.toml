@@ -107,3 +107,12 @@ supersedes = [
     "B-0052#1",
     "B-0052#3",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0052#5 is answered by B-0052 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:49:22+00:00
+side = "process"
+supersedes = [
+    "B-0052#5",
+]

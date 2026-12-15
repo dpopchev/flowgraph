@@ -90,13 +90,15 @@ commit = "82f9f1fdef17c212e4e7ffcc3d20c4a96f264bc9"
 
 [[tasks]]
 id = "T-1891"
-state = "started"
+state = "completed"
 title = "Document the close of a Risk in the reference and the domain model"
 description = "Changes docs/reference.md (the section on the Risk, the lists of the commands that refuse one, the JSON of status) and docs/domain-model.md (the row of the Risk, its answered criterion, a completed item that never started, the key answer). The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: src/flowgraph/criterion/hazard.py, src/flowgraph/criterion/model.py, src/flowgraph/criterion/settle.py, src/flowgraph/held/criterion_file.py, src/flowgraph/held/file.py, src/flowgraph/work_item/started.py, src/flowgraph/work_item/completed_file.py, src/flowgraph/work_item/held_settle.py, src/flowgraph/work_item/model.py, src/flowgraph/work_item/moves.py, src/flowgraph/work_item/primitives.py, src/flowgraph/work_item/projection.py, src/flowgraph/work_item/held_file.py, src/flowgraph/work_item/file.py, src/flowgraph/work_item/views.py, src/flowgraph/item/risk_complete.py, src/flowgraph/item/moves.py, src/flowgraph/item/id.py, src/flowgraph/parser/unread.py, src/flowgraph/status/view.py, src/flowgraph/status/document.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_supersede.py, tests/criterion/test_risk_answer.py, tests/work_item/test_complete_risk.py, tests/functional/test_complete_risk.py, tests/functional/test_risk_unread.py.\nRead only: docs/agents.md.\nOut of bounds: src/flowgraph/mcp/ and src/flowgraph/store/store.py."
 check = "grep -q \"fgraph complete R-0001 --decision TEXT --answer WORD\" docs/reference.md && grep -q AnsweredHazard docs/domain-model.md && uv run pytest -q tests/functional/test_complete_risk.py tests/functional/test_risk_unread.py"
 expected_output = "docs/reference.md and docs/domain-model.md say how a Risk is closed, its four answers and their refusals, the mark of its decision, and how status and knowledge list it."
 created = 2026-12-15 17:40:51+00:00
 started = 2026-12-15 18:19:19+00:00
+completed = 2026-12-15 18:24:25+00:00
+commit = "49aa108d34fc4040225ab0d30681c63f383296ef"
 
 [[tasks]]
 id = "T-1892"

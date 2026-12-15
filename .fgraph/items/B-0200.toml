@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "B-0199"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0200 on 2026-12-15 with the code of main at 39db1d19b, which holds the landing b8ad6e237, a throwaway repository per case, 1 run each. (1) No key set: as before, the landing runs the install and prints \"installed: echo nothing installed passed\", and show answers installed yes. (2) delivery.install_at release: the landing prints \"landed S-0001\" and \"run: w -> t\" alone and runs no install, show answers installed no with no Progress line, its JSON no; release --patch runs the install, and show then answers installed yes. (3) Landed with no key, the key set after: show answers installed no until the release and yes after it; the old line stays printed under Progress. (4) The value sometimes: exit 2, \"it takes landing-and-release or release\", config.toml unchanged. The key is not set in this repository: the installed fgraph 0.59.0 refuses a configuration that holds it."
+on = 2026-12-15 15:00:47+00:00
+
 [criterion]
 observed = "The landing exits 0 and prints \"nothing installed\", \"landed S-0001 at SHA\", \"run: w -> t\" and \"installed: echo nothing installed passed\"; fgraph show S-0001 answers \"installed yes\" under Done, its JSON the answer yes, and lists under Progress \"installed: echo nothing installed\". With one folder per version (B-0199) that is every landing of flowgraph: its code is installed at the next release."
 expected = "A key of the configuration, delivery.install_at, says when delivery.install is run: landing-and-release, the default, as today, or release. Under release the same landing runs no install and prints no installed line, and fgraph show answers \"installed no\" with no such line under Progress; once a release holds its commit, fgraph show answers \"installed yes\". Any other value is refused with exit 2, the two values named."

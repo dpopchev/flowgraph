@@ -128,6 +128,7 @@ kind = "decision"
 text = "fgraph tracker pull ID ... --resolution record|tracker answers the items named alone, and the drifts of every other item are listed as asked with nothing written for them; with no id, --resolution replaces tracker.resolution-text for every item; an id given with no --resolution is answered by the key; an id with no drift answers nothing. .fgraph/tracker-last.toml keeps, per external name, the title, the state and the plain description fgraph last wrote or took, and a drift is a tracker value that differs from both the record and that file (S-0284#1 otherwise kept). Why: nothing is written for an item the developer did not name; the description is now written by a put-back, so the file keeps it. Not taken: items not named following the key. The word answer, proposed by lane opus-s0285 as a term, is not added: it is the resolution given on the command line, which the term resolution covers. Ruled at the landing of S-0285 on 2026-12-12 by the coordinator under F-0052#3."
 noted = 2026-12-11 22:29:51+00:00
 mark = "standing"
+side = "project"
 about = [
     "tracker",
     "drift",

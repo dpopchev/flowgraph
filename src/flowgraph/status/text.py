@@ -12,6 +12,7 @@ from flowgraph.status.feature_lines import feature_lines
 from flowgraph.status.headed import Limited, headed, started_count
 from flowgraph.status.next import start_now_ids
 from flowgraph.status.review import review_ids
+from flowgraph.status.risks import risks_text
 from flowgraph.status.tops import WHOLE, Tops, top_of
 from flowgraph.status.work_item_lines import work_item_lines
 from flowgraph.work_item import WorkItemRow
@@ -26,11 +27,14 @@ def status_text(
     buckets: Collection[str] | None = None,
     inbox: Sequence[str] = (),
     started_most: int | None = None,
+    risks: Sequence[WorkItemRow] = (),
 ) -> str:
     """The items by bucket, in the order of the flow: a heading word with its count, then its items.
 
     The heading of a bucket is its word, Backlog, In Progress, Completed or Removed, see heading.
     The notes of the inbox, when there are any, open the text under Inbox (n), one name a line.
+    The open Risks, when there are any, are the block Risks (n) above the Backlog, as filed and
+    whole, no top cutting them; the buckets named in `buckets` do not hold them.
 
     A completed item is listed with its commit when it holds one, a removed one with its reason.
     Removed stands apart from the flow: its heading is listed only when an item is removed. A
@@ -50,6 +54,8 @@ def status_text(
     if inbox:
         lines.append(f"Inbox ({len(inbox)})\n")
         lines.extend(f"  {name}\n" for name in inbox)
+    if buckets is None:
+        lines.append(risks_text(risks))
     for bucket, states in BUCKETS:
         if buckets is not None and bucket not in buckets:
             continue

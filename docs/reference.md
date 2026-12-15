@@ -1427,6 +1427,11 @@ whole; `--short` changes nothing for text.
 The keys are sorted, so two runs on one record at one time of the clock print the same bytes; every key is
 listed in `docs/domain-model.md`, section Status as JSON.
 
+The document holds the open Risks under `risks`, a list of items shaped as a work item of a
+bucket, `kind` `risk`, in the order they were filed, `[]` for none (S-0318). A Risk is in no
+bucket while it is open, so no `count` and no `can_start` holds it; under `--short` the list is
+whole and a Risk holds no `tasks`. A Risk removed is an item of the bucket `removed`.
+
 The document lists in `can_start` the ids of every work item that can start now, in
 the order of the Backlog, and `[]` for none; `next_to_start`
 stays, the first of them or `null`. It lists in `ready_for_review` the ids of every work
@@ -1615,7 +1620,8 @@ fgraph status --format json
 #   ],
 #   "can_start": [],
 #   "next_to_start": null,
-#   "ready_for_review": []
+#   "ready_for_review": [],
+#   "risks": []
 # }
 ```
 
@@ -4137,14 +4143,14 @@ stated, and `kind` is `risk`.
 The rest of fgraph does not read a Risk yet (S-0317), and each command says so on stderr:
 
 - A command that lists the record and leaves the Risk out prints its output whole, then
-  `[WARN] not implemented yet: fgraph status of a Risk: R-0001 is left out`, exit 0: `status`,
-  `context`, `watch`, `graph`, `shortfall` and `tracker`; `show`, `about` and `goal` of the Feature
+  `[WARN] not implemented yet: fgraph watch of a Risk: R-0001 is left out`, exit 0: `watch`,
+  `graph`, `shortfall` and `tracker`; `show`, `about` and `goal` of the Feature
   it is under; `show` and `about` of the work item it was filed during; and `about --through` of a
   term it is about. `show` and `about` of that term list it.
 - A command that only reads, given the Risk, `about` or `brief`, prints `[WARN] not implemented
   yet: fgraph brief of a Risk: nothing is done with R-0001` alone, exit 0.
 - A command that would change the Risk, `start`, `block`, `unblock`, `complete`, `land`,
-  `remove`, `note --progress` or `hand`, or write an item that names it, `add task --parent`, `--depends-on`,
+  `note --progress` or `hand`, or write an item that names it, `add task --parent`, `--depends-on`,
   `--filed-during`, `--amends` or `--superseded-by`, writes nothing and exits 2:
   `fgraph: error: fgraph start does not take a Risk yet: nothing is done with R-0001`.
 - `goal`, `verify`, `reorder` and `commit` take no Risk: they refuse its id with exit 2, as any
@@ -4181,8 +4187,34 @@ refused as `R-0001 is removed already`, and a blank reason exits 2. `--supersede
 as a decision line, as for a work item. `fgraph remove F-0001` removes the Risk under the Feature
 in Backlog with it, for the same reason, as it removes a work item; a Risk removed before stays
 with its reason, and a Risk standing alone or under another Feature is left as it is. A Feature
-with a started work item is refused first, and its Risks stay open. `fgraph status` does not
-read a Risk yet, so only `fgraph show` tells that one is removed (S-0318).
+with a started work item is refused first, and its Risks stay open. `fgraph status` lists a
+Risk removed under Removed with its reason, as any item (S-0318).
+
+`fgraph status` and `fgraph context` list the open Risks in a block of their own (S-0318), above
+the Backlog and below the Inbox, headed with their count and one line each, `id  title`, in the
+order they were filed; with no open Risk the block is not printed:
+
+```sh
+fgraph status
+# Risks (2)
+#   R-0001  The push of main is refused by the host
+#   R-0002  The record of a worktree is read as that of main
+# Backlog (1)
+#   S-0001  []  Add the show command
+# In Progress (0)
+# Completed (0)
+```
+
+The block lists every open Risk whatever `--all`, `--backlog` and the `status.*` cuts, which cut the
+buckets alone, and it is the same under `--times`, where a Risk holds no times. A Risk under a
+Feature is listed in the block and not under the Feature, whose `fgraph show` still warns of it
+(S-0322). An open Risk is no line of the Backlog: it is not in its count, the lines `... N more`,
+`M can start` and `next ID` do not hold it, and `fgraph start` with no id never takes it, whatever
+its complexity. `fgraph status --board` prints the block above its three columns; `fgraph watch`
+still leaves the Risks out and warns of them. The JSON of status holds the open Risks under
+`risks` (see Status as JSON of `docs/domain-model.md`). A Risk removed is a line of Removed with its
+reason, one item of the cut `status.removed` as any other, and not in the block; one removed with
+its Feature is on no line of its own, as the work items removed with it.
 
 A Feature groups work items toward one bigger outcome. It states one or more
 criteria, what the user experiences, and holds no Task. A work item is added

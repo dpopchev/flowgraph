@@ -125,7 +125,7 @@ def test_a_relation_is_refused_as_that_of_a_story(
     )
 
 
-@pytest.mark.parametrize("command", ["status", "context", "graph", "shortfall"])
+@pytest.mark.parametrize("command", ["graph", "shortfall"])
 def test_a_listing_prints_what_it_printed_before_the_risk_then_warns(
     command: str, tmp_path: Path
 ) -> None:
@@ -138,7 +138,7 @@ def test_the_json_of_a_listing_stays_a_document(held: Path) -> None:
     listed = fgraph(("status", "--format", "json"), held)
     backlog = json.loads(listed.out)["buckets"][0]
     rows = [row["id"] for row in backlog["items"]]
-    assert ("R-0001" in rows, listed.err) == (False, LEFT_OUT.format("status"))
+    assert ("R-0001" in rows, listed.err) == (False, "")
 
 
 @pytest.mark.parametrize(

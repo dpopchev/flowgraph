@@ -23,6 +23,7 @@ from flowgraph.status.document import JSON, chosen_format, status_json, status_s
 from flowgraph.status.frame import frame_head, record_progress
 from flowgraph.status.next import NEXT_ONLY, StartLimit, with_start_now
 from flowgraph.status.placed import PlacedFeature, placed_features, waiting_features, with_features
+from flowgraph.status.risks import open_risks, risk_rows
 from flowgraph.status.rows import BACKLOG, COMPLETED, backlog_as_added, rows_by_id
 from flowgraph.status.text import cut_lines, status_text
 from flowgraph.status.tops import WHOLE, Tops
@@ -68,7 +69,9 @@ def find_backlog(store: Store) -> list[Entry]:
     return [*(Line(placed) for placed in _backlog_lines(alone, features)), *inside]
 
 
-def status_rows(store: Store, limit: StartLimit = NEXT_ONLY) -> list[WorkItemRow | FeatureRow]:
+def status_rows(
+    store: Store, limit: StartLimit = NEXT_ONLY, risks: bool = False
+) -> list[WorkItemRow | FeatureRow]:
     """The work items standing alone and the Features of the record, in the order of the buckets.
 
     The plain data every format of status writes, each fact set on its row: what an item waits
@@ -82,7 +85,8 @@ def status_rows(store: Store, limit: StartLimit = NEXT_ONLY) -> list[WorkItemRow
     number. A removed Feature is listed in place of its work items as any other:
     they are on no line: removed with it or before, or completed. A work item under a Feature
     the record does not hold, as a file edited by hand names, is listed as one standing alone,
-    since no line of a Feature lists it.
+    since no line of a Feature lists it. With risks, a removed Risk is listed in Removed as any
+    other row, after the work items of its time; an open one is on no row, see risk_rows.
     """
     rows = with_waits(rows_by_id(store))
     features = waiting_features(placed_features(store, rows.values()), rows, store)
@@ -95,7 +99,7 @@ def status_rows(store: Store, limit: StartLimit = NEXT_ONLY) -> list[WorkItemRow
     with_them = {row.id for _, row in features if row.bucket == REMOVED_BUCKET}
     removed = [
         row
-        for row in rows.values()
+        for row in [*rows.values(), *(risk_rows(store) if risks else [])]
         if row.state not in (BACKLOG, *IN_PROGRESS, COMPLETED) and row.parent not in with_them
     ]
     taken = sum(row.state in IN_PROGRESS for row in rows.values())
@@ -119,7 +123,10 @@ def status_item(
     work items against limits.started: status and watch ask for it, context does not.
     """
     most = limit.started_most if limited else None
-    return status_text(status_rows(store, limit), tops, inbox=store.find_inbox(), started_most=most)
+    rows = status_rows(store, limit, risks=True)
+    return status_text(
+        rows, tops, inbox=store.find_inbox(), started_most=most, risks=open_risks(store)
+    )
 
 
 def watch_item(
@@ -168,9 +175,14 @@ def status_output(
     """
     if format_ == BOARD:
         return board_text(
-            status_rows(store, limit), tops, width, limit.started_most, store.find_inbox()
+            status_rows(store, limit, risks=True),
+            tops,
+            width,
+            limit.started_most,
+            store.find_inbox(),
+            open_risks(store),
         )
     if chosen_format(format_) == JSON:
-        rows = status_rows(store, limit)
-        return status_short_json(rows, tops) if short else status_json(rows)
+        rows, risks = status_rows(store, limit, risks=True), open_risks(store)
+        return status_short_json(rows, tops, risks) if short else status_json(rows, risks)
     return cut_lines(status_item(store, tops, limit, limited=True), width)

@@ -16,6 +16,7 @@ from flowgraph.status.buckets import (
     is_listed_in,
 )
 from flowgraph.status.headed import Limited, headed, started_count
+from flowgraph.status.risks import risks_text
 from flowgraph.status.text import CUT, cut_lines, status_text
 from flowgraph.status.tops import Tops, top_of
 from flowgraph.work_item import WorkItemRow
@@ -87,22 +88,25 @@ def board_text(
     width: int | None,
     started_most: int | None = None,
     inbox: Sequence[str] = (),
+    risks: Sequence[WorkItemRow] = (),
 ) -> str:
     """The items by column, side by side: the heading of each, then one line an item.
 
     A column is a third of the width less the separators, a cell longer is cut with `...`; a
     column is filled from the top, the first items up to its top then `... N more`. Without a
     width the terminal is taken as 80 columns. Narrower than the board needs, the line that says
-    why comes first, then the text status writes, cut to the width.
+    why comes first, then the text status writes, cut to the width. The open Risks are the block
+    Risks (n) above the columns, a line each cut to the width, as the list writes it.
     """
     listed = list(rows)
     size = NO_TERMINAL if width is None else width
     if size < _least():
         return f"{narrow(size)}\n" + cut_lines(
-            status_text(listed, tops, inbox=inbox, started_most=started_most), size
+            status_text(listed, tops, inbox=inbox, started_most=started_most, risks=risks), size
         )
     limited = None if started_most is None else Limited(started_count(listed), started_most)
     columns = [_column(listed, bucket, tops, limited) for bucket in COLUMNS]
     each = (size - len(SEPARATOR) * (len(COLUMNS) - 1)) // len(COLUMNS)
     across = zip_longest(*([column.heading, *column.cells] for column in columns), fillvalue="")
-    return "".join(f"{_line(cells, each)}\n" for cells in across)
+    block = cut_lines(risks_text(risks), size)
+    return block + "".join(f"{_line(cells, each)}\n" for cells in across)

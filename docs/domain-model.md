@@ -327,7 +327,8 @@ bucket its work items derive, Completed among them.
   blocked.
 - Removed stands apart from the flow and keeps what dropped out, with its
   date and reason. Nothing is deleted. `fgraph status` lists the heading
-  Removed after Completed only when an item is removed, each with its reason.
+  Removed after Completed only when an item is removed, each with its reason, a Risk
+  among them (S-0318).
 - Cycle time and age are derived from the dates, never stored.
 
 ## Direction
@@ -505,6 +506,12 @@ of work item. The developer said so on 2026-11-21.
   line of their own, those removed before it too; the completed ones of a
   removed Feature are on no line either, and its show lists them Completed
   (Persistence).
+- `fgraph status` and `fgraph context` list the open Risks in a block, Risks (n), above the
+  Backlog and below the Inbox, as filed and whole, no top of a heading cutting it (S-0318, the
+  decision F-0055#1). An open Risk stays in the backlog bucket and is no line of the Backlog:
+  it is read from the store apart from the rows the buckets list, so it is in no count, no
+  `can_start` and no next to start, and `fgraph start` with no id never takes it. A removed
+  Risk is a row of Removed. `fgraph watch` leaves the block out until a later Story reads it.
 - `fgraph status` lists the top of each heading, the developer's decision of
   2026-11-21. The tops are those of the configuration, the developer's decision
   of 2026-11-23 on S-0136: `status.backlog`, `status.in-progress`,
@@ -1581,10 +1588,14 @@ that holds nothing is `null`, never an empty text; a list that holds nothing is 
   items of a started Feature first (S-0110, which adds it to the reading of S-0087), `[]`
   for none; `next_to_start`, the first of them, or `null`; `ready_for_review`, the ids of
   every work item the text marks `@`, in the order it lists them, a work item under a
-  started Feature in its place (S-0114), `[]` for none.
+  started Feature in its place (S-0114), `[]` for none; `risks`, the open Risks, each shaped as
+  a work item of a bucket, in the order they were filed, whole under `--short` too but with no
+  `tasks`, `[]` for none (S-0318). A Risk is in none of the four buckets while it is open, and
+  `can_start`, `next_to_start` and `ready_for_review` never name it; one removed is an item of
+  the bucket `removed`, its `kind` `risk`.
 - Bucket: `name`; `count`, the number of its items; `items`, every one of them, in the
   order the text lists them.
-- Work item (an item of kind `story`, `upkeep`, `bug` or `spike`): `id`; `kind`; `title`;
+- Work item (an item of kind `story`, `upkeep`, `bug`, `spike` or `risk`): `id`; `kind`; `title`;
   `state`, as the record writes it (`backlog`, `started`, `blocked`, `completed`,
   `removed`); `commit`, the one it was completed in; `reason`, the one it was removed
   for; `superseded_by`, the id that supersedes it; `progress`, an object `completed` and

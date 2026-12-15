@@ -29,3 +29,16 @@ mark = "open"
 about = [
     "term",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0232#1 and S-0232#2 closed with the removal of S-0232, whose reason answers them; no work is left on a removed item (review of sonnet-openfindings, 2026-12-15, which read its state). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:51:53+00:00
+side = "process"
+about = [
+    "term",
+]
+supersedes = [
+    "S-0232#1",
+    "S-0232#2",
+]

@@ -18,7 +18,7 @@ class AmendArguments(ItemArguments):
     """The arguments of amend: the parts of the item rewritten, each by its own option."""
 
     title: str | None = Field(default=None, description="what is true once done")
-    description: str | None = Field(default=None, description="a blank clears it")
+    description: str | None = Field(default=None, description="a blank clears it, not a Spike's")
     output: str | None = Field(default=None, description="the expected output, of a Task")
     check: str | None = Field(default=None, description="the command that checks it, of a Task")
     complexity: str | None = Field(default=None, description="low, medium or high, in Backlog")

@@ -20,22 +20,28 @@ then = "the description of the tool amend says nothing untrue of a Spike -- \"a 
 
 [[tasks]]
 id = "T-1844"
-state = "backlog"
+state = "completed"
 title = "Raise the ceiling of the listed tools"
 description = "Changes tests/mcp/tools/test_listed_size.py alone: the ceiling, and the comment that says why it was raised, in the form of the comments already there. A guard, since a Task that changes a test file alone shows no red to fgraph complete. Run the check once before the edit and see its grep fail.\nOut of bounds: every other file."
 check = "grep -qx 'CEILING = 19885' tests/mcp/tools/test_listed_size.py && uv run pytest -q tests/mcp/tools/test_listed_size.py"
 guard = true
 expected_output = "tests/mcp/tools/test_listed_size.py holds CEILING = 19885, 15 above the 19870 of today, with a comment naming U-0129 as its reason, and passes."
 created = 2026-12-15 10:33:31+00:00
+started = 2026-12-15 10:33:56+00:00
+completed = 2026-12-15 10:34:22+00:00
+commit = "22b0c01f3f6788b0af4dab2c50f42f728d3e3405"
 
 [[tasks]]
 id = "T-1845"
-state = "backlog"
+state = "completed"
 title = "Reword the description of the tool amend for a Spike"
 description = "Changes src/flowgraph/mcp/planning.py alone, at the field description near its line 21.\nThe last Task of the work item: its commit runs the gate make check. It also names tests/mcp/tools/test_listed_size.py, so a failure of the gate there is fixed within it.\nOut of bounds: every other file."
 check = "grep -qF 'a blank clears it, not a Spike' src/flowgraph/mcp/planning.py && ! grep -qF 'description=\"a blank clears it\"' src/flowgraph/mcp/planning.py && uv run pytest -q tests/mcp/tools/test_listed_size.py"
 expected_output = "The field description of AmendArguments.description in src/flowgraph/mcp/planning.py reads \"a blank clears it, not a Spike's\"; every other tool is listed as before and the listed size is 19885, no more than its ceiling."
 created = 2026-12-15 10:33:33+00:00
+started = 2026-12-15 10:34:28+00:00
+completed = 2026-12-15 10:37:24+00:00
+commit = "d5b5e6c0a6e5f42a0f48c252f73681ae78010744"
 
 [[knowledge]]
 kind = "finding"

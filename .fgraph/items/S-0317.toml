@@ -146,3 +146,14 @@ side = "project"
 about = [
     "gate",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "hazard -- the form of criterion a Risk states: its trigger, its impact and its response. Proposed as a term by lane opus-s0317 on 2026-12-15, the name of a type in the code; whether it becomes one is decided by the Spike filed for it."
+noted = 2026-12-15 14:30:47+00:00
+mark = "open"
+side = "project"
+about = [
+    "form",
+    "risk",
+]

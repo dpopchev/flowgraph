@@ -88,3 +88,17 @@ about = [
     "counterpart",
     "spike",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0186#1 is answered by B-0186 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:44:37+00:00
+side = "process"
+about = [
+    "tracker",
+    "counterpart",
+    "spike",
+]
+supersedes = [
+    "B-0186#1",
+]

@@ -1751,6 +1751,12 @@ in the directory of the call writes it (Who writes what). No tool confirms a pla
 agrees a plan before the first add, outside fgraph. The tools are `ADD_TOOLS` of
 `src/flowgraph/mcp/adds.py` and `PLANNING_TOOLS` of `src/flowgraph/mcp/planning.py`.
 
+S-0323 adds `add_risk` (`directory`, `title`, `trigger`, `impact`, `response`, `parent`,
+`complexity`, `depends_on`, `filed_during`, `about`, `description`) beside the other adds, and the
+tools `complete` and `land` take a Risk as their commands do. To keep the array of tools/list
+within its ceiling the tools of the moves list no description of their `id`, which the
+instructions of the server say once.
+
 S-0186 adds four tools on the record as a whole: `release` (directory, version), `goal` (directory,
 id, hours), `config_show` (directory) and `config_set` (directory, key, value). `goal` and
 `config_show` give the text their commands print, which have no JSON. The two actions of

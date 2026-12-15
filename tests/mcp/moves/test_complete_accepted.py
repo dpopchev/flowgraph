@@ -1,4 +1,4 @@
-"""The tool complete refuses the answer accepted of a Risk: the developer gives it on the command line."""
+"""The tool complete refuses the answer accepted of a Risk: the developer gives it by command."""
 
 import json
 from typing import Any

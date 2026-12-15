@@ -834,7 +834,8 @@ and calls them; each call is a run of fgraph in the directory it names,
 the checkout of main or the worktree of a work item, and is given what the command
 prints; a refusal comes back as its one line. The server writes nothing itself
 its reply to initialize gives one sentence of instructions that names the tool context, the
-read a session calls first. The server writes nothing itself
+read a session calls first, and says an id is as S-0001, T-0001 or R-0001, which no tool of the moves
+lists in its arguments. The server writes nothing itself
 and ends when the session closes its input; the seven reads of fgraph mcp are
 status, brief, show, knowledge, about, context and shortfall, the six given the JSON its command prints
 with `--format json`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
@@ -859,12 +860,18 @@ with no id the tool start takes the first line of the Backlog that can start, as
 A coordinator lands a work item and answers its closing with the tools land and verify, run
 on main, and no tool of fgraph mcp takes the approval of a landing.
 A coordinator files a plan with no shell through the adds, one tool per kind -- add_feature,
-add_story, add_upkeep, add_bug, add_spike, add_task and add_term -- and through amend, remove
+add_story, add_upkeep, add_bug, add_spike, add_risk, add_task and add_term -- and through amend, remove
 and reorder; each takes the options of its command as arguments, an option given several times as
 a list, and is called in the directory fgraph writes that move in.
 The tool amend takes option and measure, each a list, as fgraph amend does (S-0276): it states a Spike of yes or no in Backlog as options, or replaces those of one.
 The tool add_spike takes option and measure, each a list, as fgraph add spike does (S-0276): its hypothesis or its options, with the measures they are compared on.
 Also, the tool land takes about and governs, each a list, as fgraph land does: the terms and the files the decision of a Spike is kept about and governs.
+The tool add_risk takes title, trigger and impact, which the command requires, and response, parent,
+complexity, depends_on, filed_during, about and description, as `fgraph add risk` does (S-0323); it takes
+no realizes, amends or external_name, as the command takes none, and refuses each as an argument not
+known. It is called on main and answers what the command prints. The tools complete and land take a Risk as their commands do: complete of a Risk with
+no Task, with its decision and its answer, and land of a Risk started, with the answer mitigated and
+its decision; a call the command refuses is the tool error holding its line.
 The tool add_task takes guard, true for a Task whose check is meant to pass on its first run, as fgraph add task --guard does (S-0206).
 The tool add_task follows the add of a Task as it is: its check is left out for a Spike, whose one Task
 fgraph makes a guard with its built check, and a second Task of a Spike is refused (S-0311).

@@ -160,7 +160,6 @@ def test_a_command_that_only_reads_given_the_risk_warns_alone(
         ("unblock", "R-0001"),
         ("land", "R-0001", "--message", "m"),
         ("hand", "R-0001", "--agent", "haiku"),
-        ("add", "task", "Write it", "--parent", "R-0001", "--output", "x", "--check", "false"),
         (*STORY, "--depends-on", "R-0001"),
         (*STORY, "--filed-during", "R-0001"),
     ],

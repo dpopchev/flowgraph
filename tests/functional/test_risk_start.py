@@ -25,7 +25,6 @@ from tests.functional.risk_setup import (
 
 pytestmark = pytest.mark.functional
 
-ADDS = pytest.mark.xfail(strict=True, reason="S-0320: add task takes a Risk")
 STARTS = pytest.mark.xfail(strict=True, reason="S-0320: start takes a Risk and status lists it")
 
 
@@ -47,7 +46,6 @@ def started(planned: Path, repo: FakeGit) -> Path:
     return begin(planned, repo)
 
 
-@ADDS
 def test_add_task_takes_a_risk_and_show_lists_it(planned: Path, repo: FakeGit) -> None:
     added = fgraph(task("R-0001", "Second"), planned, repo)
     shown = fgraph(["show", "R-0001"], planned, repo)
@@ -113,7 +111,6 @@ def test_a_started_risk_counts_against_limits_started(planned: Path, repo: FakeG
     )
 
 
-@ADDS
 def test_a_start_with_no_id_never_starts_a_risk(planned: Path, repo: FakeGit) -> None:
     refused = fgraph(["start"], planned, repo)
     listed = fgraph(["status"], planned, repo).out
@@ -124,7 +121,6 @@ def test_a_start_with_no_id_never_starts_a_risk(planned: Path, repo: FakeGit) ->
     )
 
 
-@ADDS
 def test_a_landing_of_another_item_never_starts_a_risk(planned: Path, repo: FakeGit) -> None:
     runs(planned, repo, [*STORY, "--complexity", "low"], task("S-0001", "Other", "s.txt"))
     fgraph(["start", "S-0001"], planned, repo)

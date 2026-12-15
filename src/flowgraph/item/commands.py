@@ -27,7 +27,7 @@ from flowgraph.parent import NO_CRITERION, STANDALONE, FeatureId, Parent, Realiz
 from flowgraph.record import Now
 from flowgraph.status import BACKLOG, COMPLETED, STARTED, find_backlog, status_item
 from flowgraph.store.queue import placed_text, reorder
-from flowgraph.store.store import Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.task import task_id_text
 from flowgraph.work_item import Complexity, Kind, WorkItemId, work_item_id_text
 from flowgraph.work_item.external_name import ExternalName
@@ -232,7 +232,7 @@ def write_task(
     CompletedAlreadyError when it is completed, GuardError when a guard has no check and
     EmptyPartError when a part is blank; nothing is saved.
     """
-    holder = parse_work_item_id_of_any_kind(parent)
+    holder = parse_work_item_id_of_any_kind(parent, HELD_KINDS)
     written = work_item.add_task(
         parent=holder,
         title=title,

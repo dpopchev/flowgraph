@@ -63,8 +63,6 @@ def _named(args: argparse.Namespace) -> list[tuple[str, str]]:
     progress = args.command == "note" and args.progress is not None
     takes = args.command in (*READERS, *CHANGERS) or progress
     named = [("", text) for text in _texts(getattr(args, "id", None))] if takes else []
-    if args.command == "add" and args.kind == "task":
-        named += [("", text) for text in _texts(args.parent)]
     for relation in RELATIONS:
         option = "--" + relation.replace("_", "-")
         named += [(option, text) for text in _texts(getattr(args, relation, None))]

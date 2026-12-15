@@ -17,7 +17,7 @@ pytestmark = pytest.mark.functional
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 ADD_FEATURE = ["add", "feature", "a feature title", "--criterion", "a criterion"]
 ADD_STORY = ["add", "story", "a title", *CRITERION]
-REFUSAL = "fgraph: error: 'F-0001' is no Story, Upkeep, Bug or Spike id"
+REFUSAL = "fgraph: error: 'F-0001' is no Story, Upkeep, Bug, Spike or Risk id"
 
 
 @pytest.mark.parametrize(

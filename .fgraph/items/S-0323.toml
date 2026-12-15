@@ -76,13 +76,15 @@ commit = "03e3480836bf6f39f7392e71c4446ef3c6437075"
 
 [[tasks]]
 id = "T-1916"
-state = "started"
+state = "completed"
 title = "Document the tools of the Risk in the reference and the domain model"
 description = "Changes docs/reference.md (the section on fgraph mcp, the section on the Risk) and docs/domain-model.md (the paragraphs on the tools). The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: src/flowgraph/mcp/moves.py, src/flowgraph/mcp/adds.py, src/flowgraph/mcp/planning.py, src/flowgraph/mcp/protocol.py, docs/agents.md, tests/functional/test_mcp_risk.py, tests/mcp/tools/test_listed_size.py, tests/mcp/adds/test_add_risk_tool.py, tests/mcp/moves/test_complete_accepted.py, tests/mcp/adds/test_add_tools.py, tests/mcp/moves/test_move_tools.py.\nRead only: README.md.\nOut of bounds: src/flowgraph/mcp/tools.py."
 check = "grep -qF 'The tool add_risk takes' docs/reference.md && grep -qF 'S-0323 adds `add_risk`' docs/domain-model.md && uv run pytest -q tests/functional/test_mcp_risk.py tests/mcp/tools/test_listed_size.py"
 expected_output = "docs/reference.md and docs/domain-model.md say what add_risk takes, that complete and land take a Risk, and where the form of an id is said."
 created = 2026-12-15 21:54:12+00:00
 started = 2026-12-15 22:00:45+00:00
+completed = 2026-12-15 22:04:36+00:00
+commit = "84b738e5ee83d0e26baee9986ca491ce259c77fc"
 
 [[knowledge]]
 kind = "finding"

@@ -11,6 +11,7 @@ from datetime import datetime
 from typing import Any, Protocol, assert_never
 
 from flowgraph.criterion import said
+from flowgraph.knowledge.ends import SIDES
 
 
 @dataclass(frozen=True)
@@ -65,6 +66,10 @@ class MarkError(ValueError):
     """The word is no mark."""
 
 
+class SideError(ValueError):
+    """The word is no side of a line."""
+
+
 @dataclass(frozen=True)
 class KnowledgeLine:
     """One line of knowledge: its kind, its text, when it was noted and the terms it is about.
@@ -79,6 +84,7 @@ class KnowledgeLine:
     governs: tuple[str, ...] = ()
     mark: Mark = UNMARKED
     supersedes: tuple[str, ...] = ()
+    side: str = ""
 
 
 @dataclass
@@ -97,6 +103,7 @@ class KnowledgeRow:
     mark: str = ""
     supersedes: list[str] = field(default_factory=list[str])
     superseded_by: list[str] = field(default_factory=list[str])
+    side: str = ""
 
 
 def kind_name(kind: KnowledgeKind) -> str:
@@ -149,15 +156,19 @@ def make_knowledge_line(
     governs: tuple[str, ...] = (),
     mark: Mark = UNMARKED,
     supersedes: tuple[str, ...] = (),
+    side: str = "",
 ) -> KnowledgeLine:
     """The line of that kind and text, noted at that time, kept to the second, about those terms.
 
-    It governs the files given, carries the mark given and supersedes the lines of the refs given.
+    It governs the files given, carries the mark given, supersedes the lines of the refs given and
+    is placed on the side given: project or process, or the empty text for none, never guessed.
 
-    Raises EmptyPartError naming the text when it is blank.
+    Raises EmptyPartError naming the text when it is blank and SideError for another side.
     """
+    if side and side not in SIDES:
+        raise SideError(f"{side!r} is no side: {' or '.join(SIDES)}")
     noted = noted.replace(microsecond=0)
-    return KnowledgeLine(kind, said("text", text), noted, about, governs, mark, supersedes)
+    return KnowledgeLine(kind, said("text", text), noted, about, governs, mark, supersedes, side)
 
 
 def knowledge_row(line: KnowledgeLine) -> KnowledgeRow:
@@ -170,6 +181,7 @@ def knowledge_row(line: KnowledgeLine) -> KnowledgeRow:
         list(line.governs),
         mark_name(line.mark),
         list(line.supersedes),
+        side=line.side,
     )
 
 
@@ -206,6 +218,9 @@ class KnowledgeFields(Protocol):
     def noted(self) -> datetime: ...
 
     @property
+    def side(self) -> str: ...
+
+    @property
     def supersedes(self) -> Sequence[str]: ...
 
     @property
@@ -213,13 +228,14 @@ class KnowledgeFields(Protocol):
 
 
 def knowledge_fields(line: KnowledgeFields) -> dict[str, Any]:
-    """The seven keys every JSON knowledge line holds; an empty mark is null."""
+    """The eight keys every JSON knowledge line holds; an empty mark or side is null."""
     return {
         "about": list(line.about),
         "governs": list(line.governs),
         "kind": line.kind,
         "mark": line.mark or None,
         "noted": line.noted.isoformat(),
+        "side": line.side or None,
         "supersedes": list(line.supersedes),
         "text": line.text,
     }

@@ -47,6 +47,7 @@ def test_the_first_line_holds_every_field_of_the_entry() -> None:
         "mark": "standing",
         "noted": "2026-01-01T12:30:00+00:00",
         "ref": "S-0001#2",
+        "side": None,
         "supersedes": ["S-0001#1"],
         "text": "keep one store",
     }

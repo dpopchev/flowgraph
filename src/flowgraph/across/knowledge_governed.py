@@ -13,7 +13,7 @@ from flowgraph.across.knowledge_list import KnowledgeEntry, collected, newest_fi
 from flowgraph.across.knowledge_settled import settled
 from flowgraph.criterion import said
 from flowgraph.development.commit import OpenGit, WorkTree
-from flowgraph.knowledge import mark_text, zoned_day
+from flowgraph.knowledge import mark_text, side_text, zoned_day
 from flowgraph.store.store import Store
 
 
@@ -85,6 +85,6 @@ def governed_text(entries: Sequence[KnowledgeEntry], zone: tzinfo = UTC) -> str:
         return ""
     return "Governed by\n" + "".join(
         f"  {entry.kind}  {zoned_day(entry.noted, zone)}  {entry.ref or entry.item}  {entry.text}"
-        f"{mark_text(entry.mark)}\n"
+        f"{mark_text(entry.mark)}{side_text(entry.side)}\n"
         for entry in entries
     )

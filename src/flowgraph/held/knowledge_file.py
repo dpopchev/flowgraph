@@ -26,6 +26,7 @@ class KnowledgeFile(BaseModel):
     text: str
     noted: HeldTime
     mark: Literal["standing", "open"] | None = None
+    side: Literal["project", "process"] | None = None
     about: list[str] = []
     governs: list[str] = []
     supersedes: list[str] = []
@@ -34,14 +35,15 @@ class KnowledgeFile(BaseModel):
 def knowledge_primitives(line: KnowledgeLine) -> dict[str, object]:
     """The knowledge line as the primitives its table holds.
 
-    Its mark, terms, files and the refs of the lines it supersedes are held only if any.
+    Its mark, side, terms, files and the refs of the lines it supersedes are held only if any.
     """
     mark = {"mark": mark_name(line.mark)} if mark_name(line.mark) else {}
+    side = {"side": line.side} if line.side else {}
     about = {"about": list(line.about)} if line.about else {}
     governs = {"governs": list(line.governs)} if line.governs else {}
     supersedes = {"supersedes": list(line.supersedes)} if line.supersedes else {}
     head = {"kind": kind_name(line.kind), "text": line.text, "noted": line.noted}
-    return {**head, **mark, **about, **governs, **supersedes}
+    return {**head, **mark, **side, **about, **governs, **supersedes}
 
 
 def knowledge_held(held: KnowledgeFile) -> KnowledgeLine:
@@ -49,7 +51,7 @@ def knowledge_held(held: KnowledgeFile) -> KnowledgeLine:
     about = tuple(held.about)
     governs = tuple(held.governs)
     mark = make_mark(held.mark)
-    rest = (about, governs, mark, tuple(held.supersedes))
+    rest = (about, governs, mark, tuple(held.supersedes), held.side or "")
     match held.kind:
         case "finding":
             return make_knowledge_line(FINDING, held.text, held.noted, *rest)

@@ -65,13 +65,11 @@ def test_knowledge_holds_the_side_of_a_line_in_its_json(record: Path) -> None:
     assert line_of_knowledge(record)["side"] == "project"
 
 
-@UNSIDED
 def test_show_holds_no_side_of_a_line_noted_without_one_as_null_in_its_json(record: Path) -> None:
     fgraph(PLAIN, record)
     assert line_of_show(record)["side"] is None
 
 
-@UNSIDED
 def test_knowledge_holds_no_side_of_a_line_noted_without_one_as_null_in_its_json(
     record: Path,
 ) -> None:

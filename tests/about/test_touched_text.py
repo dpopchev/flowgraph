@@ -77,4 +77,4 @@ def test_a_started_work_item_loads_to_four_keys() -> None:
 
 
 def test_a_superseding_line_loads_to_the_nine_keys_of_a_line() -> None:
-    assert len(document(WHOLE)["superseded_by"][0]) == 9
+    assert len(document(WHOLE)["superseded_by"][0]) == 10

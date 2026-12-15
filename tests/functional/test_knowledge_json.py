@@ -70,6 +70,7 @@ def test_knowledge_as_json_line_of_the_decision_is_whole(recorded: Path) -> None
         "mark": None,
         "noted": "2026-01-03T00:00:00+00:00",
         "ref": "S-0001#2",
+        "side": None,
         "supersedes": [],
         "text": "keep one store",
     }

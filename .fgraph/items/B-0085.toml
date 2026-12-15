@@ -96,6 +96,7 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (go with recommendations): the tool config_set stays and refuses the keys that hold a word of the developer, serving every other key as today. The keys held are development.approver, development.gate and delivery.push: the first two decide what reaches main, the third what leaves the machine. The one line of the refusal names the command the developer runs, with no value in it. The expected of the item and its first-draft Tasks T-1085 to T-1087 are amended to the three keys."
 noted = 2026-12-04 18:01:26+00:00
 mark = "standing"
+side = "project"
 supersedes = [
     "B-0085#1",
     "B-0085#2",

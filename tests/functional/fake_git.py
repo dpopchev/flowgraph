@@ -394,6 +394,10 @@ class FakeGit:
     def holds(self, name: str, sha: str) -> bool:
         return sha == self.at(name).sha or sha in self.at(name).after
 
+    def commits_since(self, top: Path, tag: str) -> int:
+        head, held = self.head(top), self.at(f"refs/tags/{tag}")
+        return len(({head.sha, *head.after}) - ({held.sha, *held.after}))
+
     def holds_in(self, ref: str, sha: str) -> bool | None:
         if not any(each.startswith(sha) for each in self.commits if sha):
             return None
@@ -525,6 +529,7 @@ class FakeGit:
                 tagged_at=lambda tag: self.tags[tag].when,
                 make_tag=self.make_tag,
                 push_tag=self.push_tag,
+                commits_since=lambda tag: self.commits_since(top, tag),
             ),
             touched_path=partial(self.touched_path, top),
             first_parent_subjects=self.subjects,

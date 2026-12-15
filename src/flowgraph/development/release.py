@@ -6,7 +6,8 @@ else the next patch, and v0.1.0 when there is no tag (flowgraph.development.vers
 for by --version is tagged in its place. With none of --yes, --patch, --minor and --version the
 release only prints its plan and tags nothing; --yes tags the version computed, --patch or
 --minor the next of that bump. A tag is never moved or deleted: one that exists is
-refused, and so is a release with nothing completed since the last tag, and one while a Story, a
+refused, and so is a release with nothing completed since the last tag, unless --patch or
+--version tags the commits on main since it (_commits_alone), and one while a Story, a
 Bug or an Upkeep completed since it holds no answer of `fgraph verify`, each one named.
 
 A work item is completed since the last tag unless that tag holds it: by the commit it names,
@@ -79,6 +80,16 @@ def _nothing_since(last: Version | None) -> str:
     return f"nothing is completed{since}: no release -- complete a work item first"
 
 
+def _commits_alone(
+    last: Version | None, named: Version | None, bump_asked: Bump | None, steps: ReleaseSteps
+) -> bool:
+    """Whether a release of commits alone is asked for: a patch or a version, with a tag and a
+    commit on main since it, and no work item completed since it."""
+    if last is None or (named is None and bump_asked is not Bump.PATCH):
+        return False
+    return steps.commits_since(version_text(last)) > 0
+
+
 def _not_verified(ids: list[str], last: Version | None) -> str:
     """What a release says while work items completed since the last tag hold no answer."""
     since = "" if last is None else f" since {version_text(last)}"
@@ -137,7 +148,8 @@ def release_trunk(
     flags that tag it, the refusals made first, nothing tagged, bumped, installed or pushed.
     Raises ReleaseError when the record is outside a git work tree, when the version asked for is
     tagged already, when nothing is
-    completed since the last tag and, as UnverifiedError, when a Story, a Bug or an Upkeep
+    completed since the last tag, a patch or a version of the commits on main since it aside,
+    and, as UnverifiedError, when a Story, a Bug or an Upkeep
     completed since it holds no answer of `fgraph verify`, a version asked for included;
     VersionError when the version asked for is none;
     NotOnMainError when the work tree of the record is not on main, as a start does; and
@@ -163,7 +175,9 @@ def release_trunk(
     since = completed_since(store, last, steps)
     bump = bump_of([kind for kind, _ in since])
     if bump is None:
-        raise ReleaseError(_nothing_since(last))
+        if not _commits_alone(last, named, bump_asked, steps):
+            raise ReleaseError(_nothing_since(last))
+        bump = Bump.PATCH
     if unverified := unverified_ids(since):
         raise UnverifiedError(_not_verified(unverified, last))
     if named is None and bump_asked is None and not yes:

@@ -1,5 +1,5 @@
 id = "S-0321"
-state = "backlog"
+state = "started"
 title = "Extend the answers fgraph complete takes of a Risk from three to four, the fourth occurred"
 description = "The rule is F-0055#1 (6). Worked after the Story of the close with no Task, whose command it extends. Not checked: whether --filed-during takes an item that is not started, as an open Risk is."
 parent = "F-0055"
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-15 12:57:06+00:00
+started = 2026-12-15 20:38:58+00:00
+agent = "haiku-s0321"
 depends_on = [
     "S-0317",
 ]

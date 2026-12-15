@@ -74,3 +74,16 @@ noted = 2026-12-14 10:37:19+00:00
 about = [
     "worktree",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0124#1 is answered by U-0124 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:44:55+00:00
+side = "process"
+about = [
+    "worktree",
+    "term",
+]
+supersedes = [
+    "U-0124#1",
+]

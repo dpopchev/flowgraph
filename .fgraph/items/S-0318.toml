@@ -30,13 +30,14 @@ invariants = [
 
 [[tasks]]
 id = "T-1883"
-state = "backlog"
+state = "started"
 title = "Write the criterion test of the Risks block of fgraph status"
 description = "Changes tests/functional/test_risks_block.py alone, run end to end through run. It covers the block in status and context, in the order filed; a Risk with a complexity, and one whose item file is written by hand with a Task, since no command gives a Risk a Task before S-0320, each not counted in the Backlog, named by no line or key as next, and not taken by a start with no id; the JSON key risks, whole and with --short; no block with no open Risk; a removed Risk under Removed with its reason and not among the open ones, and as one item of the cut of status.removed; a Risk under a Feature in the block; --times, --all and --board; and watch, which keeps its warning. Run the file once with --runxfail before the commit and see each marked test fail.\nRead only: tests/functional/command.py, tests/functional/test_status_configured.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_risks_block.py && grep -q xfail tests/functional/test_risks_block.py"
 guard = true
 expected_output = "tests/functional/test_risks_block.py, a new file, holds the five invariants of S-0318 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0318."
 created = 2026-12-15 16:37:46+00:00
+started = 2026-12-15 16:38:23+00:00
 
 [[tasks]]
 id = "T-1884"

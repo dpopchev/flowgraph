@@ -15,6 +15,11 @@ commit = "d6be5ad5c"
 filed_during = "S-0320"
 amends = "S-0319"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0201 on 2026-12-15 with the code of main, which holds the landing d6be5ad5c, its steps as written in a throwaway repository, 1 run. fgraph complete R-0001 exited 0 and printed \"completed R-0001\" alone; git worktree list shows the worktree of S-0001 and none of S-0002; fgraph show S-0002 answers bucket backlog."
+on = 2026-12-15 20:05:53+00:00
+
 [criterion]
 observed = "fgraph complete R-0001 exits 0 and prints three lines: completed R-0001, started S-0002, and branch wi/S-0002-second with its worktree. A second worktree exists and S-0002 is in progress beside S-0001."
 expected = "fgraph complete R-0001 exits 0 and prints completed R-0001 alone. No worktree is made and S-0002 stays in Backlog."

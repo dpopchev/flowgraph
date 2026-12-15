@@ -39,3 +39,12 @@ description = "Changes src/flowgraph/graph/view.py (a term node takes its side a
 check = "uv run pytest -q --runxfail tests/functional/test_graph_side.py"
 expected_output = "fgraph graph --format json gives each term node its side, project or process, and each line node its side, project or process, or null for a line placed on no side; each entry of its knowledge array holds the side too; every other node keeps its four keys. tests/functional/test_graph_side.py holds no xfail mark and passes, and tests/graph/test_rule_parts.py expects the key side on a line node."
 created = 2026-12-15 06:13:59+00:00
+
+[[tasks]]
+id = "T-1814"
+state = "backlog"
+title = "Write the side of the graph nodes into docs/reference.md"
+description = "Changes docs/reference.md alone, in its section on fgraph graph, near its lines 727 to 745 as drafter haiku-s0310 found them on main at 579434a03, before S-0309 changed the file. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. Run the check once before the edit and see it fail.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q -F \"a term node and a line node hold a side\" -- docs/reference.md"
+expected_output = "docs/reference.md, where it gives fgraph graph and its JSON, says that a term node and a line node hold a side, project or process, null for a line placed on no side, that each line of the knowledge array holds it too, and that an edge whose two ends differ in side crosses from one side to the other."
+created = 2026-12-15 06:14:07+00:00

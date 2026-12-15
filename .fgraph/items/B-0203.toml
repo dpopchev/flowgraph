@@ -21,13 +21,15 @@ seen_on = "bea5444b7"
 
 [[tasks]]
 id = "T-1911"
-state = "started"
+state = "completed"
 title = "Keep the completed Risks of a Feature in Backlog at its remove"
 description = "Changes src/flowgraph/command/remove.py, tests/functional/test_risk_work.py (the remove of a Feature in Backlog: with a closed Risk alone, its answer and decision kept; beside an open Risk and an open Story, both removed with it; with a started and with a blocked Risk, refused as today) and docs/reference.md (the paragraph on the remove of a Feature with Risks: the open ones go with it, a completed one stays). S-0322 changes another paragraph of that file beside it: move no other line. The only Task: its commit runs the gate make check.\nRead only: tests/functional/command.py, tests/command/test_feature_remove.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_risk_work.py -k 'closed_risk or started_or_blocked_risk'"
 expected_output = "src/flowgraph/command/remove.py removes a Feature in Backlog that has a completed Risk under it and leaves that Risk as it is, as the tests of tests/functional/test_risk_work.py named closed_risk pin."
 created = 2026-12-15 21:27:11+00:00
 started = 2026-12-15 21:27:51+00:00
+completed = 2026-12-15 21:36:09+00:00
+commit = "ae02fca4d3d18735672f8f2dad0491147ece6d36"
 
 [[knowledge]]
 kind = "finding"

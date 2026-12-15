@@ -51,13 +51,15 @@ commit = "b6e50aaf6c808987f9d1eec3c7398db57f5e9d8d"
 
 [[tasks]]
 id = "T-1904"
-state = "started"
+state = "completed"
 title = "Take the answer occurred in fgraph complete of an open Risk"
 description = "A Bug or a Story in any state but removed counts. The refusal writes nothing. A removed Risk is refused as removed already. Changes src/flowgraph/item/risk_complete.py, src/flowgraph/item/moves.py (at 248 lines: one call that checks both answers), src/flowgraph/parser/unread.py (the warning of occurred goes), tests/functional/test_complete_risk_occurred.py (the marks and the sentence of the docstring on them) and tests/functional/test_complete_risk.py (the test that occurred is not taken yet goes).\nRead only: src/flowgraph/status/rows.py, src/flowgraph/criterion/hazard.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q --runxfail tests/functional/test_complete_risk_occurred.py && ! grep -q xfail tests/functional/test_complete_risk_occurred.py"
 expected_output = "src/flowgraph/item/risk_complete.py takes occurred once a Bug or a Story is filed during the Risk and refuses it before; tests/functional/test_complete_risk_occurred.py holds no xfail and passes."
 created = 2026-12-15 20:38:56+00:00
 started = 2026-12-15 20:41:52+00:00
+completed = 2026-12-15 20:43:22+00:00
+commit = "32b3a5e337660c789a86a43bfc3d6310ebf84483"
 
 [[tasks]]
 id = "T-1905"

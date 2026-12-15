@@ -35,6 +35,7 @@ kind = "decision"
 text = "A cycle across is-a and part-of between terms is allowed: fgraph relate refuses a cycle of one kind and a term related to itself, and takes a cycle that crosses the two kinds. Why: on fgraph 0.57.0, on a seeded record where mix-one is-a mix-two and mix-two part-of mix-one, fgraph about of each term with --through, fgraph graph and fgraph shortfall each ended with exit 0 within 60 s and listed every term and every line once, so no read of the record is wrong on it; the walk to the terms above ends on a term already reached. What it means for a reader: the two terms of such a cycle each read the lines about the other. Not taken: refusing the mixed cycle at fgraph relate, which would refuse a vocabulary no read gets wrong. Decided by the coordinator on 2026-12-14 on the word of the developer of that day (go), from the progress note of lane haiku-q0020 at 517457bce. (answer no)"
 noted = 2026-12-14 07:02:30+00:00
 mark = "standing"
+side = "project"
 about = [
     "term",
 ]

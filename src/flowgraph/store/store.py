@@ -1,6 +1,6 @@
 """The store of a record: its reads and writes, each bound to its directory, kept as its files.
 
-The kinds of work item a record holds are listed here, once.
+The kinds of work item a record holds are listed here, once, and those every command reads.
 """
 
 import tomllib
@@ -35,6 +35,7 @@ from flowgraph.record.config import (
 from flowgraph.record.journal import Change, changed_files, forget, noted, restore
 from flowgraph.record.location import ITEMS
 from flowgraph.record.parse_memo import Parse
+from flowgraph.risk import RISK
 from flowgraph.spike import SPIKE
 from flowgraph.store.inbox import FindInbox, read_inbox
 from flowgraph.store.queue import LoadQueue, Queue, SaveQueue
@@ -68,8 +69,10 @@ from flowgraph.work_item import (
     WorkItemState,
 )
 
-# The kinds of work item a record holds, in the order fgraph reads them.
+# The kinds of work item every command reads, in the order fgraph reads them.
 KINDS: tuple[Kind, ...] = (STORY, UPKEEP, BUG, SPIKE)
+# Every kind a record holds: the Risk is read by the commands taught to read it alone (S-0317).
+HELD_KINDS: tuple[Kind, ...] = (*KINDS, RISK)
 
 # The rows of the work items of that kind in the record; an empty list when it holds none.
 FindKindRows = Callable[[Kind], list[WorkItemRow]]

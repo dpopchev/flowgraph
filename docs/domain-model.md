@@ -16,7 +16,7 @@ is its own type, with no base class and no generic node that carries a level.
 | Level | Types | Holds | Stands alone |
 |---|---|---|---|
 | Top | `Feature` | Stories, Bugs, Spikes, Upkeeps; never Tasks | yes |
-| Work item | `Story`, `Bug`, `Spike`, `Upkeep` | its Tasks | yes, or under one Feature |
+| Work item | `Story`, `Bug`, `Spike`, `Upkeep`, `Risk` | its Tasks | yes, or under one Feature |
 | Bottom | `Task` | nothing | no: exactly one work item above it |
 
 Standing alone is a value of `parent`, not a missing one.
@@ -31,6 +31,7 @@ A type exists because the work ends differently, never because of its size.
 | `Bug` | a behavior that fails | the fixed behavior is on `main` |
 | `Spike` | a question to answer | the decision and the yes or no are written, the decision kept as a standing knowledge line |
 | `Upkeep` | work that keeps the behavior and changes the inside | the behavior is proven unchanged on `main` |
+| `Risk` | an event that may happen | not yet: `fgraph complete` does not take one (S-0317) |
 
 A `Feature` groups work items toward one bigger outcome. It is not worked on
 directly, so it holds no Task.
@@ -40,6 +41,7 @@ directly, so it holds no Task.
 | Title | On | Form | Example |
 |---|---|---|---|
 | outcome | `Feature`, `Story`, `Bug`, `Spike`, `Upkeep` | a directional verb, the target metric or behavior, the quantified shift or target state | Extend where fgraph finds its record from its own directory to any subdirectory |
+| event | `Risk` | the event that may happen, as a statement | The push of main is refused by the host |
 | output | `Task` | an action verb and its work object, with no arrow or target state | Add locate() to src/flowgraph/record.py |
 
 An outcome title describes a measurable change in user behavior, business
@@ -129,9 +131,10 @@ every type.
 | `Bug` | id, outcome title, description, parent, realizes, complexity, observed, expected, steps, seen on, created |
 | `Upkeep` | id, outcome title, description, parent, realizes, complexity, Given / When / Then, created |
 | `Spike` | id, outcome title, description, parent, realizes, complexity, hypothesis, created |
+| `Risk` | id, event title, description, parent, complexity, trigger, impact, response, created |
 | `Task` | id, output title, description, parent, expected output, check, created |
 
-`parent` is a Feature or standing alone for the four work items, and exactly
+`parent` is a Feature or standing alone for the five work items, and exactly
 one work item for a Task.
 
 `realizes` is the criterion of its Feature a Story, a Bug, an Upkeep or a Spike
@@ -2965,6 +2968,7 @@ Archive.
 | `Bug` | `B-0001` |
 | `Spike` | `Q-0001` |
 | `Upkeep` | `U-0001` |
+| `Risk` | `R-0001` |
 | `Task` | `T-0001`, unique across the record and the worktrees of its repository |
 
 The `Q` of a Spike stands for question: a Spike is a question to answer. It
@@ -3482,6 +3486,9 @@ and its merge tool.
   the file when it is read (`ComparisonError`). The view of a work item holds `options` and
   `measures`, none for every other form, filled through `criterion_compared` of
   `src/flowgraph/criterion/parts.py`.
+- A Risk is kept as `items/R-0001.toml`, in the shape of a Story file but for its
+  criterion table: `trigger`, `impact` and, where one is given, `response`, read as a
+  `HazardFile` (`src/flowgraph/held/criterion_file.py`, S-0317).
 - The Story, the Upkeep, the Bug and the Spike share one work item
   (`src/flowgraph/work_item/`): its state types (`WorkItem`,
   `StartedWorkItem`, `BlockedWorkItem`, `CompletedWorkItem`, `RemovedWorkItem`),
@@ -3509,7 +3516,9 @@ and its merge tool.
   `criterion_rules` and `criterion_compared` read a criterion by name in
   `src/flowgraph/criterion/parts.py`. Each
   kind keeps only its kind, its id functions and those names; the kinds are
-  listed once, in `src/flowgraph/store/store.py`.
+  listed once, in `src/flowgraph/store/store.py`: `KINDS`, the four every command
+  reads, and `HELD_KINDS`, those and the Risk, read by the commands taught to read a
+  Risk (S-0317).
 - An amend rewrites the parts of the criterion the work item has: `--given`,
   `--when` and `--then`, `--observed`, `--expected`, `--steps` and `--seen-on`, or
   `--hypothesis`, or `--option` and `--measure` (S-0276), which state a Spike of yes or
@@ -3533,7 +3542,7 @@ and its merge tool.
 - `fgraph show` takes the id of a work item of any kind or of a Feature
   (B-0003). A text that is neither an id nor the name of a term is refused
   naming every kind, the Feature and the term, `'T-0001' is no Story, Upkeep,
-  Bug, Spike or Feature id nor the name of a term`; a text written `F-` and a
+  Bug, Spike, Risk or Feature id nor the name of a term`; a text written `F-` and a
   number below 1 is refused as a Feature id, `a Feature id counts from 1: 0 is
   below 1`.
 - `fgraph start`, `fgraph complete`, `fgraph amend` and `fgraph remove` take

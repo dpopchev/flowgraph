@@ -50,7 +50,9 @@ LINE = (
     "fgraph: error: {old} is in the archive of board 1 at {where} -- read its file: "
     "{where}/items/{old}.md"
 )
-NO_ID = "fgraph: error: {!r} is no Story, Upkeep, Bug, Spike or Feature id nor the name of a term"
+NO_ID = (
+    "fgraph: error: {!r} is no Story, Upkeep, Bug, Spike, Risk or Feature id nor the name of a term"
+)
 
 
 def on_board(argv: Sequence[str], cwd: Path, repo: FakeGit | None = None) -> Outcome:

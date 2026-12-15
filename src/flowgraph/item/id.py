@@ -1,12 +1,12 @@
 """The id of an item of any kind: the text a command is given, read as the id of its kind."""
 
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from functools import partial
 
 from flowgraph.parent import FeatureId, FeatureIdError, parse_feature_id
 from flowgraph.store.queue import Placed
-from flowgraph.store.store import KINDS
+from flowgraph.store.store import HELD_KINDS, KINDS
 from flowgraph.task import TaskId, TaskIdError, parse_task_id
 from flowgraph.work_item import Kind, WorkItemId, WorkItemIdError, parse_work_item_id
 
@@ -25,7 +25,7 @@ def id_spelled(text: str) -> str:
     of a Task, an optional dash and a number of 1 or more; any other text, a number of 0 included,
     is given back unchanged, so each refusal keeps its wording.
     """
-    prefixes = {*(kind.prefix for kind in KINDS), "F", "T"}
+    prefixes = {*(kind.prefix for kind in HELD_KINDS), "F", "T"}
     spelled = re.fullmatch(r"([A-Za-z])-?(\d+)", text)
     if spelled is None or spelled[1].upper() not in prefixes or int(spelled[2]) < 1:
         return text
@@ -34,7 +34,7 @@ def id_spelled(text: str) -> str:
 
 def kind_named(name: str) -> Kind:
     """The kind whose noun, in lower case, is the name; raises KeyError when none is."""
-    named = {kind.noun.lower(): kind for kind in KINDS}
+    named = {kind.noun.lower(): kind for kind in HELD_KINDS}
     return named[name]
 
 
@@ -84,13 +84,13 @@ def parse_amended_id(text: str) -> WorkItemId:
         raise ItemIdError(f"{text!r} is no {nouns} or Feature id") from None
 
 
-def parse_placed_id(text: str) -> Placed:
-    """The id of a work item of any kind, or of a Feature, written as the text.
+def parse_placed_id(text: str, kinds: Sequence[Kind] = KINDS) -> Placed:
+    """The id of a work item of any of the kinds, or of a Feature, written as the text.
 
     They are what the queue of the Backlog places. Raises ItemIdError when the text is neither.
     """
     parsers: list[Callable[[str], Placed]] = [
-        *(partial(parse_work_item_id, kind) for kind in KINDS),
+        *(partial(parse_work_item_id, kind) for kind in kinds),
         parse_feature_id,
     ]
     for parse in parsers:
@@ -98,19 +98,19 @@ def parse_placed_id(text: str) -> Placed:
             return parse(text)
         except WorkItemIdError, FeatureIdError:
             continue
-    nouns = ", ".join(kind.noun for kind in KINDS)
+    nouns = ", ".join(kind.noun for kind in kinds)
     raise ItemIdError(f"{text!r} is no {nouns} or Feature id")
 
 
-def parse_shown_id(text: str) -> Placed:
-    """The id of a work item of any kind, or of a Feature, as fgraph show reads the text.
+def parse_shown_id(text: str, kinds: Sequence[Kind] = KINDS) -> Placed:
+    """The id of a work item of any of the kinds, or of a Feature, as fgraph show reads the text.
 
     Raises FeatureIdError when the text is written as a Feature id that is none, as `F-0000`, and
     ItemIdError naming every kind and the Feature when it is neither.
     """
     if re.fullmatch(r"F-\d+", text) is not None:
         return parse_feature_id(text)
-    return parse_placed_id(text)
+    return parse_placed_id(text, kinds)
 
 
 def is_task_id(text: str) -> bool:

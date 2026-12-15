@@ -49,3 +49,16 @@ about = [
     "tracker",
     "counterpart",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0167#1 is answered by B-0167 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on its text alone, not checked against the code: the line itself says the double step back does no harm, and it was left for the close of F-0052. Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:45:51+00:00
+side = "process"
+about = [
+    "tracker",
+    "counterpart",
+]
+supersedes = [
+    "B-0167#1",
+]

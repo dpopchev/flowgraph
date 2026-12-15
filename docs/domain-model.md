@@ -3396,6 +3396,16 @@ and its merge tool.
   ends with each of the lines `falsified by:` and `budget:` its text lacks, each
   with no text after the colon, so `fgraph add spike` refuses the line until they
   are filled in. It writes nothing.
+- A Risk is a row of the push as a work item is (S-0324): `flowgraph.tracker.push_rows` reads its
+  row from the store with `HELD_KINDS`, its kind `risk`, its bucket from its state, its parent
+  the Feature it is under; its type and tag are `tracker.type-risk` and `tracker.tag-risk`
+  (`TRACKER_KINDS` of `flowgraph.record.config_key`), none until set, and a Risk with no type
+  refuses the plan and the push as any kind does. An fgraph of 0.60.0 or older, which does not
+  know the two keys, refuses every command on a record whose configuration holds either. What it
+  depends on, and the items filed during it, make no link of the counterpart, whose parent is the
+  counterpart of its Feature. A new counterpart read back as a Risk has no `fgraph add` line,
+  since `fgraph add risk` takes no `--external-name`. `fgraph tracker` no longer warns of the
+  Risks it leaves out.
 - A drift of a state is a move of the item, never a text (S-0286#1): a
   counterpart moved to the removed state removes its item under every
   resolution, through `remove_named` on `main` as `fgraph remove` does, its

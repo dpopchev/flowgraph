@@ -58,6 +58,7 @@ def test_a_configuration_without_a_key_written_lists_every_key_at_its_default() 
         "tracker.type-bug = none\n"
         "tracker.type-spike = none\n"
         "tracker.type-upkeep = none\n"
+        "tracker.type-risk = none\n"
         "tracker.state-backlog = none\n"
         "tracker.state-in-progress = none\n"
         "tracker.state-completed = none\n"
@@ -67,6 +68,7 @@ def test_a_configuration_without_a_key_written_lists_every_key_at_its_default() 
         "tracker.tag-bug = none\n"
         "tracker.tag-spike = none\n"
         "tracker.tag-upkeep = none\n"
+        "tracker.tag-risk = none\n"
         'tracker.tag-blocked = "blocked"\n'
         'tracker.tag-new = "fgraph"\n'
         "tracker.area = none\n"
@@ -113,6 +115,7 @@ def test_a_configuration_with_every_key_written_lists_each_as_the_file_writes_it
         "tracker.type-bug = none\n"
         "tracker.type-spike = none\n"
         "tracker.type-upkeep = none\n"
+        "tracker.type-risk = none\n"
         "tracker.state-backlog = none\n"
         "tracker.state-in-progress = none\n"
         "tracker.state-completed = none\n"
@@ -122,6 +125,7 @@ def test_a_configuration_with_every_key_written_lists_each_as_the_file_writes_it
         "tracker.tag-bug = none\n"
         "tracker.tag-spike = none\n"
         "tracker.tag-upkeep = none\n"
+        "tracker.tag-risk = none\n"
         'tracker.tag-blocked = "blocked"\n'
         'tracker.tag-new = "fgraph"\n'
         "tracker.area = none\n"

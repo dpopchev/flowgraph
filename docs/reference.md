@@ -2279,6 +2279,7 @@ fgraph config show
 # tracker.type-bug = none
 # tracker.type-spike = none
 # tracker.type-upkeep = none
+# tracker.type-risk = none
 # tracker.state-backlog = none
 # tracker.state-in-progress = none
 # tracker.state-completed = none
@@ -2288,6 +2289,7 @@ fgraph config show
 # tracker.tag-bug = none
 # tracker.tag-spike = none
 # tracker.tag-upkeep = none
+# tracker.tag-risk = none
 # tracker.tag-blocked = "blocked"
 # tracker.tag-new = "fgraph"
 # tracker.area = none
@@ -2329,7 +2331,7 @@ exits 2 naming `time.zone`. Times stay stored in UTC.
 
 `tracker.name` names the tracker the record mirrors its items in, `azure-devops`
 alone; left out it is none, and no tracker is set. `fgraph tracker plan` prints,
-one line per Feature and work item, its id and what its counterpart in the tracker
+one line per Feature and work item and per Risk, its id and what its counterpart in the tracker
 would take, and makes no call to the tracker and reads no token unless
 `tracker.team` is set and `tracker.area` or `tracker.iteration` is unset. With no
 tracker set it exits 2 naming `tracker.name`, and prints no line:
@@ -2364,7 +2366,8 @@ fgraph tracker plan
 
 The Features come first, then the work items by id; the columns are separated by
 a tab, the second the type under `tracker.type-KIND`. A kind of the record with
-no type refuses the whole plan: exit 2 naming its key, and no line printed.
+no type refuses the whole plan: exit 2 naming its key, and no line printed; a Risk is a kind
+of the record here, so its key is `tracker.type-risk` (S-0324).
 
 `tracker.state-backlog`, `-in-progress`, `-completed` and `-removed` name the
 state of the counterpart of an item in each bucket, as `To Do`, `Doing`, `Done`
@@ -2372,7 +2375,7 @@ and `Removed`; a blocked item is in `in-progress`. The third column of the plan
 is that state, and a bucket the plan needs with no state refuses it as an
 unmapped kind does, naming `tracker.state-BUCKET`.
 
-`tracker.tag-feature`, `-story`, `-bug`, `-spike` and `-upkeep` name the tag
+`tracker.tag-feature`, `-story`, `-bug`, `-spike`, `-upkeep` and `-risk` name the tag
 the counterpart of an item of that kind carries, as `story` for a Story. The
 fourth column of the plan is that tag, and `-` when the key is unset: an unset
 tag is never refused.
@@ -2404,10 +2407,18 @@ them. `tracker.token-file` names the file the token of the tracker is read
 from, `~` expanded; it is the developer's to set, so config_set of fgraph mcp
 refuses it, and the token is never printed nor kept in the record.
 
-`tracker.type-feature`, `-story`, `-bug`, `-spike` and `-upkeep` name the type
+`tracker.type-feature`, `-story`, `-bug`, `-spike`, `-upkeep` and `-risk` name the type
 the counterpart of an item of that kind takes in the tracker, as `Epic` for a
 Feature and `Issue` for a Story; each is a free text, never checked, and none
 when unset. `fgraph config unset tracker.type-upkeep` returns one to none.
+
+A record that sets a tracker and holds a Risk, or files one later, needs `tracker.type-risk` as it
+needs the type of any kind it holds: with the key unset, `fgraph tracker plan` and `fgraph
+tracker push` are refused, exit 2 naming `tracker.type-risk`, until it is set; that holds for a
+record of 0.60.0 whose push warned and left its Risk out. An unset `tracker.tag-risk` is never
+refused: the counterpart has no tag. An fgraph of 0.60.0 or older does not know the two keys and
+refuses every command on a record whose configuration holds either, so a team that shares the
+record updates fgraph before one of them sets a key.
 
 `fgraph tracker push` creates the counterpart of each Feature and work item in
 the tracker, with the type, state, tags, area and iteration the plan prints, the
@@ -2720,6 +2731,7 @@ fgraph config show
 # tracker.type-bug = none
 # tracker.type-spike = none
 # tracker.type-upkeep = none
+# tracker.type-risk = none
 # tracker.state-backlog = none
 # tracker.state-in-progress = none
 # tracker.state-completed = none
@@ -2729,6 +2741,7 @@ fgraph config show
 # tracker.tag-bug = none
 # tracker.tag-spike = none
 # tracker.tag-upkeep = none
+# tracker.tag-risk = none
 # tracker.tag-blocked = "blocked"
 # tracker.tag-new = "fgraph"
 # tracker.area = none
@@ -2777,6 +2790,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.type-bug` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-bug Issue` |
 | `tracker.type-spike` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-spike Issue` |
 | `tracker.type-upkeep` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-upkeep Issue` |
+| `tracker.type-risk` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-risk Issue` |
 | `tracker.state-backlog` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-backlog "To Do"` |
 | `tracker.state-in-progress` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-in-progress "To Do"` |
 | `tracker.state-completed` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-completed "To Do"` |
@@ -2786,6 +2800,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.tag-bug` | a tag of the tracker | `fgraph config set tracker.tag-bug bug` |
 | `tracker.tag-spike` | a tag of the tracker | `fgraph config set tracker.tag-spike spike` |
 | `tracker.tag-upkeep` | a tag of the tracker | `fgraph config set tracker.tag-upkeep upkeep` |
+| `tracker.tag-risk` | a tag of the tracker | `fgraph config set tracker.tag-risk risk` |
 | `tracker.tag-blocked` | the tag of a blocked counterpart, `blocked` unless set | `fgraph config set tracker.tag-blocked stuck` |
 | `tracker.tag-new` | the tag an item of the tracker carries to be listed as new, `fgraph` unless set | `fgraph config set tracker.tag-new mine` |
 | `tracker.area` | an area path of the tracker | `fgraph config set tracker.area Proj` |
@@ -4158,7 +4173,7 @@ The rest of fgraph does not read a Risk yet (S-0317), and each command says so o
 
 - A command that lists the record and leaves the Risk out prints its output whole, then
   `[WARN] not implemented yet: fgraph watch of a Risk: R-0001 is left out`, exit 0: `watch`,
-  `graph`, `shortfall` and `tracker`; `about` and `goal` of the Feature
+  `graph` and `shortfall`; `about` and `goal` of the Feature
   it is under (`show` of it lists its open Risks, S-0322); `show` and `about` of the work item it
   was filed during; and `about --through` of a term it is about. `show` and `about` of that term list it.
 - A command that only reads, given the Risk, `about` or `brief`, prints `[WARN] not implemented
@@ -4273,6 +4288,23 @@ stays with its reason, a completed Risk stays completed with its answer, and a R
 or under another Feature is left as it is. A Feature with a started or blocked Risk, or a started
 work item, is refused first, and its Risks stay open. `fgraph status` lists a Risk removed under
 Removed with its reason, as any item (S-0318).
+
+A Risk has a counterpart in the tracker as a Story has (S-0324): `fgraph tracker plan` and `fgraph
+tracker push` take it with the type `tracker.type-risk` names and the tag `tracker.tag-risk`
+names, both none until set, so a record with a tracker and a Risk sets the type before the plan
+or the push is accepted, and an unset tag prints `-`. The counterpart holds the title and the
+description of the Risk, as that of a Story; its trigger, impact and response are not sent. Its
+parent is the counterpart of the Feature the Risk is under, and no link is made of what it
+depends on or of an item filed during it. The push names the Risk in its file, and a second push
+writes nothing. Its state is the one the mapping gives its bucket: Backlog, started (Doing) and
+blocked (the blocked tag), completed with any of the four answers, and removed, which `fgraph
+start`, `block`, `unblock`, `land`, `complete` and `remove` step as for a Story; a Risk
+completed with no commit, never started, is created or stepped to the completed state all the
+same. `fgraph tracker drift` and `fgraph tracker pull` read its title, description, state and
+blocked tag as those of a work item; a new counterpart of the type of the Risk is listed with no
+`fgraph add` line, since `fgraph add risk` takes no external name. A Risk with a counterpart
+lands through a pull request as a Story does, and one with none is refused, `R-0001 cannot land
+through a pull request: it has no counterpart in the tracker -- run fgraph tracker push first`.
 
 `fgraph status` and `fgraph context` list the open Risks in a block of their own (S-0318), above
 the Backlog and below the Inbox, headed with their count and one line each, `id  title`, in the

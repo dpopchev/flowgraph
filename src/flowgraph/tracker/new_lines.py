@@ -82,5 +82,6 @@ def new_text(found: Iterable[Drift | New], tracker: Tracker, removed: Container[
             continue
         kind = kind_of(each.type, each.tags, tracker)
         line = [each.name, "new", each.title]
-        lines.append("\t".join(line if kind is None else [*line, add_line(kind, each)]) + "\n")
+        line = line if kind in (None, "risk") else [*line, add_line(kind, each)]
+        lines.append("\t".join(line) + "\n")
     return "".join(lines)

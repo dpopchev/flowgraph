@@ -1,0 +1,20 @@
+id = "U-0127"
+state = "backlog"
+title = "Keep the refusal of a side that is neither project nor process the same for a term and for a knowledge line, the two words held once in the code"
+description = "Found by lane sonnet-s0312 on 2026-12-15 while building S-0312: the two words of a side are written twice in the code, once for a term (src/flowgraph/term/process.py) and once for a knowledge line (SIDES of src/flowgraph/knowledge/ends.py), because the knowledge package importing the term package risks an import cycle; and the side of a line is kept as a string, empty for none, as the mark is. A closed set of words written twice can drift apart. The step moves the two words to one place both packages import, as one closed type, with every refusal and every output unchanged. Its Tasks are drafted before its start, against the main S-0312 leaves."
+about = [
+    "side",
+    "term",
+    "knowledge-line",
+]
+complexity = "low"
+created = 2026-12-15 05:37:36+00:00
+depends_on = [
+    "S-0312",
+]
+filed_during = "S-0312"
+
+[criterion]
+given = "a record with a term and a work item"
+when = "the developer runs fgraph note ID --finding TEXT --side nothing"
+then = "it is refused with exit 2 and the line it prints after S-0312, naming project and process, and fgraph amend TERM --side nothing is refused as it is today"

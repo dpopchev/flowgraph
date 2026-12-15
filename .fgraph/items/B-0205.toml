@@ -26,3 +26,13 @@ about = [
     "risk",
     "worktree",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph land of a started item removed on main, its branch gone with it, exits 2 with: S-0001 has no branch wi/S-0001-* to land, and does not say it is removed already; seen on a Story and a Risk by haiku-b0205 on 70b177b36 on 2026-12-16. It is the case of B-0202#2, an item landed already, met by a removed one: the branch is looked for before the state. Nothing is written, so it costs a reader one show of the item. One Bug would cure both."
+noted = 2026-12-15 22:52:01+00:00
+mark = "open"
+about = [
+    "landing",
+    "removed",
+]

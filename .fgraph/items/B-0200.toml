@@ -42,3 +42,12 @@ description = "Changes src/flowgraph/across/done_item.py and tests/functional/te
 check = "uv run pytest -q tests/functional/test_install_at_release.py"
 expected_output = "src/flowgraph/across/done_item.py: the installed line of a landing counts under landing-and-release alone, and the release that holds the commit always counts, as tests/functional/test_install_at_release.py, a new file of four tests, pins."
 created = 2026-12-15 14:41:28+00:00
+
+[[tasks]]
+id = "T-1877"
+state = "backlog"
+title = "Document delivery.install_at in the README and the references"
+description = "Changes README.md (the sentence on delivery.install), docs/reference.md (the paragraph on Done, the passage on the install of a landing and a release, the two listings of the configuration, the table of the keys) and docs/domain-model.md (the list of the keys, the install, Done). The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: src/flowgraph/record/layers.py, src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config.py, src/flowgraph/record/__init__.py, src/flowgraph/record/config_text.py, src/flowgraph/record/config_refusal.py, src/flowgraph/across/record_setting.py, src/flowgraph/command/land_install.py, src/flowgraph/across/done_item.py, tests/record/config/test_config_install_at.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/mcp/record/test_record_tools.py, tests/development/land/test_land_install.py, tests/functional/test_install_at_release.py.\nOut of bounds: every other file."
+check = "bash -c 'for f in README.md docs/reference.md docs/domain-model.md; do grep -q install_at $f || exit 1; done'"
+expected_output = "README.md, docs/reference.md and docs/domain-model.md say what delivery.install_at is, its two values and its default, and what installed answers under each."
+created = 2026-12-15 14:41:30+00:00

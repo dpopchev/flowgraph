@@ -78,13 +78,15 @@ commit = "0f65c63cd11fa983be9b496676ee18319da6ec94"
 
 [[tasks]]
 id = "T-1897"
-state = "started"
+state = "completed"
 title = "Land a Risk with the answer mitigated alone"
 description = "The refusals are read before the merge is kept: read after it, main has moved. A Risk that holds Tasks is mitigated by them, so no item it depends on is read, and one of its Tasks at least is completed: with every Task removed the answer mitigated is refused, at the landing and at fgraph complete, with a line that says so. A Risk that holds a Task is completed with the commit the development needs, one with none keeps none. The decision is a plain line. Changes src/flowgraph/command/land.py, src/flowgraph/command/land_checks.py, src/flowgraph/development/approval.py, src/flowgraph/item/risk_complete.py, src/flowgraph/item/moves.py, src/flowgraph/parser/unread.py, tests/functional/test_risk_land.py, tests/functional/test_add_risk.py and tests/functional/test_land_work_item.py.\nRead only: src/flowgraph/work_item/moves.py, src/flowgraph/criterion/hazard.py, src/flowgraph/command/land_pull.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q --runxfail tests/functional/test_risk_land.py -k 'landing_completes or landing_with' && ! grep -q '^@LANDS' tests/functional/test_risk_land.py"
 expected_output = "src/flowgraph/command/land.py lands a Risk and src/flowgraph/item/risk_complete.py holds its refusals; the tests of tests/functional/test_risk_land.py named landing_completes and landing_with hold no LANDS mark and pass."
 created = 2026-12-15 19:36:40+00:00
 started = 2026-12-15 19:57:41+00:00
+completed = 2026-12-15 20:04:53+00:00
+commit = "739a3fb944552b803c9ca4edbe207a6066e209db"
 
 [[tasks]]
 id = "T-1898"

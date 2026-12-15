@@ -1464,7 +1464,8 @@ three lists.
   `fgraph status --format json`. Its `bucket` is the one `fgraph show` lists the Task in:
   backlog, in-progress for a started and a blocked one -- `state` tells them apart --
   completed, and removed for every Task of a removed work item, whose `state` is the one
-  it kept. The node of a work item, of a Feature and of a term has the four keys alone.
+  it kept. The node of a work item and of a Feature has the four keys alone; a term node and a line node hold a side,
+  project or process, after their bucket, `null` for a line placed on no side (S-0310).
   Every line with a ref is a node of kind line, its `id` the ref of `fgraph knowledge` and
   its title the text; its `bucket` is `null` when live and `superseded` when a later line
   supersedes it. Each file a live line governs is a node of kind file, its `id` and title
@@ -1483,10 +1484,13 @@ three lists.
   title, the expected output or the description of the Task). So one read goes from a
   rule to its file, to the Tasks and, by `task of`, to their work items, and by `noted on`
   and `about` from a line to its item and its terms; the terms the rules of a file reach
-  are read with `fgraph about FILE --through`.
+  are read with `fgraph about FILE --through`. An edge whose two ends differ in side
+  crosses from one side to the other, so a line of the process about a term of the project
+  is one such edge.
 - `knowledge`: the lines of every work item and Feature, each with its `item`, `kind`,
-  `noted`, `text`, `about`, `governs` and `ref`, the ref of the line as `fgraph knowledge`
-  lists it, `null` for the decision of a Spike completed before S-0262: the join of the list to the nodes.
+  `noted`, `text`, `about`, `governs`, `ref` and `side`, the ref of the line as `fgraph knowledge`
+  lists it, `null` for the decision of a Spike completed before S-0262, and the side of the
+  line, `null` for none: the join of the list to the nodes.
 
 The order is fixed: the nodes by id, the edges by their kind in the order above and
 then by their two ends, the knowledge lines by item and time noted, and the keys of

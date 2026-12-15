@@ -22,6 +22,16 @@ invariants = [
     "a Risk added with --realizes is refused with exit 2, since it realizes no criterion",
 ]
 
+[[tasks]]
+id = "T-1907"
+state = "backlog"
+title = "Write the criterion tests of the Risks under a Feature"
+description = "Changes tests/functional/test_feature_risks.py (new), on the fake git. Marked, since they fail on main: fgraph show of a Feature lists its Risks in Backlog, started and blocked in a block after its work items, each with its bucket; a completed and a removed Risk are on no line of the block; no warning is printed for any of them; the JSON holds them under risks, and an empty list for none. Passing on main: the text of show of a Feature with no Risk is as before; the counts of the Feature and its criteria met with a started and with a landed Risk; the Feature completes while a Risk under it is open, started or blocked, by the landing of its last work item and by fgraph complete after the remove of it, and the Risk keeps its parent and its state; add risk --realizes and amend R-0001 --realizes exit 2 and write nothing; status lists a Risk under a Feature in its own place. Run it once with --runxfail before the commit and say which fail.\nRead only: tests/functional/risk_setup.py, tests/functional/fake_git.py, tests/functional/command.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_feature_risks.py && grep -q xfail tests/functional/test_feature_risks.py"
+guard = true
+expected_output = "tests/functional/test_feature_risks.py, a new file, holds the three invariants of S-0322 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0322."
+created = 2026-12-15 21:14:59+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of S-0322 are the draft of sonnet-s0322 of 2026-12-15 on main at d0e3f45db (make check exit 0, 10415 passed), agreed by the coordinator with two changes. (1) The block lists every Risk under the Feature that is neither completed nor removed, each line with its bucket as a line of Work items has: the draft listed those in Backlog alone, so a started or blocked Risk was on no line of show and no warning said so. (2) The JSON always holds the key risks, an empty list for none, as work_items does: the draft left the key out. Invariants 2 and 3 hold on main already and are pinned by tests that pass on their first run. Kept as it is: fgraph add risk --realizes is refused as an argument not known, with no word of why, while fgraph amend says a Risk realizes no criterion. Noted by the coordinator on 2026-12-15."

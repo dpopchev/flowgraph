@@ -32,12 +32,13 @@ commit = "e03951e2abfad6a19070afe5aa82f8da7e2cd921"
 
 [[tasks]]
 id = "T-1875"
-state = "backlog"
+state = "started"
 title = "End the landing with no install under delivery.install_at release"
 description = "Changes src/flowgraph/command/land_install.py and tests/development/land/test_land_install.py. The install of a release is unchanged.\nRead only: src/flowgraph/development/install.py, src/flowgraph/development/release_install.py.\nOut of bounds: the help of fgraph land."
 check = "uv run pytest -q tests/development/land/test_land_install.py -k install_at"
 expected_output = "src/flowgraph/command/land_install.py: under release the end of a landing runs no install, prints no installed line and keeps no progress line, as three tests of tests/development/land/test_land_install.py named install_at pin."
 created = 2026-12-15 14:41:26+00:00
+started = 2026-12-15 14:45:59+00:00
 
 [[tasks]]
 id = "T-1876"

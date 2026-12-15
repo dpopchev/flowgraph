@@ -93,6 +93,15 @@ supersedes = [
     "S-0202#1",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0202#3 is answered by S-0202 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:47:35+00:00
+side = "process"
+supersedes = [
+    "S-0202#3",
+]
+
 [[progress]]
 text = "red: exit 0 under xfail (check as printed); with --runxfail the 4 red tests FAIL (apart and no-'; ' tests, status and watch), the 3 guards pass"
 noted = 2026-12-05 15:49:59+00:00

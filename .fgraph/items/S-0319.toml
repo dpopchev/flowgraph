@@ -62,6 +62,15 @@ check = "uv run pytest -q tests/functional/test_complete_risk.py tests/functiona
 expected_output = "src/flowgraph/item/risk_complete.py, a new file, holds the refusals of the close of a Risk, fgraph complete closes one, and the tests of tests/functional/test_complete_risk.py that wait for fgraph complete hold no xfail mark and pass."
 created = 2026-12-15 17:40:48+00:00
 
+[[tasks]]
+id = "T-1890"
+state = "backlog"
+title = "List a completed Risk with its answer in fgraph status and its decision in fgraph knowledge"
+description = "The answer stands where the commit of another item does, and the JSON of an item gains the key answer, null for any other kind. knowledge reads the lines of the completed Risks, a later line supersedes one, and its warning names the Risks not completed alone. Changes src/flowgraph/status/view.py, src/flowgraph/status/work_item_lines.py, src/flowgraph/status/board.py, src/flowgraph/status/document.py, src/flowgraph/work_item/views.py, src/flowgraph/work_item/projection.py, src/flowgraph/work_item/file.py, src/flowgraph/work_item/held_file.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_supersede.py, src/flowgraph/parser/unread.py and tests/functional/test_complete_risk.py.\nRead only: src/flowgraph/status/risks.py, src/flowgraph/status/rows.py, src/flowgraph/work_item/flow.py.\nOut of bounds: src/flowgraph/mcp/ and src/flowgraph/store/store.py."
+check = "uv run pytest -q tests/functional/test_complete_risk.py && ! grep -q xfail tests/functional/test_complete_risk.py"
+expected_output = "src/flowgraph/status/view.py lists a completed Risk with its answer under Completed, src/flowgraph/across/knowledge_list.py lists its decision, and tests/functional/test_complete_risk.py holds no xfail mark and passes."
+created = 2026-12-15 17:40:50+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "fgraph verify --yes would take a completed Risk, since verified_work_item of src/flowgraph/work_item/moves.py refuses only the criteria of a Spike. Read in the code by lane opus-s0317 on 2026-12-15 and not run, as no Risk can be completed yet. Settled at the draft of S-0319, the first Story that completes one. Noted by the coordinator on 2026-12-15."

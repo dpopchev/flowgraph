@@ -49,3 +49,15 @@ side = "project"
 about = [
     "release",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "What the draft of S-0316 by haiku-s0316 on 2026-12-15 (fgraph 0.58.0, a clone of main at 8fde610c7, baseline 10105 passed, 2 skipped) found; its Tasks are not filed yet, the session being halted by the developer once its drafters were back. It answers S-0316#3: in a throwaway record whose last tag v0.1.0 was made by hand with git tag -a and one Story landed and verified after it, fgraph release printed \"next v0.2.0 (minor: S-0001 is a Story); tag with --yes, --patch, --minor or --version\", exit 0, so the version is computed from a tag fgraph did not write; no older tag was in that record. Baselines: with a tag, one commit of fgraph note after it and nothing completed, fgraph release, --yes, --minor, --patch and --version v0.2.0 each exit 2 with \"nothing is completed since v0.1.0: no release -- complete a work item first\", no tag; with no commit since the tag, the same. The refusal is raised in release_trunk of src/flowgraph/development/release.py before any flag is read. Sample: ReleaseSteps of src/flowgraph/development/steps.py takes commits_since with a default, src/flowgraph/development/tag_git.py answers it from git rev-list --count refs/tags/TAG..HEAD, src/flowgraph/development/work_tree.py wires it, and release.py skips the refusal only for --patch or --version with a last tag and a commit since it; 10119 passed and 2 failed, the two strict xfail criterion tests passing, no existing test broken. With the sample fgraph release --patch under delivery.bump, delivery.push and delivery.install printed bumped to 0.1.1, pushed main, tagged v0.1.1, pushed v0.1.1 and installed, exit 0; none of those steps needs the change. Four Tasks: (1) guard, the criterion class TestACommitAfterTheTagWithNothingCompleted in tests/functional/test_release.py, four tests, the two of --patch and --version marked xfail strict; check uv run pytest -q tests/functional/test_release.py -k TestACommitAfterTheTagWithNothingCompleted. (2) the change in the four source files with tests/development/release/test_release.py and tests/functional/fake_git.py; check uv run pytest -q tests/development/release/test_release.py -k NothingCompletedButCommitsSinceTheLastTag. (3) docs/reference.md and docs/domain-model.md, where each says a release with nothing completed is refused; check grep -q 'on a commit on main since the tag' on each. (4) last, the two xfail marks removed, naming every file of the three before it. The criterion stays as filed, by the coordinator: its Given has a tag and names no push, so a failed push, a version below the last tag (taken as given today, not run) and a record with no tag (still refused in the sample) are outside it. Not tried: make check on the sample, --version through the bump, the push and the install, the tool release of fgraph mcp in that state, the Tasks one after another. The sample diff is in the scratchpad of this session and is lost with it."
+noted = 2026-12-15 10:08:35+00:00
+side = "process"
+about = [
+    "release",
+]
+supersedes = [
+    "S-0316#3",
+]

@@ -87,13 +87,15 @@ commit = "29d96dfbc20c62618e25cd5c604e48ca94533fd1"
 
 [[tasks]]
 id = "T-1805"
-state = "started"
+state = "completed"
 title = "Write the side of a note into docs/reference.md"
 description = "Changes docs/reference.md alone, near its lines 200, 293, 565, 840, 848, 3160 and 3184 as drafter sonnet-s0309 found them on main at f455989ca. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"fgraph note S-0001 --finding TEXT --side project\" -- docs/reference.md"
 expected_output = "docs/reference.md, where it gives fgraph note, the lines of fgraph show and fgraph knowledge, their JSON and the tool note, holds the example \"fgraph note S-0001 --finding TEXT --side project\", that the line then ends \"(side project)\", that its JSON holds \"side\": \"project\" or null, the refusal of another word, the refusal of a progress line, and the argument side of the tool note."
 created = 2026-12-15 05:18:06+00:00
 started = 2026-12-15 05:46:16+00:00
+completed = 2026-12-15 05:46:59+00:00
+commit = "998ee06bc224f56b2d06e4c4c7117798990ff310"
 
 [[tasks]]
 id = "T-1806"

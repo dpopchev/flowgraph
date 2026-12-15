@@ -1,5 +1,5 @@
 id = "S-0312"
-state = "backlog"
+state = "started"
 title = "A developer notes a knowledge line on the side of the project or of the process"
 description = "An interim leaf of the third criterion of F-0054, landed before S-0309, which reads what this Story writes: the Given of S-0309 needs a line of each side, and nothing writes a side today (fgraph note --side is refused as an unrecognized argument, and a side key written into an item file is refused as no key of its state). Governed by Q-0022#2: the side is written on the line by whoever notes it, project or process, and a line with no side is unplaced, never guessed. Found by the draft of sonnet-s0309 on 2026-12-15, whose sample of this Story and S-0309 together changed about 15 source files for the writer and broke 13 existing tests that pin the JSON keys of a line. The tool note of fgraph mcp takes the side as the command does. Left out: the reads that list one side alone (S-0309), the side on the nodes of fgraph graph (S-0310), and placing a line already noted. Its Tasks are drafted before its start."
 parent = "F-0054"
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-15 05:10:03+00:00
+started = 2026-12-15 05:18:29+00:00
+agent = "sonnet-s0312"
 filed_during = "Q-0022"
 
 [criterion]

@@ -2,7 +2,7 @@
 or a Story is filed during it, and refuses it before.
 
 Run end to end through `run` on the files of a record in a temporary directory, with the
-development off. The tests are strict xfails until fgraph complete takes the answer occurred.
+development off.
 """
 
 import json
@@ -14,7 +14,6 @@ from tests.functional.command import fgraph, files_of, runs
 
 pytestmark = pytest.mark.functional
 
-OCCURS = pytest.mark.xfail(strict=True, reason="S-0321: fgraph complete takes occurred")
 RISK = ("add", "risk", "The disk may fill", "--trigger", "df shows 95%", "--impact", "writes fail")
 BUG = (
     "add", "bug", "The disk filled", "--observed", "writes failed", "--expected", "they pass",
@@ -37,7 +36,6 @@ REFUSED = (
 )
 
 
-@OCCURS
 @pytest.mark.parametrize("filed", [BUG, STORY], ids=["bug", "story"])
 def test_a_risk_with_a_bug_or_a_story_filed_during_it_is_listed_as_completed_with_occurred(
     filed: tuple[str, ...], tmp_path: Path
@@ -53,7 +51,6 @@ def test_a_risk_with_a_bug_or_a_story_filed_during_it_is_listed_as_completed_wit
     )
 
 
-@OCCURS
 @pytest.mark.parametrize(
     "filed",
     [(), (SPIKE,), (UPKEEP,), (OTHER_RISK,), (BUG, ("remove", "B-0001", "--reason", "twice"))],
@@ -74,7 +71,6 @@ def test_a_risk_with_no_bug_or_story_filed_during_it_is_refused_and_stays_open(
     )
 
 
-@OCCURS
 def test_the_decision_of_an_occurred_risk_is_a_plain_line_with_its_answer(
     tmp_path: Path,
 ) -> None:

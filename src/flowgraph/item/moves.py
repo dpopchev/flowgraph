@@ -24,7 +24,7 @@ from flowgraph.criterion import (
 from flowgraph.item.commands import MESSAGE, ToBranch, Written
 from flowgraph.item.happened import WorkItemCompleted
 from flowgraph.item.id import parse_item_id
-from flowgraph.item.risk_complete import check_mitigated, decision_mark, risk_evidence
+from flowgraph.item.risk_complete import check_answer, decision_mark, risk_evidence
 from flowgraph.knowledge import DECISION, KnowledgeLine, Mark, make_knowledge_line
 from flowgraph.record import DEVELOPMENT_ENABLED, Config, Now
 from flowgraph.risk import RISK
@@ -220,7 +220,7 @@ def complete_item(
                 evidence = risk_evidence(text, sha)
             else:
                 evidence = _evidence_given(text, sha, config)
-            check_mitigated(held, decision, store)
+            check_answer(held, decision, store)
             when = now()
             line = None
             if decision is not None:

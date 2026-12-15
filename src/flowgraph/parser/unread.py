@@ -21,9 +21,6 @@ from flowgraph.work_item import WorkItemRow, parse_work_item_id
 # The commands that only read and, given a Risk, do not read it yet.
 READERS = ("about", "brief")
 
-# The answer of a complete of a Risk that is not taken yet: it writes nothing and exits 2.
-NOT_TAKEN = "occurred"
-
 # The options of a relation that takes no Risk yet, by the argument each is parsed into.
 RELATIONS = ("depends_on", "amends", "superseded_by")
 
@@ -107,8 +104,6 @@ def _left_out(args: argparse.Namespace, store: Store) -> list[WorkItemRow]:
 def risk_said(args: argparse.Namespace, store: Store) -> Said | None:
     """The warning of a command that only reads, given a Risk, with no output; None for the rest.
 
-    A complete of a Risk with the answer occurred is the exception: its warning is on the error
-    output with the exit status 2, as a command that changes nothing it should change exits.
     Raises RiskUnreadError for a command that would change a Risk or write an item that names
     one, WorkItemNotFoundError for a Risk the record holds none of and WorkItemFileError for a
     file of a Risk that holds none, read here so a listing is refused before its output.
@@ -116,12 +111,6 @@ def risk_said(args: argparse.Namespace, store: Store) -> Said | None:
     given = _given(args)
     for text in given:
         store.load_work_item(parse_work_item_id(RISK, text))
-    if args.command == "complete" and args.answer == NOT_TAKEN and is_risk_id(args.id):
-        store.load_work_item(parse_work_item_id(RISK, args.id))
-        what = (
-            f"fgraph complete of a Risk with the answer {NOT_TAKEN}: nothing is done with {args.id}"
-        )
-        return Said("", f"{not_implemented(what)}\n", 2)
     line = _line_of_risk(args)
     if line:
         nothing = f"nothing is done with {line}"

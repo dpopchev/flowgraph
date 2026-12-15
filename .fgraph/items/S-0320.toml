@@ -126,3 +126,9 @@ noted = 2026-12-15 19:35:56+00:00
 about = [
     "risk",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "docs/domain-model.md quotes the refusal of fgraph amend and fgraph remove of a wrong id without the Risk, \"Bug, Spike or Feature id\", while the command names it. Seen by lane sonnet-s0320 on 2026-12-15 and left, as its Task named the two refusals that name every kind alone. Mended by the Task of the docs of S-0321. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 20:18:24+00:00
+mark = "open"

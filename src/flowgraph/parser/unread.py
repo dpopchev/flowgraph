@@ -21,9 +21,6 @@ from flowgraph.work_item import WorkItemRow, parse_work_item_id
 # The commands that only read and, given a Risk, do not read it yet.
 READERS = ("about", "brief")
 
-# The commands that would change the Risk they are given.
-CHANGERS = ("land",)
-
 # The answer of a complete of a Risk that is not taken yet: it writes nothing and exits 2.
 NOT_TAKEN = "occurred"
 
@@ -60,7 +57,7 @@ def _named(args: argparse.Namespace) -> list[tuple[str, str]]:
     The option is empty for the item the command is given and the parent of a Task, and is the
     option of a relation, as --depends-on, for a Risk that one names.
     """
-    takes = args.command in (*READERS, *CHANGERS)
+    takes = args.command in READERS
     named = [("", text) for text in _texts(getattr(args, "id", None))] if takes else []
     for relation in RELATIONS:
         option = "--" + relation.replace("_", "-")

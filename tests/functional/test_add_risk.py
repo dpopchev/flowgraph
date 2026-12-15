@@ -155,7 +155,6 @@ def test_a_command_that_only_reads_given_the_risk_warns_alone(
 @pytest.mark.parametrize(
     "argv",
     [
-        ("land", "R-0001", "--message", "m"),
         (*STORY, "--depends-on", "R-0001"),
         (*STORY, "--filed-during", "R-0001"),
     ],

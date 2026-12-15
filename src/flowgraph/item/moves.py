@@ -215,11 +215,11 @@ def complete_item(
     match parse_item_id(item, HELD_KINDS):
         case WorkItemId() as item_id:
             text = work_item_id_text(item_id)
-            if item_id.kind == RISK:
+            held = store.load_work_item(item_id)
+            if item_id.kind == RISK and not held.tasks:
                 evidence = risk_evidence(text, sha)
             else:
                 evidence = _evidence_given(text, sha, config)
-            held = store.load_work_item(item_id)
             check_mitigated(held, decision, store)
             when = now()
             line = None

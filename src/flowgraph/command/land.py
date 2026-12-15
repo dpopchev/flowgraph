@@ -65,7 +65,7 @@ from flowgraph.record import (
     Now,
 )
 from flowgraph.status.watch import Wait
-from flowgraph.store.store import Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.tracker.port import OpenTracker
 from flowgraph.work_item import work_item_id_text
 
@@ -134,7 +134,7 @@ def land_item(
     main, once the work item is completed and its worktree removed: its line ends the output, a
     failure leaves the landing whole with the status 2 and a warning.
     """
-    item_id = parse_work_item_id_of_any_kind(item)
+    item_id = parse_work_item_id_of_any_kind(item, HELD_KINDS)
     text = work_item_id_text(item_id)
     if not config.development.enabled:
         commits = "" if config.git.commit else f"fgraph config set {GIT_COMMIT} true, then "

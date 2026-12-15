@@ -16,6 +16,7 @@ from flowgraph.development.release import release_landing, tags_landing
 from flowgraph.development.way import Check, LandError
 from flowgraph.feature import CompletedFeature
 from flowgraph.item.commands import ToBranch
+from flowgraph.item.risk_complete import check_lands_mitigated
 from flowgraph.parent import Standalone
 from flowgraph.record import Config, Now
 from flowgraph.store.store import Store
@@ -61,6 +62,7 @@ def check_completes(item_id: WorkItemId, decision: Decision | None, landing: Lan
     The Feature it is under is read too, as its completion reads it after main has moved: one
     the record does not hold raises FeatureNotFoundError while the merge can still be dropped.
     """
+    check_lands_mitigated(landing.store.load_work_item(item_id), decision)
     completed_feature(item_id, decision, landing)
 
 

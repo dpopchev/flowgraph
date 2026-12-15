@@ -23,7 +23,6 @@ from tests.functional.risk_setup import (
 
 pytestmark = pytest.mark.functional
 
-LANDS = pytest.mark.xfail(strict=True, reason="S-0320: land takes a Risk, answer mitigated")
 AFTER = pytest.mark.xfail(strict=True, reason="S-0320: a landed Risk is taken by what follows")
 
 
@@ -67,7 +66,6 @@ def test_a_started_risk_is_handed_and_noted_in_its_worktree(started: Path, repo:
     assert (handed.out, noted.out) == ("handed R-0001 to a1\n", "noted R-0001\n")
 
 
-@LANDS
 def test_the_landing_completes_it_as_mitigated_and_prints_no_run_line(
     ready: Path, repo: FakeGit
 ) -> None:
@@ -81,7 +79,6 @@ def test_the_landing_completes_it_as_mitigated_and_prints_no_run_line(
     assert [name for name in repo.heads if name.startswith("wi/")] == []
 
 
-@LANDS
 @pytest.mark.parametrize(
     ("given", "said"),
     [
@@ -111,7 +108,6 @@ def test_a_landing_with_no_answer_or_another_than_mitigated_is_refused_with_main
     )
 
 
-@LANDS
 def test_a_landing_with_an_open_task_is_refused_with_main_where_it_was(
     started: Path, repo: FakeGit
 ) -> None:
@@ -124,7 +120,6 @@ def test_a_landing_with_an_open_task_is_refused_with_main_where_it_was(
     )
 
 
-@LANDS
 def test_landing_with_every_task_removed_is_refused_with_main_and_the_branch_where_they_were(
     planned: Path, repo: FakeGit
 ) -> None:

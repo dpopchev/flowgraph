@@ -4343,7 +4343,7 @@ development too.
   `development.merge`, `development.gate`, `development.driver`,
   `development.mode`, `development.branch_max`, `development.approver`,
   `development.test_paths`, `development.shared_paths`, `development.lint`,
-  `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `archive.board`, `status.backlog`,
+  `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `delivery.install_at`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed`,
   `watch.buckets`, `time.zone`, `tracker.name` and the five `tracker.type-KIND`, the four `tracker.state-BUCKET`, the five `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, `tracker.resolution-text` (by default `ask`), `tracker.team`, each named dotted, its
   table and its key. The record of flowgraph holds
@@ -4938,6 +4938,14 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   undoes neither the landing nor the tag. A landing through a pull request that
   only publishes its branch runs no install. With the key unset both end as
   they did.
+- `[delivery] install_at` is one word of the enum `InstallAt`
+  (`src/flowgraph/record/layers.py`): `landing-and-release`, the default, runs the
+  install as above, `release` runs it at a release alone. Under `release` a landing
+  (`installed_at_end`) runs no install, prints no `installed:` line and keeps no
+  progress line, and Done reads the install of a work item from the first `v*` tag
+  that holds its commit alone (`src/flowgraph/across/done_item.py`): `installed no`
+  until that release, `yes` after, a progress line noted earlier not read. Any other
+  value is refused with exit 2, naming the two words.
 - `fgraph show` of a completed work item ends its text with `Done` and its JSON
   holds `done` (`null` before the completion): the six steps
   merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off` with its
@@ -4947,7 +4955,8 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   counts the Tasks and names the answer of `fgraph verify`; tagged names the first
   `v*` tag that holds the commit; pushed is `off` under `delivery.push = false`, else
   whether the ref `main` tracks holds the commit; installed is `off` with the
-  install unset, else whether the progress line `installed: COMMAND` is there or the
+  install unset, else whether the progress line `installed: COMMAND` is there (read
+  under `delivery.install_at` `landing-and-release` alone) or the
   first `v*` tag that holds the commit has `.fgraph/releases/TAG.toml`. The
   show writes nothing, a Feature and a Task list none, and `fgraph brief` is
   unchanged. What the answers do not prove: tests is the gate of the configuration as

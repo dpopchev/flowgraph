@@ -44,12 +44,13 @@ commit = "e3d90d58c9b17059e5960ea3592d143b12ccebaf"
 
 [[tasks]]
 id = "T-1876"
-state = "backlog"
+state = "started"
 title = "Read installed of a work item from its release alone under delivery.install_at release"
 description = "Changes src/flowgraph/across/done_item.py and tests/functional/test_install_at_release.py (new, on the fake git of the functional tests): a landing under release shows installed no and no line; by default it shows yes with its line; a release that holds the commit shows yes; a line noted before the key was set is not read.\nRead only: src/flowgraph/status/done.py, tests/functional/land_setup.py, tests/functional/test_show_release_install.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_install_at_release.py"
 expected_output = "src/flowgraph/across/done_item.py: the installed line of a landing counts under landing-and-release alone, and the release that holds the commit always counts, as tests/functional/test_install_at_release.py, a new file of four tests, pins."
 created = 2026-12-15 14:41:28+00:00
+started = 2026-12-15 14:46:55+00:00
 
 [[tasks]]
 id = "T-1877"

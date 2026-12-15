@@ -12,9 +12,6 @@ from tests.functional.command import fgraph, mcp_session
 
 pytestmark = pytest.mark.edge
 
-# Mark of the tests that fail until the keys exist; the Task that adds them takes it off.
-KEYS = pytest.mark.xfail(strict=True, reason="S-0324: the keys of the Risk are not added yet")
-
 
 def config(*argv: str, path: Path) -> tuple[int, str, str]:
     """The status and the output of fgraph config, read from the files of the record in path."""
@@ -22,13 +19,11 @@ def config(*argv: str, path: Path) -> tuple[int, str, str]:
     return done.status, done.out, done.err
 
 
-@KEYS
 def test_the_keys_are_read_from_the_file() -> None:
     held = make_config('[tracker]\n"type-risk" = "Issue"\n"tag-risk" = "risk"\n').tracker
     assert (held.types["risk"], held.tags["risk"]) == ("Issue", "risk")
 
 
-@KEYS
 @pytest.mark.parametrize(("key", "takes"), [("type-risk", "a type name"), ("tag-risk", "a tag")])
 def test_a_blank_key_is_refused_saying_what_it_takes(key: str, takes: str) -> None:
     with pytest.raises(ConfigError) as refused:
@@ -36,7 +31,6 @@ def test_a_blank_key_is_refused_saying_what_it_takes(key: str, takes: str) -> No
     assert str(refused.value) == f'tracker.{key} is "": it takes {takes}'
 
 
-@KEYS
 def test_config_show_lists_each_key_after_that_of_the_upkeep_with_its_default_none(
     tmp_path: Path,
 ) -> None:
@@ -45,7 +39,6 @@ def test_config_show_lists_each_key_after_that_of_the_upkeep_with_its_default_no
     assert lines[lines.index("tracker.tag-upkeep = none") + 1] == "tracker.tag-risk = none"
 
 
-@KEYS
 def test_config_set_and_unset_take_and_return_each_key(tmp_path: Path) -> None:
     done = [
         config("set", "tracker.type-risk", "Issue", path=tmp_path),
@@ -60,7 +53,6 @@ def test_config_set_and_unset_take_and_return_each_key(tmp_path: Path) -> None:
     )
 
 
-@KEYS
 def test_config_set_of_a_blank_type_is_refused_naming_the_key(tmp_path: Path) -> None:
     status, _, err = config("set", "tracker.type-risk", " ", path=tmp_path)
     assert (status, err.splitlines()[-1]) == (
@@ -69,7 +61,6 @@ def test_config_set_of_a_blank_type_is_refused_naming_the_key(tmp_path: Path) ->
     )
 
 
-@KEYS
 def test_the_tool_config_set_of_fgraph_mcp_takes_both_keys_and_lists_them(tmp_path: Path) -> None:
     (tmp_path / ".fgraph").mkdir()
 

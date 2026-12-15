@@ -36,6 +36,7 @@ def make_tracker(table: TrackerTable) -> Tracker:
         "bug": table.type_bug,
         "spike": table.type_spike,
         "upkeep": table.type_upkeep,
+        "risk": table.type_risk,
     }
     states = {
         "backlog": table.state_backlog,
@@ -49,6 +50,7 @@ def make_tracker(table: TrackerTable) -> Tracker:
         "bug": table.tag_bug,
         "spike": table.tag_spike,
         "upkeep": table.tag_upkeep,
+        "risk": table.tag_risk,
     }
     return Tracker(
         name=table.name,

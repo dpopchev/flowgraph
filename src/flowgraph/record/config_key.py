@@ -40,7 +40,7 @@ DEVELOPMENT_LINT = "development.lint"
 TRACKER_NAME = "tracker.name"
 
 # The kinds of item of the record the tracker holds a counterpart of, as a key names each.
-TRACKER_KINDS = ("feature", "story", "bug", "spike", "upkeep")
+TRACKER_KINDS = ("feature", "story", "bug", "spike", "upkeep", "risk")
 
 
 def tracker_type(kind: str) -> str:

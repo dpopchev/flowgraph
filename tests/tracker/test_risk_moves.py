@@ -17,8 +17,6 @@ pytestmark = pytest.mark.command
 
 # The tests that fail until a Risk has a counterpart; the Task that gives it takes the mark off.
 COUNTERPART = pytest.mark.xfail(strict=True, reason="S-0324: a Risk has no counterpart yet")
-# The test that fails until the keys of the Risk exist: a config that names them is refused.
-KEYS = pytest.mark.xfail(strict=True, reason="S-0324: the keys of the Risk are not added yet")
 PUSH = ["tracker", "push"]
 RISK = ["add", "risk", "The cache goes stale", "--trigger", "t", "--impact", "i"]
 TASK = [*("add", "task", "a task", "--parent", "R-0001", "--output", "work.txt", "--check", "make")]
@@ -221,7 +219,6 @@ def test_a_risk_lands_through_a_pull_request_once_it_has_a_counterpart(tmp_path:
     )
 
 
-@KEYS
 def test_a_risk_not_pushed_is_refused_a_landing_through_a_pull_request_naming_the_push(
     tmp_path: Path,
 ) -> None:

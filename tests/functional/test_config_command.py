@@ -93,6 +93,7 @@ def test_show_lists_every_key_at_its_default_on_a_record_without_a_config_file(
         "tracker.type-bug = none\n"
         "tracker.type-spike = none\n"
         "tracker.type-upkeep = none\n"
+        "tracker.type-risk = none\n"
         "tracker.state-backlog = none\n"
         "tracker.state-in-progress = none\n"
         "tracker.state-completed = none\n"
@@ -102,6 +103,7 @@ def test_show_lists_every_key_at_its_default_on_a_record_without_a_config_file(
         "tracker.tag-bug = none\n"
         "tracker.tag-spike = none\n"
         "tracker.tag-upkeep = none\n"
+        "tracker.tag-risk = none\n"
         'tracker.tag-blocked = "blocked"\n'
         'tracker.tag-new = "fgraph"\n'
         "tracker.area = none\n"

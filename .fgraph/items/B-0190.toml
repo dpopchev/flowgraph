@@ -70,12 +70,13 @@ commit = "cea8b7d863de675e8c1daa57a7a8fad926efdd09"
 
 [[tasks]]
 id = "T-1826"
-state = "backlog"
+state = "started"
 title = "Write the amend of the meaning of a term of the process into docs/domain-model.md"
 description = "Changes docs/domain-model.md alone, at the passage its output names; the words of the check are written on one line of the file.\nThe last Task of the work item: it also names src/flowgraph/across/term_amend.py, src/flowgraph/parser/process_term.py, tests/functional/test_process_term_means.py, tests/across/test_term_amend.py, tests/functional/test_term_amend.py, tests/parser/test_process_term.py, tests/functional/test_add_process_term.py, docs/reference.md and docs/agents.md, so a failure of the gate in one of them is fixed within it. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit, since a refused commit prints none of the gate's output.\nOut of bounds: every other file."
 check = "git grep -q -F \"is reworded by fgraph amend TERM --means\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, near its lines 1361 to 1371, gives the warning of the add of a term of the process as fgraph writes it now and says how the meaning of such a term is changed, its name and its side fixed; the sentence on the refused rename stays."
 created = 2026-12-15 08:02:39+00:00
+started = 2026-12-15 08:09:37+00:00
 
 [[knowledge]]
 kind = "finding"

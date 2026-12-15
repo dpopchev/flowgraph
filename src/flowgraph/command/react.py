@@ -29,6 +29,7 @@ from flowgraph.item.happened import (
 from flowgraph.item.moves import at_evidence
 from flowgraph.parent import feature_id_text
 from flowgraph.record import Config, Now
+from flowgraph.risk import RISK
 from flowgraph.store.store import Store
 from flowgraph.work_item import CompletedWorkItem, WorkItemId, work_item_id_text
 from flowgraph.work_item.handed import handed_work_item
@@ -84,6 +85,8 @@ def _completion_reacted(
     feature = completed_with(done, store)
     if feature is not None:
         return _feature_completed(written, done, feature, store)
+    if done.id.kind == RISK:
+        return written
     following = next_of(done.id, store)
     if following is None:
         return written

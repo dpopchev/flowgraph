@@ -46,3 +46,12 @@ kind = "finding"
 text = "First-draft Tasks U-0069, drafted on 2026-12-04 by read-only subagent sonnet-u0060 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of U-0069 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) The target is flat, tests/store/test_<name>.py (the folder levels store, queue and queue_file under tests/record are dropped), as the item says 'in tests/store'. (2) tests/record/test_parse_memo.py imports open_files from flowgraph.store.store but tests record.parse_memo; it stays. (3) Many other tests import flowgraph.store.store or .queue as a fake or fixture of another subject (tests/item, feature, status, development, functional ...); they stay."
 noted = 2026-12-04 17:41:26+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0069#1 is answered by U-0069 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:48:42+00:00
+side = "process"
+supersedes = [
+    "U-0069#1",
+]

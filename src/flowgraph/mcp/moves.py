@@ -11,9 +11,15 @@ from typing import Literal
 
 from pydantic import Field
 
-from flowgraph.mcp.tools import Tool, ToolArguments
+from flowgraph.item.id import id_spelled
+from flowgraph.mcp.tools import Tool, ToolArguments, ToolArgumentsError
+from flowgraph.risk import is_risk_id
 
 AGENT = "agent name, one word of 32 characters or fewer"
+ACCEPTED = (
+    "refused: the answer accepted is the developer's to give; "
+    "run `fgraph complete {id} --answer accepted --decision TEXT` yourself"
+)
 
 
 class ItemArguments(ToolArguments):
@@ -124,6 +130,8 @@ def _commit(given: CommitArguments) -> list[str]:
 
 
 def _complete(given: CompleteArguments) -> list[str]:
+    if given.answer == "accepted" and is_risk_id(id_spelled(given.id)):
+        raise ToolArgumentsError(ACCEPTED.format(id=given.id))
     return [
         "complete",
         given.id,

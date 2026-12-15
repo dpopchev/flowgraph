@@ -1734,7 +1734,11 @@ landing: under `development.approver = developer` the tool
 `land` is a tool error holding `fgraph: error: S-0001 cannot land: development.approver =
 developer, the landing waits for the developer -- run fgraph land S-0001 --approved once the
 developer approves it`, and the developer lands it on the command line. The gate of the landing
-writes on the stderr of the server. The tools are `CLOSING_TOOLS` of
+writes on the stderr of the server. The tool `complete` refuses the answer `accepted` of a Risk
+(S-0323): fgraph cannot tell who runs a command and the answer is the developer's alone, so the call
+is a tool error that names the command the developer types, as the tool `land` is given no approval;
+it reads the id of the call, so a Spike keeps the word, and the command line stays open to whoever
+has a shell. The tools are `CLOSING_TOOLS` of
 `src/flowgraph/mcp/closing.py`.
 
 S-0185 adds the planning moves: `add_feature`, `add_story`, `add_upkeep`, `add_bug`, `add_spike`,

@@ -6,15 +6,10 @@ from typing import assert_never
 
 from flowgraph.criterion import (
     Answer,
+    AnsweredHazard,
     Chosen,
-    Criterion,
     CriterionError,
-    Decision,
-    Hypothesis,
-    NoReply,
-    answered_before,
     evidence_written,
-    settled,
 )
 from flowgraph.held import (
     backlog_task,
@@ -42,6 +37,7 @@ from flowgraph.work_item.held_file import (
     RemovedItemFile,
     StartedItemFile,
 )
+from flowgraph.work_item.held_settle import settled_as_held
 from flowgraph.work_item.id import Kind, parse_work_item_id, work_item_id_text
 from flowgraph.work_item.model import (
     BlockedWorkItem,
@@ -57,6 +53,7 @@ from flowgraph.work_item.model import (
 from flowgraph.work_item.moves import completed_work_item, started_work_item, verified_work_item
 from flowgraph.work_item.progress_file import progress_held, progress_primitives
 from flowgraph.work_item.removal import removed_work_item, superseded_by_of
+from flowgraph.work_item.started import NeverStarted
 from flowgraph.work_item.state import state_name
 from flowgraph.work_item.verification import NoVerification, Verification
 
@@ -91,7 +88,8 @@ def _moves_primitives(item: WorkItemState) -> dict[str, object]:
             block = {"since": item.since, "reason": item.reason, "waiting_on": item.waiting_on}
             return {"started": item.started, **_agent_primitives(item), **block}
         case CompletedWorkItem():
-            times = {"started": item.started, "completed": item.completed}
+            began = {} if isinstance(item.started, NeverStarted) else {"started": item.started}
+            times = {**began, "completed": item.completed}
             return {
                 **times,
                 **_agent_primitives(item),
@@ -154,21 +152,10 @@ def _verified(done: CompletedWorkItem, held: CompletedItemFile) -> CompletedWork
         return done
     if isinstance(done.criterion, Answer | Chosen):
         raise CriterionError("a Spike holds no answer of a closing: fgraph verify takes none")
+    if isinstance(done.criterion, AnsweredHazard):
+        raise CriterionError("a Risk holds no answer of a closing: fgraph verify takes none")
     answer = held.verified
     return verified_work_item(done, answer.text, answer.on, answer.answer)
-
-
-def _settled_as_held(criterion: Criterion, decision: Decision | None, named: str) -> Criterion:
-    """The criterion the file of a completed item holds.
-
-    A hypothesis whose decision has no yes or no was answered before it was taken; any other is
-    left as settled leaves it.
-    """
-    match criterion, decision:
-        case Hypothesis(), Decision(answer=NoReply()):
-            return answered_before(criterion.question, decision.text)
-        case _:
-            return settled(criterion, decision, named)
 
 
 def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> WorkItemState:
@@ -218,10 +205,17 @@ def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> Wor
             )
             gone = removed_work_item(item, held.reason, held.removed, superseded_by)
             return replace(gone, tasks=tuple(task_held(task) for task in held.tasks))
+        case CompletedItemFile(started=None):
+            commit = evidence_written(held.commit)
+            done = completed_work_item(item, held.completed, commit, decision, settled_as_held)
+            return _verified(done, held)
         case StartedItemFile() | BlockedItemFile() | CompletedItemFile():
             held_tasks = tuple(task_held(task) for task in held.tasks)
             tasks = make_started_tasks(held_tasks, work_item_id_text(item_id))
-            begun = replace(started_work_item(item, held.started), tasks=tasks)
+            began = held.started
+            if began is None:  # the case above took a Risk never started
+                raise CriterionError("a completed item holds a started time unless it is a Risk")
+            begun = replace(started_work_item(item, began), tasks=tasks)
             begun = handed_work_item(begun, agent_written(held.agent))
             match held:
                 case BlockedItemFile():
@@ -229,7 +223,7 @@ def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> Wor
                 case CompletedItemFile():
                     commit = evidence_written(held.commit)
                     done = completed_work_item(
-                        begun, held.completed, commit, decision, _settled_as_held
+                        begun, held.completed, commit, decision, settled_as_held
                     )
                     return _verified(done, held)
                 case StartedItemFile():

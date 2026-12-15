@@ -11,17 +11,16 @@ from pydantic import BaseModel, ConfigDict, Field, PositiveInt, TypeAdapter
 
 from flowgraph.held import (
     AnyCriterionFile,
-    DoneTask,
     HeldTask,
     HeldTime,
     KeptTask,
     KnowledgeFile,
     TaskFile,
 )
+from flowgraph.work_item.completed_file import CompletedItemFile, VerifiedFile
 from flowgraph.work_item.complexity import Complexity
 from flowgraph.work_item.depends import RelationsFile
 from flowgraph.work_item.progress_file import ProgressTables
-from flowgraph.work_item.verification import Verdict
 
 
 class ItemFile(RelationsFile, ProgressTables, BaseModel):
@@ -88,44 +87,6 @@ class BlockedItemFile(RelationsFile, ProgressTables, BaseModel):
     agent: str = ""
     criterion: AnyCriterionFile
     tasks: list[HeldTask] = Field(min_length=1)
-    knowledge: list[KnowledgeFile] = []
-
-
-class VerifiedFile(BaseModel):
-    """The table of the answer of a closing: the answer, what the run printed and the time."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    answer: Verdict
-    text: str
-    on: HeldTime
-
-
-class CompletedItemFile(RelationsFile, ProgressTables, BaseModel):
-    """What the file of a completed work item holds: its commit, its Tasks completed or removed.
-
-    The answer of its closing is held once it has one; a file written before holds none.
-    """
-
-    model_config = ConfigDict(extra="forbid")
-
-    id: str
-    external_name: str | None = Field(default=None, pattern=r"\S")
-    state: Literal["completed"]
-    title: str
-    description: str = ""
-    parent: str = ""
-    realizes: PositiveInt | None = None
-    about: list[str] = []
-    complexity: Complexity | None = None
-    created: HeldTime
-    started: HeldTime
-    completed: HeldTime
-    agent: str = ""
-    commit: str = ""
-    verified: VerifiedFile | None = None
-    criterion: AnyCriterionFile
-    tasks: list[DoneTask] = Field(min_length=1)
     knowledge: list[KnowledgeFile] = []
 
 
@@ -247,3 +208,9 @@ def block_held(held: HeldItemFile) -> tuple[str, str]:
             return "", ""
         case _ as unreachable:
             assert_never(unreachable)
+
+
+def closing_answer_held(held: HeldItemFile) -> str:
+    """The answer of the closing a validated file holds as a text; empty for none."""
+    answer = verified_held(held)
+    return "" if answer is None else answer.answer

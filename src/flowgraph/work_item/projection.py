@@ -29,16 +29,22 @@ from flowgraph.work_item.model import (
 )
 from flowgraph.work_item.progress import progress_row
 from flowgraph.work_item.removal import reason_of, superseded_by_of
+from flowgraph.work_item.started import NeverStarted
 from flowgraph.work_item.state import commit_sha, state_name
 from flowgraph.work_item.verification import Verification
 from flowgraph.work_item.views import CaseRow, DependsRow, VerifiedRow, WorkItemDetail, WorkItemRow
 
 
 def _started_on(item: WorkItemState) -> datetime | None:
-    """The started time of a work item, a completed one's too; none for any other, as its file."""
+    """The started time of a work item, a completed one's too; none for any other, as its file.
+
+    A Risk completed from Backlog was never started, so none too.
+    """
     match item:
-        case StartedWorkItem() | BlockedWorkItem() | CompletedWorkItem():
+        case StartedWorkItem() | BlockedWorkItem():
             return item.started
+        case CompletedWorkItem():
+            return None if isinstance(item.started, NeverStarted) else item.started
         case WorkItem() | RemovedWorkItem():
             return None
         case _ as unreachable:

@@ -33,6 +33,7 @@ from flowgraph.work_item.errors import WorkItemNotFoundError as WorkItemNotFound
 from flowgraph.work_item.external_name import ExternalName
 from flowgraph.work_item.id import NO_SUCCESSOR, Successor, WorkItemId
 from flowgraph.work_item.progress import ProgressLine
+from flowgraph.work_item.started import Started
 from flowgraph.work_item.verification import NO_VERIFICATION, Closing
 
 # The relations of a work item that names none.
@@ -110,7 +111,8 @@ class BlockedWorkItem:
 class CompletedWorkItem:
     """A work item in Completed: each Task completed or removed, its commit on `main` or none.
 
-    It holds the answer of its closing once verified, none before.
+    It holds the answer of its closing once verified, none before. A Risk completed from Backlog
+    holds no Task and was never started.
     """
 
     id: WorkItemId
@@ -118,7 +120,7 @@ class CompletedWorkItem:
     criterion: Criterion
     description: str
     created: datetime
-    started: datetime
+    started: Started
     completed: datetime
     agent: Handed = field(default=NO_AGENT, kw_only=True)
     commit: Evidence

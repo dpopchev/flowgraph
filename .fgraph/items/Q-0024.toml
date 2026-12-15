@@ -1,0 +1,14 @@
+id = "Q-0024"
+state = "backlog"
+title = "Settle whether hazard is a term of the record or a name of the code alone"
+description = "falsified by: every text a user reads, the help, the show and the docs, says what a Risk states with the words risk, trigger, impact and response alone.\nbudget: one reading of those texts."
+about = [
+    "form",
+    "risk",
+]
+complexity = "low"
+created = 2026-12-15 14:30:49+00:00
+filed_during = "S-0317"
+
+[criterion]
+hypothesis = "If hazard means the form of criterion a Risk states, its trigger, its impact and its response, then does the record need the word beside risk and form to say what S-0317 landed?"

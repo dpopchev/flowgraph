@@ -38,13 +38,15 @@ commit = "5e0ae3a0163e64a4c7fd8592ec981e3fc79ba651"
 
 [[tasks]]
 id = "T-1813"
-state = "started"
+state = "completed"
 title = "Add the side to the term nodes and the line nodes of fgraph graph"
 description = "Changes src/flowgraph/graph/view.py (a term node takes its side as fgraph terms gives it, a line of the knowledge array takes its side; 206 lines today, 210 in the sample), src/flowgraph/graph/rules.py (a line node takes its side, null for none; 47 lines today), tests/graph/test_rule_parts.py (its pinned line node gains the key side as null) and tests/functional/test_graph_side.py (all four xfail marks removed in this same commit). The side of a line is the one its entry already holds since S-0312; the side of a term is read as S-0308#2 rules. Governed by Q-0022#2 and S-0308#2. Left out: a graph of one side printed alone, and a node for a Spike decision kept with no ref. Lines at most 100 characters.\nOut of bounds: src/flowgraph/across/knowledge_list.py, src/flowgraph/term/process.py, every file under src/flowgraph/mcp, tests/mcp/tools/test_listed_size.py, the docs, every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_graph_side.py"
 expected_output = "fgraph graph --format json gives each term node its side, project or process, and each line node its side, project or process, or null for a line placed on no side; each entry of its knowledge array holds the side too; every other node keeps its four keys. tests/functional/test_graph_side.py holds no xfail mark and passes, and tests/graph/test_rule_parts.py expects the key side on a line node."
 created = 2026-12-15 06:13:59+00:00
 started = 2026-12-15 06:22:13+00:00
+completed = 2026-12-15 06:25:06+00:00
+commit = "25e3a1b314c11e62bd790c85e94ac499eeaae8a0"
 
 [[tasks]]
 id = "T-1814"

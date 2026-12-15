@@ -65,6 +65,12 @@ def _last(cells: Sequence[str]) -> int:
     return max((at + 1 for at, cell in enumerate(cells) if cell), default=0)
 
 
+def _cell(row: WorkItemRow | FeatureRow) -> str:
+    """The cell of an item: its id and its title, the answer of a completed Risk between them."""
+    answer = f"  {row.answer}" if isinstance(row, WorkItemRow) and row.answer else ""
+    return f"{row.id}{answer}  {row.title}"
+
+
 def _column(
     rows: Sequence[WorkItemRow | FeatureRow],
     bucket: str,
@@ -76,7 +82,7 @@ def _column(
     held = [row for row in rows if is_listed_in(row, bucket, states)]
     top = top_of(tops, bucket)
     shown = held if top is None else held[:top]
-    cells = [f"{row.id}  {row.title}" for row in shown]
+    cells = [_cell(row) for row in shown]
     if len(shown) < len(held):
         cells.append(f"... {len(held) - len(shown)} more")
     return Column(headed(bucket, len(held), limited), cells)

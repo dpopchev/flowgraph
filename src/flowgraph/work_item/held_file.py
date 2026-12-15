@@ -17,6 +17,7 @@ from flowgraph.held import (
     KnowledgeFile,
     TaskFile,
 )
+from flowgraph.held.criterion_file import AnsweredHazardFile
 from flowgraph.work_item.completed_file import CompletedItemFile, VerifiedFile
 from flowgraph.work_item.complexity import Complexity
 from flowgraph.work_item.depends import RelationsFile
@@ -214,3 +215,12 @@ def closing_answer_held(held: HeldItemFile) -> str:
     """The answer of the closing a validated file holds as a text; empty for none."""
     answer = verified_held(held)
     return "" if answer is None else answer.answer
+
+
+def risk_answer_held(held: HeldItemFile) -> str:
+    """The answer of a completed Risk a validated file holds; empty for any other item."""
+    match held:
+        case CompletedItemFile(criterion=AnsweredHazardFile() as answered):
+            return answered.answer
+        case _:
+            return ""

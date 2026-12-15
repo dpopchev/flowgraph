@@ -8,16 +8,16 @@ A second formatter of the rows `flowgraph.status.view` lists, beside the text: n
 computed here. The document holds `buckets`, each with its `name`, its `count` and every one of
 its `items`, in the order of the flow and of the rows given, and `next_to_start`, the id of the
 line that can start first, or null. A work item holds its `id`, `kind`, `title`, `state`, `commit`,
-`reason` and `superseded_by` (null while empty), `progress` (its Tasks `completed` of `total`,
-counting no removed Task), its `tasks` and the ids it `waits_for`. A work item holds its
-`complexity` too, the word or null, and its `agent`, the name or null. A work item holds its
-`block` as well -- the `reason` and what it is `waiting_on` while it is blocked, or null; its
-`reason` stays that of a removal. A work item holds its `flow` too: null for a row that holds
-none, else its `lead_seconds`, `cycle_seconds` (whole seconds) and `held_share` as the row holds
-it; the times of an item in progress run to the clock, so two runs print the same bytes at one
-time of the clock. A Feature holds no flow of its own. A Task holds its `id`, `title`, `state`,
-`commit`, `reason` and `waiting_on`; its `reason` while it is blocked or once it is removed.
-A Feature holds its `id`, `kind`, `title`, `commit`, `reason`,
+`answer` (a completed Risk's, else null), `reason` and `superseded_by` (null while empty),
+`progress` (its Tasks `completed` of `total`, counting no removed Task), its `tasks` and the ids
+it `waits_for`. A work item holds its `complexity` too, the word or null, and its `agent`, the
+name or null. A work item holds its `block` as well -- the `reason` and what it is `waiting_on`
+while it is blocked, or null; its `reason` stays that of a removal. A work item holds its `flow`
+too: null for a row that holds none, else its `lead_seconds`, `cycle_seconds` (whole seconds)
+and `held_share` as the row holds it; the times of an item in progress run to the clock, so two
+runs print the same bytes at one time of the clock. A Feature holds no flow of its own. A Task
+holds its `id`, `title`, `state`, `commit`, `reason` and `waiting_on`; its `reason` while it is
+blocked or once it is removed. A Feature holds its `id`, `kind`, `title`, `commit`, `reason`,
 `progress` (its work items `completed` of `total`), the ids its first work item `waits_for`, its
 `block` -- the `reason` and what it is `waiting_on`, or null -- and its `work_items`: every work
 item under it, in any state, shaped as a work item of a bucket, in the order `fgraph show` of
@@ -141,6 +141,7 @@ def _work_item(row: WorkItemRow, short: bool = False) -> Item:
         "title": row.title,
         "state": row.state,
         "commit": row.commit or None,
+        "answer": row.answer or None,
         "reason": row.reason or None,
         "superseded_by": row.superseded_by or None,
         "progress": {

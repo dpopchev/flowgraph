@@ -53,6 +53,7 @@ from flowgraph.work_item.held_file import (
     commit_held,
     completed_held,
     reason_held,
+    risk_answer_held,
     started_held,
     superseded_held,
 )
@@ -177,6 +178,7 @@ def read_work_item_rows(
             superseded_by=superseded_held(held),
             amends=held.amends,
             verified=closing_answer_held(held),
+            answer=risk_answer_held(held),
             about=held.about,
             external_name=held_external_name_or_none(held.external_name),
         )

@@ -13,6 +13,7 @@ from flowgraph.criterion import not_implemented
 from flowgraph.development.commit import Said
 from flowgraph.item.id import ItemIdError
 from flowgraph.risk import RISK, is_risk_id
+from flowgraph.status.rows import COMPLETED
 from flowgraph.store.store import Store
 from flowgraph.term import is_term_name
 from flowgraph.work_item import WorkItemRow, parse_work_item_id
@@ -30,7 +31,7 @@ NOT_TAKEN = "occurred"
 RELATIONS = ("depends_on", "filed_during", "amends", "superseded_by")
 
 # The commands that list the record and leave every Risk out; knowledge leaves out those that
-# keep a line.
+# keep a line and are not completed, as it lists the lines of a completed one.
 LISTINGS = ("watch", "graph", "shortfall", "tracker")
 
 # The ref of a line a Risk keeps, as written or in any spelling of its id: `R-0001#2`, `r1#2`.
@@ -94,7 +95,8 @@ def _left_out(args: argparse.Namespace, store: Store) -> list[WorkItemRow]:
         return [
             row
             for row in store.find_work_item_rows(RISK)
-            if store.load_work_item(parse_work_item_id(RISK, row.id)).knowledge
+            if row.state != COMPLETED
+            and store.load_work_item(parse_work_item_id(RISK, row.id)).knowledge
         ]
     if args.command not in UNDER:
         return []

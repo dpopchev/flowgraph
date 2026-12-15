@@ -45,7 +45,6 @@ def marks(tmp_path: Path, *argv: str) -> list[tuple[str, str | None, str]]:
 
 
 @pytest.mark.parametrize("answer", ["resolved", "accepted"])
-@pytest.mark.xfail(strict=True, reason="S-0319: status and knowledge list it")
 def test_a_risk_completed_with_an_answer_is_listed_as_completed_with_it(
     answer: str, tmp_path: Path
 ) -> None:
@@ -57,7 +56,6 @@ def test_a_risk_completed_with_an_answer_is_listed_as_completed_with_it(
     )
 
 
-@pytest.mark.xfail(strict=True, reason="S-0319: status and knowledge list it")
 def test_status_json_lists_the_completed_risk_with_its_answer_and_no_commit(
     tmp_path: Path,
 ) -> None:
@@ -70,14 +68,12 @@ def test_status_json_lists_the_completed_risk_with_its_answer_and_no_commit(
     ) == ([("R-0001", "risk", "accepted", None, None)], [])
 
 
-@pytest.mark.xfail(strict=True, reason="S-0319: status and knowledge list it")
 def test_the_board_lists_the_completed_risk_with_its_answer(tmp_path: Path) -> None:
     runs(tmp_path, TERM, RISK, close("resolved"))
     board = fgraph(("status", "--board"), tmp_path)
     assert "| R-0001  resolved  The" in board.out
 
 
-@pytest.mark.xfail(strict=True, reason="S-0319: status and knowledge list it")
 def test_a_completed_risk_under_a_started_feature_is_listed_once_with_its_answer(
     tmp_path: Path,
 ) -> None:
@@ -88,7 +84,6 @@ def test_a_completed_risk_under_a_started_feature_is_listed_once_with_its_answer
     ]
 
 
-@pytest.mark.xfail(strict=True, reason="S-0319: status and knowledge list it")
 def test_knowledge_lists_the_decision_of_a_resolved_risk_with_its_answer_and_no_mark(
     tmp_path: Path,
 ) -> None:
@@ -99,13 +94,11 @@ def test_knowledge_lists_the_decision_of_a_resolved_risk_with_its_answer_and_no_
     )
 
 
-@pytest.mark.xfail(strict=True, reason="S-0319: status and knowledge list it")
 def test_the_decision_of_a_mitigated_risk_has_no_mark(tmp_path: Path) -> None:
     runs(tmp_path, *MITIGATED, *DONE, DEPENDS, MITIGATE)
-    assert marks(tmp_path, "--side", "project") == [("R-0001#1", None, "d (answer mitigated)")]
+    assert marks(tmp_path, "--kind", "decision") == [("R-0001#1", None, "d (answer mitigated)")]
 
 
-@pytest.mark.xfail(strict=True, reason="S-0319: status and knowledge list it")
 def test_the_decision_of_an_accepted_risk_is_a_standing_line(tmp_path: Path) -> None:
     runs(tmp_path, TERM, RISK, close("accepted"))
     assert marks(tmp_path, "--mark", "standing") == [
@@ -113,8 +106,26 @@ def test_the_decision_of_an_accepted_risk_is_a_standing_line(tmp_path: Path) -> 
     ]
 
 
-@pytest.mark.xfail(strict=True, reason="S-0319: status and knowledge list it")
 def test_a_later_line_supersedes_the_standing_decision_of_an_accepted_risk(
+    tmp_path: Path,
+) -> None:
+    runs(
+        tmp_path,
+        TERM,
+        RISK,
+        STORY,
+        close("accepted", "--about", "lane"),
+        ("note", "S-0001", "--decision", "kept no more", "--supersedes", "R-0001#1"),
+    )
+    after = [fgraph((command,), tmp_path).status for command in ("status", "knowledge", "graph")]
+    assert (after, marks(tmp_path, "--mark", "standing"), marks(tmp_path, "--live")) == (
+        [0, 0, 0],
+        [("R-0001#1", "standing", "it is kept (answer accepted)")],
+        [("S-0001#1", None, "kept no more")],
+    )
+
+
+def test_a_supersedes_of_a_line_no_item_holds_is_refused_naming_its_file(
     tmp_path: Path,
 ) -> None:
     runs(
@@ -125,12 +136,12 @@ def test_a_later_line_supersedes_the_standing_decision_of_an_accepted_risk(
         close("accepted"),
         ("note", "S-0001", "--decision", "kept no more", "--supersedes", "R-0001#1"),
     )
-    assert (
-        marks(tmp_path, "--mark", "standing"),
-        marks(tmp_path, "--live", "--mark", "standing"),
-    ) == (
-        [("R-0001#1", "standing", "it is kept (answer accepted)")],
-        [],
+    path = tmp_path / ".fgraph" / "items" / "S-0001.toml"
+    path.write_text(path.read_text("utf-8").replace("R-0001#1", "R-0001#9"), encoding="utf-8")
+    assert refused(("status",), tmp_path) == (
+        2,
+        "",
+        f"fgraph: error: {path}: supersedes names R-0001#9, which no line of the record holds",
     )
 
 
@@ -154,7 +165,6 @@ def test_a_risk_with_no_task_goes_from_backlog_to_completed_with_no_started_time
     ]
 
 
-@pytest.mark.xfail(strict=True, reason="S-0319: status and knowledge list it")
 def test_mitigated_is_taken_once_an_item_the_risk_depends_on_is_completed(
     tmp_path: Path,
 ) -> None:

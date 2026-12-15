@@ -5,8 +5,10 @@ can still name an id or a term that is not in the record, or close a cycle of wh
 or of one kind between terms, or close a cycle of the knowledge lines that supersede one another.
 This reads every edge of the record as plain data, those of
 `flowgraph.graph` and the terms its knowledge lines are about, and refuses the first that is
-broken, naming the file that holds it. A relation that names a work item the write would refuse
-is broken too: an amends of a work item that is not completed. It reads and writes nothing else.
+broken, naming the file that holds it; the lines of a completed Risk are lines of the record for a
+supersedes, though a Risk is no node of the graph. A relation that names a work item the write
+would refuse is broken too: an amends of a work item that is not completed. It reads and writes
+nothing else.
 """
 
 from collections.abc import Callable, Mapping
@@ -18,7 +20,7 @@ from flowgraph.graph.view import Edge, nodes_and_edges
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.parent import parse_feature_id
 from flowgraph.status.buckets import COMPLETED_BUCKET
-from flowgraph.store.store import Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term import term_file
 from flowgraph.work_item import work_item_path
 
@@ -81,13 +83,13 @@ def find_cycle(follows: Mapping[str, list[str]]) -> list[str] | None:
 
 def _file_of(record: Path, id_: str, kinds: Mapping[str, str]) -> Path:
     """The file of the Feature, the work item or the term of that id in the record."""
-    match kinds[id_]:
+    match kinds.get(id_):
         case "feature":
             return feature_file(record, parse_feature_id(id_))
         case "term":
             return term_file(record, id_)
         case _:
-            return work_item_path(record, parse_work_item_id_of_any_kind(id_))
+            return work_item_path(record, parse_work_item_id_of_any_kind(id_, HELD_KINDS))
 
 
 def _names(
@@ -125,7 +127,8 @@ def check_relations(record: Path, store: Store, elsewhere: Elsewhere) -> None:
     nodes, edges = nodes_and_edges(store)
     kinds = {str(node["id"]): str(node["kind"]) for node in nodes}
     buckets = {str(node["id"]): node["bucket"] for node in nodes}
-    entries = collected(store)
+    every = collected(store, risks=True)
+    entries = [entry for entry in every if entry.item in kinds]
     lines = [("about", entry.item, term) for entry in entries for term in entry.about]
     named = sorted({edge for edge in [*edges, *lines] if edge[0] in ENDS})
     for edge in named:
@@ -142,14 +145,14 @@ def check_relations(record: Path, store: Store, elsewhere: Elsewhere) -> None:
             path = _file_of(record, cycle[0], kinds)
             raise RelationReadError(f"{path}: {kind} closes a cycle: {' -> '.join(cycle)}")
     supersedes = {
-        entry.ref: list(entry.supersedes) for entry in entries if entry.ref and entry.supersedes
+        entry.ref: list(entry.supersedes) for entry in every if entry.ref and entry.supersedes
     }
     cycle = find_cycle(supersedes)
     if cycle is not None:
         path = _file_of(record, cycle[0].partition("#")[0], kinds)
         raise RelationReadError(f"{path}: supersedes closes a cycle: {' -> '.join(cycle)}")
-    held = {entry.ref for entry in entries if entry.ref}
-    for entry in entries:
+    held = {entry.ref for entry in every if entry.ref}
+    for entry in every:
         for ref in entry.supersedes:
             if ref not in held:
                 path = _file_of(record, entry.item, kinds)

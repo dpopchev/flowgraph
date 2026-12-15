@@ -7,6 +7,7 @@ from datetime import datetime
 from typing import assert_never
 
 from flowgraph.criterion import (
+    AnsweredHazard,
     Cases,
     Criterion,
     criterion_compared,
@@ -87,6 +88,15 @@ def _verified_row(item: WorkItemState) -> VerifiedRow | None:
             return None
 
 
+def _risk_answer(item: WorkItemState) -> str:
+    """The answer a completed Risk holds: resolved, mitigated, accepted or occurred; else empty."""
+    match item:
+        case CompletedWorkItem(criterion=AnsweredHazard() as answered):
+            return answered.answer.value
+        case _:
+            return ""
+
+
 def work_item_row(item: WorkItemState) -> WorkItemRow:
     """The work item as the row a view reads, whole: the row its file is read as."""
     answer = _verified_row(item)
@@ -112,6 +122,7 @@ def work_item_row(item: WorkItemState) -> WorkItemRow:
         superseded_by=superseded_by_of(item),
         amends=_named_text(item.relations.amends),
         verified="" if answer is None else answer.answer,
+        answer=_risk_answer(item),
         external_name=item.external_name,
     )
 

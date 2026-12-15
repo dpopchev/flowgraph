@@ -11,8 +11,10 @@ from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.parent import parse_feature_id
 from flowgraph.record.config import ConfigError
 from flowgraph.record.tracker import Tracker
-from flowgraph.status import rows_by_id
-from flowgraph.store.store import Store
+from flowgraph.risk import RISK
+from flowgraph.status.buckets import BUCKETS
+from flowgraph.status.rows import held_rows_by_id
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.tracker.description import described
 from flowgraph.tracker.last import Last, flag, merged
 from flowgraph.tracker.plan import KINDS, PlanRow, plan_text
@@ -41,12 +43,7 @@ def plan_output(store: Store, tracker: Tracker) -> str:
 
     Raises ConfigError as plan_text does.
     """
-    nodes, _ = nodes_and_edges(store)
-    rows = [
-        PlanRow(str(node["id"]), str(node["kind"]), node["bucket"])
-        for node in nodes
-        if node["kind"] in KINDS
-    ]
+    rows = [PlanRow(row.id, row.kind, row.bucket) for row in push_rows(store)]
     return plan_text(rows, tracker)
 
 
@@ -54,7 +51,7 @@ def _external_names(store: Store) -> dict[str, ExternalName]:
     """The external name of every Feature and work item that has one, under its id."""
     names = {
         row.id: held_external_name(row.external_name)
-        for row in rows_by_id(store).values()
+        for row in held_rows_by_id(store).values()
         if row.external_name
     }
     for text in store.features.find_feature_ids():
@@ -66,7 +63,7 @@ def _external_names(store: Store) -> dict[str, ExternalName]:
 
 def _blocked_ids(store: Store) -> frozenset[str]:
     """The id of every work item and Feature that is blocked."""
-    blocked = {row.id for row in rows_by_id(store).values() if row.state == "blocked"}
+    blocked = {row.id for row in held_rows_by_id(store).values() if row.state == "blocked"}
     for text in store.features.find_feature_ids():
         if isinstance(store.features.load_feature(parse_feature_id(text)), BlockedFeature):
             blocked.add(text)
@@ -78,7 +75,7 @@ def push_rows(store: Store) -> list[PushRow]:
     nodes, edges = nodes_and_edges(store)
     under = {start: end for kind, start, end in edges if kind == "under"}
     names, blocked = _external_names(store), _blocked_ids(store)
-    return [
+    rows = [
         PushRow(
             str(node["id"]),
             str(node["kind"]),
@@ -90,8 +87,23 @@ def push_rows(store: Store) -> list[PushRow]:
             described(store, str(node["id"]), str(node["kind"])),
         )
         for node in nodes
-        if node["kind"] in KINDS
+        if node["kind"] in KINDS and node["kind"] != "risk"
     ]
+    buckets = {state: bucket for bucket, states in BUCKETS for state in states}
+    rows += [
+        PushRow(
+            risk.id,
+            "risk",
+            buckets[risk.state],
+            risk.title,
+            risk.parent or None,
+            names.get(risk.id),
+            risk.id in blocked,
+            described(store, risk.id, "risk"),
+        )
+        for risk in store.find_work_item_rows(RISK)
+    ]
+    return rows
 
 
 def _keep_name(
@@ -107,7 +119,7 @@ def _keep_name(
         store.features.save_feature(named_feature(feature, name))
         return
     held = elsewhere.get(each.id, store)
-    item = held.load_work_item(parse_work_item_id_of_any_kind(each.id))
+    item = held.load_work_item(parse_work_item_id_of_any_kind(each.id, HELD_KINDS))
     held.save_work_item(named_work_item(item, name))
 
 

@@ -133,12 +133,15 @@ def test_the_json_of_a_show_is_followed_by_the_warning_on_the_error_output(held:
     assert (json.loads(shown.out)["id"], shown.err) == ("S-0001", LEFT_OUT.format("show"))
 
 
-def test_the_plan_of_the_tracker_lists_the_story_and_warns_of_the_risk(tmp_path: Path) -> None:
+def test_the_plan_of_the_tracker_lists_the_story_and_the_risk_and_warns_of_none(
+    tmp_path: Path,
+) -> None:
     states = [(f"tracker.state-{name}", name) for name in ("backlog", "in-progress", "completed")]
     keys = [
         ("tracker.name", "azure-devops"),
         ("tracker.type-story", "Issue"),
         ("tracker.tag-story", "story"),
+        ("tracker.type-risk", "Issue"),
         ("tracker.state-removed", "removed"),
         ("tracker.area", "Proj"),
         ("tracker.iteration", "Sprint 1"),
@@ -149,8 +152,8 @@ def test_the_plan_of_the_tracker_lists_the_story_and_warns_of_the_risk(tmp_path:
     assert (planned.status, "S-0001" in planned.out, "R-0001" in planned.out, planned.err) == (
         0,
         True,
-        False,
-        LEFT_OUT.format("tracker"),
+        True,
+        "",
     )
 
 

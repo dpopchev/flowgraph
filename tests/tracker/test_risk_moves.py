@@ -15,8 +15,6 @@ from tests.tracker.risk_pushed import RISK_KEYS
 
 pytestmark = pytest.mark.command
 
-# The tests that fail until a Risk has a counterpart; the Task that gives it takes the mark off.
-COUNTERPART = pytest.mark.xfail(strict=True, reason="S-0324: a Risk has no counterpart yet")
 PUSH = ["tracker", "push"]
 RISK = ["add", "risk", "The cache goes stale", "--trigger", "t", "--impact", "i"]
 TASK = [*("add", "task", "a task", "--parent", "R-0001", "--output", "work.txt", "--check", "make")]
@@ -64,12 +62,10 @@ def risk(tmp_path: Path) -> tuple[FakeGit, FakeTracker]:
     return repo, tracker
 
 
-@COUNTERPART
 def test_the_counterpart_of_a_risk_in_backlog_is_to_do(risk: tuple[FakeGit, FakeTracker]) -> None:
     assert held(risk[1]) == ("To Do", frozenset({"risk"}))
 
 
-@COUNTERPART
 def test_the_start_block_unblock_and_landing_of_a_risk_step_its_counterpart(
     risk: tuple[FakeGit, FakeTracker],
 ) -> None:
@@ -96,7 +92,6 @@ def test_the_start_block_unblock_and_landing_of_a_risk_step_its_counterpart(
     assert landed.status == 0
 
 
-@COUNTERPART
 @pytest.mark.parametrize("answer", ["resolved", "accepted"])
 def test_a_risk_completed_with_no_commit_and_never_started_is_done_in_the_tracker(
     tmp_path: Path, answer: str
@@ -111,7 +106,6 @@ def test_a_risk_completed_with_no_commit_and_never_started_is_done_in_the_tracke
     assert (closed.status, held(tracker)[0], "started" in shown) == (0, "Done", False)
 
 
-@COUNTERPART
 def test_a_risk_completed_as_occurred_after_a_bug_is_filed_during_it_is_done(
     tmp_path: Path,
 ) -> None:
@@ -129,7 +123,6 @@ def test_a_risk_completed_as_occurred_after_a_bug_is_filed_during_it_is_done(
     assert (closed.status, held(tracker, "AB#2")[0]) == (0, "Done")
 
 
-@COUNTERPART
 def test_a_risk_completed_as_mitigated_once_what_it_depends_on_is_completed_is_done(
     tmp_path: Path,
 ) -> None:
@@ -160,7 +153,6 @@ def test_a_risk_completed_as_mitigated_once_what_it_depends_on_is_completed_is_d
     assert (closed.status, held(tracker, "AB#2")[0]) == (0, "Done")
 
 
-@COUNTERPART
 def test_a_risk_removed_is_removed_in_the_tracker(tmp_path: Path) -> None:
     repo, tracker = mapped(tmp_path)
     run(RISK, repo.checkout, repo, tracker)
@@ -169,7 +161,6 @@ def test_a_risk_removed_is_removed_in_the_tracker(tmp_path: Path) -> None:
     assert held(tracker)[0] == "Removed"
 
 
-@COUNTERPART
 def test_a_risk_completed_before_its_first_push_is_created_done(tmp_path: Path) -> None:
     repo, tracker = mapped(tmp_path)
     run(RISK, repo.checkout, repo, tracker)
@@ -204,7 +195,6 @@ def started(tmp_path: Path, push: bool) -> tuple[FakeGit, FakeTracker, Path]:
 LAND = ["land", "R-0001", "--answer", "mitigated", "--decision", "keyed"]
 
 
-@COUNTERPART
 def test_a_risk_lands_through_a_pull_request_once_it_has_a_counterpart(tmp_path: Path) -> None:
     repo, tracker, main = started(tmp_path, push=True)
     opened = run(LAND, main, repo, tracker)

@@ -16,7 +16,7 @@ from flowgraph.record import Config
 from flowgraph.record.config import ConfigError
 from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker
-from flowgraph.store.store import OpenStore, Store, open_files
+from flowgraph.store.store import HELD_KINDS, OpenStore, Store, open_files
 from flowgraph.tracker import MESSAGE, Left, push_rows, push_written
 from flowgraph.tracker.description import described
 from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, drift_text, drifts_of
@@ -48,7 +48,7 @@ def _written_in(store: Store, record: Path, open_git: OpenGit) -> dict[str, Path
         started = row.kind != "feature" and row.bucket == Bucket.IN_PROGRESS.value
         if not started or row.external_name is not None:
             continue
-        where = written_in(record, open_git, parse_work_item_id_of_any_kind(row.id))
+        where = written_in(record, open_git, parse_work_item_id_of_any_kind(row.id, HELD_KINDS))
         if where is not None:
             places[row.id] = where
     return places

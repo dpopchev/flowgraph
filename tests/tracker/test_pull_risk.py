@@ -17,8 +17,6 @@ from tests.tracker.test_risk_moves import PUSH, RISK, TASK, WORKTREE, mapped
 
 pytestmark = pytest.mark.command
 
-# Mark of the tests that fail until the Risk has a counterpart; the Task that gives it takes it off.
-DRIFTS = pytest.mark.xfail(strict=True, reason="S-0324: a Risk has no counterpart yet")
 # Mark of the tests that fail until the pull reads the Risk where it reads a work item by its id.
 PULLED = pytest.mark.xfail(strict=True, reason="S-0324: the pull does not read a Risk yet")
 WHEN = "2026-12-11T10:00:00Z"
@@ -46,7 +44,6 @@ def pull(repo: FakeGit, tracker: FakeTracker, *more: str) -> str:
     return run(["tracker", "pull", *more], repo.checkout, repo, tracker).out
 
 
-@DRIFTS
 def test_a_title_edited_in_the_tracker_is_a_drift_of_the_risk(pushed: FakeGit) -> None:
     tracker = FakeTracker(seen=(seen("AB#2", "A second event, edited"),))
     drift = run(["tracker", "drift"], pushed.checkout, pushed, tracker)
@@ -64,7 +61,6 @@ def test_the_title_is_taken_under_tracker_and_the_risk_holds_it(pushed: FakeGit)
     assert (taken, shown.startswith("R-0002  Edited")) == ("R-0002\tAB#2\ttaken\ttitle\n", True)
 
 
-@DRIFTS
 def test_a_risk_in_backlog_moved_to_removed_in_the_tracker_is_removed(pushed: FakeGit) -> None:
     tracker = FakeTracker(seen=(seen("AB#2", "A second event", "Removed"),))
     said = pull(pushed, tracker)
@@ -81,7 +77,6 @@ def test_the_tag_blocked_on_a_started_risk_blocks_it_in_its_worktree(pushed: Fak
     assert (said, "in-progress, blocked" in shown) == ("R-0001\tAB#1\tblocked\tblocked\n", True)
 
 
-@DRIFTS
 def test_a_risk_moved_to_done_in_the_tracker_is_asked_and_never_completed(pushed: FakeGit) -> None:
     tracker = FakeTracker(seen=(seen("AB#2", "A second event", "Done"),))
     said = pull(pushed, tracker)

@@ -15,7 +15,7 @@ from flowgraph.record.tracker import Tracker
 UNSET = "-"
 
 # The kinds of node of the record that have a counterpart, a Feature first.
-KINDS = ("feature", "story", "upkeep", "bug", "spike")
+KINDS = ("feature", "story", "upkeep", "bug", "spike", "risk")
 
 
 @dataclass(frozen=True)

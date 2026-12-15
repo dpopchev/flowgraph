@@ -26,6 +26,15 @@ guard = true
 expected_output = "tests/mcp/tools/test_listed_size.py holds CEILING = 19885, 15 above the 19870 of today, with a comment naming U-0129 as its reason, and passes."
 created = 2026-12-15 10:33:31+00:00
 
+[[tasks]]
+id = "T-1845"
+state = "backlog"
+title = "Reword the description of the tool amend for a Spike"
+description = "Changes src/flowgraph/mcp/planning.py alone, at the field description near its line 21.\nThe last Task of the work item: its commit runs the gate make check. It also names tests/mcp/tools/test_listed_size.py, so a failure of the gate there is fixed within it.\nOut of bounds: every other file."
+check = "grep -qF 'a blank clears it, not a Spike' src/flowgraph/mcp/planning.py && ! grep -qF 'description=\"a blank clears it\"' src/flowgraph/mcp/planning.py && uv run pytest -q tests/mcp/tools/test_listed_size.py"
+expected_output = "The field description of AmendArguments.description in src/flowgraph/mcp/planning.py reads \"a blank clears it, not a Spike's\"; every other tool is listed as before and the listed size is 19885, no more than its ceiling."
+created = 2026-12-15 10:33:33+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "What the draft of U-0129 by haiku-u0129 on 2026-12-15 (a clone of main at 75a972c89, baseline 10105 passed in 141 s) found; its Tasks are not filed yet, the session being halted by the developer once its drafters were back. Today the tool amend with a blank description for a Spike answers isError true, \"a Spike's --description has no falsified by: line and no budget: line; ...\", the Spike unchanged, and fgraph amend Q-0001 --description= exits 2 with the same line; the untrue words are the field description of AmendArguments.description, src/flowgraph/mcp/planning.py line 21, and no doc holds them. The listed tools stand at 19870 against a ceiling of 19870; the new words \"a blank clears it, not a Spike's\" give 19885, so the ceiling is raised by 15 to 19885, a Task of its own that the developer is told of. Two Tasks. First, raise the ceiling: tests/mcp/tools/test_listed_size.py holds CEILING = 19885 with a comment naming U-0129; check grep -qx 'CEILING = 19885' tests/mcp/tools/test_listed_size.py && uv run pytest -q tests/mcp/tools/test_listed_size.py. Second and last, reword the description: src/flowgraph/mcp/planning.py line 21 alone, also naming tests/mcp/tools/test_listed_size.py; check grep -qF 'a blank clears it, not a Spike' src/flowgraph/mcp/planning.py && ! grep -qF 'description=\"a blank clears it\"' src/flowgraph/mcp/planning.py && uv run pytest -q tests/mcp/tools/test_listed_size.py. Each check exits 1 on main and 0 on the sample; the sample with both edits ran 10105 passed. The Then of U-0129 says the size is under its ceiling, and the test takes a size equal to it. Not tried: make check, a started Spike amended blank through the tool, the amend of a completed or removed Spike, another wording."

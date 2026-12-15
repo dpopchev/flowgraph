@@ -19,3 +19,14 @@ criteria = [
     "fgraph tracker push gives a Risk a counterpart of the type and the tag tracker.type-risk and tracker.tag-risk name",
     "fgraph brief, about, graph, shortfall and knowledge take a Risk as they take the other kinds",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A Risk is closed, linked, ordered and titled by eight rules. (1) A Risk with no Task is closed by fgraph complete R-nnnn --answer WORD --decision TEXT, the flags a Spike takes. (2) The Story or Bug that mitigates it is named by depends_on of the Risk, and the answer mitigated of a Risk with no Task is refused until an item it depends on is completed. (3) The decision of an accepted Risk is a standing line until a later line supersedes it. (4) The Risks block lists the Risks as filed. (5) The title of a Risk names the event that may happen. (6) An occurred Risk is closed once its Bug or Story is filed with --filed-during R-nnnn, and refused without one. (7) The Risks block stands above the Backlog in fgraph status and fgraph context. (8) fgraph land of a Risk takes the answer mitigated alone. Why: each takes what the record already has in place of a new command, relation or way to file. Not taken: a new command or flag for the close; a new relation or no link to the mitigation; a plain decision line; an order by fgraph reorder; a title that says what is true once closed; a close that files the Bug itself; the block below the Backlog; all four answers at a landing, as the refusal example of the note had it. Decided by the developer on 2026-12-15 (go), on the answers the coordinator proposed with the plan of F-0055."
+noted = 2026-12-15 12:56:19+00:00
+mark = "standing"
+side = "project"
+about = [
+    "risk",
+    "answer",
+]

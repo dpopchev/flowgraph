@@ -24,13 +24,14 @@ invariants = [
 
 [[tasks]]
 id = "T-1834"
-state = "backlog"
+state = "started"
 title = "Write the criterion test of S-0314"
 description = "Changes tests/functional/test_commit_gate_output.py alone, a new file driven as tests/functional/test_mcp_commit.py drives the tool commit, through tests/functional/command.py and tests/functional/fake_git.py, the gate run by run_gate of src/flowgraph/development/gate.py. The draft of it, run on main as 6 passed and 2 xfailed, is kept outside the repository in the session scratchpad as test_commit_gate_output.py and may be read as a guide. Run it once with --runxfail before the commit and see the two marked tests fail. Run ruff check and ruff format --check on the file before the commit. Lines at most 100 characters.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_commit_gate_output.py"
 guard = true
 expected_output = "tests/functional/test_commit_gate_output.py, eight tests that call the tool commit in process on a record whose gate is a real script, one assert per test. Two marked pytest.mark.xfail(strict=True), failing today: the answer holds the lines the gate printed before the refusal; a gate of a thousand lines answers its last line and not its first. Six unmarked, holding today: the answer ends with the refusal line; the refused answer is a tool error; a refused commit commits nothing; a gate that prints nothing answers the refusal alone; a passing gate answers the committed line; the command line prints the lines of the gate before its refusal."
 created = 2026-12-15 09:12:35+00:00
+started = 2026-12-15 09:24:04+00:00
 
 [[tasks]]
 id = "T-1835"

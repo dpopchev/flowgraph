@@ -9,10 +9,10 @@ plan is what a release with no flag that tags says: the version, why and the fla
 
 from collections.abc import Iterator
 
-from flowgraph.criterion import Hypothesis
+from flowgraph.criterion import Hazard, Hypothesis
 from flowgraph.development.commit import ReleaseSteps, Said
 from flowgraph.development.version import MINOR_KINDS, Bump, Version, is_released, version_text
-from flowgraph.store.store import KINDS, Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.work_item import Kind, WorkItemRow
 
 # The state a row of a completed work item is in.
@@ -24,7 +24,7 @@ FLAGS = "--yes, --patch, --minor or --version"
 
 def completed_kinds(store: Store) -> Iterator[tuple[Kind, WorkItemRow]]:
     """The kind and the row of each completed work item of the record."""
-    for kind in KINDS:
+    for kind in HELD_KINDS:
         for row in store.find_work_item_rows(kind):
             if row.state == COMPLETED and row.completed is not None:
                 yield kind, row
@@ -56,7 +56,11 @@ def kinds_since(store: Store, last: Version | None, steps: ReleaseSteps) -> list
 
 def unverified_ids(since: list[tuple[Kind, WorkItemRow]]) -> list[str]:
     """The ids of the work items that take an answer of their closing and hold none, as read."""
-    return [row.id for kind, row in since if Hypothesis not in kind.takes and not row.verified]
+    return [
+        row.id
+        for kind, row in since
+        if not {Hypothesis, Hazard} & set(kind.takes) and not row.verified
+    ]
 
 
 def kinds_said(since: list[tuple[Kind, WorkItemRow]], bump: Bump) -> str:

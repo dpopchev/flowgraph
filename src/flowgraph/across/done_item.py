@@ -91,7 +91,7 @@ def _facts(
         tasks_completed=sum(task.state == "completed" for task in detail.tasks),
         tasks_open=sum(task.state not in CLOSED for task in detail.tasks),
         verified=detail.verified is not None and detail.verified.answer == "yes",
-        takes_answer=not detail.id.startswith(SPIKE),
+        takes_answer=not detail.id.startswith((SPIKE, RISK_PREFIX)),
         gate=gate.command if isinstance(gate, Gated) else "",
         branch_mode=config.development.mode is Mode.BRANCH,
         tag=tag,

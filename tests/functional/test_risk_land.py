@@ -1,8 +1,6 @@
 """The criterion of S-0320, its landing: a Risk lands as mitigated and what follows takes it.
 
 Run end to end through `run` on the fake of the port of git (see tests/functional/risk_setup.py).
-Each test that fails on main is marked pytest.mark.xfail(strict=True) by the step of S-0320 that
-makes it pass, and that step takes the mark off.
 """
 
 from pathlib import Path
@@ -22,8 +20,6 @@ from tests.functional.risk_setup import (
 )
 
 pytestmark = pytest.mark.functional
-
-AFTER = pytest.mark.xfail(strict=True, reason="S-0320: a landed Risk is taken by what follows")
 
 
 @pytest.fixture
@@ -137,7 +133,6 @@ def test_landing_with_every_task_removed_is_refused_with_main_and_the_branch_whe
     )
 
 
-@AFTER
 def test_verify_of_a_landed_risk_is_refused_and_release_counts_it_as_a_patch(
     ready: Path, repo: FakeGit
 ) -> None:
@@ -154,7 +149,6 @@ def test_verify_of_a_landed_risk_is_refused_and_release_counts_it_as_a_patch(
     )
 
 
-@AFTER
 def test_show_of_a_landed_risk_has_its_done_block_with_no_answer_asked(
     ready: Path, repo: FakeGit
 ) -> None:

@@ -91,6 +91,7 @@ kind = "decision"
 text = "The developer agreed on 2026-12-03 (agree) the review of the first-pass Tasks of U-0035 by read-only subagent sonnet-u0035 against main at 521b4986 (U-0022 and U-0036 landed): its Tasks are reviewed. T-0756 kept; T-0757 amended (primitives.py 221 lines, about 226 after); T-0758 amended; T-0759 amended to the rows as main writes them (superseded by or none, the agent it is handed to or none, the agent it had or none, is verified, none before.). Every check fails on main now. Counts of the record of 2026-12-03, where a Task text gives those of 2026-11-25: 388 work item files, 165 holding an agent, 166 a [verified] table, 6 superseded_by; the byte probe prints 0 before the change. The open finding answered: (1) accepted; (2) the names NoAgent/Handed, NoVerification/Closing, NoSuccessor/Successor, as NoCommit and NoReply; (3) command arguments stay str or None, None there an argument not given; (4) no new test, the byte probe; (5) accepted; (6) filed_during and amends of Relations are no field of a phase: a later Upkeep, filed when F-0031 closes; (7) no item for _verified_row; (8) accepted. Mirror the wording of U-0036 in docs/domain-model.md (never a missing one)."
 noted = 2026-12-03 19:56:20+00:00
 mark = "standing"
+side = "process"
 supersedes = [
     "U-0035#2",
 ]

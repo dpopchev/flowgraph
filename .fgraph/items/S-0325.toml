@@ -43,13 +43,15 @@ commit = "9c3049af69d2689cc2cc74d59cce69d71e0c6b9f"
 
 [[tasks]]
 id = "T-1926"
-state = "started"
+state = "completed"
 title = "Read a Risk in the graph and the shortfall"
 description = "A Risk is a node with its kind, its bucket and its edges; no kind of the shortfall reports an open one for no Task or no complexity. Changes src/flowgraph/graph/view.py, src/flowgraph/graph/read.py, src/flowgraph/shortfall/items.py, src/flowgraph/parser/unread.py, tests/functional/test_risk_read.py (its marks), tests/functional/test_add_risk.py and tests/functional/test_risk_unread.py (the tests that pin the two warnings).\nRead only: src/flowgraph/graph/rules.py, src/flowgraph/shortfall/document.py.\nOut of bounds: every other file."
 check = "! grep -qF 'xfail(strict=True, reason=\"graph\")' tests/functional/test_risk_read.py && uv run pytest -q tests/functional/test_risk_read.py tests/functional/test_add_risk.py tests/functional/test_risk_unread.py tests/graph tests/shortfall"
 expected_output = "src/flowgraph/graph/view.py and src/flowgraph/shortfall/items.py read the Risk as a kind of item, and src/flowgraph/parser/unread.py warns for neither command."
 created = 2026-12-15 23:47:35+00:00
 started = 2026-12-15 23:49:05+00:00
+completed = 2026-12-15 23:51:00+00:00
+commit = "eb40a253c717eb7c30d673fb2137c11b92c6780f"
 
 [[tasks]]
 id = "T-1927"

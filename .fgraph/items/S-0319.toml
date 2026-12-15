@@ -35,6 +35,15 @@ guard = true
 expected_output = "tests/functional/test_complete_risk.py, a new file, holds the four invariants of S-0319 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0319."
 created = 2026-12-15 17:40:45+00:00
 
+[[tasks]]
+id = "T-1887"
+state = "backlog"
+title = "Add the answered form of the criterion of a Risk"
+description = "A Hazard settled by a decision becomes the answered form, AnsweredHazard; a decision that is missing, or an answer that is none of the four, is refused naming them. The refusal of a decision on another kind says that only a Spike or a Risk is completed with one. Changes src/flowgraph/criterion/hazard.py, src/flowgraph/criterion/model.py, src/flowgraph/criterion/__init__.py, src/flowgraph/criterion/settle.py, src/flowgraph/criterion/parts.py, src/flowgraph/criterion/run.py, src/flowgraph/held/criterion_file.py, src/flowgraph/held/file.py, src/flowgraph/work_item/amend_criterion.py, src/flowgraph/work_item/verify.py, tests/criterion/test_risk_answer.py (new), tests/criterion/test_hazard.py, tests/work_item/test_work_item_hypothesis.py and tests/functional/test_complete_spike.py.\nRead only: src/flowgraph/criterion/comparison.py, src/flowgraph/work_item/amend.py.\nOut of bounds: src/flowgraph/mcp/ and src/flowgraph/store/store.py."
+check = "uv run pytest -q tests/criterion/test_risk_answer.py"
+expected_output = "src/flowgraph/criterion/hazard.py holds the closed set of the four answers and the form that keeps a decision and its answer beside the trigger, the impact and the response, as tests/criterion/test_risk_answer.py, a new file, pins."
+created = 2026-12-15 17:40:46+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "fgraph verify --yes would take a completed Risk, since verified_work_item of src/flowgraph/work_item/moves.py refuses only the criteria of a Spike. Read in the code by lane opus-s0317 on 2026-12-15 and not run, as no Risk can be completed yet. Settled at the draft of S-0319, the first Story that completes one. Noted by the coordinator on 2026-12-15."

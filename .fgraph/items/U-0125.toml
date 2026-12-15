@@ -59,3 +59,12 @@ kind = "finding"
 text = "The marker of U-0125 is the one the commit hook of ~/.claude reads, from the draft of haiku-u0125 on main at f16e79f2d (read in ~/.claude, not changed): the gate is wired on mcp__fgraph__commit in the frontmatter of agents/lane.md (lines 20 and 23), not in settings.json, and run_commit_gate of skills/fgraph/hooks/scope.py (lines 495-537) compares the file at git rev-parse --git-path check-passed with the sha256 of the raw bytes of git diff HEAD then git status --porcelain; the template writes it at skills/bootstrap-project/assets/mk/aggregates.mk line 12, which flowgraph's mk/aggregates.mk never copied. In the draft clone the marker equalled the hook's digest, and make check passed with the sample (9768 passed). Left to ~/.claude, sent as a note: the template leaves a stale marker after a failing check (T-1721 clears it here), and the digest does not change when an untracked file is edited, so the third invariant of U-0125 holds for a tracked file alone."
 noted = 2026-12-14 12:28:46+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0125#1 is answered by U-0128, completed and verified yes: no check-passed marker is written and none is read, its tests removed (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:56:05+00:00
+side = "project"
+supersedes = [
+    "U-0125#1",
+]

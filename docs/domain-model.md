@@ -1250,7 +1250,7 @@ Task with no check runs none. The commit of the last open Task of a work item, e
 it completed or removed, then runs the gate of `development.gate` in the worktree of the work item
 (`check_commit_gate` of `src/flowgraph/development/commit_gate.py`, S-0303#2); none is run with
 another Task open, no gate set, the development off or the work item blocked, and `fgraph land`
-keeps its own run of the gate. Refused, exit 2, nothing committed: the check of the Task exiting
+keeps its own run of the gate. The tool commit of `fgraph mcp` answers the gate's refusal as a tool error whose text holds the last 20 lines the gate printed, before its refusal line; the tool land answers a refused gate the same way, and the command line prints the gate as it runs. Refused, exit 2, nothing committed: the check of the Task exiting
 with another status than 0, with `T-0001 cannot commit: its check "<command>" exited with status
 <n>`; the gate exiting with another status than 0, with `T-0001 cannot commit:
 it is the last open Task of S-0001 and its gate development.gate = "<command>" exited with

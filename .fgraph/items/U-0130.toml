@@ -16,3 +16,13 @@ amends = "S-0314"
 given = "a started work item with every Task completed and a gate named by development.gate that prints lines and exits non-zero"
 when = "an agent calls the tool land of fgraph mcp for that work item"
 then = "the answer is an error that holds the last lines the gate printed, then the refusal of the landing, and nothing is merged into main"
+
+[[knowledge]]
+kind = "finding"
+text = "The tool land of fgraph mcp answers a failing gate with its last 20 lines and then the refusal, so U-0130 is no Bug: run over stdio by drafter haiku-u0130 on 2026-12-15 (fgraph 0.58.0, main at 2d11a16eb) with a gate that prints 25 lines, one more on stderr, and exits 3, the answer was gate-line-7 to gate-line-25, gate-err-line and \"S-0001 cannot land: development.gate = \\\"./gate.sh\\\" exited with status 3\", isError true, main not moved. Left as built, by the coordinator: ran_result of src/flowgraph/mcp/tools.py puts what a command printed on stdout before the answer of a call that succeeds too. By the code read no call that exits 0 prints there today, since the adapter of the server prints only when its command fails, so narrowing it changes nothing a client sees; filed as a Bug when a succeeding answer is seen with such lines. Not tried: a failing delivery.install through the tool land."
+noted = 2026-12-15 11:53:26+00:00
+side = "project"
+about = [
+    "gate",
+    "mcp-server",
+]

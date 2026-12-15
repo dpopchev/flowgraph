@@ -40,12 +40,13 @@ commit = "0d85d39e6410ddc52418de187587ee482d98434a"
 
 [[tasks]]
 id = "T-1913"
-state = "backlog"
+state = "started"
 title = "Cut the descriptions of the tools array that repeat the name of their argument"
 description = "The descriptions that go: id of the moves, of amend and of reorder; reason and waiting_on of block; filed_during and depends_on of the adds; output of add_task; means of add_term; before of reorder. Every fact a caller needs stays: the form of an id is in the instructions of the server, as S-0001, T-0001 or R-0001, and the word none of depends_on in amend stays. 18996 leaves the room the next Task takes; the ceiling is not changed. Changes src/flowgraph/mcp/moves.py, src/flowgraph/mcp/adds.py, src/flowgraph/mcp/planning.py (its constant ID, used by nothing, goes), src/flowgraph/mcp/protocol.py and tests/mcp/tools/test_listed_size.py (two tests: which tools still describe their id, and the instructions).\nRead only: src/flowgraph/mcp/tools.py, src/flowgraph/mcp/stdio.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/mcp/tools/test_listed_size.py && uv run python -c \"import json; from flowgraph.mcp.stdio import SERVED; from flowgraph.mcp.tools import tool_listed; raise SystemExit(len(json.dumps([tool_listed(t) for t in SERVED], separators=(chr(44), chr(58)))) > 18996)\""
 expected_output = "src/flowgraph/mcp/moves.py, src/flowgraph/mcp/adds.py and src/flowgraph/mcp/planning.py list no such description, src/flowgraph/mcp/protocol.py says the form of an id once, and the array is at most 18996 characters."
 created = 2026-12-15 21:54:05+00:00
+started = 2026-12-15 21:55:24+00:00
 
 [[tasks]]
 id = "T-1914"

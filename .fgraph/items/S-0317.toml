@@ -28,76 +28,100 @@ invariants = [
 
 [[tasks]]
 id = "T-1862"
-state = "backlog"
+state = "completed"
 title = "Write the criterion test of fgraph add risk"
 description = "Changes tests/functional/test_add_risk.py alone, run end to end through run on a record in a temporary directory. It covers: the add and the show of a Risk, as text and as JSON; the two refusals of a missing option, with no item written; each relation taken, and refused in the words a Story's is; the warning of status, context, graph and shortfall after their whole output, exit 0; the warning alone and exit 0 of about and brief given the Risk; exit 2, nothing on standard output and the record unchanged for amend, start, block, unblock, complete, land, remove, note and hand given the Risk, for an add that names it (--parent of a Task, --depends-on, --filed-during) and for goal, verify, reorder and commit; a start with no id that starts no Risk. Run the file once with --runxfail before the commit and see each test fail.\nRead only: tests/functional/command.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_add_risk.py && grep -q xfail tests/functional/test_add_risk.py"
 guard = true
 expected_output = "tests/functional/test_add_risk.py, a new file, holds the five invariants of S-0317 as tests, each marked pytest.mark.xfail(strict=True) with a reason naming S-0317."
 created = 2026-12-15 13:38:16+00:00
+started = 2026-12-15 13:39:29+00:00
+completed = 2026-12-15 13:41:16+00:00
+commit = "56715943fd4d05afa818d9cff2a157a14c8152ef"
 
 [[tasks]]
 id = "T-1863"
-state = "backlog"
+state = "completed"
 title = "Move settled out of the criterion model"
 description = "Changes src/flowgraph/criterion/settle.py (new), src/flowgraph/criterion/model.py, src/flowgraph/criterion/__init__.py and docs/domain-model.md (the line that says settled is in the model file). No behavior changes: the model file is at 249 lines against the limit of 250 of the gate, and the form of a Risk adds to it.\nRead only: tests/criterion/test_settled_word.py.\nOut of bounds: any other function of the model."
 check = "uv run python -c \"from flowgraph.criterion.settle import settled\" && uv run pytest -q tests/criterion"
 expected_output = "src/flowgraph/criterion/settle.py, a new file, holds settled, and flowgraph.criterion exports it as before."
 created = 2026-12-15 13:38:18+00:00
+started = 2026-12-15 13:41:18+00:00
+completed = 2026-12-15 13:42:39+00:00
+commit = "5b0d1c14c45d5cf7ba7800da5ad80c442ff87ca6"
 
 [[tasks]]
 id = "T-1864"
-state = "backlog"
+state = "completed"
 title = "Add the form Hazard to the criteria"
 description = "A Hazard is a trigger, an impact and a response, empty for none; make_hazard refuses a blank trigger or impact, naming it. Every exhaustive match on a criterion takes it: it has no run line, settles no decision yet, and is refused by verify as that of a Risk. The criterion table of the item file reads trigger, impact and an optional response. Changes src/flowgraph/criterion/hazard.py (new), src/flowgraph/criterion/__init__.py, src/flowgraph/criterion/model.py, src/flowgraph/criterion/settle.py, src/flowgraph/criterion/parts.py, src/flowgraph/criterion/run.py, src/flowgraph/held/criterion_file.py, src/flowgraph/held/file.py, src/flowgraph/work_item/amend_criterion.py, src/flowgraph/work_item/verify.py, tests/criterion/test_hazard.py (new) and docs/domain-model.md (the criterion table and the list of forms).\nRead only: src/flowgraph/criterion/blank.py.\nOut of bounds: the answers of a Risk (S-0319)."
 check = "uv run pytest -q tests/criterion/test_hazard.py"
 expected_output = "src/flowgraph/criterion/hazard.py, a new file, holds Hazard and make_hazard, and tests/criterion/test_hazard.py pins them."
 created = 2026-12-15 13:38:20+00:00
+started = 2026-12-15 13:42:42+00:00
+completed = 2026-12-15 13:49:26+00:00
+commit = "89ca3e21ad2007ca3146873635187dc4c2e12d85"
 
 [[tasks]]
 id = "T-1865"
-state = "backlog"
+state = "completed"
 title = "Add the kind Risk beside the four kinds"
 description = "KINDS stays the four kinds every command loops over, so no command lists, counts or starts a Risk before it is taught to. HELD_KINDS adds RISK and is read by the id spellings, by kind_named and by fgraph show; parse_placed_id and parse_shown_id take the kinds as an argument, KINDS by default, so reorder and about keep their refusals. The refusal of fgraph show then reads: no Story, Upkeep, Bug, Spike, Risk or Feature id. Changes src/flowgraph/risk/__init__.py (new), src/flowgraph/risk/model.py (new), src/flowgraph/store/store.py, src/flowgraph/item/id.py, src/flowgraph/across/feature_item.py, tests/risk/test_risk.py (new), tests/functional/test_archive_board.py, tests/functional/test_id_spellings.py, tests/functional/test_show_wrong_id.py, docs/domain-model.md (Levels, Work item types, Titles, where the title of a Risk names the event that may happen, Attributes, the table of ids, the item file R-0001.toml, the sentence that the kinds are listed once, the refusal of fgraph show) and README.md (the rows of the kinds and of the subpackages).\nRead only: src/flowgraph/spike/model.py.\nOut of bounds: KINDS, and the refusals of every command but show."
 check = "uv run pytest -q tests/risk/test_risk.py"
 expected_output = "src/flowgraph/risk/model.py, a new file, holds RISK and its id R-0001, src/flowgraph/store/store.py holds HELD_KINDS, and tests/risk/test_risk.py pins the item file of a Risk."
 created = 2026-12-15 13:38:22+00:00
+started = 2026-12-15 13:49:34+00:00
+completed = 2026-12-15 13:54:58+00:00
+commit = "a5435a691435ab0faeb879ec418b16ef4f54c034"
 
 [[tasks]]
 id = "T-1866"
-state = "backlog"
+state = "completed"
 title = "Print the trigger, the impact and the response of a Risk in fgraph show"
 description = "The criterion of the JSON of show and of brief gains trigger, impact and response, null for every other kind; the text of every other kind is unchanged. Changes src/flowgraph/work_item/views.py, src/flowgraph/status/show_document.py, tests/status/test_risk_shown.py (new), tests/status/test_show_document.py, tests/status/test_criterion_unchanged.py, tests/brief/test_document.py, tests/functional/test_show_json.py and docs/domain-model.md (the criterion keys of brief and of show, eleven parts become fourteen).\nRead only: src/flowgraph/status/show.py.\nOut of bounds: the brief of a Risk (S-0325)."
 check = "uv run pytest -q tests/status/test_risk_shown.py"
 expected_output = "src/flowgraph/work_item/views.py carries the three parts, and tests/status/test_risk_shown.py, a new file, pins the text and the JSON of fgraph show of a Risk."
 created = 2026-12-15 13:38:25+00:00
+started = 2026-12-15 13:55:00+00:00
+completed = 2026-12-15 13:58:40+00:00
+commit = "b33bd9f02f00dbe668921d6b9115fede0cf2fafd"
 
 [[tasks]]
 id = "T-1867"
-state = "backlog"
+state = "completed"
 title = "Add the command fgraph add risk"
 description = "--trigger and --impact are required; --response, --parent, --about, --filed-during, --complexity and --description are optional; --realizes, --depends-on, --amends and --external-name are not taken yet. A Risk about no term prints no warning of it, since the amend it advises comes with S-0326. Removes the xfail marks of the tests the check selects, whose names hold its words. Changes src/flowgraph/parser/add.py, src/flowgraph/parser/stated.py, tests/functional/test_add_risk.py, tests/functional/test_command_help.py, tests/parser/test_help.py, docs/reference.md (a section on the Risk before that of the Feature, and the sentence on complexity) and docs/domain-model.md (who carries a complexity).\nRead only: src/flowgraph/parser/added.py.\nOut of bounds: src/flowgraph/mcp/, whose tools array is at its ceiling."
 check = "uv run pytest -q --runxfail tests/functional/test_add_risk.py -k \"is_added or is_shown or json_of_a_risk or part_missing or relations_of or refused_as_that or never_starts\""
 expected_output = "src/flowgraph/parser/add.py holds the parser of add risk, and the tests of tests/functional/test_add_risk.py for the add, the show, the missing parts, the relations and the start with no id hold no xfail mark and pass."
 created = 2026-12-15 13:38:27+00:00
+started = 2026-12-15 13:58:42+00:00
+completed = 2026-12-15 14:03:59+00:00
+commit = "00260b54c617b5e1da90c5b8082bfb809ecde4ca"
 
 [[tasks]]
 id = "T-1868"
-state = "backlog"
+state = "completed"
 title = "Keep the terms of a Risk through a rename and a removal"
 description = "The show of a term lists a Risk about it, a rename of the term writes the new name into the Risk, and its removal is refused while a Risk is about it; without this the Risk names a term that is gone. Changes src/flowgraph/across/term_item.py, src/flowgraph/across/term_rename.py and tests/functional/test_risk_terms.py (new).\nRead only: src/flowgraph/store/store.py.\nOut of bounds: fgraph shortfall and fgraph about of a Risk (S-0325)."
 check = "uv run pytest -q tests/functional/test_risk_terms.py"
 expected_output = "src/flowgraph/across/term_item.py and src/flowgraph/across/term_rename.py read HELD_KINDS, and tests/functional/test_risk_terms.py, a new file, pins it."
 created = 2026-12-15 13:38:29+00:00
+started = 2026-12-15 14:04:01+00:00
+completed = 2026-12-15 14:06:43+00:00
+commit = "31dac5f98ff639ca1a7904d1f30f4702d509c2c2"
 
 [[tasks]]
 id = "T-1869"
-state = "backlog"
+state = "completed"
 title = "Warn of each command that reads no Risk yet and refuse each that would change one"
 description = "A command that lists the record and leaves a Risk out prints its output whole, then [WARN] not implemented yet: WHAT on standard error, exit 0. A command that only reads, given the Risk (about, brief), prints that warning alone, exit 0. A command that would change the Risk (amend, start, block, unblock, complete, land, remove, note, hand) or write an item that names it (add task --parent, --depends-on, --filed-during, --amends, --superseded-by) writes nothing, says on standard error that it does not take a Risk yet, exit 2; goal, verify, reorder and commit keep their refusal. Removes the last xfail marks. Changes src/flowgraph/parser/unread.py (new), src/flowgraph/parser/command.py, src/flowgraph/said_warnings.py, src/flowgraph/cli.py, tests/functional/test_risk_unread.py (new), tests/functional/test_add_risk.py and docs/reference.md (what each command says of a Risk). The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: README.md, docs/domain-model.md, src/flowgraph/criterion/__init__.py, src/flowgraph/criterion/hazard.py, src/flowgraph/criterion/model.py, src/flowgraph/criterion/parts.py, src/flowgraph/criterion/run.py, src/flowgraph/criterion/settle.py, src/flowgraph/held/criterion_file.py, src/flowgraph/held/file.py, src/flowgraph/work_item/amend_criterion.py, src/flowgraph/work_item/verify.py, src/flowgraph/work_item/views.py, src/flowgraph/risk/__init__.py, src/flowgraph/risk/model.py, src/flowgraph/store/store.py, src/flowgraph/item/id.py, src/flowgraph/status/show_document.py, src/flowgraph/across/feature_item.py, src/flowgraph/across/term_item.py, src/flowgraph/across/term_rename.py, src/flowgraph/parser/add.py, src/flowgraph/parser/stated.py, tests/criterion/test_hazard.py, tests/risk/test_risk.py, tests/status/test_risk_shown.py, tests/status/test_show_document.py, tests/status/test_criterion_unchanged.py, tests/brief/test_document.py, tests/functional/test_show_json.py, tests/functional/test_archive_board.py, tests/functional/test_id_spellings.py, tests/functional/test_show_wrong_id.py, tests/functional/test_command_help.py, tests/functional/test_risk_terms.py, tests/parser/test_help.py.\nRead only: src/flowgraph/criterion/warn.py.\nOut of bounds: src/flowgraph/mcp/ and the answers of a Risk."
 check = "uv run pytest -q tests/functional/test_add_risk.py tests/functional/test_risk_unread.py && ! grep -q xfail tests/functional/test_add_risk.py"
 expected_output = "src/flowgraph/parser/unread.py, a new file, holds the warning and the refusal, tests/functional/test_risk_unread.py pins them command by command, and tests/functional/test_add_risk.py holds no xfail mark and passes."
 created = 2026-12-15 13:38:30+00:00
+started = 2026-12-15 14:06:45+00:00
+completed = 2026-12-15 14:26:21+00:00
+commit = "1becc41c0a1075cfbeac822e59416386822e88f4"
 
 [[knowledge]]
 kind = "finding"

@@ -16,7 +16,7 @@ from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.id import id_spelled
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.parent import feature_id_text, parse_feature_id
-from flowgraph.store.store import KINDS, Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term import Term, TermError, make_term
 from flowgraph.term.process import TermOf, term_of
 from flowgraph.work_item import (
@@ -54,7 +54,7 @@ def _held(store: Store) -> list[WorkItemState | FeatureState]:
     """Every work item and Feature of the record, in any state."""
     items = [
         store.load_work_item(parse_work_item_id(kind, row.id))
-        for kind in KINDS
+        for kind in HELD_KINDS
         for row in store.find_work_item_rows(kind)
     ]
     features = [

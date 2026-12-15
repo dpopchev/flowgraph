@@ -232,7 +232,7 @@ fgraph show S-0001
 #   installed  off
 ```
 
-A Story, an Upkeep, a Bug and a Spike carry a complexity, `low`, `medium` or
+A Story, an Upkeep, a Bug, a Spike and a Risk carry a complexity, `low`, `medium` or
 `high`, none when it is left out: `fgraph add` takes `--complexity`, and `fgraph
 amend` takes it in Backlog alone, in place of the one the item had. Every move
 carries it. `fgraph show` lists it, after the terms, only when there is one, and
@@ -4093,6 +4093,50 @@ The prefix `Q` is the developer's choice of 2026-11-21; until then a Spike
 was written `SP-0001`. `fgraph` reads `Q` alone: an `items/SP-0001.toml` of
 an older record is left alone as a file of a prefix no kind knows, neither
 read as a Spike nor renamed.
+
+A Risk is an event that may happen. Its title names the event, and its criterion is what is
+observed when it happens, what it costs then and, where one is given, what is planned for it
+while it is open. Its id counts on its own, `R-0001`:
+
+```sh
+fgraph add risk "The push of main is refused by the host" \
+  --trigger "fgraph land exits non-zero after the merge" \
+  --impact "main and its remote disagree until a push by hand" \
+  --response "read the exit status of every landing"
+# added R-0001
+
+fgraph show R-0001
+# R-0001  The push of main is refused by the host
+#   bucket       backlog
+#   trigger      fgraph land exits non-zero after the merge
+#   impact       main and its remote disagree until a push by hand
+#   response     read the exit status of every landing
+# Tasks (0)
+```
+
+`--trigger` and `--impact` are required: a missing one exits 2, named, and nothing is added. It
+takes `--parent`, `--about`, `--filed-during`, `--complexity` and `--description` as a Story
+does, and no `--realizes`, `--depends-on`, `--amends` or `--external-name`. `fgraph show
+--format json` holds `trigger`, `impact` and `response` in its `criterion`, `null` for a part not
+stated, and `kind` is `risk`.
+
+The rest of fgraph does not read a Risk yet (S-0317), and each command says so on stderr:
+
+- A command that lists the record and leaves the Risk out prints its output whole, then
+  `[WARN] not implemented yet: fgraph status of a Risk: R-0001 is left out`, exit 0: `status`,
+  `context`, `watch`, `graph`, `shortfall` and `tracker`; `show`, `about` and `goal` of the Feature
+  it is under; `show` and `about` of the work item it was filed during; and `about --through` of a
+  term it is about. `show` and `about` of that term list it.
+- A command that only reads, given the Risk, `about` or `brief`, prints `[WARN] not implemented
+  yet: fgraph brief of a Risk: nothing is done with R-0001` alone, exit 0.
+- A command that would change the Risk, `amend`, `start`, `block`, `unblock`, `complete`, `land`,
+  `remove`, `note` or `hand`, or write an item that names it, `add task --parent`, `--depends-on`,
+  `--filed-during`, `--amends` or `--superseded-by`, writes nothing and exits 2:
+  `fgraph: error: fgraph start does not take a Risk yet: nothing is done with R-0001`. So does the
+  `remove` of the Feature it is under, which removes what is under it: `fgraph remove does not take
+  a Risk yet: F-0001 is kept, R-0001 is under it`.
+- `goal`, `verify`, `reorder` and `commit` take no Risk: they refuse its id with exit 2, as any
+  text that is no id they take. A `start` with no id never starts one.
 
 A Feature groups work items toward one bigger outcome. It states one or more
 criteria, what the user experiences, and holds no Task. A work item is added

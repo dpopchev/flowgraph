@@ -14,7 +14,7 @@ from flowgraph.feature import FeatureDetail, criteria_rows
 from flowgraph.knowledge import KnowledgeRow, knowledge_fields, with_refs
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.status.done import DoneStep
-from flowgraph.store.store import KINDS
+from flowgraph.store.store import HELD_KINDS
 from flowgraph.task import TaskRow
 from flowgraph.work_item import ProgressRow, WorkItemDetail, WorkItemRow
 from flowgraph.work_item.views import cases_stated, criterion_stated
@@ -113,7 +113,7 @@ def work_item_json(detail: WorkItemDetail, steps: Sequence[DoneStep] | None = No
 
     The key done holds the steps of done of a completed work item, null for none given.
     """
-    kinds = {kind.prefix: kind.noun.lower() for kind in KINDS}
+    kinds = {kind.prefix: kind.noun.lower() for kind in HELD_KINDS}
     own = [line for line in detail.progress if line.task == ""]
     return canonical_text(
         {

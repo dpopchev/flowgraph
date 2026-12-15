@@ -21,6 +21,7 @@ COMMANDS = [
     ("add", "upkeep"),
     ("add", "bug"),
     ("add", "spike"),
+    ("add", "risk"),
     ("add", "feature"),
     ("add", "term"),
     ("amend",),
@@ -149,6 +150,7 @@ def test_the_help_of_add_lists_the_kinds() -> None:
         "upkeep",
         "bug",
         "spike",
+        "risk",
         "feature",
         "term",
     ]

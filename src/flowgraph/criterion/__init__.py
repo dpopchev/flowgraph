@@ -22,6 +22,7 @@ from flowgraph.criterion.evidence import (
     make_commit,
 )
 from flowgraph.criterion.failing import Failing, FailingTestError, make_failing
+from flowgraph.criterion.hazard import Hazard, make_hazard
 from flowgraph.criterion.invariants import (
     LEAST_INVARIANTS,
     Invariants,
@@ -50,7 +51,6 @@ from flowgraph.criterion.model import (
     make_hypothesis,
     make_reproduced,
     make_scenario,
-    settled,
 )
 from flowgraph.criterion.parts import (
     criterion_compared,
@@ -58,6 +58,7 @@ from flowgraph.criterion.parts import (
     criterion_parts,
 )
 from flowgraph.criterion.run import run_line
+from flowgraph.criterion.settle import settled
 from flowgraph.criterion.warn import not_implemented
 
 __all__ = [
@@ -87,6 +88,7 @@ __all__ = [
     "Evidence",
     "Failing",
     "FailingTestError",
+    "Hazard",
     "Hypothesis",
     "Invariants",
     "InvariantsError",
@@ -109,6 +111,7 @@ __all__ = [
     "make_decision",
     "make_defect",
     "make_failing",
+    "make_hazard",
     "make_hypothesis",
     "make_invariants",
     "make_reproduced",

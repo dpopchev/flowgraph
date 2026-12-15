@@ -15,7 +15,7 @@ from flowgraph.knowledge import zoned_day
 from flowgraph.parent import parse_feature_id
 from flowgraph.record import Now
 from flowgraph.relation import Standing, closes_cycle
-from flowgraph.store.store import KINDS, Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term.model import Term, TermError, make_term, named_by, relate, unrelate
 from flowgraph.term.process import TermOf, term_of
 from flowgraph.work_item import parse_work_item_id
@@ -179,7 +179,7 @@ def items_about(name: str, store: Store) -> list[str]:
     """
     details = [
         store.find_work_item_detail(parse_work_item_id(kind, row.id))
-        for kind in KINDS
+        for kind in HELD_KINDS
         for row in store.find_work_item_rows(kind)
     ]
     features = [

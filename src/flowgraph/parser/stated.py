@@ -15,6 +15,7 @@ from flowgraph.criterion import (
     make_comparison,
     make_decision,
     make_failing,
+    make_hazard,
     make_hypothesis,
     make_invariants,
     make_reproduced,
@@ -45,11 +46,12 @@ def criterion_added(args: argparse.Namespace) -> OpenCriterion:
     """The criterion the arguments of an add state, in the form the kind added takes.
 
     A Story given --invariant states its Then in invariants, one given --case in cases; a Spike
-    given --option compares its options on its measures. Raises EmptyPartError naming the first
-    part that is blank, FailingTestError when a Bug's --test is not PATH::NAME on one line,
-    SeenOnError when a Bug's seen on is neither a version nor a commit sha, InvariantsError or
-    CasesError when fewer invariants or cases are given than the Then takes, and ComparisonError
-    when a Spike's options or measures are malformed or --measure is given with --hypothesis.
+    given --option compares its options on its measures; a Risk states its trigger, its impact and
+    its response. Raises EmptyPartError naming the first part that is blank, FailingTestError when a
+    Bug's --test is not PATH::NAME on one line, SeenOnError when a Bug's seen on is neither a
+    version nor a commit sha, InvariantsError or CasesError when fewer invariants or cases are given
+    than the Then takes, and ComparisonError when a Spike's options or measures are malformed or
+    --measure is given with --hypothesis.
     """
     match args.kind:
         case "bug":
@@ -63,6 +65,8 @@ def criterion_added(args: argparse.Namespace) -> OpenCriterion:
             if args.measure is not None:
                 raise ComparisonError("--measure goes with --option, not --hypothesis")
             return make_hypothesis(args.hypothesis)
+        case "risk":
+            return make_hazard(args.trigger, args.impact, args.response)
         case "story" | "upkeep" if args.invariant is not None:
             return make_invariants(args.given, args.when, args.invariant)
         case "story" | "upkeep" if args.case is not None:

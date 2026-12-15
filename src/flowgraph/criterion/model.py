@@ -2,12 +2,13 @@
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Literal, assert_never
+from typing import Literal
 
 from flowgraph.criterion.blank import said
 from flowgraph.criterion.cases import Cases
-from flowgraph.criterion.comparison import Chosen, Comparison, options_listed
+from flowgraph.criterion.comparison import Chosen, Comparison
 from flowgraph.criterion.failing import Failing
+from flowgraph.criterion.hazard import Hazard
 from flowgraph.criterion.invariants import Invariants
 
 
@@ -101,11 +102,12 @@ Criterion = (
     | Answer
     | Comparison
     | Chosen
+    | Hazard
 )
 
 # The criterion of a work item not completed: the one its kind takes, never yet answered.
 OpenCriterion = (
-    Scenario | Invariants | Cases | Defect | Reproduced | Failing | Hypothesis | Comparison
+    Scenario | Invariants | Cases | Defect | Reproduced | Failing | Hypothesis | Comparison | Hazard
 )
 
 # What a criterion of each form states, as a refusal words it.
@@ -120,6 +122,7 @@ STATES: Mapping[type[Criterion], str] = {
     Answer: "a hypothesis and its decision",
     Comparison: "options compared on measures",
     Chosen: "options compared on measures and its decision",
+    Hazard: "a trigger and an impact",
 }
 
 
@@ -191,59 +194,3 @@ def answered_before(question: str, decision: str) -> Answer:
     Raises EmptyPartError when the decision is blank.
     """
     return Answer(question, said("decision", decision))
-
-
-def settled(criterion: Criterion, decision: Decision | None, named: str) -> Criterion:
-    """The criterion as the completion of its work item leaves it, for the item of that name.
-
-    A hypothesis is answered by the decision and its yes or no, a comparison by the decision and
-    the one of its options given as the answer; every other criterion stays as it is. Raises
-    DecisionError when a hypothesis or a comparison is given no decision, a comparison is given
-    no answer or an answer that is none of its options, or another criterion is given a decision,
-    and EmptyPartError when the decision is blank.
-    """
-    match criterion:
-        case Hypothesis():
-            given = _decided(criterion, decision, named)
-            text = said("decision", given.text)
-            match given.answer:
-                case "yes" | "no" as reply:
-                    return Answer(criterion.question, text, reply)
-                case _:
-                    raise DecisionError(f"{named} is completed with its answer: yes or no")
-        case Comparison():
-            given = _decided(criterion, decision, named)
-            text = said("decision", given.text)
-            match given.answer:
-                case str() as word if word in criterion.options:
-                    return Chosen(criterion.options, criterion.measures, text, word)
-                case _:
-                    listed = options_listed(criterion.options)
-                    raise DecisionError(
-                        f"{named} is completed with one of its options as its answer: {listed}"
-                    )
-        case (
-            Scenario()
-            | Invariants()
-            | Cases()
-            | Defect()
-            | Reproduced()
-            | Failing()
-            | Answer()
-            | Chosen()
-        ):
-            if decision is not None:
-                raise DecisionError(
-                    f"{named} takes no decision: only a Spike is completed with one"
-                )
-            return criterion
-        case _ as unreachable:
-            assert_never(unreachable)
-
-
-def _decided(criterion: Hypothesis | Comparison, decision: Decision | None, named: str) -> Decision:
-    """The decision given to the criterion of that Spike; raises DecisionError when none is."""
-    if decision is None:
-        stated = STATES[type(criterion)]
-        raise DecisionError(f"{named} is completed with its decision: it states {stated}")
-    return decision

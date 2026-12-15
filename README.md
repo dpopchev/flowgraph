@@ -61,7 +61,7 @@ record as JSON.
 | where the record lives          | located on every call but `--help` and `fgraph init`     |
 | making a record                 | `fgraph init` makes `.fgraph/`, no `mkdir`               |
 | the record and its flow         | a work item with its Tasks, from Backlog to Completed    |
-| the kinds of work item          | Story, Upkeep, Bug, Spike                                |
+| the kinds of work item          | Story, Upkeep, Bug, Spike, Risk                          |
 | the level above                 | a Feature groups work items, takes each operation of one |
 | the order of the Backlog        | a queue, reordered by `fgraph reorder`, Features too     |
 | the relations of a work item    | `--depends-on` it waits for, `--filed-during` it found,  |
@@ -193,6 +193,7 @@ modules that sit beside the aggregates (`command/`, `across/`, `held/`,
 | `parser/`      | the arguments of the command line and its refusals                                          |
 | `record/`      | the location and configuration of a record, and the journal of its writes                   |
 | `relation/`    | the relations between work items                                                            |
+| `risk/`        | the Risk kind and its ids                                                                   |
 | `spike/`       | the Spike kind and its ids                                                                  |
 | `status/`      | the status text, the terminal and the watch                                                 |
 | `store/`       | the store of a record, its files read and written, and the Backlog queue                    |

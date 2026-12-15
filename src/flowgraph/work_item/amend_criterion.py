@@ -13,6 +13,7 @@ from flowgraph.criterion import (
     Criterion,
     Defect,
     Failing,
+    Hazard,
     Hypothesis,
     Invariants,
     Reproduced,
@@ -185,5 +186,7 @@ def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> 
             return _spike_amended(was, amendment)
         case Answer() | Chosen():
             raise NoSuchPartError(f"{named} is answered: its hypothesis is not amended")
+        case Hazard():
+            return was
         case _ as unreachable:
             assert_never(unreachable)

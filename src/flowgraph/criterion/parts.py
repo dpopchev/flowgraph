@@ -5,6 +5,7 @@ from typing import assert_never
 from flowgraph.criterion.cases import Cases
 from flowgraph.criterion.comparison import Chosen, Comparison
 from flowgraph.criterion.failing import Failing
+from flowgraph.criterion.hazard import Hazard
 from flowgraph.criterion.invariants import Invariants
 from flowgraph.criterion.model import (
     Answer,
@@ -51,6 +52,9 @@ def criterion_parts(criterion: Criterion) -> dict[str, str]:
             return {}
         case Chosen():
             return {"decision": criterion.decision, "answer": criterion.answer}
+        case Hazard():
+            stated = {"trigger": criterion.trigger, "impact": criterion.impact}
+            return {**stated, "response": criterion.response} if criterion.response else stated
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -70,6 +74,7 @@ def criterion_invariants(criterion: Criterion) -> list[str]:
             | Answer()
             | Comparison()
             | Chosen()
+            | Hazard()
         ):
             return []
         case _ as unreachable:
@@ -91,6 +96,7 @@ def criterion_compared(criterion: Criterion) -> dict[str, list[str]]:
             | Failing()
             | Hypothesis()
             | Answer()
+            | Hazard()
         ):
             return {}
         case _ as unreachable:

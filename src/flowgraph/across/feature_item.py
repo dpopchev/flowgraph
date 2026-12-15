@@ -64,7 +64,7 @@ from flowgraph.status.show_document import (
 )
 from flowgraph.status.show_task import task_json, task_text
 from flowgraph.store.queue import Placed
-from flowgraph.store.store import Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.task import TaskId, completed_already, parse_task_id, task_id_text
 from flowgraph.term import is_term_name
 from flowgraph.work_item import WorkItemId, WorkItemRow
@@ -136,7 +136,7 @@ def show_feature_item(feature: str, store: Store, format_: str = TEXT, zone: tzi
 def _shown_id(item: str) -> Placed:
     """The id fgraph show reads in the text; its refusal says a term name would do as well."""
     try:
-        return parse_shown_id(item)
+        return parse_shown_id(item, HELD_KINDS)
     except ItemIdError as error:
         raise ItemIdError(f"{error} nor the name of a term") from None
 

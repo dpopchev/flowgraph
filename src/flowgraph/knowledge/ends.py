@@ -2,14 +2,12 @@
 
 from collections.abc import Sequence
 
+from flowgraph.side import SIDES as SIDES  # the two words of a side, read from their one home
+
 
 def mark_text(mark: str) -> str:
     """The mark as a view ends the text of a line with it; empty for none."""
     return f"  ({mark})" if mark else ""
-
-
-# The two sides a line may be placed on, the words of the side of a term.
-SIDES = ("project", "process")
 
 
 def side_text(side: str) -> str:

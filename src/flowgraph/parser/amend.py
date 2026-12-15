@@ -5,6 +5,7 @@ import argparse
 from flowgraph.parser.base import Commands, new_command
 from flowgraph.parser.case import case_split
 from flowgraph.parser.renamed import refuse_renamed
+from flowgraph.side import SIDES
 
 # The options of amend, by the name of their destination, that a term is not amended by.
 BESIDE_MEANS = (
@@ -152,7 +153,7 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
     )
     amend.add_argument(
         "--side",
-        choices=("project", "process"),
+        choices=SIDES,
         help="the side to put a term on, given alone: project or process",
     )
     amend.add_argument(

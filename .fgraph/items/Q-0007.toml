@@ -41,6 +41,15 @@ kind = "finding"
 text = "Correction of the remark of the coordinator in the first-draft finding of Q-0007: its title is not stale. A title says what is true once the item is completed, and a Spike is titled so -- Q-0006 reads Settled: the order of the subpackages ..., Q-0004 and Q-0005 read Settle whether ... (read with fgraph show on 2026-12-04). The title is kept as it is; the developer was told on 2026-12-04 that the retitle agreed in group 3 rested on that misreading."
 noted = 2026-12-04 18:15:01+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: Q-0007#1 closed with Q-0007, a Spike completed with its decision; nothing of the line waits on a review (review of sonnet-openfindings, 2026-12-15, which read its state). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:52:29+00:00
+side = "process"
+supersedes = [
+    "Q-0007#1",
+]
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-07 06:25:51+00:00

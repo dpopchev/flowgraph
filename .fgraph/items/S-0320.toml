@@ -1,0 +1,26 @@
+id = "S-0320"
+state = "backlog"
+title = "Extend the work items fgraph starts and lands from the four kinds to a Risk that holds Tasks"
+description = "The rule of the landing is F-0055#1 (8). The Tasks of a Risk keep every behavior that runs, as those of an Upkeep; new behavior that answers a Risk is a Story in the Backlog."
+parent = "F-0055"
+realizes = 4
+about = [
+    "risk",
+    "landing",
+    "answer",
+]
+complexity = "medium"
+created = 2026-12-15 12:57:04+00:00
+depends_on = [
+    "S-0317",
+]
+
+[criterion]
+given = "a record with the development on, and an open Risk"
+when = "fgraph add task is run on the Risk, then fgraph start R-0001, and, its Task completed, fgraph land R-0001 --answer mitigated --decision TEXT --message TEXT"
+invariants = [
+    "the start makes its branch and its worktree, and the landing completes it as mitigated with its decision and prints no run: line",
+    "a Risk with no Task is refused at the start, and a landing with no answer or with another than mitigated is refused with main where it was",
+    "a landing of another item, and fgraph start with no id, never start a Risk, also where it alone could start",
+    "fgraph verify of the Risk is refused as that of a Spike, and fgraph release counts it as a patch",
+]

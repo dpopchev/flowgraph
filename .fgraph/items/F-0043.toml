@@ -62,6 +62,7 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (agree, the open points 4 and 8 to 12), point (1) changed on 2026-12-05 (go ahead, pick reads): (1) the frame of S-0201 names the .fgraph the run reads: on main the record of main, in the worktree of a work item that worktree's own .fgraph, since a run there reads the record of its branch (lane haiku-s0201 found the two differ; the line of 2026-12-04 named the record of main and took them for one); (2) S-0204 lists the file names of the notes of local/inbox under its heading, as drafted; (3) S-0202 writes more, can start and next on three lines, as drafted; (4) the heading words of S-0200 are changed in status and in a frame alike, its second Task of 80 files accepted as one rename by rule; (5) the six Stories are worked in the order S-0198, S-0200, S-0199, S-0202, S-0201, S-0204, and the record lists them so since 2026-12-04; (6) the title and the When of S-0198, S-0199 and S-0200 name fgraph status with the frame of fgraph watch, amended 2026-12-04, their Thens unchanged. Still not checked: nothing outside the repository was found to parse the text of fgraph status (read of ~/.claude/skills/fgraph and ~/.claude/rules by the drafter)."
 noted = 2026-12-05 17:45:32+00:00
 mark = "standing"
+side = "project"
 about = [
     "frame",
 ]

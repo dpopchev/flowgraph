@@ -101,12 +101,13 @@ commit = "00260b54c617b5e1da90c5b8082bfb809ecde4ca"
 
 [[tasks]]
 id = "T-1868"
-state = "backlog"
+state = "started"
 title = "Keep the terms of a Risk through a rename and a removal"
 description = "The show of a term lists a Risk about it, a rename of the term writes the new name into the Risk, and its removal is refused while a Risk is about it; without this the Risk names a term that is gone. Changes src/flowgraph/across/term_item.py, src/flowgraph/across/term_rename.py and tests/functional/test_risk_terms.py (new).\nRead only: src/flowgraph/store/store.py.\nOut of bounds: fgraph shortfall and fgraph about of a Risk (S-0325)."
 check = "uv run pytest -q tests/functional/test_risk_terms.py"
 expected_output = "src/flowgraph/across/term_item.py and src/flowgraph/across/term_rename.py read HELD_KINDS, and tests/functional/test_risk_terms.py, a new file, pins it."
 created = 2026-12-15 13:38:29+00:00
+started = 2026-12-15 14:04:01+00:00
 
 [[tasks]]
 id = "T-1869"

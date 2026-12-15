@@ -1,5 +1,5 @@
 id = "Q-0023"
-state = "backlog"
+state = "started"
 title = "Settled: the side of each live standing line of this record"
 description = "Filed at the close of F-0054 on the word of the developer of 2026-12-15 (close): no line of this record holds a side, so every read of one side prints nothing here, and S-0313 left out giving the standing lines their sides. Two readers class every live standing line, the second without the answers of the first, each reading the whole text of a line; the blind check of Q-0022 found the same side on 47 of 50 with lines read to 700 characters only. Halt: before the landing the developer rules on each line the readers differ on or mark hard, and the Spike lands on the word of the developer. Its decision is the side of each line; the coordinator then places each on main with fgraph place, a write of the record, since a placement from the worktree of another item is refused. Left out: the lines that are not standing, and the lines a later one supersedes.\nfalsified by: the two readers give the same side to fewer than 9 lines in 10, or more than 30 lines are left for the developer.\nbudget: one pass of each reader over the live standing lines, no second read to revise."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-15 08:09:19+00:00
+started = 2026-12-15 08:40:20+00:00
+agent = "sonnet-q0023"
 filed_during = "S-0313"
 
 [criterion]

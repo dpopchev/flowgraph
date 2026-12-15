@@ -18,6 +18,11 @@ progress = [
 filed_during = "B-0056"
 amends = "B-0056"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0194 on 2026-12-15 on main at 8e62aa802, the installed fgraph, the steps as written in an empty throwaway directory: fgraph config unset development.gate printed \"unset development.gate = none\", exit 0; git status --short printed nothing; the top line of git log --oneline was \"dc3c2fb fgraph: unset development.gate in the record\", its config.toml holding backlog = 10. Beside it the steps as first filed, the whole file written by hand, were committed on main and on ebd01cf01, the main before the landing, alike: so the Bug held only in the narrower form its description gives, and the remark of lane haiku-b0194 that the narrowing is wrong is not borne out."
+on = 2026-12-15 11:16:05+00:00
+
 [criterion]
 observed = "fgraph config unset development.gate, a key the file does not hold, over a config.toml whose one line backlog = 5 was edited by hand to backlog = 10 and not committed, prints \"unset development.gate = none\", exit 0, and commits nothing: git status --short still prints \" M .fgraph/config.toml\", and the top line of git log --oneline is still \"fgraph: set status.backlog in the record\"."
 expected = "The same unset prints \"unset development.gate = none\", exit 0, and commits the hand edit: git status --short prints nothing, and the top line of git log --oneline is \"fgraph: unset development.gate in the record\", as fgraph config set commits it since B-0056."

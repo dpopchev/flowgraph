@@ -25,6 +25,16 @@ invariants = [
     "with no answer, no decision or any other word it is refused with exit 2 and the Risk stays open",
 ]
 
+[[tasks]]
+id = "T-1886"
+state = "backlog"
+title = "Write the criterion test of the close of a Risk by fgraph complete"
+description = "Changes tests/functional/test_complete_risk.py alone, run end to end through run. It covers resolved and accepted listed in status as text, as JSON and on the board, and by show; the decision listed by knowledge with its answer, standing for accepted and unmarked for resolved and mitigated; the item file with no started and no commit; mitigated taken with one of several items completed, and refused where the Risk depends on none, on one in Backlog or on a removed one alone; no decision, no answer, another word and --commit, each refused with the Risk as it was; occurred, which warns and exits 2; a Risk whose item file is written by hand with a Task, refused; verify of a completed Risk, refused; a later line that supersedes the standing decision; and a completed Risk under a started Feature in status. The reason of a mark says which half it waits for: \"fgraph complete takes a Risk\" or \"status and knowledge list it\". Run the file once with --runxfail before the commit and see each marked test fail.\nRead only: tests/functional/command.py, tests/functional/test_risks_block.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_complete_risk.py && grep -q xfail tests/functional/test_complete_risk.py"
+guard = true
+expected_output = "tests/functional/test_complete_risk.py, a new file, holds the four invariants of S-0319 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0319."
+created = 2026-12-15 17:40:45+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "fgraph verify --yes would take a completed Risk, since verified_work_item of src/flowgraph/work_item/moves.py refuses only the criteria of a Spike. Read in the code by lane opus-s0317 on 2026-12-15 and not run, as no Risk can be completed yet. Settled at the draft of S-0319, the first Story that completes one. Noted by the coordinator on 2026-12-15."

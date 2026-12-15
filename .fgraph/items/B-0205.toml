@@ -52,3 +52,16 @@ about = [
     "landing",
     "removed",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph land of a started item removed on main never says it is removed already, since the state on main is read last. With its branch gone it exits 2 with: S-0001 has no branch wi/S-0001-* to land. With a branch kept for a commit of its own it exits 2 with: main and wi/R-0001-the-cache-goes-stale conflict in .fgraph/items/R-0001.toml -- nothing is merged; run fgraph sync in its worktree, advice that leads nowhere for a removed item. Seen by lane haiku-b0205 on 118249f13 and its draft on 70b177b36, on 2026-12-16. Nothing is written in either case. One Bug would cure both and the case of an item landed already (B-0202#2): the state on main read first. For the developer at the close of F-0055. Noted by the coordinator on 2026-12-16."
+noted = 2026-12-15 23:06:45+00:00
+mark = "open"
+about = [
+    "landing",
+    "removed",
+]
+supersedes = [
+    "B-0205#2",
+]

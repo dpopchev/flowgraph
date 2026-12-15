@@ -83,6 +83,15 @@ kind = "decision"
 text = "The developer decided on 2026-12-05 (all): the warning stays as agreed, on every add of a work item or Feature given no --about, through the CLI and the MCP tools alike; the 8 tests it breaks outside T-1135 (test_commit_off.py, test_commit_writes.py, test_ignored_record.py, and five cases of test_mcp_planning.py) are mended by a new Task that gives their adds a term with --about, their assertions unchanged, so each keeps guarding what it guards."
 noted = 2026-12-05 05:28:20+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0215#1 is answered by S-0215 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:47:29+00:00
+side = "process"
+supersedes = [
+    "S-0215#1",
+]
+
 [[progress]]
 text = "red: exit 4"
 noted = 2026-12-04 20:55:39+00:00

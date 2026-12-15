@@ -53,6 +53,15 @@ check = "uv run pytest -q tests/work_item/test_complete_risk.py"
 expected_output = "src/flowgraph/work_item/moves.py completes a Risk in Backlog that holds no Task, as never started and with no commit, and its file holds no started key, as tests/work_item/test_complete_risk.py, a new file, pins."
 created = 2026-12-15 17:40:47+00:00
 
+[[tasks]]
+id = "T-1889"
+state = "backlog"
+title = "Take a Risk with its answer in fgraph complete"
+description = "The decision is kept as a line with its answer, standing for accepted alone, a plain decision for the other answers of a Risk; that of a Spike stays standing. mitigated is taken once one item the Risk depends on is completed, and refused naming each with its state, or that it depends on none. --commit is refused. occurred prints that it is not implemented yet, writes nothing and exits 2. Changes src/flowgraph/item/risk_complete.py (new), src/flowgraph/item/moves.py, src/flowgraph/item/id.py, src/flowgraph/parser/unread.py, src/flowgraph/development/on_main.py, src/flowgraph/command/verify.py, tests/functional/test_complete_risk.py, tests/functional/test_add_risk.py, tests/functional/test_risk_unread.py, tests/functional/test_wrong_kind_id.py and tests/functional/test_complete_spike.py.\nRead only: src/flowgraph/store/store.py, src/flowgraph/parser/command.py, src/flowgraph/development/commit.py.\nOut of bounds: src/flowgraph/mcp/."
+check = "uv run pytest -q tests/functional/test_complete_risk.py tests/functional/test_add_risk.py tests/functional/test_risk_unread.py tests/functional/test_wrong_kind_id.py tests/functional/test_complete_spike.py && ! grep -q \"xfail.*fgraph complete takes a Risk\" tests/functional/test_complete_risk.py"
+expected_output = "src/flowgraph/item/risk_complete.py, a new file, holds the refusals of the close of a Risk, fgraph complete closes one, and the tests of tests/functional/test_complete_risk.py that wait for fgraph complete hold no xfail mark and pass."
+created = 2026-12-15 17:40:48+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "fgraph verify --yes would take a completed Risk, since verified_work_item of src/flowgraph/work_item/moves.py refuses only the criteria of a Spike. Read in the code by lane opus-s0317 on 2026-12-15 and not run, as no Risk can be completed yet. Settled at the draft of S-0319, the first Story that completes one. Noted by the coordinator on 2026-12-15."

@@ -127,3 +127,16 @@ about = [
     "knowledge-line",
     "side",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The comparison of the two routes of S-0313 (S-0313#2) and the choices of its draft (S-0313#4) are settled: the developer took the side set once on the line (S-0313#3), and fgraph place landed and was verified yes on main, taking a line of a completed, a removed and a Backlog item, of a Feature, and a superseded line, and refusing a second placement of one ref. Kept as found, not filed: an item whose lines are all plain is stored as one inline array, and the first placement on it rewrites that block as tables, the values unchanged; no item of the record of flowgraph is stored so. Not pinned by a test: the two refusals of a placement by the scope of a branch. Settled by the developer at the close of F-0054 on 2026-12-15 (close)."
+noted = 2026-12-15 08:08:47+00:00
+about = [
+    "knowledge-line",
+    "side",
+]
+supersedes = [
+    "S-0313#2",
+    "S-0313#4",
+]

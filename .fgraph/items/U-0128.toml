@@ -32,3 +32,12 @@ description = "Changes mk/aggregates.mk (near its lines 13 to 26: the check-unma
 check = "uv run pytest -q tests/development/gate/test_check_marker.py::test_a_passing_check_leaves_no_marker"
 expected_output = "mk/aggregates.mk holds no check-unmark target, no block that makes each check depend on it and no line that writes the marker; its check target depends on the checks alone. tests/development/gate/test_check_marker.py holds the test test_a_passing_check_leaves_no_marker, passing: after a passing make check no file is at the path git rev-parse --git-path check-passed prints. The five tests of that file that pin the marker, and the helpers they alone use, are gone."
 created = 2026-12-15 08:18:39+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "What the draft of U-0128 by haiku-u0128 on 2026-12-15 (main at 5ec41121a, baseline 10086 passed) found, agreed by the coordinator. The premise holds, read and not changed: the hook file of ~/.claude holds no commit gate and no read of a marker, its one commit hook refuses attribution lines alone, and neither its Makefile rules nor its bootstrap template write a marker. In flowgraph the marker is written by mk/aggregates.mk alone and read by nothing but the five tests of tests/development/gate/test_check_marker.py; no doc names it. The sample, the target and the write line removed: 4 failed, 10082 passed, the four being marker tests the Task removes; the fifth pins the removed target and goes with them; no file was left at the marker's path. make check then no longer prints \"check-passed marker cleared before the checks\". Not tried: the new guard test on the sample, the commit of a last Task end to end with no marker, make check as a whole on the final edit."
+noted = 2026-12-15 08:18:40+00:00
+mark = "open"
+about = [
+    "gate",
+]

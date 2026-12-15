@@ -67,6 +67,7 @@ kind = "decision"
 text = "Plan agreed by the coordinator on 2026-12-10 on the word of the developer (make and record decision in sake of the progress), from the draft of drafter sonnet-u0094, who measured 37393 characters on main at 646ef4c3: the Then keeps its ceiling of 18384 (stricter than half of 37393 by 312), pinned by a test measuring the compact tools array. Three Tasks, each lowering the pinned ceiling: the schemas listed lean (no title, default or model docstring; anyOf with null listed as its type), then the argument descriptions short and the directory said once in the instructions of initialize, then the tool descriptions short. Every tool keeps its name, its arguments (names, types, required) and its answers; a call is validated by the model as before."
 noted = 2026-12-10 00:43:39+00:00
 mark = "standing"
+side = "process"
 about = [
     "mcp-server",
 ]

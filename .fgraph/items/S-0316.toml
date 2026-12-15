@@ -27,3 +27,15 @@ side = "project"
 about = [
     "release",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph release --patch and fgraph release --version tag a main that holds commits since the last tag and no completed work item; the plain call, --yes and --minor keep the refusal that nothing is completed since the tag. Why: main is tagged on the word of the developer alone (F-0044#9), a flag the developer names is that word, and in ~/.claude the tag v2.38.1 had to be made by hand with git for a release of two knowledge notes. S-0316 is built as filed, its halt lifted. Not taken: keeping the refusal under every flag, which removes S-0316. Decided by the developer on 2026-12-15 (flag)."
+noted = 2026-12-15 09:58:42+00:00
+side = "project"
+about = [
+    "release",
+]
+supersedes = [
+    "S-0316#1",
+]

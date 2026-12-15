@@ -47,6 +47,7 @@ kind = "decision"
 text = "The project platform-engineering of DPS-Productlines takes To Do, Doing, Done and Removed for both Epic and Issue by a PATCH of System.State from a new item, so the mapping of a Feature as Epic, every work item as Issue and the four buckets as To Do, Doing, Done and Removed holds there; seen by lane haiku-q0014 on 2026-12-11, ten calls all 200 with the state read back, items 3909 and 3910 left Removed. (answer yes)"
 noted = 2026-12-11 20:45:36+00:00
 mark = "standing"
+side = "project"
 
 [[knowledge]]
 kind = "decision"

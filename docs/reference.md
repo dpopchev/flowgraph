@@ -728,7 +728,10 @@ fgraph goal F-0001 --hours 4
 every node with its kind -- feature, criterion, story, upkeep, bug, spike, task, term, line or file --
 its title, which for a term is its meaning, and its bucket where it has one, a
 task also its `state` (backlog, started, blocked or completed); every edge with its kind and its two ends, `from` and `to`; and the knowledge
-lines as a list of their own. It reads the record and writes nothing; `json` is
+lines as a list of their own; a term node and a line node hold a side, project or process,
+null for a line placed on no side, and each line of the list holds it too; an edge whose two
+ends differ in side crosses from one side to the other. It reads the record and writes nothing;
+`json` is
 its one format and its default, and another word is refused naming it. The order
 is fixed, by id, so two runs on one record print the same bytes:
 

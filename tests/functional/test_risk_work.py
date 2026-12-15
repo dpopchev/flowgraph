@@ -9,8 +9,6 @@ from tests.functional.command import Outcome, fgraph, files_of, runs
 
 pytestmark = pytest.mark.functional
 
-REMOVE = pytest.mark.xfail(strict=True, reason="S-0326: fgraph remove does not take a Risk yet")
-
 RISK = ("add", "risk", "The push of main is refused", "--trigger", "land exits 1")
 TERM = ("add", "term", "lane", "--means", "a path of work")
 FEATURE = ("add", "feature", "A feature", "--criterion", "it holds")
@@ -172,7 +170,6 @@ def test_place_and_show_of_a_line_of_a_risk_say_it_is_not_read_yet(held: Path) -
     )
 
 
-@REMOVE
 def test_remove_with_a_reason_removes_a_risk_and_a_second_remove_or_edit_is_refused(
     held: Path,
 ) -> None:
@@ -192,7 +189,6 @@ def test_remove_with_a_reason_removes_a_risk_and_a_second_remove_or_edit_is_refu
     assert files_of(held / ".fgraph") == before
 
 
-@REMOVE
 def test_remove_of_a_risk_with_no_reason_or_a_successor_is_refused(held: Path) -> None:
     before = files_of(held / ".fgraph")
     blank = fgraph(("remove", "R-0001", "--reason", " "), held)
@@ -204,7 +200,6 @@ def test_remove_of_a_risk_with_no_reason_or_a_successor_is_refused(held: Path) -
     )
 
 
-@REMOVE
 def test_remove_of_a_feature_removes_each_open_risk_under_it(held: Path) -> None:
     runs(held, (*RISK, "--impact", "i", "--parent", "F-0001", "--about", "lane"))
     runs(held, (*RISK, "--impact", "i", "--about", "lane"))
@@ -215,7 +210,6 @@ def test_remove_of_a_feature_removes_each_open_risk_under_it(held: Path) -> None
     assert ("the feature goes" in shown[0], "gone before" in shown[1]) == (True, True)
 
 
-@REMOVE
 def test_remove_of_a_started_feature_is_refused_and_its_risk_stays(held: Path) -> None:
     task = ("add", "task", "A task", "--parent", "S-0001", "--output", "out")
     runs(

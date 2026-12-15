@@ -9,7 +9,6 @@ A command leaves this module once it reads HELD_KINDS in place of KINDS.
 import argparse
 import re
 
-from flowgraph.across.feature_item import is_feature_id
 from flowgraph.criterion import not_implemented
 from flowgraph.development.commit import Said
 from flowgraph.item.id import ItemIdError
@@ -22,7 +21,7 @@ from flowgraph.work_item import WorkItemRow, parse_work_item_id
 READERS = ("about", "brief")
 
 # The commands that would change the Risk they are given.
-CHANGERS = ("start", "block", "unblock", "complete", "land", "remove", "hand")
+CHANGERS = ("start", "block", "unblock", "complete", "land", "hand")
 
 # The options of a relation that takes no Risk yet, by the argument each is parsed into.
 RELATIONS = ("depends_on", "filed_during", "amends", "superseded_by")
@@ -109,10 +108,9 @@ def _left_out(args: argparse.Namespace, store: Store) -> list[WorkItemRow]:
 def risk_said(args: argparse.Namespace, store: Store) -> Said | None:
     """The warning of a command that only reads, given a Risk, with no output; None for the rest.
 
-    Raises RiskUnreadError for a command that would change a Risk, the remove of the Feature it is
-    under among them, or write an item that names one, WorkItemNotFoundError for a Risk the record
-    holds none of and WorkItemFileError for a file of a Risk that holds none, read here so a
-    listing is refused before its output.
+    Raises RiskUnreadError for a command that would change a Risk or write an item that names
+    one, WorkItemNotFoundError for a Risk the record holds none of and WorkItemFileError for a
+    file of a Risk that holds none, read here so a listing is refused before its output.
     """
     given = _given(args)
     for text in given:
@@ -128,11 +126,6 @@ def risk_said(args: argparse.Namespace, store: Store) -> Said | None:
         return Said("", f"{not_implemented(f'fgraph {args.command} of a Risk: {nothing}')}\n")
     if given:
         raise RiskUnreadError(f"fgraph {_refused(args)} does not take a Risk yet: {nothing}")
-    if args.command == "remove" and is_feature_id(args.id):
-        under = [row.id for row in store.find_work_item_rows(RISK) if row.parent == args.id]
-        if under:
-            kept = f"{args.id} is kept, {_are(under, 'under it')}"
-            raise RiskUnreadError(f"fgraph remove does not take a Risk yet: {kept}")
     _left_out(args, store)
     return None
 

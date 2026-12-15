@@ -4146,9 +4146,7 @@ The rest of fgraph does not read a Risk yet (S-0317), and each command says so o
 - A command that would change the Risk, `start`, `block`, `unblock`, `complete`, `land`,
   `remove`, `note --progress` or `hand`, or write an item that names it, `add task --parent`, `--depends-on`,
   `--filed-during`, `--amends` or `--superseded-by`, writes nothing and exits 2:
-  `fgraph: error: fgraph start does not take a Risk yet: nothing is done with R-0001`. So does the
-  `remove` of the Feature it is under, which removes what is under it: `fgraph remove does not take
-  a Risk yet: F-0001 is kept, R-0001 is under it`.
+  `fgraph: error: fgraph start does not take a Risk yet: nothing is done with R-0001`.
 - `goal`, `verify`, `reorder` and `commit` take no Risk: they refuse its id with exit 2, as any
   text that is no id they take. A `start` with no id never starts one.
 
@@ -4175,6 +4173,16 @@ implemented yet: fgraph show of a line of a Risk: nothing is done with R-0001#1`
 A Risk named by a relation, as `fgraph amend S-0001 --depends-on R-0002`, is refused with exit 2
 naming the option, `fgraph amend --depends-on does not take a Risk yet: nothing is done with
 R-0002`, since the command takes a Risk and the option takes none yet.
+
+`fgraph remove R-0001 --reason TEXT` removes a Risk in Backlog as it removes a Story (S-0326):
+`fgraph show` then prints its bucket `removed` and its reason, a second remove or an amend is
+refused as `R-0001 is removed already`, and a blank reason exits 2. `--superseded-by` is refused,
+`R-0001 is a Risk: it is removed with --reason alone`. `--about` and `--governs` keep the reason
+as a decision line, as for a work item. `fgraph remove F-0001` removes the Risk under the Feature
+in Backlog with it, for the same reason, as it removes a work item; a Risk removed before stays
+with its reason, and a Risk standing alone or under another Feature is left as it is. A Feature
+with a started work item is refused first, and its Risks stay open. `fgraph status` does not
+read a Risk yet, so only `fgraph show` tells that one is removed (S-0318).
 
 A Feature groups work items toward one bigger outcome. It states one or more
 criteria, what the user experiences, and holds no Task. A work item is added

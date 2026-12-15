@@ -73,16 +73,6 @@ def test_a_command_that_would_change_a_risk_or_name_it_is_refused(
     assert refusal(argv, held) == (2, "", f"fgraph: error: {said}", True)
 
 
-def test_the_remove_of_a_feature_a_risk_is_under_is_refused(held: Path) -> None:
-    said = "fgraph remove does not take a Risk yet: F-0001 is kept, R-0001 is under it"
-    assert refusal(("remove", "F-0001", "--reason", "r"), held) == (
-        2,
-        "",
-        f"fgraph: error: {said}",
-        True,
-    )
-
-
 def test_a_feature_no_risk_is_under_is_removed(held: Path) -> None:
     removed = runs(held, FEATURE, ("remove", "F-0002", "--reason", "r"))
     assert removed == Outcome(0, "removed F-0002\n", "")

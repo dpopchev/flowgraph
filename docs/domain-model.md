@@ -318,8 +318,8 @@ it, as a `BlockedTask` does (S-0056). A `CompletedFeature` is reached from a
 `StartedFeature` or a `BlockedFeature`, with the completion of its last work
 item (Persistence). A `RemovedFeature` is reached from a `Feature`, a
 `StartedFeature` or a `BlockedFeature`, and holds no started time and no
-block; its work items in Backlog are removed with it (S-0058, S-0125,
-Persistence). A `Feature` that was never started keeps the
+block; its work items in Backlog, and the Risks under it, are removed with it (S-0058,
+S-0125, S-0326, Persistence). A `Feature` that was never started keeps the
 bucket its work items derive, Completed among them.
 
 - A bucket is derived from the type; it is never a stored field.

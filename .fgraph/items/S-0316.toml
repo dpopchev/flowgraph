@@ -79,13 +79,14 @@ created = 2026-12-15 10:22:57+00:00
 
 [[tasks]]
 id = "T-1843"
-state = "backlog"
+state = "started"
 title = "Remove the xfail marks of the criterion test of S-0316"
 description = "Changes tests/functional/test_release.py alone: the two pytest.mark.xfail(strict=True) marks of the first Task are removed. The work is already committed at a8222dee755a75cba36088601618b077032b6913 under T-1841, which this Task replaces as a guard, since a Task that changes a test file alone shows no red to fgraph complete. It is completed at that commit, with no new one.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_release.py"
 guard = true
 expected_output = "tests/functional/test_release.py holds no xfail mark and passes whole, the four tests of TestACommitAfterTheTagWithNothingCompleted included."
 created = 2026-12-15 10:26:34+00:00
+started = 2026-12-15 10:26:46+00:00
 
 [[knowledge]]
 kind = "finding"

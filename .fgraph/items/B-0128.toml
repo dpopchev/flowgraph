@@ -52,6 +52,7 @@ kind = "decision"
 text = "The developer decided on 2026-12-09 (go, as recommended): tests/test_conftest_ceiling.py, with its fixture's git init and its inner pytester session test_sample.py, keeps the real git as a test a fake cannot serve: it proves how real git climbs from a directory under a repository and that GIT_CEILING_DIRECTORIES, set by tests/conftest.py, stops it, and asserts the toplevel git prints. It counts among the kept tests of the criterion of U-0090 and B-0128."
 noted = 2026-12-09 12:28:14+00:00
 mark = "standing"
+side = "process"
 about = [
     "gate",
 ]

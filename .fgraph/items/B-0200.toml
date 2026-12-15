@@ -1,7 +1,7 @@
 id = "B-0200"
 state = "backlog"
 title = "Cut the landings fgraph show answers installed yes for when their install installed nothing from every one to none"
-description = "From the second draft of sonnet-b0199 of 2026-12-15, run there on a throwaway repository. How it is cured is not decided: an install that runs at a release alone, by a key of the configuration, so that a landing answers installed from the release that holds it; or a line of the command that fgraph reads. Its Tasks are drafted before its start."
+description = "From the second draft of sonnet-b0199 of 2026-12-15. The cure follows B-0199#2, an install at a release alone: a key that says when the install runs. Not taken, from the draft of sonnet-b0200: a line of the command that fgraph reads, which needs the output captured and one text agreed by every command; the wording alone, which leaves the yes. The default keeps every other record as it is. Under release a line of an install noted at an earlier landing is no longer read, and the answer comes from the release that holds the commit. The key is set in this repository only once a released fgraph that knows it is installed: an older one may refuse a configuration that holds it."
 about = [
     "delivery",
     "landing",
@@ -11,7 +11,7 @@ created = 2026-12-15 13:51:42+00:00
 filed_during = "B-0199"
 
 [criterion]
-observed = "A landing whose delivery.install command exits 0 and installs nothing ends with \"installed: COMMAND passed\", and fgraph show of its work item answers installed yes under Done. With one folder per version (B-0199) that is every landing of flowgraph: its code is installed at the next release."
-expected = "fgraph show answers installed yes only for a work item whose code is installed, and the landing says no more than what its command did."
-steps = "With the identity of git given by the environment, in an empty throwaway directory: git init -q -b main . ; git commit -q --allow-empty -m init ; fgraph init ; fgraph config set development.enabled true ; fgraph config set delivery.install \"echo nothing installed\" ; add a Story with its complexity and one Task, start both, commit and complete the Task in the worktree ; fgraph land S-0001 --message \"feat: a\" ; fgraph show S-0001"
+observed = "The landing exits 0 and prints \"nothing installed\", \"landed S-0001 at SHA\", \"run: w -> t\" and \"installed: echo nothing installed passed\"; fgraph show S-0001 answers \"installed yes\" under Done, its JSON the answer yes, and lists under Progress \"installed: echo nothing installed\". With one folder per version (B-0199) that is every landing of flowgraph: its code is installed at the next release."
+expected = "A key of the configuration, delivery.install_at, says when delivery.install is run: landing-and-release, the default, as today, or release. Under release the same landing runs no install and prints no installed line, and fgraph show answers \"installed no\" with no such line under Progress; once a release holds its commit, fgraph show answers \"installed yes\". Any other value is refused with exit 2, the two values named."
+steps = "With the identity of git given by the environment, in an empty throwaway directory: mkdir repo ; cd repo ; git init -q -b main . ; git commit -q --allow-empty -m init ; fgraph init ; fgraph config set development.enabled true ; fgraph config set delivery.install \"echo nothing installed\" ; fgraph add story a --given g --when w --then t --complexity low ; fgraph add task \"Write the a file\" --parent S-0001 --output a.txt --check \"test -f a.txt\" ; fgraph start S-0001 ; cd ../repo.worktrees/S-0001-a ; fgraph start T-0001 ; echo a > a.txt ; fgraph commit T-0001 --message \"feat: a\" ; fgraph complete T-0001 --commit $(git rev-parse HEAD) ; cd ../../repo ; fgraph land S-0001 --message \"feat: a\" ; fgraph show S-0001 ; fgraph verify S-0001 --yes \"ran it\" ; fgraph release --patch ; fgraph show S-0001"
 seen_on = "0.58.0"

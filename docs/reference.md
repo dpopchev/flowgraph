@@ -4272,7 +4272,10 @@ Feature in Backlog with it, for the same reason, as it removes a work item; a Ri
 stays with its reason, a completed Risk stays completed with its answer, and a Risk standing alone
 or under another Feature is left as it is. A Feature with a started or blocked Risk, or a started
 work item, is refused first, and its Risks stay open. `fgraph status` lists a Risk removed under
-Removed with its reason, as any item (S-0318).
+Removed with its reason, as any item (S-0318). A started or blocked Risk is removed on main, as a
+started Story is: `fgraph remove` run in its worktree exits 2 and writes nothing, and names the
+checkout on main and the branch of the worktree, as `R-0001 is removed on main, in <checkout>:
+<worktree> is on wi/R-0001-<slug>`.
 
 `fgraph status` and `fgraph context` list the open Risks in a block of their own (S-0318), above
 the Backlog and below the Inbox, headed with their count and one line each, `id  title`, in the

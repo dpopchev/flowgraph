@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from tests.functional.command import fgraph, runs
-from tests.functional.fake_git import FakeGit
+from tests.functional.fake_git import FakeGit, read_tree
 from tests.functional.risk_setup import BRANCH, begin, finish, last, plan, worktree_of
 from tests.functional.risk_setup import fgraph as on_fake
 
@@ -99,7 +99,7 @@ def test_a_landing_of_a_removed_risk_given_accepted_is_refused_with_main_where_i
     planned: Path, repo: FakeGit
 ) -> None:
     on_fake(["start", "R-0001"], planned, repo)
-    on_fake(REMOVE, worktree_of(planned), repo)
+    on_fake(REMOVE, planned, repo)
     before = repo.heads["main"]
     landed = on_fake(
         ["land", "R-0001", "--answer", "accepted", "--decision", "keyed", "--message", "feat: x"],
@@ -108,6 +108,29 @@ def test_a_landing_of_a_removed_risk_given_accepted_is_refused_with_main_where_i
     )
     assert (landed.status, last(landed), repo.heads["main"]) == (
         2,
-        "fgraph: error: R-0001 is removed already",
+        "fgraph: error: R-0001 has no branch wi/R-0001-* to land",
         before,
     )
+
+
+def test_a_remove_of_a_started_risk_in_its_worktree_is_refused_with_main_where_it_is(
+    planned: Path, repo: FakeGit
+) -> None:
+    begin(planned, repo)
+    removed = on_fake(REMOVE, worktree_of(planned), repo)
+    checkout, worktree = planned, worktree_of(planned)
+    assert (removed.status, last(removed)) == (
+        2,
+        f"fgraph: error: R-0001 is removed on main, in {checkout}: {worktree} is on {BRANCH}",
+    )
+
+
+def test_a_refused_remove_of_a_started_risk_in_its_worktree_writes_no_file_in_either_tree(
+    planned: Path, repo: FakeGit
+) -> None:
+    begin(planned, repo)
+    worktree = worktree_of(planned)
+    held = (read_tree(planned / ".fgraph"), read_tree(worktree / ".fgraph"))
+    on_fake(REMOVE, worktree, repo)
+    now = (read_tree(planned / ".fgraph"), read_tree(worktree / ".fgraph"))
+    assert now == held

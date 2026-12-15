@@ -55,6 +55,7 @@ kind = "decision"
 text = "The developer decided on 2026-12-03 (agree, Q2): fgraph sync in a worktree with uncommitted work refuses, naming the way -- commit the Task's work or block the Task first -- and never uses the stash every worktree shares. Carrying the work across the merge is not done. Its expected is read in this sense (criterion 3 of F-0042)."
 noted = 2026-12-03 16:10:48+00:00
 mark = "standing"
+side = "project"
 
 [[knowledge]]
 kind = "decision"

@@ -1,5 +1,5 @@
 id = "S-0319"
-state = "backlog"
+state = "started"
 title = "Extend the items fgraph complete closes with an answer from the Spike to the Risk with no Task"
 description = "The rules are F-0055#1 (1), (2) and (3). The answer occurred prints [WARN] not implemented yet until its own Story lands, and closes nothing."
 parent = "F-0055"
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-15 12:57:02+00:00
+started = 2026-12-15 17:40:53+00:00
+agent = "sonnet-s0319"
 depends_on = [
     "S-0317",
     "S-0326",

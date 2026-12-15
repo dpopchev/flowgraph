@@ -1,5 +1,5 @@
 id = "S-0323"
-state = "backlog"
+state = "started"
 title = "Extend the kinds of work item the tools of fgraph mcp add and close from four to five, the fifth the Risk"
 description = "Worked after the Stories of the close and the landing of a Risk. Two open findings of F-0055 are settled at its draft: the tools array has no room left, and how the answer accepted is kept to the developer."
 parent = "F-0055"
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-15 12:57:10+00:00
+started = 2026-12-15 21:54:16+00:00
+agent = "sonnet-s0323"
 depends_on = [
     "S-0317",
 ]

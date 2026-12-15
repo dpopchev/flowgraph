@@ -38,28 +38,30 @@ def kind_named(name: str) -> Kind:
     return named[name]
 
 
-def parse_work_item_id_of_any_kind(text: str) -> WorkItemId:
-    """The id of a work item of any kind written as the text.
+def parse_work_item_id_of_any_kind(text: str, kinds: Sequence[Kind] = KINDS) -> WorkItemId:
+    """The id of a work item of any of the kinds written as the text; the four every command reads
+    by default.
 
-    Raises WorkItemIdError naming every kind when the text is the id of none of them.
+    Raises WorkItemIdError naming every kind given when the text is the id of none of them.
     """
-    for kind in KINDS:
+    for kind in kinds:
         try:
             return parse_work_item_id(kind, text)
         except WorkItemIdError:
             continue
-    *nouns, last = (kind.noun for kind in KINDS)
+    *nouns, last = (kind.noun for kind in kinds)
     raise WorkItemIdError(f"{text!r} is no {', '.join(nouns)} or {last} id")
 
 
-def parse_item_id(text: str) -> ItemId:
-    """The id of a work item of any kind, or of a Task, written as the text.
+def parse_item_id(text: str, kinds: Sequence[Kind] = KINDS) -> ItemId:
+    """The id of a work item of any of the kinds, or of a Task, written as the text.
 
-    Raises ItemIdError naming every kind, the Task and the Feature when the text is none of them:
-    fgraph start and complete, which read it, take a Feature too, read before it.
+    Raises ItemIdError naming every kind given, the Task and the Feature when the text is none of
+    them: fgraph start and complete, which read it, take a Feature too, read before it. The kinds
+    are the four every command reads; fgraph complete reads HELD_KINDS, a Risk too.
     """
     parsers: list[Callable[[str], ItemId]] = [
-        *(partial(parse_work_item_id, kind) for kind in KINDS),
+        *(partial(parse_work_item_id, kind) for kind in kinds),
         parse_task_id,
     ]
     for parse in parsers:
@@ -67,7 +69,7 @@ def parse_item_id(text: str) -> ItemId:
             return parse(text)
         except WorkItemIdError, TaskIdError:
             continue
-    nouns = ", ".join(kind.noun for kind in KINDS)
+    nouns = ", ".join(kind.noun for kind in kinds)
     raise ItemIdError(f"{text!r} is no {nouns}, Task or Feature id")
 
 

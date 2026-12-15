@@ -89,10 +89,6 @@ def test_a_risk_the_record_holds_none_of_is_refused(argv: Sequence[str], held: P
     ("argv", "said"),
     [
         (
-            ("verify", "R-0001", "--yes", "seen"),
-            "'R-0001' is no work item id: fgraph verify takes a completed Story, Bug or Upkeep",
-        ),
-        (
             ("reorder", "R-0001", "--before", "S-0001"),
             "'R-0001' is no Story, Upkeep, Bug, Spike or Feature id",
         ),
@@ -101,7 +97,7 @@ def test_a_risk_the_record_holds_none_of_is_refused(argv: Sequence[str], held: P
             "'R-0001' is no Story, Upkeep, Bug, Spike or Feature id",
         ),
     ],
-    ids=["verify", "reorder", "reorder-before"],
+    ids=["reorder", "reorder-before"],
 )
 def test_a_command_that_never_takes_a_risk_keeps_its_refusal(
     argv: Sequence[str], said: str, held: Path

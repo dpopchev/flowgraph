@@ -134,7 +134,6 @@ def test_a_later_line_supersedes_the_standing_decision_of_an_accepted_risk(
     )
 
 
-@pytest.mark.xfail(strict=True, reason="S-0319: fgraph complete takes a Risk")
 def test_show_lists_the_answer_and_the_decision_of_the_completed_risk(tmp_path: Path) -> None:
     runs(tmp_path, TERM, RISK, close("accepted"))
     lines = fgraph(("show", "R-0001"), tmp_path).out.splitlines()
@@ -144,7 +143,6 @@ def test_show_lists_the_answer_and_the_decision_of_the_completed_risk(tmp_path: 
     ]
 
 
-@pytest.mark.xfail(strict=True, reason="S-0319: fgraph complete takes a Risk")
 def test_a_risk_with_no_task_goes_from_backlog_to_completed_with_no_started_time(
     tmp_path: Path,
 ) -> None:
@@ -164,7 +162,6 @@ def test_mitigated_is_taken_once_an_item_the_risk_depends_on_is_completed(
     assert "  R-0001  mitigated  The disk may fill\n" in fgraph(("status",), tmp_path).out
 
 
-@pytest.mark.xfail(strict=True, reason="S-0319: fgraph complete takes a Risk")
 def test_mitigated_is_taken_where_one_of_several_items_it_depends_on_is_completed(
     tmp_path: Path,
 ) -> None:
@@ -190,7 +187,6 @@ def test_mitigated_is_taken_where_one_of_several_items_it_depends_on_is_complete
     ],
     ids=["depends-on-none", "depends-on-an-item-in-backlog"],
 )
-@pytest.mark.xfail(strict=True, reason="S-0319: fgraph complete takes a Risk")
 def test_mitigated_is_refused_naming_the_mitigation_missing_and_the_risk_stays_open(
     steps: tuple[tuple[str, ...], ...], said: str, tmp_path: Path
 ) -> None:
@@ -202,7 +198,6 @@ def test_mitigated_is_refused_naming_the_mitigation_missing_and_the_risk_stays_o
     )
 
 
-@pytest.mark.xfail(strict=True, reason="S-0319: fgraph complete takes a Risk")
 def test_mitigated_is_refused_where_the_only_item_it_depends_on_is_removed(
     tmp_path: Path,
 ) -> None:
@@ -241,7 +236,6 @@ def test_mitigated_is_refused_where_the_only_item_it_depends_on_is_removed(
     ],
     ids=["no-decision", "no-answer", "another-word", "no-decision-with-answer", "a-commit"],
 )
-@pytest.mark.xfail(strict=True, reason="S-0319: fgraph complete takes a Risk")
 def test_a_complete_with_no_answer_no_decision_or_another_word_is_refused_and_the_risk_stays_open(
     argv: tuple[str, ...], said: str, tmp_path: Path
 ) -> None:
@@ -253,7 +247,6 @@ def test_a_complete_with_no_answer_no_decision_or_another_word_is_refused_and_th
     )
 
 
-@pytest.mark.xfail(strict=True, reason="S-0319: fgraph complete takes a Risk")
 def test_occurred_is_not_taken_yet_it_warns_writes_nothing_and_exits_with_two(
     tmp_path: Path,
 ) -> None:
@@ -271,7 +264,6 @@ def test_occurred_is_not_taken_yet_it_warns_writes_nothing_and_exits_with_two(
     )
 
 
-@pytest.mark.xfail(strict=True, reason="S-0319: fgraph complete takes a Risk")
 def test_a_risk_that_holds_a_task_is_refused_at_complete(tmp_path: Path) -> None:
     runs(tmp_path, TERM, RISK)
     path = tmp_path / ".fgraph" / "items" / "R-0001.toml"
@@ -288,7 +280,6 @@ def test_a_risk_that_holds_a_task_is_refused_at_complete(tmp_path: Path) -> None
     )
 
 
-@pytest.mark.xfail(strict=True, reason="S-0319: fgraph complete takes a Risk")
 def test_verify_of_a_completed_risk_is_refused_as_that_of_a_spike(tmp_path: Path) -> None:
     runs(tmp_path, TERM, RISK, close("accepted"))
     assert refused(("verify", "R-0001", "--yes", "seen"), tmp_path) == (

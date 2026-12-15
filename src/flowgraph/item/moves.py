@@ -24,9 +24,11 @@ from flowgraph.criterion import (
 from flowgraph.item.commands import MESSAGE, ToBranch, Written
 from flowgraph.item.happened import WorkItemCompleted
 from flowgraph.item.id import parse_item_id
-from flowgraph.knowledge import DECISION, STANDING, KnowledgeLine, make_knowledge_line
+from flowgraph.item.risk_complete import check_mitigated, decision_mark, risk_evidence
+from flowgraph.knowledge import DECISION, KnowledgeLine, Mark, make_knowledge_line
 from flowgraph.record import DEVELOPMENT_ENABLED, Config, Now
-from flowgraph.store.store import KINDS, Store
+from flowgraph.risk import RISK
+from flowgraph.store.store import HELD_KINDS, KINDS, Store
 from flowgraph.task import TaskId, task_id_text
 from flowgraph.work_item import WorkItemId, parse_work_item_id, work_item_id_text
 from flowgraph.work_item.agent import NO_AGENT, AgentError, make_agent
@@ -178,8 +180,8 @@ def _completed(named: str, evidence: Evidence) -> Written:
     return Written(f"completed {named}{at}\n", MESSAGE.format(f"complete {named}"))
 
 
-def _decision_line(decision: Decision, when: datetime) -> KnowledgeLine:
-    """The standing line of the decision of a Spike, its answer in its text, noted at when.
+def _decision_line(decision: Decision, when: datetime, mark: Mark) -> KnowledgeLine:
+    """The decision line of a Spike or a Risk with that mark, its answer in its text, at when.
 
     Raises EmptyPartError naming the decision when it is blank.
     """
@@ -187,7 +189,7 @@ def _decision_line(decision: Decision, when: datetime) -> KnowledgeLine:
     text = (
         spoken if isinstance(decision.answer, NoReply) else f"{spoken} (answer {decision.answer})"
     )
-    return make_knowledge_line(DECISION, text, when, decision.about, decision.governs, STANDING)
+    return make_knowledge_line(DECISION, text, when, decision.about, decision.governs, mark)
 
 
 def complete_item(
@@ -201,21 +203,28 @@ def complete_item(
     """Complete the work item or the Task of that id, in the commit given; what the write says.
 
     With the development on a commit is needed; with it off none is, and one given is kept. A
-    Spike is completed with the decision that answers its hypothesis. A work item is saved
-    alone and the write says in `happened` that it is completed: the last work item of a
+    Risk with no Task is completed with no commit, and refuses one. A Spike is completed with the
+    decision that answers its hypothesis, a Risk with the decision and its answer. A work item is
+    saved alone and the write says in `happened` that it is completed: the last work item of a
     started Feature says so in happened, and reacted completes the Feature in the same write.
     Raises ItemIdError when the text is no id, CommitError when the sha is no commit,
-    CommitNeededError when the development needs one, DecisionError when a Spike has no
-    decision or no answer or another item is given a decision, or the refusal of the complete;
-    nothing is saved.
+    CommitNeededError when the development needs one, DecisionError when a Spike or a Risk has
+    no decision or no answer, a Risk is mitigated with no item it depends on completed, or
+    another item is given a decision, or the refusal of the complete; nothing is saved.
     """
-    match parse_item_id(item):
+    match parse_item_id(item, HELD_KINDS):
         case WorkItemId() as item_id:
             text = work_item_id_text(item_id)
-            evidence = _evidence_given(text, sha, config)
+            if item_id.kind == RISK:
+                evidence = risk_evidence(text, sha)
+            else:
+                evidence = _evidence_given(text, sha, config)
             held = store.load_work_item(item_id)
+            check_mitigated(held, decision, store)
             when = now()
-            line = None if decision is None else _decision_line(decision, when)
+            line = None
+            if decision is not None:
+                line = _decision_line(decision, when, decision_mark(held, decision))
             done = work_item.completed_work_item(held, when, evidence, decision, line=line)
             store.save_work_item(done)
             written = _completed(text, evidence)
@@ -224,7 +233,7 @@ def complete_item(
             named = task_id_text(task_id)
             if decision is not None:
                 raise DecisionError(
-                    f"{named} takes no decision: only a Spike is completed with one"
+                    f"{named} takes no decision: only a Spike or a Risk is completed with one"
                 )
             evidence = _evidence_given(named, sha, config)
             holder = work_item.complete_task(

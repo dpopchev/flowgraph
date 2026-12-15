@@ -158,7 +158,6 @@ def test_a_command_that_only_reads_given_the_risk_warns_alone(
         ("start", "R-0001"),
         ("block", "R-0001", "--reason", "r", "--waiting-on", "w"),
         ("unblock", "R-0001"),
-        ("complete", "R-0001", "--answer", "accepted", "--decision", "kept"),
         ("land", "R-0001", "--message", "m"),
         ("hand", "R-0001", "--agent", "haiku"),
         ("add", "task", "Write it", "--parent", "R-0001", "--output", "x", "--check", "false"),

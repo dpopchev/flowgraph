@@ -28,13 +28,14 @@ invariants = [
 
 [[tasks]]
 id = "T-1862"
-state = "backlog"
+state = "started"
 title = "Write the criterion test of fgraph add risk"
 description = "Changes tests/functional/test_add_risk.py alone, run end to end through run on a record in a temporary directory. It covers: the add and the show of a Risk, as text and as JSON; the two refusals of a missing option, with no item written; each relation taken, and refused in the words a Story's is; the warning of status, context, graph and shortfall after their whole output, exit 0; the warning alone and exit 0 of about and brief given the Risk; exit 2, nothing on standard output and the record unchanged for amend, start, block, unblock, complete, land, remove, note and hand given the Risk, for an add that names it (--parent of a Task, --depends-on, --filed-during) and for goal, verify, reorder and commit; a start with no id that starts no Risk. Run the file once with --runxfail before the commit and see each test fail.\nRead only: tests/functional/command.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_add_risk.py && grep -q xfail tests/functional/test_add_risk.py"
 guard = true
 expected_output = "tests/functional/test_add_risk.py, a new file, holds the five invariants of S-0317 as tests, each marked pytest.mark.xfail(strict=True) with a reason naming S-0317."
 created = 2026-12-15 13:38:16+00:00
+started = 2026-12-15 13:39:29+00:00
 
 [[tasks]]
 id = "T-1863"

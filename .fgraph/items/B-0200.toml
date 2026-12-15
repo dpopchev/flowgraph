@@ -24,3 +24,12 @@ description = "Changes src/flowgraph/record/layers.py (an Enum of the two words 
 check = "uv run pytest -q tests/record/config/test_config_install_at.py tests/across/test_show_config.py tests/functional/test_config_command.py tests/mcp/record/test_record_tools.py"
 expected_output = "src/flowgraph/record/layers.py holds the two words of the key, landing-and-release and release; fgraph config show lists it, and fgraph config set takes the two and refuses any other value naming them, as tests/record/config/test_config_install_at.py, a new file, pins."
 created = 2026-12-15 14:41:24+00:00
+
+[[tasks]]
+id = "T-1875"
+state = "backlog"
+title = "End the landing with no install under delivery.install_at release"
+description = "Changes src/flowgraph/command/land_install.py and tests/development/land/test_land_install.py. The install of a release is unchanged.\nRead only: src/flowgraph/development/install.py, src/flowgraph/development/release_install.py.\nOut of bounds: the help of fgraph land."
+check = "uv run pytest -q tests/development/land/test_land_install.py -k install_at"
+expected_output = "src/flowgraph/command/land_install.py: under release the end of a landing runs no install, prints no installed line and keeps no progress line, as three tests of tests/development/land/test_land_install.py named install_at pin."
+created = 2026-12-15 14:41:26+00:00

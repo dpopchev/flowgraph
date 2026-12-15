@@ -1,5 +1,5 @@
 id = "B-0201"
-state = "started"
+state = "completed"
 title = "Cut the completions of a Risk that start a work item of its Feature from every one to none"
 description = "Found by drafter sonnet-s0320 on main at f152afc8a on 2026-12-15. A Risk is no work item of its Feature, so its close frees no place for the next one. Not in a release yet: 0.60.0 refuses the close of a Risk. The landing of a Risk, which S-0320 adds, starts none either, by the same rule."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-15 19:35:53+00:00
 started = 2026-12-15 19:52:15+00:00
+completed = 2026-12-15 20:04:26+00:00
 agent = "haiku-b0201"
+commit = "d6be5ad5c"
 filed_during = "S-0320"
 amends = "S-0319"
 

@@ -55,13 +55,15 @@ commit = "9e06ef216185f82f005195e8cc3f4c003d7152e5"
 
 [[tasks]]
 id = "T-1885"
-state = "started"
+state = "completed"
 title = "List the open Risks in a block of fgraph status and fgraph context"
 description = "The open Risks stay out of the rows the Backlog, its counts and the next item to start are read from; a removed Risk joins the Removed list. The block is id and title, printed whole; --board prints it above its columns. watch lists no Risk and keeps its warning. Changes src/flowgraph/status/risks.py, src/flowgraph/status/text.py, src/flowgraph/status/board.py, src/flowgraph/status/view.py, src/flowgraph/parser/unread.py, tests/functional/test_risks_block.py, tests/functional/test_add_risk.py (the rows of status and context in the listings that warn go), tests/functional/test_risk_unread.py (the line of two Risks is read from graph), docs/reference.md (the section on the Risk, the finding S-0326#2 mended with it) and docs/domain-model.md. The last Task: its commit runs the gate make check. File of an earlier Task, changed here only where the gate fails in it: src/flowgraph/status/document.py.\nRead only: src/flowgraph/status/headed.py, src/flowgraph/context/model.py.\nOut of bounds: src/flowgraph/mcp/ and src/flowgraph/store/store.py."
 check = "uv run pytest -q tests/functional/test_risks_block.py tests/functional/test_add_risk.py tests/functional/test_risk_unread.py && ! grep -q xfail tests/functional/test_risks_block.py && ! grep -q 'remove.*note --progress' docs/reference.md"
 expected_output = "src/flowgraph/status/text.py writes the block Risks above the Backlog, src/flowgraph/parser/unread.py warns no more for status and context, tests/functional/test_risks_block.py holds no xfail mark and passes, and docs/reference.md names remove no more among the commands that refuse a Risk."
 created = 2026-12-15 16:37:48+00:00
 started = 2026-12-15 16:40:49+00:00
+completed = 2026-12-15 16:47:24+00:00
+commit = "fb349d8b89c0d4369a64be10aa60acd952d359ef"
 
 [[knowledge]]
 kind = "finding"

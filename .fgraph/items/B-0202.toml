@@ -15,6 +15,11 @@ commit = "bea5444b7"
 filed_during = "S-0321"
 amends = "S-0319"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0202 on 2026-12-15 with the code of main, which holds the landing bea5444b7, its steps as written in a throwaway repository, 1 run. complete of the removed R-0001 exited 2 and printed \"fgraph: error: R-0001 is removed already\" with accepted and with mitigated alike; no advice to amend it."
+on = 2026-12-15 21:17:04+00:00
+
 [criterion]
 observed = "fgraph complete R-0001 --answer mitigated of a removed Risk exits 2 and prints: fgraph: error: R-0001 is completed as mitigated once an item it depends on is completed: it depends on none, amend it with --depends-on ID. The advice cannot be followed: the Risk is removed."
 expected = "It exits 2 and prints: fgraph: error: R-0001 is removed already, as it does with the answer accepted."

@@ -54,3 +54,13 @@ kind = "finding"
 text = "Measured on 2026-11-30, while the Tasks of U-0031 were planned: /tmp reached 97% of its inodes (1,013,667 of 1,048,576) within one session; most were under /tmp/claude-1000, where the private TMPDIR each agent run is given for the suite keeps its own pytest-of-dimitar that nothing clears. One full run of the suite is about 110,000 inodes; the two runs of the lane of S-0190 held 223,000 until the coordinator removed them. The Tasks of U-0031 clear the directory pytest keeps by default; whether the private TMPDIR of an agent run is covered too is open."
 noted = 2026-11-30 09:52:56+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0031#1 and U-0031#2 are answered by U-0031 as landed, completed and verified yes, with no part of its draft reports left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:50:19+00:00
+side = "process"
+supersedes = [
+    "U-0031#1",
+    "U-0031#2",
+]

@@ -17,10 +17,11 @@ hypothesis = "if one reader classes each live standing line of this record as of
 
 [[tasks]]
 id = "T-1827"
-state = "backlog"
+state = "started"
 title = "Write the proposed side of each live standing line"
 description = "The lane lists the live standing lines with the read of the knowledge of the record, has each line classed twice, the second time blind by a reader that does not see the first answers, and writes the note. It places no line and changes no file of the repository."
 check = "fgraph show Q-0023 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
 guard = true
 expected_output = "A progress note on Q-0023 that opens with its proposed answer, yes or no, then gives the count of live standing lines read, the count each reader put on the project and on the process, the count given the same side by both, each ref with its proposed side, and the refs the readers differ on or mark hard, each with one line saying why."
 created = 2026-12-15 08:09:35+00:00
+started = 2026-12-15 08:42:40+00:00

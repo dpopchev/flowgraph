@@ -9,7 +9,6 @@ from tests.functional.command import Outcome, fgraph, files_of, runs
 
 pytestmark = pytest.mark.functional
 
-ADD = pytest.mark.xfail(strict=True, reason="S-0326: fgraph add risk takes no --depends-on yet")
 NOTE = pytest.mark.xfail(strict=True, reason="S-0326: fgraph note does not take a Risk yet")
 REMOVE = pytest.mark.xfail(strict=True, reason="S-0326: fgraph remove does not take a Risk yet")
 
@@ -112,7 +111,6 @@ def test_amend_depends_on_names_the_story_a_risk_waits_for_and_none_frees_it(hel
     )
 
 
-@ADD
 def test_add_risk_depends_on_names_the_story_it_waits_for_and_show_prints_it(held: Path) -> None:
     added = fgraph((*RISK, "--impact", "i", "--about", "lane", "--depends-on", "S-0001"), held)
     shown = fgraph(("show", "R-0002"), held)
@@ -132,7 +130,6 @@ def test_a_risk_depends_on_no_risk_no_feature_and_no_item_the_record_lacks(
     assert (amended.status, added.status, files_of(held / ".fgraph")) == (2, 2, before)
 
 
-@ADD
 def test_add_risk_about_no_term_warns_as_the_other_kinds_do(tmp_path: Path) -> None:
     added = fgraph((*RISK, "--impact", "i"), tmp_path)
     assert added == Outcome(

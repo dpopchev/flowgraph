@@ -44,7 +44,8 @@ def named(argv: Sequence[str]) -> str:
 
 
 def test_a_risk_is_added_under_the_first_id_of_its_kind(tmp_path: Path) -> None:
-    assert fgraph(RISK, tmp_path) == Outcome(0, "added R-0001\n", "")
+    tag = "fgraph: warning: R-0001 is about no term: tag it with fgraph amend R-0001 --about TERM\n"
+    assert fgraph(RISK, tmp_path) == Outcome(0, "added R-0001\n", tag)
 
 
 def test_a_risk_is_shown_with_its_trigger_and_its_impact(tmp_path: Path) -> None:

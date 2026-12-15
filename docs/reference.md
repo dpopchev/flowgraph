@@ -166,7 +166,7 @@ the amend beside `--side`; `S-0001 has no side: only a term is put on a side by 
 an item; and `widget is not put on a side here: the branch wi/S-0001-the-title writes S-0001
 alone` on the branch of a work item.
 
-An add of a Story, an Upkeep, a Bug, a Spike or a Feature given no `--about` still
+An add of a Story, an Upkeep, a Bug, a Spike, a Risk or a Feature given no `--about` still
 exits 0 and prints its `added ID` line alone on stdout. On stderr it writes one line,
 `fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM`, naming
 the item and the amend that tags it (S-0215); `fgraph shortfall` lists every item about no term. `fgraph add task` is never warned about `--about`, as it takes
@@ -4128,7 +4128,9 @@ fgraph show R-0001
 
 `--trigger` and `--impact` are required: a missing one exits 2, named, and nothing is added. It
 takes `--parent`, `--about`, `--filed-during`, `--complexity` and `--description` as a Story
-does, and no `--realizes`, `--depends-on`, `--amends` or `--external-name`. `fgraph show
+does, and no `--realizes`, `--amends` or `--external-name`. `--depends-on` names a Story, an
+Upkeep, a Bug or a Spike it waits for, which `fgraph show` prints with its bucket, as `depends on
+S-0001 (backlog)`; a Risk, a Feature or an id the record lacks exits 2 and adds nothing. `fgraph show
 --format json` holds `trigger`, `impact` and `response` in its `criterion`, `null` for a part not
 stated, and `kind` is `risk`.
 

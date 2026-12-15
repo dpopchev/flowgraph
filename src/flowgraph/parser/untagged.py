@@ -6,12 +6,16 @@ LINE = "fgraph: warning: {} is about no term: tag it with fgraph amend {} --abou
 
 
 class WorkKind(StrEnum):
-    """The five kinds of an add that take a term: a Story, an Upkeep, a Bug, a Spike, a Feature."""
+    """The kinds of an add that take a term: a Story, an Upkeep, a Bug, a Spike, a Risk, a Feature.
+
+    A Risk is warned of since fgraph amend takes it (S-0326).
+    """
 
     STORY = "story"
     UPKEEP = "upkeep"
     BUG = "bug"
     SPIKE = "spike"
+    RISK = "risk"
     FEATURE = "feature"
 
 

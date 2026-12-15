@@ -28,7 +28,7 @@ invariants = [
 
 [[tasks]]
 id = "T-1816"
-state = "started"
+state = "completed"
 title = "Write the criterion test of S-0313"
 description = "Changes tests/functional/test_place_side.py alone, a new file, run in process through tests/functional/command.py, its lines written with fgraph note, in the style of tests/functional/test_knowledge_side.py. The two tests of a refusal's words read the error fgraph prints; the test of another word reads the last line argparse writes, as tests/functional/test_knowledge_side.py does. The two unmarked tests hold today only because argparse refuses the unknown command with exit 2; they stay as guards and the tests of the words carry the red. Run it once with --runxfail before the commit and see the eleven marked tests fail and the two pass, as drafter sonnet-s0313 saw on main at 96f828acb.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_place_side.py"
@@ -36,6 +36,8 @@ guard = true
 expected_output = "tests/functional/test_place_side.py, run in process, one assert per test, on a record with a started Story, a Feature and a removed Story holding lines with no side, a line noted with a side, and a line a later one supersedes. Eleven tests marked pytest.mark.xfail(strict=True), each failing today because fgraph place does not exist: fgraph knowledge --side process lists a line placed on the process and --side project does not; place changes the side of the line and nothing else of any line; fgraph show of the ref holds the side with the same ref, kind, mark and text; the ref is taken in any spelling of its id; a line of a Feature, a superseded line and a line of a removed item are each placed; a line that holds a side is refused naming its ref and its word; a second place of one ref is refused and the first side stays; a ref the record lacks is refused naming fgraph knowledge; another word than a side is refused with the choices named. Two tests unmarked, holding today: a line that holds a side, and a ref the record lacks, are each refused with exit 2 and nothing written."
 created = 2026-12-15 06:56:49+00:00
 started = 2026-12-15 06:57:59+00:00
+completed = 2026-12-15 06:59:51+00:00
+commit = "697353e7c73390fb2e7b1338fa3aafaf70e1df34"
 
 [[tasks]]
 id = "T-1817"

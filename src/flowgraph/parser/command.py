@@ -52,6 +52,7 @@ from flowgraph.parser.stated import (
     decision_given,
     deviation_given,
 )
+from flowgraph.parser.unread import risk_said
 from flowgraph.parser.views import view_said
 from flowgraph.record import Config, Now
 from flowgraph.status import status_output, tops_asked, tops_of
@@ -175,8 +176,9 @@ def command_said(
 
     The directory fgraph runs in, cwd, is where the path of fgraph about a file is taken from.
 
-    The checks of the command run first, in check_command, before its write is made. A start
-    given no id takes the first line of the Backlog that can start, read before those checks.
+    A command given a Risk it does not read yet is answered first, by risk_said. The checks of
+    the command run next, in check_command, before its write is made. A start given no id takes
+    the first line of the Backlog that can start, read before those checks.
 
     A write is committed once it is made. The lines of status are cut to the width, when there
     is one. The configuration says whether a start branches, how many work items are started at
@@ -189,6 +191,9 @@ def command_said(
     the tracker fails midway, the names got before are committed, then its failure is raised,
     so the restore of a refusal does not take them back. Raises the refusal.
     """
+    unread = risk_said(args, store)
+    if unread is not None:
+        return unread
     args = start_named(args, partial(top_to_start, store, start_limit(config.development)))
     check_command(args, store, record, open_git, config, cwd, run_check, run_red, run_gate)
     before = before_move(args.command, store, config.tracker, record)

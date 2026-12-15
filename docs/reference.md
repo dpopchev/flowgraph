@@ -4120,6 +4120,24 @@ does, and no `--realizes`, `--depends-on`, `--amends` or `--external-name`. `fgr
 --format json` holds `trigger`, `impact` and `response` in its `criterion`, `null` for a part not
 stated, and `kind` is `risk`.
 
+The rest of fgraph does not read a Risk yet (S-0317), and each command says so on stderr:
+
+- A command that lists the record and leaves the Risk out prints its output whole, then
+  `[WARN] not implemented yet: fgraph status of a Risk: R-0001 is left out`, exit 0: `status`,
+  `context`, `watch`, `graph`, `shortfall` and `tracker`; `show`, `about` and `goal` of the Feature
+  it is under; `show` and `about` of the work item it was filed during; and `about --through` of a
+  term it is about. `show` and `about` of that term list it.
+- A command that only reads, given the Risk, `about` or `brief`, prints `[WARN] not implemented
+  yet: fgraph brief of a Risk: nothing is done with R-0001` alone, exit 0.
+- A command that would change the Risk, `amend`, `start`, `block`, `unblock`, `complete`, `land`,
+  `remove`, `note` or `hand`, or write an item that names it, `add task --parent`, `--depends-on`,
+  `--filed-during`, `--amends` or `--superseded-by`, writes nothing and exits 2:
+  `fgraph: error: fgraph start does not take a Risk yet: nothing is done with R-0001`. So does the
+  `remove` of the Feature it is under, which removes what is under it: `fgraph remove does not take
+  a Risk yet: F-0001 is kept, R-0001 is under it`.
+- `goal`, `verify`, `reorder` and `commit` take no Risk: they refuse its id with exit 2, as any
+  text that is no id they take. A `start` with no id never starts one.
+
 A Feature groups work items toward one bigger outcome. It states one or more
 criteria, what the user experiences, and holds no Task. A work item is added
 under it with `--parent`; without one it stands alone:

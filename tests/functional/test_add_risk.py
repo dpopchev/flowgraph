@@ -13,7 +13,6 @@ from tests.functional.command import Outcome, fgraph, files_of, runs
 
 pytestmark = pytest.mark.functional
 
-WAITING = pytest.mark.xfail(strict=True, reason="S-0317")
 TITLE = "The push of main is refused"
 TRIGGER = ("--trigger", "fgraph land exits non-zero")
 IMPACT = ("--impact", "main and the record disagree")
@@ -123,7 +122,6 @@ def test_a_relation_is_refused_as_that_of_a_story(
     )
 
 
-@WAITING
 @pytest.mark.parametrize("command", ["status", "context", "graph", "shortfall"])
 def test_a_listing_prints_what_it_printed_before_the_risk_then_warns(
     command: str, tmp_path: Path
@@ -133,7 +131,6 @@ def test_a_listing_prints_what_it_printed_before_the_risk_then_warns(
     assert listed == Outcome(0, before.out, before.err + LEFT_OUT.format(command))
 
 
-@WAITING
 def test_the_json_of_a_listing_stays_a_document(held: Path) -> None:
     listed = fgraph(("status", "--format", "json"), held)
     backlog = json.loads(listed.out)["buckets"][0]
@@ -141,7 +138,6 @@ def test_the_json_of_a_listing_stays_a_document(held: Path) -> None:
     assert ("R-0001" in rows, listed.err) == (False, LEFT_OUT.format("status"))
 
 
-@WAITING
 @pytest.mark.parametrize(
     "argv",
     [("about", "R-0001"), ("brief", "R-0001"), ("brief", "R-0001", "--format", "json")],
@@ -153,7 +149,6 @@ def test_a_command_that_only_reads_given_the_risk_warns_alone(
     assert fgraph(argv, held) == Outcome(0, "", NOTHING.format(argv[0]))
 
 
-@WAITING
 @pytest.mark.parametrize(
     "argv",
     [

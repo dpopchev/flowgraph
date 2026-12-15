@@ -16,3 +16,11 @@ observed = "fgraph complete R-0001 --answer mitigated of a removed Risk exits 2 
 expected = "It exits 2 and prints: fgraph: error: R-0001 is removed already, as it does with the answer accepted."
 steps = "With the identity of git given by the environment, in an empty throwaway directory: git init -q -b main . ; git commit -q --allow-empty -m init ; fgraph init ; fgraph add risk \"The cache goes stale\" --trigger \"a stale read\" --impact \"wrong output\" ; fgraph remove R-0001 --reason \"not needed\" ; fgraph complete R-0001 --answer accepted --decision d ; fgraph complete R-0001 --answer mitigated --decision d"
 seen_on = "9d969583b"
+
+[[knowledge]]
+kind = "finding"
+text = "The Task of B-0202 is the draft of haiku-b0202 of 2026-12-15 on main at 7b7e3ede9 (make check exit 0, 10406 passed), agreed by the coordinator. The steps ran and printed the observed. One cause, the answer of a Risk read before its state, gives two more wrong lines that the same cure mends: complete --answer occurred of a blocked Risk asks for a Bug, and land --answer accepted of a removed one asks for mitigated. Added to the draft: the landing of a blocked Risk, which it predicted and did not run. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 21:02:04+00:00
+about = [
+    "risk",
+]

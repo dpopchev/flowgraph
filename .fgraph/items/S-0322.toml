@@ -50,6 +50,15 @@ check = "uv run pytest -q tests/functional/test_feature_risks.py && ! grep -q xf
 expected_output = "src/flowgraph/status/show_document.py writes the key risks of a Feature, an empty list for none; tests/functional/test_feature_risks.py holds no xfail and passes."
 created = 2026-12-15 21:15:04+00:00
 
+[[tasks]]
+id = "T-1910"
+state = "backlog"
+title = "Document the Risks under a Feature in the reference and the domain model"
+description = "Changes docs/reference.md (the list of the commands that leave a Risk out, the paragraph on the block of status, a new paragraph on a Risk under a Feature with an example of show) and docs/domain-model.md (the keys of show of a Feature as JSON). The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: src/flowgraph/status/show.py, src/flowgraph/status/risks.py, src/flowgraph/status/show_document.py, src/flowgraph/across/feature_item.py, src/flowgraph/parser/unread.py, tests/functional/test_feature_risks.py, tests/functional/test_risk_unread.py, tests/functional/test_risks_block.py, tests/status/test_show_document.py, tests/functional/test_show_json.py.\nRead only: docs/agents.md.\nOut of bounds: src/flowgraph/mcp/."
+check = "grep -qF 'is no work item of it (S-0322)' docs/reference.md && ! grep -qF 'still warns of it' docs/reference.md && grep -qF 'holds `risks`' docs/domain-model.md && uv run pytest -q tests/functional/test_feature_risks.py"
+expected_output = "docs/reference.md and docs/domain-model.md say how fgraph show of a Feature lists its Risks, in which counts they are, and that the Feature completes without them."
+created = 2026-12-15 21:15:23+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of S-0322 are the draft of sonnet-s0322 of 2026-12-15 on main at d0e3f45db (make check exit 0, 10415 passed), agreed by the coordinator with two changes. (1) The block lists every Risk under the Feature that is neither completed nor removed, each line with its bucket as a line of Work items has: the draft listed those in Backlog alone, so a started or blocked Risk was on no line of show and no warning said so. (2) The JSON always holds the key risks, an empty list for none, as work_items does: the draft left the key out. Invariants 2 and 3 hold on main already and are pinned by tests that pass on their first run. Kept as it is: fgraph add risk --realizes is refused as an argument not known, with no word of why, while fgraph amend says a Risk realizes no criterion. Noted by the coordinator on 2026-12-15."

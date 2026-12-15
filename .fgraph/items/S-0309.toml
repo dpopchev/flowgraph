@@ -22,6 +22,11 @@ depends_on = [
     "S-0312",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at 0089f630f by runner sonnet-s0309 on 2026-12-15, in a throwaway repository whose Story holds a line noted --side project, one --side process and one with no side, one run of each. (1) fgraph knowledge --side project: exit 0, \"2026-12-15 UTC  finding  S-0001#1  project line  (side project)\" alone. (2) fgraph knowledge --side process: exit 0, \"2026-12-15 UTC  finding  S-0001#2  process line  (side process)\" alone. (3) fgraph knowledge --side nothing: exit 2, \"fgraph knowledge: error: argument --side: invalid choice: 'nothing' (choose from 'project', 'process')\". Also: fgraph knowledge with no --side lists all three lines, exit 0, the plain line with no side words, so the plain line is in neither list of one side; --side project --format json holds the one line S-0001#1 with \"side\": \"project\"."
+on = 2026-12-15 06:21:14+00:00
+
 [criterion]
 given = "a record holding a knowledge line of the project and one of the process"
 when = "the developer runs fgraph knowledge --side project"

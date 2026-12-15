@@ -45,6 +45,15 @@ text = "First-draft Tasks U-0068, drafted on 2026-12-04 by read-only subagent so
 noted = 2026-12-04 17:41:24+00:00
 mark = "open"
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0068#1 is answered by U-0068 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:48:44+00:00
+side = "process"
+supersedes = [
+    "U-0068#1",
+]
+
 [[progress]]
 text = "red: exit 1; 29 tests collected before the move in the three files"
 noted = 2026-12-06 09:56:58+00:00

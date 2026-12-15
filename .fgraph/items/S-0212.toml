@@ -71,6 +71,7 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (agree, open point 1): fgraph knowledge --unreached leaves out a live standing line whose item is still in the Backlog or in progress -- a decision about a pending item is reached through its item (fgraph show, the brief) and ends when the item lands. A line counts as unreached once its item is completed or removed and it still governs no file and is about no term: then it is attached, by noting it again, or superseded. So the list can be held at zero. The Then of the Story and its Tasks T-1125 to T-1127 are redrafted so."
 noted = 2026-12-04 20:01:32+00:00
 mark = "standing"
+side = "project"
 
 [[knowledge]]
 kind = "finding"

@@ -22,3 +22,12 @@ invariants = [
     "a call the command refuses is answered as an error with the text of the refusal",
     "the tools array stays within the ceiling tests/mcp/tools/test_listed_size.py holds",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks of S-0323 are the draft of sonnet-s0323 of 2026-12-15 on main at 403585fc7 (make check exit 0, 10457 passed), agreed by the coordinator with one change: the tool complete refuses the answer accepted of a Risk alone, by its id, since a Spike may name an option accepted. Measured: add_risk is 851 characters of the tools array and the Risk in the text of complete 38; 913 are freed from descriptions that repeat the name of their argument or what the refusal says, the id of eleven tools among them, said once in the instructions of the server; the array ends at 19861 under the ceiling of 19885, which is not raised. The refusal of accepted follows the request of the Feature, that this answer is never an agent's (F-0055#4), and the way of config_set and land (B-0150#3); the command line stays open to whoever has a shell. Not taken: the tools taking it as any answer, which leaves the rule to each session; a mark the command reads, code outside the server for the same refusal; a flag (F-0055#1). The developer is told and may turn it back: one Task holds it. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 21:54:01+00:00
+about = [
+    "risk",
+    "mcp-server",
+]

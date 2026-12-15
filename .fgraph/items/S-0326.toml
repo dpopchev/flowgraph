@@ -100,3 +100,13 @@ side = "project"
 about = [
     "risk",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "docs/reference.md still names remove in its list of the commands that refuse a Risk, though fgraph remove takes one since the landing of S-0326 at 8cee3817e and a later paragraph of the same section says so. Seen by the coordinator in the diff of the branch on 2026-12-15, before the landing; to be mended in the Tasks of S-0318, which change that section next. Not taken: one more Task on S-0326 for one word."
+noted = 2026-12-15 16:18:45+00:00
+mark = "open"
+side = "project"
+about = [
+    "risk",
+]

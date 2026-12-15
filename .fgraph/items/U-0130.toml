@@ -1,5 +1,5 @@
 id = "U-0130"
-state = "backlog"
+state = "started"
 title = "Keep the tool land of fgraph mcp answering a failing gate with the gate's last lines, pinned by a test"
 description = "Filed from the hand-back of lane haiku-s0314 of 2026-12-15: S-0314 landed at 9febcdc14 with docs/reference.md and docs/domain-model.md saying the tool land answers a failing gate as the tool commit does, and no test drives the tool land; the claim rests on the landing reading the same gate binding of src/flowgraph/entry.py. If the run shows the tool land does not answer so, this is a Bug and is filed as one. Two smells of the same hand-back go to its draft, each a Task or left with its reason: the module docstring of src/flowgraph/entry.py still says a call is given its own two streams; and ran_result of src/flowgraph/mcp/tools.py now puts what a command printed on stdout before the first content of an answer that succeeds too, wider than S-0314 asked, with no case seen where a succeeding command prints there. Its Tasks are drafted before its start."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-15 09:54:23+00:00
+started = 2026-12-15 11:53:32+00:00
+agent = "haiku-u0130"
 filed_during = "S-0314"
 amends = "S-0314"
 

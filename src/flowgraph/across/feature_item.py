@@ -55,6 +55,7 @@ from flowgraph.status import (
     show_text,
 )
 from flowgraph.status.done import done_text
+from flowgraph.status.risks import risks_under
 from flowgraph.status.show_document import (
     JSON,
     TEXT,
@@ -114,6 +115,8 @@ def add_feature_item(
 def show_feature_item(feature: str, store: Store, format_: str = TEXT, zone: tzinfo = UTC) -> str:
     """The text of the Feature of that id: its criteria, then its work items with their buckets.
 
+    The Risks under it, neither completed nor removed, follow in a block of their own.
+
     Its bucket is that of its own state over the states of those work items, as a list shows
     it. They are listed by kind and number, those in Backlog among them in the order the queue
     gives: the one they start in. The format is json for its JSON document, else its text, whose
@@ -128,9 +131,10 @@ def show_feature_item(feature: str, store: Store, format_: str = TEXT, zone: tzi
     held = rows_under(feature_id, store)
     rows = in_show_order(held, backlog_as_added(held), store.load_queue())
     bucket = feature_bucket(shown, [row.state for row in rows])
+    risks = risks_under(store, feature_id_text(feature_id))
     if format_ == JSON:
-        return feature_json(detail, rows, bucket)
-    return feature_text(detail, rows, bucket, zone)
+        return feature_json(detail, rows, bucket, risks)
+    return feature_text(detail, rows, bucket, zone, risks)
 
 
 def _shown_id(item: str) -> Placed:

@@ -152,8 +152,17 @@ def work_item_json(detail: WorkItemDetail, steps: Sequence[DoneStep] | None = No
     )
 
 
-def feature_json(detail: FeatureDetail, rows: Iterable[WorkItemRow], bucket: str) -> str:
-    """The Feature as a JSON document: every part its text lists, each under a stable key."""
+def feature_json(
+    detail: FeatureDetail,
+    rows: Iterable[WorkItemRow],
+    bucket: str,
+    risks: Sequence[WorkItemRow] = (),
+) -> str:
+    """The Feature as a JSON document: every part its text lists, each under a stable key.
+
+    The Risks under it, neither completed nor removed, are under `risks` as work_items lists its
+    work items, an empty list for none.
+    """
     listed = list(rows)
     return canonical_text(
         {
@@ -175,6 +184,9 @@ def feature_json(detail: FeatureDetail, rows: Iterable[WorkItemRow], bucket: str
             "kind": "feature",
             "knowledge": with_refs(detail.id, [_line(line) for line in detail.knowledge]),
             "reason": detail.reason or None,
+            "risks": [
+                {"bucket": _bucket(row.state), "id": row.id, "title": row.title} for row in risks
+            ],
             "title": detail.title,
             "waiting_on": detail.waiting_on or None,
             "work_items": [

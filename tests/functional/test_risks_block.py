@@ -202,7 +202,7 @@ def test_a_removed_risk_is_one_item_of_the_removed_cut_and_listed_after_a_story_
     ]
 
 
-def test_a_risk_under_a_feature_is_in_the_block_and_the_feature_still_warns_in_show(
+def test_a_risk_under_a_feature_is_in_the_block_and_show_of_the_feature_lists_it_apart(
     tmp_path: Path,
 ) -> None:
     runs_ticking(tmp_path, TERM, FEATURE, risk("Risk one may happen", "--parent", "F-0001"))
@@ -210,12 +210,12 @@ def test_a_risk_under_a_feature_is_in_the_block_and_the_feature_still_warns_in_s
     shown = fgraph(("show", "F-0001"), tmp_path)
     assert (
         listed.out.startswith("Risks (1)\n  R-0001  Risk one may happen\n"),
-        "R-0001" in shown.out,
+        shown.out.endswith("Work items (0)\nRisks (1)\n  R-0001  Risk one may happen  backlog\n"),
     ) == (
         True,
-        False,
+        True,
     )
-    assert shown.err == "[WARN] not implemented yet: fgraph show of a Risk: R-0001 is left out\n"
+    assert shown.err == ""
 
 
 def test_status_with_times_all_and_the_board_print_the_block(held: Path) -> None:

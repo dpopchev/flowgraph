@@ -32,8 +32,8 @@ LISTINGS = ("watch", "graph", "shortfall", "tracker")
 LINE_OF_RISK = re.compile(r"[Rr]-?\d+#\d+")
 
 # The commands that list what is under the Feature they are given, and those that list what was
-# filed during the work item they are given.
-UNDER = ("show", "about", "goal")
+# filed during the work item they are given; show of a Feature lists its Risks itself (S-0322).
+UNDER = ("about", "goal")
 DURING = ("show", "about")
 
 
@@ -89,13 +89,14 @@ def _left_out(args: argparse.Namespace, store: Store) -> list[WorkItemRow]:
             if row.state != COMPLETED
             and store.load_work_item(parse_work_item_id(RISK, row.id)).knowledge
         ]
-    if args.command not in UNDER:
+    if args.command not in (*UNDER, *DURING):
         return []
     named = _texts(args.id)
     if not getattr(args, "through", False):
+        under = named if args.command in UNDER else []
         during = named if args.command in DURING else []
         rows = store.find_work_item_rows(RISK)
-        return [row for row in rows if row.parent in named or row.filed_during in during]
+        return [row for row in rows if row.parent in under or row.filed_during in during]
     if len(named) > 1 or not is_term_name(named[0]):
         return []
     return [row for row in store.find_work_item_rows(RISK) if named[0] in row.about]

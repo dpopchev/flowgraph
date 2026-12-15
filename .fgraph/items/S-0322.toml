@@ -26,40 +26,52 @@ invariants = [
 
 [[tasks]]
 id = "T-1907"
-state = "backlog"
+state = "completed"
 title = "Write the criterion tests of the Risks under a Feature"
 description = "Changes tests/functional/test_feature_risks.py (new), on the fake git. Marked, since they fail on main: fgraph show of a Feature lists its Risks in Backlog, started and blocked in a block after its work items, each with its bucket; a completed and a removed Risk are on no line of the block; no warning is printed for any of them; the JSON holds them under risks, and an empty list for none. Passing on main: the text of show of a Feature with no Risk is as before; the counts of the Feature and its criteria met with a started and with a landed Risk; the Feature completes while a Risk under it is open, started or blocked, by the landing of its last work item and by fgraph complete after the remove of it, and the Risk keeps its parent and its state; add risk --realizes and amend R-0001 --realizes exit 2 and write nothing; status lists a Risk under a Feature in its own place. Run it once with --runxfail before the commit and say which fail.\nRead only: tests/functional/risk_setup.py, tests/functional/fake_git.py, tests/functional/command.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_feature_risks.py && grep -q xfail tests/functional/test_feature_risks.py"
 guard = true
 expected_output = "tests/functional/test_feature_risks.py, a new file, holds the three invariants of S-0322 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0322."
 created = 2026-12-15 21:14:59+00:00
+started = 2026-12-15 21:16:01+00:00
+completed = 2026-12-15 21:16:58+00:00
+commit = "897fc468babc8b772b18d992158a89fcfa6bffac"
 
 [[tasks]]
 id = "T-1908"
-state = "backlog"
+state = "completed"
 title = "List the Risks of a Feature apart from its work items in the text of fgraph show"
 description = "The block holds each Risk under the Feature that is neither completed nor removed, in the order filed, a line as that of a work item: id, title, bucket. With none there is no block. fgraph show of a Feature warns of its Risks no more; about and goal of it still do, until S-0325. Changes src/flowgraph/status/show.py, src/flowgraph/status/risks.py (the Risks under a Feature), src/flowgraph/across/feature_item.py, src/flowgraph/parser/unread.py, tests/functional/test_feature_risks.py (the marks of the text tests), tests/functional/test_risk_unread.py and tests/functional/test_risks_block.py.\nRead only: src/flowgraph/status/buckets.py, src/flowgraph/status/rows.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q --runxfail tests/functional/test_feature_risks.py tests/functional/test_risk_unread.py tests/functional/test_risks_block.py -k 'not json'"
 expected_output = "src/flowgraph/status/show.py prints the block Risks (n) after the work items, and the text tests of tests/functional/test_feature_risks.py hold no xfail mark and pass."
 created = 2026-12-15 21:15:02+00:00
+started = 2026-12-15 21:17:00+00:00
+completed = 2026-12-15 21:20:44+00:00
+commit = "5475ba204ebc3fe01465ec39146c7535f2e2f147"
 
 [[tasks]]
 id = "T-1909"
-state = "backlog"
+state = "completed"
 title = "Add the Risks of a Feature to the JSON of fgraph show"
 description = "Each Risk of the block is an object of bucket, id and title, as one of work_items. Changes src/flowgraph/status/show_document.py, src/flowgraph/across/feature_item.py, tests/functional/test_feature_risks.py (the last marks, and the sentence of its docstring on them), and the tests that pin the whole JSON of a Feature, where one fails: tests/status/test_show_document.py and tests/functional/test_show_json.py.\nRead only: src/flowgraph/status/risks.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q tests/functional/test_feature_risks.py && ! grep -q xfail tests/functional/test_feature_risks.py"
 expected_output = "src/flowgraph/status/show_document.py writes the key risks of a Feature, an empty list for none; tests/functional/test_feature_risks.py holds no xfail and passes."
 created = 2026-12-15 21:15:04+00:00
+started = 2026-12-15 21:20:45+00:00
+completed = 2026-12-15 21:22:50+00:00
+commit = "85d3dda343fa6bd73f3aa0d04821ef7bc271a2c0"
 
 [[tasks]]
 id = "T-1910"
-state = "backlog"
+state = "completed"
 title = "Document the Risks under a Feature in the reference and the domain model"
 description = "Changes docs/reference.md (the list of the commands that leave a Risk out, the paragraph on the block of status, a new paragraph on a Risk under a Feature with an example of show) and docs/domain-model.md (the keys of show of a Feature as JSON). The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: src/flowgraph/status/show.py, src/flowgraph/status/risks.py, src/flowgraph/status/show_document.py, src/flowgraph/across/feature_item.py, src/flowgraph/parser/unread.py, tests/functional/test_feature_risks.py, tests/functional/test_risk_unread.py, tests/functional/test_risks_block.py, tests/status/test_show_document.py, tests/functional/test_show_json.py.\nRead only: docs/agents.md.\nOut of bounds: src/flowgraph/mcp/."
 check = "grep -qF 'is no work item of it (S-0322)' docs/reference.md && ! grep -qF 'still warns of it' docs/reference.md && grep -qF 'holds `risks`' docs/domain-model.md && uv run pytest -q tests/functional/test_feature_risks.py"
 expected_output = "docs/reference.md and docs/domain-model.md say how fgraph show of a Feature lists its Risks, in which counts they are, and that the Feature completes without them."
 created = 2026-12-15 21:15:23+00:00
+started = 2026-12-15 21:22:52+00:00
+completed = 2026-12-15 21:27:19+00:00
+commit = "161c1fbe3eca8aa771b935992f7958f2be29e979"
 
 [[knowledge]]
 kind = "finding"

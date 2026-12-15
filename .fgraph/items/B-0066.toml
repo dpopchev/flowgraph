@@ -60,6 +60,7 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (go with recommendations): way C. A test that compares two records filed with the same moves compares what must be equal and never the order of their Backlog; fgraph keeps listing the Backlog as it does, the developer arranging its order; ways A (an id tie-break) and B (a created below the second) are dropped. The title and the expected of the item are amended at the redraft to what way C makes true."
 noted = 2026-12-04 18:01:29+00:00
 mark = "standing"
+side = "process"
 supersedes = [
     "B-0066#2",
 ]

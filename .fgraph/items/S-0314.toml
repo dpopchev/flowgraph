@@ -20,6 +20,16 @@ invariants = [
     "fgraph commit on the command line prints as before: the lines of the gate as it runs, then the refusal, exit 2",
 ]
 
+[[tasks]]
+id = "T-1834"
+state = "backlog"
+title = "Write the criterion test of S-0314"
+description = "Changes tests/functional/test_commit_gate_output.py alone, a new file driven as tests/functional/test_mcp_commit.py drives the tool commit, through tests/functional/command.py and tests/functional/fake_git.py, the gate run by run_gate of src/flowgraph/development/gate.py. The draft of it, run on main as 6 passed and 2 xfailed, is kept outside the repository in the session scratchpad as test_commit_gate_output.py and may be read as a guide. Run it once with --runxfail before the commit and see the two marked tests fail. Run ruff check and ruff format --check on the file before the commit. Lines at most 100 characters.\nOut of bounds: every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/functional/test_commit_gate_output.py"
+guard = true
+expected_output = "tests/functional/test_commit_gate_output.py, eight tests that call the tool commit in process on a record whose gate is a real script, one assert per test. Two marked pytest.mark.xfail(strict=True), failing today: the answer holds the lines the gate printed before the refusal; a gate of a thousand lines answers its last line and not its first. Six unmarked, holding today: the answer ends with the refusal line; the refused answer is a tool error; a refused commit commits nothing; a gate that prints nothing answers the refusal alone; a passing gate answers the committed line; the command line prints the lines of the gate before its refusal."
+created = 2026-12-15 09:12:35+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The cause of the refused commit S-0314 was filed from is not found: the gate make check landing of ~/.claude exited with status 2 at the first tool commit of a last Task and passed unchanged at the second (inbox note of the session of ~/.claude of 2026-12-15). Its first guess, not tested: another lane ran its own gate in a sibling worktree at about that time, two gates at once. Seen here once and alike: a gate of lane haiku-s0310 timed out while a drafter ran a full suite (S-0310#2). Also open from that note, neither tried here: whether the gate run by the server of fgraph mcp needs the TMPDIR a lane gave its own make check (~/.claude U-0032#4). Settled here by S-0303#4: a gate of 129 to 183 s run by the tool commit returns in the foreground, where ~/.claude had tried 54 s alone."

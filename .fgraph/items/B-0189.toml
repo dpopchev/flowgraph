@@ -60,3 +60,15 @@ mark = "open"
 about = [
     "task",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The three leftovers of fgraph seed that B-0189#1 names -- a seeded Task with no description, its printed lines unquoted, a Story titled \"Seeded story N\" -- are not filed. Why: fgraph seed is an aid for tests and criterion runs, and no user is shown a seeded record. Not taken: one Upkeep for the three, filed if a seeded record is ever shown to a user. Decided by the developer on 2026-12-15 (all)."
+noted = 2026-12-15 09:55:56+00:00
+side = "project"
+about = [
+    "task",
+]
+supersedes = [
+    "B-0189#1",
+]

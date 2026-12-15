@@ -38,3 +38,12 @@ about = [
 governs = [
     "mk/wheel.mk",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "main is released once B-0199 has landed, at the version fgraph computes. Why: the version changes at a release alone, so the fixes landed since v0.58.0 get a version and a folder of their own then. The coordinator runs the criterion of B-0199 on main first and does not release where it fails. Decided by the developer on 2026-12-15 (release it once B-0199 lands)."
+noted = 2026-12-15 13:32:45+00:00
+side = "project"
+about = [
+    "release",
+]

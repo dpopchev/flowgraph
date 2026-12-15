@@ -16,3 +16,12 @@ observed = "The tool amend called with id R-0001 and trigger answers an error: t
 expected = "It answers amended R-0001, as fgraph amend R-0001 --trigger TEXT prints, for each of the three; the tools array stays within the ceiling of tests/mcp/tools/test_listed_size.py."
 steps = "With the identity of git given by the environment, in an empty throwaway directory: git init -q -b main . ; git commit -q --allow-empty -m init ; fgraph init ; fgraph add risk \"The cache goes stale\" --trigger \"a stale read\" --impact \"wrong output\" ; then serve fgraph mcp in it, initialize it, and call the tool amend with the arguments {\"directory\": \".\", \"id\": \"R-0001\", \"trigger\": \"a late read\"}"
 seen_on = "403585fc7"
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks of B-0204 are the draft of sonnet-b0204 of 2026-12-16 on main at 75bd79d95 (full suite 10473 passed), agreed by the coordinator with two changes. Its steps on main print the refusal of the server for trigger, impact and response, on a Risk and on a Story alike; they are the only options fgraph amend takes of a Risk that the tool lacks. The three cost 118 characters of the tools array, which has 24 free, and two descriptions that the text of their own tool says already, backlog of status and not_named of brief, free 124. Changed: the descriptions of given, when and then of amend stay, since they are not needed for the room and S-0325 may need them; the Bug is pinned by a call through the server too, beside the argv. Noted by the coordinator on 2026-12-16."
+noted = 2026-12-15 22:18:20+00:00
+about = [
+    "risk",
+    "mcp-server",
+]

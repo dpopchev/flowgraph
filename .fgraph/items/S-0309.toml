@@ -80,3 +80,16 @@ about = [
     "knowledge-line",
     "side",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of S-0309 measured again by sonnet-s0309 on 2026-12-15 on the main S-0312 left (b5b0322ce, baseline 10043 passed, 2 skipped), agreed by the coordinator and reviewed at the close of F-0054; it replaces S-0309#1. The reader alone is seven source files and breaks no existing test but the ceiling of the listed tools, 19870 measured against 19785, which T-1808 raises first; the sample with its eight new tests ran 1 failed, 10050 passed. src/flowgraph/across/knowledge_list.py goes from 244 to exactly 250 lines, the limit, so T-1809 names src/flowgraph/across/knowledge_sided.py as where the filter goes if it runs over. The criterion test was written and run on main: seven of its eight tests fail today and are marked, one holds and is not, and T-1809 removes all seven marks, so no strict mark is left on a passing test. Chosen: a line with no side is in neither list; the filter follows the live read, as the mark does; another word is refused by the choices of the option; --side with --unreached is ignored, as a mark is. Still open: no read lists the lines placed on no side, though Q-0022#2 says they are listed as unplaced. Not tried: make check as a whole, each Task as a commit of its own, --side together with --live, --kind, --about, --search or --mark, the lines of a Feature, the tool knowledge over stdio, any doc edit."
+noted = 2026-12-15 06:01:45+00:00
+mark = "open"
+about = [
+    "knowledge-line",
+    "side",
+]
+supersedes = [
+    "S-0309#1",
+]

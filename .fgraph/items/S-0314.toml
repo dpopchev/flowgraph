@@ -39,6 +39,15 @@ check = "uv run pytest -q --runxfail tests/functional/test_commit_gate_output.py
 expected_output = "The answer of the tool commit of fgraph mcp on a failing gate holds the last 20 lines the gate printed, both streams in the order written, then the refusal line of today as its last text, an error, nothing committed; a gate that printed nothing answers the refusal alone; a passing gate answers as today. The tool land answers a failing gate the same way, through the same binding. fgraph commit on the command line prints as before. tests/functional/test_commit_gate_output.py holds no xfail mark and passes."
 created = 2026-12-15 09:12:46+00:00
 
+[[tasks]]
+id = "T-1836"
+state = "backlog"
+title = "Write the last lines of a failing gate into docs/reference.md"
+description = "Changes docs/reference.md alone, at the passage its output names; the words of the check are written on one line of the file.\nOut of bounds: every file under src and tests, every other doc."
+check = "git grep -q -F 'holds the last 20 lines the gate printed' -- docs/reference.md"
+expected_output = "docs/reference.md, in its paragraph on fgraph commit near its lines 664 to 670, says what the answer of the tool commit and of the tool land carries on a failing gate before the refusal, and that the command line prints the gate as it runs, as before."
+created = 2026-12-15 09:12:50+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The cause of the refused commit S-0314 was filed from is not found: the gate make check landing of ~/.claude exited with status 2 at the first tool commit of a last Task and passed unchanged at the second (inbox note of the session of ~/.claude of 2026-12-15). Its first guess, not tested: another lane ran its own gate in a sibling worktree at about that time, two gates at once. Seen here once and alike: a gate of lane haiku-s0310 timed out while a drafter ran a full suite (S-0310#2). Also open from that note, neither tried here: whether the gate run by the server of fgraph mcp needs the TMPDIR a lane gave its own make check (~/.claude U-0032#4). Settled here by S-0303#4: a gate of 129 to 183 s run by the tool commit returns in the foreground, where ~/.claude had tried 54 s alone."

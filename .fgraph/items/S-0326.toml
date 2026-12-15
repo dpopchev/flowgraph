@@ -53,12 +53,13 @@ commit = "407ab5a86a187bbfd7db82633424c6a1810c9d50"
 
 [[tasks]]
 id = "T-1880"
-state = "backlog"
+state = "started"
 title = "Take --depends-on and the warning of no term in fgraph add risk"
 description = "Changes src/flowgraph/parser/add.py, src/flowgraph/parser/untagged.py, tests/functional/test_risk_work.py, tests/functional/test_add_risk.py (the added line now carries the warning) and docs/reference.md (the options a Risk does not take, and the warning).\nRead only: src/flowgraph/parser/added.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q --runxfail tests/functional/test_risk_work.py -k add_risk"
 expected_output = "src/flowgraph/parser/add.py takes --depends-on for a Risk, src/flowgraph/parser/untagged.py warns of a Risk about no term, and the tests of tests/functional/test_risk_work.py named add_risk hold no xfail mark and pass."
 created = 2026-12-15 15:54:27+00:00
+started = 2026-12-15 16:04:52+00:00
 
 [[tasks]]
 id = "T-1881"

@@ -61,6 +61,7 @@ kind = "decision"
 text = "The developer agreed on 2026-12-03 (agree) the review of the first-pass Tasks of U-0036, made by read-only subagent sonnet-u0036 against main at 3246dd65: its Tasks are reviewed. T-0760 kept, amended: item/file.py is 214 lines. T-0761 kept, amended: the row of the table of docs/domain-model.md that says a Spike completed before the answer was taken lacks one is made true too. Both checks fail on main, for the right reason. The open finding answered: (1) NoReply as a value of the answer; (2) make_decision builds Decision(text, NO_REPLY), the refusals of a completion kept; (3) model.py at about 243 of 250 lines, no split now; (4) no new test, tests/work_item/test_work_item_answer.py covers the old file. U-0036 runs before U-0035, in parallel with U-0012 and U-0022, which name none of its source files."
 noted = 2026-12-03 13:52:34+00:00
 mark = "standing"
+side = "process"
 supersedes = [
     "U-0036#2",
 ]

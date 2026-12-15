@@ -35,3 +35,13 @@ kind = "finding"
 text = "Open, from the planning of its Tasks on 2026-11-30: The count is at its target already: none of the three moves is missing. What the Bug observed no longer holds on main, as its open Finding of 2026-11-25 says, and read again on 2026-11-30 at ade47a6b: the code holds BlockedWorkItem and RemovedWorkItem (src/flowgraph/work_item/model.py), RemovedTask and a TaskState of five states (src/flowgraph/task/model.py), blocked_work_item and unblocked_work_item (src/flowgraph/work_item/block.py), removed_work_item (src/flowgraph/work_item/removal.py) and removed of a Task (src/flowgraph/task/moves.py); grep -n -i 'not built' docs/domain-model.md finds nothing. So no Task. For the developer, as the Decision of 2026-11-25 on the item leaves it: remove B-0025 as done by S-0138, S-0147 and S-0148, or write it again. Still open from the Decision of 2026-11-23, and a change of behavior, not of the tables: whether fgraph block stops taking a Task."
 noted = 2026-11-30 08:54:04+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0025#3 and B-0025#4 closed with the removal of B-0025, its work done by S-0138, S-0147 and S-0148; no work is left on a removed item (review of sonnet-openfindings, 2026-12-15, which read its state). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:52:11+00:00
+side = "process"
+supersedes = [
+    "B-0025#3",
+    "B-0025#4",
+]

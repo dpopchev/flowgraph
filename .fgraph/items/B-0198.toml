@@ -1,0 +1,17 @@
+id = "B-0198"
+state = "backlog"
+title = "Cut the unsets by fgraph config unset that fail on a git commit with nothing to commit from every one to none"
+description = "Filed from the draft of B-0194 by haiku-b0194 on 2026-12-15, which ran it twice in one throwaway record. Its cause is not traced: the drafter's reading is that the unset writes the file back to what is committed already, so git has nothing to commit. Not tried: whether fgraph config set of a value equal to the committed one over a hand edit fails the same way, and whether an unset of an absent key does once B-0194 lands; its draft runs both. Its Tasks are drafted before its start."
+about = [
+    "configuration",
+    "record",
+]
+complexity = "low"
+created = 2026-12-15 11:04:43+00:00
+filed_during = "B-0194"
+
+[criterion]
+observed = "fgraph config unset status.backlog, over a config.toml written by hand as a [status] table with backlog = 10 alone and not committed, exits 2 and prints \"fgraph: error: git commit --quiet --only --message fgraph: unset status.backlog in the record -- .fgraph/config.toml failed: \" with nothing after the colon; the file is left as it was written by hand, uncommitted, and no commit is made. A second run gives the same."
+expected = "The same unset exits 0, prints \"unset status.backlog = 1\" and leaves the config.toml as the store writes it without that key; where that is the file already committed, no commit is made and git status --short prints nothing."
+steps = "In an empty throwaway directory, the git identity given by the environment: git init -q -b main . ; echo \"# r\" > README.md ; git add README.md ; git commit -qm init ; fgraph init ; printf '[status]\\nbacklog = 10\\n' > .fgraph/config.toml ; fgraph config unset status.backlog ; git status --short ; git log --oneline"
+seen_on = "0.58.0"

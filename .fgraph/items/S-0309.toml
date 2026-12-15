@@ -78,13 +78,15 @@ commit = "ef5e0e4bc92494abe2b9023faec17fd55d3d1707"
 
 [[tasks]]
 id = "T-1811"
-state = "started"
+state = "completed"
 title = "Write the side of fgraph knowledge into docs/domain-model.md"
 description = "Changes docs/domain-model.md, near its lines 3194 to 3200 as drafter sonnet-s0309 found them on main at b5b0322ce. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. Run the check once before the edit and see it fail.\nThe last Task of the work item: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit. By B-0166#3 it also names every file the earlier Tasks change, so that a gate failure in one of them is fixed and committed within this Task: tests/functional/test_knowledge_side.py, tests/mcp/tools/test_listed_size.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_day.py, src/flowgraph/across/knowledge_document.py, src/flowgraph/across/knowledge_unreached.py, src/flowgraph/across/knowledge_sided.py, src/flowgraph/parser/views.py, src/flowgraph/parser/knowledge.py, src/flowgraph/mcp/reads.py and docs/reference.md.\nOut of bounds: every other file under src and tests, and every other doc."
 check = "git grep -q -F \"a line placed on no side is in neither\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, where it describes fgraph knowledge, says that fgraph knowledge --side project and --side process list the lines of that side alone, and that a line placed on no side is in neither list."
 created = 2026-12-15 06:01:38+00:00
 started = 2026-12-15 06:12:04+00:00
+completed = 2026-12-15 06:17:53+00:00
+commit = "1e398895bb4dbad1ef83c3efc49b2f575c252105"
 
 [[knowledge]]
 kind = "finding"

@@ -26,6 +26,16 @@ invariants = [
     "a removed Risk is listed under Removed with its reason, as any item, and is not among the open Risks",
 ]
 
+[[tasks]]
+id = "T-1883"
+state = "backlog"
+title = "Write the criterion test of the Risks block of fgraph status"
+description = "Changes tests/functional/test_risks_block.py alone, run end to end through run. It covers the block in status and context, in the order filed; a Risk with a complexity, and one whose item file is written by hand with a Task, since no command gives a Risk a Task before S-0320, each not counted in the Backlog, named by no line or key as next, and not taken by a start with no id; the JSON key risks, whole and with --short; no block with no open Risk; a removed Risk under Removed with its reason and not among the open ones, and as one item of the cut of status.removed; a Risk under a Feature in the block; --times, --all and --board; and watch, which keeps its warning. Run the file once with --runxfail before the commit and see each marked test fail.\nRead only: tests/functional/command.py, tests/functional/test_status_configured.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_risks_block.py && grep -q xfail tests/functional/test_risks_block.py"
+guard = true
+expected_output = "tests/functional/test_risks_block.py, a new file, holds the five invariants of S-0318 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0318."
+created = 2026-12-15 16:37:46+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The block of the open Risks in fgraph status and fgraph context works in a sample of three Tasks, the first a guard, whose suite passed (10319 passed, 2 skipped; lint, lines and pyright clean, the whole make check not run). From the draft of sonnet-s0318 of 2026-12-15 on main at a47b897d8. The open Risks are read apart from the rows the Backlog, its counts and the next item to start are read from, so none is ever counted or started. With it: the block is printed whole, whatever the tops of the buckets, as id and title; --board prints it above its columns; the JSON key risks is a list, always there, empty with no open Risk; a removed Risk counts as one item in the cut of the Removed list, and one removed with its Feature has no line of its own, as any item. In context the block comes before the Backlog, so on a small --budget it takes the room first. Tasks agreed by the coordinator. Noted by the coordinator on 2026-12-15."

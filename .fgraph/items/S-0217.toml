@@ -101,6 +101,15 @@ kind = "finding"
 text = "Found by lane sonnet-s0217 on 2026-12-05: the fgraph helper of tests/functional/test_status_started_age.py (T-1140 output, commit b771af47) did not pass load_config=read_config to run, so config.toml and limits.started were never read; the red of T-1140 was red partly for the wrong reason (limit invisible) in the heading and age tests. Fixed by one keyword in the T-1141 commit 3f7a9df5, which named the file to remove its marks; 17 tests pass without marks. Of the 17, 7 carried no mark (Feature line, no-limit guards, JSON guards) and passed before the code."
 noted = 2026-12-05 20:29:04+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0217#1 is answered by S-0217 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:47:22+00:00
+side = "process"
+supersedes = [
+    "S-0217#1",
+]
+
 [[progress]]
 text = "red: exit 1 (10 tests fail without the marks, 7 pass)"
 noted = 2026-12-05 20:05:40+00:00

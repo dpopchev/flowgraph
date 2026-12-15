@@ -34,13 +34,15 @@ commit = "ee81b811bd4739714a06cce29f812f80374724ad"
 
 [[tasks]]
 id = "T-1823"
-state = "started"
+state = "completed"
 title = "Allow the amend of the meaning of a term of the process"
 description = "Changes src/flowgraph/across/term_amend.py (the refusal of a term of the process in the amend of a meaning is removed, near its lines 75 to 76, with the import it alone used and the two docstrings that state it; 78 lines), src/flowgraph/parser/process_term.py (the words of the warning alone), tests/functional/test_process_term_means.py (its four xfail marks removed), and the five tests that pin the old behavior, each rewritten to what holds now: tests/across/test_term_amend.py (test_a_term_of_the_process_is_refused and test_a_refused_amend_saves_nothing), tests/functional/test_term_amend.py (test_a_term_of_the_process_is_refused), tests/parser/test_process_term.py (test_an_add_of_a_term_of_the_process_warns) and tests/functional/test_add_process_term.py (test_add_warns_once_on_stderr). A test that pinned the refusal of the meaning now asserts the amend is taken, or pins a refusal that stays; none is deleted without one in its place. The tool amend of fgraph mcp runs the same code and its listed description does not change. Another failing test is a block naming it, never an edit. Lines at most 100 characters.\nOut of bounds: src/flowgraph/across/term_rename.py, the removal of a term, the list of the 22 names, every file under src/flowgraph/mcp, every doc, every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_process_term_means.py"
 expected_output = "fgraph amend TERM --means TEXT on a term of the process exits 0, prints \"amended TERM\" and saves the meaning, as for any term; its rename, its removal and its change of side are refused as before. The add of a term of the process writes on stderr \"fgraph: warning: NAME is a term of the process: it cannot be removed or renamed, and it stays on the side of the process\". tests/functional/test_process_term_means.py holds no xfail mark and passes."
 created = 2026-12-15 08:02:33+00:00
 started = 2026-12-15 08:04:55+00:00
+completed = 2026-12-15 08:08:12+00:00
+commit = "021c5f51aa030061b0ad9e8f7f43486f353d37df"
 
 [[tasks]]
 id = "T-1824"

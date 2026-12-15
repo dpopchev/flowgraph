@@ -99,12 +99,13 @@ commit = "998ee06bc224f56b2d06e4c4c7117798990ff310"
 
 [[tasks]]
 id = "T-1806"
-state = "backlog"
+state = "started"
 title = "Write the side of a knowledge line into docs/domain-model.md"
 description = "Changes docs/domain-model.md, near its lines 1104, 1118, 1679, 3050 and 3086 as drafter sonnet-s0309 found them on main at f455989ca. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. It does not say a side can never be given later: S-0313 is filed for that.\nThe last Task of the work item: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit. By B-0166#3 it also names every file the earlier Tasks change, so that a gate failure in one of them is fixed and committed within this Task: tests/functional/test_note_side.py, tests/mcp/tools/test_listed_size.py, tests/knowledge/test_knowledge_side.py, tests/functional/test_mcp_note.py, tests/about/test_about_document.py, tests/about/test_touched_text.py, tests/across/test_knowledge_document.py, tests/across/test_term_document.py, tests/brief/test_document.py, tests/functional/test_about_one_id_answers.py, tests/functional/test_knowledge_json.py, tests/functional/test_show_line.py, src/flowgraph/knowledge/ends.py, src/flowgraph/knowledge/model.py, src/flowgraph/knowledge/__init__.py, src/flowgraph/knowledge/line_text.py, src/flowgraph/held/knowledge_file.py, src/flowgraph/work_item/detail_file.py, src/flowgraph/work_item/commands.py, src/flowgraph/feature/model.py, src/flowgraph/command/note.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_governed.py, src/flowgraph/about/text.py, src/flowgraph/about/line.py, src/flowgraph/about/term.py, src/flowgraph/parser/knowledge.py, src/flowgraph/parser/command.py, src/flowgraph/item/progress.py, src/flowgraph/mcp/moves.py and docs/reference.md.\nOut of bounds: every other file under src and tests, and every other doc."
 check = "git grep -q -F \"placed on a side when it is noted\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md says that a knowledge line is placed on a side when it is noted, with fgraph note ID --finding TEXT --side project or process; names the key side among the keys of a knowledge table, written only when given; gives the words \"(side project)\" after the mark; counts the keys of a JSON line with side among them where it says nine today; and says that a progress line takes no --side."
 created = 2026-12-15 05:18:17+00:00
+started = 2026-12-15 05:47:01+00:00
 
 [[knowledge]]
 kind = "finding"

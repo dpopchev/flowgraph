@@ -7,10 +7,11 @@ from flowgraph.feature import CriterionRow, FeatureDetail, criteria_rows
 from flowgraph.knowledge import KnowledgeRow, line_text, superseded_text, zoned_day
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.status.field import field_line
+from flowgraph.status.risks import risks_with_buckets_text
 from flowgraph.status.show_task import task_rows
 from flowgraph.story import StoryDetail, StoryRow
 from flowgraph.upkeep import UpkeepDetail, UpkeepRow
-from flowgraph.work_item import ProgressRow
+from flowgraph.work_item import ProgressRow, WorkItemRow
 from flowgraph.work_item.views import criterion_stated
 
 
@@ -83,8 +84,12 @@ def feature_text(
     rows: Iterable[StoryRow | UpkeepRow],
     bucket: str,
     zone: tzinfo = UTC,
+    risks: Sequence[WorkItemRow] = (),
 ) -> str:
     """The Feature with its bucket, its criteria, then its work items with their buckets.
+
+    The Risks under it, neither completed nor removed, follow the work items in the block
+    `Risks (n)`, each with its bucket; there is no block for none.
 
     The bucket of a Feature is read from its state and its work items, so it is given; a
     commit and a description are listed only when there is one. A blocked Feature is listed in
@@ -116,6 +121,7 @@ def feature_text(
     for row in listed:
         held_in = next(name for name, states in BUCKETS if row.state in states)
         lines.append(f"  {row.id}  {row.title}  {held_in}\n")
+    lines.append(risks_with_buckets_text(risks))
     return "".join([*lines, *_knowledge_lines(detail.id, detail.knowledge, zone)])
 
 

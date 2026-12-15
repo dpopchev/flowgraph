@@ -100,7 +100,6 @@ def test_a_command_that_never_takes_a_risk_keeps_its_refusal(
 @pytest.mark.parametrize(
     "argv",
     [
-        ("show", "F-0001"),
         ("show", "S-0001"),
         ("about", "F-0001"),
         ("about", "S-0001"),
@@ -130,8 +129,8 @@ def test_a_view_that_leaves_no_risk_out_does_not_warn(argv: Sequence[str], held:
 
 
 def test_the_json_of_a_show_is_followed_by_the_warning_on_the_error_output(held: Path) -> None:
-    shown = fgraph(("show", "F-0001", "--format", "json"), held)
-    assert (json.loads(shown.out)["id"], shown.err) == ("F-0001", LEFT_OUT.format("show"))
+    shown = fgraph(("show", "S-0001", "--format", "json"), held)
+    assert (json.loads(shown.out)["id"], shown.err) == ("S-0001", LEFT_OUT.format("show"))
 
 
 def test_the_plan_of_the_tracker_lists_the_story_and_warns_of_the_risk(tmp_path: Path) -> None:

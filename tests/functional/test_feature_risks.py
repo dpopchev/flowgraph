@@ -3,7 +3,7 @@
 Run end to end through `run` on the fake of the port of git (see tests/functional/risk_setup.py).
 A Risk under a Feature is no work item of it: it counts in no number of the Feature, and the
 Feature completes with its last work item while the Risk is open, started or blocked. Each test
-that fails on main is marked xfail, strict, and names S-0322.
+that still fails (the JSON of a Feature) is marked xfail, strict, and names S-0322.
 """
 
 import json
@@ -84,7 +84,6 @@ def block_risk(checkout: Path, repo: FakeGit) -> None:
     fgraph(["block", "R-0001", "--reason", "r", "--waiting-on", "x"], worktree, repo)
 
 
-@pytest.mark.xfail(strict=True, reason=XFAIL)
 def test_show_of_a_feature_lists_its_open_risks_apart_from_its_work_items(
     planned: Path, repo: FakeGit
 ) -> None:
@@ -123,7 +122,6 @@ def test_show_of_a_feature_with_no_risk_has_no_block_and_no_warning(tmp_path: Pa
     assert ("Risks" in text.out, text.err) == (False, "")
 
 
-@pytest.mark.xfail(strict=True, reason=XFAIL)
 def test_a_risk_completed_is_listed_in_no_block_and_no_warning_is_printed(
     planned: Path, repo: FakeGit
 ) -> None:
@@ -132,7 +130,6 @@ def test_a_risk_completed_is_listed_in_no_block_and_no_warning_is_printed(
     assert (shown.out, shown.err) == (STARTED_MAIN + f"Risks (1)\n{FIRST_LINE}backlog\n", "")
 
 
-@pytest.mark.xfail(strict=True, reason=XFAIL)
 def test_a_started_risk_is_listed_with_its_bucket_and_no_warning_is_printed(
     planned: Path, repo: FakeGit
 ) -> None:
@@ -144,7 +141,6 @@ def test_a_started_risk_is_listed_with_its_bucket_and_no_warning_is_printed(
     )
 
 
-@pytest.mark.xfail(strict=True, reason=XFAIL)
 def test_a_blocked_risk_is_listed_in_in_progress_as_a_blocked_work_item_is(
     planned: Path, repo: FakeGit
 ) -> None:
@@ -226,7 +222,10 @@ def test_the_block_risks_of_status_lists_the_backlog_alone_with_no_bucket(
 ) -> None:
     start_risk(planned, repo)
     listed = fgraph(["status"], planned, repo).out
-    assert ("Risks (1)\n  R-0002  The key leaks\n" in listed, "R-0002  The key leaks  " in listed) == (
+    assert (
+        "Risks (1)\n  R-0002  The key leaks\n" in listed,
+        "R-0002  The key leaks  " in listed,
+    ) == (
         True,
         False,
     )
@@ -283,7 +282,6 @@ def test_amend_of_a_risk_with_realizes_exits_2_naming_why_and_writes_nothing(
     )
 
 
-@pytest.mark.xfail(strict=True, reason=XFAIL)
 def test_a_risk_removed_is_listed_in_no_block_and_no_warning_is_printed(
     planned: Path, repo: FakeGit
 ) -> None:

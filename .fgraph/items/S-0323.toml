@@ -64,13 +64,15 @@ commit = "159f636224220d20b03c61a93ac72d9713781e06"
 
 [[tasks]]
 id = "T-1915"
-state = "started"
+state = "completed"
 title = "Refuse the answer accepted of a Risk in the tool complete"
 description = "The one Task that holds this choice. The line: refused: the answer accepted is the developer's to give; run fgraph complete R-0001 --answer accepted --decision TEXT yourself, in the form config_set refuses a key. It is read by the id of the call: an item that is no Risk keeps the word, since an option of a Spike may be named so. Changes src/flowgraph/mcp/moves.py, tests/mcp/moves/test_complete_accepted.py (new: the line; the other answers of a Risk, and accepted of a Spike, given to the command; a call that runs nothing), docs/reference.md and docs/domain-model.md (the paragraphs on what the tools leave to the developer). No text of the listing changes.\nRead only: src/flowgraph/mcp/tools.py, src/flowgraph/mcp/record.py, src/flowgraph/risk/model.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/mcp/moves/test_complete_accepted.py && grep -qF 'The tool complete refuses the answer accepted of a Risk' docs/reference.md"
 expected_output = "src/flowgraph/mcp/moves.py refuses it as a tool error that names the command the developer types, and runs nothing, as tests/mcp/moves/test_complete_accepted.py, a new file, pins; docs/reference.md and docs/domain-model.md say so."
 created = 2026-12-15 21:54:09+00:00
 started = 2026-12-15 21:59:18+00:00
+completed = 2026-12-15 22:00:42+00:00
+commit = "03e3480836bf6f39f7392e71c4446ef3c6437075"
 
 [[tasks]]
 id = "T-1916"

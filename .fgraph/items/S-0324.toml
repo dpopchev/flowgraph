@@ -1,5 +1,5 @@
 id = "S-0324"
-state = "backlog"
+state = "started"
 title = "Extend the kinds fgraph gives a counterpart in the tracker from the Feature and four kinds of work item to the Risk"
 parent = "F-0055"
 realizes = 8
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-15 12:57:12+00:00
+started = 2026-12-15 22:36:27+00:00
+agent = "sonnet-s0324"
 depends_on = [
     "S-0317",
 ]

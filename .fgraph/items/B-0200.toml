@@ -1,0 +1,17 @@
+id = "B-0200"
+state = "backlog"
+title = "Cut the landings fgraph show answers installed yes for when their install installed nothing from every one to none"
+description = "From the second draft of sonnet-b0199 of 2026-12-15, run there on a throwaway repository. How it is cured is not decided: an install that runs at a release alone, by a key of the configuration, so that a landing answers installed from the release that holds it; or a line of the command that fgraph reads. Its Tasks are drafted before its start."
+about = [
+    "delivery",
+    "landing",
+]
+complexity = "medium"
+created = 2026-12-15 13:51:42+00:00
+filed_during = "B-0199"
+
+[criterion]
+observed = "A landing whose delivery.install command exits 0 and installs nothing ends with \"installed: COMMAND passed\", and fgraph show of its work item answers installed yes under Done. With one folder per version (B-0199) that is every landing of flowgraph: its code is installed at the next release."
+expected = "fgraph show answers installed yes only for a work item whose code is installed, and the landing says no more than what its command did."
+steps = "With the identity of git given by the environment, in an empty throwaway directory: git init -q -b main . ; git commit -q --allow-empty -m init ; fgraph init ; fgraph config set development.enabled true ; fgraph config set delivery.install \"echo nothing installed\" ; add a Story with its complexity and one Task, start both, commit and complete the Task in the worktree ; fgraph land S-0001 --message \"feat: a\" ; fgraph show S-0001"
+seen_on = "0.58.0"

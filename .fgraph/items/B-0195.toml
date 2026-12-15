@@ -18,6 +18,11 @@ progress = [
 filed_during = "B-0129"
 amends = "B-0129"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0195 on 2026-12-15 on main at fb90c5ea7, the installed fgraph, the steps as written in an empty throwaway directory: fgraph start S-0002, whose Task says \"It changes src/b.py. Read only: src/a.py.\", printed \"started S-0002\", exit 0, beside S-0001 started on src/a.py; fgraph start S-0003, whose Task changes src/a.py too, exit 2 with \"S-0003 cannot start: its Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001 first\". Beside it in the same record: fgraph status before that start said 1 can start, next S-0002; fgraph commit of the Task of S-0002 with src/a.py staged too, exit 2, \"its brief does not name src/a.py -- nothing is committed\"; fgraph brief S-0002 --not-named printed src/a.py."
+on = 2026-12-15 11:42:49+00:00
+
 [criterion]
 observed = "fgraph start S-0002, whose one Task says \"It changes src/b.py. Read only: src/a.py.\", while S-0001 is started and its Task changes src/a.py, exits 2 and prints, after the usage line, \"fgraph: error: S-0002 cannot start: its Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001 first\". Met in this record on 2026-12-05 (S-0209#1) and on 2026-12-10 at S-0250 beside B-0135 (B-0129#4)."
 expected = "fgraph start S-0002 prints \"started S-0002\", exit 0, since a file after the words \"Read only:\" is read and not changed; fgraph start S-0003, whose Task changes src/a.py too, is still refused, exit 2, with the line above naming S-0003 and src/a.py."

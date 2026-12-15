@@ -1,5 +1,5 @@
 id = "S-0315"
-state = "backlog"
+state = "started"
 title = "A developer lists the knowledge lines placed on no side"
 description = "Filed at the close of F-0054 on the word of the developer of 2026-12-15 (close), from the open finding S-0309#2: Q-0022#2 says a line with no side is listed as unplaced, and no read lists such lines, so a developer cannot see what is left to place with fgraph place. The option is spelled --unplaced, beside --unreached, and not a third word of --side, so the refusal of a word that is no side stays as U-0127 pinned it; the drafter says if another spelling is smaller. It follows the live read as --side does. The tool knowledge of fgraph mcp takes it only if the listed tools stay under their ceiling, 19870 measured at the ceiling today, a change of the ceiling being a guard Task of its own (B-0154#2). Left out: placing lines, and a count of unplaced lines in fgraph status. Its Tasks are drafted before its start."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-15 08:09:17+00:00
+started = 2026-12-15 08:46:24+00:00
+agent = "haiku-s0315"
 filed_during = "S-0309"
 
 [criterion]

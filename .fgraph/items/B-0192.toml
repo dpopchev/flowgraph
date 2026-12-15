@@ -29,3 +29,16 @@ about = [
     "task",
     "guard",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0192#1 closed with the removal of B-0192 on the word of the developer of 2026-12-15 (remove); its run is the reason of the removal and nothing waits on it."
+noted = 2026-12-15 10:01:40+00:00
+side = "project"
+about = [
+    "task",
+    "guard",
+]
+supersedes = [
+    "B-0192#1",
+]

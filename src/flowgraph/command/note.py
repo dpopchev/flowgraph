@@ -32,9 +32,9 @@ def note_item(
 
     It governs the files given, is kept with the mark and the side given and the refs of the
     lines it supersedes, in any state, after the lines the item keeps already, none of which is
-    amended: neither is a line it supersedes. Raises WorkItemIdError when the text is the id
-    of no kind, WorkItemNotFoundError when the record holds no such item and EmptyPartError when
-    the text is blank; nothing is saved.
+    amended, but for its side, set once by fgraph place: neither is a line it supersedes. Raises
+    WorkItemIdError when the text is the id of no kind, WorkItemNotFoundError when the record
+    holds no such item and EmptyPartError when the text is blank; nothing is saved.
     """
     item_id = parse_work_item_id_of_any_kind(item)
     work_item.note_work_item(

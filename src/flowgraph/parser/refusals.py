@@ -6,6 +6,7 @@ from flowgraph.across.external_asked import ExternalNameHeldError
 from flowgraph.across.feature_item import OpenWorkItemError
 from flowgraph.across.knowledge_document import KnowledgeFormatError
 from flowgraph.across.knowledge_list import KindListedError
+from flowgraph.across.knowledge_place import SideHeldError
 from flowgraph.across.knowledge_supersede import LineRefError
 from flowgraph.across.relation_depends import StartWaitsError
 from flowgraph.across.term_document import TermsFormatError
@@ -204,6 +205,7 @@ REFUSED = (
     MarkError,
     KnowledgeFormatError,
     LineRefError,
+    SideHeldError,
     ComplexityError,
     SpikeDescriptionError,
     FormatError,

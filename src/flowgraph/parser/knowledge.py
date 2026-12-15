@@ -10,6 +10,7 @@ from flowgraph.parser.base import Commands, new_command
 NOTE = "keep a finding, a decision, a deviation or a progress line on a work item, in any state"
 NOTE_ID = "the id of the work item or of the Feature, of a Task too with --progress"
 NOTE_PROGRESS = "where the work stands; no knowledge line"
+PLACE = "set the side of a knowledge line noted with none, once, by its ref"
 NOTE_SUPERSEDES = (
     "an earlier line this one supersedes, by the ref fgraph knowledge lists, as S-0001#2; "
     "once per line"
@@ -44,6 +45,19 @@ def note_command(commands: Commands) -> argparse.ArgumentParser:
         help="place the line on the side of the project or of the process",
     )
     return note
+
+
+def place_command(commands: Commands) -> argparse.ArgumentParser:
+    """The parser of place, which sets the side of a knowledge line that holds none."""
+    place = new_command(commands, "place", PLACE)
+    place.add_argument("ref", metavar="REF", help="the ref of the line, as S-0001#2")
+    place.add_argument(
+        "--side",
+        choices=SIDES,
+        required=True,
+        help="the side of the line, set once: project or process",
+    )
+    return place
 
 
 def knowledge_command(commands: Commands) -> argparse.ArgumentParser:

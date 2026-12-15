@@ -3284,7 +3284,8 @@ so a line whose item is still in Backlog or in progress is left out; a Feature i
 by its own bucket. `fgraph shortfall` lists the same kind of line for every bucket, as
 `standing-line-no-file-no-term` (S-0245). `--kind` and `--search` narrow it. With no such line it prints one line
 and exits 0. To hold the list at zero, note a line again whole, with `--governs` or
-`--about` and `--supersedes REF`, since a line is never amended. `fgraph context` lists
+`--about` and `--supersedes REF`, since a line is never amended, but for its side, set once
+by fgraph place. `fgraph context` lists
 them among its standing lines, as any live standing line:
 
 ```sh
@@ -3380,7 +3381,7 @@ fgraph knowledge --format xml
 # fgraph: error: --format 'xml' is not text or json, the two formats of knowledge
 ```
 
-A line is never amended or removed. The id of a Task with a kind of knowledge,
+A line is never amended or removed, but for its side, set once by fgraph place. The id of a Task with a kind of knowledge,
 an id the record does not hold, a blank text and a note with none or more than one of the four exit 2 and write nothing. With the development on, a
 started work item is noted in its worktree, as its Tasks are written, and every
 other one, a Feature too, on `main`; the branch of a work item writes that work
@@ -3400,6 +3401,26 @@ fgraph note S-0001 --decision "keep one file per item" --supersedes S-0001#2
 fgraph show S-0001
 # ...
 #   decision  2026-11-22 UTC  keep one store  (superseded by S-0001#4)
+```
+
+A line noted with no side is placed later with `fgraph place REF --side project` or
+`fgraph place REF --side process`, REF a ref `fgraph knowledge` lists, in any spelling
+of its id. The key `side` is written once into the table of that line, and its text, its
+ref, its kind, its mark and every other line stay as noted: the one exception to a line
+never being amended. It places a line of a Feature, of a work item in any state and one
+a later line supersedes, and prints `placed S-0001#2 on process`; its commit reads
+`fgraph: place S-0001#2 in the record`. Three refusals exit 2 and write nothing: a line
+that holds a side, `S-0001#2 holds the side process already: a side is set once`; a ref
+the record lacks, `S-0001#9 is no knowledge line of the record: fgraph knowledge lists
+each line with its ref`; and another word than project or process, by the choices of the
+option. fgraph mcp has no tool for it:
+
+```sh
+fgraph place S-0001#2 --side process
+# placed S-0001#2 on process
+
+fgraph knowledge --side process
+# 2026-11-22 UTC  finding  S-0001#2  keep one store  (side process)
 ```
 
 A completed Story, Bug or Upkeep is closed on a question: does its criterion

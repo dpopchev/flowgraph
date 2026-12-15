@@ -28,40 +28,52 @@ invariants = [
 
 [[tasks]]
 id = "T-1816"
-state = "backlog"
+state = "completed"
 title = "Write the criterion test of S-0313"
 description = "Changes tests/functional/test_place_side.py alone, a new file, run in process through tests/functional/command.py, its lines written with fgraph note, in the style of tests/functional/test_knowledge_side.py. The two tests of a refusal's words read the error fgraph prints; the test of another word reads the last line argparse writes, as tests/functional/test_knowledge_side.py does. The two unmarked tests hold today only because argparse refuses the unknown command with exit 2; they stay as guards and the tests of the words carry the red. Run it once with --runxfail before the commit and see the eleven marked tests fail and the two pass, as drafter sonnet-s0313 saw on main at 96f828acb.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_place_side.py"
 guard = true
 expected_output = "tests/functional/test_place_side.py, run in process, one assert per test, on a record with a started Story, a Feature and a removed Story holding lines with no side, a line noted with a side, and a line a later one supersedes. Eleven tests marked pytest.mark.xfail(strict=True), each failing today because fgraph place does not exist: fgraph knowledge --side process lists a line placed on the process and --side project does not; place changes the side of the line and nothing else of any line; fgraph show of the ref holds the side with the same ref, kind, mark and text; the ref is taken in any spelling of its id; a line of a Feature, a superseded line and a line of a removed item are each placed; a line that holds a side is refused naming its ref and its word; a second place of one ref is refused and the first side stays; a ref the record lacks is refused naming fgraph knowledge; another word than a side is refused with the choices named. Two tests unmarked, holding today: a line that holds a side, and a ref the record lacks, are each refused with exit 2 and nothing written."
 created = 2026-12-15 06:56:49+00:00
+started = 2026-12-15 06:57:59+00:00
+completed = 2026-12-15 06:59:51+00:00
+commit = "697353e7c73390fb2e7b1338fa3aafaf70e1df34"
 
 [[tasks]]
 id = "T-1817"
-state = "backlog"
+state = "completed"
 title = "Add the command place to fgraph"
 description = "Changes src/flowgraph/command/place.py (new: loads the item or the Feature of the line, replaces the one line with itself plus the side, saves), src/flowgraph/across/knowledge_place.py (new: finds the line to place among the collected lines, and the refusal of a line that holds a side), src/flowgraph/parser/knowledge.py (the command and its option, the choices those of SIDES; 92 lines today), src/flowgraph/parser/item_commands.py (registers it; 237 lines), src/flowgraph/parser/command.py (its case; 230 lines), src/flowgraph/parser/refusals.py (the new refusal among those printed; 236 lines), src/flowgraph/knowledge/model.py and src/flowgraph/command/note.py (their docstrings that say a line is never amended gain \"but for its side, set once by fgraph place\"; 241 and 93 lines), tests/parser/test_help.py (test_every_command_kind_under_add_and_action_under_config_has_its_help gains place) and tests/functional/test_place_side.py (all eleven xfail marks removed in this same commit). Governed by S-0313#3 and Q-0022#2. No read changes: src/flowgraph/across/knowledge_list.py stands at 250 lines and is not touched. Left out: a tool of fgraph mcp, so the ceiling of the listed tools does not move. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id. Lines at most 100 characters, a module at most 250 lines.\nOut of bounds: src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_supersede.py, every file under src/flowgraph/mcp, src/flowgraph/cli.py, src/flowgraph/item/commands.py, tests/mcp/tools/test_listed_size.py, the docs, every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_place_side.py tests/parser/test_help.py"
 expected_output = "fgraph place REF --side project or process sets the key side in the table of that line, once, and changes nothing else of it; it prints \"placed REF on SIDE\", exit 0, and its commit reads \"fgraph: place REF in the record\". It takes a line of a work item in any state, of a Feature, and one a later line supersedes. A line that holds a side is refused with \"REF holds the side WORD already: a side is set once\"; a ref the record lacks with \"REF is no knowledge line of the record: fgraph knowledge lists each line with its ref\"; another word by the choices of the option; each exit 2 with nothing written. tests/functional/test_place_side.py holds no xfail mark and passes, and the test of the list of commands names place."
 created = 2026-12-15 06:57:01+00:00
+started = 2026-12-15 06:59:53+00:00
+completed = 2026-12-15 07:06:38+00:00
+commit = "48ac86ca5204e7b5342555f0668af568587b4cd5"
 
 [[tasks]]
 id = "T-1818"
-state = "backlog"
+state = "completed"
 title = "Write the placement of a line into docs/reference.md"
 description = "Changes docs/reference.md alone. Find the passages by their words, not by line number: the sentence that opens \"A line is never amended or removed\", the words \"since a line is never amended\", and the section on fgraph note and fgraph knowledge, where the new paragraph goes. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. Run the check once before the edit and see it fail.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"fgraph place REF --side project\" -- docs/reference.md"
 expected_output = "docs/reference.md describes fgraph place REF --side project and --side process: the key side written once into the line, its other parts unchanged; that it places a line of a Feature, of a work item in any state and one a later line supersedes; its three refusals with their words; its commit message; and that fgraph mcp has no tool for it. Each sentence of the file that says a line is never amended says \"never amended, but for its side, set once by fgraph place\"."
 created = 2026-12-15 06:57:08+00:00
+started = 2026-12-15 07:06:40+00:00
+completed = 2026-12-15 07:07:19+00:00
+commit = "ae840fbca42c23c6053d558e3dbd9775e3ad5d98"
 
 [[tasks]]
 id = "T-1819"
-state = "backlog"
+state = "completed"
 title = "Write the placement of a line into docs/domain-model.md"
 description = "Changes docs/domain-model.md. Find the passages by their words, not by line number: \"is never amended or removed: it is added after the lines the item keeps already\", \"it is stable because a line is never amended or removed\", and the sentence that ends \"another word exits 2 by the choices of the option, nothing written\", after which the new sentence goes. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. Run the check once before the edit and see it fail.\nThe last Task of the work item: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit. By B-0166#3 it also names every file the earlier Tasks change, so that a gate failure in one of them is fixed and committed within this Task: tests/functional/test_place_side.py, tests/parser/test_help.py, src/flowgraph/command/place.py, src/flowgraph/across/knowledge_place.py, src/flowgraph/command/note.py, src/flowgraph/knowledge/model.py, src/flowgraph/parser/knowledge.py, src/flowgraph/parser/item_commands.py, src/flowgraph/parser/command.py, src/flowgraph/parser/refusals.py and docs/reference.md.\nOut of bounds: every other file under src and tests, and every other doc."
 check = "git grep -q -F \"fgraph place REF --side project\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md says that a knowledge line is never amended or removed but for its side, set once by fgraph place on a line noted with none, in each passage that states the rule; and gives fgraph place REF --side project and --side process with its three refusals, after the passage on the side given when a line is noted."
 created = 2026-12-15 06:57:17+00:00
+started = 2026-12-15 07:07:21+00:00
+completed = 2026-12-15 07:15:55+00:00
+commit = "01bab8ab83f06e4ad1b3312a4ef094f91ba50466"
 
 [[knowledge]]
 kind = "finding"

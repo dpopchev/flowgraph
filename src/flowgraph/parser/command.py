@@ -23,6 +23,7 @@ from flowgraph.across.term_item import add_term_item, relate_term_item
 from flowgraph.command.amend import amend_named
 from flowgraph.command.block import block_named, unblock_named
 from flowgraph.command.note import note_named
+from flowgraph.command.place import place_line
 from flowgraph.command.react import reacted
 from flowgraph.command.remove import remove_named
 from flowgraph.command.start import start_feature_item
@@ -143,6 +144,8 @@ def _written(
             return note_named(
                 args.id, kind, text, store, now, about, governs, mark, supersedes, side
             )
+        case "place":
+            return place_line(args.ref, args.side, store)
         case "verify" if args.no is not None:
             return verify_item_no(args.id, args.no, store, now)
         case "verify":

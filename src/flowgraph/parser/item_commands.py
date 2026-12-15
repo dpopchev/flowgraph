@@ -11,7 +11,7 @@ from flowgraph.parser.board import add_board
 from flowgraph.parser.brief import brief_command
 from flowgraph.parser.decision_options import add_decision
 from flowgraph.parser.flow import flow_command
-from flowgraph.parser.knowledge import knowledge_command, note_command
+from flowgraph.parser.knowledge import knowledge_command, note_command, place_command
 from flowgraph.parser.land_command import land_command
 from flowgraph.parser.start import start_command
 from flowgraph.parser.terms import terms_command
@@ -108,6 +108,7 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
     )
     add_decision(remove, spike=False)
     note = note_command(commands)
+    place = place_command(commands)
     verify = new_command(
         commands, "verify", "keep the answer of the closing of a completed Story, Bug or Upkeep"
     )
@@ -224,6 +225,7 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         "land": land,
         "remove": remove,
         "note": note,
+        "place": place,
         "verify": verify,
         "release": release,
         "knowledge": knowledge,

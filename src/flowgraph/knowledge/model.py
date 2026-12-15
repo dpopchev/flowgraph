@@ -1,8 +1,8 @@
 """A knowledge line: what a work item learned, kept on it in the order it was noted.
 
-A line is never amended or removed: a later line supersedes one by naming its ref. Its kind is a
-sum type: the finding, the decision and the deviation. It may carry one mark, given when it is
-noted and never changed.
+A line is never amended or removed, but for its side, set once by fgraph place: a later line
+supersedes one by naming its ref. Its kind is a sum type: the finding, the decision and the
+deviation. It may carry one mark, given when it is noted and never changed.
 """
 
 from collections.abc import Sequence

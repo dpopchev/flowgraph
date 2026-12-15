@@ -195,8 +195,8 @@ do: `fgraph amend` of a started item keeps one with the part it rewrites, and
 `fgraph note` keeps one alone. A line may carry one
 mark, a sum of three with no mark: standing, the line holds until a later line
 supersedes it, and open, the line is not settled yet; a line of any kind takes
-one. The mark is given when the line is noted and, as the line, never amended;
-no command reads it, `fgraph show` (of an item or of its ref, `fgraph show S-0001#1`) and
+one. The mark is given when the line is noted and, as the line, never amended, but for
+its side, set once by fgraph place; no command reads it, `fgraph show` (of an item or of its ref, `fgraph show S-0001#1`) and
 `fgraph knowledge` list it. A line is live
 until a later line supersedes it, whatever its mark: a line with no mark, a standing
 one and an open one alike, the decision of the developer of 2026-11-23 (S-0104); a
@@ -204,12 +204,13 @@ superseded line stays superseded when the line that supersedes it is superseded 
 turn; live is derived from the record and stored nowhere. The text says
 something, so a blank one is refused where the line is built. A line is noted
 with `fgraph note` in Backlog, started, Completed or Removed alike, and is never
-amended or removed: it is added after the lines the item keeps already. A line
+amended or removed, but for its side, set once by fgraph place: it is added after
+the lines the item keeps already. A line
 is named by its ref, `<id>#<place>`, as `S-0001#2`, the place counted from 1
 among every line of the item in the order noted (the reason of a work item removed with
 `--about` or `--governs` is kept as a decision line of its own, with no mark, added at the
 removal; one removed before holds none); it is stable because a line is
-never amended or removed and each is added last. A later line supersedes an
+never amended or removed, but for its side, and each is added last. A later line supersedes an
 earlier one by naming its ref, on any work item or Feature; the supersede is
 kept on the later line and the earlier one is never rewritten, so a superseded
 line stays in the record.
@@ -3065,7 +3066,16 @@ and its merge tool.
   word is refused when read, naming the file; the views end the line with
   `(side project)` right after its mark, and with nothing for a line with no
   side, never guessed, and every JSON line holds `side`, the word or null, among its
-  ten keys; another word exits 2 by the choices of the option, nothing written. The later line of
+  ten keys; another word exits 2 by the choices of the option, nothing written.
+  A line noted with none is placed later, once, with
+  `fgraph place REF --side project` or `--side process` (S-0313): the key `side` is
+  written into the table of that line, the one exception to a line never being
+  amended, and its text, ref, kind and mark stay as noted; it takes a line of a
+  Feature, of a work item in any state and one a later line supersedes, and three
+  refusals exit 2 with nothing written: a line that holds a side, `S-0001#2 holds the
+  side process already: a side is set once`; a ref the record lacks, `S-0001#9 is no
+  knowledge line of the record: fgraph knowledge lists each line with its ref`; and
+  another word than a side, by the choices of the option. The later line of
   a supersede holds the key `supersedes`, the list of the refs it names, only
   when it names some; `fgraph note` takes `--supersedes REF` once per line. The
   file written is that of the item the later line is noted on, saved whole as

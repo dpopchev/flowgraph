@@ -118,6 +118,15 @@ kind = "deviation"
 text = "T-1090 changed one more thing in tests/functional/test_mcp_terms.py than its description said (nothing else in that file changes): the JSON of fgraph terms shows relations, and that file runs relate in the same session after the tool terms, so fgraph terms --format json read after the session differed from the tool's answer in the part_of of gate. Lane sonnet-s0211 added a module-scope fixture listing that reads fgraph terms --format json before the session, which session depends on, and test_terms_gives_what_fgraph_terms_prints_in_json compares the tool's answer with it. The file is named by the brief; noted by the coordinator on 2026-12-05."
 noted = 2026-12-05 06:02:33+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0211#3 is answered by S-0211 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:47:43+00:00
+side = "process"
+supersedes = [
+    "S-0211#3",
+]
+
 [[progress]]
 text = "red: exit 1 (--runxfail: 5 marked tests fail, unrecognized arguments: --format json; tool gives text)"
 noted = 2026-12-05 05:30:47+00:00

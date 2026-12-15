@@ -1,5 +1,5 @@
 id = "B-0194"
-state = "started"
+state = "completed"
 title = "Cut the unsets of an absent key by fgraph config unset that leave a hand-edited config.toml uncommitted from every one to none"
 description = "Filed from the open line B-0056#1 on the word of the developer of 2026-12-15 (all), after the review of the open lines by sonnet-openfindings. Its observed was read from the code; drafter haiku-b0194 ran it on 2026-12-15 (fgraph 0.58.0, main at 77ce83e3c) and it holds in a narrower form: the steps as first filed write the whole file by hand, the unset rewrites it in the form of the store and commits it, so only a hand edit that leaves the file as the store would write it is left uncommitted. Observed, expected and steps are amended to that run. Beside it in the same record fgraph config set status.backlog 10 and fgraph config unset status.backlog, a key present, each commit the edit. fgraph mcp has no tool for an unset."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-15 09:54:17+00:00
 started = 2026-12-15 11:04:45+00:00
+completed = 2026-12-15 11:14:56+00:00
 agent = "haiku-b0194"
+commit = "8e62aa802"
 filed_during = "B-0056"
 amends = "B-0056"
 

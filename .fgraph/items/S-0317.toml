@@ -61,6 +61,15 @@ check = "uv run pytest -q tests/risk/test_risk.py"
 expected_output = "src/flowgraph/risk/model.py, a new file, holds RISK and its id R-0001, src/flowgraph/store/store.py holds HELD_KINDS, and tests/risk/test_risk.py pins the item file of a Risk."
 created = 2026-12-15 13:38:22+00:00
 
+[[tasks]]
+id = "T-1866"
+state = "backlog"
+title = "Print the trigger, the impact and the response of a Risk in fgraph show"
+description = "The criterion of the JSON of show and of brief gains trigger, impact and response, null for every other kind; the text of every other kind is unchanged. Changes src/flowgraph/work_item/views.py, src/flowgraph/status/show_document.py, tests/status/test_risk_shown.py (new), tests/status/test_show_document.py, tests/status/test_criterion_unchanged.py, tests/brief/test_document.py, tests/functional/test_show_json.py and docs/domain-model.md (the criterion keys of brief and of show, eleven parts become fourteen).\nRead only: src/flowgraph/status/show.py.\nOut of bounds: the brief of a Risk (S-0325)."
+check = "uv run pytest -q tests/status/test_risk_shown.py"
+expected_output = "src/flowgraph/work_item/views.py carries the three parts, and tests/status/test_risk_shown.py, a new file, pins the text and the JSON of fgraph show of a Risk."
+created = 2026-12-15 13:38:25+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "A Risk is added and shown safely when it stands beside the four kinds every command loops over, in a list of its own that only the commands taught to read it use. From the draft of opus-s0317 of 2026-12-15 on main at 62f51f164: eight Tasks, the first a guard; its sample passed make check (10232 passed), 43 files, +911 -121. With the Risk put in the one list instead, 67 tests failed, fgraph start with no id started the Risk as work, and an item filed during a Risk made every command tried exit 2. Invariant 4 cannot be held as written: goal, verify, reorder and commit never take a Risk, so they refuse its id, and it does not say that a listing still prints its output before the warning. Named by no Story of F-0055: the amend, the note and the remove of a Risk, and its depends_on, which S-0319 needs. Seen beside it: the prefix R makes r1 and r2 ids, so a term of such a name is refused, read in the code and not run. Not tried: the tracker with a Risk, and the time on a large record."

@@ -2875,7 +2875,10 @@ commit, a Task as a work item.
   file at the top alone, a pattern is not read, the check of the Task is not
   part of the brief. Each text is read up to the words `Out of bounds:` alone (the decision of
   2026-11-30 on B-0053), so a file or a directory a Task puts out of bounds after them names no
-  file; `check_files_named`, `commit_task` and `not_named_of` read it the same. The files under
+  file; `check_files_named`, `commit_task` and `not_named_of` read it the same.
+  The words `Read only:` end a text the same way, for a file a Task cites and does not
+  change: a start beside a work item that changes it is not refused, and a commit that
+  changes it is (B-0195). The files under
   the directory of the record are never asked, since
   `fgraph` commits its own writes there. A file not named exits 2 with the line
   below, each such file listed, nothing saved and the check of the Task not run:
@@ -4114,7 +4117,9 @@ development too.
   Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001
   first`. A word is a file by `path_words` of `named_files.py`, read up to the
   words `Out of bounds:` alone, kept when it holds a slash (no `://`) or is a name
-  with an extension, and it is not under a path of `development.shared_paths`;
+  with an extension, and it is not under a path of `development.shared_paths`.
+  The words `Read only:` end a text the same way, for a file a Task cites and does not
+  change, so such a file is held by no start (B-0195);
   a word ending in a slash names no file at start, so the start judge holds two
   work items apart only by a file both name (B-0087); the commit scope gate still
   reads such a word as the files under it. A file under a shared path

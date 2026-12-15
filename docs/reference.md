@@ -1282,8 +1282,11 @@ from the top of the repository or by a directory of two segments or more with a 
 number or a test name after a colon cut, so `src/a.py:12` names `src/a.py`; a word holding `*`, `?` or `[` is a glob that names a kind of
 file, never one file, so it names none (`test_*.py` names no file, B-0171); each text
 is read up to the words `Out of bounds:` alone, so what a Task puts out of bounds after them
-names no file (B-0053), and `fgraph commit` and `fgraph brief --not-named` read the same; the
-files of the record are never asked; with the development off nothing is asked:
+names no file (B-0053), and `fgraph commit` and `fgraph brief --not-named` read the same.
+The words `Read only:` end a text the same way, for a file a Task cites and does not
+change: a start beside a work item that changes it is not refused, and a commit that
+changes it is (B-0195). The files of the record are never asked; with the development
+off nothing is asked:
 
 ```sh
 fgraph complete T-0001 --commit 3e9ae5c

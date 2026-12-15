@@ -50,6 +50,15 @@ kind = "decision"
 text = "The developer decided on 2026-12-06 (go): T-1075 is reviewed and kept as drafted, with the draft's assumptions (1) to (4) kept: test_feature_remove.py, test_feature_about.py and test_feature_knowledge.py move to tests/command with the rest; no file for command.next; U-0060 is completed. U-0066 starts now beside S-0217, with which it shares no file."
 noted = 2026-12-06 06:30:16+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0066#1 is answered by U-0066 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:48:48+00:00
+side = "process"
+supersedes = [
+    "U-0066#1",
+]
+
 [[progress]]
 text = "red: exit 1 (test -f tests/command/test_land.py fails; grep flowgraph.command in tests lists exactly the 14 files)"
 noted = 2026-12-06 06:30:42+00:00

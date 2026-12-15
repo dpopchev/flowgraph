@@ -141,11 +141,6 @@ def mark_name(mark: Mark) -> str:
             assert_never(unreachable)
 
 
-def mark_text(mark: str) -> str:
-    """The mark as a view ends the text of a line with it; empty for none."""
-    return f"  ({mark})" if mark else ""
-
-
 def make_knowledge_line(
     kind: KnowledgeKind,
     text: str,
@@ -176,21 +171,6 @@ def knowledge_row(line: KnowledgeLine) -> KnowledgeRow:
         mark_name(line.mark),
         list(line.supersedes),
     )
-
-
-def about_text(about: Sequence[str]) -> str:
-    """The terms a line is about as a view ends the line with them; empty for none."""
-    return f"  (about {', '.join(about)})" if about else ""
-
-
-def governs_text(governs: Sequence[str]) -> str:
-    """The files a line governs as a view ends the line with them; empty for none."""
-    return f"  (governs {', '.join(governs)})" if governs else ""
-
-
-def superseded_text(refs: Sequence[str]) -> str:
-    """The refs of the lines that supersede a line as a view ends it with them; empty for none."""
-    return f"  (superseded by {', '.join(refs)})" if refs else ""
 
 
 def line_ref(item: str, place: int) -> str:

@@ -16,18 +16,16 @@ from flowgraph.across.knowledge_day import none_listed, sought
 from flowgraph.across.term_about import term_asked
 from flowgraph.feature import feature_detail
 from flowgraph.knowledge import zoned_day
+from flowgraph.knowledge.ends import about_text, governs_text, mark_text
 from flowgraph.knowledge.model import (
     DECISION,
     DEVIATION,
     FINDING,
     KnowledgeRow,
-    about_text,
-    governs_text,
     kind_name,
     line_ref,
     make_mark,
     mark_name,
-    mark_text,
 )
 from flowgraph.parent import parse_feature_id
 from flowgraph.store.store import KINDS, Store

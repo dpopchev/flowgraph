@@ -25,3 +25,12 @@ check = "uv run pytest -q tests/functional/test_config_equal_to_main.py && grep 
 guard = true
 expected_output = "tests/functional/test_config_equal_to_main.py, a new file of seven tests, one assert each, run on a real git repository in tmp_path. Five are marked pytest.mark.xfail(strict=True) with a reason naming B-0198: fgraph config unset status.backlog that puts a hand-edited config.toml back to the committed one exits 0, prints \"unset status.backlog = 1\" and leaves git status --short empty; fgraph config set of the committed value over a hand edit exits 0 and leaves it empty. Two hold today: that unset makes no commit, and that set makes none."
 created = 2026-12-15 12:31:35+00:00
+
+[[tasks]]
+id = "T-1861"
+state = "backlog"
+title = "Make no commit for record files that equal the commit of main"
+description = "Changes src/flowgraph/development/commit_git.py (commit_files alone, about nine lines with its docstring), src/flowgraph/development/work_tree.py (the docstring of the field commit_files alone), tests/development/git/test_commit_git.py (the unit tests, written first and seen failing) and tests/functional/test_config_equal_to_main.py (the five marks removed, the eighth test added). The eighth test holds the one way the work of a Task could reach the new answer: if it fails, with a commit told that was not made, block the Task naming it and do not work around it.\nThe last Task of the work item: its commit runs the gate make check.\nRead only: src/flowgraph/development/commit.py, src/flowgraph/development/commit_task.py, src/flowgraph/development/bump.py, tests/functional/command.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_config_equal_to_main.py tests/development/git tests/development/commit && ! grep -q xfail tests/functional/test_config_equal_to_main.py"
+expected_output = "commit_files of src/flowgraph/development/commit_git.py, given files that all exist and that git lists no change of after the git add, makes no commit and answers the sha of HEAD; a file gone is still committed as a deletion, and a path git does not know is still refused. tests/development/git/test_commit_git.py shows it, and that one file equal and one changed make a commit holding the changed one alone. tests/functional/test_config_equal_to_main.py holds no xfail mark and an eighth test: fgraph commit of a Task whose one file was staged and then put back as on main is refused and makes no commit."
+created = 2026-12-15 12:31:36+00:00

@@ -8,6 +8,7 @@ from flowgraph.criterion.blank import said
 from flowgraph.criterion.cases import Cases
 from flowgraph.criterion.comparison import Chosen, Comparison
 from flowgraph.criterion.failing import Failing
+from flowgraph.criterion.hazard import Hazard
 from flowgraph.criterion.invariants import Invariants
 
 
@@ -101,11 +102,12 @@ Criterion = (
     | Answer
     | Comparison
     | Chosen
+    | Hazard
 )
 
 # The criterion of a work item not completed: the one its kind takes, never yet answered.
 OpenCriterion = (
-    Scenario | Invariants | Cases | Defect | Reproduced | Failing | Hypothesis | Comparison
+    Scenario | Invariants | Cases | Defect | Reproduced | Failing | Hypothesis | Comparison | Hazard
 )
 
 # What a criterion of each form states, as a refusal words it.
@@ -120,6 +122,7 @@ STATES: Mapping[type[Criterion], str] = {
     Answer: "a hypothesis and its decision",
     Comparison: "options compared on measures",
     Chosen: "options compared on measures and its decision",
+    Hazard: "a trigger and an impact",
 }
 
 

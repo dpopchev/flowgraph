@@ -6,6 +6,7 @@ from flowgraph.criterion.blank import said
 from flowgraph.criterion.cases import Cases
 from flowgraph.criterion.comparison import Chosen, Comparison, options_listed
 from flowgraph.criterion.failing import Failing
+from flowgraph.criterion.hazard import Hazard
 from flowgraph.criterion.invariants import Invariants
 from flowgraph.criterion.model import (
     STATES,
@@ -58,6 +59,7 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
             | Failing()
             | Answer()
             | Chosen()
+            | Hazard()
         ):
             if decision is not None:
                 raise DecisionError(

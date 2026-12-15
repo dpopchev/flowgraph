@@ -26,6 +26,7 @@ from flowgraph.criterion import (
     make_comparison,
     make_defect,
     make_failing,
+    make_hazard,
     make_hypothesis,
     make_invariants,
     make_reproduced,
@@ -40,6 +41,7 @@ from flowgraph.held.criterion_file import (
     CriterionFile,
     DefectFile,
     FailingFile,
+    HazardFile,
     HypothesisFile,
     InvariantsFile,
     ReproducedFile,
@@ -83,6 +85,8 @@ def criterion_held(held: AnyCriterionFile) -> OpenCriterion:
             return make_hypothesis(held.hypothesis)
         case ComparisonFile() | ChosenFile():
             return make_comparison(held.options, held.measures)
+        case HazardFile():
+            return make_hazard(held.trigger, held.impact, held.response)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -106,6 +110,7 @@ def decision_held(held: AnyCriterionFile) -> Decision | None:
             | FailingFile()
             | HypothesisFile()
             | ComparisonFile()
+            | HazardFile()
         ):
             return None
         case _ as unreachable:

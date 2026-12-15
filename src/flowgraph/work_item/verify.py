@@ -17,6 +17,7 @@ from flowgraph.criterion import (
     Comparison,
     Defect,
     Failing,
+    Hazard,
     Hypothesis,
     Invariants,
     Reproduced,
@@ -61,7 +62,7 @@ def _expected_of(item: CompletedWorkItem) -> str:
     """What the Bug a no files expects: the Then of a Story or an Upkeep, the invariants of a
     Then stated in invariants or its cases as `input => output`, one a line, the expected of a Bug.
 
-    Raises NotVerifiableError for a Spike, which takes no answer of a closing.
+    Raises NotVerifiableError for a Spike or a Risk, which take no answer of a closing.
     """
     match item.criterion:
         case Scenario():
@@ -74,6 +75,8 @@ def _expected_of(item: CompletedWorkItem) -> str:
             return item.criterion.expected
         case Hypothesis() | Answer() | Comparison() | Chosen():
             raise NotVerifiableError(f"{work_item_id_text(item.id)} is a Spike: {TAKES}")
+        case Hazard():
+            raise NotVerifiableError(f"{work_item_id_text(item.id)} is a Risk: {TAKES}")
         case _ as unreachable:
             assert_never(unreachable)
 

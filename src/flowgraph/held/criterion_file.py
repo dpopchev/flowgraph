@@ -122,6 +122,17 @@ class ChosenFile(BaseModel):
     answer: str
 
 
+class HazardFile(BaseModel):
+    """The criterion table of the file of a Risk: its trigger, its impact and, where it has one,
+    its response, keys no other table holds."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    trigger: str
+    impact: str
+    response: str | None = None
+
+
 # The criterion table of a work item file, in the form its kind takes.
 AnyCriterionFile = (
     CriterionFile
@@ -134,4 +145,5 @@ AnyCriterionFile = (
     | AnswerFile
     | ComparisonFile
     | ChosenFile
+    | HazardFile
 )

@@ -84,6 +84,7 @@ work ends in.
 | `Bug` | exactly one | Observed (what happens), Expected (what we wish to see), Steps (the commands that reproduce it from an empty repository) and Seen on (what it was seen on: a version or a commit sha); a Bug filed before holds the first two alone |
 | `Upkeep` | exactly one | Given / When, where the When already runs, and a Then, one state or as invariants or as cases, says it still holds |
 | `Spike` | exactly one | a hypothesis, as a yes/no question, or a `Comparison`, two options or more compared on one measure or more, answered by one of its options (`Chosen`); `fgraph amend` moves a Spike in Backlog from one to the other |
+| `Risk` | exactly one | a `Hazard`: Trigger (what is observed when it happens), Impact (what it costs then) and, where one is given, Response (what is planned while it is open) |
 | `Task` | exactly one | Expected output: an artifact created, or a content change in a named artifact |
 
 One example per kind:
@@ -3503,7 +3504,8 @@ and its merge tool.
   (`src/flowgraph/criterion/comparison.py`, built only by `make_comparison`), which its
   completion turns into a `Chosen`, the options and measures with its decision and one of
   its options as its answer, a word that is none of them refused by `settled`
-  (`src/flowgraph/criterion/settle.py`). `criterion_parts`,
+  (`src/flowgraph/criterion/settle.py`); or a `Hazard`, the trigger, the impact and the
+  response of a Risk (`src/flowgraph/criterion/hazard.py`, built only by `make_hazard`). `criterion_parts`,
   `criterion_rules` and `criterion_compared` read a criterion by name in
   `src/flowgraph/criterion/parts.py`. Each
   kind keeps only its kind, its id functions and those names; the kinds are

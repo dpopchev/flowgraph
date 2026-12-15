@@ -54,6 +54,7 @@ kind = "decision"
 text = "The lines of a term are read up: the lines about the term and about each term it is a kind or part of, in every read of fgraph about. Why: fgraph about TERM --through already reads up since S-0266, the rules of a kind hold for each thing that is a kind of it, and a second direction for the same question has no word to tell it apart (S-0266#1); the probe of lane haiku-q0011 on fgraph 0.48.0 showed bare about gate listing the lines of its part lane while about lane left out the line of gate. Not taken: keeping both directions under distinct names. Follows: a Story where bare fgraph about TERM (src/flowgraph/about/view.py:124) and fgraph about T1 T2 --through (src/flowgraph/about/several.py:98) read up as src/flowgraph/about/term.py terms_above does. Decided by the developer on 2026-12-10 (guard), from the progress note of lane haiku-q0011 at de8c8ab9. (answer yes)"
 noted = 2026-12-10 16:30:11+00:00
 mark = "standing"
+side = "project"
 about = [
     "term",
 ]

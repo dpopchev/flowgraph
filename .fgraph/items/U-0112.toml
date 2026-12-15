@@ -69,3 +69,16 @@ about = [
     "tracker",
     "resolution",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0112#2 is answered by U-0112 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on its text alone, not checked against the code: it was left for the close of F-0052. Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:45:53+00:00
+side = "process"
+about = [
+    "tracker",
+    "resolution",
+]
+supersedes = [
+    "U-0112#2",
+]

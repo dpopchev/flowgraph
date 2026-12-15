@@ -28,13 +28,14 @@ invariants = [
 
 [[tasks]]
 id = "T-1807"
-state = "backlog"
+state = "started"
 title = "Write the criterion test of S-0309"
 description = "Changes tests/functional/test_knowledge_side.py alone, a new file, run in process through tests/functional/command.py, its fixture that of tests/functional/test_note_side.py, its lines written with fgraph note --side, its tool test built as the tool test of that file is. The refusal of another word is pinned by its last line and never by exit 2 alone, which argparse already gives the unknown flag today; no test is written for that exit status alone. Run it once with --runxfail before the commit and see the seven marked tests fail and the eighth pass, as drafter sonnet-s0309 saw on main at b5b0322ce.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_knowledge_side.py"
 guard = true
 expected_output = "tests/functional/test_knowledge_side.py, run in process, one assert per test, on a record whose Story holds a line noted on the side of the project, one on the side of the process and one with no side. Seven tests marked pytest.mark.xfail(strict=True), each failing today: --side project lists the line of the project and none of the process; --side process lists the line of the process and none of the project; the JSON is narrowed as the text is; a line placed on no side is in neither list; with no line of the side the text reads \"no project knowledge lines in the record\"; another word is refused with a last line naming project and process; the tool knowledge given side project lists the first line and not the second. One test unmarked, holding today: fgraph knowledge with no --side lists every line as before."
 created = 2026-12-15 06:01:12+00:00
+started = 2026-12-15 06:02:22+00:00
 
 [[tasks]]
 id = "T-1808"

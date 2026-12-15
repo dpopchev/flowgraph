@@ -156,7 +156,7 @@ def test_a_finding_on_a_task_stays_refused(record: Path) -> None:
     outcome = fgraph(["note", "T-0001", "--finding", "x"], record)
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
-        ["fgraph: error: 'T-0001' is no Story, Upkeep, Bug or Spike id"],
+        ["fgraph: error: 'T-0001' is no Story, Upkeep, Bug, Spike, Risk or Feature id"],
     )
 
 

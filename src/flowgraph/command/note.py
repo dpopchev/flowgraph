@@ -8,7 +8,7 @@ from flowgraph import work_item
 from flowgraph.across.feature_item import is_feature_id
 from flowgraph.feature import note_feature
 from flowgraph.item.commands import MESSAGE, Written
-from flowgraph.item.id import parse_work_item_id_of_any_kind
+from flowgraph.item.id import parse_amended_id
 from flowgraph.knowledge import UNMARKED, KnowledgeKind, Mark
 from flowgraph.parent import feature_id_text, parse_feature_id
 from flowgraph.record import Now
@@ -36,7 +36,7 @@ def note_item(
     WorkItemIdError when the text is the id of no kind, WorkItemNotFoundError when the record
     holds no such item and EmptyPartError when the text is blank; nothing is saved.
     """
-    item_id = parse_work_item_id_of_any_kind(item)
+    item_id = parse_amended_id(item)
     work_item.note_work_item(
         item_id=item_id,
         kind=kind,

@@ -9,7 +9,6 @@ from tests.functional.command import Outcome, fgraph, files_of, runs
 
 pytestmark = pytest.mark.functional
 
-NOTE = pytest.mark.xfail(strict=True, reason="S-0326: fgraph note does not take a Risk yet")
 REMOVE = pytest.mark.xfail(strict=True, reason="S-0326: fgraph remove does not take a Risk yet")
 
 RISK = ("add", "risk", "The push of main is refused", "--trigger", "land exits 1")
@@ -139,7 +138,6 @@ def test_add_risk_about_no_term_warns_as_the_other_kinds_do(tmp_path: Path) -> N
     )
 
 
-@NOTE
 @pytest.mark.parametrize("kind", ["finding", "decision", "deviation"])
 def test_note_adds_a_line_to_a_risk_and_show_prints_it(kind: str, held: Path) -> None:
     noted = fgraph(("note", "R-0001", f"--{kind}", "a fact"), held)
@@ -147,7 +145,6 @@ def test_note_adds_a_line_to_a_risk_and_show_prints_it(kind: str, held: Path) ->
     assert (noted.out, fgraph(SHOWN, held).out.endswith(line)) == ("noted R-0001\n", True)
 
 
-@NOTE
 def test_note_of_a_progress_line_on_a_risk_is_refused_and_writes_nothing(held: Path) -> None:
     before = files_of(held / ".fgraph")
     refused = fgraph(("note", "R-0001", "--progress", "a step"), held)
@@ -155,7 +152,6 @@ def test_note_of_a_progress_line_on_a_risk_is_refused_and_writes_nothing(held: P
     assert (error_of(refused), files_of(held / ".fgraph")) == ((2, said + "R-0001"), before)
 
 
-@NOTE
 def test_knowledge_warns_of_the_risk_whose_line_it_leaves_out(held: Path) -> None:
     runs(held, ("note", "R-0001", "--finding", "a fact"))
     listed = fgraph(("knowledge",), held)
@@ -165,7 +161,6 @@ def test_knowledge_warns_of_the_risk_whose_line_it_leaves_out(held: Path) -> Non
     )
 
 
-@NOTE
 def test_place_and_show_of_a_line_of_a_risk_say_it_is_not_read_yet(held: Path) -> None:
     runs(held, ("note", "R-0001", "--finding", "a fact"))
     placed = fgraph(("place", "R-0001#1", "--side", "project"), held)

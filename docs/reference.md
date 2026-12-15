@@ -4144,7 +4144,7 @@ The rest of fgraph does not read a Risk yet (S-0317), and each command says so o
 - A command that only reads, given the Risk, `about` or `brief`, prints `[WARN] not implemented
   yet: fgraph brief of a Risk: nothing is done with R-0001` alone, exit 0.
 - A command that would change the Risk, `start`, `block`, `unblock`, `complete`, `land`,
-  `remove`, `note` or `hand`, or write an item that names it, `add task --parent`, `--depends-on`,
+  `remove`, `note --progress` or `hand`, or write an item that names it, `add task --parent`, `--depends-on`,
   `--filed-during`, `--amends` or `--superseded-by`, writes nothing and exits 2:
   `fgraph: error: fgraph start does not take a Risk yet: nothing is done with R-0001`. So does the
   `remove` of the Feature it is under, which removes what is under it: `fgraph remove does not take
@@ -4162,6 +4162,19 @@ criterion, `--trigger`, `--impact` and `--response`, one alone or several togeth
 `--realizes`, which a Risk has no criterion to realize: `R-0001 has no realizes: a Risk realizes
 no criterion`. `--depends-on` names the Story, Upkeep, Bug or Spike the Risk waits for, in place
 of those it had, and `none` takes them away; a Risk, a Feature or an id the record lacks exits 2.
+
+`fgraph note` keeps a finding, a decision or a deviation on a Risk as on a Story, and `fgraph
+show` prints the line under Knowledge (S-0326). A progress line, `fgraph note R-0001 --progress`,
+exits 2 as `fgraph note --progress does not take a Risk yet: nothing is done with R-0001`: a
+Risk takes no Task yet. `fgraph knowledge` does not list the lines of a Risk (S-0325): it prints
+its output, then `[WARN] not implemented yet: fgraph knowledge of a Risk: R-0001 is left out` for
+each Risk that keeps a line, exit 0. `fgraph show R-0001#1` of one of them prints `[WARN] not
+implemented yet: fgraph show of a line of a Risk: nothing is done with R-0001#1` alone, exit 0, and
+`fgraph place R-0001#1` exits 2 with `fgraph place does not take a Risk yet`.
+
+A Risk named by a relation, as `fgraph amend S-0001 --depends-on R-0002`, is refused with exit 2
+naming the option, `fgraph amend --depends-on does not take a Risk yet: nothing is done with
+R-0002`, since the command takes a Risk and the option takes none yet.
 
 A Feature groups work items toward one bigger outcome. It states one or more
 criteria, what the user experiences, and holds no Task. A work item is added

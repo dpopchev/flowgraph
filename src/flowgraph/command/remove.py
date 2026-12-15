@@ -80,7 +80,8 @@ def removed_under(
     """The work items of the Feature removed with it, in the order of the record.
 
     One left as it is, by `_removed_with`, is not among them; its refusals are raised. A Risk
-    under the Feature is one of them, read apart since rows_under lists the four kinds alone.
+    under the Feature is one of them, read apart since rows_under lists the four kinds alone. A
+    Risk is closed from Backlog, so a completed one stays under a Feature in Backlog as well.
     """
     named = feature_id_text(feature)
     risks = [
@@ -90,8 +91,9 @@ def removed_under(
     ]
     gone = [
         _removed_with(named, store.load_work_item(held), reason, on, begun)
-        for held in (*rows_under(feature, store), *risks)
+        for held in rows_under(feature, store)
     ]
+    gone += [_removed_with(named, store.load_work_item(held), reason, on, True) for held in risks]
     return [item for item in gone if item is not None]
 
 

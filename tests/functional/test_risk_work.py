@@ -222,3 +222,62 @@ def test_remove_of_a_started_feature_is_refused_and_its_risk_stays(held: Path) -
         (2, "fgraph: error: F-0001 cannot be removed: S-0001 is started already"),
         before,
     )
+
+
+CLOSE = ("complete", "R-0001", "--answer", "resolved", "--decision", "the cause is gone")
+ADD_RISK_UNDER = (*RISK, "--impact", "i", "--parent", "F-0001", "--about", "lane")
+ADD_STORY_UNDER = (
+    "add", "story", "A second story", "--given", "a", "--when", "b", "--then", "c",
+    "--parent", "F-0001", "--about", "lane",
+)  # fmt: skip
+TASK = ("add", "task", "Purge the cache", "--parent", "R-0001", "--output", "a purged cache")
+
+
+def test_remove_of_a_feature_keeps_a_closed_risk_under_it_as_completed(held: Path) -> None:
+    removed = runs(held, CLOSE, ("remove", "F-0001", "--reason", "the feature goes"))
+    assert (removed.status, removed.out) == (0, "removed F-0001\n")
+
+
+def test_remove_of_a_feature_keeps_a_closed_risk_its_answer_and_decision(held: Path) -> None:
+    removed = runs(held, CLOSE, ("remove", "F-0001", "--reason", "the feature goes"))
+    shown = fgraph(SHOWN, held).out
+    kept = ("  answer       resolved\n" in shown, "the cause is gone" in shown)
+    assert (removed.status, kept) == (0, (True, True))
+
+
+def test_remove_of_a_feature_beside_a_closed_risk_removes_its_open_items(held: Path) -> None:
+    removed = runs(
+        held, CLOSE, ADD_RISK_UNDER, ADD_STORY_UNDER, ("remove", "F-0001", "--reason", "gone")
+    )
+    assert (removed.status, removed.out) == (0, "removed F-0001\n")
+
+
+def test_remove_of_a_feature_beside_a_closed_risk_removes_its_open_risk(held: Path) -> None:
+    runs(held, CLOSE, ADD_RISK_UNDER, ("remove", "F-0001", "--reason", "gone"))
+    assert "  bucket       removed\n" in fgraph(("show", "R-0002"), held).out
+
+
+def test_remove_of_a_feature_beside_a_closed_risk_removes_its_open_story(held: Path) -> None:
+    runs(held, CLOSE, ADD_STORY_UNDER, ("remove", "F-0001", "--reason", "gone"))
+    assert "  bucket       removed\n" in fgraph(("show", "S-0002"), held).out
+
+
+@pytest.mark.parametrize(
+    ("moves", "error"),
+    [
+        ([TASK, ("start", "R-0001")], "F-0001 cannot be removed: R-0001 is started already"),
+        (
+            [TASK, ("start", "R-0001"), ("block", "R-0001", "--reason", "r", "--waiting-on", "w")],
+            "F-0001 cannot be removed: R-0001 is blocked",
+        ),
+    ],
+    ids=["a-started-risk", "a-blocked-risk"],
+)
+def test_remove_of_a_feature_refuses_a_started_or_blocked_risk_under_it(
+    moves: list[tuple[str, ...]], error: str, held: Path
+) -> None:
+    runs(held, *moves)
+    before = files_of(held / ".fgraph")
+    refused = fgraph(("remove", "F-0001", "--reason", "the feature goes"), held)
+    refusal = (2, f"fgraph: error: {error}")
+    assert (error_of(refused), files_of(held / ".fgraph")) == (refusal, before)

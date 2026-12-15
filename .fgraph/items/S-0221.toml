@@ -100,6 +100,19 @@ about = [
     "landing",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0221#1 is answered by S-0221 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:46:16+00:00
+side = "process"
+about = [
+    "delivery",
+    "landing",
+]
+supersedes = [
+    "S-0221#1",
+]
+
 [[progress]]
 text = "red: exit 2 (collection error, new test modules import NOT_INSTALLED which is missing)"
 noted = 2026-12-07 18:22:49+00:00

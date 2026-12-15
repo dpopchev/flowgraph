@@ -3503,7 +3503,7 @@ and its merge tool.
   (`src/flowgraph/criterion/comparison.py`, built only by `make_comparison`), which its
   completion turns into a `Chosen`, the options and measures with its decision and one of
   its options as its answer, a word that is none of them refused by `settled`
-  (`src/flowgraph/criterion/model.py`). `criterion_parts`,
+  (`src/flowgraph/criterion/settle.py`). `criterion_parts`,
   `criterion_rules` and `criterion_compared` read a criterion by name in
   `src/flowgraph/criterion/parts.py`. Each
   kind keeps only its kind, its id functions and those names; the kinds are

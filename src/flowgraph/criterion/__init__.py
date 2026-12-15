@@ -50,7 +50,6 @@ from flowgraph.criterion.model import (
     make_hypothesis,
     make_reproduced,
     make_scenario,
-    settled,
 )
 from flowgraph.criterion.parts import (
     criterion_compared,
@@ -58,6 +57,7 @@ from flowgraph.criterion.parts import (
     criterion_parts,
 )
 from flowgraph.criterion.run import run_line
+from flowgraph.criterion.settle import settled
 from flowgraph.criterion.warn import not_implemented
 
 __all__ = [

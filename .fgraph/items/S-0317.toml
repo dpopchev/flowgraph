@@ -20,7 +20,8 @@ invariants = [
     "with --trigger and --impact it prints added R-0001, and fgraph show prints the title, the trigger and the impact, and the response where --response was given",
     "with no --trigger, or with no --impact, it is refused with exit 2, the missing option is named and no item is added",
     "--parent, --about, --filed-during and --complexity are taken as fgraph add story takes them",
-    "a command that does not yet read a Risk prints [WARN] not implemented yet: WHAT and exits 0 on a record that holds one",
+    "on the record that then holds the Risk, a command that lists items and leaves the Risk out prints its output, then on error output [WARN] not implemented yet: WHAT, and exits 0, and a command that only reads, given the Risk, prints that warning alone and exits 0",
+    "a command that would change the Risk or write an item that names it, and a command that never takes one, writes nothing, says so on error output and exits 2",
 ]
 
 [[knowledge]]

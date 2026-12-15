@@ -51,3 +51,4 @@ kind = "finding"
 text = "The criterion's run after the tag, by haiku-u0076 on 2026-12-06: fgraph release --version v0.30.0 printed \"tagged v0.30.0 at dbeb0434\" (after the retag decision on U-0076); make dist on main at dbeb0434 (describe --exact-match v0.30.0, tree clean), TMPDIR off /tmp, exited 0 after make check (7422 passed in 713.26s) and built build/dist/flowgraph-0.30.0-py3-none-any.whl (367581 bytes) and flowgraph-0.30.0.tar.gz; the tree stayed clean. The Then holds in full. v0.30.0 holds S-0218, B-0098 and S-0219; no tag is pushed (origin's newest is v0.28.0)."
 noted = 2026-12-06 09:36:48+00:00
 mark = "standing"
+side = "process"

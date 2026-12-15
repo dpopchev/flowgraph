@@ -73,3 +73,16 @@ about = [
     "landing",
     "pull-request",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed: what B-0178#1 left out, the line a rerun of fgraph land prints while its pull request is open that no help names and the wording of docs/reference.md on --approved, is the Bug B-0193; the rest of the line shipped with B-0178, B-0179 and B-0180, each completed and verified yes. Filed on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:55:46+00:00
+side = "project"
+about = [
+    "landing",
+    "pull-request",
+]
+supersedes = [
+    "B-0178#1",
+]

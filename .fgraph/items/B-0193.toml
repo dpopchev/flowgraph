@@ -18,6 +18,11 @@ progress = [
 filed_during = "B-0178"
 amends = "B-0178"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0193 on 2026-12-15 on main at 589d3705c, the installed fgraph: fgraph land --help | grep -c \"waits for its merge\" printed 1, exit 0 (0 and exit 1 before). The help holds the sentence: A run again while its pull request is open, under development.approver = developer, prints \"its pull request URL is open: ID waits for its merge\" and opens none. Not run: the rerun itself against a tracker; its line is read from waiting() of src/flowgraph/command/land_pull.py by drafter haiku-b0193."
+on = 2026-12-15 10:56:29+00:00
+
 [criterion]
 observed = "fgraph land --help holds no word of the line a rerun prints while the pull request of the work item is still open, \"its pull request URL is open: ID waits for its merge\"; fgraph land --help | grep -c \"waits for its merge\" prints 0, exit 1 (read by reviewer sonnet-openfindings on 2026-12-15; the line was left out of B-0178, as B-0178#1 says)."
 expected = "fgraph land --help names what a rerun prints while the pull request is open and that the work item waits for its merge; the same grep prints 1 or more, exit 0."

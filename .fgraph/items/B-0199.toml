@@ -24,3 +24,17 @@ about = [
     "delivery",
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Each version of fgraph is installed in a folder of its own, named by the version, and the link fgraph in the bin folder points to the latest version; a version already installed is left as it is, so a landing installs nothing and a release does. The latest five versions are kept and the older ones deleted. Why: the version changes at a release alone, so the installs of every landing replaced the same 0.58.0 under the sessions that ran it, 26 times on 2026-12-15, with other code each time. What it costs: a landed fix reaches the other sessions at the next release, a landed item is tried from the checkout, and uv tool list does not show the versions. Not taken: a folder per time of install, with those older than a day deleted (the proposal of the coordinator), since it has no meaning to the one who reads it; a guard of the server alone, which leaves the commands failing. Decided by the developer on 2026-12-15 (installs broken down by version and fgraph in bin points to the latest version; then: great go on)."
+noted = 2026-12-15 13:29:09+00:00
+mark = "standing"
+side = "project"
+about = [
+    "delivery",
+    "release",
+]
+governs = [
+    "mk/wheel.mk",
+]

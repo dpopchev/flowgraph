@@ -3,7 +3,7 @@
 Run end to end through `run` on the fake of the port of git (see tests/functional/risk_setup.py).
 A Risk under a Feature is no work item of it: it counts in no number of the Feature, and the
 Feature completes with its last work item while the Risk is open, started or blocked. Each test
-that still fails (the JSON of a Feature) is marked xfail, strict, and names S-0322.
+that failed on main was first marked as expected to fail, strict, naming S-0322; none is left.
 """
 
 import json
@@ -32,7 +32,6 @@ STARTED_MAIN = (
 FIRST_LINE = "  R-0001  The cache goes stale  "
 SECOND_LINE = "  R-0002  The key leaks  "
 OPEN_BLOCK = f"Risks (2)\n{FIRST_LINE}backlog\n{SECOND_LINE}backlog\n"
-XFAIL = "S-0322: fgraph show of a Feature lists its open Risks"
 
 
 @pytest.fixture
@@ -91,7 +90,6 @@ def test_show_of_a_feature_lists_its_open_risks_apart_from_its_work_items(
     assert (shown.status, shown.out, shown.err) == (0, STARTED_MAIN + OPEN_BLOCK, "")
 
 
-@pytest.mark.xfail(strict=True, reason=XFAIL)
 def test_show_json_of_a_feature_holds_its_open_risks_under_risks(
     planned: Path, repo: FakeGit
 ) -> None:
@@ -105,7 +103,6 @@ def test_show_json_of_a_feature_holds_its_open_risks_under_risks(
     )
 
 
-@pytest.mark.xfail(strict=True, reason=XFAIL)
 def test_show_json_of_a_feature_with_no_risk_holds_risks_as_an_empty_list(
     tmp_path: Path,
 ) -> None:
@@ -152,7 +149,6 @@ def test_a_blocked_risk_is_listed_in_in_progress_as_a_blocked_work_item_is(
     )
 
 
-@pytest.mark.xfail(strict=True, reason=XFAIL)
 def test_show_json_of_a_feature_lists_a_started_risk_in_its_bucket(
     planned: Path, repo: FakeGit
 ) -> None:

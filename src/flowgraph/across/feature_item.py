@@ -131,9 +131,9 @@ def show_feature_item(feature: str, store: Store, format_: str = TEXT, zone: tzi
     held = rows_under(feature_id, store)
     rows = in_show_order(held, backlog_as_added(held), store.load_queue())
     bucket = feature_bucket(shown, [row.state for row in rows])
-    if format_ == JSON:
-        return feature_json(detail, rows, bucket)
     risks = risks_under(store, feature_id_text(feature_id))
+    if format_ == JSON:
+        return feature_json(detail, rows, bucket, risks)
     return feature_text(detail, rows, bucket, zone, risks)
 
 

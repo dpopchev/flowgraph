@@ -328,6 +328,7 @@ def test_the_top_level_keys_of_a_feature_are_the_contract() -> None:
         "kind",
         "knowledge",
         "reason",
+        "risks",
         "title",
         "waiting_on",
         "work_items",

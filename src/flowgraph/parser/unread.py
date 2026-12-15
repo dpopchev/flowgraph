@@ -13,22 +13,13 @@ from flowgraph.development.commit import Said
 from flowgraph.item.id import ItemIdError
 from flowgraph.risk import RISK, is_risk_id
 from flowgraph.store.store import Store
-from flowgraph.term import is_term_name
 from flowgraph.work_item import WorkItemRow, parse_work_item_id
-
-# The commands that only read and, given a Risk, do not read it yet.
-READERS = ("about", "brief")
 
 # The options of a relation that takes no Risk yet, by the argument each is parsed into.
 RELATIONS = ("depends_on", "amends", "superseded_by")
 
 # The commands that list the record and leave every Risk out.
 LISTINGS = ("watch",)
-
-# The commands that list what is under the Feature they are given, and those that list what was
-# filed during the work item they are given; show of a Feature lists its Risks itself (S-0322).
-UNDER = ("about", "goal")
-DURING = ("show", "about")
 
 
 class RiskUnreadError(ItemIdError):
@@ -48,8 +39,7 @@ def _named(args: argparse.Namespace) -> list[tuple[str, str]]:
     The option is empty for the item the command is given and the parent of a Task, and is the
     option of a relation, as --depends-on, for a Risk that one names.
     """
-    takes = args.command in READERS
-    named = [("", text) for text in _texts(getattr(args, "id", None))] if takes else []
+    named: list[tuple[str, str]] = []
     for relation in RELATIONS:
         option = "--" + relation.replace("_", "-")
         named += [(option, text) for text in _texts(getattr(args, relation, None))]
@@ -62,23 +52,8 @@ def _given(args: argparse.Namespace) -> list[str]:
 
 
 def _left_out(args: argparse.Namespace, store: Store) -> list[WorkItemRow]:
-    """The rows of the Risks the output of the command leaves out; none for one that lists none.
-
-    A term lists the Risks about it, but not through the edges of --through.
-    """
-    if args.command in LISTINGS:
-        return store.find_work_item_rows(RISK)
-    if args.command not in (*UNDER, *DURING):
-        return []
-    named = _texts(args.id)
-    if not getattr(args, "through", False):
-        under = named if args.command in UNDER else []
-        during = named if args.command in DURING else []
-        rows = store.find_work_item_rows(RISK)
-        return [row for row in rows if row.parent in under or row.filed_during in during]
-    if len(named) > 1 or not is_term_name(named[0]):
-        return []
-    return [row for row in store.find_work_item_rows(RISK) if named[0] in row.about]
+    """The rows of the Risks the output of the command leaves out; none for one that lists none."""
+    return store.find_work_item_rows(RISK) if args.command in LISTINGS else []
 
 
 def risk_said(args: argparse.Namespace, store: Store) -> Said | None:
@@ -92,8 +67,6 @@ def risk_said(args: argparse.Namespace, store: Store) -> Said | None:
     for text in given:
         store.load_work_item(parse_work_item_id(RISK, text))
     nothing = f"nothing is done with {', '.join(given)}"
-    if given and args.command in READERS:
-        return Said("", f"{not_implemented(f'fgraph {args.command} of a Risk: {nothing}')}\n")
     if given:
         raise RiskUnreadError(f"fgraph {_refused(args)} does not take a Risk yet: {nothing}")
     _left_out(args, store)

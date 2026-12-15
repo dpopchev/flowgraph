@@ -3,7 +3,6 @@
 Run end to end through `run` on the files of a record in a temporary directory.
 """
 
-import json
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -99,38 +98,12 @@ def test_a_command_that_never_takes_a_risk_keeps_its_refusal(
 
 @pytest.mark.parametrize(
     "argv",
-    [
-        ("show", "S-0001"),
-        ("about", "F-0001"),
-        ("about", "S-0001"),
-        ("about", "lane", "--through"),
-    ],
-    ids=" ".join,
-)
-def test_what_lists_the_items_beside_a_risk_warns_that_it_is_left_out(
-    argv: Sequence[str], held: Path
-) -> None:
-    listed = fgraph(argv, held)
-    assert (listed.status, "R-0001" in listed.out, listed.err) == (
-        0,
-        False,
-        LEFT_OUT.format(argv[0]),
-    )
-
-
-@pytest.mark.parametrize(
-    "argv",
     [("show", "R-0001"), ("show", "lane"), ("about", "lane"), ("about", "S-0001", "--through")],
     ids=" ".join,
 )
 def test_a_view_that_leaves_no_risk_out_does_not_warn(argv: Sequence[str], held: Path) -> None:
     viewed = fgraph(argv, held)
     assert (viewed.status, viewed.err) == (0, "")
-
-
-def test_the_json_of_a_show_is_followed_by_the_warning_on_the_error_output(held: Path) -> None:
-    shown = fgraph(("show", "S-0001", "--format", "json"), held)
-    assert (json.loads(shown.out)["id"], shown.err) == ("S-0001", LEFT_OUT.format("show"))
 
 
 def test_the_plan_of_the_tracker_lists_the_story_and_the_risk_and_warns_of_none(
@@ -154,28 +127,6 @@ def test_the_plan_of_the_tracker_lists_the_story_and_the_risk_and_warns_of_none(
         True,
         True,
         "",
-    )
-
-
-def test_the_goal_of_a_feature_is_printed_and_warns_of_the_risk_under_it(tmp_path: Path) -> None:
-    task = ("add", "task", "Write it", "--parent", "S-0001", "--output", "x", "--check", "false")
-    under = ("--parent", "F-0001")
-    line = runs(
-        tmp_path,
-        TERM,
-        FEATURE,
-        ("config", "set", "development.enabled", "true"),
-        ("config", "set", "development.driver", "agent"),
-        (*STORY, *under, "--complexity", "low"),
-        task,
-        (*RISK, *under),
-        ("goal", "F-0001"),
-        load_config=read_config,
-    )
-    assert (line.status, line.out[:21], line.err) == (
-        0,
-        "/goal Develop F-0001 ",
-        LEFT_OUT.format("goal"),
     )
 
 

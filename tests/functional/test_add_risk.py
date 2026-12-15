@@ -137,10 +137,11 @@ def test_the_json_of_a_listing_stays_a_document(held: Path) -> None:
     [("about", "R-0001"), ("brief", "R-0001"), ("brief", "R-0001", "--format", "json")],
     ids=["about", "brief", "brief-json"],
 )
-def test_a_command_that_only_reads_given_the_risk_warns_alone(
+def test_a_command_that_only_reads_prints_the_risk_it_is_given(
     argv: Sequence[str], held: Path
 ) -> None:
-    assert fgraph(argv, held) == Outcome(0, "", NOTHING.format(argv[0]))
+    read = fgraph(argv, held)
+    assert (read.status, "R-0001" in read.out, read.err) == (0, True, "")
 
 
 @pytest.mark.parametrize(

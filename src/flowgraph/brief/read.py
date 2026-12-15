@@ -21,7 +21,7 @@ from flowgraph.feature import feature_bucket, feature_detail
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.parent import parse_feature_id
 from flowgraph.status import rows_under
-from flowgraph.store.store import Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.work_item import IN_PROGRESS, WorkItemId, work_item_id_text
 
 
@@ -70,7 +70,7 @@ def brief_of(item: str, store: Store, record: Path, open_git: OpenGit) -> Brief:
     Feature or of a Task, and WorkItemNotFoundError when the record holds no such work item.
     Nothing is written.
     """
-    item_id = parse_work_item_id_of_any_kind(item)
+    item_id = parse_work_item_id_of_any_kind(item, HELD_KINDS)
     detail = bucketed(store.find_work_item_detail(item_id), store)
     feature, feature_about = _feature_of(detail.parent, store) if detail.parent else (None, [])
     governed = tuple(governing(newest_first(settled(collected(store)), None), detail.tasks))

@@ -128,7 +128,7 @@ class TestTheBriefRefusedAsText:
     def test_an_id_that_is_no_work_item_is_refused_naming_the_kinds(
         self, checkout: Path, item: str, repo: FakeGit
     ) -> None:
-        assert "is no Story, Upkeep, Bug or Spike id" in brief(checkout, repo, item).err
+        assert "is no Story, Upkeep, Bug, Spike or Risk id" in brief(checkout, repo, item).err
 
 
 def document(checkout: Path, repo: FakeGit, item: str) -> Any:

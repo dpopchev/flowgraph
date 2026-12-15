@@ -154,7 +154,7 @@ def bucketed(detail: WorkItemDetail, store: Store) -> WorkItemDetail:
     the ids of the work items filed during it, of those it supersedes and of those that amend it,
     the text of the criterion of its Feature it realizes, and each of its knowledge lines with the
     refs of the lines that supersede it, read from the record."""
-    record = record_standing(store)
+    record = record_standing(store, held_rows_by_id)
     return replace(
         detail,
         realized=realized_text(store.features.load_feature, detail.parent, detail.realizes),

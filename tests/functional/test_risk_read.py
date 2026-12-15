@@ -128,7 +128,6 @@ def test_show_and_place_of_a_line_of_a_risk_read_it(held: Path) -> None:
     assert placed.out == "placed R-0001#1 on project\n"
 
 
-@pytest.mark.xfail(strict=True, reason="brief")
 def test_the_brief_of_a_risk_holds_its_parts_its_tasks_its_lines_and_its_terms(held: Path) -> None:
     brief = answered(("brief", "R-0001"), held).out
     for text in (
@@ -145,7 +144,6 @@ def test_the_brief_of_a_risk_holds_its_parts_its_tasks_its_lines_and_its_terms(h
     assert "  answer       accepted\n" in answered(("brief", "R-0002"), held).out
 
 
-@pytest.mark.xfail(strict=True, reason="brief")
 def test_the_brief_of_a_risk_with_no_started_task_is_refused_for_not_named(held: Path) -> None:
     refused = fgraph(("brief", "R-0001", "--not-named"), held)
     assert (refused.status, refused.out, "R-0001 has no started Task" in refused.err) == (
@@ -155,7 +153,6 @@ def test_the_brief_of_a_risk_with_no_started_task_is_refused_for_not_named(held:
     )
 
 
-@pytest.mark.xfail(strict=True, reason="brief")
 def test_about_of_a_risk_its_feature_its_term_and_the_items_around_it(held: Path) -> None:
     about = answered(("about", "R-0001"), held).out
     assert "  feature (1)\n    F-0001  backlog  A feature\n" in about
@@ -174,7 +171,6 @@ def test_about_of_a_risk_its_feature_its_term_and_the_items_around_it(held: Path
     assert json.loads(answered(("about", "R-0001", "--format", "json"), held).out)["kind"] == "risk"
 
 
-@pytest.mark.xfail(strict=True, reason="brief")
 def test_about_of_a_term_lists_its_risk_and_its_lines_through_the_edges(held: Path) -> None:
     through = answered(("about", "lane", "--through"), held).out
     assert "  R-0001  backlog  The cache goes stale  (about lane)\n" in through
@@ -184,7 +180,6 @@ def test_about_of_a_term_lists_its_risk_and_its_lines_through_the_edges(held: Pa
     assert "S-0001  backlog  A story" in waits
 
 
-@pytest.mark.xfail(strict=True, reason="brief")
 def test_show_of_an_item_a_risk_was_filed_during_lists_it_and_the_goal_warns_of_none(
     held: Path,
 ) -> None:

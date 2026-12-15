@@ -10,7 +10,8 @@ from pathlib import Path
 
 from flowgraph.about.links import CarriedFile, CarriedTerm, Touching
 from flowgraph.development.commit import OpenGit
-from flowgraph.status import COMPLETED, rows_by_id
+from flowgraph.status import COMPLETED
+from flowgraph.status.rows import held_rows_by_id
 from flowgraph.store.store import Store
 from flowgraph.work_item import WorkItemRow
 
@@ -46,7 +47,7 @@ def term_files_here(
     top = work_tree.path.resolve()
     folder = record.resolve()
     under = f"{folder.relative_to(top).as_posix()}/" if folder.is_relative_to(top) else None
-    rows = list(rows_by_id(store).values())
+    rows = list(held_rows_by_id(store).values())
     commits = [
         commit
         for row in rows

@@ -35,9 +35,11 @@ from flowgraph.feature import FeatureDetail, feature_bucket, feature_detail
 from flowgraph.item.id import ItemIdError, parse_shown_id
 from flowgraph.parent import FeatureId, feature_id_text, parse_feature_id
 from flowgraph.relation import Standing, depended_on_by
+from flowgraph.risk import RISK
 from flowgraph.shortfall.disk import tree_root
-from flowgraph.status import rows_by_id, rows_under
-from flowgraph.store.store import Store
+from flowgraph.status import rows_under
+from flowgraph.status.rows import held_rows_by_id
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term import TermNotFoundError, is_term_name
 from flowgraph.work_item import WorkItemDetail, WorkItemId
 
@@ -65,8 +67,8 @@ def _feature_line(text: str, store: Store) -> Linked:
 def _item_links(detail: WorkItemDetail, store: Store) -> ItemLinks:
     """The relations of a work item, in the order the view lists them, each with its links."""
     detail = bucketed(detail, store)
-    record = record_standing(store)
-    titles = {row.id: row.title for row in rows_by_id(store).values()}
+    record = record_standing(store, held_rows_by_id)
+    titles = {row.id: row.title for row in held_rows_by_id(store).values()}
     own = [detail.superseded_by] if detail.superseded_by else []
     amends = [detail.amends] if detail.amends else []
     during = [detail.filed_during] if detail.filed_during else []
@@ -87,10 +89,16 @@ def _item_links(detail: WorkItemDetail, store: Store) -> ItemLinks:
 
 def _feature_links(detail: FeatureDetail, feature: FeatureId, store: Store) -> ItemLinks:
     """The links of a Feature: its work items, its terms and its knowledge lines."""
-    record = record_standing(store)
+    record = record_standing(store, held_rows_by_id)
     held = rows_under(feature, store).values()
-    titles = {row.id: row.title for row in held}
-    links = {"work items": _listed([row.id for row in held], titles, record)}
+    risks = [
+        row for row in store.find_work_item_rows(RISK) if row.parent == feature_id_text(feature)
+    ]
+    titles = {row.id: row.title for row in [*held, *risks]}
+    links = {
+        "work items": _listed([row.id for row in held], titles, record),
+        "risks": _listed([row.id for row in risks], titles, record),
+    }
     knowledge = superseded_rows(feature_id_text(feature), detail.knowledge, store)
     return ItemLinks(
         feature_id_text(feature), detail.title, links, _terms(detail.about, store), knowledge
@@ -198,11 +206,11 @@ def about_links(item: str, store: Store, directory: Path, open_git: OpenGit, rec
             if _is_path(item, directory, store, open_git):
                 return file_links(item, directory, store, open_git)
             raise ItemIdError(
-                f"{item!r} is no Story, Upkeep, Bug, Spike or Feature id, no term in the record"
-                " and no file"
+                f"{item!r} is no Story, Upkeep, Bug, Spike, Risk or Feature id, no term in the"
+                " record and no file"
             ) from error
     try:
-        placed = parse_shown_id(item)
+        placed = parse_shown_id(item, HELD_KINDS)
     except ItemIdError:
         if _is_path(item, directory, store, open_git) or _is_new_path(item, directory):
             return file_links(item, directory, store, open_git)

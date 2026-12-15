@@ -13,7 +13,8 @@ from flowgraph.about.links import FileLinks, TouchedTask, Touching
 from flowgraph.across.knowledge_governed import governing, placed
 from flowgraph.development.commit import OpenGit
 from flowgraph.item.id import ItemIdError
-from flowgraph.status import COMPLETED, rows_by_id
+from flowgraph.status import COMPLETED
+from flowgraph.status.rows import held_rows_by_id
 from flowgraph.store.store import Store
 from flowgraph.work_item import WorkItemRow
 
@@ -70,7 +71,7 @@ def file_links(text: str, directory: Path, store: Store, open_git: OpenGit) -> F
             " file is read from git"
         )
 
-    done = [row for row in rows_by_id(store).values() if row.state == COMPLETED]
+    done = [row for row in held_rows_by_id(store).values() if row.state == COMPLETED]
     changed = work_tree.changed_files_of(
         [commit for row in done for commit in (row.commit, *(task.commit for task in row.tasks))]
     )

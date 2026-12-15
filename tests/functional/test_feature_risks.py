@@ -160,21 +160,15 @@ def test_show_json_of_a_feature_lists_a_started_risk_in_its_bucket(
     ]
 
 
-def test_show_of_a_work_item_still_warns_of_a_risk_filed_during_it(
-    planned: Path, repo: FakeGit
-) -> None:
+def test_show_of_a_work_item_lists_a_risk_filed_during_it(planned: Path, repo: FakeGit) -> None:
     runs(planned, repo, [*SECOND, "--filed-during", "S-0001"])
     shown = fgraph(["show", "S-0001"], planned, repo)
-    assert shown.err == "[WARN] not implemented yet: fgraph show of a Risk: R-0003 is left out\n"
+    assert (shown.err, "  filed here   R-0003\n" in shown.out) == ("", True)
 
 
-def test_about_of_a_feature_still_warns_of_its_risks_for_s_0325(
-    planned: Path, repo: FakeGit
-) -> None:
+def test_about_of_a_feature_lists_its_risks_under_risks(planned: Path, repo: FakeGit) -> None:
     listed = fgraph(["about", "F-0001"], planned, repo)
-    assert listed.err == (
-        "[WARN] not implemented yet: fgraph about of a Risk: R-0001, R-0002 are left out\n"
-    )
+    assert (listed.err, "  risks (2)\n    R-0001  backlog  " in listed.out) == ("", True)
 
 
 def test_a_risk_counts_in_none_of_the_numbers_of_its_feature_started_or_landed(

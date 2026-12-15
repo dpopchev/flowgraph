@@ -14,3 +14,13 @@ observed = "While uv tool install --force --reinstall runs, the folder of fgraph
 expected = "A command or a server of fgraph that is running when fgraph is installed again keeps working, or fails with one line that says fgraph was reinstalled and to run it again."
 steps = "With WHEEL the path of a built wheel of flowgraph, and the identity of git given by GIT_AUTHOR_NAME, GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL, in an empty throwaway directory: export UV_TOOL_DIR=$PWD/tools UV_TOOL_BIN_DIR=$PWD/bin ; uv tool install --force --reinstall $WHEEL ; git init -q -b main repo ; cd repo ; git commit -q --allow-empty -m init ; ../bin/fgraph init ; for n in 1 2 3 4 5 6 7 8 ; do ( for i in 1 2 3 4 5 6 7 8 ; do ../bin/fgraph status > /dev/null 2>> ../errors.txt || echo failed >> ../failed.txt ; done ) & done ; sleep 1 ; uv tool install --force --reinstall $WHEEL ; wait ; wc -l ../failed.txt ; grep Error ../errors.txt. For the server: start ../bin/fgraph mcp over stdio, send initialize, and call the tool terms in a loop while the same install runs."
 seen_on = "0.58.0"
+
+[[knowledge]]
+kind = "finding"
+text = "An install of fgraph made in a new folder, with the link fgraph switched to it last by one rename, broke no running fgraph, where the install of today breaks most of those that start or answer inside it. Measured by drafter sonnet-b0199 on 2026-12-15 on an fgraph installed apart: 79 commands beside three installs, 0 failed; 6 servers called through an install, 6 answered; 8 tool commits with fgraph in the gate, 8 committed; the start of a command no slower (427 ms at the least against 446). It leaves about 15 MB per install on the disk, uv tool list no longer shows the current fgraph, and the server has to read the installed version through the link or the note of B-0118 stops. Tried and not enough: uv pip install into the same folder (20 of 66 starts failed); a launcher that answers one line (10 of 83 failures got it). Already so: a server loads every module at its start. The four sightings of the note are explained by the cause, the refused gate of 08:45 (S-0314#1) in kind alone, since that run cannot be repeated. Not tried: a rule that removes old installs; two versions side by side; the first install over the folder of today; whether the server of a Claude session finds fgraph on its PATH; what fgraph land does when its install exits 2. Its sample passed make check (10163 passed)."
+noted = 2026-12-15 13:05:11+00:00
+side = "project"
+about = [
+    "delivery",
+    "mcp-server",
+]

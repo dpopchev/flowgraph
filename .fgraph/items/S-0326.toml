@@ -1,5 +1,5 @@
 id = "S-0326"
-state = "backlog"
+state = "started"
 title = "Extend the items fgraph amend, note and remove change from the four kinds of work item to the Risk"
 description = "Added to F-0055 on 2026-12-15 after the draft of S-0317 found that no Story of it names these commands, so a Risk filed by mistake could be neither corrected nor removed. S-0319 needs the depends_on of a Risk, so this is worked before it. The warning of a Risk about no term, which fgraph add prints for the other kinds, is printed from here on, since the amend it advises works then."
 parent = "F-0055"
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-15 13:37:22+00:00
+started = 2026-12-15 15:54:32+00:00
+agent = "sonnet-s0326"
 depends_on = [
     "S-0317",
 ]

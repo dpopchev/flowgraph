@@ -102,12 +102,13 @@ commit = "ba26ab09dd70b7a340676d1cf1640a68aa489b01"
 
 [[tasks]]
 id = "T-1899"
-state = "backlog"
+state = "started"
 title = "Document the Tasks, the start and the landing of a Risk in the reference and the domain model"
 description = "Changes docs/reference.md (the section on the Risk, the list of what refuses one, note --progress, the landing that prints no run line) and docs/domain-model.md (the row of the Risk, the paragraph on status, the note on the kinds held, the two refusals that name every kind). That the close of a Risk starts no other item is B-0201 and is not written here. The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: tests/functional/risk_setup.py, tests/functional/test_risk_start.py, tests/functional/test_risk_land.py, src/flowgraph/item/commands.py, src/flowgraph/item/moves.py, src/flowgraph/item/id.py, src/flowgraph/item/hand.py, src/flowgraph/item/risk_complete.py, src/flowgraph/store/store.py, src/flowgraph/parser/unread.py, src/flowgraph/command/start.py, src/flowgraph/command/start_branch.py, src/flowgraph/command/land.py, src/flowgraph/command/land_checks.py, src/flowgraph/across/relation_depends.py, src/flowgraph/across/done_item.py, src/flowgraph/status/rows.py, src/flowgraph/status/view.py, src/flowgraph/brief/path_scope.py, src/flowgraph/development/driver.py, src/flowgraph/development/limits.py, src/flowgraph/development/parallel.py, src/flowgraph/development/overlap.py, src/flowgraph/development/scope.py, src/flowgraph/development/task_scope.py, src/flowgraph/development/worktrees.py, src/flowgraph/development/approval.py, src/flowgraph/development/release_since.py, tests/functional/test_add_risk.py, tests/functional/test_risk_unread.py, tests/functional/test_wrong_kind_id.py.\nRead only: docs/agents.md.\nOut of bounds: src/flowgraph/mcp/."
 check = "grep -q 'fgraph land R-0001 --answer' docs/reference.md && grep -q 'lands with the answer mitigated alone' docs/reference.md && grep -q 'since S-0320' docs/domain-model.md && uv run pytest -q tests/functional/test_risk_start.py tests/functional/test_risk_land.py tests/functional/test_risk_unread.py"
 expected_output = "docs/reference.md and docs/domain-model.md say how a Risk takes Tasks, is started and lands, its refusals, and what status, release, verify and show say of it."
 created = 2026-12-15 19:36:44+00:00
+started = 2026-12-15 20:06:57+00:00
 
 [[knowledge]]
 kind = "finding"

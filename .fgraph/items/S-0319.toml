@@ -80,7 +80,7 @@ commit = "986d33575c91693ef68c5c6c66765db55e2add06"
 id = "T-1890"
 state = "blocked"
 title = "List a completed Risk with its answer in fgraph status and its decision in fgraph knowledge"
-description = "The answer stands where the commit of another item does, and the JSON of an item gains the key answer, null for any other kind. knowledge reads the lines of the completed Risks, a later line supersedes one, and its warning names the Risks not completed alone. Changes src/flowgraph/status/view.py, src/flowgraph/status/work_item_lines.py, src/flowgraph/status/board.py, src/flowgraph/status/document.py, src/flowgraph/work_item/views.py, src/flowgraph/work_item/projection.py, src/flowgraph/work_item/file.py, src/flowgraph/work_item/held_file.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_supersede.py, src/flowgraph/parser/unread.py and tests/functional/test_complete_risk.py.\nRead only: src/flowgraph/status/risks.py, src/flowgraph/status/rows.py, src/flowgraph/work_item/flow.py.\nOut of bounds: src/flowgraph/mcp/ and src/flowgraph/store/store.py."
+description = "The answer stands where the commit of another item does, and the JSON of an item gains the key answer, null for any other kind. knowledge reads the lines of the completed Risks, a later line supersedes one, the check of the relations of the record takes that line as held, and the warning of knowledge names the Risks not completed alone. Changes src/flowgraph/status/view.py, src/flowgraph/status/work_item_lines.py, src/flowgraph/status/board.py, src/flowgraph/status/document.py, src/flowgraph/work_item/views.py, src/flowgraph/work_item/projection.py, src/flowgraph/work_item/file.py, src/flowgraph/work_item/held_file.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_supersede.py, src/flowgraph/graph/read.py (check_relations alone), src/flowgraph/parser/unread.py and tests/functional/test_complete_risk.py.\nRead only: src/flowgraph/status/risks.py, src/flowgraph/status/rows.py, src/flowgraph/work_item/flow.py.\nOut of bounds: src/flowgraph/mcp/ and src/flowgraph/store/store.py."
 check = "uv run pytest -q tests/functional/test_complete_risk.py && ! grep -q xfail tests/functional/test_complete_risk.py"
 expected_output = "src/flowgraph/status/view.py lists a completed Risk with its answer under Completed, src/flowgraph/across/knowledge_list.py lists its decision, and tests/functional/test_complete_risk.py holds no xfail mark and passes."
 created = 2026-12-15 17:40:50+00:00
@@ -118,3 +118,8 @@ about = [
     "risk",
     "answer",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1890 also changes src/flowgraph/graph/read.py: with a line that supersedes the decision of a completed Risk, the check of the relations read no line of a Risk and refused the whole record, so every later command exited 2. Seen by lane sonnet-s0319 on 2026-12-15 before its commit; the sample of the draft did not reach it. The check and the expected output of the Task are unchanged. Not taken: the supersede left to S-0325, with the record broken by such a note until then; a refusal of the note. Decided by the coordinator on 2026-12-15."
+noted = 2026-12-15 18:09:30+00:00

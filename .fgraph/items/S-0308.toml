@@ -169,3 +169,15 @@ governs = [
 supersedes = [
     "S-0193#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The choices of the draft of S-0308 (S-0308#1) are settled: they landed and S-0308 was verified yes on main, the side of a term stored as an optional key written for the process alone, with the wordings of its refusals as drafted. One of them is narrowed since: the refusal of the amend of a term of the process by its name alone covers its name and its side, no longer its meaning (B-0190#2). Which terms of flowgraph itself go to the process stays the developer's, one fgraph amend TERM --side process each. Settled by the developer at the close of F-0054 on 2026-12-15 (close)."
+noted = 2026-12-15 08:08:40+00:00
+about = [
+    "term",
+    "side",
+]
+supersedes = [
+    "S-0308#1",
+]

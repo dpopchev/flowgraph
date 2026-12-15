@@ -1,5 +1,5 @@
 id = "B-0200"
-state = "started"
+state = "completed"
 title = "Cut the landings fgraph show answers installed yes for when their install installed nothing from every one to none"
 description = "From the second draft of sonnet-b0199 of 2026-12-15. The cure follows B-0199#2, an install at a release alone: a key that says when the install runs. Not taken, from the draft of sonnet-b0200: a line of the command that fgraph reads, which needs the output captured and one text agreed by every command; the wording alone, which leaves the yes. The default keeps every other record as it is. Under release a line of an install noted at an earlier landing is no longer read, and the answer comes from the release that holds the commit. The key is set in this repository only once a released fgraph that knows it is installed: an older one may refuse a configuration that holds it."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-15 13:51:42+00:00
 started = 2026-12-15 14:41:34+00:00
+completed = 2026-12-15 14:58:58+00:00
 agent = "sonnet-b0200"
+commit = "b8ad6e237"
 filed_during = "B-0199"
 
 [criterion]

@@ -81,6 +81,15 @@ supersedes = [
     "B-0051#1",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0051#3 is answered by B-0051 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:50:09+00:00
+side = "process"
+supersedes = [
+    "B-0051#3",
+]
+
 [[progress]]
 text = "red: exit 4 (file not found: tests/functional/test_brief_not_named_checkout.py)"
 noted = 2026-12-01 13:36:36+00:00

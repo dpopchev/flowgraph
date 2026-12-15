@@ -18,6 +18,7 @@ criteria = [
     "The tools of fgraph mcp add a Risk and take its answer where they complete and land it",
     "fgraph tracker push gives a Risk a counterpart of the type and the tag tracker.type-risk and tracker.tag-risk name",
     "fgraph brief, about, graph, shortfall and knowledge take a Risk as they take the other kinds",
+    "fgraph amend rewrites an open Risk, what it depends on included, fgraph note adds a line to it and fgraph remove takes it out with a reason",
 ]
 
 [[knowledge]]

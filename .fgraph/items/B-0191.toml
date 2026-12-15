@@ -29,3 +29,16 @@ about = [
     "release",
     "delivery",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0191#1 closed with the removal of B-0191 on the word of the developer of 2026-12-15 (remove B-0191); its runs are cited by the reason of the removal, and the refused push of a tag that names no command is filed again when it is met."
+noted = 2026-12-15 10:04:14+00:00
+side = "project"
+about = [
+    "release",
+    "delivery",
+]
+supersedes = [
+    "B-0191#1",
+]

@@ -79,6 +79,11 @@ def knowledge_command(commands: Commands) -> argparse.ArgumentParser:
         help="list the lines of one mark alone: standing or open",
     )
     knowledge.add_argument(
+        "--side",
+        choices=SIDES,
+        help="list the lines of one side alone: project or process",
+    )
+    knowledge.add_argument(
         "--format",
         default=TEXT,
         metavar="FORMAT",

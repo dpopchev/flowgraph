@@ -55,6 +55,7 @@ class KnowledgeArguments(ToolArguments):
         description="true for live standing lines governing no file and about no term",
     )
     mark: Literal["standing", "open"] | None = Field(default=None, description="one mark alone")
+    side: Literal["project", "process"] | None = Field(default=None, description="one side alone")
 
 
 def _status(arguments: StatusArguments) -> list[str]:
@@ -82,6 +83,7 @@ def _knowledge(arguments: KnowledgeArguments) -> list[str]:
         *(["--live"] if arguments.live else []),
         *(["--unreached"] if arguments.unreached else []),
         *([f"--mark={arguments.mark}"] if arguments.mark is not None else []),
+        *([f"--side={arguments.side}"] if arguments.side is not None else []),
     ]
 
 

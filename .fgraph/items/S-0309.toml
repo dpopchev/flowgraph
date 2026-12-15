@@ -28,50 +28,65 @@ invariants = [
 
 [[tasks]]
 id = "T-1807"
-state = "backlog"
+state = "completed"
 title = "Write the criterion test of S-0309"
 description = "Changes tests/functional/test_knowledge_side.py alone, a new file, run in process through tests/functional/command.py, its fixture that of tests/functional/test_note_side.py, its lines written with fgraph note --side, its tool test built as the tool test of that file is. The refusal of another word is pinned by its last line and never by exit 2 alone, which argparse already gives the unknown flag today; no test is written for that exit status alone. Run it once with --runxfail before the commit and see the seven marked tests fail and the eighth pass, as drafter sonnet-s0309 saw on main at b5b0322ce.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_knowledge_side.py"
 guard = true
 expected_output = "tests/functional/test_knowledge_side.py, run in process, one assert per test, on a record whose Story holds a line noted on the side of the project, one on the side of the process and one with no side. Seven tests marked pytest.mark.xfail(strict=True), each failing today: --side project lists the line of the project and none of the process; --side process lists the line of the process and none of the project; the JSON is narrowed as the text is; a line placed on no side is in neither list; with no line of the side the text reads \"no project knowledge lines in the record\"; another word is refused with a last line naming project and process; the tool knowledge given side project lists the first line and not the second. One test unmarked, holding today: fgraph knowledge with no --side lists every line as before."
 created = 2026-12-15 06:01:12+00:00
+started = 2026-12-15 06:02:22+00:00
+completed = 2026-12-15 06:03:23+00:00
+commit = "603577c44bf81d70328b1917495224f52359158c"
 
 [[tasks]]
 id = "T-1808"
-state = "backlog"
+state = "completed"
 title = "Raise the ceiling of the listed tools for the side of the tool knowledge"
 description = "Changes tests/mcp/tools/test_listed_size.py alone, as B-0154#2 rules: the ceiling goes from 19785 to 19870. The 85 characters were measured by drafter sonnet-s0309 on main at b5b0322ce: they are the argument side of the tool knowledge, a choice of project or process or none, described \"one side alone\", those words exactly.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/mcp/tools/test_listed_size.py"
 guard = true
 expected_output = "CEILING of tests/mcp/tools/test_listed_size.py is 19870, with the comment line \"19870 with the side of the tool knowledge, S-0309\", and the test passes."
 created = 2026-12-15 06:01:16+00:00
+started = 2026-12-15 06:03:24+00:00
+completed = 2026-12-15 06:03:41+00:00
+commit = "2abfec0a3b15205408bc70331f6c8c4f88f2f4ae"
 
 [[tasks]]
 id = "T-1809"
-state = "backlog"
+state = "completed"
 title = "Add the option --side to fgraph knowledge and to the tool knowledge"
 description = "Changes src/flowgraph/across/knowledge_list.py (listed_knowledge, knowledge_text and show_knowledge take the side; the filter follows the live read, as the mark does; 244 lines today, 250 in the sample), src/flowgraph/across/knowledge_day.py (the line of none listed takes the side), src/flowgraph/across/knowledge_document.py (the output takes the side for both formats), src/flowgraph/across/knowledge_unreached.py (its one call of knowledge_text follows the new argument), src/flowgraph/parser/views.py (passes the side), src/flowgraph/parser/knowledge.py (the option, its choices those of SIDES, its help \"list the lines of one side alone: project or process\"), src/flowgraph/mcp/reads.py (the argument side of the tool knowledge, described \"one side alone\", those words exactly, so the listed tools measure the ceiling of T-1808) and tests/functional/test_knowledge_side.py (all seven xfail marks removed in this same commit). If src/flowgraph/across/knowledge_list.py goes over 250 lines, the filter and the pass of the side go to a new src/flowgraph/across/knowledge_sided.py, as B-0115#5 did, said in the hand-back. Governed by Q-0022#2 and B-0115#4. Left out: --side given with --unreached, which is ignored as a mark is, and a read that lists the lines placed on no side. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test this Task does not name is a block waiting on coordinator, with its id.\nOut of bounds: every file under src/flowgraph/knowledge, src/flowgraph/held, src/flowgraph/work_item, src/flowgraph/feature, src/flowgraph/command and src/flowgraph/item, src/flowgraph/cli.py, tests/mcp/tools/test_listed_size.py, the docs."
 check = "uv run pytest -q --runxfail tests/functional/test_knowledge_side.py"
 expected_output = "fgraph knowledge --side project and --side process list the lines of that side alone, in text and in JSON; a line with no side is in neither list; fgraph knowledge with no --side lists every line as before. Another word is refused with exit 2 by the choices of the option, its last line naming project and process. With no line of the side the text reads \"no project knowledge lines in the record\", the word of the side after the word of a mark or of --live where one is given. The tool knowledge takes side, described \"one side alone\". tests/functional/test_knowledge_side.py holds no xfail mark and passes."
 created = 2026-12-15 06:01:26+00:00
+started = 2026-12-15 06:03:42+00:00
+completed = 2026-12-15 06:11:23+00:00
+commit = "7a4509f92dbbfc688c5635b9f0d8bad3ec742878"
 
 [[tasks]]
 id = "T-1810"
-state = "backlog"
+state = "completed"
 title = "Write the side of fgraph knowledge into docs/reference.md"
 description = "Changes docs/reference.md alone, near its lines 3247 and 836 as drafter sonnet-s0309 found them on main at b5b0322ce. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. Run the check once before the edit and see it fail; if it already passes, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"no project knowledge lines in the record\" -- docs/reference.md"
 expected_output = "docs/reference.md, where it gives the options of fgraph knowledge, holds the example \"fgraph knowledge --side project\", says that --side process lists the other side, that a line placed on no side is in neither list, that another word exits 2, and the line \"no project knowledge lines in the record\"; its sentence on the tool knowledge names side."
 created = 2026-12-15 06:01:31+00:00
+started = 2026-12-15 06:11:26+00:00
+completed = 2026-12-15 06:12:03+00:00
+commit = "ef5e0e4bc92494abe2b9023faec17fd55d3d1707"
 
 [[tasks]]
 id = "T-1811"
-state = "backlog"
+state = "completed"
 title = "Write the side of fgraph knowledge into docs/domain-model.md"
 description = "Changes docs/domain-model.md, near its lines 3194 to 3200 as drafter sonnet-s0309 found them on main at b5b0322ce. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. Run the check once before the edit and see it fail.\nThe last Task of the work item: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit. By B-0166#3 it also names every file the earlier Tasks change, so that a gate failure in one of them is fixed and committed within this Task: tests/functional/test_knowledge_side.py, tests/mcp/tools/test_listed_size.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_day.py, src/flowgraph/across/knowledge_document.py, src/flowgraph/across/knowledge_unreached.py, src/flowgraph/across/knowledge_sided.py, src/flowgraph/parser/views.py, src/flowgraph/parser/knowledge.py, src/flowgraph/mcp/reads.py and docs/reference.md.\nOut of bounds: every other file under src and tests, and every other doc."
 check = "git grep -q -F \"a line placed on no side is in neither\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, where it describes fgraph knowledge, says that fgraph knowledge --side project and --side process list the lines of that side alone, and that a line placed on no side is in neither list."
 created = 2026-12-15 06:01:38+00:00
+started = 2026-12-15 06:12:04+00:00
+completed = 2026-12-15 06:17:53+00:00
+commit = "1e398895bb4dbad1ef83c3efc49b2f575c252105"
 
 [[knowledge]]
 kind = "finding"

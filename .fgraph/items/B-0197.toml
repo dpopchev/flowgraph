@@ -56,13 +56,15 @@ commit = "67dccedb2f0bda87a085b27c2c289e6acec87a17"
 
 [[tasks]]
 id = "T-1859"
-state = "started"
+state = "completed"
 title = "Move the UnverifiedError sentence back beside its refusal in docs/domain-model.md"
 description = "Changes docs/domain-model.md alone, near its line 4883: the sentence on a release of commits alone, put there by S-0316, moves after the whole of the sentence on the UnverifiedError.\nThe last Task of the work item: its commit runs the gate make check. It also names src/flowgraph/development/release.py, tests/development/release/test_release.py, tests/functional/test_release.py and docs/reference.md, so a failure of the gate in one of them is fixed within it.\nOut of bounds: every other file."
 check = "tr -s '[:space:]' ' ' < docs/domain-model.md | grep -q -E 'asked for does not pass it\\. It is an .UnverifiedError.'"
 expected_output = "docs/domain-model.md, in its passage on fgraph release, holds \"It is an UnverifiedError, a ReleaseError, and release_landing is not asked\" directly after the refusal of an unverified work item, which ends \"does not pass it.\", and the sentence that opens \"A release of commits alone is tagged by\" after both."
 created = 2026-12-15 12:07:48+00:00
 started = 2026-12-15 12:10:41+00:00
+completed = 2026-12-15 12:14:22+00:00
+commit = "907d36a1feca87185669dce510b1a1335d703a41"
 
 [[knowledge]]
 kind = "finding"

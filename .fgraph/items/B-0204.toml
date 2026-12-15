@@ -1,5 +1,5 @@
 id = "B-0204"
-state = "started"
+state = "completed"
 title = "Cut the calls of the tool amend that refuse a part of a Risk its command takes from every one to none"
 description = "Found by drafter sonnet-s0323 on 2026-12-15 through the server. The three arguments cost 84 characters of the tools array with no description, and S-0323 leaves 24 under the ceiling, so its draft frees the rest first; the draft of S-0323 lists reserves. Worked after S-0323, which changes the same files."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-15 21:54:13+00:00
 started = 2026-12-15 22:18:33+00:00
+completed = 2026-12-15 22:34:56+00:00
 agent = "sonnet-b0204"
+commit = "0daa47a65"
 filed_during = "S-0323"
 amends = "S-0326"
 

@@ -1,5 +1,5 @@
 id = "S-0309"
-state = "started"
+state = "completed"
 title = "A developer lists the knowledge lines of one side"
 description = "What says the side of a line is the decision of Q-0022, which this Story waits for. Governed by B-0115#4, the live lines that are not open, through src/flowgraph/across/knowledge_list.py. Left out: fgraph context and fgraph brief grouping their lines by side. Its Tasks are drafted before its start."
 parent = "F-0054"
@@ -11,7 +11,9 @@ about = [
 complexity = "medium"
 created = 2026-12-14 11:34:40+00:00
 started = 2026-12-15 06:01:47+00:00
+completed = 2026-12-15 06:20:29+00:00
 agent = "sonnet-s0309"
+commit = "0089f630f"
 depends_on = [
     "Q-0022",
     "S-0312",

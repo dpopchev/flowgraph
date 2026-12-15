@@ -1,5 +1,5 @@
 id = "S-0316"
-state = "started"
+state = "completed"
 title = "A developer tags a release that holds no completed work item with fgraph release --patch or --version"
 description = "Filed from an inbox note of the coordinator session of ~/.claude of 2026-12-15 (release with no completed item). Observed there on fgraph 0.58.0, in a record with a tag v2.38.0 and, after it, two commits of fgraph note (a finding on each of two completed work items) and no work item completed: fgraph release, fgraph release --patch and fgraph release --version v2.38.1 each exit non-zero and print one line, \"fgraph: error: nothing is completed since v2.38.0: no release -- complete a work item first\"; fgraph release --help lists --version, --yes, --minor and --patch, and no flag that tags on the word of the developer alone in that state. The developer then had the annotated tag v2.38.1, message \"release v2.38.1\", made by hand with git tag -a on the head of main and pushed; no line of the record of ~/.claude holds that tag, and it is never moved. The note leaves the choice open, so this item is halted before its start: the developer decides between keeping the refusal as it is and letting a flag they name tag it (its open Finding). The invariants beyond the two flags the note names are the reading of the coordinator and are reworded in Backlog at the draft if the decision says otherwise. The record of ~/.claude is not written from here: the answer goes back as a note in /home/dimitar/.claude/local/inbox/. Its Tasks are drafted before its start."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-15 09:24:12+00:00
 started = 2026-12-15 10:10:39+00:00
+completed = 2026-12-15 10:33:00+00:00
 agent = "haiku-s0316"
+commit = "01e839937"
 
 [criterion]
 given = "a record with a v* tag on main and, after it, commits on main and no work item completed"

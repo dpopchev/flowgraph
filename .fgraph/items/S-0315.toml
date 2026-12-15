@@ -24,40 +24,52 @@ invariants = [
 
 [[tasks]]
 id = "T-1830"
-state = "backlog"
+state = "completed"
 title = "Write the criterion test of S-0315"
 description = "Changes tests/functional/test_knowledge_unplaced.py alone, a new file in the style of tests/functional/test_knowledge_side.py, run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see the four marked tests fail and the two others pass. Lines at most 100 characters.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_knowledge_unplaced.py"
 guard = true
 expected_output = "tests/functional/test_knowledge_unplaced.py, run in process on a record with one line on the project, one on the process and one with no side, one assert per test. Four tests marked pytest.mark.xfail(strict=True), failing today: fgraph knowledge --unplaced lists the line with no side and neither other; with --format json it holds that one line, its side null; with --side beside it the command exits 2 and its last line names both options; once the line is placed with fgraph place, the command prints \"no unplaced knowledge lines in the record\", exit 0. Two unmarked tests, holding today: with --side beside it nothing is listed on stdout; fgraph knowledge with no option still lists the line with no side."
 created = 2026-12-15 08:46:10+00:00
+started = 2026-12-15 08:46:46+00:00
+completed = 2026-12-15 08:47:14+00:00
+commit = "fe3eaa80e95ed14ce6b8414b36fe8d3deae29d93"
 
 [[tasks]]
 id = "T-1831"
-state = "backlog"
+state = "completed"
 title = "Add the option --unplaced to fgraph knowledge"
 description = "Changes src/flowgraph/across/knowledge_sided.py (new: the refusal of the two options together, and the filter of the lines of one side or of none, importing nothing of src/flowgraph/across/knowledge_list.py), src/flowgraph/across/knowledge_list.py (at 250 lines, the limit: it takes the option and applies the filter of the new module, and gives lines up by moving chosen_mark to src/flowgraph/across/knowledge_day.py, still importable from knowledge_list for the tests that import it there; about 246 lines after), src/flowgraph/across/knowledge_day.py (takes chosen_mark; the words of the empty read), src/flowgraph/across/knowledge_document.py (passes the option, the refusal made before the read), src/flowgraph/parser/knowledge.py (the option --unplaced, its help \"list the lines placed on no side alone\"), src/flowgraph/parser/refusals.py (the new refusal among those that exit 2; about 240 lines), src/flowgraph/parser/views.py (passes the option), and tests/functional/test_knowledge_unplaced.py (its four xfail marks removed). With --unreached the option is ignored, as --side is. The tool knowledge of fgraph mcp does not take it: it would bring the listed tools to 19940 against their ceiling of 19870. The sample broke no existing test; another failing test is a block naming it, never an edit. Modules at most 250 lines, lines at most 100 characters.\nOut of bounds: every file under src/flowgraph/mcp, src/flowgraph/across/knowledge_unreached.py, src/flowgraph/cli.py, tests/mcp/tools/test_listed_size.py, every doc, every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_knowledge_unplaced.py"
 expected_output = "fgraph knowledge --unplaced lists the lines placed on no side alone, in text and in JSON, exit 0, following the live read and narrowed by --mark, --kind, --about and --search as --side is. With --side beside it the command is refused, exit 2, with the last line \"fgraph: error: --unplaced is listed alone: not with --side, which lists one side\", and nothing is listed. When no line is left it prints \"no unplaced knowledge lines in the record\", exit 0. Without the option every read is as before. tests/functional/test_knowledge_unplaced.py holds no xfail mark and passes."
 created = 2026-12-15 08:46:11+00:00
+started = 2026-12-15 08:47:19+00:00
+completed = 2026-12-15 08:50:27+00:00
+commit = "6400c66ee8ee973cafe9418bc9b495f520fd240e"
 
 [[tasks]]
 id = "T-1832"
-state = "backlog"
+state = "completed"
 title = "Write the read of the unplaced lines into docs/reference.md"
 description = "Changes docs/reference.md alone, at the passage its output names; the words of the check are written on one line of the file.\nOut of bounds: every file under src and tests, every other doc."
 check = "git grep -q -F \"lists the lines placed on no side alone\" -- docs/reference.md"
 expected_output = "docs/reference.md, after its paragraph on the read of one side of fgraph knowledge near its lines 3264 to 3279, says what the option that reads the lines of no side lists, with its example, its refusal beside the option of a side, and the line it prints when none is left."
 created = 2026-12-15 08:46:12+00:00
+started = 2026-12-15 08:50:35+00:00
+completed = 2026-12-15 08:50:50+00:00
+commit = "f109d7baca82ab2f6f367282ca72568583e9b9af"
 
 [[tasks]]
 id = "T-1833"
-state = "backlog"
+state = "completed"
 title = "Write the read of the unplaced lines into docs/domain-model.md"
 description = "Changes docs/domain-model.md alone, at the passage its output names; the words of the check are written on one line of the file.\nThe last Task of the work item: it also names tests/functional/test_knowledge_unplaced.py, src/flowgraph/across/knowledge_sided.py, src/flowgraph/across/knowledge_day.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_document.py, src/flowgraph/parser/knowledge.py, src/flowgraph/parser/refusals.py, src/flowgraph/parser/views.py and docs/reference.md, so a failure of the gate in one of them is fixed within it. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit, since a refused commit prints none of the gate's output.\nOut of bounds: every other file."
 check = "git grep -q -F \"knowledge --unplaced lists the lines placed on no side\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, near its lines 3214 to 3218 on the reads of one side, says what the option that reads the lines of no side lists and that it is refused beside the option of a side."
 created = 2026-12-15 08:46:13+00:00
+started = 2026-12-15 08:50:56+00:00
+completed = 2026-12-15 08:56:50+00:00
+commit = "ffcd9c5d1091a600e95074b62f57a03b3fa2005f"
 
 [[knowledge]]
 kind = "finding"

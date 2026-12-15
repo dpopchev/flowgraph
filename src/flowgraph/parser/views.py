@@ -71,6 +71,7 @@ def view_said(
                     args.mark,
                     args.side,
                     config.time.zone,
+                    args.unplaced,
                 )
             )
         case "terms":

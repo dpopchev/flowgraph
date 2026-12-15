@@ -11,6 +11,7 @@ from datetime import UTC, tzinfo
 from typing import Any
 
 from flowgraph.across.knowledge_list import KnowledgeEntry, listed_knowledge, show_knowledge
+from flowgraph.across.knowledge_sided import chosen_side
 from flowgraph.across.knowledge_unreached import pending_items, unreached_entries, unreached_text
 from flowgraph.knowledge.model import knowledge_fields
 from flowgraph.store.store import Store
@@ -60,15 +61,17 @@ def knowledge_output(
     mark: str | None = None,
     side: str | None = None,
     zone: tzinfo = UTC,
+    unplaced: bool = False,
 ) -> str:
     """The output of fgraph knowledge in the format asked for: the same lines in either format.
 
     Raises KnowledgeFormatError before the record is read when the format is neither, and the
-    refusals of listed_knowledge; nothing is written. With unreached the entries are the live
-    standing lines of finished items that govern no file and are about no term. The days of the
-    text are in the zone.
+    refusals of listed_knowledge and of the side; nothing is written. With unreached the entries
+    are the live standing lines of finished items that govern no file and are about no term. The
+    days of the text are in the zone.
     """
     chosen = chosen_knowledge_format(format_)
+    chosen_side(side, unplaced)
     if unreached:
         found = unreached_entries(
             listed_knowledge(kind, about, store, search, True, mark), pending_items(store)
@@ -77,5 +80,7 @@ def knowledge_output(
             knowledge_json(found) if chosen == JSON else unreached_text(found, kind, search, zone)
         )
     if chosen == JSON:
-        return knowledge_json(listed_knowledge(kind, about, store, search, live, mark, side))
-    return show_knowledge(kind, about, store, search, live, mark, side, zone)
+        return knowledge_json(
+            listed_knowledge(kind, about, store, search, live, mark, side, unplaced)
+        )
+    return show_knowledge(kind, about, store, search, live, mark, side, zone, unplaced)

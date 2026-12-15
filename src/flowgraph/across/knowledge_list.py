@@ -12,7 +12,8 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, tzinfo
 
-from flowgraph.across.knowledge_day import none_listed, sought
+from flowgraph.across.knowledge_day import chosen_mark, none_listed, sought
+from flowgraph.across.knowledge_sided import kept_side, side_word
 from flowgraph.across.term_about import term_asked
 from flowgraph.feature import feature_detail
 from flowgraph.knowledge import zoned_day
@@ -24,8 +25,6 @@ from flowgraph.knowledge.model import (
     KnowledgeRow,
     kind_name,
     line_ref,
-    make_mark,
-    mark_name,
 )
 from flowgraph.parent import parse_feature_id
 from flowgraph.store.store import KINDS, Store
@@ -64,11 +63,6 @@ def chosen_kind(kind: str | None) -> str | None:
     if kind is not None and kind not in KINDS_LISTED:
         raise KindListedError(f"--kind {kind!r} is none of {', '.join(KINDS_LISTED)}")
     return kind
-
-
-def chosen_mark(mark: str | None) -> str | None:
-    """The mark the list is narrowed to; None for none. Raises MarkError for any other word."""
-    return None if mark is None else mark_name(make_mark(mark))
 
 
 def entries_of(item: str, rows: Iterable[KnowledgeRow]) -> list[KnowledgeEntry]:
@@ -208,6 +202,7 @@ def listed_knowledge(
     live: bool = False,
     mark: str | None = None,
     side: str | None = None,
+    unplaced: bool = False,
 ) -> list[KnowledgeEntry]:
     """The entries fgraph knowledge lists for the options, newest first: both formats read them.
 
@@ -223,7 +218,7 @@ def listed_knowledge(
     lines = collected(store)
     if live:
         lines = live_entries(lines)
-    placed = [line for line in lines if side is None or line.side == side]
+    placed = [line for line in lines if kept_side(line.side, side, unplaced)]
     return newest_first(holding(placed, text), narrowed, term, marked)
 
 
@@ -236,15 +231,16 @@ def show_knowledge(
     mark: str | None = None,
     side: str | None = None,
     zone: tzinfo = UTC,
+    unplaced: bool = False,
 ) -> str:
     """The text fgraph knowledge gives: the text of listed_knowledge for the same options."""
     return knowledge_text(
-        listed_knowledge(kind, about, store, search, live, mark, side),
+        listed_knowledge(kind, about, store, search, live, mark, side, unplaced),
         kind,
         about,
         search,
         live,
         chosen_mark(mark),
-        side,
+        side_word(side, unplaced),
         zone,
     )

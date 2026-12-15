@@ -3216,6 +3216,10 @@ and its merge tool.
   a line placed on no side is in neither list, never guessed (Q-0022#2); another word
   is refused by the choices of the option, exit 2; with none it prints
   `no project knowledge lines in the record`, exit 0. `--unreached` ignores it.
+  The read `fgraph knowledge --unplaced lists the lines placed on no side alone` (S-0315),
+  in text and in json, narrowed after the live read as `--side` is; with `--side` beside it
+  the command is refused, exit 2, its last line naming both options, and lists nothing;
+  with none left it prints `no unplaced knowledge lines in the record`, exit 0.
   `fgraph knowledge --unreached` (S-0212) keeps, of the live lines, the standing ones whose
   item is completed or removed and that govern no file and are about no term, in the order
   of the list, narrowed by `--kind` and `--search`; a line whose item is a work item or a

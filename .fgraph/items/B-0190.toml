@@ -12,8 +12,8 @@ created = 2026-12-15 07:19:58+00:00
 filed_during = "S-0313"
 
 [criterion]
-observed = "fgraph amend exits 2 and prints \"fgraph: error: knowledge-line cannot be amended: it is a term of the process\"; fgraph terms then gives knowledge-line the meaning \"A line noted on an item, never amended.\""
-expected = "fgraph amend exits 0 and prints the line it prints for the amend of the meaning of any term; fgraph terms then gives knowledge-line the meaning \"A line noted on an item, never amended but for its side.\", still on the side of the process."
+observed = "fgraph add term exits 0, prints \"added knowledge-line\" and writes on stderr \"fgraph: warning: knowledge-line is a term of the process: it cannot be removed, renamed or amended, so the meaning given with --means stays\". fgraph amend exits 2 and writes on stderr a usage line, then \"fgraph: error: knowledge-line cannot be amended: it is a term of the process\". fgraph terms exits 0 and prints \"process (1)\", then \"  knowledge-line  A line noted on an item, never amended.\""
+expected = "fgraph add term exits 0, prints \"added knowledge-line\" and writes on stderr \"fgraph: warning: knowledge-line is a term of the process: it cannot be removed or renamed, and it stays on the side of the process\". fgraph amend exits 0 and prints \"amended knowledge-line\". fgraph terms exits 0 and prints \"process (1)\", then \"  knowledge-line  A line noted on an item, never amended but for its side.\""
 steps = "git init; git commit --allow-empty -m init; fgraph init; fgraph add term knowledge-line --means \"A line noted on an item, never amended.\"; fgraph amend knowledge-line --means \"A line noted on an item, never amended but for its side.\"; fgraph terms"
 seen_on = "1f90a627d"
 

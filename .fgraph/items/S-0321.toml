@@ -1,0 +1,23 @@
+id = "S-0321"
+state = "backlog"
+title = "Extend the answers fgraph complete takes of a Risk from three to four, the fourth occurred"
+description = "The rule is F-0055#1 (6). Worked after the Story of the close with no Task, whose command it extends. Not checked: whether --filed-during takes an item that is not started, as an open Risk is."
+parent = "F-0055"
+realizes = 5
+about = [
+    "risk",
+    "answer",
+]
+complexity = "low"
+created = 2026-12-15 12:57:06+00:00
+depends_on = [
+    "S-0317",
+]
+
+[criterion]
+given = "a record with an open Risk"
+when = "fgraph complete R-0001 --answer occurred --decision TEXT is run"
+invariants = [
+    "where a Bug or a Story was filed with --filed-during R-0001, the Risk is listed as completed with the answer occurred and that item stays in Backlog",
+    "where none was filed, it is refused with exit 2, a line that says to file it with --filed-during R-0001, and the Risk stays open",
+]

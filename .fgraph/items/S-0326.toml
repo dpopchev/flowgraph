@@ -28,7 +28,7 @@ invariants = [
 
 [[tasks]]
 id = "T-1878"
-state = "started"
+state = "completed"
 title = "Write the criterion test of fgraph amend, note and remove of a Risk"
 description = "Changes tests/functional/test_risk_work.py alone, run end to end through run on a record in a temporary directory that holds a term, a Feature, a Story and a Risk under the Feature. Amend: each part, the blank trigger, impact and response, the parts of another kind, a trigger given to a Story, --depends-on and none. Add: --depends-on, and the warning of a Risk about no term. Note: a finding, a decision and a deviation, the refused progress line, the warning of knowledge, place and show of a line. Remove: with a reason, a blank reason, --superseded-by, twice, and the remove of a Feature in Backlog and of a started one with an open Risk under it, a Risk removed before keeping its own reason. Run the file once with --runxfail before the commit and see each marked test fail.\nRead only: tests/functional/command.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_risk_work.py && grep -q xfail tests/functional/test_risk_work.py"
@@ -36,6 +36,8 @@ guard = true
 expected_output = "tests/functional/test_risk_work.py, a new file, holds the five invariants of S-0326 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0326."
 created = 2026-12-15 15:54:24+00:00
 started = 2026-12-15 15:54:55+00:00
+completed = 2026-12-15 15:58:31+00:00
+commit = "e7115f86903a1a9df964b2767afcdc0265ffff04"
 
 [[tasks]]
 id = "T-1879"

@@ -17,6 +17,11 @@ depends_on = [
     "S-0317",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0322 on 2026-12-15 with the code of main at 4926b47d4, a throwaway repository per run, 1 run each. (1) show of the Feature prints \"Risks (1)\" with R-0001 backlog after its work items, before and after the landing of its Story, and the JSON holds it under risks apart from work_items; with five Risks the block holds the one in Backlog, the started and the blocked one (both in-progress), not the completed nor the removed one. (2) The landing of the last Story completed F-0001 with R-0001 in backlog; so did fgraph complete F-0001 after the remove of its only Story, the Feature started. (3) add risk --realizes 1 and amend R-0001 --realizes 1 exit 2, the files the same by checksum. One run was set aside as outside the Given: a Feature never started, its only Story removed, is refused by complete as in Backlog, with a Risk or with none, and show lists it as completed, as docs/domain-model.md says."
+on = 2026-12-15 21:39:50+00:00
+
 [criterion]
 given = "a Feature whose work items are all completed, with an open Risk under it"
 when = "fgraph show of the Feature is run, then the Feature is completed"

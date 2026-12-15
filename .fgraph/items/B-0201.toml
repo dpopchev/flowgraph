@@ -17,6 +17,15 @@ expected = "fgraph complete R-0001 exits 0 and prints completed R-0001 alone. No
 steps = "With the identity of git given by the environment, in an empty throwaway directory: mkdir repo ; cd repo ; git init -q -b main . ; git commit -q --allow-empty -m init ; fgraph init ; fgraph config set development.enabled true ; fgraph add feature \"A feature\" --criterion \"it holds\" ; fgraph add story \"A story\" --given g --when w --then t --complexity low --parent F-0001 --realizes 1 ; fgraph add task \"Write the a file\" --parent S-0001 --output a.txt --check \"test -f a.txt\" ; fgraph add story \"Second\" --given g --when w --then t --complexity low --parent F-0001 ; fgraph add task \"Write the b file\" --parent S-0002 --output b.txt --check \"test -f b.txt\" ; fgraph add risk \"The cache goes stale\" --trigger \"a stale read\" --impact \"wrong output\" --parent F-0001 ; fgraph start F-0001 ; fgraph complete R-0001 --answer resolved --decision \"the cause is gone\""
 seen_on = "f152afc8a"
 
+[[tasks]]
+id = "T-1900"
+state = "backlog"
+title = "Stop the start of the next work item at the close of a Risk"
+description = "A Risk returns the write as it is after the completion of its Feature is kept, so that completion stays as it is and the start alone goes. Changes src/flowgraph/command/react.py and tests/functional/test_risk_close_starts_none.py (new: the close of a Risk under a started Feature prints its completed line alone, makes no worktree and leaves the next item in Backlog; the close of a Risk that is the last open item of a started Feature completes the Feature, as before).\nRead only: tests/functional/command.py, tests/functional/fake_git.py, src/flowgraph/risk/model.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_risk_close_starts_none.py"
+expected_output = "src/flowgraph/command/react.py starts no work item at the close of a Risk, and tests/functional/test_risk_close_starts_none.py, a new file, pins it."
+created = 2026-12-15 19:52:09+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of B-0201 are the draft of haiku-b0201 of 2026-12-15 on main at 9a704a8e3 (make check exit 0, 10370 passed), agreed by the coordinator. Its steps ran as written and printed the observed. The cure stands after the completion of the Feature, not before it as in the sample of S-0320: the close of the last open item of a started Feature, a Risk too, completes the Feature on main, and an earlier return would end that. Noted by the coordinator on 2026-12-15."

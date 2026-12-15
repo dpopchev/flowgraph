@@ -8,6 +8,8 @@ import re
 
 # The words that end what a text names: a text is read up to the first of them, alone (B-0053).
 OUT_OF_BOUNDS = "Out of bounds:"
+# The words that end what a text names the same way: the files after them are read, never changed.
+READ_ONLY = "Read only:"
 _OPENING = "([{<\"'`"
 _CLOSING = ")]}>\"'`,;:.!?"
 _LINE_OR_TEST = re.compile(r":(?=[0-9:])")
@@ -23,9 +25,12 @@ def path_words(text: str) -> frozenset[str]:
     The brackets and quotes at the start of a word and the punctuation at its end are stripped,
     one leading ./ is dropped, and a line number or a test name after a colon is cut, so
     src/a.py:12 and src/a.py::test_x are read as src/a.py. A word holding *, ? or [ is a glob
-    naming a kind of file, never one file, so it is left out (B-0171).
+    naming a kind of file, never one file, so it is left out (B-0171). The text is read up to the
+    words Read only: alone, so a file a Task cites as read names no file (B-0195).
     """
-    words = (word.lstrip(_OPENING).rstrip(_CLOSING) for word in text.split())
+    words = (
+        word.lstrip(_OPENING).rstrip(_CLOSING) for word in text.partition(READ_ONLY)[0].split()
+    )
     cleaned = (_LINE_OR_TEST.split(word.removeprefix("./"), maxsplit=1)[0] for word in words)
     return frozenset(word for word in cleaned if word and not _GLOB.search(word))
 

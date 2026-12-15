@@ -47,3 +47,15 @@ def test_a_glob_word_naming_a_pattern_shares_no_file_between_two_work_items() ->
     mine = row("S-0002", "backlog", "a test_*.py module imports another")
     other = row("S-0001", "started", "a test_*.py module imports another")
     assert shared_files([other, mine], mine, SHARED) == []
+
+
+def test_a_file_a_task_cites_after_read_only_is_shared_by_none() -> None:
+    mine = row("S-0002", "backlog", "changed: src/b.py. Read only: src/a.py")
+    other = row("S-0001", "started", "changed: src/a.py")
+    assert shared_files([other, mine], mine, SHARED) == []
+
+
+def test_a_file_both_change_is_shared_beside_a_read_only_file() -> None:
+    mine = row("S-0002", "backlog", "changed: src/a.py. Read only: src/c.py")
+    other = row("S-0001", "started", "changed: src/a.py. Read only: src/c.py")
+    assert shared_files([other, mine], mine, SHARED) == [("src/a.py", "S-0001")]

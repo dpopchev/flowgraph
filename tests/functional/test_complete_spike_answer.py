@@ -37,13 +37,14 @@ class TestAStartedSpikeCompletedWithItsDecisionAndTheAnswerNo:
             "  Q-0001  def5678  a spike title",
         ]
 
-    def test_show_lists_the_answer_beside_the_decision(
+    def test_show_lists_the_answer_under_the_criterion_and_the_decision_under_knowledge(
         self, completed: Outcome, tmp_path: Path
     ) -> None:
-        assert fgraph(["show", "Q-0001"], tmp_path).out.splitlines()[6:8] == [
-            "  decision     no: one file is too big",
-            "  answer       no",
-        ]
+        lines = fgraph(["show", "Q-0001"], tmp_path).out.splitlines()
+        assert "  answer       no" in lines
+        held = [line for line in lines if "no: one file is too big" in line]
+        assert len(held) == 1 and held[0].startswith("  decision  ")
+        assert "(answer no)" in held[0]
 
 
 def test_a_spike_completed_without_its_answer_is_refused_naming_it(tmp_path: Path) -> None:

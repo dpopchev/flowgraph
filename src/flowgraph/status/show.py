@@ -33,6 +33,20 @@ def _knowledge_lines(item: str, knowledge: Sequence[KnowledgeRow], zone: tzinfo 
     ]
 
 
+def _held_in_line(text: str, knowledge: Sequence[KnowledgeRow]) -> bool:
+    """True when a decision line of the item holds that text, as its own or with its answer after.
+
+    A line of a Spike's decision reads the decision and then its answer, a line of a removal the
+    reason alone; an empty text is held by no line.
+    """
+    if not text:
+        return False
+    return any(
+        row.kind == "decision" and (row.text == text or row.text.startswith(f"{text} (answer "))
+        for row in knowledge
+    )
+
+
 def _progress_lines(progress: Sequence[ProgressRow], zone: tzinfo = UTC) -> list[str]:
     """The progress lines of the work item itself under their heading, each with its date.
 
@@ -109,7 +123,8 @@ def show_text(detail: StoryDetail | UpkeepDetail, zone: tzinfo = UTC) -> str:
     """The work item with its bucket and its criterion, then its Tasks, one fact per line.
 
     The criterion is listed by the parts its kind states: a Given / When / Then, what is
-    observed and expected, or a hypothesis with, once it is answered, its decision under it.
+    observed and expected, or a hypothesis with, once it is answered, its decision under it,
+    unless a knowledge line of the item holds that decision: then the line alone shows it.
     A parent, the criterion of it that it realizes by its place and its text, or the words none
     of the criteria of the parent when it has none there, the work items it depends on each with
     its bucket, the work item it was filed
@@ -157,7 +172,12 @@ def show_text(detail: StoryDetail | UpkeepDetail, zone: tzinfo = UTC) -> str:
     described = [field_line("description", detail.description)] if detail.description else []
     about = [f"  about        {', '.join(detail.about)}\n"] if detail.about else []
     rated = [f"  complexity   {detail.complexity}\n"] if detail.complexity else []
-    stated = {part.replace("_", " "): text for part, text in criterion_stated(detail).items()}
+    kept = _held_in_line(detail.decision, detail.knowledge)
+    stated = {
+        part.replace("_", " "): text
+        for part, text in criterion_stated(detail).items()
+        if not (part == "decision" and kept)
+    }
     named = [] if detail.external_name is None else [f"  external name {detail.external_name}\n"]
     lines = [
         f"{detail.id}  {detail.title}\n",

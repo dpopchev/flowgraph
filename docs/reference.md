@@ -3989,10 +3989,13 @@ fgraph show Q-0001
 #   description  falsified by: a read of the record takes over a second
 #                budget: one run of the timing
 #   hypothesis   Can one file per item hold the record?
-#   decision     one file per work item, its Tasks inside
 #   answer       yes
 # ...
 ```
+
+The decision of the Spike is printed once, as its knowledge line under Knowledge with its ref,
+`Q-0001#1`, after the Tasks; the criterion prints its answer alone. A decision no line holds,
+as a Spike completed before its line was kept, is printed under the criterion as before.
 
 The description of a Spike holds a line `falsified by:`, what would show the hypothesis
 wrong, and a line `budget:`, the time or the runs the test takes, each on its own line

@@ -99,3 +99,15 @@ about = [
     "term",
     "side",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The choices of the draft of S-0307 (S-0307#1) are settled: they landed and S-0307 was verified yes on main, the key side with the values project and process in fgraph terms and in the tool terms. What it left untried was run by the landing gate. Settled by the developer at the close of F-0054 on 2026-12-15 (close)."
+noted = 2026-12-15 08:08:36+00:00
+about = [
+    "term",
+    "side",
+]
+supersedes = [
+    "S-0307#1",
+]

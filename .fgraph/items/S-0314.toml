@@ -131,3 +131,18 @@ about = [
     "gate",
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0314#3 is answered by the decision S-0314#4, and S-0314#5 by S-0314 as landed at 9febcdc14 and verified yes on 2026-12-15. What the draft left untried: make check passed in the worktree of lane haiku-s0314 (10105 passed) and at the landing; the tool land answering the same way is still shown by no run and no test, filed as U-0130 with the two smells of the lane's hand-back. The two drafts the Tasks cite in the session scratchpad were gone with that session, and the lane worked from the expected outputs. The docs Tasks T-1836 and T-1837 took their red as their check on the text of HEAD, not as a run before the edit. S-0314#1, the cause of the first refused gate, stays open. Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:55:40+00:00
+side = "process"
+about = [
+    "gate",
+    "mcp-server",
+    "task",
+]
+supersedes = [
+    "S-0314#3",
+    "S-0314#5",
+]

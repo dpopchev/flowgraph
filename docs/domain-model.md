@@ -1755,7 +1755,9 @@ S-0323 adds `add_risk` (`directory`, `title`, `trigger`, `impact`, `response`, `
 `complexity`, `depends_on`, `filed_during`, `about`, `description`) beside the other adds, and the
 tools `complete` and `land` take a Risk as their commands do. To keep the array of tools/list
 within its ceiling the tools of the moves list no description of their `id`, which the
-instructions of the server say once.
+instructions of the server say once. B-0204 gives the tool `amend` the `trigger`, `impact` and
+`response` of a Risk, as `add_risk` takes them; the descriptions of `backlog` of `status` and of
+`not_named` of `brief` go for the room.
 
 S-0186 adds four tools on the record as a whole: `release` (directory, version), `goal` (directory,
 id, hours), `config_show` (directory) and `config_set` (directory, key, value). `goal` and

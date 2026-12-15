@@ -21,21 +21,27 @@ seen_on = "403585fc7"
 
 [[tasks]]
 id = "T-1917"
-state = "backlog"
+state = "completed"
 title = "Add the parts of a Risk to the arguments of the tool amend"
 description = "trigger and impact with no description, response with: a blank clears it. Room: the descriptions of backlog in status and of not_named in brief go, since the text of each tool says the same; no other text is cut and the ceiling is not changed. Changes src/flowgraph/mcp/planning.py, src/flowgraph/mcp/reads.py, tests/mcp/planning/test_amend_risk.py (new: the argv of the three, a blank response given as it is) and tests/functional/test_mcp_risk.py (through the server: amend of each of the three answers amended R-0001; on a Story the refusal is the text of the command).\nRead only: tests/mcp/tools/test_listed_size.py, src/flowgraph/mcp/tools.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/mcp/planning/test_amend_risk.py tests/functional/test_mcp_risk.py tests/mcp/tools/test_listed_size.py tests/mcp/reads && grep -q trigger src/flowgraph/mcp/planning.py"
 expected_output = "src/flowgraph/mcp/planning.py takes trigger, impact and response in amend, as tests/mcp/planning/test_amend_risk.py, a new file, and tests/functional/test_mcp_risk.py pin, and the tools array stays within its ceiling."
 created = 2026-12-15 22:18:24+00:00
+started = 2026-12-15 22:19:04+00:00
+completed = 2026-12-15 22:21:29+00:00
+commit = "2ffc3c77c2cf0bf85d56882d8b0fc53ab020e488"
 
 [[tasks]]
 id = "T-1918"
-state = "backlog"
+state = "completed"
 title = "Document the parts of a Risk in the tool amend"
 description = "Changes docs/reference.md (the section on fgraph mcp, beside the other lines on the tool amend) and docs/domain-model.md (the paragraph that S-0323 adds). The last Task: its commit runs the gate make check. Files of the first Task, changed here only where the gate fails in one: src/flowgraph/mcp/planning.py, src/flowgraph/mcp/reads.py, tests/mcp/planning/test_amend_risk.py, tests/functional/test_mcp_risk.py.\nRead only: docs/agents.md.\nOut of bounds: the sections on the tracker, which S-0324 changes."
 check = "grep -qF 'The tool amend takes trigger, impact and response' docs/reference.md && grep -qF 'B-0204' docs/domain-model.md"
 expected_output = "docs/reference.md says the tool amend takes trigger, impact and response, and docs/domain-model.md says so beside add_risk."
 created = 2026-12-15 22:18:28+00:00
+started = 2026-12-15 22:21:32+00:00
+completed = 2026-12-15 22:25:38+00:00
+commit = "2852a2c26758083fd80e8f185def77e09341bf3b"
 
 [[knowledge]]
 kind = "finding"

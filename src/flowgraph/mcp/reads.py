@@ -10,17 +10,14 @@ from flowgraph.mcp.tools import Tool, ToolArguments
 class StatusArguments(ToolArguments):
     """The arguments of status: whether to list the whole Backlog."""
 
-    backlog: bool = Field(default=False, description="true for the whole Backlog")
+    backlog: bool = False
 
 
 class BriefArguments(ToolArguments):
     """The arguments of brief: the id of a work item."""
 
     id: str = Field(description="work item id, as S-0001")
-    not_named: bool = Field(
-        default=False,
-        description="true for the changed files its Task does not name, not the brief",
-    )
+    not_named: bool = False
 
 
 class ShowArguments(ToolArguments):

@@ -30,6 +30,7 @@ INSTALL = 'install = "make install"\n'
 INSTALLED = make_config(f"{DEVELOPMENT}[delivery]\n{INSTALL}")
 PUSHED = make_config(f"{DEVELOPMENT}[delivery]\npush = true\n{INSTALL}")
 UNSET = make_config(DEVELOPMENT)
+AT_RELEASE = make_config(f'{DEVELOPMENT}[delivery]\n{INSTALL}install_at = "release"\n')
 PULL_REQUEST = make_config(f'{DEVELOPMENT}merge = "pull-request"\n[delivery]\n{INSTALL}')
 TOP = Path("/src/project")
 RECORD = TOP / ".fgraph"
@@ -204,3 +205,19 @@ def test_a_landing_through_a_pull_request_that_only_publishes_runs_no_install() 
     steps: list[object] = []
     land(steps, PULL_REQUEST, message=None)
     assert RUN not in steps
+
+
+def test_with_install_at_release_nothing_is_run() -> None:
+    steps: list[object] = []
+    land(steps, AT_RELEASE)
+    assert RUN not in steps
+
+
+def test_with_install_at_release_the_output_is_that_of_the_landing() -> None:
+    assert land([], AT_RELEASE) == Said(LANDED)
+
+
+def test_with_install_at_release_no_progress_line_is_kept() -> None:
+    saved: list[WorkItemState] = []
+    land([], AT_RELEASE, saved=saved)
+    assert all(not item.progress for item in saved)

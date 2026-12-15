@@ -13,7 +13,7 @@ from flowgraph.development.commit import Said, WorkTree, commit_written
 from flowgraph.development.gate import RunGate
 from flowgraph.development.install import install_said
 from flowgraph.item.progress import note_progress
-from flowgraph.record import Config, Now
+from flowgraph.record import Config, InstallAt, Now
 from flowgraph.store.store import Store
 
 # What the landing stands on when its install fails.
@@ -31,8 +31,11 @@ def installed_at_end(
 ) -> Said:
     """Run the install at the top of main, then keep a pass on the work item and commit it.
 
-    Nothing runs for no install. Raises GitError when git refuses the commit of the progress line.
+    Nothing runs for no install, nor under `delivery.install_at` release, which installs at a
+    release alone. Raises GitError when git refuses the commit of the progress line.
     """
+    if config.delivery.install_at is InstallAt.RELEASE:
+        return Said("")
     said = install_said(config.delivery.install, work_tree.path, run_step, STANDS)
     if said.status != 0 or not said.out:
         return said

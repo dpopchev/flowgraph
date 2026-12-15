@@ -1,5 +1,5 @@
 id = "B-0205"
-state = "backlog"
+state = "started"
 title = "Cut the removes of a started Risk that fgraph takes off main from every one to none"
 description = "Found by drafter sonnet-s0324 and run again by the coordinator on 2026-12-16. The check of the remove on main reads the id in src/flowgraph/development/remove_started.py, which knows the four kinds and leaves a Risk to the remove."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-15 22:36:24+00:00
+started = 2026-12-15 22:52:08+00:00
+agent = "haiku-b0205"
 filed_during = "S-0324"
 amends = "S-0320"
 

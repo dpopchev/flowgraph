@@ -63,13 +63,15 @@ commit = "32b3a5e337660c789a86a43bfc3d6310ebf84483"
 
 [[tasks]]
 id = "T-1905"
-state = "started"
+state = "completed"
 title = "Document the answer occurred and the Risk --filed-during names"
 description = "Changes docs/reference.md (the section of --filed-during, the list of the options that refuse a Risk, the paragraph of the four answers) and docs/domain-model.md (the row of the Risk, the paragraph on the relation, the table of the refused adds and that of the item files refused when read). It also mends the quotes of the refusals of amend and of remove of a wrong id, which leave the Risk out (S-0320, its open finding), and the two rows of remove T-0006 in the table, each quoted from a run of the command. The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: src/flowgraph/across/relation_depends.py, src/flowgraph/store/store.py, src/flowgraph/graph/read.py, src/flowgraph/parser/unread.py, src/flowgraph/item/risk_complete.py, src/flowgraph/item/moves.py, tests/functional/test_complete_risk_occurred.py, tests/functional/test_filed_during_risk.py, tests/functional/test_add_risk.py, tests/functional/test_risk_unread.py, tests/functional/test_filed_during_refused.py, tests/functional/test_complete_risk.py.\nRead only: docs/agents.md.\nOut of bounds: src/flowgraph/mcp/."
 check = "grep -q 'is completed as occurred once a Bug or a Story is filed' docs/reference.md && ! grep -q 'taken yet (S-0321)' docs/reference.md && grep -q 'Spike or Risk id' docs/domain-model.md && uv run pytest -q tests/functional/test_complete_risk_occurred.py tests/functional/test_filed_during_risk.py"
 expected_output = "docs/reference.md and docs/domain-model.md say when occurred is taken and refused, that an item is filed during a Risk, and quote the refusals as the commands print them."
 created = 2026-12-15 20:38:57+00:00
 started = 2026-12-15 20:43:26+00:00
+completed = 2026-12-15 20:49:29+00:00
+commit = "2c6ff45ab97e4b9c95f9d049c3ead686e13da12b"
 
 [[knowledge]]
 kind = "finding"

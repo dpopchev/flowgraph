@@ -47,13 +47,15 @@ commit = "b25f8e26f6ebad76ddfcf0c9698f7978909909e8"
 
 [[tasks]]
 id = "T-1840"
-state = "started"
+state = "completed"
 title = "Write the release of commits alone into the two docs"
 description = "Changes docs/reference.md and docs/domain-model.md alone, at the passage on fgraph release that names the refusal; the words of the check are written on one line of each file.\nOut of bounds: every file under src and tests, every other doc."
 check = "git grep -q -F 'on a commit on main since the tag' -- docs/reference.md && git grep -q -F 'on a commit on main since the tag' -- docs/domain-model.md"
 expected_output = "docs/reference.md and docs/domain-model.md, where each says a release with nothing completed since the tag is refused, say that --patch and --version tag it all the same on a commit on main since the tag, and that the plain call, --yes and --minor keep the refusal."
 created = 2026-12-15 10:10:31+00:00
 started = 2026-12-15 10:15:31+00:00
+completed = 2026-12-15 10:16:18+00:00
+commit = "c05a4064a46332a12a1dc9f8d86849cb72c28bc7"
 
 [[tasks]]
 id = "T-1841"

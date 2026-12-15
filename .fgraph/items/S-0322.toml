@@ -63,13 +63,15 @@ commit = "85d3dda343fa6bd73f3aa0d04821ef7bc271a2c0"
 
 [[tasks]]
 id = "T-1910"
-state = "started"
+state = "completed"
 title = "Document the Risks under a Feature in the reference and the domain model"
 description = "Changes docs/reference.md (the list of the commands that leave a Risk out, the paragraph on the block of status, a new paragraph on a Risk under a Feature with an example of show) and docs/domain-model.md (the keys of show of a Feature as JSON). The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: src/flowgraph/status/show.py, src/flowgraph/status/risks.py, src/flowgraph/status/show_document.py, src/flowgraph/across/feature_item.py, src/flowgraph/parser/unread.py, tests/functional/test_feature_risks.py, tests/functional/test_risk_unread.py, tests/functional/test_risks_block.py, tests/status/test_show_document.py, tests/functional/test_show_json.py.\nRead only: docs/agents.md.\nOut of bounds: src/flowgraph/mcp/."
 check = "grep -qF 'is no work item of it (S-0322)' docs/reference.md && ! grep -qF 'still warns of it' docs/reference.md && grep -qF 'holds `risks`' docs/domain-model.md && uv run pytest -q tests/functional/test_feature_risks.py"
 expected_output = "docs/reference.md and docs/domain-model.md say how fgraph show of a Feature lists its Risks, in which counts they are, and that the Feature completes without them."
 created = 2026-12-15 21:15:23+00:00
 started = 2026-12-15 21:22:52+00:00
+completed = 2026-12-15 21:27:19+00:00
+commit = "161c1fbe3eca8aa771b935992f7958f2be29e979"
 
 [[knowledge]]
 kind = "finding"

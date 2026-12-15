@@ -24,3 +24,12 @@ noted = 2026-12-15 21:02:04+00:00
 about = [
     "risk",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph land of a Risk that is landed already exits 2 with: R-0001 has no branch wi/R-0001-* to land, and does not say it is completed, as fgraph complete does. Seen by drafter haiku-b0202 on main at 7b7e3ede9 on 2026-12-15. The landing looks for the branch before it reads the state, for every kind as the code reads, so whether the line is to change is a question on the landing and not on the Risk; not run for a Story. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 21:02:05+00:00
+mark = "open"
+about = [
+    "landing",
+]

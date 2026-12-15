@@ -20,6 +20,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-15 14:30:02+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0317 on 2026-12-15 with the code of main at 3fc919968, which holds the landing 86572cf63, in throwaway repositories, each command once. (1) fgraph add risk with a trigger and an impact: \"added R-0001\", and fgraph show prints the title, both, and a response where one was given, as text and as JSON. (2) No trigger, no impact, neither, or a blank one: exit 2, the option or part named, no item written. (3) --parent, --about, --filed-during and --complexity stored and shown; eight wrong values refused in the words fgraph add story uses. (4) status, context, graph and shortfall print their output and on standard error the warning that R-0001 is left out, exit 0, their JSON whole; about and brief of R-0001 print the warning alone, exit 0. (5) amend, start, block, unblock, complete, land, remove, note, hand, goal, verify, reorder and commit of R-0001, add task --parent, add story --depends-on and --filed-during, and the remove of its Feature: exit 2, nothing on standard output, record and git unchanged. A start with no id started the Story and not the Risk, and that Story landed beside it. Not shown: that the warning comes after the output on a terminal, since the two streams were read apart."
+on = 2026-12-15 14:35:58+00:00
+
 [criterion]
 given = "a record with no Risk"
 when = "fgraph add risk is run with a title, then fgraph show of the id it printed"

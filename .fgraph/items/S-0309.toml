@@ -34,6 +34,16 @@ guard = true
 expected_output = "tests/functional/test_knowledge_side.py, run in process, one assert per test, on a record whose Story holds a line noted on the side of the project, one on the side of the process and one with no side. Seven tests marked pytest.mark.xfail(strict=True), each failing today: --side project lists the line of the project and none of the process; --side process lists the line of the process and none of the project; the JSON is narrowed as the text is; a line placed on no side is in neither list; with no line of the side the text reads \"no project knowledge lines in the record\"; another word is refused with a last line naming project and process; the tool knowledge given side project lists the first line and not the second. One test unmarked, holding today: fgraph knowledge with no --side lists every line as before."
 created = 2026-12-15 06:01:12+00:00
 
+[[tasks]]
+id = "T-1808"
+state = "backlog"
+title = "Raise the ceiling of the listed tools for the side of the tool knowledge"
+description = "Changes tests/mcp/tools/test_listed_size.py alone, as B-0154#2 rules: the ceiling goes from 19785 to 19870. The 85 characters were measured by drafter sonnet-s0309 on main at b5b0322ce: they are the argument side of the tool knowledge, a choice of project or process or none, described \"one side alone\", those words exactly.\nOut of bounds: every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/mcp/tools/test_listed_size.py"
+guard = true
+expected_output = "CEILING of tests/mcp/tools/test_listed_size.py is 19870, with the comment line \"19870 with the side of the tool knowledge, S-0309\", and the test passes."
+created = 2026-12-15 06:01:16+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The draft of S-0309 by sonnet-s0309 on 2026-12-15 (main at a622693c8, baseline 10008 passed, 2 skipped) split the writer of a side out as S-0312, which lands first, and left S-0309 as the reader: seven files, src/flowgraph/across/knowledge_list.py (the filter; 243 lines today, 248 in the sample), knowledge_day.py, knowledge_document.py and knowledge_unreached.py beside it, src/flowgraph/parser/views.py, src/flowgraph/parser/knowledge.py and src/flowgraph/mcp/reads.py, breaking no existing test; the sample of writer and reader together failed 14, of which 13 pin the JSON keys of a line and belong to S-0312, and one is the ceiling of the listed tools (19870 against 19706: 79 for the tool note, 85 for the tool knowledge). Chosen by the coordinator from the draft: a line with no side is in neither list (never guessed, Q-0022#2); another word than project or process is refused by the choices of the option; with no line kept the text reads \"no project knowledge lines in the record\". Five Tasks drafted, filed after S-0312 lands and measured again then: the criterion test tests/functional/test_knowledge_side.py as a guard, the ceiling of tests/mcp/tools/test_listed_size.py raised by 85 as its own guard, the option --side of fgraph knowledge and of the tool knowledge, docs/reference.md, docs/domain-model.md. Still open: no read lists the unplaced lines, though Q-0022#2 says they are listed as unplaced; and --side given with --unreached is ignored in the sample, as a mark is. Not tried: make check as a whole, the reader as a commit of its own, a doc edit."

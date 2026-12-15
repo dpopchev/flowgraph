@@ -33,13 +33,15 @@ commit = "7592795a9abf6fc8ae17a26539be7da5182405ec"
 
 [[tasks]]
 id = "T-1799"
-state = "started"
+state = "completed"
 title = "Reword the refusal of fgraph sync at an uncommitted edit"
 description = "Changes src/flowgraph/development/sync.py (the message of the refusal in sync_branch alone: the words from \"or block the Task first\" up to its closing bracket go, so it ends \"-- commit the Task's work, then sync\"; when it is refused stays as it is), tests/functional/test_sync_blocked.py (the two xfail marks removed) and tests/functional/test_sync.py (the expected words of TestAnUncommittedChange::test_sync_is_refused_naming_the_file alone, with no line added, since the file stands over the limit of a module). The decision is B-0185#3. Lines at most 100 characters.\nOut of bounds: src/flowgraph/development/sync_git.py, every other file under src, every file under docs, every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_sync_blocked.py"
 expected_output = "The refusal of fgraph sync in a work tree that holds an uncommitted edit of a tracked file reads \"fgraph: error: fgraph sync merges main into a work tree with nothing uncommitted: WORKTREE holds FILE -- commit the Task's work, then sync\", exit 2, and names no block; tests/functional/test_sync_blocked.py holds no xfail mark and passes; the test of tests/functional/test_sync.py that reads the refusal expects the new words."
 created = 2026-12-15 04:48:12+00:00
 started = 2026-12-15 04:53:18+00:00
+completed = 2026-12-15 05:05:34+00:00
+commit = "31c36b731334a47de22e4dfb27870af0eb847a2e"
 
 [[knowledge]]
 kind = "finding"

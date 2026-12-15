@@ -4191,6 +4191,7 @@ answer occurred: nothing is done with R-0001` on stderr, writes nothing and exit
 `commit` and `flow` null; the board lists it as `R-0001  accepted  title`. `fgraph show R-0001`
 prints `answer` beside its trigger and impact and no Done block, its JSON holding `done` null: a
 Risk completed with no commit has no work to merge, to test, to tag or to install.
+The close of a Risk starts no work item of its Feature: the next one in Backlog stays there.
 
 `fgraph amend` rewrites a Risk in Backlog as it rewrites a Story (S-0326): `--title`,
 `--description`, `--complexity`, `--parent`, `--about` and `--depends-on`, and the parts of its

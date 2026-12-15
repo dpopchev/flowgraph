@@ -21,7 +21,7 @@ seen_on = "0.58.0"
 
 [[tasks]]
 id = "T-1848"
-state = "started"
+state = "completed"
 title = "Write the criterion test of B-0194"
 description = "Changes tests/functional/test_config_unset_uncommitted.py alone, a new file built as tests/functional/test_config_set_uncommitted.py is, with the same helpers, which is read and not changed. The fixture: a first commit with README and a config.toml of the record; config set status.backlog 5, committed in the form of the store; its line backlog = 5 rewritten in place to backlog = 10 and left uncommitted; config unset development.gate. A commit that is missing must fail the first and the third test, never pass them. Run the file once with --runxfail before the commit and see the three fail.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_config_unset_uncommitted.py && grep -q xfail tests/functional/test_config_unset_uncommitted.py"
@@ -29,6 +29,8 @@ guard = true
 expected_output = "tests/functional/test_config_unset_uncommitted.py, a new file of three tests, one assert each, each marked pytest.mark.xfail(strict=True) with a reason naming B-0194: after fgraph config unset of an absent key over a config.toml with one value edited by hand, the history ends with \"fgraph: unset development.gate in the record\"; nothing is left uncommitted; that commit holds the config file alone."
 created = 2026-12-15 11:04:41+00:00
 started = 2026-12-15 11:04:59+00:00
+completed = 2026-12-15 11:06:48+00:00
+commit = "9d24489dca31d85cdca3207584473918090fb95d"
 
 [[tasks]]
 id = "T-1849"

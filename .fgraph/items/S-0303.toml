@@ -107,3 +107,16 @@ about = [
     "gate",
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The tool commit of fgraph mcp runs the gate at the commit of a last Task, read from its time and not from its output: after the developer reconnected the tool server on 2026-12-15, the tool commits of the last Tasks of S-0312, S-0309 and S-0313 took about 139 s, 129 s and 183 s, each close to the 162 to 166 s the gate took on those trees, where the same commits took 5 to 8 s under the server started before S-0303 landed; the tool was not moved to the background and no lane timed out. Its output prints only the committed line, so nothing in it says the gate ran; a line saying so would settle this by observation and is not filed. Until ~/.claude retires its commit hook the gate runs twice at that commit, once by make check for the marker and once by fgraph."
+noted = 2026-12-15 07:20:05+00:00
+about = [
+    "gate",
+    "task",
+    "mcp-server",
+]
+supersedes = [
+    "S-0303#3",
+]

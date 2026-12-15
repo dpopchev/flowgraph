@@ -65,13 +65,15 @@ commit = "ae840fbca42c23c6053d558e3dbd9775e3ad5d98"
 
 [[tasks]]
 id = "T-1819"
-state = "started"
+state = "completed"
 title = "Write the placement of a line into docs/domain-model.md"
 description = "Changes docs/domain-model.md. Find the passages by their words, not by line number: \"is never amended or removed: it is added after the lines the item keeps already\", \"it is stable because a line is never amended or removed\", and the sentence that ends \"another word exits 2 by the choices of the option, nothing written\", after which the new sentence goes. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. Run the check once before the edit and see it fail.\nThe last Task of the work item: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit. By B-0166#3 it also names every file the earlier Tasks change, so that a gate failure in one of them is fixed and committed within this Task: tests/functional/test_place_side.py, tests/parser/test_help.py, src/flowgraph/command/place.py, src/flowgraph/across/knowledge_place.py, src/flowgraph/command/note.py, src/flowgraph/knowledge/model.py, src/flowgraph/parser/knowledge.py, src/flowgraph/parser/item_commands.py, src/flowgraph/parser/command.py, src/flowgraph/parser/refusals.py and docs/reference.md.\nOut of bounds: every other file under src and tests, and every other doc."
 check = "git grep -q -F \"fgraph place REF --side project\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md says that a knowledge line is never amended or removed but for its side, set once by fgraph place on a line noted with none, in each passage that states the rule; and gives fgraph place REF --side project and --side process with its three refusals, after the passage on the side given when a line is noted."
 created = 2026-12-15 06:57:17+00:00
 started = 2026-12-15 07:07:21+00:00
+completed = 2026-12-15 07:15:55+00:00
+commit = "01bab8ab83f06e4ad1b3312a4ef094f91ba50466"
 
 [[knowledge]]
 kind = "finding"

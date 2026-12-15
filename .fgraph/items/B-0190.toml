@@ -21,7 +21,7 @@ seen_on = "1f90a627d"
 
 [[tasks]]
 id = "T-1822"
-state = "started"
+state = "completed"
 title = "Write the steps test of B-0190"
 description = "Changes tests/functional/test_process_term_means.py alone, a new file run in process through tests/functional/command.py. The refusals that stay, each exit 2 with the prefix \"fgraph: error: \": \"knowledge-line cannot be renamed: it is a term of the process\", \"knowledge-line cannot be put on a side: it is a term of the process\", \"knowledge-line cannot be removed: it is a term of the process\", \"knowledge-line has no --means: --name renames a term alone\". Run it once with --runxfail before the commit and see the four marked tests fail and the four others pass.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_process_term_means.py"
@@ -29,6 +29,8 @@ guard = true
 expected_output = "tests/functional/test_process_term_means.py, run in process on a record with the term knowledge-line added, one assert per test. Four tests marked pytest.mark.xfail(strict=True), failing today: the amend of the meaning of that term exits 0; it prints \"amended knowledge-line\"; fgraph terms then gives the reworded meaning under \"process (1)\"; the add of the term writes on stderr the warning that ends \"it cannot be removed or renamed, and it stays on the side of the process\". Four unmarked tests, holding today: the rename, the change of side and the removal of the term are each refused with their line of today, and a meaning given with a name is refused as before."
 created = 2026-12-15 08:02:31+00:00
 started = 2026-12-15 08:03:16+00:00
+completed = 2026-12-15 08:04:45+00:00
+commit = "ee81b811bd4739714a06cce29f812f80374724ad"
 
 [[tasks]]
 id = "T-1823"

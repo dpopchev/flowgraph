@@ -23,22 +23,28 @@ then = "it is refused with exit 2 and the line it prints after S-0312, naming pr
 
 [[tasks]]
 id = "T-1820"
-state = "backlog"
+state = "completed"
 title = "Pin the refusals of a word that is no side"
 description = "Changes tests/functional/test_side_refusals.py alone, a new file, run in process through tests/functional/command.py; the last line of a refusal by argparse is read from the standard error of the process, as tests/functional/test_knowledge_side.py reads it. It pins the behavior the step must keep, so it passes before the move and after it.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_side_refusals.py"
 guard = true
 expected_output = "tests/functional/test_side_refusals.py, run in process, one assert per test, with no xfail mark, passing today: fgraph note ID --finding TEXT --side nothing, fgraph knowledge --side nothing, fgraph place REF --side nothing and fgraph amend TERM --side nothing each exit 2 with the last line \"fgraph COMMAND: error: argument --side: invalid choice: 'nothing' (choose from 'project', 'process')\"; and the runs that take a side print as today: \"noted ID\", \"placed REF on project\", \"REF holds the side project already: a side is set once\" and \"put TERM on the side of the process\"."
 created = 2026-12-15 07:34:52+00:00
+started = 2026-12-15 07:35:35+00:00
+completed = 2026-12-15 07:37:06+00:00
+commit = "8b5bcc8ebaa6e1159dcc473133cf67253a036656"
 
 [[tasks]]
 id = "T-1821"
-state = "backlog"
+state = "completed"
 title = "Move the two words of a side into one module both packages read"
 description = "Changes src/flowgraph/side.py (new), src/flowgraph/term/process.py (its import and the body of TermOf alone, which becomes the type of the one home; its list of the 22 names and term_of stay as they are), src/flowgraph/knowledge/ends.py (SIDES reads the one home), src/flowgraph/parser/amend.py (the choices of --side read the one home in place of the two words written out; 172 lines) and tests/side/test_side_home.py (new, with whatever a new test folder needs beside it, as the other folders under tests have). The side of a line stays a string, empty for none: making it the closed type inside the model was counted at about 13 source modules and 22 test files and is left out. The words written out in the allowed values of src/flowgraph/held/knowledge_file.py, src/flowgraph/mcp/reads.py and src/flowgraph/mcp/moves.py stay as they are, since changing them changes the listed tools; the new test pins each of them against the one home, so a drift fails a test. Direct import of the term package from the knowledge package is a real cycle (drafter haiku-u0127, main at 444116db0), which is why the home is a module of its own.\nThe last Task of the work item: it also names tests/functional/test_side_refusals.py, so a gate failure there is fixed within it. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit. Lines at most 100 characters.\nOut of bounds: the list of the 22 names, every other file under src, the record, the docs, every other test file."
 check = "uv run pytest -q tests/side/test_side_home.py"
 expected_output = "The new src/flowgraph/side.py holds the closed type of the two sides and their two words, and imports nothing of the term package nor of the knowledge package. src/flowgraph/term/process.py, src/flowgraph/knowledge/ends.py and the choices of fgraph amend --side read them from it, the names TermOf and SIDES kept for their callers. tests/side/test_side_home.py passes: the term package and the knowledge package give the same two words as the one home, both import in either order with no cycle, and the words a stored line and the tools note and knowledge allow are those of the one home. Every refusal and every output is as before: tests/functional/test_side_refusals.py passes unchanged."
 created = 2026-12-15 07:35:03+00:00
+started = 2026-12-15 07:37:32+00:00
+completed = 2026-12-15 07:45:56+00:00
+commit = "d3b707840d34a3a21731bc99d86813348d62b460"
 
 [[knowledge]]
 kind = "finding"

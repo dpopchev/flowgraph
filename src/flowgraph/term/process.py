@@ -5,7 +5,7 @@ the project when it says none. The meanings stay in the record, where each proje
 and this set is the one place a name of the process is written.
 """
 
-from enum import Enum
+from flowgraph.side import TermOf
 
 PROCESS = frozenset(
     {
@@ -33,13 +33,6 @@ PROCESS = frozenset(
         "work-item",
     }
 )
-
-
-class TermOf(Enum):
-    """The side of a term, each its heading in the list of terms."""
-
-    PROJECT = "project"
-    PROCESS = "process"
 
 
 def term_of(name: str, held: TermOf = TermOf.PROJECT) -> TermOf:

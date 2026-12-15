@@ -53,6 +53,15 @@ check = "uv run pytest -q --runxfail tests/functional/test_risk_start.py && ! gr
 expected_output = "src/flowgraph/item/moves.py and src/flowgraph/command/start.py start a Risk and src/flowgraph/status/view.py lists it; tests/functional/test_risk_start.py holds no STARTS mark and passes."
 created = 2026-12-15 19:36:34+00:00
 
+[[tasks]]
+id = "T-1896"
+state = "backlog"
+title = "Take a started Risk in fgraph block, unblock, hand and note --progress"
+description = "A lane that works a Risk is blocked and handed as one that works a Story. Changes src/flowgraph/item/id.py, src/flowgraph/item/hand.py, src/flowgraph/item/moves.py (block and unblock), src/flowgraph/parser/unread.py, tests/functional/test_risk_land.py, tests/functional/test_risk_unread.py, tests/functional/test_risk_work.py, tests/functional/test_add_risk.py, tests/functional/test_block_work_item.py, tests/functional/test_block_feature.py, tests/functional/test_remove_task.py, tests/functional/test_hand_refused.py, tests/functional/test_wrong_kind_id.py and tests/item/test_item_id.py (the refusal of a wrong id names the Risk).\nRead only: src/flowgraph/item/progress.py, src/flowgraph/command/block.py.\nOut of bounds: src/flowgraph/mcp/."
+check = "uv run pytest -q --runxfail tests/functional/test_risk_land.py -k 'blocked_and_unblocked or handed_and_noted' && ! grep -q '^@WORKS' tests/functional/test_risk_land.py"
+expected_output = "src/flowgraph/item/id.py and src/flowgraph/item/hand.py take a Risk; the tests of tests/functional/test_risk_land.py named blocked_and_unblocked and handed_and_noted hold no WORKS mark and pass."
+created = 2026-12-15 19:36:37+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of S-0320 are the draft of sonnet-s0320 of 2026-12-15 on main at f152afc8a (seven sample commits, make check exit 0, 10380 passed), agreed by the coordinator with two changes. (1) The answer mitigated of a Risk that holds Tasks needs one completed Task, at the landing and at fgraph complete: a removed Task mitigates nothing, as a removed item it depends on does not (F-0055#1 (2)); the sample took a landing with every Task removed. (2) The close of a Risk that starts the next work item of its Feature is a defect of main, filed as a Bug of its own and not mended here. Chosen with the draft: a started Risk counts in limits.started and development.parallel and is listed in In Progress; a Risk under a Feature starts whatever the state of the Feature; block, unblock, hand and note --progress take it, as no other Story of F-0055 teaches them. Left out: fgraph flow and fgraph watch of a Risk, a landing through a pull request with a tracker set (S-0324), fgraph brief (S-0325). Noted by the coordinator on 2026-12-15."

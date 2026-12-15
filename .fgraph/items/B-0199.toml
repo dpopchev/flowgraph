@@ -1,0 +1,16 @@
+id = "B-0199"
+state = "backlog"
+title = "Cut the runs of fgraph in other repositories that an install of fgraph breaks from four seen in a day to none"
+description = "Filed from the inbox note of ~/.claude of 2026-12-15 (mcp commit connection closed), as its sender wrote it. The cause is inferred there from the times: whether the install replaces the package in place, so that a module imported late is gone or new, was not looked into, and neither was whether the server of a session can come back by itself. It may be the cause S-0314#1 looks for, the first refused gate of ~/.claude at 08:45. The draft runs the steps and makes them and the observed exact before its start. Its Tasks are drafted before its start."
+about = [
+    "delivery",
+    "mcp-server",
+]
+complexity = "medium"
+created = 2026-12-15 12:32:16+00:00
+
+[criterion]
+observed = "Each landing of flowgraph reinstalls fgraph on the machine (delivery.install, 26 times on 2026-12-15), and a command or a server of fgraph mcp running in another repository at that time fails, not reproducible after. Seen in ~/.claude on 2026-12-15, each beside an install noted on main of flowgraph: at the install of 13:14:57 \"ModuleNotFoundError: No module named 'flowgraph.tracker.pull_moves'\"; at that of 14:18:33 \"ModuleNotFoundError: No module named 'flowgraph.mcp.protocol'\"; at that of 13:52:58 the tool commit answered \"Connection closed\" while it ran the gate, nothing was committed, and the tools of the server were gone for the rest of the session; at that of 08:45:58 the gate run inside fgraph commit was refused with a status 2 and then passed. The last two match in time alone."
+expected = "A command or a server of fgraph that is running when fgraph is installed again keeps working, or fails with one line that says fgraph was reinstalled and to run it again."
+steps = "Not run yet, so written as the recipe to try, on an fgraph installed apart from that of the machine (UV_TOOL_DIR and UV_TOOL_BIN_DIR in a throwaway directory): install the wheel of flowgraph there; in an empty throwaway repository start that fgraph mcp over stdio and send initialize; install the wheel again over it with the command of make install; call a tool the server has not called yet and read its answer. Beside it: a command of that fgraph that runs for some seconds, a fgraph commit whose gate sleeps, with the same install in the middle."
+seen_on = "0.58.0"

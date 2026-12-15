@@ -37,3 +37,14 @@ description = "Changes src/flowgraph/side.py (new), src/flowgraph/term/process.p
 check = "uv run pytest -q tests/side/test_side_home.py"
 expected_output = "The new src/flowgraph/side.py holds the closed type of the two sides and their two words, and imports nothing of the term package nor of the knowledge package. src/flowgraph/term/process.py, src/flowgraph/knowledge/ends.py and the choices of fgraph amend --side read them from it, the names TermOf and SIDES kept for their callers. tests/side/test_side_home.py passes: the term package and the knowledge package give the same two words as the one home, both import in either order with no cycle, and the words a stored line and the tools note and knowledge allow are those of the one home. Every refusal and every output is as before: tests/functional/test_side_refusals.py passes unchanged."
 created = 2026-12-15 07:35:03+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "What the draft of U-0127 by haiku-u0127 on 2026-12-15 (main at 444116db0, make test 10069 passed) found and chose, agreed by the coordinator: the two words are written out in seven places today, TermOf of src/flowgraph/term/process.py, SIDES of src/flowgraph/knowledge/ends.py, the choices of fgraph amend --side in src/flowgraph/parser/amend.py, and the allowed values of src/flowgraph/held/knowledge_file.py, src/flowgraph/mcp/reads.py and src/flowgraph/mcp/moves.py, with one description in src/flowgraph/mcp/planning.py. The cycle is real: the knowledge package importing the term package fails at import, through the held package. Chosen: one home, src/flowgraph/side.py, that neither package depends on the other for; the first three places read it; the side of a line stays a string; the name TermOf is kept. The sample broke no test, 10081 passed with its 12 new cases, and 14 commands printed the same bytes before and after. So the title of U-0127 says more than the step does: after it the words are still written out in the three allowed-values lists, which are left because changing those of the tools changes the listed tools; a test pins each against the one home, added to the draft by the coordinator. Not tried: the closed type inside the model (about 13 source modules and 22 test files by a count of matches, no run), the allowed values of the tools as the closed type, the rename of TermOf."
+noted = 2026-12-15 07:35:10+00:00
+mark = "open"
+about = [
+    "side",
+    "term",
+    "knowledge-line",
+]

@@ -30,7 +30,7 @@ invariants = [
 
 [[tasks]]
 id = "T-1925"
-state = "started"
+state = "completed"
 title = "Write the criterion tests of a Risk read by the commands"
 description = "Changes tests/functional/test_risk_read.py (new): a record with a term, a Feature, a Story, three Risks, a Task, knowledge lines and a Bug filed during a Risk. Run it once with --runxfail before the commit and say how many fail.\nRead only: tests/functional/command.py, src/flowgraph/graph/view.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_risk_read.py && grep -q xfail tests/functional/test_risk_read.py"
@@ -38,6 +38,8 @@ guard = true
 expected_output = "tests/functional/test_risk_read.py, a new file, holds the five invariants of S-0325 as tests, each marked pytest.mark.xfail(strict=True) with the reason graph, lines, brief or end, by the Task that takes it off."
 created = 2026-12-15 23:47:33+00:00
 started = 2026-12-15 23:48:14+00:00
+completed = 2026-12-15 23:49:03+00:00
+commit = "9c3049af69d2689cc2cc74d59cce69d71e0c6b9f"
 
 [[tasks]]
 id = "T-1926"

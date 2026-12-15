@@ -99,6 +99,16 @@ kind = "deviation"
 text = "T-0830 rewritten on the word of the developer of 2026-12-04 (rewrite t830): the section Reactions at one boundary with ### Built and ### Today that its first pass edits was never written by U-0038, so it writes one sentence per reaction in the three passages of docs/domain-model.md that tell the start of a Feature, fgraph remove F-0001 and fgraph verify --no; its check is unchanged, its output read as those passages (fgraph amends a Task's output in Backlog alone)."
 noted = 2026-12-04 07:39:17+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0039#2 and U-0039#3 are answered by U-0039 as landed, completed and verified yes, with no part of its draft reports left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:49:11+00:00
+side = "process"
+supersedes = [
+    "U-0039#2",
+    "U-0039#3",
+]
+
 [[progress]]
 text = "red: exit 1 (probe test_a_refused_save_of_the_first_work_item_puts_every_file_back_once fails on restores == [])"
 noted = 2026-12-04 07:14:49+00:00

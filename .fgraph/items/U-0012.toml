@@ -61,6 +61,7 @@ kind = "decision"
 text = "The developer agreed on 2026-12-03 (agree) the review of the first-pass Tasks of U-0012, made by read-only subagent sonnet-u0012 against main at 3246dd65: its Tasks are reviewed. T-0806 kept, amended: line counts of main and the typing import without Final. T-0807 kept, amended: written for the moves of main as they are, U-0012 running before U-0033 and U-0034 (no _refusal, the cases that raise stay). Both checks fail on main, for the right reason. The open finding answered: (1) the paths of the Tasks stand; (2) the drafted reading of one change stands, the guard test covering the miss; (3) the explicit parts_of, which pyright checks; (4) U-0012 first; (5) feature/file.py not touched; (6) no docs Task. Run in parallel with U-0022 and U-0036, which name none of its files."
 noted = 2026-12-03 13:52:22+00:00
 mark = "standing"
+side = "process"
 supersedes = [
     "U-0012#2",
 ]

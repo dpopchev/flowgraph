@@ -18,6 +18,11 @@ depends_on = [
     "S-0317",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0323 on 2026-12-16 through the server of main at b8edde62e over stdio, in throwaway repositories beside a copy worked by the commands. (1) add_risk, complete as resolved and land as mitigated each answer what the command prints, the shas apart. (2) add_risk depending on S-9999, complete as mitigated with nothing it depends on and land as resolved are each an error with the text of the command, the files of .fgraph the same by checksum; the coordinator ran the refused landing again by the command: main did not move and no merge was left. The answer accepted is refused for R-0001 and r1, naming the command, which exits 0 when typed. (3) The tools array is 19861 characters of 19885, and tests/mcp/tools/test_listed_size.py passes."
+on = 2026-12-15 22:14:46+00:00
+
 [criterion]
 given = "a session with the tools of fgraph mcp on a record"
 when = "add_risk is called with a title, a trigger and an impact, then the tools that complete and land it with its answer and its decision"

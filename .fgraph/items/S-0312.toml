@@ -25,7 +25,7 @@ invariants = [
 
 [[tasks]]
 id = "T-1800"
-state = "started"
+state = "completed"
 title = "Write the criterion test of S-0312"
 description = "Changes tests/functional/test_note_side.py alone, a new file, run in process through tests/functional/command.py, its fixture and helpers those of tests/functional/test_note_mark.py and tests/functional/test_note_progress_mark.py. Each refusal is pinned by its last line and never by exit 2 alone, since argparse refuses the unknown flag --side with exit 2 today. Run it once with --runxfail before the commit, see each marked test fail, and name in the hand-back the tests left unmarked.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_note_side.py"
@@ -33,6 +33,8 @@ guard = true
 expected_output = "tests/functional/test_note_side.py, run in process, one assert per test, covering the four invariants of S-0312: after fgraph note S-0001 --finding TEXT --side project, fgraph show S-0001 and fgraph knowledge each end the line with \"(side project)\" and the JSON of each holds \"side\": \"project\"; a line noted with no --side holds \"side\": null in the JSON of each; --side nothing exits 2 with a last line naming the choices project and process, and the record holds no line; fgraph note S-0001 --progress TEXT --side project exits 2 with the last line \"fgraph: error: a progress line takes no --side: it is no knowledge line\". Every test that fails today is marked pytest.mark.xfail(strict=True); a test that holds today is unmarked."
 created = 2026-12-15 05:17:22+00:00
 started = 2026-12-15 05:18:57+00:00
+completed = 2026-12-15 05:20:11+00:00
+commit = "26ffbfeb615d38403b89f8f0f7f2bb815f73b4b7"
 
 [[tasks]]
 id = "T-1801"

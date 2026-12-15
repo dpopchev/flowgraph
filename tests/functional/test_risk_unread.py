@@ -41,14 +41,17 @@ def refusal(argv: Sequence[str], cwd: Path) -> tuple[int, str, str, bool]:
 @pytest.mark.parametrize(
     ("argv", "command"),
     [
-        (("amend", "S-0001", "--depends-on", "R-0001"), "amend"),
-        (("remove", "S-0001", "--superseded-by", "R-0001"), "remove"),
-        (("remove", "S-0001", "--reason", "r", "--superseded-by", "R-0001"), "remove"),
-        ((*STORY, "--amends", "R-0001"), "add story"),
-        ((*STORY, "--depends-on", "S-0001", "--depends-on", "R-0001"), "add story"),
-        ((*STORY, "--filed-during", "r1"), "add story"),
-        ((*RISK, "--filed-during", "R-0001"), "add risk"),
-        (("note", "R-0001", "--progress", "a step"), "note"),
+        (("amend", "S-0001", "--depends-on", "R-0001"), "amend --depends-on"),
+        (("remove", "S-0001", "--superseded-by", "R-0001"), "remove --superseded-by"),
+        (
+            ("remove", "S-0001", "--reason", "r", "--superseded-by", "R-0001"),
+            "remove --superseded-by",
+        ),
+        ((*STORY, "--amends", "R-0001"), "add story --amends"),
+        ((*STORY, "--depends-on", "S-0001", "--depends-on", "R-0001"), "add story --depends-on"),
+        ((*STORY, "--filed-during", "r1"), "add story --filed-during"),
+        ((*RISK, "--filed-during", "R-0001"), "add risk --filed-during"),
+        (("note", "R-0001", "--progress", "a step"), "note --progress"),
         (("start", "r-1"), "start"),
     ],
     ids=[
@@ -68,16 +71,6 @@ def test_a_command_that_would_change_a_risk_or_name_it_is_refused(
 ) -> None:
     said = f"fgraph {command} does not take a Risk yet: nothing is done with R-0001"
     assert refusal(argv, held) == (2, "", f"fgraph: error: {said}", True)
-
-
-def test_the_remove_of_a_feature_a_risk_is_under_is_refused(held: Path) -> None:
-    said = "fgraph remove does not take a Risk yet: F-0001 is kept, R-0001 is under it"
-    assert refusal(("remove", "F-0001", "--reason", "r"), held) == (
-        2,
-        "",
-        f"fgraph: error: {said}",
-        True,
-    )
 
 
 def test_a_feature_no_risk_is_under_is_removed(held: Path) -> None:

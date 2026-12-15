@@ -39,12 +39,15 @@ def last_error(outcome: Outcome) -> tuple[int, str]:
 
 
 def named(argv: Sequence[str]) -> str:
-    """The command of the arguments as a message names it: an add with its kind."""
-    return " ".join(argv[:2]) if argv[0] == "add" else argv[0]
+    """The command of the arguments as a message names it: an add with its kind, and the option
+    of a relation that names the Risk."""
+    command = " ".join(argv[:2]) if argv[0] == "add" else argv[0]
+    return f"{command} {argv[-2]}" if argv[-2] in ("--depends-on", "--filed-during") else command
 
 
 def test_a_risk_is_added_under_the_first_id_of_its_kind(tmp_path: Path) -> None:
-    assert fgraph(RISK, tmp_path) == Outcome(0, "added R-0001\n", "")
+    tag = "fgraph: warning: R-0001 is about no term: tag it with fgraph amend R-0001 --about TERM\n"
+    assert fgraph(RISK, tmp_path) == Outcome(0, "added R-0001\n", tag)
 
 
 def test_a_risk_is_shown_with_its_trigger_and_its_impact(tmp_path: Path) -> None:
@@ -152,14 +155,11 @@ def test_a_command_that_only_reads_given_the_risk_warns_alone(
 @pytest.mark.parametrize(
     "argv",
     [
-        ("amend", "R-0001", "--title", "Another"),
         ("start", "R-0001"),
         ("block", "R-0001", "--reason", "r", "--waiting-on", "w"),
         ("unblock", "R-0001"),
         ("complete", "R-0001", "--answer", "accepted", "--decision", "kept"),
         ("land", "R-0001", "--message", "m"),
-        ("remove", "R-0001", "--reason", "filed twice"),
-        ("note", "R-0001", "--finding", "a fact"),
         ("hand", "R-0001", "--agent", "haiku"),
         ("add", "task", "Write it", "--parent", "R-0001", "--output", "x", "--check", "false"),
         (*STORY, "--depends-on", "R-0001"),

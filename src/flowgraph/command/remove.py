@@ -20,6 +20,7 @@ from flowgraph.item.moves import load_holder
 from flowgraph.parent import FeatureId, feature_id_text
 from flowgraph.record import Now
 from flowgraph.relation import RelationError
+from flowgraph.risk import RISK, is_risk_id
 from flowgraph.status import rows_under
 from flowgraph.store.store import Store
 from flowgraph.task import (
@@ -38,6 +39,7 @@ from flowgraph.work_item import (
     WorkItem,
     WorkItemId,
     WorkItemState,
+    parse_work_item_id,
     remove_task,
     removed_work_item,
     work_item_id_text,
@@ -77,12 +79,18 @@ def removed_under(
 ) -> list[RemovedWorkItem]:
     """The work items of the Feature removed with it, in the order of the record.
 
-    One left as it is, by `_removed_with`, is not among them; its refusals are raised.
+    One left as it is, by `_removed_with`, is not among them; its refusals are raised. A Risk
+    under the Feature is one of them, read apart since rows_under lists the four kinds alone.
     """
     named = feature_id_text(feature)
+    risks = [
+        parse_work_item_id(RISK, row.id)
+        for row in store.find_work_item_rows(RISK)
+        if row.parent == named
+    ]
     gone = [
         _removed_with(named, store.load_work_item(held), reason, on, begun)
-        for held in rows_under(feature, store)
+        for held in (*rows_under(feature, store), *risks)
     ]
     return [item for item in gone if item is not None]
 
@@ -143,6 +151,10 @@ def remove_named(
         if superseded_by is not None:
             raise RelationError(f"{item} is a term: it is removed with --reason alone")
         return remove_term_item(item, reason or "", store)
+    if is_risk_id(item):
+        if superseded_by is not None:
+            raise RelationError(f"{item} is a Risk: it is removed with --reason alone")
+        return remove_item(item, reason or "", store, now, None, about, governs)
     match parse_moved_id(item):
         case WorkItemId():
             superseding = superseded_by_asked(superseded_by, item, store)

@@ -22,6 +22,7 @@ from flowgraph.criterion import (
     make_comparison,
     make_defect,
     make_failing,
+    make_hazard,
     make_hypothesis,
     make_invariants,
     make_reproduced,
@@ -59,6 +60,12 @@ class CriterionParts(Protocol):
     def measures(self) -> tuple[str, ...] | None: ...
     @property
     def test(self) -> str | None: ...
+    @property
+    def trigger(self) -> str | None: ...
+    @property
+    def impact(self) -> str | None: ...
+    @property
+    def response(self) -> str | None: ...
 
 
 # The parts of an amendment that belong to each form of criterion a work item in Backlog states.
@@ -67,6 +74,7 @@ PARTS: Mapping[tuple[type[Criterion], ...], tuple[str, ...]] = {
     (Defect, Reproduced, Failing): ("observed", "expected", "steps", "seen_on"),
     (Failing,): ("test",),
     (Hypothesis, Comparison): ("hypothesis", "options", "measures"),
+    (Hazard,): ("trigger", "impact", "response"),
 }
 
 
@@ -187,6 +195,11 @@ def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> 
         case Answer() | Chosen():
             raise NoSuchPartError(f"{named} is answered: its hypothesis is not amended")
         case Hazard():
-            return was
+            response = kept(amendment.response, was.response)
+            return make_hazard(
+                kept(amendment.trigger, was.trigger),
+                kept(amendment.impact, was.impact),
+                response if response.strip() else None,
+            )
         case _ as unreachable:
             assert_never(unreachable)

@@ -8,7 +8,7 @@ from tests.functional.command import fgraph
 
 pytestmark = pytest.mark.functional
 
-NOT_AN_ITEM = "'T-0001' is no Story, Upkeep, Bug or Spike id"
+NOT_AN_ITEM = "'T-0001' is no Story, Upkeep, Bug, Spike, Risk or Feature id"
 ADD_STORY = [
     *("add", "story", "a title"),
     *("--given", "a state", "--when", "an action", "--then", "another"),
@@ -20,7 +20,7 @@ ADD_STORY = [
     [
         (
             ["note", "T-0001", "--finding", "a text"],
-            "'T-0001' is no Story, Upkeep, Bug or Spike id",
+            "'T-0001' is no Story, Upkeep, Bug, Spike, Risk or Feature id",
         ),
         (["note", "S-0002", "--finding", "a text"], "no Story S-0002 in the record"),
         (["note", "S-0001", "--finding", " "], "text is empty"),

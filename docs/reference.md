@@ -166,7 +166,7 @@ the amend beside `--side`; `S-0001 has no side: only a term is put on a side by 
 an item; and `widget is not put on a side here: the branch wi/S-0001-the-title writes S-0001
 alone` on the branch of a work item.
 
-An add of a Story, an Upkeep, a Bug, a Spike or a Feature given no `--about` still
+An add of a Story, an Upkeep, a Bug, a Spike, a Risk or a Feature given no `--about` still
 exits 0 and prints its `added ID` line alone on stdout. On stderr it writes one line,
 `fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM`, naming
 the item and the amend that tags it (S-0215); `fgraph shortfall` lists every item about no term. `fgraph add task` is never warned about `--about`, as it takes
@@ -4128,7 +4128,9 @@ fgraph show R-0001
 
 `--trigger` and `--impact` are required: a missing one exits 2, named, and nothing is added. It
 takes `--parent`, `--about`, `--filed-during`, `--complexity` and `--description` as a Story
-does, and no `--realizes`, `--depends-on`, `--amends` or `--external-name`. `fgraph show
+does, and no `--realizes`, `--amends` or `--external-name`. `--depends-on` names a Story, an
+Upkeep, a Bug or a Spike it waits for, which `fgraph show` prints with its bucket, as `depends on
+S-0001 (backlog)`; a Risk, a Feature or an id the record lacks exits 2 and adds nothing. `fgraph show
 --format json` holds `trigger`, `impact` and `response` in its `criterion`, `null` for a part not
 stated, and `kind` is `risk`.
 
@@ -4141,14 +4143,46 @@ The rest of fgraph does not read a Risk yet (S-0317), and each command says so o
   term it is about. `show` and `about` of that term list it.
 - A command that only reads, given the Risk, `about` or `brief`, prints `[WARN] not implemented
   yet: fgraph brief of a Risk: nothing is done with R-0001` alone, exit 0.
-- A command that would change the Risk, `amend`, `start`, `block`, `unblock`, `complete`, `land`,
-  `remove`, `note` or `hand`, or write an item that names it, `add task --parent`, `--depends-on`,
+- A command that would change the Risk, `start`, `block`, `unblock`, `complete`, `land`,
+  `remove`, `note --progress` or `hand`, or write an item that names it, `add task --parent`, `--depends-on`,
   `--filed-during`, `--amends` or `--superseded-by`, writes nothing and exits 2:
-  `fgraph: error: fgraph start does not take a Risk yet: nothing is done with R-0001`. So does the
-  `remove` of the Feature it is under, which removes what is under it: `fgraph remove does not take
-  a Risk yet: F-0001 is kept, R-0001 is under it`.
+  `fgraph: error: fgraph start does not take a Risk yet: nothing is done with R-0001`.
 - `goal`, `verify`, `reorder` and `commit` take no Risk: they refuse its id with exit 2, as any
   text that is no id they take. A `start` with no id never starts one.
+
+`fgraph amend` rewrites a Risk in Backlog as it rewrites a Story (S-0326): `--title`,
+`--description`, `--complexity`, `--parent`, `--about` and `--depends-on`, and the parts of its
+criterion, `--trigger`, `--impact` and `--response`, one alone or several together. A blank
+`--trigger` or `--impact` exits 2 with `trigger is empty` or `impact is empty`, and a blank
+`--response` clears the response. A part of another kind, `--given`, `--when`, `--then`,
+`--invariant`, `--case`, `--hypothesis`, `--option`, `--measure`, `--observed`, `--expected`,
+`--steps`, `--seen-on` or `--test`, exits 2 naming it and the parts a Risk states, as does
+`--realizes`, which a Risk has no criterion to realize: `R-0001 has no realizes: a Risk realizes
+no criterion`. `--depends-on` names the Story, Upkeep, Bug or Spike the Risk waits for, in place
+of those it had, and `none` takes them away; a Risk, a Feature or an id the record lacks exits 2.
+
+`fgraph note` keeps a finding, a decision or a deviation on a Risk as on a Story, and `fgraph
+show` prints the line under Knowledge (S-0326). A progress line, `fgraph note R-0001 --progress`,
+exits 2 as `fgraph note --progress does not take a Risk yet: nothing is done with R-0001`: a
+Risk takes no Task yet. `fgraph knowledge` does not list the lines of a Risk (S-0325): it prints
+its output, then `[WARN] not implemented yet: fgraph knowledge of a Risk: R-0001 is left out` for
+each Risk that keeps a line, exit 0. `fgraph show R-0001#1` of one of them prints `[WARN] not
+implemented yet: fgraph show of a line of a Risk: nothing is done with R-0001#1` alone, exit 0, and
+`fgraph place R-0001#1` exits 2 with `fgraph place does not take a Risk yet`.
+
+A Risk named by a relation, as `fgraph amend S-0001 --depends-on R-0002`, is refused with exit 2
+naming the option, `fgraph amend --depends-on does not take a Risk yet: nothing is done with
+R-0002`, since the command takes a Risk and the option takes none yet.
+
+`fgraph remove R-0001 --reason TEXT` removes a Risk in Backlog as it removes a Story (S-0326):
+`fgraph show` then prints its bucket `removed` and its reason, a second remove or an amend is
+refused as `R-0001 is removed already`, and a blank reason exits 2. `--superseded-by` is refused,
+`R-0001 is a Risk: it is removed with --reason alone`. `--about` and `--governs` keep the reason
+as a decision line, as for a work item. `fgraph remove F-0001` removes the Risk under the Feature
+in Backlog with it, for the same reason, as it removes a work item; a Risk removed before stays
+with its reason, and a Risk standing alone or under another Feature is left as it is. A Feature
+with a started work item is refused first, and its Risks stay open. `fgraph status` does not
+read a Risk yet, so only `fgraph show` tells that one is removed (S-0318).
 
 A Feature groups work items toward one bigger outcome. It states one or more
 criteria, what the user experiences, and holds no Task. A work item is added

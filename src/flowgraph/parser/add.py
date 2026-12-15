@@ -9,7 +9,7 @@ from flowgraph.parser.renamed import refuse_renamed
 
 
 def _risk(kinds: Commands) -> argparse.ArgumentParser:
-    """The parser of the add of a Risk; the relations it does not take yet are left unset."""
+    """The parser of the add of a Risk; the relations it does not take are left unset."""
     risk = new_command(
         kinds, "risk", "an event that may happen, with what shows it, what it costs and the plan"
     )
@@ -23,7 +23,7 @@ def _risk(kinds: Commands) -> argparse.ArgumentParser:
     risk.add_argument(
         "--response", metavar="TEXT", help="what is planned for it while it is open; optional"
     )
-    risk.set_defaults(realizes=None, depends_on=None, amends=None, external_name=None)
+    risk.set_defaults(realizes=None, amends=None, external_name=None)
     return risk
 
 
@@ -163,14 +163,12 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
             metavar="WORD",
             help="low, medium or high, read by the one who hands it to an agent; none by default",
         )
-        if kind is not risk:
-            kind.add_argument(
-                "--depends-on",
-                action="append",
-                metavar="ID",
-                help="a work item it waits for, which must be completed before it starts; once "
-                "per id",
-            )
+        kind.add_argument(
+            "--depends-on",
+            action="append",
+            metavar="ID",
+            help="a work item it waits for, which must be completed before it starts; once per id",
+        )
         kind.add_argument(
             "--filed-during",
             metavar="ID",

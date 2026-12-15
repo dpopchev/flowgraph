@@ -318,8 +318,8 @@ it, as a `BlockedTask` does (S-0056). A `CompletedFeature` is reached from a
 `StartedFeature` or a `BlockedFeature`, with the completion of its last work
 item (Persistence). A `RemovedFeature` is reached from a `Feature`, a
 `StartedFeature` or a `BlockedFeature`, and holds no started time and no
-block; its work items in Backlog are removed with it (S-0058, S-0125,
-Persistence). A `Feature` that was never started keeps the
+block; its work items in Backlog, and the Risks under it, are removed with it (S-0058,
+S-0125, S-0326, Persistence). A `Feature` that was never started keeps the
 bucket its work items derive, Completed among them.
 
 - A bucket is derived from the type; it is never a stored field.
@@ -702,6 +702,10 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   optional free text: a blank one clears it; a Spike's description is refused unless
   it holds both lines, `falsified by:` and `budget:`, at the add and at an amend.
   The description of a Task is unchanged.
+- A Risk is amended by its title, its description, its complexity, its parent, its terms, what it
+  depends on and its trigger, its impact and its response (S-0326); a blank trigger or impact is
+  refused and a blank response clears it, a part of another form of criterion and a criterion it
+  realizes are refused naming it.
 - An amendment that names no part is refused.
 - Only a work item in Backlog is amended: a started or blocked one is amended
   with its deviation, a completed or removed one refused.

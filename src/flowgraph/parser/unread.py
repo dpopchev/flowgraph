@@ -7,8 +7,8 @@ A command leaves this module once it reads HELD_KINDS in place of KINDS.
 """
 
 import argparse
+import re
 
-from flowgraph.across.feature_item import is_feature_id
 from flowgraph.criterion import not_implemented
 from flowgraph.development.commit import Said
 from flowgraph.item.id import ItemIdError
@@ -21,23 +21,17 @@ from flowgraph.work_item import WorkItemRow, parse_work_item_id
 READERS = ("about", "brief")
 
 # The commands that would change the Risk they are given.
-CHANGERS = (
-    "amend",
-    "start",
-    "block",
-    "unblock",
-    "complete",
-    "land",
-    "remove",
-    "note",
-    "hand",
-)
+CHANGERS = ("start", "block", "unblock", "complete", "land", "hand")
 
 # The options of a relation that takes no Risk yet, by the argument each is parsed into.
 RELATIONS = ("depends_on", "filed_during", "amends", "superseded_by")
 
-# The commands that list the record and leave every Risk out.
+# The commands that list the record and leave every Risk out; knowledge leaves out those that
+# keep a line.
 LISTINGS = ("status", "context", "watch", "graph", "shortfall", "tracker")
+
+# The ref of a line a Risk keeps, as written or in any spelling of its id: `R-0001#2`, `r1#2`.
+LINE_OF_RISK = re.compile(r"[Rr]-?\d+#\d+")
 
 # The commands that list what is under the Feature they are given, and those that list what was
 # filed during the work item they are given.
@@ -56,15 +50,34 @@ def _texts(value: object) -> list[str]:
     return [each for each in value if isinstance(each, str)] if isinstance(value, list) else []
 
 
+def _named(args: argparse.Namespace) -> list[tuple[str, str]]:
+    """The Risks the arguments name where none is read yet, each as its option and its text.
+
+    The option is empty for the item the command is given and the parent of a Task, and is the
+    option of a relation, as --depends-on, for a Risk that one names.
+    """
+    progress = args.command == "note" and args.progress is not None
+    takes = args.command in (*READERS, *CHANGERS) or progress
+    named = [("", text) for text in _texts(getattr(args, "id", None))] if takes else []
+    if args.command == "add" and args.kind == "task":
+        named += [("", text) for text in _texts(args.parent)]
+    for relation in RELATIONS:
+        option = "--" + relation.replace("_", "-")
+        named += [(option, text) for text in _texts(getattr(args, relation, None))]
+    return [(option, text) for option, text in named if is_risk_id(text)]
+
+
 def _given(args: argparse.Namespace) -> list[str]:
     """The ids of the Risks the arguments name where none is read yet, each once, as given."""
-    takes = args.command in (*READERS, *CHANGERS)
-    texts = _texts(getattr(args, "id", None)) if takes else []
-    if args.command == "add" and args.kind == "task":
-        texts += _texts(args.parent)
-    for relation in RELATIONS:
-        texts += _texts(getattr(args, relation, None))
-    return list(dict.fromkeys(text for text in texts if is_risk_id(text)))
+    return list(dict.fromkeys(text for _, text in _named(args)))
+
+
+def _line_of_risk(args: argparse.Namespace) -> str:
+    """The ref of a line of a Risk a place or a show is given, as given; "" for any other."""
+    if args.command not in ("place", "show"):
+        return ""
+    named = args.ref if args.command == "place" else args.id
+    return named if isinstance(named, str) and LINE_OF_RISK.fullmatch(named) else ""
 
 
 def _left_out(args: argparse.Namespace, store: Store) -> list[WorkItemRow]:
@@ -74,6 +87,12 @@ def _left_out(args: argparse.Namespace, store: Store) -> list[WorkItemRow]:
     """
     if args.command in LISTINGS:
         return store.find_work_item_rows(RISK)
+    if args.command == "knowledge":
+        return [
+            row
+            for row in store.find_work_item_rows(RISK)
+            if store.load_work_item(parse_work_item_id(RISK, row.id)).knowledge
+        ]
     if args.command not in UNDER:
         return []
     named = _texts(args.id)
@@ -89,27 +108,41 @@ def _left_out(args: argparse.Namespace, store: Store) -> list[WorkItemRow]:
 def risk_said(args: argparse.Namespace, store: Store) -> Said | None:
     """The warning of a command that only reads, given a Risk, with no output; None for the rest.
 
-    Raises RiskUnreadError for a command that would change a Risk, the remove of the Feature it is
-    under among them, or write an item that names one, WorkItemNotFoundError for a Risk the record
-    holds none of and WorkItemFileError for a file of a Risk that holds none, read here so a
-    listing is refused before its output.
+    Raises RiskUnreadError for a command that would change a Risk or write an item that names
+    one, WorkItemNotFoundError for a Risk the record holds none of and WorkItemFileError for a
+    file of a Risk that holds none, read here so a listing is refused before its output.
     """
     given = _given(args)
     for text in given:
         store.load_work_item(parse_work_item_id(RISK, text))
+    line = _line_of_risk(args)
+    if line:
+        nothing = f"nothing is done with {line}"
+        if args.command == "place":
+            raise RiskUnreadError(f"fgraph place does not take a Risk yet: {nothing}")
+        return Said("", f"{not_implemented(f'fgraph show of a line of a Risk: {nothing}')}\n")
     nothing = f"nothing is done with {', '.join(given)}"
     if given and args.command in READERS:
         return Said("", f"{not_implemented(f'fgraph {args.command} of a Risk: {nothing}')}\n")
     if given:
-        command = f"add {args.kind}" if args.command == "add" else args.command
-        raise RiskUnreadError(f"fgraph {command} does not take a Risk yet: {nothing}")
-    if args.command == "remove" and is_feature_id(args.id):
-        under = [row.id for row in store.find_work_item_rows(RISK) if row.parent == args.id]
-        if under:
-            kept = f"{args.id} is kept, {_are(under, 'under it')}"
-            raise RiskUnreadError(f"fgraph remove does not take a Risk yet: {kept}")
+        raise RiskUnreadError(f"fgraph {_refused(args)} does not take a Risk yet: {nothing}")
     _left_out(args, store)
     return None
+
+
+def _refused(args: argparse.Namespace) -> str:
+    """What a refusal names that takes no Risk yet: the command, or its option of a relation.
+
+    An add names its kind, a note of a progress line its option, and a Risk named by a relation
+    only, as amend R-0001 --depends-on R-0002, the option, since the command takes a Risk.
+    """
+    named = _named(args)
+    command = f"add {args.kind}" if args.command == "add" else args.command
+    if args.command == "note":
+        return "note --progress"
+    if any(not option for option, _ in named):
+        return command
+    return f"{command} {named[0][0]}"
 
 
 def _are(ids: list[str], where: str) -> str:

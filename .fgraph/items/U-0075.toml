@@ -48,6 +48,15 @@ noted = 2026-12-06 07:51:13+00:00
 mark = "standing"
 side = "process"
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0075#1 is answered by S-0220 as landed: fgraph config show gives delivery.bump = \"uv version {version}\" on 2026-12-15, and the words \"not verified since\" are gone from src (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:56:16+00:00
+side = "project"
+supersedes = [
+    "U-0075#1",
+]
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-06 06:59:43+00:00

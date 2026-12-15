@@ -33,13 +33,15 @@ commit = "22b0c01f3f6788b0af4dab2c50f42f728d3e3405"
 
 [[tasks]]
 id = "T-1845"
-state = "started"
+state = "completed"
 title = "Reword the description of the tool amend for a Spike"
 description = "Changes src/flowgraph/mcp/planning.py alone, at the field description near its line 21.\nThe last Task of the work item: its commit runs the gate make check. It also names tests/mcp/tools/test_listed_size.py, so a failure of the gate there is fixed within it.\nOut of bounds: every other file."
 check = "grep -qF 'a blank clears it, not a Spike' src/flowgraph/mcp/planning.py && ! grep -qF 'description=\"a blank clears it\"' src/flowgraph/mcp/planning.py && uv run pytest -q tests/mcp/tools/test_listed_size.py"
 expected_output = "The field description of AmendArguments.description in src/flowgraph/mcp/planning.py reads \"a blank clears it, not a Spike's\"; every other tool is listed as before and the listed size is 19885, no more than its ceiling."
 created = 2026-12-15 10:33:33+00:00
 started = 2026-12-15 10:34:28+00:00
+completed = 2026-12-15 10:37:24+00:00
+commit = "d5b5e6c0a6e5f42a0f48c252f73681ae78010744"
 
 [[knowledge]]
 kind = "finding"

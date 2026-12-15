@@ -115,3 +115,15 @@ side = "project"
 about = [
     "risk",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "docs/reference.md no longer names remove among the commands that refuse a Risk: mended by T-1885 of S-0318, landed at b6636cedc on 2026-12-15."
+noted = 2026-12-15 16:52:55+00:00
+side = "project"
+about = [
+    "risk",
+]
+supersedes = [
+    "S-0326#2",
+]

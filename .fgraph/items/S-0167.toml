@@ -63,3 +63,12 @@ mark = "open"
 kind = "decision"
 text = "The developer said on 2026-11-25: add first-pass Tasks to each work item of F-0026 to F-0029, and review them once U-0018 and Q-0003 are completed. The Tasks of S-0167 (its four Tasks) are that first pass, written by the coordinator before either was completed: they assume Q-0003 names pairs that conflict, merge by a second pass of fgraph and not by a git merge driver, and guess the two rules of merged_file. The coordinator reviews them once U-0018 and Q-0003 are completed and before S-0167 starts, and notes the review here as a decision naming each Task kept, amended or removed; until that line is here, S-0167 is not started."
 noted = 2026-11-25 08:18:34+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0167#1 closed with the removal of S-0167, whose reason answers it; no work is left on a removed item (review of sonnet-openfindings, 2026-12-15, which read its state). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:52:19+00:00
+side = "process"
+supersedes = [
+    "S-0167#1",
+]

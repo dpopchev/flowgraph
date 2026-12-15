@@ -101,6 +101,15 @@ kind = "decision"
 text = "The developer agreed on 2026-12-03 (agree) the review of the first-pass Tasks of U-0032, made by read-only subagent sonnet-u0032 against main at 314d02d7: its Tasks are reviewed. T-0786, T-0787 and T-0788 kept, amended in their line counts only (U-0012 and U-0035 changed sizes alone); every check fails on main, no file reaches 250 lines. The title and the Given re-counted: 41 inline refusals (27, 8, 6). Finding U-0032#3 answered no: the three phrases stay, U-0033 words the others, wider only by a new item. development.parallel stays at 3: U-0032 runs alone and U-0038 starts once it lands."
 noted = 2026-12-03 21:43:46+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0032#2 is answered by U-0032 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:50:44+00:00
+side = "process"
+supersedes = [
+    "U-0032#2",
+]
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-03 21:44:35+00:00

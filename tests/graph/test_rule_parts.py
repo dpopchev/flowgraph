@@ -35,7 +35,13 @@ def rows(*outputs: str) -> dict[WorkItemId, WorkItemRow]:
 
 def test_a_line_that_governs_is_a_node_of_kind_line_under_its_ref() -> None:
     nodes, _ = rule_parts([entry(governs=[GATE])], rows())
-    assert nodes[0] == {"id": "S-0001#1", "kind": "line", "title": "a rule", "bucket": None}
+    assert nodes[0] == {
+        "id": "S-0001#1",
+        "kind": "line",
+        "title": "a rule",
+        "bucket": None,
+        "side": None,
+    }
 
 
 def test_a_path_is_one_node_of_kind_file_for_two_lines_that_govern_it() -> None:

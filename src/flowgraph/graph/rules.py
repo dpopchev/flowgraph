@@ -33,7 +33,10 @@ def rule_parts(
         if not entry.ref:
             continue
         bucket = None if id(entry) in live else "superseded"
-        nodes.append({"id": entry.ref, "kind": "line", "title": entry.text, "bucket": bucket})
+        side = entry.side or None
+        nodes.append(
+            {"id": entry.ref, "kind": "line", "title": entry.text, "bucket": bucket, "side": side}
+        )
         edges.append(("noted on", entry.ref, entry.item))
         edges += [("about", entry.ref, term) for term in entry.about]
         edges += [("supersedes", entry.ref, each) for each in entry.supersedes]

@@ -54,24 +54,20 @@ def sides_of(record: Path, kind: str) -> dict[str, object]:
     return {node["id"]: node.get("side") for node in nodes if node["kind"] == kind}
 
 
-@pytest.mark.xfail(strict=True)
 def test_each_term_node_holds_its_side(record: Path) -> None:
     assert sides_of(record, "term") == {"ledger": "project", "sprint": "process"}
 
 
-@pytest.mark.xfail(strict=True)
 def test_each_line_node_of_a_side_holds_its_side(record: Path) -> None:
     sided = {line: side for line, side in sides_of(record, "line").items() if side is not None}
     assert sided == {"S-0001#1": "project", "S-0001#2": "process"}
 
 
-@pytest.mark.xfail(strict=True)
 def test_the_node_of_a_line_placed_on_no_side_holds_side_null(record: Path) -> None:
     node = next(node for node in graph_of(record)["nodes"] if node["id"] == "S-0001#3")
     assert ("side" in node, node.get("side")) == (True, None)
 
 
-@pytest.mark.xfail(strict=True)
 def test_an_edge_from_a_process_line_to_a_project_term_joins_two_sides(record: Path) -> None:
     graph = graph_of(record)
     nodes = {node["id"]: node for node in graph["nodes"]}

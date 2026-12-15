@@ -1,5 +1,5 @@
 id = "B-0190"
-state = "backlog"
+state = "started"
 title = "Cut the refusals of fgraph amend TERM --means on a term of the process from every one to none"
 description = "Rewritten on 2026-12-15 on the word of the developer (rewrite), after B-0190#1 showed its first form rested on a false premise: the meaning of a term of the process is the record's own, written by its developer, and fgraph refuses to reword it by the name alone. The item lets a developer reword that meaning; the name of the term and its side stay fixed, so fgraph amend TERM --name and --side, fgraph remove and the rename of a term of the process are refused as today. Once it lands, the coordinator rewords the meaning of knowledge-line on this record to \"... never removed and never amended but for its side, set once\", as S-0313#3 says of the passages that state the rule. The steps and the expected are made exact by the drafter from a run. It changes files U-0127 changes, so it is drafted after U-0127 lands."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-15 07:19:58+00:00
+started = 2026-12-15 08:02:50+00:00
+agent = "haiku-b0190"
 filed_during = "S-0313"
 
 [criterion]

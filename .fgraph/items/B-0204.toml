@@ -15,6 +15,11 @@ commit = "0daa47a65"
 filed_during = "S-0323"
 amends = "S-0326"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0204 on 2026-12-16 through the server of main at 0daa47a65 over stdio, its steps as written in a throwaway repository, 1 run: the tool amend answered \"amended R-0001\" for trigger, for impact and for response, show holding each new text, and for a blank response, its line gone. In a second repository trigger on a Story and on a Risk closed as resolved are each an error with the text of the command, the files of .fgraph the same by checksum. tests/mcp/tools/test_listed_size.py passes."
+on = 2026-12-15 22:37:02+00:00
+
 [criterion]
 observed = "The tool amend called with id R-0001 and trigger answers an error: the arguments of amend are refused: trigger: Extra inputs are not permitted. The same for impact and response."
 expected = "It answers amended R-0001, as fgraph amend R-0001 --trigger TEXT prints, for each of the three; the tools array stays within the ceiling of tests/mcp/tools/test_listed_size.py."

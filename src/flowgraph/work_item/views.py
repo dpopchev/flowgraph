@@ -122,6 +122,9 @@ class WorkItemDetail:
     hypothesis: str = ""
     decision: str = ""
     answer: str = ""
+    trigger: str = ""
+    impact: str = ""
+    response: str = ""
     options: list[str] | None = None
     measures: list[str] | None = None
     commit: str = ""
@@ -158,6 +161,9 @@ CRITERION_PARTS = (
     "hypothesis",
     "decision",
     "answer",
+    "trigger",
+    "impact",
+    "response",
 )
 
 

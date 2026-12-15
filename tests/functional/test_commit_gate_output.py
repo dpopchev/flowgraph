@@ -14,7 +14,7 @@ from typing import Any
 import pytest
 
 from flowgraph.cli import read_config
-from flowgraph.development.gate import run_gate
+from flowgraph.development.gate import run_gate, run_gate_tail
 from tests.functional.command import Effects, Session, fgraph_on_fake
 from tests.functional.fake_git import FakeGit
 
@@ -63,12 +63,12 @@ class Project:
 
     @property
     def effects(self) -> Effects:
-        """The configuration read, every check passing, the real gate and the fake git."""
+        """The configuration read, every check passing, the gate of the server and the fake git."""
         return {
             "open_git": self.repo.open_git,
             "load_config": read_config,
             "run_check": lambda command, directory: 0,
-            "run_gate": run_gate,
+            "run_gate": run_gate_tail,
         }
 
 
@@ -149,12 +149,10 @@ def passing(tmp_path_factory: pytest.TempPathFactory) -> Attempt:
     return attempt(make_project(tmp_path_factory.mktemp("passing"), PASSING))
 
 
-@pytest.mark.xfail(strict=True)
 def test_the_refused_commit_holds_the_lines_its_gate_printed(refused: Attempt) -> None:
     assert text(refused.reply).splitlines()[:2] == ["gate out", "gate err"]
 
 
-@pytest.mark.xfail(strict=True)
 def test_a_gate_of_a_thousand_lines_answers_its_last_lines_not_its_first(thousand: Attempt) -> None:
     assert text(thousand.reply).splitlines()[:1] == ["981"]
 
@@ -190,6 +188,6 @@ def test_the_command_line_prints_the_gate_before_its_refusal(
         project.worktree,
         project.repo,
         record=False,
-        **project.effects,
+        **{**project.effects, "run_gate": run_gate},
     )
     assert capfd.readouterr().out == "gate out\n"

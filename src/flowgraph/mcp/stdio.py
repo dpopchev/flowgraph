@@ -10,7 +10,7 @@ import importlib.metadata
 import io
 import os
 from collections.abc import Callable, Iterable, Sequence
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from functools import partial
 from pathlib import Path
 from typing import Any, Protocol, TextIO
@@ -63,14 +63,15 @@ def called(fgraph: Fgraph, command: Command) -> Ran:
         return Ran(2, "", NOT_A_DIRECTORY.format(directory=command.directory) + "\n")
     out: list[str] = []
     err = io.StringIO()
-    with redirect_stderr(err):
+    shown = io.StringIO()
+    with redirect_stderr(err), redirect_stdout(shown):
         try:
             status = fgraph(
                 command.argv, command.directory, write=out.append, write_error=err.write
             )
         except SystemExit as refused:
             status = refused.code if isinstance(refused.code, int) else 2
-    return Ran(status, "".join(out), err.getvalue())
+    return Ran(status, "".join(out), err.getvalue(), shown.getvalue())
 
 
 def serve_lines(

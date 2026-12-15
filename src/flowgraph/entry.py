@@ -10,6 +10,7 @@ from pathlib import Path
 
 from flowgraph.cli import open_files, open_git, read_config, record_named, run, run_gate, run_quiet
 from flowgraph.command.seed import Edges, init_repository, listed, seeded
+from flowgraph.development.gate import run_gate_tail
 from flowgraph.mcp.stdio import serve_stdio
 from flowgraph.record.lock import lock_files
 from flowgraph.status.terminal import terminal_height, terminal_width
@@ -48,7 +49,7 @@ def main() -> None:
             write_error=sys.stderr.write,
             width=terminal_width,
             height=terminal_height,
-            serve=partial(serve_stdio, fgraph),
+            serve=partial(serve_stdio, partial(fgraph, run_gate=run_gate_tail)),
             seed=partial(seeded, fgraph, Edges(listed, init_repository), os.environ),
         )
     )

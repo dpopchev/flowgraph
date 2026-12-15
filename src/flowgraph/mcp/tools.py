@@ -49,11 +49,15 @@ class Command:
 
 @dataclass(frozen=True)
 class Ran:
-    """What a run of fgraph left: its exit status, its output and its error output."""
+    """What a run of fgraph left: its exit status, its output, its error output and its stdout.
+
+    The stdout is what the command printed itself, a gate's lines included, before its output.
+    """
 
     status: int
     out: str
     err: str
+    shown: str = ""
 
 
 def _lean(schema: Any, *, root: bool = False) -> Any:
@@ -109,11 +113,15 @@ def command_of(tool: Tool[Any], arguments: Mapping[str, object]) -> Command:
 
 
 def ran_result(ran: Ran) -> dict[str, Any]:
-    """The result of a call: the output of a run that exited 0, else its refusal as a tool error."""
+    """The result of a call: the output of a run that exited 0, else its refusal as a tool error.
+
+    A refusal holds what the command printed on stdout before its last error line.
+    """
     if ran.status != 0:
         lines = [line for line in ran.err.splitlines() if line.strip()]
-        return refused_result(lines[-1] if lines else f"fgraph exited with status {ran.status}")
-    texts = [ran.out, *([ran.err] if ran.err else [])]
+        refusal = lines[-1] if lines else f"fgraph exited with status {ran.status}"
+        return refused_result(ran.shown + refusal)
+    texts = [ran.shown + ran.out, *([ran.err] if ran.err else [])]
     return {"content": [{"type": "text", "text": text} for text in texts]}
 
 

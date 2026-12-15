@@ -16,3 +16,14 @@ observed = "On 2026-12-10 fgraph start S-0250 was refused with \"its Tasks name 
 expected = "fgraph start refuses a work item for a file a started work item names only when both change it; a file a description cites as read refuses no start, and the refusal for a file both change stays as today."
 steps = "In an empty throwaway repository: fgraph init with the development on; add Story A with one Task whose description says it changes src/a.py; add Story B with one Task whose description says it changes src/b.py and cites src/a.py as a file it reads; fgraph start A; fgraph start B and read the refusal."
 seen_on = "0.58.0"
+
+[[knowledge]]
+kind = "finding"
+text = "No reading of the prose of a Task tells a file it changes from one it cites without missing real changes, so B-0195 waits on the developer for how a cited file is marked. From the draft of sonnet-b0195 on 2026-12-15 (fgraph 0.58.0, main at cd19afb83). The Bug reproduces: Story B, its Task \"It changes src/b.py and reads src/a.py, which it does not change.\", is refused, exit 2, \"S-0002 cannot start: its Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001 first\". Counted over 612 completed work items and the 6543 files their commits changed, missed files and then files named and never changed: every text as today 0 and 4793; the expected output alone 3114 and 658; the words after Changes 2512 and 896; sentences with read, cite, stays or unchanged dropped 1200 and 3170; sentences with the phrase \"read and not changed\" dropped 9 and 4780. The last numbers are upper bounds, slash words included (B-0129#3). Two ways left. (1) A new marker, \"Read only:\", after which a text names no file, cut in path_words of src/flowgraph/work_item/paths.py beside \"Out of bounds:\", so every reader takes it as B-0071#4 asks: a marked file shares no start, a commit that changes it is refused, and its governing lines leave the brief. Two Tasks; the sample ran make check with 10129 passed, Story B written with it started and a file both change was still refused. (2) The cited file written after the words \"Out of bounds:\" that exist, which every reader already stops at: no code, the same effect by the code read, its start not run. Either way the one who writes the Task marks the file, so a Task that cites a file in its prose is refused as today. Not tried: fgraph complete, fgraph brief and the add warnings with the new marker."
+noted = 2026-12-15 11:25:05+00:00
+mark = "open"
+side = "project"
+about = [
+    "development",
+    "task",
+]

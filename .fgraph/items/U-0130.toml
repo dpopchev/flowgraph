@@ -34,13 +34,15 @@ commit = "5ebbca0e5e7cc201308fddb466b215e048462632"
 
 [[tasks]]
 id = "T-1855"
-state = "started"
+state = "completed"
 title = "Name the stdout a call takes in the docstring of the entry point"
 description = "Changes src/flowgraph/entry.py alone, the last sentence of the docstring of main, no code.\nThe last Task of the work item: its commit runs the gate make check. It also names tests/functional/test_land_gate_output.py, so a failure of the gate there is fixed within it.\nRead only: src/flowgraph/mcp/stdio.py.\nOut of bounds: every other file."
 check = "git grep -q -F 'which its answer takes' -- src/flowgraph/entry.py"
 expected_output = "The docstring of main in src/flowgraph/entry.py says that a call of a tool of fgraph mcp is given its own two streams and that what it prints on stdout is taken too, with the words \"which its answer takes\" on one line."
 created = 2026-12-15 11:53:29+00:00
 started = 2026-12-15 11:54:52+00:00
+completed = 2026-12-15 11:57:42+00:00
+commit = "18f81c18340bf228653e3461acdcf50b2c45c576"
 
 [[knowledge]]
 kind = "finding"

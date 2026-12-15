@@ -15,6 +15,11 @@ commit = "1c8adc807"
 filed_during = "B-0202"
 amends = "S-0319"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0203 on 2026-12-15 with the code of main at 1c8adc807, its steps as written in a throwaway repository, 2 runs. (1) fgraph remove F-0001 exited 0 and printed \"removed F-0001\"; show R-0001 says completed, answer resolved, its decision kept; status and knowledge exit 0. (2) With an open Risk and an open Story beside it: the same, and both open items are removed with the reason of the Feature."
+on = 2026-12-15 21:41:05+00:00
+
 [criterion]
 observed = "fgraph remove F-0001 exits 2 and prints: fgraph: error: F-0001 cannot be removed: R-0001 is completed already. A completed Risk stays completed, so the Feature can never be removed while it is in Backlog."
 expected = "fgraph remove F-0001 exits 0 and prints removed F-0001. R-0001 stays completed with its answer and its decision, as a completed item under a started Feature does."

@@ -55,6 +55,7 @@ kind = "decision"
 text = "fgraph about of a file and fgraph about of a term each read the files of all the commits they need in one read of git, two git commands whatever the number of commits, never one read per commit. In place of B-0139#1, whose rule for a file stands and whose clause that the same read for a term is not filed until it is seen slow no longer holds: T-1687 of S-0295 batched the read of the files of a term, landed at 9a270a435, since fgraph flow --about reads those files on every run and would else start one git process per commit of the term. Each is pinned by a count of the reads on the fake git, in the functional tests of the reads of about of a file and of a term. Not taken: a cache of the files of a commit kept between runs. Noted by the coordinator on 2026-12-14 at the close of F-0053, on the word of the developer of that day (go)."
 noted = 2026-12-14 09:03:01+00:00
 mark = "standing"
+side = "project"
 about = [
     "record",
     "term",

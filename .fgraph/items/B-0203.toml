@@ -16,3 +16,11 @@ observed = "fgraph remove F-0001 exits 2 and prints: fgraph: error: F-0001 canno
 expected = "fgraph remove F-0001 exits 0 and prints removed F-0001. R-0001 stays completed with its answer and its decision, as a completed item under a started Feature does."
 steps = "With the identity of git given by the environment, in an empty throwaway directory: git init -q -b main . ; git commit -q --allow-empty -m init ; fgraph init ; fgraph add feature \"A feature\" --criterion \"it holds\" ; fgraph add risk \"The cache goes stale\" --trigger \"a stale read\" --impact \"wrong output\" --parent F-0001 ; fgraph complete R-0001 --answer resolved --decision \"the cause is gone\" ; fgraph remove F-0001 --reason \"not needed\" ; fgraph show R-0001"
 seen_on = "bea5444b7"
+
+[[knowledge]]
+kind = "finding"
+text = "The Task of B-0203 is the draft of haiku-b0203 of 2026-12-15 on main at 6aca97446 (make check exit 0, 10416 passed), agreed by the coordinator. The steps ran and printed the observed. The cure reads a Risk under a Feature in Backlog as one under a started Feature is read: an open one is removed with it (F-0055#7), a completed one stays, a started or blocked one refuses the remove as before. A completed Story under a Feature in Backlog, which only an item file written by hand makes, is refused as before. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 21:27:09+00:00
+about = [
+    "risk",
+]

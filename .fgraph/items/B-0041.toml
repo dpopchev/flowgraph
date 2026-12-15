@@ -72,6 +72,15 @@ text = "Open, from the planning of its Tasks on 2026-11-30: none; assumed, and p
 noted = 2026-11-30 09:46:22+00:00
 mark = "open"
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0041#1 is answered by B-0041 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:50:25+00:00
+side = "process"
+supersedes = [
+    "B-0041#1",
+]
+
 [[progress]]
 text = "red: exit 1 (file absent at first; then 8 failed under --runxfail on the refusal and the file, 1 guard passed)"
 noted = 2026-11-30 23:22:22+00:00

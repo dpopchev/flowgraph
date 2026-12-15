@@ -113,16 +113,13 @@ commit = "31dac5f98ff639ca1a7904d1f30f4702d509c2c2"
 
 [[tasks]]
 id = "T-1869"
-state = "blocked"
+state = "started"
 title = "Warn of each command that reads no Risk yet and refuse each that would change one"
 description = "A command that lists the record and leaves a Risk out prints its output whole, then [WARN] not implemented yet: WHAT on standard error, exit 0. A command that only reads, given the Risk (about, brief), prints that warning alone, exit 0. A command that would change the Risk (amend, start, block, unblock, complete, land, remove, note, hand) or write an item that names it (add task --parent, --depends-on, --filed-during, --amends, --superseded-by) writes nothing, says on standard error that it does not take a Risk yet, exit 2; goal, verify, reorder and commit keep their refusal. Removes the last xfail marks. Changes src/flowgraph/parser/unread.py (new), src/flowgraph/parser/command.py, src/flowgraph/said_warnings.py, src/flowgraph/cli.py, tests/functional/test_risk_unread.py (new), tests/functional/test_add_risk.py and docs/reference.md (what each command says of a Risk). The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: README.md, docs/domain-model.md, src/flowgraph/criterion/__init__.py, src/flowgraph/criterion/hazard.py, src/flowgraph/criterion/model.py, src/flowgraph/criterion/parts.py, src/flowgraph/criterion/run.py, src/flowgraph/criterion/settle.py, src/flowgraph/held/criterion_file.py, src/flowgraph/held/file.py, src/flowgraph/work_item/amend_criterion.py, src/flowgraph/work_item/verify.py, src/flowgraph/work_item/views.py, src/flowgraph/risk/__init__.py, src/flowgraph/risk/model.py, src/flowgraph/store/store.py, src/flowgraph/item/id.py, src/flowgraph/status/show_document.py, src/flowgraph/across/feature_item.py, src/flowgraph/across/term_item.py, src/flowgraph/across/term_rename.py, src/flowgraph/parser/add.py, src/flowgraph/parser/stated.py, tests/criterion/test_hazard.py, tests/risk/test_risk.py, tests/status/test_risk_shown.py, tests/status/test_show_document.py, tests/status/test_criterion_unchanged.py, tests/brief/test_document.py, tests/functional/test_show_json.py, tests/functional/test_archive_board.py, tests/functional/test_id_spellings.py, tests/functional/test_show_wrong_id.py, tests/functional/test_command_help.py, tests/functional/test_risk_terms.py, tests/parser/test_help.py.\nRead only: src/flowgraph/criterion/warn.py.\nOut of bounds: src/flowgraph/mcp/ and the answers of a Risk."
 check = "uv run pytest -q tests/functional/test_add_risk.py tests/functional/test_risk_unread.py && ! grep -q xfail tests/functional/test_add_risk.py"
 expected_output = "src/flowgraph/parser/unread.py, a new file, holds the warning and the refusal, tests/functional/test_risk_unread.py pins them command by command, and tests/functional/test_add_risk.py holds no xfail mark and passes."
 created = 2026-12-15 13:38:30+00:00
 started = 2026-12-15 14:06:45+00:00
-since = 2026-12-15 14:21:36+00:00
-reason = "The gate of its commit cannot pass while /tmp has no free inodes: the commit ran make check in the environment of the server, in /tmp, and exited 2 with a crashed pytest worker; /tmp then had 518 free inodes of 1048576, and the suite leaves about 52000. The same tree passes make check with a TMPDIR outside /tmp: 10258 passed, exit 0. The work is done and uncommitted in the worktree; it needs /tmp cleared, then the unblock and the commit."
-waiting_on = "coordinator"
 
 [[knowledge]]
 kind = "finding"

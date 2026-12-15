@@ -24,3 +24,11 @@ invariants = [
     "a landing of another item, and fgraph start with no id, never start a Risk, also where it alone could start",
     "fgraph verify of the Risk is refused as that of a Spike, and fgraph release counts it as a patch",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks of S-0320 are the draft of sonnet-s0320 of 2026-12-15 on main at f152afc8a (seven sample commits, make check exit 0, 10380 passed), agreed by the coordinator with two changes. (1) The answer mitigated of a Risk that holds Tasks needs one completed Task, at the landing and at fgraph complete: a removed Task mitigates nothing, as a removed item it depends on does not (F-0055#1 (2)); the sample took a landing with every Task removed. (2) The close of a Risk that starts the next work item of its Feature is a defect of main, filed as a Bug of its own and not mended here. Chosen with the draft: a started Risk counts in limits.started and development.parallel and is listed in In Progress; a Risk under a Feature starts whatever the state of the Feature; block, unblock, hand and note --progress take it, as no other Story of F-0055 teaches them. Left out: fgraph flow and fgraph watch of a Risk, a landing through a pull request with a tracker set (S-0324), fgraph brief (S-0325). Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 19:35:56+00:00
+about = [
+    "risk",
+]

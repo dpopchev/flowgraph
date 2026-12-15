@@ -4880,11 +4880,11 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   so a Spike is not asked; a yes and a no both count as an answer. It is read
   from the row of each work item completed since the last tag
   (`WorkItemRow.verified`), every completed one when there is no tag, and a
-  `--version` asked for does not pass it. A release of commits alone is tagged by
-  `--patch` and `--version` on a commit on main since the tag, the plain call, `--yes`
-  and `--minor` keeping the refusal. It is an `UnverifiedError`, a
+  `--version` asked for does not pass it. It is an `UnverifiedError`, a
   `ReleaseError`, and `release_landing` is not asked: the tag of a landing
-  asks for no answer (S-0149). Git refuses an existing tag too, so no step of
+  asks for no answer (S-0149). A release of commits alone is tagged by
+  `--patch` and `--version` on a commit on main since the tag, the plain call, `--yes`
+  and `--minor` keeping the refusal. Git refuses an existing tag too, so no step of
   `fgraph` moves one. A version below the last tag is refused, exit 2, naming the version and the last tag.
 - With `[delivery] push = true` the tag is pushed to the remote `main`
   tracks, once it is made, and the release says `pushed <version> to

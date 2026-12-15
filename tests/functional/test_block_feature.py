@@ -151,7 +151,7 @@ class TestAStartedFeatureBlockedWhileItHoldsAStoryInBacklog:
         ),
         (
             [["unblock", "X-0001"]],
-            "'X-0001' is no Story, Upkeep, Bug, Spike, Task or Feature id",
+            "'X-0001' is no Story, Upkeep, Bug, Spike, Risk, Task or Feature id",
         ),
         ([["unblock", "F-0000"]], "a Feature id counts from 1: 0 is below 1"),
     ],

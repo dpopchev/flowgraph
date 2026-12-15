@@ -196,7 +196,7 @@ def dropped(task_id: str) -> list[str]:
         refused([*RECORD, dropped("T-0000")], "a Task id counts from 1: 0 is below 1", "task-zero"),
         refused(
             [*RECORD, dropped("X-0001")],
-            "'X-0001' is no Story, Upkeep, Bug, Spike, Task or Feature id",
+            "'X-0001' is no Story, Upkeep, Bug, Spike, Risk, Task or Feature id",
             "no-id",
         ),
         refused(

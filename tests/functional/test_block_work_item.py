@@ -222,7 +222,7 @@ def test_the_block_of_a_started_task_still_names_its_work_item(tmp_path: Path) -
         pytest.param([*STARTED, UNBLOCK], "S-0001 is not blocked", id="unblock-of-a-started-one"),
         pytest.param(
             [["block", "X-0001", "--reason", "no key", "--waiting-on", "developer"]],
-            "'X-0001' is no Story, Upkeep, Bug, Spike, Task or Feature id",
+            "'X-0001' is no Story, Upkeep, Bug, Spike, Risk, Task or Feature id",
             id="block-of-no-id",
         ),
         pytest.param(

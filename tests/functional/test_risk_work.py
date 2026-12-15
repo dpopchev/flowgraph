@@ -143,11 +143,9 @@ def test_note_adds_a_line_to_a_risk_and_show_prints_it(kind: str, held: Path) ->
     assert (noted.out, fgraph(SHOWN, held).out.endswith(line)) == ("noted R-0001\n", True)
 
 
-def test_note_of_a_progress_line_on_a_risk_is_refused_and_writes_nothing(held: Path) -> None:
-    before = files_of(held / ".fgraph")
-    refused = fgraph(("note", "R-0001", "--progress", "a step"), held)
-    said = "fgraph: error: fgraph note --progress does not take a Risk yet: nothing is done with "
-    assert (error_of(refused), files_of(held / ".fgraph")) == ((2, said + "R-0001"), before)
+def test_note_of_a_progress_line_on_a_risk_is_taken(held: Path) -> None:
+    noted = fgraph(("note", "R-0001", "--progress", "a step"), held)
+    assert (noted.status, noted.out, noted.err) == (0, "noted R-0001\n", "")
 
 
 def test_knowledge_warns_of_the_risk_whose_line_it_leaves_out(held: Path) -> None:

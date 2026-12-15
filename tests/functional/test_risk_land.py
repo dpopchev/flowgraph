@@ -23,7 +23,6 @@ from tests.functional.risk_setup import (
 
 pytestmark = pytest.mark.functional
 
-WORKS = pytest.mark.xfail(strict=True, reason="S-0320: the commands of a started Risk take it")
 LANDS = pytest.mark.xfail(strict=True, reason="S-0320: land takes a Risk, answer mitigated")
 AFTER = pytest.mark.xfail(strict=True, reason="S-0320: a landed Risk is taken by what follows")
 
@@ -52,7 +51,6 @@ def ready(started: Path, repo: FakeGit) -> Path:
     return finish(started, repo)
 
 
-@WORKS
 def test_a_started_risk_is_blocked_and_unblocked_in_its_worktree(
     started: Path, repo: FakeGit
 ) -> None:
@@ -62,7 +60,6 @@ def test_a_started_risk_is_blocked_and_unblocked_in_its_worktree(
     assert (blocked.out, unblocked.out) == ("blocked R-0001\n", "unblocked R-0001\n")
 
 
-@WORKS
 def test_a_started_risk_is_handed_and_noted_in_its_worktree(started: Path, repo: FakeGit) -> None:
     worktree = worktree_of(started)
     handed = fgraph(["hand", "R-0001", "--agent", "a1"], worktree, repo)

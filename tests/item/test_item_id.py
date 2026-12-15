@@ -107,7 +107,7 @@ def test_an_id_block_takes_is_read_as_that_of_a_task_a_feature_or_a_work_item(
 
 def test_a_text_that_is_no_id_block_takes_is_refused_naming_every_kind() -> None:
     with pytest.raises(
-        ItemIdError, match=r"^'X-0001' is no Story, Upkeep, Bug, Spike, Task or Feature id$"
+        ItemIdError, match=r"^'X-0001' is no Story, Upkeep, Bug, Spike, Risk, Task or Feature id$"
     ):
         parse_moved_id("X-0001")
 

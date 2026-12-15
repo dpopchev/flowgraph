@@ -98,7 +98,7 @@ def block_item(item: str, reason: str, waiting_on: str, store: Store, now: Now) 
     A work item is named alone, a Task with its work item. Raises ItemIdError when the text is
     no id, or the refusal of the block; nothing is saved.
     """
-    match parse_item_id(item):
+    match parse_item_id(item, HELD_KINDS):
         case WorkItemId() as item_id:
             work_item.block_work_item(
                 item_id=item_id,
@@ -130,7 +130,7 @@ def unblock_item(item: str, store: Store) -> Written:
     A work item is named alone, a Task with its work item. Raises ItemIdError when the text is
     no id, or the refusal of the unblock; nothing is saved.
     """
-    match parse_item_id(item):
+    match parse_item_id(item, HELD_KINDS):
         case WorkItemId() as item_id:
             work_item.unblock_work_item(
                 item_id=item_id,

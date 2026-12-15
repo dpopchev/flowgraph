@@ -65,12 +65,13 @@ commit = "8522a9e7dc03ac9e88c8e0d49a8339b3388aef65"
 
 [[tasks]]
 id = "T-1881"
-state = "backlog"
+state = "started"
 title = "Take a Risk in fgraph note and warn of the lines knowledge leaves out"
 description = "fgraph show prints the lines of a Risk. note --progress of a Risk stays refused, naming it, until S-0320. knowledge warns of each Risk that keeps a line and leaves it out; show of a line, as R-0001#1, warns alone with exit 0; place of one is refused with exit 2. Changes src/flowgraph/command/note.py, src/flowgraph/parser/unread.py, tests/functional/test_risk_work.py, tests/functional/test_add_risk.py (the row of note goes), tests/functional/test_risk_unread.py, tests/functional/test_note_progress.py, tests/functional/test_note_refused.py and docs/reference.md.\nRead only: src/flowgraph/across/knowledge_list.py.\nOut of bounds: src/flowgraph/mcp/ and the listing of knowledge itself (S-0325)."
 check = "uv run pytest -q --runxfail tests/functional/test_risk_work.py -k \"note or knowledge or place\""
 expected_output = "src/flowgraph/command/note.py keeps a finding, a decision or a deviation on a Risk, src/flowgraph/parser/unread.py warns of its lines where they are not listed yet, and the tests of tests/functional/test_risk_work.py named note, knowledge or place hold no xfail mark and pass."
 created = 2026-12-15 15:54:29+00:00
+started = 2026-12-15 16:06:11+00:00
 
 [[tasks]]
 id = "T-1882"

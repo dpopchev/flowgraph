@@ -43,6 +43,15 @@ check = "uv run python -c \"from flowgraph.criterion.settle import settled\" && 
 expected_output = "src/flowgraph/criterion/settle.py, a new file, holds settled, and flowgraph.criterion exports it as before."
 created = 2026-12-15 13:38:18+00:00
 
+[[tasks]]
+id = "T-1864"
+state = "backlog"
+title = "Add the form Hazard to the criteria"
+description = "A Hazard is a trigger, an impact and a response, empty for none; make_hazard refuses a blank trigger or impact, naming it. Every exhaustive match on a criterion takes it: it has no run line, settles no decision yet, and is refused by verify as that of a Risk. The criterion table of the item file reads trigger, impact and an optional response. Changes src/flowgraph/criterion/hazard.py (new), src/flowgraph/criterion/__init__.py, src/flowgraph/criterion/model.py, src/flowgraph/criterion/settle.py, src/flowgraph/criterion/parts.py, src/flowgraph/criterion/run.py, src/flowgraph/held/criterion_file.py, src/flowgraph/held/file.py, src/flowgraph/work_item/amend_criterion.py, src/flowgraph/work_item/verify.py, tests/criterion/test_hazard.py (new) and docs/domain-model.md (the criterion table and the list of forms).\nRead only: src/flowgraph/criterion/blank.py.\nOut of bounds: the answers of a Risk (S-0319)."
+check = "uv run pytest -q tests/criterion/test_hazard.py"
+expected_output = "src/flowgraph/criterion/hazard.py, a new file, holds Hazard and make_hazard, and tests/criterion/test_hazard.py pins them."
+created = 2026-12-15 13:38:20+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "A Risk is added and shown safely when it stands beside the four kinds every command loops over, in a list of its own that only the commands taught to read it use. From the draft of opus-s0317 of 2026-12-15 on main at 62f51f164: eight Tasks, the first a guard; its sample passed make check (10232 passed), 43 files, +911 -121. With the Risk put in the one list instead, 67 tests failed, fgraph start with no id started the Risk as work, and an item filed during a Risk made every command tried exit 2. Invariant 4 cannot be held as written: goal, verify, reorder and commit never take a Risk, so they refuse its id, and it does not say that a listing still prints its output before the warning. Named by no Story of F-0055: the amend, the note and the remove of a Risk, and its depends_on, which S-0319 needs. Seen beside it: the prefix R makes r1 and r2 ids, so a term of such a name is refused, read in the code and not run. Not tried: the tracker with a Risk, and the time on a large record."

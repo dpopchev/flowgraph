@@ -102,3 +102,11 @@ def test_a_failing_check_removes_the_marker_of_an_earlier_pass(repo: Path, tmp_p
     flag.touch()
     make_check(repo, flag)
     assert not marker_file(repo).exists()
+
+
+def test_a_passing_check_exits_zero_and_prints_its_done_line(repo: Path, tmp_path: Path) -> None:
+    env = {**os.environ, **IDENTITY, "FAKE_FLAG": str(tmp_path / "fail.flag")}
+    done = subprocess.run(
+        ["make", "check"], cwd=repo, env=env, capture_output=True, text=True, check=True
+    )
+    assert "all checks passed" in done.stdout + done.stderr

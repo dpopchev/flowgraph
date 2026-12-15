@@ -1,5 +1,5 @@
 id = "B-0195"
-state = "started"
+state = "completed"
 title = "Cut the starts fgraph refuses for a file a Task of the work item only cites from seen twice to none"
 description = "Filed from the open line B-0129#4, which says to file it as a Bug if met again, on the word of the developer of 2026-12-15 (all), after the review of the open lines by sonnet-openfindings; B-0171 fixed the words that hold a glob alone. How fgraph tells a file a Task changes from one it cites is not decided: the draft compares the ways (a marker in the description, the expected output alone, the words after \"Changes\") on the Tasks of this record and names one, kept as an open Finding for the developer if it changes how a Task is written. B-0129#3, the slash word and the Makefile, stays open beside it. Its Tasks are drafted before its start."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-15 09:54:19+00:00
 started = 2026-12-15 11:35:02+00:00
+completed = 2026-12-15 11:41:24+00:00
 agent = "sonnet-b0195"
+commit = "fb90c5ea7"
 filed_during = "B-0129"
 amends = "B-0129"
 

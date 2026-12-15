@@ -60,6 +60,19 @@ text = "Open, from the planning of its Tasks on 2026-11-30: The fix is placed in
 noted = 2026-11-30 14:18:00+00:00
 mark = "open"
 
+[[knowledge]]
+kind = "finding"
+text = "Filed: the gap of B-0056#1, fgraph config unset of an absent key leaving a hand-edited config.toml uncommitted, is the Bug B-0194 and is no longer open here. Filed on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:55:47+00:00
+side = "project"
+about = [
+    "configuration",
+    "record",
+]
+supersedes = [
+    "B-0056#1",
+]
+
 [[progress]]
 text = "red: exit 0 (3 xfailed under strict xfail; the check passes by design)"
 noted = 2026-12-01 06:52:48+00:00

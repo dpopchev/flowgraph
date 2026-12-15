@@ -21,13 +21,15 @@ seen_on = "f152afc8a"
 
 [[tasks]]
 id = "T-1900"
-state = "started"
+state = "completed"
 title = "Stop the start of the next work item at the close of a Risk"
 description = "A Risk returns the write as it is after the completion of its Feature is kept, so that completion stays as it is and the start alone goes. Changes src/flowgraph/command/react.py and tests/functional/test_risk_close_starts_none.py (new: the close of a Risk under a started Feature prints its completed line alone, makes no worktree and leaves the next item in Backlog; the close of a Risk that is the last open item of a started Feature completes the Feature, as before).\nRead only: tests/functional/command.py, tests/functional/fake_git.py, src/flowgraph/risk/model.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_risk_close_starts_none.py"
 expected_output = "src/flowgraph/command/react.py starts no work item at the close of a Risk, and tests/functional/test_risk_close_starts_none.py, a new file, pins it."
 created = 2026-12-15 19:52:09+00:00
 started = 2026-12-15 19:52:52+00:00
+completed = 2026-12-15 19:53:54+00:00
+commit = "a1e1ea0187ae301cd152899721985867b103697c"
 
 [[tasks]]
 id = "T-1901"

@@ -133,3 +133,15 @@ about = [
 kind = "deviation"
 text = "T-1803 also changes tests/functional/test_note_side.py: it removes the xfail marks of the two tests of T-1800 that pin \"side\": null in the JSON of a line noted with no side, since the key this Task adds makes them pass and a strict xfail that passes fails the suite. The draft's sample held no criterion test and so did not show it. The other six marks stay for T-1804."
 noted = 2026-12-15 05:37:19+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The choices of the draft of S-0312 (S-0312#1) are settled: they landed and S-0312 was verified yes on main, the side an optional key of the stored line written only when given, every JSON line holding \"side\", null for none, and every text view ending a line with its side after its mark. Settled by the developer at the close of F-0054 on 2026-12-15 (close)."
+noted = 2026-12-15 08:08:44+00:00
+about = [
+    "knowledge-line",
+    "side",
+]
+supersedes = [
+    "S-0312#1",
+]

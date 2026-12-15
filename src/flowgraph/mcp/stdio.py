@@ -9,6 +9,8 @@ import importlib
 import importlib.metadata
 import io
 import os
+import re
+import sys
 from collections.abc import Callable, Iterable, Sequence
 from contextlib import redirect_stderr, redirect_stdout
 from functools import partial
@@ -92,10 +94,19 @@ def serve_lines(
     return 0
 
 
-def installed_version() -> str:
-    """Adapter: the version of fgraph installed now, read again at each call."""
-    importlib.invalidate_caches()
-    return importlib.metadata.version("flowgraph")
+def installed_version(running: str) -> str:
+    """Adapter: the latest version of fgraph installed now, read again at each call.
+
+    Each version lives in a folder of its own beside the one this server runs from, and the folder
+    holds .installed once it is whole (scripts/utils/install_fgraph.py). A server run from another
+    place, or from a folder gone, finds none and answers the running version, so a call never fails.
+    """
+    found = [
+        each.name
+        for each in Path(sys.prefix).parent.glob("*")
+        if re.fullmatch(r"\d+\.\d+\.\d+", each.name) and (each / ".installed").is_file()
+    ]
+    return max(found, key=lambda name: tuple(map(int, name.split("."))), default=running)
 
 
 def protocol_streams() -> tuple[TextIO, TextIO]:
@@ -125,11 +136,12 @@ def serve_stdio(fgraph: Fgraph) -> int:
         protocol_out.write(text)
         protocol_out.flush()
 
+    running = importlib.metadata.version("flowgraph")
     return serve_lines(
         protocol_in,
         write,
         SERVED,
         partial(called, fgraph),
-        importlib.metadata.version("flowgraph"),
-        installed_version,
+        running,
+        partial(installed_version, running),
     )

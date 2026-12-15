@@ -106,9 +106,10 @@ is next.
 ## Use
 
 `make install` in a checkout puts its `fgraph` on the path of every repository.
-It builds the wheel, as `make wheel` does, and runs `uv tool install --force
---reinstall` on it, which replaces an older install. The record of a repository
-is then made there with `fgraph init`:
+It builds the wheel, as `make wheel` does, and installs it in a folder of its version,
+`~/.local/share/flowgraph/0.59.0`, with `~/.local/bin/fgraph` linked to the latest version; a
+version already there is left as it is, so nothing is installed until the version changes, and the
+latest five versions are kept. The record of a repository is then made there with `fgraph init`:
 
 ```sh
 make install    # in the checkout of flowgraph

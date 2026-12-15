@@ -19,30 +19,39 @@ seen_on = "0.58.0"
 
 [[tasks]]
 id = "T-1870"
-state = "backlog"
+state = "completed"
 title = "Write the helper that installs a version of fgraph in a folder of its own"
 description = "Changes scripts/utils/install_fgraph.py (new), scripts/utils/test_install_fgraph.py (new) and pyproject.toml (the test paths). The environment of a version is built where it stays, since it holds its own path, and marked as whole last, once its fgraph answers its version; a failure removes the folder, and a folder with no mark is never listed, linked or counted. The link moves only after the build, by one rename of a link made beside it. The command runner is a parameter, so the tests run a fake and start no process. The helper prints one line, the result first.\nRead only: mk/wheel.mk and .fgraph/config.toml.\nOut of bounds: every file under src and under tests."
 check = "uv run pytest -q scripts/utils/test_install_fgraph.py"
 expected_output = "scripts/utils/install_fgraph.py, a new file, with scripts/utils/test_install_fgraph.py beside it holding five tests: versions are ordered by number, a version already there installs nothing, a version below the latest leaves the link, a failed install leaves no folder and the link where it was, and the latest five are kept and the linked one is never deleted. pyproject.toml names the folder scripts among its test paths, so make check runs them."
 created = 2026-12-15 13:51:33+00:00
+started = 2026-12-15 13:52:21+00:00
+completed = 2026-12-15 13:53:27+00:00
+commit = "bc0b4bbc61acaa24cfa13295264b25d4f8f6e8e9"
 
 [[tasks]]
 id = "T-1871"
-state = "backlog"
+state = "completed"
 title = "Install each version of fgraph once from the install target of mk/wheel.mk"
 description = "Changes mk/wheel.mk (the install target and its two variables, whose defaults are the flowgraph folder of the data folder of the user and their local bin folder) and README.md (the paragraph on make install: the folder of the version, the link, a version left as it is, the latest five kept). The check sets every folder of the install to a temporary one, the two of uv included, so that its failing run on the code before never touches the fgraph of the machine; keep them.\nRead only: scripts/utils/install_fgraph.py and .fgraph/config.toml.\nOut of bounds: every file under src, under tests and under docs."
 check = "bash -c 'h=$(mktemp -d) && export UV_TOOL_DIR=$h/u UV_TOOL_BIN_DIR=$h/ub FGRAPH_ROOT=$h/r FGRAPH_BIN=$h/b && make install >/dev/null 2>&1 && a=$(readlink -f $h/b/fgraph) && case $a in $h/r/*) ;; *) exit 1;; esac && make install 2>&1 | tail -1 | grep -q \"nothing installed\" && [ \"$(readlink -f $h/b/fgraph)\" = \"$a\" ] && \"$a\" --version >/dev/null'"
 expected_output = "mk/wheel.mk: make install puts the version in a folder of its own under FGRAPH_ROOT and links fgraph in FGRAPH_BIN to the latest; a version already there leaves the folder and the link alone, and the last line then says nothing installed."
 created = 2026-12-15 13:51:36+00:00
+started = 2026-12-15 13:53:30+00:00
+completed = 2026-12-15 13:54:40+00:00
+commit = "f3c6050807aae160a101295176d0b011bdff8be5"
 
 [[tasks]]
 id = "T-1872"
-state = "backlog"
+state = "completed"
 title = "Read the latest installed version of fgraph mcp from the folders beside its own"
 description = "Changes src/flowgraph/mcp/stdio.py (installed_version, and serve_stdio that binds it) and tests/mcp/stdio/test_installed_version.py (new): the highest whole version wins by number, a server run from no folder of versions answers the running one, and so does one whose own folder is gone. The package does not import the helper of the install; the form of a version and the mark of a whole install are written in both, and a test of each holds them. The note of B-0118, that the running server is older than the installed fgraph, is kept. The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: scripts/utils/install_fgraph.py, scripts/utils/test_install_fgraph.py, pyproject.toml, mk/wheel.mk, README.md.\nRead only: src/flowgraph/mcp/protocol.py and docs/domain-model.md.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/mcp/stdio/test_installed_version.py"
 expected_output = "src/flowgraph/mcp/stdio.py: installed_version, given the running version, answers the highest whole version installed beside the one the server runs from, and the running version when there is none or its own folder is gone, so no tool call fails for it. tests/mcp/stdio/test_installed_version.py, a new file, holds three tests of it."
 created = 2026-12-15 13:51:39+00:00
+started = 2026-12-15 13:54:42+00:00
+completed = 2026-12-15 13:58:23+00:00
+commit = "5b0983a07db5b0659f4a6a58c88e11e2fe9b0e7f"
 
 [[knowledge]]
 kind = "finding"

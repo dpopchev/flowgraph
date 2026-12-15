@@ -44,7 +44,7 @@ dev = [
 # pointed there here, a tool that only reads the environment in mk/python.mk.
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "src"]
+testpaths = ["tests", "src", "scripts"]
 # pytester: tests/test_conftest.py drives the conftest in throwaway sessions.
 addopts = "-ra --doctest-modules --import-mode=importlib --strict-markers -p pytester"
 # Every test carries exactly one category marker.

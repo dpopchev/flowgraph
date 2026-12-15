@@ -14,3 +14,13 @@ observed = "With v0.1.0 the last tag and one Story completed and verified after 
 expected = "fgraph release --version with a version below the last tag is refused, exit 2, one line naming the version and the last tag, and no tag is made."
 steps = "In an empty throwaway directory, the git identity given by the environment:\ngit init -q -b main . ; git commit --allow-empty -qm init ; fgraph init ; git tag -a v0.1.0 -m \"release v0.1.0\"\nfgraph config set development.enabled true\nfgraph add story \"Say hello\" --given \"an empty repository\" --when \"the developer runs hello\" --then \"the file hello exists\" --complexity low\nfgraph add task \"Add the file hello\" --parent S-0001 --output \"the file hello at the root\" --check \"test -f hello\"\nfgraph start S-0001\n(cd \"$PWD.worktrees/S-0001-say-hello\" && fgraph start T-0001 && touch hello && fgraph commit T-0001 --message \"feat: add hello\" && fgraph complete T-0001 --commit \"$(git rev-parse HEAD)\")\nfgraph land S-0001 --message \"feat: say hello\"\nfgraph verify S-0001 --yes \"the file hello exists\"\nfgraph release --version v0.0.5\ngit tag --list"
 seen_on = "0.58.0"
+
+[[knowledge]]
+kind = "finding"
+text = "Whether fgraph release --version refuses a version below the last tag is for the developer: it tags one today, exit 0, and no line, doc or test of this record says that is meant (draft of haiku-b0197 on 2026-12-15, main at d517e99c4). For the refusal: the tag is made on the head of main, so it cannot serve an older line of versions, and a pushed tag is never moved or deleted, so a mistyped version stays. Against it: --version is the word of the developer. The harm seen is the stray tag alone, the next version still computed from the highest one. Drafted for the refusal, sample make check 10144 passed: after the usage line \"fgraph: error: v0.0.5 is below v0.1.0, the last tag -- name a version above it with --version\", exit 2, no tag; compared with the highest v* tag, so a version between two tags is refused too, and with no tag any version is taken. Four Tasks: the criterion test, the refusal, the two docs, and the misplaced sentence of docs/domain-model.md moved back. Not tried: the tool release of fgraph mcp with a lower version."
+noted = 2026-12-15 12:06:27+00:00
+mark = "open"
+side = "project"
+about = [
+    "release",
+]

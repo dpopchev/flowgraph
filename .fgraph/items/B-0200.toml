@@ -20,13 +20,15 @@ seen_on = "0.58.0"
 
 [[tasks]]
 id = "T-1874"
-state = "started"
+state = "completed"
 title = "Add the key delivery.install_at to the configuration"
 description = "Changes src/flowgraph/record/layers.py (an Enum of the two words and the field of Delivery, landing-and-release by default), src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config.py, src/flowgraph/record/__init__.py, src/flowgraph/record/config_text.py (its purpose), src/flowgraph/record/config_refusal.py (the words of the refusal), src/flowgraph/across/record_setting.py (the key after delivery.install), tests/record/config/test_config_install_at.py (new: the default, release, the refusal of sometimes, landing, true and 3, a set that keeps the other keys of delivery), tests/across/test_show_config.py and tests/functional/test_config_command.py (the listing gains the key) and tests/mcp/record/test_record_tools.py (the tool config_set takes it, as delivery.tag).\nRead only: src/flowgraph/mcp/record.py.\nOut of bounds: the landing, the release and the docs."
 check = "uv run pytest -q tests/record/config/test_config_install_at.py tests/across/test_show_config.py tests/functional/test_config_command.py tests/mcp/record/test_record_tools.py"
 expected_output = "src/flowgraph/record/layers.py holds the two words of the key, landing-and-release and release; fgraph config show lists it, and fgraph config set takes the two and refuses any other value naming them, as tests/record/config/test_config_install_at.py, a new file, pins."
 created = 2026-12-15 14:41:24+00:00
 started = 2026-12-15 14:42:03+00:00
+completed = 2026-12-15 14:45:56+00:00
+commit = "e03951e2abfad6a19070afe5aa82f8da7e2cd921"
 
 [[tasks]]
 id = "T-1875"

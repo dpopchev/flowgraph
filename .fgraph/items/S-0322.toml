@@ -1,0 +1,23 @@
+id = "S-0322"
+state = "backlog"
+title = "Extend what stands under a Feature from its work items to the Risks it watches"
+parent = "F-0055"
+realizes = 6
+about = [
+    "risk",
+    "feature",
+]
+complexity = "medium"
+created = 2026-12-15 12:57:08+00:00
+depends_on = [
+    "S-0317",
+]
+
+[criterion]
+given = "a Feature whose work items are all completed, with an open Risk under it"
+when = "fgraph show of the Feature is run, then the Feature is completed"
+invariants = [
+    "fgraph show lists the open Risk in a block apart from the work items",
+    "the Feature completes while the Risk is open, and the Risk stays open",
+    "a Risk added with --realizes is refused with exit 2, since it realizes no criterion",
+]

@@ -4866,7 +4866,8 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   tag made, when the record is outside a git work tree, when the work tree it
   runs in is not on `main`, named as a start names it, when `--version` is
   no version or names a tag that exists, when nothing is completed since
-  the last tag, or nothing at all without one, and while a work item completed
+  the last tag, or nothing at all without one, the plain call, `--yes` and `--minor`
+  keeping the refusal; `--patch` and `--version` tag it all the same on a commit on main since the tag, and while a work item completed
   since the last tag holds no answer of `fgraph verify`: the line is
   `S-0001, U-0001 not verified since v0.1.0: no release -- run fgraph verify
   on each first`, without `since <tag>` when there is no tag, and every such

@@ -1990,10 +1990,12 @@ version it printed, `--patch` or `--minor` the next of that bump instead, and
 `--version` names the version in place of the next one, as `--version v1.0.0`
 for a major; the four exclude each other.
 
-A tag is never moved or deleted: a version that is tagged already is refused,
-and so is a release with nothing completed since the last tag, and one while a
-Story, a Bug or an Upkeep completed since the last tag holds no answer of
-`fgraph verify`, yes or no, each one named. Each exits 2
+A tag is never moved or deleted: a version that is tagged already is refused.
+A release with nothing completed since the last tag is refused under the plain call,
+`--yes` and `--minor`. `--patch` and `--version` tag it all the same on a commit on main since the tag.
+With no such commit every flag is refused. One while a Story, a Bug or an Upkeep
+completed since the last tag holds no answer of `fgraph verify`, yes or no, is refused
+too, each one named. Each exits 2
 and tags nothing, and so does a release run off the checkout of `main`, as a
 start is:
 

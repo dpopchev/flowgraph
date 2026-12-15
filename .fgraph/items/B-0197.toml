@@ -34,6 +34,15 @@ check = "uv run pytest -q tests/development/release/test_release.py tests/functi
 expected_output = "release_trunk of src/flowgraph/development/release.py raises a ReleaseError for a version asked for below the last tag, \"v0.0.5 is below v0.1.0, the last tag -- name a version above it with --version\", before anything is tagged, bumped or pushed, with commits alone after the tag too. tests/development/release/test_release.py holds a test of each of those two cases whose name holds below_the_last_tag. The class TestAVersionBelowTheLastTag of tests/functional/test_release.py holds no xfail mark and passes."
 created = 2026-12-15 12:07:46+00:00
 
+[[tasks]]
+id = "T-1858"
+state = "backlog"
+title = "Write the refusal below the last tag into the two docs"
+description = "Changes docs/reference.md (the release section: the sentence after the one that says a version tagged already is refused, and the example after the one of fgraph release --version v0.2.1) and docs/domain-model.md (the passage on fgraph release near its line 4888, and the list of refusals of the tool release near its line 1728). Each is a sentence of its own, put where the sentence after it still speaks of what it did.\nOut of bounds: every other file."
+check = "git grep -q -F \"A version below the last tag is refused\" -- docs/reference.md && git grep -q -F \"A version below the last tag is refused\" -- docs/domain-model.md && git grep -q -F \"is below v0.2.1, the last tag\" -- docs/reference.md"
+expected_output = "docs/reference.md and docs/domain-model.md each hold the sentence \"A version below the last tag is refused, exit 2, naming the version and the last tag.\", on one line; docs/reference.md shows an example of it with its printed line, \"v0.1.5 is below v0.2.1, the last tag -- name a version above it with --version\"; the refusals of the tool release listed in docs/domain-model.md name it too."
+created = 2026-12-15 12:07:47+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Whether fgraph release --version refuses a version below the last tag is for the developer: it tags one today, exit 0, and no line, doc or test of this record says that is meant (draft of haiku-b0197 on 2026-12-15, main at d517e99c4). For the refusal: the tag is made on the head of main, so it cannot serve an older line of versions, and a pushed tag is never moved or deleted, so a mistyped version stays. Against it: --version is the word of the developer. The harm seen is the stray tag alone, the next version still computed from the highest one. Drafted for the refusal, sample make check 10144 passed: after the usage line \"fgraph: error: v0.0.5 is below v0.1.0, the last tag -- name a version above it with --version\", exit 2, no tag; compared with the highest v* tag, so a version between two tags is refused too, and with no tag any version is taken. Four Tasks: the criterion test, the refusal, the two docs, and the misplaced sentence of docs/domain-model.md moved back. Not tried: the tool release of fgraph mcp with a lower version."

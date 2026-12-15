@@ -17,3 +17,12 @@ observed = "fgraph remove R-0001 --reason x in the worktree of the started Risk 
 expected = "It exits 2, writes nothing and prints the refusal a started Story gets there: fgraph: error: R-0001 is removed on main, in the checkout: the worktree is on wi/R-0001-the-cache-goes-stale, each by its path."
 steps = "With the identity of git given by the environment, in an empty throwaway directory: git init -q -b main . ; git commit -q --allow-empty -m init ; fgraph init ; fgraph config set development.enabled true ; fgraph add risk \"The cache goes stale\" --trigger \"a stale read\" --impact \"wrong output\" --complexity low ; fgraph add task \"Purge the cache\" --parent R-0001 --output \"cache.txt is there\" --check \"test -f cache.txt\" --description \"Changes cache.txt\" ; fgraph start R-0001 ; then in the worktree it names: fgraph remove R-0001 --reason x"
 seen_on = "0daa47a65"
+
+[[knowledge]]
+kind = "finding"
+text = "The Task of B-0205 is the draft of haiku-b0205 of 2026-12-16 on main at 70b177b36 (make check exit 0, 10484 passed), agreed by the coordinator with one change. The cause is seen: check_remove_on_main reads the id with the four default kinds, and with HELD_KINDS a started and a blocked Risk are refused in their worktree, the files of .fgraph the same, while the remove on main works as before. Changed: the test that lands a removed Risk keeps its text, removed already, by a branch that holds a commit of its own, since the draft moved it to the text of a branch that is gone. No other caller of the default kinds is reached by a Risk today: the warnings of S-0325 stop it first, so S-0325 has to give each the fifth kind as it ends them (src/flowgraph/brief/read.py, src/flowgraph/command/place.py, three in src/flowgraph/across/relation_depends.py). Noted by the coordinator on 2026-12-16."
+noted = 2026-12-15 22:51:59+00:00
+about = [
+    "risk",
+    "worktree",
+]

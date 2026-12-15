@@ -27,13 +27,14 @@ invariants = [
 
 [[tasks]]
 id = "T-1919"
-state = "backlog"
+state = "started"
 title = "Write the criterion tests of the counterpart of a Risk"
 description = "On the fakes of the tests of the tracker, with no call to a real one. Changes tests/tracker/test_push_risk.py, tests/tracker/test_risk_moves.py, tests/tracker/test_pull_risk.py, tests/record/config/test_config_tracker_risk.py and tests/tracker/risk_pushed.py (all new, the last their setup). The marks are named by the Task that takes them off. Run the four once with --runxfail before the commit and say how many fail.\nRead only: tests/tracker/pushed.py, tests/tracker/started.py, tests/functional/command.py, tests/functional/fake_git.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/tracker/test_push_risk.py tests/tracker/test_risk_moves.py tests/tracker/test_pull_risk.py tests/record/config/test_config_tracker_risk.py && grep -q xfail tests/tracker/test_push_risk.py"
 guard = true
 expected_output = "tests/tracker/test_push_risk.py, tests/tracker/test_risk_moves.py, tests/tracker/test_pull_risk.py and tests/record/config/test_config_tracker_risk.py, new files, hold the three invariants of S-0324 and the moves and the pull of a Risk as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0324."
 created = 2026-12-15 22:36:12+00:00
+started = 2026-12-15 22:37:00+00:00
 
 [[tasks]]
 id = "T-1920"

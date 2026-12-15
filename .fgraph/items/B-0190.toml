@@ -58,12 +58,13 @@ commit = "ca7c9e608480656e52c9ce100072b46f0b4822cb"
 
 [[tasks]]
 id = "T-1825"
-state = "backlog"
+state = "started"
 title = "Write the new warning of a term of the process into docs/agents.md"
 description = "Changes docs/agents.md alone, at the passage its output names; the words of the check are written on one line of the file.\nOut of bounds: every file under src and tests, every other doc."
 check = "git grep -q -F \"cannot be removed or renamed, and it stays\" -- docs/agents.md"
 expected_output = "docs/agents.md, near its line 63, gives the warning of the add of a term of the process as fgraph writes it now, and no longer says that the meaning given at the add stays."
 created = 2026-12-15 08:02:37+00:00
+started = 2026-12-15 08:09:06+00:00
 
 [[tasks]]
 id = "T-1826"

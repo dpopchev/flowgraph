@@ -80,3 +80,12 @@ mark = "open"
 kind = "decision"
 text = "The developer reviewed the first-pass Tasks of S-0179 on 2026-12-02 (land), after they were worked: T-0780, T-0781 and T-0784 kept as worked. The open points of S-0179#2 are decided as landed: (1) the smoke run is the recipe make smoke of mk/wheel.mk, no pytest module; (2) of neither make check nor make deliverables; (3) uv venv then uv pip install of the wheel, no pipx nor uv tool install; (4) the install resolves the newest pydantic and tomli-w the wheel allows, no pin to uv.lock; (5) status and the exchange of fgraph mcp diffed against the source, init and add story by exit 0 and added S-0001; (6) under local/state/smoke/. The deviation of T-0780 is accepted: the recipe removes only $(SMOKE)/venv and $(SMOKE)/project, not rm -rf $(SMOKE), since its check reads status.wheel after a failing run. The coordinator started F-0036 without this review line, which S-0179#1 required; the review is recorded here after the fact."
 noted = 2026-12-02 12:07:54+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0179#2 is answered by S-0179 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:50:45+00:00
+side = "process"
+supersedes = [
+    "S-0179#2",
+]

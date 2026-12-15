@@ -1,7 +1,7 @@
 id = "S-0314"
 state = "backlog"
-title = "A developer reads the last lines the gate printed when fgraph commit refuses the last open Task on a failing gate"
-description = "Filed from an inbox note of the coordinator session of ~/.claude of 2026-12-15 (commit gate and spike task), as written: the lane of its U-0033 had the first fgraph commit of its last Task refused with \"development.gate = make check landing exited with status 2 -- nothing is committed\" and none of the gate's output, so it could not see what failed; make check landing then passed in the worktree and the same commit went through unchanged. The note leaves whether to build it to this repository; the developer orders it. How many lines are printed, and on which stream, are settled by the drafter from a run. The same holds for the tool commit of fgraph mcp. Left out: the gate of fgraph land, which already prints what it runs. Its Tasks are drafted before its start."
+title = "The tool commit of fgraph mcp answers a refused last Task with the last lines its failing gate printed"
+description = "Filed from an inbox note of the coordinator session of ~/.claude of 2026-12-15 (commit gate and spike task): the lane of its U-0033 had the tool commit of its last Task refused with \"development.gate = make check landing exited with status 2 -- nothing is committed\" and none of the gate's output, so it could not see what failed. Rewritten on 2026-12-15 on the word of the developer (tool-only), after the draft showed the command line already prints the gate's lines live before the refusal and the tool commit alone drops them, the gate's output going to the server's own stderr (S-0314#3, S-0314#4). The command line keeps its live output. How many lines the answer carries, and how the gate's output reaches it under the server alone, are settled by the drafter from a sample. fgraph land runs its gate through the same adapter and loses its lines under the server the same way: whether the same change gives the tool land its gate's last lines for nothing is said by the drafter, and left out if it costs a Task. Its Tasks are drafted before its start."
 about = [
     "gate",
     "task",
@@ -12,8 +12,13 @@ amends = "S-0303"
 
 [criterion]
 given = "a started work item with one open Task, its check green, and a gate named by development.gate that prints lines and exits non-zero"
-when = "the developer runs fgraph commit T-nnnn --message TEXT in its worktree"
-then = "the commit is refused, exit 2, with the line naming the gate and the status it exited with as today, and with the last lines the gate printed, and nothing is committed"
+when = "an agent calls the tool commit of fgraph mcp for that Task in its worktree"
+invariants = [
+    "the answer is an error that holds the last lines the gate printed, then the refusal line of today naming the gate and the status it exited with, and nothing is committed",
+    "a gate that prints more lines than the answer carries gives its last lines and not its first",
+    "a gate that prints nothing gives the refusal line alone, as today",
+    "fgraph commit on the command line prints as before: the lines of the gate as it runs, then the refusal, exit 2",
+]
 
 [[knowledge]]
 kind = "finding"

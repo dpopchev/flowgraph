@@ -30,3 +30,13 @@ check = "uv run pytest -q tests/functional/test_note_side.py"
 guard = true
 expected_output = "tests/functional/test_note_side.py, run in process, one assert per test, covering the four invariants of S-0312: after fgraph note S-0001 --finding TEXT --side project, fgraph show S-0001 and fgraph knowledge each end the line with \"(side project)\" and the JSON of each holds \"side\": \"project\"; a line noted with no --side holds \"side\": null in the JSON of each; --side nothing exits 2 with a last line naming the choices project and process, and the record holds no line; fgraph note S-0001 --progress TEXT --side project exits 2 with the last line \"fgraph: error: a progress line takes no --side: it is no knowledge line\". Every test that fails today is marked pytest.mark.xfail(strict=True); a test that holds today is unmarked."
 created = 2026-12-15 05:17:22+00:00
+
+[[tasks]]
+id = "T-1801"
+state = "backlog"
+title = "Raise the ceiling of the listed tools for the side of the tool note"
+description = "Changes tests/mcp/tools/test_listed_size.py alone, as B-0154#2 rules: the ceiling goes from 19706 to 19785. The 79 characters were measured by drafter sonnet-s0309 on a clone of main at f455989ca: they are the argument side of the tool note, a choice of project or process or none, described \"its side\", those words exactly.\nOut of bounds: every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/mcp/tools/test_listed_size.py"
+guard = true
+expected_output = "CEILING of tests/mcp/tools/test_listed_size.py is 19785, with the comment line \"19785 with the side of the tool note, S-0312\", and the test passes."
+created = 2026-12-15 05:17:28+00:00

@@ -22,3 +22,12 @@ invariants = [
     "note adds a finding or a decision to it, and fgraph show prints the line",
     "remove with a reason lists it as removed, and it is no open Risk any more",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The amend, the note and the remove of a Risk work in a sample of five Tasks, the first a guard, which passed make check (10288 passed), but invariant 4 cannot hold as written: fgraph status reads the four kinds alone, so it lists no removed Risk, and only fgraph show tells that it is removed. From the draft of sonnet-s0326 of 2026-12-15 on main at 3fc919968. With it: a Risk waits for a Story, an Upkeep, a Bug or a Spike; a blank response clears it; note --progress of a Risk stays refused until S-0320; a Feature's remove takes the Risks under it along, for the same reason. Left to later Stories: the list of the lines of a Risk and --supersedes of one (S-0325), the trigger, the impact and the response on the tool amend (S-0323), --filed-during of a Risk (S-0321). Not tried: a started Feature with a Risk under it, removed. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 14:55:48+00:00
+side = "project"
+about = [
+    "risk",
+]

@@ -44,6 +44,15 @@ text = "Found by read-only drafter sonnet-u0065 on 2026-12-04: after U-0065, wha
 noted = 2026-12-04 14:08:27+00:00
 mark = "open"
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0059#1 is answered by U-0059 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:49:08+00:00
+side = "process"
+supersedes = [
+    "U-0059#1",
+]
+
 [[progress]]
 text = "red: exit 1 -- on the base the pytest part passes (4 passed) and the check fails at the grep of PAIRS_LEFT"
 noted = 2026-12-04 16:22:14+00:00

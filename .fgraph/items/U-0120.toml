@@ -25,3 +25,16 @@ about = [
     "gate",
     "check",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0120#1 closed with the removal of U-0120, filed on a false premise as its removal reason says; no work is left on a removed item (review of sonnet-openfindings, 2026-12-15, which read its state). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:51:49+00:00
+side = "process"
+about = [
+    "gate",
+    "check",
+]
+supersedes = [
+    "U-0120#1",
+]

@@ -156,3 +156,16 @@ about = [
 supersedes = [
     "S-0294#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0294#3 is answered by S-0294 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:44:57+00:00
+side = "process"
+about = [
+    "model",
+    "term",
+]
+supersedes = [
+    "S-0294#3",
+]

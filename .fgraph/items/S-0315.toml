@@ -47,3 +47,12 @@ description = "Changes docs/reference.md alone, at the passage its output names;
 check = "git grep -q -F \"lists the lines placed on no side alone\" -- docs/reference.md"
 expected_output = "docs/reference.md, after its paragraph on the read of one side of fgraph knowledge near its lines 3264 to 3279, says what the option that reads the lines of no side lists, with its example, its refusal beside the option of a side, and the line it prints when none is left."
 created = 2026-12-15 08:46:12+00:00
+
+[[tasks]]
+id = "T-1833"
+state = "backlog"
+title = "Write the read of the unplaced lines into docs/domain-model.md"
+description = "Changes docs/domain-model.md alone, at the passage its output names; the words of the check are written on one line of the file.\nThe last Task of the work item: it also names tests/functional/test_knowledge_unplaced.py, src/flowgraph/across/knowledge_sided.py, src/flowgraph/across/knowledge_day.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_document.py, src/flowgraph/parser/knowledge.py, src/flowgraph/parser/refusals.py, src/flowgraph/parser/views.py and docs/reference.md, so a failure of the gate in one of them is fixed within it. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit, since a refused commit prints none of the gate's output.\nOut of bounds: every other file."
+check = "git grep -q -F \"knowledge --unplaced lists the lines placed on no side\" -- docs/domain-model.md"
+expected_output = "docs/domain-model.md, near its lines 3214 to 3218 on the reads of one side, says what the option that reads the lines of no side lists and that it is refused beside the option of a side."
+created = 2026-12-15 08:46:13+00:00

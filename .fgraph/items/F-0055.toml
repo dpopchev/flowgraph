@@ -128,3 +128,12 @@ about = [
     "risk",
     "answer",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "No Story of F-0055 owns four texts that name a Risk: the refusals of --depends-on, --amends and --superseded-by that name one, which say it is not taken yet, and the warning that a Risk filed during an item is left out of fgraph show of that item. Invariant 5 of S-0325 ends the warnings and says nothing of the refusals. Proposed for the draft of S-0325: the warning ends there, and the three refusals stay for good with the word yet gone, since a Risk is no work another item waits for, changes or is replaced by. From the draft of sonnet-s0321. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 20:38:51+00:00
+mark = "open"
+about = [
+    "risk",
+]

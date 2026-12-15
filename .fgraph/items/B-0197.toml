@@ -1,0 +1,16 @@
+id = "B-0197"
+state = "backlog"
+title = "Cut the versions below the last tag that fgraph release --version tags from every one to none"
+description = "Filed from the hand-back of lane haiku-s0316 of 2026-12-15; older than S-0316, whose draft read the same (S-0316#4). Whether a lower version is refused on purpose or left to the word of the developer is not decided: the developer decides it when the item is ordered. Its observed and steps are not run; the draft runs them and makes both exact before its start, and the Bug is put to the developer for removal if the version is refused already. Its Tasks are drafted before its start."
+about = [
+    "release",
+]
+complexity = "low"
+created = 2026-12-15 10:23:11+00:00
+filed_during = "S-0316"
+
+[criterion]
+observed = "Read in the source by lane haiku-s0316 on 2026-12-15, not run: release_trunk of src/flowgraph/development/release.py checks only that no tag of the same name exists, so fgraph release --version v0.0.5 with v0.1.0 the last tag would be tagged as given."
+expected = "fgraph release --version with a version below the last tag is refused, exit 2, one line naming the version and the last tag, and no tag is made."
+steps = "Not run yet, so written as the recipe to try: in an empty throwaway repository git commit --allow-empty -m init; fgraph init; git tag -a v0.1.0 -m \"release v0.1.0\"; add, start, land and verify one Story with one Task; fgraph release --version v0.0.5; git tag --list."
+seen_on = "0.58.0"

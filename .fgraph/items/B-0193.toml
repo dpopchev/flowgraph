@@ -33,9 +33,10 @@ commit = "cde6f979246f2f5c9929d9b1a047cebc749e0f13"
 
 [[tasks]]
 id = "T-1847"
-state = "backlog"
+state = "started"
 title = "Correct the approval of a landing through a pull request in docs/reference.md"
 description = "Changes docs/reference.md alone, one word near its line 3800.\nThe last Task of the work item: its commit runs the gate make check. It also names src/flowgraph/parser/land_command.py and tests/functional/test_land_help_pull_request.py, so a failure of the gate in one of them is fixed within it.\nOut of bounds: every other file."
 check = "grep -q \"needs no .--approved., since it\" docs/reference.md && ! grep -q \"takes no .--approved.\" docs/reference.md"
 expected_output = "docs/reference.md, in its paragraph on a landing through a pull request with the tracker named, says the landing is not held and needs no --approved, where it said it takes none: the flag is accepted there and changes nothing."
 created = 2026-12-15 10:50:45+00:00
+started = 2026-12-15 10:51:41+00:00

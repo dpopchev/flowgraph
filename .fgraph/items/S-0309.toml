@@ -23,3 +23,13 @@ invariants = [
     "fgraph knowledge --side process lists the lines of the process and none of the project",
     "a side that is neither project nor process is refused with exit 2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of S-0309 by sonnet-s0309 on 2026-12-15 (main at a622693c8, baseline 10008 passed, 2 skipped) split the writer of a side out as S-0312, which lands first, and left S-0309 as the reader: seven files, src/flowgraph/across/knowledge_list.py (the filter; 243 lines today, 248 in the sample), knowledge_day.py, knowledge_document.py and knowledge_unreached.py beside it, src/flowgraph/parser/views.py, src/flowgraph/parser/knowledge.py and src/flowgraph/mcp/reads.py, breaking no existing test; the sample of writer and reader together failed 14, of which 13 pin the JSON keys of a line and belong to S-0312, and one is the ceiling of the listed tools (19870 against 19706: 79 for the tool note, 85 for the tool knowledge). Chosen by the coordinator from the draft: a line with no side is in neither list (never guessed, Q-0022#2); another word than project or process is refused by the choices of the option; with no line kept the text reads \"no project knowledge lines in the record\". Five Tasks drafted, filed after S-0312 lands and measured again then: the criterion test tests/functional/test_knowledge_side.py as a guard, the ceiling of tests/mcp/tools/test_listed_size.py raised by 85 as its own guard, the option --side of fgraph knowledge and of the tool knowledge, docs/reference.md, docs/domain-model.md. Still open: no read lists the unplaced lines, though Q-0022#2 says they are listed as unplaced; and --side given with --unreached is ignored in the sample, as a mark is. Not tried: make check as a whole, the reader as a commit of its own, a doc edit."
+noted = 2026-12-15 05:10:39+00:00
+mark = "open"
+about = [
+    "knowledge-line",
+    "side",
+]

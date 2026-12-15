@@ -1,0 +1,24 @@
+id = "S-0323"
+state = "backlog"
+title = "Extend the kinds of work item the tools of fgraph mcp add and close from four to five, the fifth the Risk"
+description = "Worked after the Stories of the close and the landing of a Risk. Two open findings of F-0055 are settled at its draft: the tools array has no room left, and how the answer accepted is kept to the developer."
+parent = "F-0055"
+realizes = 7
+about = [
+    "risk",
+    "mcp-server",
+]
+complexity = "medium"
+created = 2026-12-15 12:57:10+00:00
+depends_on = [
+    "S-0317",
+]
+
+[criterion]
+given = "a session with the tools of fgraph mcp on a record"
+when = "add_risk is called with a title, a trigger and an impact, then the tools that complete and land it with its answer and its decision"
+invariants = [
+    "each answers what its command prints",
+    "a call the command refuses is answered as an error with the text of the refusal",
+    "the tools array stays within the ceiling tests/mcp/tools/test_listed_size.py holds",
+]

@@ -17,6 +17,15 @@ expected = "It exits 2 and prints: fgraph: error: R-0001 is removed already, as 
 steps = "With the identity of git given by the environment, in an empty throwaway directory: git init -q -b main . ; git commit -q --allow-empty -m init ; fgraph init ; fgraph add risk \"The cache goes stale\" --trigger \"a stale read\" --impact \"wrong output\" ; fgraph remove R-0001 --reason \"not needed\" ; fgraph complete R-0001 --answer accepted --decision d ; fgraph complete R-0001 --answer mitigated --decision d"
 seen_on = "9d969583b"
 
+[[tasks]]
+id = "T-1906"
+state = "backlog"
+title = "Read the state of a Risk before its answer"
+description = "The checks of the answers of a Risk pass over one that is removed or blocked, so the move that completes it refuses it in its own words: removed already, or blocked, unblock it first. A completed Risk passes over them today. No line printed for an open Risk changes. Changes src/flowgraph/item/risk_complete.py and tests/functional/test_complete_risk_state.py (new: fgraph complete of a removed Risk with mitigated, occurred and accepted; of a blocked Risk with mitigated and occurred; of a completed Risk; fgraph land of a removed Risk with accepted; and fgraph land of a started Risk that is blocked, its Tasks completed, with mitigated and with accepted, refused as blocked with main and the branch where they were). No doc quotes a line it changes. The only Task: its commit runs the gate make check.\nRead only: tests/functional/command.py, tests/functional/risk_setup.py, tests/functional/test_complete_risk.py, tests/functional/test_risk_land.py, src/flowgraph/command/land_checks.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_complete_risk_state.py"
+expected_output = "src/flowgraph/item/risk_complete.py refuses a removed or blocked Risk by its state, whatever the answer, as tests/functional/test_complete_risk_state.py, a new file, pins."
+created = 2026-12-15 21:02:07+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Task of B-0202 is the draft of haiku-b0202 of 2026-12-15 on main at 7b7e3ede9 (make check exit 0, 10406 passed), agreed by the coordinator. The steps ran and printed the observed. One cause, the answer of a Risk read before its state, gives two more wrong lines that the same cure mends: complete --answer occurred of a blocked Risk asks for a Bug, and land --answer accepted of a removed one asks for mitigated. Added to the draft: the landing of a blocked Risk, which it predicted and did not run. Noted by the coordinator on 2026-12-15."

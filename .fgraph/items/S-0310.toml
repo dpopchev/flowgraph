@@ -30,3 +30,12 @@ check = "uv run pytest -q tests/functional/test_graph_side.py"
 guard = true
 expected_output = "tests/functional/test_graph_side.py, run in process, one assert per test, on a record with a term of the project, a term put on the side of the process, and a Story holding a line of the project and a line of the process about the first term and a line with no side about the second. Four tests marked pytest.mark.xfail(strict=True), each failing today: each term node of fgraph graph --format json holds its side; each line node of a side holds it; the node of a line placed on no side holds \"side\": null; the edge from the line of the process to the term of the project is one whose two ends differ in side. One test unmarked, holding today: every node keeps the four keys it has today."
 created = 2026-12-15 06:13:49+00:00
+
+[[tasks]]
+id = "T-1813"
+state = "backlog"
+title = "Add the side to the term nodes and the line nodes of fgraph graph"
+description = "Changes src/flowgraph/graph/view.py (a term node takes its side as fgraph terms gives it, a line of the knowledge array takes its side; 206 lines today, 210 in the sample), src/flowgraph/graph/rules.py (a line node takes its side, null for none; 47 lines today), tests/graph/test_rule_parts.py (its pinned line node gains the key side as null) and tests/functional/test_graph_side.py (all four xfail marks removed in this same commit). The side of a line is the one its entry already holds since S-0312; the side of a term is read as S-0308#2 rules. Governed by Q-0022#2 and S-0308#2. Left out: a graph of one side printed alone, and a node for a Spike decision kept with no ref. Lines at most 100 characters.\nOut of bounds: src/flowgraph/across/knowledge_list.py, src/flowgraph/term/process.py, every file under src/flowgraph/mcp, tests/mcp/tools/test_listed_size.py, the docs, every other test file."
+check = "uv run pytest -q --runxfail tests/functional/test_graph_side.py"
+expected_output = "fgraph graph --format json gives each term node its side, project or process, and each line node its side, project or process, or null for a line placed on no side; each entry of its knowledge array holds the side too; every other node keeps its four keys. tests/functional/test_graph_side.py holds no xfail mark and passes, and tests/graph/test_rule_parts.py expects the key side on a line node."
+created = 2026-12-15 06:13:59+00:00

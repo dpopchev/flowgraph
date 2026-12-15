@@ -5091,10 +5091,12 @@ A work item removed with `--reason` and `--about` or `--governs`, the reason
 is kept as a decision line of its own, with a ref (`S-0002#1`), no mark, the
 terms of `--about` and the files of `--governs`; `fgraph knowledge --about TERM`
 lists it and `fgraph show S-0002#1` prints it. It is added after the lines the
-item holds. A Feature, a Task and a term are refused the options, as is a remove
-with no `--reason`, exiting 2 with nothing written. A work item removed before,
-or with neither option, holds no line: its reason is read with `fgraph show`
-alone.
+item holds. `fgraph show S-0002` prints that reason once, as its line under
+Knowledge with the ref, and not again under `reason`; a removal with no line
+prints its reason under `reason`. A Feature, a Task and a term are refused the
+options, as is a remove with no `--reason`, exiting 2 with nothing written. A
+work item removed before, or with neither option, holds no line: its reason is
+read with `fgraph show` alone.
 
 ```sh
 fgraph remove S-0002 --reason "run by hand, nothing to fix" --about gate --governs src/gate.py

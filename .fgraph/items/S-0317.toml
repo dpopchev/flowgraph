@@ -137,3 +137,12 @@ about = [
     "risk",
     "work-item",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The gate of a last Task's commit failed while /tmp had run out of inodes, with a crashed pytest worker and no line that says why; the same tree passed make check with its temporary files elsewhere (10258 passed). Seen once by lane opus-s0317 on 2026-12-15: 518 of 1048576 inodes were free after it, one suite leaves about 52000, and 313000 were the throwaway installs of the runs of B-0199, deleted since by the coordinator. The gate runs in the environment of the server, so a lane cannot move its temporary folder. That the inodes were the cause is inferred from the two runs that passed after. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 14:30:46+00:00
+side = "project"
+about = [
+    "gate",
+]

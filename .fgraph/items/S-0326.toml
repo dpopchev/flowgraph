@@ -20,6 +20,11 @@ depends_on = [
     "S-0317",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0326 on 2026-12-15 with the code of main at a47b897d8, which holds the landing 8cee3817e, a throwaway repository per invariant, 1 run each; every refusal exited 2 and left the files of .fgraph with the same checksum. (1) amend rewrote the title, the trigger, the impact, the response, the description, the complexity, the parent and the term, as show prints them; a blank response cleared it; a blank trigger or impact, --given, --hypothesis, --steps and --realizes were refused, each naming its part. (2) amend and add risk --depends-on took a Story, an Upkeep, a Bug and a Spike, shown as \"depends on S-0001 (backlog)\"; a Risk, a Feature and S-0999 were refused. (3) A finding, a decision and a deviation were kept and printed as R-0001#1 to #3. (4) remove printed \"removed R-0001\" and show the bucket removed and the reason; a second remove and two amends were refused, \"R-0001 is removed already\". (5) The remove of a Feature removed its three open Risks for the same reason; one removed before kept its own reason, and a Risk of no Feature stayed open."
+on = 2026-12-15 16:22:36+00:00
+
 [criterion]
 given = "a record with an open Risk and a Story in Backlog"
 when = "fgraph amend, fgraph note and fgraph remove are run on the Risk, then fgraph show of it"

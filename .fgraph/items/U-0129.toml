@@ -1,5 +1,5 @@
 id = "U-0129"
-state = "backlog"
+state = "started"
 title = "Keep the description of the tool amend of fgraph mcp true for a Spike, whose description a blank does not clear"
 description = "Filed from the open line S-0306#1 on the word of the developer of 2026-12-15 (all), after the review of the open lines by sonnet-openfindings: the description of the tool amend in src/flowgraph/mcp/planning.py still says \"a blank clears it\", untrue for a Spike since S-0306. The listed tools stand near their ceiling (tests/mcp/tools/test_listed_size.py, 19870 as the review read it): a raise of the ceiling, if the new words need one, is a Task of its own and is said to the developer. The other points of S-0306#1 are kept as built. Its Tasks are drafted before its start."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-15 09:54:14+00:00
+started = 2026-12-15 10:33:40+00:00
+agent = "haiku-u0129"
 filed_during = "S-0306"
 amends = "S-0306"
 

@@ -55,13 +55,15 @@ commit = "eb40a253c717eb7c30d673fb2137c11b92c6780f"
 
 [[tasks]]
 id = "T-1927"
-state = "started"
+state = "completed"
 title = "Read the knowledge lines of a Risk in knowledge, show and place"
 description = "Changes src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_supersede.py, src/flowgraph/graph/read.py, src/flowgraph/command/place.py, src/flowgraph/parser/unread.py, tests/functional/test_risk_read.py (its marks) and tests/functional/test_risk_work.py (the two tests that pin the warning and the refusal).\nRead only: src/flowgraph/across/knowledge_place.py.\nOut of bounds: every other file."
 check = "! grep -qF 'xfail(strict=True, reason=\"lines\")' tests/functional/test_risk_read.py && uv run pytest -q tests/functional/test_risk_read.py tests/functional/test_risk_work.py tests/functional/test_risk_unread.py"
 expected_output = "src/flowgraph/across/knowledge_list.py collects the lines of every Risk, src/flowgraph/command/place.py places one, and src/flowgraph/parser/unread.py says nothing of them."
 created = 2026-12-15 23:47:37+00:00
 started = 2026-12-15 23:51:01+00:00
+completed = 2026-12-15 23:53:08+00:00
+commit = "7fb231122af8e5213e735e29bf2122bbc6953058"
 
 [[tasks]]
 id = "T-1928"

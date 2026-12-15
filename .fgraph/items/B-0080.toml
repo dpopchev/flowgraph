@@ -53,6 +53,15 @@ text = "First-draft Tasks B-0080, B-0080, drafted on 2026-12-04 by read-only sub
 noted = 2026-12-04 17:40:56+00:00
 mark = "open"
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0080#1 is answered by B-0080 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:48:53+00:00
+side = "process"
+supersedes = [
+    "B-0080#1",
+]
+
 [[progress]]
 text = "red: exit 1 -- under --runxfail the test fails on NoTaskError ('CH-0001 has no Task to start with', src/flowgraph/task/list.py:53), not WorkItemFileError"
 noted = 2026-12-05 06:04:14+00:00

@@ -112,3 +112,15 @@ noted = 2026-12-10 05:12:58+00:00
 kind = "finding"
 text = "Met on 2026-12-10: T-1383, added while T-1379 was started, could not start (\"T-1383 cannot start: T-1379 is started -- complete or block it first\"), and fgraph block refuses a Task in the Backlog. The way through: the coordinator blocks the started Task, waiting on the new one (T-1379 waiting on T-1383); the lane then starts and completes the new Task and unblocks the first."
 noted = 2026-12-10 05:13:59+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0230#2 is answered by S-0230 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on its text alone: the extras it lists (a warning at start or goal for an item about no term, the terms of a text not tagged) were not asked for since, and S-0215 warns at the add. Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:45:59+00:00
+side = "process"
+about = [
+    "term",
+]
+supersedes = [
+    "S-0230#2",
+]

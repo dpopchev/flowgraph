@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "B-0194"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0198 on 2026-12-15 on the fgraph installed from main at 513baec6b, a new repository per case, 4 runs. (1) The steps of the Bug: config.toml written over by hand, then fgraph config unset status.backlog: exit 0, \"unset status.backlog = 1\", git status --short empty, git diff HEAD empty, the log the same two commits before and after. (2) fgraph config set status.backlog 5 over a hand edit of the committed 5: exit 0, \"set status.backlog = 5\", status empty, no commit made. (3) fgraph amend order --means over a hand-edited term file: exit 0, \"amended order\", status empty, no commit made. (4) Control: fgraph config set status.backlog 7 over a clean file: exit 0 and one commit made. Not run: the other writers of the record, and a write of several files of which one equals main through a command (a unit test holds it)."
+on = 2026-12-15 12:45:02+00:00
+
 [criterion]
 observed = "fgraph config unset status.backlog, over a config.toml written by hand as a [status] table with backlog = 10 alone and not committed, exits 2 and prints \"fgraph: error: git commit --quiet --only --message fgraph: unset status.backlog in the record -- .fgraph/config.toml failed: \" with nothing after the colon; the file is left as it was written by hand, uncommitted, and no commit is made. A second run gives the same."
 expected = "The same unset exits 0, prints \"unset status.backlog = 1\" and leaves the config.toml as the store writes it without that key; where that is the file already committed, no commit is made and git status --short prints nothing."

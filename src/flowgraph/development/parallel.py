@@ -13,7 +13,7 @@ from typing import assert_never
 from flowgraph.item.commands import BACKLOG, ItemIdError, parse_item_id
 from flowgraph.parent import FeatureId, feature_id_text
 from flowgraph.record import DEVELOPMENT_PARALLEL, Config, Parallel, Unlimited
-from flowgraph.store.store import KINDS, FindKindRows
+from flowgraph.store.store import HELD_KINDS, FindKindRows
 from flowgraph.task import TaskId
 from flowgraph.work_item import IN_PROGRESS, WorkItemId, WorkItemRow, work_item_id_text
 
@@ -61,7 +61,7 @@ def check_parallel(item: str, find_work_item_rows: FindKindRows, config: Config)
     if most is None:
         return
     try:
-        item_id = parse_item_id(item)
+        item_id = parse_item_id(item, HELD_KINDS)
     except ItemIdError:
         return
     match item_id:
@@ -69,7 +69,7 @@ def check_parallel(item: str, find_work_item_rows: FindKindRows, config: Config)
             return
         case WorkItemId():
             named = work_item_id_text(item_id)
-            rows = [row for kind in KINDS for row in find_work_item_rows(kind)]
+            rows = [row for kind in HELD_KINDS for row in find_work_item_rows(kind)]
             if any(row.id == named and row.state == BACKLOG for row in rows):
                 _check_room(named, rows, most)
         case _ as unreachable:
@@ -87,5 +87,5 @@ def check_feature_parallel(
     """
     most = _most(config)
     if most is not None:
-        rows = [row for kind in KINDS for row in find_work_item_rows(kind)]
+        rows = [row for kind in HELD_KINDS for row in find_work_item_rows(kind)]
         _check_room(feature_id_text(feature), rows, most)

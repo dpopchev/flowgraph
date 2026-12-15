@@ -22,7 +22,7 @@ from flowgraph.work_item import WorkItemRow, parse_work_item_id
 READERS = ("about", "brief")
 
 # The commands that would change the Risk they are given.
-CHANGERS = ("start", "block", "unblock", "land", "hand")
+CHANGERS = ("block", "unblock", "land", "hand")
 
 # The answer of a complete of a Risk that is not taken yet: it writes nothing and exits 2.
 NOT_TAKEN = "occurred"

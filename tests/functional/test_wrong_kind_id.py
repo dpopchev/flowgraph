@@ -35,7 +35,7 @@ def test_a_work_item_command_given_a_feature_id_exits_with_two_and_names_every_k
 @pytest.mark.parametrize(
     ("argv", "kinds"),
     [
-        (["start", "X-1"], "Story, Upkeep, Bug, Spike, Task or Feature"),
+        (["start", "X-1"], "Story, Upkeep, Bug, Spike, Risk, Task or Feature"),
         (["complete", "X-1"], "Story, Upkeep, Bug, Spike, Risk, Task or Feature"),
         (["amend", "X-1", "--title", "a title"], "Story, Upkeep, Bug, Spike, Risk or Feature"),
         (

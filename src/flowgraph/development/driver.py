@@ -11,6 +11,7 @@ from typing import assert_never
 from flowgraph.item.commands import ItemIdError, parse_item_id
 from flowgraph.record import Config
 from flowgraph.record.layers import Driver
+from flowgraph.store.store import HELD_KINDS
 from flowgraph.task import TaskId
 from flowgraph.work_item import (
     LoadWorkItem,
@@ -45,7 +46,7 @@ def check_complexity(item: str, load_work_item: LoadWorkItem, config: Config) ->
     if not asks_complexity(config):
         return
     try:
-        item_id = parse_item_id(item)
+        item_id = parse_item_id(item, HELD_KINDS)
     except ItemIdError:
         return
     match item_id:

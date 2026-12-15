@@ -9,7 +9,7 @@ B-0087), or is a name with an extension.
 """
 
 from flowgraph.item.commands import BACKLOG, ItemIdError, parse_item_id
-from flowgraph.store.store import KINDS, Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.task import TaskId
 from flowgraph.work_item import WorkItemId, work_item_id_text
 from flowgraph.work_item.overlap import shared_files
@@ -34,7 +34,7 @@ def check_feature_files_free(
     feature: str, first: str, store: Store, shared: tuple[str, ...]
 ) -> None:
     """Raise FilesHeldError for the first file the first work item of the Feature shares."""
-    rows = [row for kind in KINDS for row in store.find_work_item_rows(kind)]
+    rows = [row for kind in HELD_KINDS for row in store.find_work_item_rows(kind)]
     wanted = next((row for row in rows if row.id == first), None)
     if wanted is None:
         return
@@ -51,13 +51,13 @@ def check_files_free(item: str, store: Store, shared: tuple[str, ...]) -> None:
     that is not in Backlog are left to the start.
     """
     try:
-        item_id = parse_item_id(item)
+        item_id = parse_item_id(item, HELD_KINDS)
     except ItemIdError:
         return
     if isinstance(item_id, TaskId) or not isinstance(item_id, WorkItemId):
         return
     named = work_item_id_text(item_id)
-    rows = [row for kind in KINDS for row in store.find_work_item_rows(kind)]
+    rows = [row for kind in HELD_KINDS for row in store.find_work_item_rows(kind)]
     wanted = next((row for row in rows if row.id == named and row.state == BACKLOG), None)
     if wanted is None:
         return

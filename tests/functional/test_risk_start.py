@@ -1,8 +1,6 @@
 """The criterion of S-0320, its start: a Risk takes Tasks, is started by its id and listed.
 
 Run end to end through `run` on the fake of the port of git (see tests/functional/risk_setup.py).
-Each test that fails on main is marked pytest.mark.xfail(strict=True) by the step of S-0320 that
-makes it pass, and that step takes the mark off.
 """
 
 from pathlib import Path
@@ -24,8 +22,6 @@ from tests.functional.risk_setup import (
 )
 
 pytestmark = pytest.mark.functional
-
-STARTS = pytest.mark.xfail(strict=True, reason="S-0320: start takes a Risk and status lists it")
 
 
 @pytest.fixture
@@ -56,7 +52,6 @@ def test_add_task_takes_a_risk_and_show_lists_it(planned: Path, repo: FakeGit) -
     )
 
 
-@STARTS
 def test_the_start_of_a_risk_makes_its_branch_and_its_worktree(
     planned: Path, repo: FakeGit
 ) -> None:
@@ -70,7 +65,6 @@ def test_the_start_of_a_risk_makes_its_branch_and_its_worktree(
     assert (BRANCH in repo.heads, worktree.is_dir()) == (True, True)
 
 
-@STARTS
 def test_a_risk_with_no_task_is_refused_at_the_start(planned: Path, repo: FakeGit) -> None:
     fgraph([*RISK[:2], "No Task", *RISK[3:], "--complexity", "low"], planned, repo)
     before = repo.heads["main"]
@@ -82,7 +76,6 @@ def test_a_risk_with_no_task_is_refused_at_the_start(planned: Path, repo: FakeGi
     )
 
 
-@STARTS
 def test_status_lists_a_started_risk_in_progress_and_counts_it(
     started: Path, repo: FakeGit
 ) -> None:
@@ -93,7 +86,6 @@ def test_status_lists_a_started_risk_in_progress_and_counts_it(
     )
 
 
-@STARTS
 def test_a_started_risk_counts_against_limits_started(planned: Path, repo: FakeGit) -> None:
     runs(
         planned,
@@ -133,7 +125,6 @@ def test_a_landing_of_another_item_never_starts_a_risk(planned: Path, repo: Fake
     assert (landed.status, "R-0001" in landed.out, BRANCH in repo.heads) == (0, False, False)
 
 
-@STARTS
 def test_a_risk_under_a_feature_that_completed_is_started(planned: Path, repo: FakeGit) -> None:
     under = ["--parent", "F-0001", "--complexity", "low"]
     feature = ["add", "feature", "A feature", "--criterion", "it holds"]

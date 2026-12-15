@@ -14,7 +14,7 @@ from flowgraph.parent import FeatureId, feature_id_text
 from flowgraph.record import Config, Parallel
 from flowgraph.record.layers import Limit, Unlimited
 from flowgraph.record.limits import LIMITS_AGENT, LIMITS_STARTED
-from flowgraph.store.store import KINDS, FindKindRows
+from flowgraph.store.store import HELD_KINDS, FindKindRows
 from flowgraph.task import TaskId
 from flowgraph.work_item import IN_PROGRESS, STARTED, WorkItemId, WorkItemRow, work_item_id_text
 
@@ -36,7 +36,7 @@ def _most(limit: Limit) -> int | None:
 
 def _all_rows(find_work_item_rows: FindKindRows) -> list[WorkItemRow]:
     """The rows of every kind, by kind and then by number."""
-    return [row for kind in KINDS for row in find_work_item_rows(kind)]
+    return [row for kind in HELD_KINDS for row in find_work_item_rows(kind)]
 
 
 def _check_started_room(named: str, rows: Iterable[WorkItemRow], most: int) -> None:
@@ -63,7 +63,7 @@ def check_started_limit(item: str, find_work_item_rows: FindKindRows, config: Co
     if most is None:
         return
     try:
-        item_id = parse_item_id(item)
+        item_id = parse_item_id(item, HELD_KINDS)
     except ItemIdError:
         return
     match item_id:

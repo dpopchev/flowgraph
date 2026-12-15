@@ -22,8 +22,9 @@ from flowgraph.relation.model import (
     superseding,
 )
 from flowgraph.status import APART, BUCKETS, COMPLETED, rows_by_id
+from flowgraph.status.rows import held_rows_by_id
 from flowgraph.status.waits import waits_for
-from flowgraph.store.store import Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.task import TaskId
 from flowgraph.work_item import (
     DependsRow,
@@ -173,7 +174,7 @@ def _waited_for(item: WorkItemId, store: Store) -> str:
     A work item that is not in Backlog waits for nothing: its start is refused for that.
     """
     named = work_item_id_text(item)
-    rows = {row.id: row for row in rows_by_id(store).values()}
+    rows = {row.id: row for row in held_rows_by_id(store).values()}
     if named not in rows:
         return ""
     waited = waits_for(rows[named], rows)
@@ -188,7 +189,7 @@ def check_start_waits(item: str, store: Store) -> None:
     are not read.
     """
     try:
-        item_id = parse_item_id(item)
+        item_id = parse_item_id(item, HELD_KINDS)
     except ItemIdError:
         return
     if isinstance(item_id, TaskId):

@@ -10,7 +10,7 @@ from pathlib import Path
 from flowgraph.development.commit import OpenGit, Said, WorkTree
 from flowgraph.development.named_files import files_not_named
 from flowgraph.development.scope import scope_of
-from flowgraph.store.store import KINDS, Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.task import TaskRow
 from flowgraph.work_item import STARTED, work_item_id_text
 
@@ -76,7 +76,7 @@ def path_scope(
         return Said("")
     relative = resolved.relative_to(tree.path.resolve()).as_posix()
     owner = scope_of(tree.current_branch())
-    rows = [row for kind in KINDS for row in store.find_work_item_rows(kind)]
+    rows = [row for kind in HELD_KINDS for row in store.find_work_item_rows(kind)]
     if owner is None:
         if branches:
             return _out(path, IN_NO_OWNED_TREE)

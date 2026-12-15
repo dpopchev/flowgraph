@@ -52,7 +52,6 @@ def refusal(argv: Sequence[str], cwd: Path) -> tuple[int, str, str, bool]:
         ((*STORY, "--filed-during", "r1"), "add story --filed-during"),
         ((*RISK, "--filed-during", "R-0001"), "add risk --filed-during"),
         (("note", "R-0001", "--progress", "a step"), "note --progress"),
-        (("start", "r-1"), "start"),
     ],
     ids=[
         "amend-depends-on",
@@ -63,7 +62,6 @@ def refusal(argv: Sequence[str], cwd: Path) -> tuple[int, str, str, bool]:
         "filed-during-spelled-r1",
         "risk-filed-during-a-risk",
         "progress",
-        "start-spelled-r-1",
     ],
 )
 def test_a_command_that_would_change_a_risk_or_name_it_is_refused(

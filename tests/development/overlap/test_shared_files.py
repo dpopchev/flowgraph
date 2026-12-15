@@ -132,4 +132,4 @@ def test_every_kind_is_read() -> None:
         return []
 
     check_files_free("S-0002", replace(holding([]), find_work_item_rows=rows), SHARED)
-    assert len(asked) == 4
+    assert len(asked) == 5

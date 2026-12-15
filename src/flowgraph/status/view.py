@@ -77,6 +77,11 @@ def _completed_risks(store: Store, risks: bool) -> list[WorkItemRow]:
     return [row for row in risk_rows(store) if row.state == COMPLETED] if risks else []
 
 
+def _started_risks(store: Store, risks: bool) -> list[WorkItemRow]:
+    """The started and blocked Risks, listed by InProgress as any other row; none unless risks."""
+    return [row for row in risk_rows(store) if row.state in IN_PROGRESS] if risks else []
+
+
 def status_rows(
     store: Store, limit: StartLimit = NEXT_ONLY, risks: bool = False
 ) -> list[WorkItemRow | FeatureRow]:
@@ -103,7 +108,9 @@ def status_rows(
     alone = {item_id: row for item_id, row in rows.items() if row.parent not in held}
     backlog = _backlog_lines(alone, features)
     in_queue = queued(store.load_queue(), backlog)
-    started = [row for row in alone.values() if row.state in IN_PROGRESS]
+    started = [
+        row for row in [*alone.values(), *_started_risks(store, risks)] if row.state in IN_PROGRESS
+    ]
     completed = [
         row for row in [*alone.values(), *_completed_risks(store, risks)] if row.state == COMPLETED
     ]
@@ -113,8 +120,9 @@ def status_rows(
         for row in [*rows.values(), *(risk_rows(store) if risks else [])]
         if row.state not in (BACKLOG, *IN_PROGRESS, COMPLETED) and row.parent not in with_them
     ]
-    taken = sum(row.state in IN_PROGRESS for row in rows.values())
-    started_count = sum(row.state == STARTED for row in rows.values())
+    counted = [*rows.values(), *_started_risks(store, risks)]
+    taken = sum(row.state in IN_PROGRESS for row in counted)
+    started_count = sum(row.state == STARTED for row in counted)
     listed = [
         *(backlog[placed] for placed in in_queue),
         *with_features(started, features, IN_PROGRESS_BUCKET, last_first=True),

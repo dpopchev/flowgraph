@@ -104,3 +104,14 @@ mark = "open"
 kind = "decision"
 text = "On 2026-12-07 the developer decided (break) that U-0020 is broken down into four nested interim Upkeeps, one per family of its Tasks -- plain with the new module tests/functional/command.py first, then timed, git, the rest -- instead of being amended and started as one item, on the counts of U-0020#3 (276 files, families 107 / 39 / 101 / 29). Each is drafted by a read-only subagent with today's file lists and shown to the developer before it is filed; nothing of U-0020 is started and its Given, its checks and its Tasks T-0873 to T-0876 are unchanged until that tree is agreed."
 noted = 2026-12-07 06:39:26+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0020#1, U-0020#2 and U-0020#3 are answered by U-0020 as landed, completed and verified yes, with no part of its draft reports left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:46:12+00:00
+side = "process"
+supersedes = [
+    "U-0020#1",
+    "U-0020#2",
+    "U-0020#3",
+]

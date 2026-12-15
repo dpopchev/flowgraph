@@ -1,7 +1,7 @@
 id = "B-0197"
 state = "backlog"
 title = "Cut the versions below the last tag that fgraph release --version tags from every one to none"
-description = "Filed from the hand-back of lane haiku-s0316 of 2026-12-15; older than S-0316, whose draft read the same (S-0316#4). Whether a lower version is refused on purpose or left to the word of the developer is not decided: the developer decides it when the item is ordered. Its observed and steps are not run; the draft runs them and makes both exact before its start, and the Bug is put to the developer for removal if the version is refused already. Its Tasks are drafted before its start."
+description = "Filed from the hand-back of lane haiku-s0316 of 2026-12-15; older than S-0316, whose draft read the same (S-0316#4). Whether a lower version is refused on purpose or left to the word of the developer is not decided: the developer decides it when the item is ordered. Its observed and steps are not run; the draft runs them and makes both exact before its start, and the Bug is put to the developer for removal if the version is refused already. The passage on fgraph release in docs/domain-model.md, which this Bug adds its refusal to, also holds a misplaced sentence since S-0316 (T-1842): \"It is an UnverifiedError\" follows the sentence on a release of commits alone and no longer the refusal of an unverified work item it speaks of; the Task on that doc puts it back beside that refusal. Its Tasks are drafted before its start."
 about = [
     "release",
 ]

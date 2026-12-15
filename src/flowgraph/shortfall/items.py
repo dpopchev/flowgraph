@@ -7,15 +7,16 @@ from flowgraph.graph.view import Node
 from flowgraph.shortfall.model import Finding
 from flowgraph.status.buckets import BUCKETS, REMOVED_BUCKET
 
-# The kinds of node that are items: a Feature and the four work items, never a Task or a term.
-ITEM_KINDS = frozenset({"feature", "story", "upkeep", "bug", "spike"})
+# The kinds of node that are items: a Feature, the four work items and a Risk, never a Task or
+# a term.
+ITEM_KINDS = frozenset({"feature", "story", "upkeep", "bug", "spike", "risk"})
 
 # The buckets listed, in the order of the flow; a removed item is no longer worked or read.
 LISTED = tuple(name for name, _ in BUCKETS if name != REMOVED_BUCKET)
 
 
 def items_about_no_term(nodes: Iterable[Node], edges: Iterable[Edge]) -> list[Finding]:
-    """The Features and work items of a listed bucket with no `about` edge, by bucket then id."""
+    """The Features, work items and Risks of a listed bucket with no `about` edge, by bucket."""
     tagged = {start for kind, start, _ in edges if kind == "about"}
     found = [
         node

@@ -27,6 +27,7 @@ from flowgraph.graph.rules import rule_parts
 from flowgraph.parent import feature_id_text, parse_feature_id
 from flowgraph.status import rows_by_id
 from flowgraph.status.buckets import BUCKETS
+from flowgraph.status.rows import held_rows_by_id
 from flowgraph.store.store import Store
 from flowgraph.task import TaskRow
 from flowgraph.term.process import term_of
@@ -127,7 +128,7 @@ def _item_parts(
 
     It is given the rows of the record, read once, and reads none of its own.
     """
-    standing = record_standing(store)
+    standing = record_standing(store, held_rows_by_id)
     nodes: list[Node] = []
     edges: list[Edge] = []
     for item_id, row in rows.items():
@@ -182,8 +183,11 @@ def _edges_in_order(edges: Iterable[Edge]) -> list[dict[str, str]]:
 
 def nodes_and_edges(store: Store) -> tuple[list[Node], list[Edge]]:
     """Every node and every edge of the record, in no order: the plain data the views read."""
-    rows = rows_by_id(store)
-    parts = [_feature_parts(store, rows), _item_parts(store, rows), _term_parts(store)]
+    parts = [
+        _feature_parts(store, rows_by_id(store)),
+        _item_parts(store, held_rows_by_id(store)),
+        _term_parts(store),
+    ]
     return [node for part in parts for node in part[0]], [
         edge for part in parts for edge in part[1]
     ]
@@ -197,7 +201,7 @@ def graph_text(format_: str, store: Store) -> str:
     chosen_format(format_)
     nodes, edges = nodes_and_edges(store)
     entries = collected(store)
-    line_nodes, line_edges = rule_parts(entries, rows_by_id(store))
+    line_nodes, line_edges = rule_parts(entries, held_rows_by_id(store))
     nodes += line_nodes
     edges += line_edges
     lines = sorted(entries, key=lambda entry: (entry.item, entry.noted))

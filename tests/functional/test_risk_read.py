@@ -79,7 +79,6 @@ def edges_of(held: Path) -> set[tuple[str, str, str]]:
     return {(each["kind"], each["from"], each["to"]) for each in document["edges"]}
 
 
-@pytest.mark.xfail(strict=True, reason="graph")
 def test_the_graph_holds_a_risk_as_a_node_with_its_edges(held: Path) -> None:
     document = json.loads(answered(("graph",), held).out)
     risks = {node["id"]: (node["kind"], node["bucket"]) for node in document["nodes"]}
@@ -98,7 +97,6 @@ def test_the_graph_holds_a_risk_as_a_node_with_its_edges(held: Path) -> None:
     } <= edges_of(held)
 
 
-@pytest.mark.xfail(strict=True, reason="graph")
 def test_shortfall_reports_a_risk_about_no_term_and_none_for_no_task_or_complexity(
     held: Path,
 ) -> None:

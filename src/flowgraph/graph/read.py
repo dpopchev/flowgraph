@@ -5,8 +5,8 @@ can still name an id or a term that is not in the record, or close a cycle of wh
 or of one kind between terms, or close a cycle of the knowledge lines that supersede one another.
 This reads every edge of the record as plain data, those of
 `flowgraph.graph` and the terms its knowledge lines are about, and refuses the first that is
-broken, naming the file that holds it; the lines of a completed Risk are lines of the record for a
-supersedes, though a Risk is no node of the graph. A relation that names a work item the write
+broken, naming the file that holds it; a Risk is a node of the graph and its lines are lines of the
+record for a supersedes. A relation that names a work item the write
 would refuse is broken too: an amends of a work item that is not completed. It reads and writes
 nothing else.
 """
@@ -19,7 +19,6 @@ from flowgraph.feature.file import feature_file
 from flowgraph.graph.view import Edge, nodes_and_edges
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.parent import parse_feature_id
-from flowgraph.risk import RISK
 from flowgraph.status.buckets import COMPLETED_BUCKET
 from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term import term_file
@@ -129,9 +128,6 @@ def check_relations(record: Path, store: Store, elsewhere: Elsewhere) -> None:
     nodes, edges = nodes_and_edges(store)
     kinds = {str(node["id"]): str(node["kind"]) for node in nodes}
     buckets = {str(node["id"]): node["bucket"] for node in nodes}
-    for risk in store.find_work_item_rows(RISK):
-        kinds[risk.id] = "risk"
-        buckets[risk.id] = None
     every = collected(store, risks=True)
     entries = [entry for entry in every if entry.item in kinds]
     lines = [("about", entry.item, term) for entry in entries for term in entry.about]

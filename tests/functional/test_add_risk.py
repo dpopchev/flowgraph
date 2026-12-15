@@ -125,15 +125,6 @@ def test_a_relation_is_refused_as_that_of_a_story(
     )
 
 
-@pytest.mark.parametrize("command", ["graph", "shortfall"])
-def test_a_listing_prints_what_it_printed_before_the_risk_then_warns(
-    command: str, tmp_path: Path
-) -> None:
-    before = runs(tmp_path, TERM, FEATURE, STORY, (command,))
-    listed = runs(tmp_path, (*RISK, *UNDER), (command,))
-    assert listed == Outcome(0, before.out, before.err + LEFT_OUT.format(command))
-
-
 def test_the_json_of_a_listing_stays_a_document(held: Path) -> None:
     listed = fgraph(("status", "--format", "json"), held)
     backlog = json.loads(listed.out)["buckets"][0]

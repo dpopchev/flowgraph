@@ -1706,7 +1706,11 @@ fgraph show S-0001
 
 An id that is no work item of the record and a removed work item are refused
 with exit 2, and nothing is written. `fgraph amend` does not take it: when a
-work item was found does not change.
+work item was found does not change. A Risk in Backlog or completed is a work item here too
+(S-0321): `--filed-during R-0001` of `fgraph add story`, `bug`, `upkeep`, `spike` or `risk`
+is taken, `fgraph show` of the new item prints `filed during R-0001`, and `fgraph show R-0001`
+lists the item under `filed here`; a Risk removed, or an id the record lacks, is refused as
+any work item is. The Risk it names is the one `fgraph complete R-0001 --answer occurred` reads.
 
 A work item can name the completed one whose landed behavior it changes:
 `--amends ID` of `fgraph add`, of every kind of work item, once. The other work
@@ -4150,8 +4154,8 @@ The rest of fgraph does not read a Risk yet (S-0317), and each command says so o
   term it is about. `show` and `about` of that term list it.
 - A command that only reads, given the Risk, `about` or `brief`, prints `[WARN] not implemented
   yet: fgraph brief of a Risk: nothing is done with R-0001` alone, exit 0.
-- A command that would write an item that names the Risk, `--depends-on`, `--filed-during`,
-  `--amends` or `--superseded-by`, writes nothing and exits 2:
+- A command that would write an item that names the Risk, `--depends-on`, `--amends` or
+  `--superseded-by`, writes nothing and exits 2; `--filed-during` takes it (S-0321):
   `fgraph: error: fgraph add story --depends-on does not take a Risk yet: nothing is done with
   R-0001`.
 - `goal`, `reorder` and `commit` take no Risk: they refuse its id with exit 2, as any text that is
@@ -4183,7 +4187,8 @@ and asks no answer of it, and `fgraph show` prints its Done block with `verified
 
 A Risk with no Task is closed by `fgraph complete R-0001 --decision TEXT --answer WORD` (S-0319),
 the flags a Spike takes, with the answer `resolved` (its cause is gone), `mitigated` (what handles
-it is on `main`) or `accepted` (it is kept as it is, the reason in the decision):
+it is on `main`), `accepted` (it is kept as it is, the reason in the decision) or `occurred` (it
+happened, and a Bug or a Story filed during it is the work that follows):
 
 ```sh
 fgraph complete R-0001 --decision "the host retries the push" --answer accepted
@@ -4209,8 +4214,16 @@ several is enough, and a removed one is none: with none completed it exits 2 and
 open, `R-0001 is completed as mitigated once an item it depends on is completed: S-0001 is
 backlog`, or `it depends on none, amend it with --depends-on ID`. No answer, no decision or another
 word exits 2 naming the four answers, `resolved, mitigated, accepted or occurred`. `occurred` is
-not taken yet (S-0321): it prints `[WARN] not implemented yet: fgraph complete of a Risk with the
-answer occurred: nothing is done with R-0001` on stderr, writes nothing and exits 2. `fgraph status
+taken once a Bug or a Story is filed during the Risk, `fgraph add bug ... --filed-during R-0001`
+(S-0321): the Risk is listed as completed with the answer `occurred` and that item stays in
+Backlog. A Spike, an Upkeep or a Risk filed during it is none, and a Bug or a Story removed
+counts for nothing, as a removed item does for `mitigated`; with none left it exits 2, writes
+nothing and the Risk stays open, `R-0001 is completed as occurred once a Bug or a Story is filed
+during it: none is, file it with --filed-during R-0001`. Its decision is a plain line, as that of
+`resolved`: no mark, and `fgraph knowledge --mark standing` does not list it. A Risk that holds
+Tasks is refused the answer as it is refused any other, exit 2 and nothing written:
+`R-0001 holds Tasks: only a Risk with no Task is completed from Backlog` in Backlog,
+`R-0001 has Tasks to complete first: T-0001` started. `fgraph status
 --format json` lists the Risk in the bucket `completed` with its `answer`, `kind` `risk` and
 `commit` and `flow` null; the board lists it as `R-0001  accepted  title`. `fgraph show R-0001`
 prints `answer` beside its trigger and impact and no Done block, its JSON holding `done` null: a

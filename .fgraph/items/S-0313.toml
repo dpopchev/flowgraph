@@ -21,6 +21,11 @@ depends_on = [
 ]
 filed_during = "Q-0022"
 
+[verified]
+answer = "yes"
+text = "Run on main at 1f90a627d by runner sonnet-s0313 on 2026-12-15, in a throwaway repository whose Story holds S-0001#1, a standing decision with no side, and S-0001#2, one run of each. fgraph place S-0001#1 --side process: exit 0, \"placed S-0001#1 on process\". (1) fgraph knowledge --side process prints \"2026-12-15 UTC  decision  S-0001#1  a rule kept  (standing)  (side process)\"; fgraph knowledge --side project prints \"no project knowledge lines in the record\". (2) fgraph show S-0001#1 --format json before and after differs in \"side\" alone, null to \"process\", the text, ref, kind, mark and every other key the same; the commit \"fgraph: place S-0001#1 in the record\" changes the item file by one inserted line, side = \"process\". (3) fgraph place S-0001#1 --side project: exit 2, \"fgraph: error: S-0001#1 holds the side process already: a side is set once\", the log and git status unchanged. (4) fgraph place S-0001#9 --side process: exit 2, \"fgraph: error: S-0001#9 is no knowledge line of the record: fgraph knowledge lists each line with its ref\", the log unchanged."
+on = 2026-12-15 07:20:23+00:00
+
 [criterion]
 given = "a record holding a live knowledge line that holds no side"
 when = "the developer runs fgraph place REF --side process, REF the ref of that line, as S-0001#2"

@@ -149,3 +149,15 @@ about = [
 supersedes = [
     "F-0055#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The answer accepted is kept to the developer by the tool complete, which refuses it of a Risk and names the command the developer types (S-0323, T-1915); the command line stays open to whoever has a shell, since fgraph cannot tell who runs a command. Settles F-0055#4 by the request of the Feature, that this answer is never an agent's; the developer was told on 2026-12-15 and may turn it back. Noted by the coordinator on 2026-12-16."
+noted = 2026-12-15 22:14:53+00:00
+about = [
+    "risk",
+    "answer",
+]
+supersedes = [
+    "F-0055#4",
+]

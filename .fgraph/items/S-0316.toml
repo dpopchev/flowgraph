@@ -35,12 +35,13 @@ commit = "0a12a39cd7fba28b2c970ff4de8cb992561df5f8"
 
 [[tasks]]
 id = "T-1839"
-state = "backlog"
+state = "started"
 title = "Tag a release of commits alone under --patch and --version"
 description = "Changes src/flowgraph/development/steps.py (ReleaseSteps takes commits_since, a callable with a default), src/flowgraph/development/tag_git.py (answers it from git rev-list --count refs/tags/TAG..HEAD), src/flowgraph/development/work_tree.py (wires it), src/flowgraph/development/release.py (release_trunk raises the refusal today before any flag is read; it skips it only for --patch or --version with a last tag and a commit since it), tests/development/release/test_release.py (the unit tests, written first and seen failing) and tests/functional/fake_git.py (answers the new git call). The sample of drafter haiku-s0316 made this change and broke no existing test (S-0316#4). A further failing test is a block naming it, never an edit; the two criterion tests marked xfail strict in the functional release test pass after this Task and are turned on by the last one, so their strict failure is expected here.\nOut of bounds: every other file under src, the help text of fgraph release, every doc."
 check = "uv run pytest -q tests/development/release/test_release.py -k NothingCompletedButCommitsSinceTheLastTag"
 expected_output = "With a last tag, at least one commit on main since it and no work item completed since it, the release of src/flowgraph/development/release.py goes on under --patch and under --version and tags the head of main; with no flag, --yes or --minor it is refused as today, and with no commit since the tag, or with no tag, every flag is refused as today. tests/development/release/test_release.py holds a class whose name contains NothingCompletedButCommitsSinceTheLastTag that shows each of these."
 created = 2026-12-15 10:10:29+00:00
+started = 2026-12-15 10:12:06+00:00
 
 [[tasks]]
 id = "T-1840"

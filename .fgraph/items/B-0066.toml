@@ -81,3 +81,12 @@ text = "The developer decided on 2026-12-04 (agree, open point 5): B-0066 is kep
 noted = 2026-12-04 20:01:34+00:00
 mark = "standing"
 side = "process"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0066#5 is answered by B-0066 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:47:37+00:00
+side = "process"
+supersedes = [
+    "B-0066#5",
+]

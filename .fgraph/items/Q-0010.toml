@@ -72,6 +72,7 @@ kind = "decision"
 text = "The modules that model a term are read from their names, with no link stored on the term: a term matches a module or package when their names agree after lowercase, a hyphen read as an underscore and one trailing s dropped, a two-word term against its joined module and a subpackage by its folder. Why: on the record of flowgraph at cac9de70, 25 of 42 terms matched a module and 35 of 310 modules a term, so the names already carry the link. Not taken: other words stored on a term, since a match by one word of the name added 2 of 42 (knowledge-line, mcp-server); a link stored from a term to a path. Proposed, not observed (Q-0010#1): fgraph reads the modules from git ls-files, as file stems and folder names, in the folders a configuration key names. Follows: a Story where fgraph shortfall lists the terms no module is named after and the packages named after no term. Decided by the coordinator on the word of the developer of 2026-12-10 (guard), from the progress note of lane sonnet-q0010 at d6ac05aa. (answer yes)"
 noted = 2026-12-10 12:59:26+00:00
 mark = "standing"
+side = "project"
 about = [
     "term",
 ]

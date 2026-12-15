@@ -33,3 +33,14 @@ about = [
     "gate",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The criterion of S-0314 as filed already holds on the command line, so it waits on the developer for a rewrite: drafter haiku-s0314 on 2026-12-15 (main at 302769afa, fgraph 0.58.0) ran a gate that prints out-line and err-line and exits 3, and fgraph commit of the last Task printed both lines live, then the usage line and the refusal, exit 2, nothing committed; the gate is run with its streams inherited (run_gate of src/flowgraph/development/gate.py). The tool commit of fgraph mcp drops them: the gate's output goes to the server's own stderr, and the reply keeps the last line fgraph wrote alone, the refusal. Two designs. As drafted and sampled, capture the gate everywhere and print its last 20 lines before the refusal, on the command line and in the reply: 13 files, the sample 5 failed, 10081 passed, 6 errors, two of them the criterion tests and the rest fakes of three test files it rewrites; the command line then shows nothing while the gate runs, and src/flowgraph/cli.py goes from 248 to 255 lines, over the limit, so a Task must first move lines out of it. Not sampled, the coordinator's proposal: the tool commit alone carries the last lines in its reply, the command line unchanged. fgraph land runs its gate through the same adapter and loses its lines under the tool server the same way. Not tried: make check on the sample, a gate of 1000 lines through the tool, 20 lines against the output of a real make check."
+noted = 2026-12-15 08:35:15+00:00
+mark = "open"
+about = [
+    "gate",
+    "mcp-server",
+    "task",
+]

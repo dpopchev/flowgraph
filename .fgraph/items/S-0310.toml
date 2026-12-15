@@ -23,6 +23,11 @@ depends_on = [
     "S-0312",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at e70cf4492 by runner haiku-s0310 on 2026-12-15, one run, in a throwaway repository with the term ledger, the term sprint put on the side of the process, and a Story holding a line of the project and a line of the process about ledger and a line with no side about sprint. fgraph graph --format json: exit 0, stderr empty. Term nodes: {\"id\": \"ledger\", \"kind\": \"term\", \"title\": \"a record of the work done\", \"bucket\": null, \"side\": \"project\"} and {\"id\": \"sprint\", ..., \"side\": \"process\"}. Line nodes: S-0001#1 \"side\": \"project\", S-0001#2 \"side\": \"process\", S-0001#3 \"side\": null. Edges about: S-0001#1 to ledger, both ends of the project; S-0001#2 to ledger, from the process to the project, the two ends differing in side; S-0001#3 to sprint, a line of no side to a term of the process. The node of the Story holds id, kind, title and bucket and no side."
+on = 2026-12-15 06:47:17+00:00
+
 [criterion]
 given = "a record holding a term and a knowledge line of each side"
 when = "the developer runs fgraph graph --format json"

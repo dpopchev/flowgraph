@@ -96,3 +96,14 @@ about = [
     "mcp-server",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "What the second draft of S-0314 by haiku-s0314 on 2026-12-15 (main at 5a0e83c70, baseline 10097 passed) found for the design of S-0314#4, agreed by the coordinator. The server of fgraph mcp alone binds a gate adapter that captures both streams, keeps the last 20 lines and prints them when the gate fails; the call of a tool takes stdout too, and a refusal answers those lines before its last error line. Four source files, src/flowgraph/cli.py untouched, no existing test changed: the sample ran 10105 passed with its eight new tests. Run through the real server on a gate that prints two lines and exits 3: today the refusal alone, the two lines on the server's stderr; in the sample the two lines, then the refusal. A gate of 1000 lines answers its last 20. A gate that prints nothing and a passing gate answer as today. The command line prints the same as today. The tool land gets the same lines for nothing, through the same binding, and so do the install and the version bump of a landing when they fail. The check of a Task stays on the plain adapter and answers as today. The listed tools do not change. Not tried: make check, lint and types on the sample; the 20 lines against the output of a real make check; a landing refused for another reason than its gate."
+noted = 2026-12-15 09:13:03+00:00
+mark = "open"
+side = "project"
+about = [
+    "gate",
+    "mcp-server",
+]

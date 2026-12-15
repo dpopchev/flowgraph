@@ -67,6 +67,15 @@ expected_output = "tests/functional/test_release.py holds no xfail mark and pass
 created = 2026-12-15 10:10:32+00:00
 started = 2026-12-15 10:16:25+00:00
 
+[[tasks]]
+id = "T-1842"
+state = "backlog"
+title = "Reword the release of commits alone in docs/domain-model.md"
+description = "Changes docs/domain-model.md alone, at the passage T-1840 changed near its line 4869: the clause on --patch and --version put inside the list of refusals makes the unverified refusal read as part of what --patch tags. The words of the check are each written on one line of the file.\nThe last Task of the work item: its commit runs the gate make check.\nOut of bounds: every other file."
+check = "git grep -q -F 'A release of commits alone is tagged by' -- docs/domain-model.md && git grep -q -F 'on a commit on main since the tag' -- docs/domain-model.md"
+expected_output = "docs/domain-model.md lists the refusals of fgraph release unbroken, as before T-1840 (\"when nothing is completed since the last tag, or nothing at all without one, and while a work item completed since the last tag holds no answer of fgraph verify\"), and says in a sentence of its own after that list that a release of commits alone is tagged by --patch and --version on a commit on main since the tag, the plain call, --yes and --minor keeping the refusal."
+created = 2026-12-15 10:22:57+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Two questions the inbox note of ~/.claude of 2026-12-15 leaves open on S-0316, neither decided. (1) Whether a release that holds only commits of the record, no work item completed, is refused on purpose: the options of the note are to keep the refusal as it is, or to let a flag the developer names (--patch or --version) tag it. No live line about release rules that state: B-0160#2 gives the flags and F-0044#9 says main is tagged on the word of the developer alone (read by the coordinator on 2026-12-15, fgraph about release). The developer decides it when the item is ordered; kept, S-0316 is removed. (2) Whether the next fgraph release of ~/.claude computes its version from a tag fgraph did not write (v2.38.1, annotated, message \"release v2.38.1\", the form fgraph gave v2.38.0): not tried; the first release after the next landing there shows it, or a run in a throwaway record with a tag made by hand."

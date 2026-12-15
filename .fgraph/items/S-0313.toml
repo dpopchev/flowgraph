@@ -43,6 +43,15 @@ check = "uv run pytest -q --runxfail tests/functional/test_place_side.py tests/p
 expected_output = "fgraph place REF --side project or process sets the key side in the table of that line, once, and changes nothing else of it; it prints \"placed REF on SIDE\", exit 0, and its commit reads \"fgraph: place REF in the record\". It takes a line of a work item in any state, of a Feature, and one a later line supersedes. A line that holds a side is refused with \"REF holds the side WORD already: a side is set once\"; a ref the record lacks with \"REF is no knowledge line of the record: fgraph knowledge lists each line with its ref\"; another word by the choices of the option; each exit 2 with nothing written. tests/functional/test_place_side.py holds no xfail mark and passes, and the test of the list of commands names place."
 created = 2026-12-15 06:57:01+00:00
 
+[[tasks]]
+id = "T-1818"
+state = "backlog"
+title = "Write the placement of a line into docs/reference.md"
+description = "Changes docs/reference.md alone. Find the passages by their words, not by line number: the sentence that opens \"A line is never amended or removed\", the words \"since a line is never amended\", and the section on fgraph note and fgraph knowledge, where the new paragraph goes. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. Run the check once before the edit and see it fail.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q -F \"fgraph place REF --side project\" -- docs/reference.md"
+expected_output = "docs/reference.md describes fgraph place REF --side project and --side process: the key side written once into the line, its other parts unchanged; that it places a line of a Feature, of a work item in any state and one a later line supersedes; its three refusals with their words; its commit message; and that fgraph mcp has no tool for it. Each sentence of the file that says a line is never amended says \"never amended, but for its side, set once by fgraph place\"."
+created = 2026-12-15 06:57:08+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "How the side reaches a line already noted is not decided, for the developer when S-0313 is ordered: a knowledge line is never amended, so either a later line is written that names the ref and its side, supersedes nothing, and every read of one side looks for it, a second place that holds sides; or the side alone may be set once on the line itself, the one exception to a line never being amended, with one place to read. The first was proposed by drafter sonnet-s0309 on 2026-12-15 as the smallest item and was not sampled; the second was not looked at. Also open: the name of the command (fgraph place in the criterion is a proposal), and who gives the 136 live standing lines of this record their sides: two readers agreed on 47 of 50 (Q-0022#1), so an agent could give them and the developer review the lines it marks hard."

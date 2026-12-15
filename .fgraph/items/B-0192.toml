@@ -16,3 +16,14 @@ observed = "The warning fgraph start prints for a Task whose check already passe
 expected = "Each of the two texts names a move fgraph accepts for a Task in the state it is in: for a started Task the move that makes it a guard or replaces it, shown to exit 0 in a run; the texts of fgraph add stay as B-0157 and B-0181 left them."
 steps = "In an empty throwaway repository: fgraph init with the development on; add one Story with one Task whose check is the command true; fgraph start the Story, then fgraph start the Task in its worktree and read the warning; commit a file with fgraph commit; fgraph complete the Task and read the refusal; then run the move each text names and read its exit status."
 seen_on = "0.58.0"
+
+[[knowledge]]
+kind = "finding"
+text = "B-0192 does not reproduce: the advice of the start warning and of the complete refusal works as written on a started Task, so it waits on the developer for its removal. Run by drafter haiku-b0192 on 2026-12-15 on fgraph 0.58.0, in a throwaway record with the development on and a Task whose check is true: fgraph start of the Task printed the warning, fgraph complete was refused with \"its check \\\"true\\\" exits 0 before its first work commit ... if it is a guard, remove T-0001 and add it again with fgraph add task --guard\", exit 2; fgraph amend T-0001 --guard was refused, exit 2 (\"is started: its title and its check are amended in Backlog alone\"); then, in the worktree, fgraph remove T-0001 --reason exit 0, fgraph add task --guard exit 0, start, commit and complete of the new Task exit 0, and fgraph land of the Story exit 0. The remove is refused from the checkout (\"S-0001 is started: its Tasks are written in its worktree\"), exit 2: it works in the worktree alone, which neither text says. No Task drafted. Not tried: a blocked Task, a Task of a work item under a Feature, the remove under development.driver = agent."
+noted = 2026-12-15 09:59:25+00:00
+mark = "open"
+side = "project"
+about = [
+    "task",
+    "guard",
+]

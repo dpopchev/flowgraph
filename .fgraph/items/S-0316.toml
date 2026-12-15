@@ -135,3 +135,8 @@ supersedes = [
 kind = "deviation"
 text = "A fifth Task is added to S-0316 after its start: the sentence T-1840 wrote into docs/domain-model.md sits inside the list of refusals of fgraph release and makes the refusal of an unverified work item read as something --patch tags. The scope and the criterion do not change. Added by the coordinator at the check of the hand-back on 2026-12-15."
 noted = 2026-12-15 10:22:59+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1841 is removed and added again as a guard, with the same output and check: a Task that changes a file under development.test_paths alone always passes its check before its first work commit, since the red proof of fgraph complete takes the test files from the commit given, so such a Task is filed with --guard. Not taken: removing T-1841 alone and letting T-1842 close the work item, which leaves the commit a8222dee7 to no completed Task. Decided by the developer on 2026-12-15 (replace)."
+noted = 2026-12-15 10:26:36+00:00

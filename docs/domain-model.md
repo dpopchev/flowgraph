@@ -1725,7 +1725,7 @@ id, hours), `config_show` (directory) and `config_set` (directory, key, value). 
 `config_show` give the text their commands print, which have no JSON. The two actions of
 `fgraph config` are two tools, the name of a tool being one word, and `fgraph config unset` is not
 served. A release is refused as on the command line -- nothing completed since the last tag, a work
-item with no answer of `fgraph verify`, a version tagged already -- its one line a tool error. No
+item with no answer of `fgraph verify`, a version tagged already or below the last tag -- its one line a tool error. No
 tool takes an approval. config_set refuses development.approver, development.gate and delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file and tracker.resolution-text the
 same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a ninth key being one more
 member, and its one line is a tool error. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
@@ -4871,7 +4871,7 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   tag made, when the record is outside a git work tree, when the work tree it
   runs in is not on `main`, named as a start names it, when `--version` is
   no version or names a tag that exists, when nothing is completed since
-  the last tag, or nothing at all without one, and while a work item completed
+  the last tag, or nothing at all without one, a version below the last tag, and while a work item completed
   since the last tag holds no answer of `fgraph verify`: the line is
   `S-0001, U-0001 not verified since v0.1.0: no release -- run fgraph verify
   on each first`, without `since <tag>` when there is no tag, and every such
@@ -4880,12 +4880,12 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   so a Spike is not asked; a yes and a no both count as an answer. It is read
   from the row of each work item completed since the last tag
   (`WorkItemRow.verified`), every completed one when there is no tag, and a
-  `--version` asked for does not pass it. A release of commits alone is tagged by
-  `--patch` and `--version` on a commit on main since the tag, the plain call, `--yes`
-  and `--minor` keeping the refusal. It is an `UnverifiedError`, a
+  `--version` asked for does not pass it. It is an `UnverifiedError`, a
   `ReleaseError`, and `release_landing` is not asked: the tag of a landing
-  asks for no answer (S-0149). Git refuses an existing tag too, so no step of
-  `fgraph` moves one.
+  asks for no answer (S-0149). A release of commits alone is tagged by
+  `--patch` and `--version` on a commit on main since the tag, the plain call, `--yes`
+  and `--minor` keeping the refusal. Git refuses an existing tag too, so no step of
+  `fgraph` moves one. A version below the last tag is refused, exit 2, naming the version and the last tag.
 - With `[delivery] push = true` the tag is pushed to the remote `main`
   tracks, once it is made, and the release says `pushed <version> to
   <remote>`. A push git refuses leaves the tag made and exits 2 naming the

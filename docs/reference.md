@@ -1994,6 +1994,7 @@ version it printed, `--patch` or `--minor` the next of that bump instead, and
 for a major; the four exclude each other.
 
 A tag is never moved or deleted: a version that is tagged already is refused.
+A version below the last tag is refused, exit 2, naming the version and the last tag.
 A release with nothing completed since the last tag is refused under the plain call,
 `--yes` and `--minor`. `--patch` and `--version` tag it all the same on a commit on main since the tag.
 With no such commit every flag is refused. One while a Story, a Bug or an Upkeep
@@ -2008,6 +2009,9 @@ fgraph release --yes
 
 fgraph release --version v0.2.1
 # fgraph: error: v0.2.1 is tagged already: a tag is never moved or deleted -- name another with --version
+
+fgraph release --version v0.1.5
+# fgraph: error: v0.1.5 is below v0.2.1, the last tag -- name a version above it with --version
 
 fgraph release --yes
 # fgraph: error: S-0003 not verified since v0.2.1: no release -- run fgraph verify on each first

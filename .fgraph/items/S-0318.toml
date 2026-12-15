@@ -23,4 +23,5 @@ invariants = [
     "the Risk is not counted in the Backlog, and no line and no key names it as the next item to start, also where it holds a Task and a complexity",
     "the JSON gives the open Risks under a key of their own",
     "with no open Risk no Risks block is printed",
+    "a removed Risk is listed under Removed with its reason, as any item, and is not among the open Risks",
 ]

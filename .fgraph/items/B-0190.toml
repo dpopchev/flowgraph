@@ -123,3 +123,16 @@ about = [
     "term",
     "side",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0190#3 is answered by B-0190 as landed, completed and verified yes; no part of the draft it reports waits on a review (the review of the open lines by sonnet-openfindings of 2026-12-15, which read the state of the item). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:43:44+00:00
+side = "process"
+about = [
+    "term",
+    "side",
+]
+supersedes = [
+    "B-0190#3",
+]

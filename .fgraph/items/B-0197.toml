@@ -24,3 +24,19 @@ side = "project"
 about = [
     "release",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph release --version refuses a version below the last tag, the highest v* tag, with exit 2, a line that names both and no tag made; with no tag yet any version is taken. Why: the tag is made on the head of main, so a lower version serves no older line of versions, and a pushed tag is never moved or deleted, so a mistyped one stays for good. Not taken: leaving a lower version to the word of the developer, which --version is for every version above the last tag. Decided by the developer on 2026-12-15 (refuse)."
+noted = 2026-12-15 12:07:42+00:00
+mark = "standing"
+side = "project"
+about = [
+    "release",
+]
+governs = [
+    "src/flowgraph/development/release.py",
+]
+supersedes = [
+    "B-0197#1",
+]

@@ -1,0 +1,25 @@
+id = "S-0319"
+state = "backlog"
+title = "Extend the items fgraph complete closes with an answer from the Spike to the Risk with no Task"
+description = "The rules are F-0055#1 (1), (2) and (3). The answer occurred prints [WARN] not implemented yet until its own Story lands, and closes nothing."
+parent = "F-0055"
+realizes = 3
+about = [
+    "risk",
+    "answer",
+]
+complexity = "medium"
+created = 2026-12-15 12:57:02+00:00
+depends_on = [
+    "S-0317",
+]
+
+[criterion]
+given = "a record with an open Risk that holds no Task"
+when = "fgraph complete R-0001 --answer WORD --decision TEXT is run, then fgraph status and fgraph knowledge"
+invariants = [
+    "with resolved or accepted the Risk is listed as completed with its answer, and fgraph knowledge lists its decision with the answer",
+    "the decision of an accepted Risk is a standing line",
+    "with mitigated it is completed where an item it depends on is completed, and refused with exit 2 naming the missing mitigation where none is",
+    "with no answer, no decision or any other word it is refused with exit 2 and the Risk stays open",
+]

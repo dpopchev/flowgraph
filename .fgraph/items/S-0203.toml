@@ -107,6 +107,15 @@ kind = "deviation"
 text = "On the word of the developer of 2026-12-05 (all): T-1083 takes in the three tests its change breaks outside its files, tests/functional/test_archive_board.py, tests/parser/test_init_record.py and tests/functional/test_config_commit.py, the last rewritten to set the key once and then again to the same value."
 noted = 2026-12-05 05:29:09+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0203#4 is answered by S-0203 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:47:39+00:00
+side = "process"
+supersedes = [
+    "S-0203#4",
+]
+
 [[progress]]
 text = "red: exit 2 (file missing before the Task); under --runxfail 40 marked tests fail. Deviation: tests (5) after_unset == text, (6) shown == defaults, (7) set differs in one line and (8) show after unset pass today, so they are unmarked guards (strict xfail would XPASS-fail)."
 noted = 2026-12-04 21:31:31+00:00

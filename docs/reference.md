@@ -3278,6 +3278,17 @@ fgraph knowledge --side process
 # no process knowledge lines in the record
 ```
 
+`fgraph knowledge --unplaced` lists the lines placed on no side alone, in text or JSON, with
+`"side": null` in each JSON line, the lines `fgraph place` has yet to place; it narrows as
+`--side` does, and with `--side` beside it the command exits 2 with the line `--unplaced is
+listed alone: not with --side, which lists one side`, listing nothing. With no such line it
+prints `no unplaced knowledge lines in the record` and exits 0; `--unreached` ignores it.
+
+```sh
+fgraph knowledge --unplaced
+# 2026-11-24 UTC  finding  S-0001#3  the line has no side
+```
+
 `fgraph knowledge --unreached` lists the live standing lines of completed or removed work
 items and Features that govern no file and are about no term, the lines no query of
 `fgraph about` reaches, in the format of `--live`. A decision about a pending item is

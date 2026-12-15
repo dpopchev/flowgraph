@@ -9,7 +9,7 @@ from enum import Enum
 from pydantic import ValidationError
 
 from flowgraph.record.config_file import Resolution, TrackerName
-from flowgraph.record.layers import Approver, Driver, Merge, Mode, TagAt
+from flowgraph.record.layers import Approver, Driver, InstallAt, Merge, Mode, TagAt
 from flowgraph.record.listing import TAKES
 from flowgraph.record.time_zone import TAKES as TIME_TAKES
 
@@ -44,6 +44,7 @@ _WORDS = {
     "development.driver": _one_of(Driver),
     "development.mode": _one_of(Mode),
     "delivery.tag": _one_of(TagAt),
+    "delivery.install_at": _one_of(InstallAt),
     "development.approver": _one_of(Approver),
     "tracker.name": _one_of(TrackerName),
     "tracker.resolution-text": _one_of(Resolution),

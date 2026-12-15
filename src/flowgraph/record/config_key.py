@@ -104,3 +104,6 @@ DELIVERY_BUMP = "delivery.bump"
 
 # The key of the command a delivery runs last: a landing after its merge, a release after its tag.
 DELIVERY_INSTALL = "delivery.install"
+
+# The key of the moment the install runs: at each landing and release, or at a release alone.
+DELIVERY_INSTALL_AT = "delivery.install_at"

@@ -75,6 +75,7 @@ from flowgraph.record.tracker import Tracker, make_tracker
 # The dotted names of the keys, offered here as the importers name them; defined in config_key.
 DELIVERY_BUMP = config_key.DELIVERY_BUMP
 DELIVERY_INSTALL = config_key.DELIVERY_INSTALL
+DELIVERY_INSTALL_AT = config_key.DELIVERY_INSTALL_AT
 DELIVERY_PUSH = config_key.DELIVERY_PUSH
 DELIVERY_TAG = config_key.DELIVERY_TAG
 DEVELOPMENT_APPROVER = config_key.DEVELOPMENT_APPROVER
@@ -178,6 +179,7 @@ def make_config(text: str) -> Config:
         tag=held.delivery.tag,
         bump=NOT_BUMPED if bump is None else BumpedBy(bump),
         install=NOT_INSTALLED if install is None else InstalledBy(install),
+        install_at=held.delivery.install_at,
     )
     git = Git(commit=held.git.commit)
     return Config(

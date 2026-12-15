@@ -88,6 +88,16 @@ def test_a_config_set_of_a_held_key_is_refused(key: str) -> None:
         argv("config_set", key=key, value="x")
 
 
+def test_a_config_set_of_delivery_install_at_runs_config_set() -> None:
+    assert argv("config_set", key="delivery.install_at", value="release") == [
+        "config",
+        "set",
+        "--",
+        "delivery.install_at",
+        "release",
+    ]
+
+
 def test_a_config_set_of_development_parallel_runs_config_set() -> None:
     assert argv("config_set", key="development.parallel", value="3") == [
         "config",

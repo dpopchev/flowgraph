@@ -60,6 +60,15 @@ text = "Open, from the planning of its Tasks on 2026-11-30: none; assumed, and p
 noted = 2026-11-30 09:51:05+00:00
 mark = "open"
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0044#1 is answered by B-0044 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:50:21+00:00
+side = "process"
+supersedes = [
+    "B-0044#1",
+]
+
 [[progress]]
 text = "red: exit 0 (check); under --runxfail the three tests fail: status 2, empty output, error output 'unrecognized arguments: --version'"
 noted = 2026-12-01 05:32:13+00:00

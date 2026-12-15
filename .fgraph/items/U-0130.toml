@@ -19,6 +19,11 @@ progress = [
 filed_during = "S-0314"
 amends = "S-0314"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-u0130 on 2026-12-15 on main at 36596104c, the fgraph installed by that landing, the tool land called over stdio on the real fgraph mcp in a throwaway record, its one Task completed, a gate that prints 1 to 25 on stdout and gate-err-line on stderr and exits 3: isError true, the text 7 to 25 and gate-err-line in order, then \"fgraph: error: S-0001 cannot land: development.gate = ... exited with status 3\"; the head of main d585b28 before and after, S-0001 still in progress."
+on = 2026-12-15 12:02:29+00:00
+
 [criterion]
 given = "a started work item with every Task completed and a gate named by development.gate that prints lines and exits non-zero"
 when = "an agent calls the tool land of fgraph mcp for that work item"

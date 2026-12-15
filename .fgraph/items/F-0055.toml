@@ -63,3 +63,16 @@ about = [
     "answer",
     "risk",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The four kinds of work item are not gathered in one place before the Risk is added. Why: nearly every reader already loops over one list, and each list left by name belongs to a later Story of F-0055 that decides what a Risk means there, the tracker in S-0324, the shortfall and the graph in S-0325. Not taken: an Upkeep first, which would move lists those Stories edit anyway. From the draft of opus-s0317 of 2026-12-15, settled by the coordinator on that day."
+noted = 2026-12-15 13:35:37+00:00
+side = "project"
+about = [
+    "work-item",
+    "risk",
+]
+supersedes = [
+    "F-0055#3",
+]

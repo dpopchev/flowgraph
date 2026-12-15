@@ -1,5 +1,5 @@
 id = "S-0318"
-state = "started"
+state = "completed"
 title = "Extend what fgraph status and fgraph context list from the four buckets to a block of the open Risks"
 description = "An open Risk stays in the backlog bucket and no state is added (F-0055). Its landing is when the meanings of the terms backlog and planned, which have every item of that bucket pulled from its top, are reworded."
 parent = "F-0055"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-15 12:57:00+00:00
 started = 2026-12-15 16:37:50+00:00
+completed = 2026-12-15 16:52:17+00:00
 agent = "sonnet-s0318"
+commit = "b6636cedc"
 depends_on = [
     "S-0317",
 ]

@@ -49,13 +49,15 @@ commit = "6400c66ee8ee973cafe9418bc9b495f520fd240e"
 
 [[tasks]]
 id = "T-1832"
-state = "started"
+state = "completed"
 title = "Write the read of the unplaced lines into docs/reference.md"
 description = "Changes docs/reference.md alone, at the passage its output names; the words of the check are written on one line of the file.\nOut of bounds: every file under src and tests, every other doc."
 check = "git grep -q -F \"lists the lines placed on no side alone\" -- docs/reference.md"
 expected_output = "docs/reference.md, after its paragraph on the read of one side of fgraph knowledge near its lines 3264 to 3279, says what the option that reads the lines of no side lists, with its example, its refusal beside the option of a side, and the line it prints when none is left."
 created = 2026-12-15 08:46:12+00:00
 started = 2026-12-15 08:50:35+00:00
+completed = 2026-12-15 08:50:50+00:00
+commit = "f109d7baca82ab2f6f367282ca72568583e9b9af"
 
 [[tasks]]
 id = "T-1833"

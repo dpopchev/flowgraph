@@ -121,3 +121,12 @@ kind = "finding"
 text = "What the draft of haiku-s0302 on 2026-12-14 (main at 8ccc62922) chose for the points S-0302 leaves to its drafter, agreed by the coordinator and kept as built until the lack is felt. A version is 0.58.0, v0.58.0 or \"fgraph 0.58.0\", the whole text; a sha is 7 to 40 lowercase hex digits, checked by its form alone, never against the repository, so an add works in a clone that lacks the commit. A blank gets the line of the two forms in place of \"seen_on is empty\". The rule is checked at an add and an amend alone, never at a read: of the 188 Bugs of the record of flowgraph, 119 hold no seen on, 32 a form taken and 37 a text the rule would refuse if typed again, as B-0145 \"fgraph 0.48.0 (main at a7982c2d)\" and B-0165 \"0.55.0 at 72e47ae73\"; they stay as written, show and status read them, and an amend of another part keeps the old value. The Bug that fgraph verify files holds the sha of its commit, a form taken. 16 existing tests in 8 files use a seen on such as v1 or \"a commit\" and are given a version in T-1734. Not run by the drafter: fgraph verify --no live, a live session of fgraph mcp, make check."
 noted = 2026-12-14 18:29:12+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0302#1 is answered by S-0302 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:44:50+00:00
+side = "process"
+supersedes = [
+    "S-0302#1",
+]

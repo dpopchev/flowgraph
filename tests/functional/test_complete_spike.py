@@ -41,18 +41,25 @@ class TestAStartedSpikeWhoseTaskIsCompletedCompletedWithACommitAndItsDecision:
     def test_complete_names_the_spike_and_its_commit(self, completed: Outcome) -> None:
         assert completed.out == "completed Q-0001 at def5678\n"
 
-    def test_show_prints_the_decision_under_its_hypothesis(
+    def test_show_prints_the_decision_once_under_its_knowledge_line(
         self, completed: Outcome, tmp_path: Path
     ) -> None:
-        assert fgraph(["show", "Q-0001"], tmp_path).out.splitlines()[:7] == [
+        lines = fgraph(["show", "Q-0001"], tmp_path).out.splitlines()
+        assert lines[:7] == [
             "Q-0001  a spike title",
             "  bucket       completed",
             "  commit       def5678",
             "  description  falsified by: the check fails",
             "               budget: one run",
             "  hypothesis   Can one file per item hold the record?",
-            "  decision     yes: one file per work item, its Tasks inside",
+            "  answer       yes",
         ]
+
+    def test_show_holds_the_decision_on_one_line_only(
+        self, completed: Outcome, tmp_path: Path
+    ) -> None:
+        lines = fgraph(["show", "Q-0001"], tmp_path).out.splitlines()
+        assert len([line for line in lines if "yes: one file per work item" in line]) == 1
 
     def test_status_lists_it_under_completed_with_its_commit(
         self, completed: Outcome, tmp_path: Path

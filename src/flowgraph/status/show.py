@@ -33,6 +33,20 @@ def _knowledge_lines(item: str, knowledge: Sequence[KnowledgeRow], zone: tzinfo 
     ]
 
 
+def _held_in_line(text: str, knowledge: Sequence[KnowledgeRow]) -> bool:
+    """True when a decision line of the item holds that text, as its own or with its answer after.
+
+    A line of a Spike's decision reads the decision and then its answer, a line of a removal the
+    reason alone; an empty text is held by no line.
+    """
+    if not text:
+        return False
+    return any(
+        row.kind == "decision" and (row.text == text or row.text.startswith(f"{text} (answer "))
+        for row in knowledge
+    )
+
+
 def _progress_lines(progress: Sequence[ProgressRow], zone: tzinfo = UTC) -> list[str]:
     """The progress lines of the work item itself under their heading, each with its date.
 
@@ -109,16 +123,18 @@ def show_text(detail: StoryDetail | UpkeepDetail, zone: tzinfo = UTC) -> str:
     """The work item with its bucket and its criterion, then its Tasks, one fact per line.
 
     The criterion is listed by the parts its kind states: a Given / When / Then, what is
-    observed and expected, or a hypothesis with, once it is answered, its decision under it.
+    observed and expected, or a hypothesis with, once it is answered, its decision under it,
+    unless a knowledge line of the item holds that decision: then the line alone shows it.
     A parent, the criterion of it that it realizes by its place and its text, or the words none
     of the criteria of the parent when it has none there, the work items it depends on each with
     its bucket, the work item it was filed
     during, the work items filed during it, the work items it supersedes, the completed one it
     amends, the work items that amend it, a description, an agent, a commit, the answer of its
     closing with its day and the text the run printed, the work item that supersedes a removed
-    one and the reason of a removal are listed only when there is one, the bucket of a
-    Task only once it has left Backlog. A blocked work item or Task is listed in InProgress as
-    blocked, with its reason and what it waits on; a removed Task in Removed with its reason.
+    one is listed only when there is one, the reason of a removal only when there is one and
+    no knowledge line of the item holds it, the bucket of a Task only once it has left
+    Backlog. A blocked work item or Task is listed in InProgress as blocked, with its reason
+    and what it waits on; a removed Task in Removed with its reason.
     The knowledge lines follow, in the order
     noted, each with its kind, its date, its ref and its text, then its mark and the terms it is
     about; a superseded line ends with the refs of the lines that supersede it; there is no
@@ -149,7 +165,8 @@ def show_text(detail: StoryDetail | UpkeepDetail, zone: tzinfo = UTC) -> str:
     answer = detail.verified
     day = None if answer is None else zoned_day(answer.on, zone)
     verified = [] if answer is None else [f"  verified     {answer.answer}  {day}  {answer.text}\n"]
-    removed = [f"  reason       {detail.reason}\n"] if detail.reason else []
+    reason_kept = _held_in_line(detail.reason, detail.knowledge)
+    removed = [f"  reason       {detail.reason}\n"] if detail.reason and not reason_kept else []
     waited = [f"  waiting on   {detail.waiting_on}\n"] if detail.waiting_on else []
     superseded = [f"  superseded by {detail.superseded_by}\n"] if detail.superseded_by else []
     supersedes = ", ".join(detail.supersedes)
@@ -157,7 +174,12 @@ def show_text(detail: StoryDetail | UpkeepDetail, zone: tzinfo = UTC) -> str:
     described = [field_line("description", detail.description)] if detail.description else []
     about = [f"  about        {', '.join(detail.about)}\n"] if detail.about else []
     rated = [f"  complexity   {detail.complexity}\n"] if detail.complexity else []
-    stated = {part.replace("_", " "): text for part, text in criterion_stated(detail).items()}
+    kept = _held_in_line(detail.decision, detail.knowledge)
+    stated = {
+        part.replace("_", " "): text
+        for part, text in criterion_stated(detail).items()
+        if not (part == "decision" and kept)
+    }
     named = [] if detail.external_name is None else [f"  external name {detail.external_name}\n"]
     lines = [
         f"{detail.id}  {detail.title}\n",

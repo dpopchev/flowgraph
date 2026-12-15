@@ -3989,10 +3989,13 @@ fgraph show Q-0001
 #   description  falsified by: a read of the record takes over a second
 #                budget: one run of the timing
 #   hypothesis   Can one file per item hold the record?
-#   decision     one file per work item, its Tasks inside
 #   answer       yes
 # ...
 ```
+
+The decision of the Spike is printed once, as its knowledge line under Knowledge with its ref,
+`Q-0001#1`, after the Tasks; the criterion prints its answer alone. A decision no line holds,
+as a Spike completed before its line was kept, is printed under the criterion as before.
 
 The description of a Spike holds a line `falsified by:`, what would show the hypothesis
 wrong, and a line `budget:`, the time or the runs the test takes, each on its own line
@@ -5088,10 +5091,12 @@ A work item removed with `--reason` and `--about` or `--governs`, the reason
 is kept as a decision line of its own, with a ref (`S-0002#1`), no mark, the
 terms of `--about` and the files of `--governs`; `fgraph knowledge --about TERM`
 lists it and `fgraph show S-0002#1` prints it. It is added after the lines the
-item holds. A Feature, a Task and a term are refused the options, as is a remove
-with no `--reason`, exiting 2 with nothing written. A work item removed before,
-or with neither option, holds no line: its reason is read with `fgraph show`
-alone.
+item holds. `fgraph show S-0002` prints that reason once, as its line under
+Knowledge with the ref, and not again under `reason`; a removal with no line
+prints its reason under `reason`. A Feature, a Task and a term are refused the
+options, as is a remove with no `--reason`, exiting 2 with nothing written. A
+work item removed before, or with neither option, holds no line: its reason is
+read with `fgraph show` alone.
 
 ```sh
 fgraph remove S-0002 --reason "run by hand, nothing to fix" --about gate --governs src/gate.py

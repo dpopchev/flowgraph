@@ -1,5 +1,5 @@
 id = "B-0185"
-state = "started"
+state = "completed"
 title = "Cut the refusals of fgraph sync that tell to block the Task first although a blocked Task does not let the sync run from every one to none"
 description = "Met by lane haiku-s0299 on 2026-12-14: T-1717 of S-0299 was blocked by the commit hook with its docs/reference.md edit uncommitted, and its branch had to take main's mk/aggregates.mk from U-0125; fgraph sync refused twice with the same words, once with T-1717 not blocked and once blocked. The coordinator had the lane set the edit aside as a patch outside the worktree, sync, and apply it again."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-14 12:42:18+00:00
 started = 2026-12-15 04:48:16+00:00
+completed = 2026-12-15 05:09:21+00:00
 agent = "haiku-b0185"
+commit = "4c93990e8"
 filed_during = "S-0299"
 
 [criterion]

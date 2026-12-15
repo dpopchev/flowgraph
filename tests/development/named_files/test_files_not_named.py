@@ -80,6 +80,12 @@ def test_a_file_named_in_one_text_of_three_is_named_whichever_text_holds_it(plac
     assert files_not_named(["src/a.py"], brief) == []
 
 
+def test_a_file_after_read_only_is_not_named_so_a_commit_changing_it_is_refused() -> None:
+    assert files_not_named(
+        ["src/a.py", "src/b.py"], ["changed: src/a.py. Read only: src/b.py"]
+    ) == ["src/b.py"]
+
+
 def test_the_words_out_of_bounds_cut_their_own_text_alone() -> None:
     brief = ["Out of bounds: src/b.py", "changed: src/a.py"]
     assert files_not_named(["src/a.py", "src/b.py"], brief) == ["src/b.py"]

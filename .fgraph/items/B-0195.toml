@@ -21,21 +21,27 @@ seen_on = "0.58.0"
 
 [[tasks]]
 id = "T-1850"
-state = "backlog"
+state = "completed"
 title = "Read a text up to the words that mark a cited file"
 description = "Changes src/flowgraph/work_item/paths.py, tests/work_item/test_overlap_files.py and tests/development/named_files/test_files_not_named.py. The three tests are written first and seen failing. path_words cuts its text at the first of the words before it splits it, and its docstring says so with B-0195; every reader of the named files goes through it, so no other source file changes. The start overlap check and the overlap module of the work item are such readers.\nOut of bounds: every other file, src/flowgraph/development/overlap.py and src/flowgraph/work_item/overlap.py included."
 check = "uv run pytest -q tests/work_item/test_overlap_files.py tests/development/named_files/test_files_not_named.py -k read_only"
 expected_output = "path_words of src/flowgraph/work_item/paths.py reads a text up to a constant READ_ONLY, held beside OUT_OF_BOUNDS, so a file after those words is named by no reader. New tests whose names hold read_only show it: in tests/work_item/test_overlap_files.py such a file is shared by no two work items, and a file both change is still shared beside one; in tests/development/named_files/test_files_not_named.py a commit that changes such a file is told it is not named. The constant is the two words \"Read only\" and a colon."
 created = 2026-12-15 11:34:58+00:00
+started = 2026-12-15 11:35:20+00:00
+completed = 2026-12-15 11:36:17+00:00
+commit = "06f4f0d3ff17d4b411c2698aeaae93c649653272"
 
 [[tasks]]
 id = "T-1851"
-state = "backlog"
+state = "completed"
 title = "Write the mark of a cited file into the two docs"
 description = "Changes docs/reference.md (the passage on the files a Task names, near its line 1284) and docs/domain-model.md (the passage on the commit of a Task near its line 2876, and the passage on the start overlap near its line 4116).\nThe last Task of the work item: its commit runs the gate make check. It also names src/flowgraph/work_item/paths.py, tests/work_item/test_overlap_files.py and tests/development/named_files/test_files_not_named.py, so a failure of the gate in one of them is fixed within it.\nOut of bounds: every other file."
 check = "git grep -q -F \"Read only:\" -- docs/reference.md && git grep -q -F \"Read only:\" -- docs/domain-model.md"
 expected_output = "docs/reference.md and docs/domain-model.md, where each says a text is read up to the words \"Out of bounds\" alone, say in a sentence of its own that the words \"Read only\" and a colon end it the same way, for a file a Task cites and does not change: a start beside a work item that changes it is not refused, and a commit that changes it is. The lines added are wrapped as the lines around them are."
 created = 2026-12-15 11:35:00+00:00
+started = 2026-12-15 11:36:18+00:00
+completed = 2026-12-15 11:39:03+00:00
+commit = "bddaf21e148407d93bac3a5eaa623871e6b8a56b"
 
 [[knowledge]]
 kind = "finding"

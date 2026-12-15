@@ -76,6 +76,7 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (go with recommendations): fgraph init alone writes the file, no fgraph config init, and every write of .fgraph/config.toml goes through the one template -- fgraph init, fgraph config set and fgraph config unset each write every key, a key that is set uncommented with its value and every other with its default commented out under the line saying what it is for -- so the commented defaults outlive a set. The Then of the Story and its first-draft Tasks T-1082 to T-1084 are amended. That the template of the draft extends to a set is read from the draft alone, to be confirmed by the redraft."
 noted = 2026-12-04 18:01:28+00:00
 mark = "standing"
+side = "project"
 supersedes = [
     "S-0203#1",
 ]

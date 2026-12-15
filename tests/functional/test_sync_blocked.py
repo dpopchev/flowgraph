@@ -84,11 +84,9 @@ def test_the_edit_is_unchanged_after_the_refused_sync(refused: Outcome, repo: Fa
     assert (refused.status, text) == (2, "changed\n")
 
 
-@pytest.mark.xfail(strict=True, reason="B-0185: the refusal still tells to block the Task")
 def test_the_refusal_ends_with_commit_then_sync(refused: Outcome) -> None:
     assert last_line(refused).endswith(COMMIT_THEN_SYNC)
 
 
-@pytest.mark.xfail(strict=True, reason="B-0185: the refusal still tells to block the Task")
 def test_the_refusal_holds_no_block_the_task(refused: Outcome) -> None:
     assert "block the Task" not in last_line(refused)

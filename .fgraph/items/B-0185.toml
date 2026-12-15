@@ -20,13 +20,14 @@ seen_on = "49e9475f0"
 
 [[tasks]]
 id = "T-1798"
-state = "backlog"
+state = "started"
 title = "Write the steps test of B-0185"
 description = "Changes tests/functional/test_sync_blocked.py alone, a new file: the steps of B-0185 run in process, built as tests/functional/test_sync.py builds its started work item and its worktree, and taking no line into that file, which stands over the limit of a module. The steps: a repository with one commit, fgraph init, the development on, a Story with one Task naming README.md, the Story started, the Task started in its worktree, README.md edited, the Task blocked with a reason and waiting on coordinator, then fgraph sync in the worktree. Run it once with --runxfail before the commit and see the two marked tests fail.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_sync_blocked.py"
 guard = true
 expected_output = "tests/functional/test_sync_blocked.py, run in process with the steps of B-0185, one assert per test. Two tests marked pytest.mark.xfail(strict=True): after the block of the Task, the line fgraph sync writes on stderr ends with \"-- commit the Task's work, then sync\"; and that line holds no \"block the Task\". Two unmarked tests, holding today: after the block fgraph sync exits 2; and the edit of README.md is unchanged after the refused sync."
 created = 2026-12-15 04:47:59+00:00
+started = 2026-12-15 04:49:35+00:00
 
 [[tasks]]
 id = "T-1799"

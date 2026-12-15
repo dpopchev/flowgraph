@@ -27,7 +27,7 @@ invariants = [
 
 [[tasks]]
 id = "T-1912"
-state = "started"
+state = "completed"
 title = "Write the criterion tests of the Risk in the tools of fgraph mcp"
 description = "Changes tests/functional/test_mcp_risk.py (new), one session of the server on the fake git. Marked: add_risk answers what its command prints; a call the command refuses is an error with its text; a missing trigger is refused naming it; the listing holds add_risk and is within the ceiling. Passing on main: complete of a Risk as resolved, the refusal of mitigated with nothing it depends on, and land of a started Risk as mitigated, each with the text of its command. That the answer accepted is refused is tested by its own Task. Run it once with --runxfail before the commit and say which fail.\nRead only: tests/functional/risk_setup.py, tests/functional/fake_git.py, tests/functional/command.py, tests/mcp/tools/test_listed_size.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_mcp_risk.py && grep -q xfail tests/functional/test_mcp_risk.py"
@@ -35,6 +35,8 @@ guard = true
 expected_output = "tests/functional/test_mcp_risk.py, a new file, holds the three invariants of S-0323 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0323."
 created = 2026-12-15 21:54:04+00:00
 started = 2026-12-15 21:54:46+00:00
+completed = 2026-12-15 21:55:23+00:00
+commit = "0d85d39e6410ddc52418de187587ee482d98434a"
 
 [[tasks]]
 id = "T-1913"

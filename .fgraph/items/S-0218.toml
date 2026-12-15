@@ -121,6 +121,15 @@ supersedes = [
     "S-0218#1",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0218#5 is answered by B-0101 as landed: fgraph status --board prints \"board needs N columns, has W: as a list\" (src/flowgraph/status/board.py). The criterion of S-0218, completed, still quotes the wording before B-0101; it is left as written, a change of a criterion being the developer's (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:56:19+00:00
+side = "project"
+supersedes = [
+    "S-0218#5",
+]
+
 [[progress]]
 text = "red: exit 1 (pytest --runxfail before the marks: 13 failed on 'unrecognized arguments: --board', 2 guards passed)"
 noted = 2026-12-06 06:25:59+00:00

@@ -1,0 +1,21 @@
+id = "F-0055"
+state = "backlog"
+title = "Raise the kinds of work item fgraph keeps from four to five, the fifth the Risk"
+description = "From the request of the developer of 2026-12-15 to the session of ~/.claude, sent as the inbox note claude-risk-work-item: a risk, something that may happen and has not, is real work to watch and to handle and has no home today. A Finding carries no trigger, no Task and no ending; a Story or a Spike is pulled from the Backlog as value. A kind exists because its work ends differently: a Risk ends in a decision with one of four answers, resolved (its cause is gone), mitigated (what handles it is on main), accepted (kept as it is, the reason in the decision) or occurred (it happened, and a Bug or a Story is filed from it); it is removed with a reason as any item. An open Risk is in the backlog bucket; no state is added, and watched is a word, never a state. Until its Story lands, a command that does not yet read a Risk prints [WARN] not implemented yet: WHAT and exits 0. ~/.claude starts its own side on the release that holds criteria 1 and 2.\nOut of this Feature: a probability, a severity or a score of a Risk (F-0049#4), and the instructions and hooks of ~/.claude that match the ids of the four kinds."
+about = [
+    "risk",
+    "work-item",
+    "backlog",
+]
+created = 2026-12-15 12:55:45+00:00
+criteria = [
+    "fgraph add risk with a title, a trigger and an impact adds a Risk, R-nnnn, and fgraph show prints it; one with no trigger or no impact is refused",
+    "fgraph status and fgraph context list the open Risks in a block of their own above the Backlog, and no open Risk is counted in the Backlog or named as the next item to start",
+    "fgraph complete of an open Risk with no Task takes its decision and the answer resolved, accepted, or mitigated where an item it depends on is completed, and the Risk is listed as completed with its answer",
+    "A Risk takes Tasks, is started by its id alone and never by a landing, and lands with the answer mitigated and its decision",
+    "fgraph complete of an open Risk with the answer occurred is taken once a Bug or a Story is filed during it, and refused before",
+    "A Risk stands under a Feature, which completes while the Risk is open, and fgraph show of the Feature lists its open Risks apart from its work items",
+    "The tools of fgraph mcp add a Risk and take its answer where they complete and land it",
+    "fgraph tracker push gives a Risk a counterpart of the type and the tag tracker.type-risk and tracker.tag-risk name",
+    "fgraph brief, about, graph, shortfall and knowledge take a Risk as they take the other kinds",
+]

@@ -1,0 +1,18 @@
+id = "B-0196"
+state = "backlog"
+title = "Cut the copies of a Spike's decision and of a removal reason that fgraph show prints from two to one"
+description = "Filed from the open lines S-0262#1 and S-0264#1, two copies of one fact against F-0050#2, on the word of the developer of 2026-12-15 (all), who took the first of the three ways S-0262#1 names: fgraph show skips the copy. Not taken: the criterion reading the line, which changes the criterion forms of F-0049, and leaving both copies. Whether the JSON form of fgraph show drops a field or keeps both is said by the draft and kept as built unless it breaks a reader. The steps are a recipe not yet run as written; the draft runs them and makes the observed exact. Its Tasks are drafted before its start."
+about = [
+    "knowledge-line",
+    "spike",
+    "removed",
+]
+complexity = "low"
+created = 2026-12-15 09:54:21+00:00
+filed_during = "S-0262"
+
+[criterion]
+observed = "fgraph show of a Spike landed with a decision prints that decision under its criterion and the same text again under Knowledge, as the line the landing keeps; fgraph show of a work item removed with --about or --governs prints its reason under reason and the same text under Knowledge. Seen in the samples of drafters sonnet-s0262 and sonnet-s0264 on 2026-12-10, and on Q-0017 of this record by reviewer sonnet-openfindings on 2026-12-15 (its decision field and Q-0017#2 hold the same text)."
+expected = "fgraph show prints the decision of a landed Spike once and the reason of such a removed item once; the knowledge line stays the one home in the record, and no key of an item file changes."
+steps = "In an empty throwaway repository: fgraph init; add a Spike with a hypothesis and its one Task, start it, note its progress, complete the Task, fgraph land it with --answer yes --decision \"D1\" --about record; fgraph show of the Spike and count the lines holding D1. Then add a Story, fgraph remove it with a reason \"R1\" and --about record; fgraph show of it and count the lines holding R1."
+seen_on = "0.58.0"

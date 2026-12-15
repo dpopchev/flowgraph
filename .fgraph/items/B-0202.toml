@@ -1,0 +1,18 @@
+id = "B-0202"
+state = "backlog"
+title = "Cut the completes of a removed Risk as mitigated that ask for an item it depends on from every one to none"
+description = "Found by drafter sonnet-s0321 on 2026-12-15. Worked after S-0321, which changes the same module of the close of a Risk."
+about = [
+    "risk",
+    "answer",
+]
+complexity = "low"
+created = 2026-12-15 20:38:52+00:00
+filed_during = "S-0321"
+amends = "S-0319"
+
+[criterion]
+observed = "fgraph complete R-0001 --answer mitigated of a removed Risk exits 2 and prints: fgraph: error: R-0001 is completed as mitigated once an item it depends on is completed: it depends on none, amend it with --depends-on ID. The advice cannot be followed: the Risk is removed."
+expected = "It exits 2 and prints: fgraph: error: R-0001 is removed already, as it does with the answer accepted."
+steps = "With the identity of git given by the environment, in an empty throwaway directory: git init -q -b main . ; git commit -q --allow-empty -m init ; fgraph init ; fgraph add risk \"The cache goes stale\" --trigger \"a stale read\" --impact \"wrong output\" ; fgraph remove R-0001 --reason \"not needed\" ; fgraph complete R-0001 --answer accepted --decision d ; fgraph complete R-0001 --answer mitigated --decision d"
+seen_on = "9d969583b"

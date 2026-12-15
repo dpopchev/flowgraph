@@ -21,18 +21,24 @@ seen_on = "0.58.0"
 
 [[tasks]]
 id = "T-1846"
-state = "backlog"
+state = "completed"
 title = "Print the rerun line of an open pull request in the help of land"
 description = "Changes src/flowgraph/parser/land_command.py and tests/functional/test_land_help_pull_request.py. First the phrase \"its pull request URL is open: ID waits for its merge\" is added to PHRASES of the test and seen failing; then PULL_REQUEST gains, after 'with \"landed ID at SHA\".', the sentence: A run again while its pull request is open, under development.approver = developer, prints \"its pull request URL is open: ID waits for its merge\" and opens none. The line itself is printed by waiting() of src/flowgraph/command/land_pull.py, which is read and not changed.\nargparse wraps the help at 80 columns when it is piped: a wording that splits \"waits for its merge\" over two lines fails the first half of the check, so the sentence is kept as written here.\nOut of bounds: every other file."
 check = "uv run fgraph land --help | grep -q \"waits for its merge\" && uv run fgraph land --help | tr -s \"[:space:]\" \" \" | grep -q \"its pull request URL is open: ID waits for its merge\""
 expected_output = "The help of fgraph land says that a run again while the pull request is open, under development.approver = developer, prints \"its pull request URL is open: ID waits for its merge\" and opens none; the words \"waits for its merge\" stand on one printed line, so the steps of B-0193 print 1. tests/functional/test_land_help_pull_request.py holds that line among its PHRASES."
 created = 2026-12-15 10:50:44+00:00
+started = 2026-12-15 10:51:04+00:00
+completed = 2026-12-15 10:51:37+00:00
+commit = "cde6f979246f2f5c9929d9b1a047cebc749e0f13"
 
 [[tasks]]
 id = "T-1847"
-state = "backlog"
+state = "completed"
 title = "Correct the approval of a landing through a pull request in docs/reference.md"
 description = "Changes docs/reference.md alone, one word near its line 3800.\nThe last Task of the work item: its commit runs the gate make check. It also names src/flowgraph/parser/land_command.py and tests/functional/test_land_help_pull_request.py, so a failure of the gate in one of them is fixed within it.\nOut of bounds: every other file."
 check = "grep -q \"needs no .--approved., since it\" docs/reference.md && ! grep -q \"takes no .--approved.\" docs/reference.md"
 expected_output = "docs/reference.md, in its paragraph on a landing through a pull request with the tracker named, says the landing is not held and needs no --approved, where it said it takes none: the flag is accepted there and changes nothing."
 created = 2026-12-15 10:50:45+00:00
+started = 2026-12-15 10:51:41+00:00
+completed = 2026-12-15 10:53:52+00:00
+commit = "fa75bbe947e2c688d0e0e5f25ea6ebb0918eec2d"

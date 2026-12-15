@@ -22,12 +22,13 @@ seen_on = "0daa47a65"
 
 [[tasks]]
 id = "T-1924"
-state = "backlog"
+state = "started"
 title = "Read a Risk in the check of a remove made off main"
 description = "Changes src/flowgraph/development/remove_started.py (the id is read with HELD_KINDS), tests/development/scope/test_remove_on_main.py (a started and a blocked Risk, on a branch and on main), tests/functional/test_complete_risk_state.py (new: the remove of a started Risk in its worktree exits 2 and writes nothing; the test that lands a removed Risk removes it on main and keeps its text, by a branch that holds a commit of its own) and docs/reference.md (the paragraph on the remove of a Risk). The one Task: its commit runs the gate make check.\nRead only: src/flowgraph/store/store.py, tests/functional/risk_setup.py, tests/functional/fake_git.py.\nOut of bounds: every other caller of parse_work_item_id_of_any_kind, and the rest of docs/reference.md, which S-0324 changes."
 check = "uv run pytest -q tests/development/scope/test_remove_on_main.py tests/functional/test_complete_risk_state.py && grep -q HELD_KINDS src/flowgraph/development/remove_started.py && grep -qF 'A started or blocked Risk is removed on main' docs/reference.md"
 expected_output = "src/flowgraph/development/remove_started.py refuses the remove of a started or a blocked Risk in its worktree as that of a Story, as tests/development/scope/test_remove_on_main.py and tests/functional/test_complete_risk_state.py pin, and docs/reference.md says so."
 created = 2026-12-15 22:52:05+00:00
+started = 2026-12-15 22:52:33+00:00
 
 [[knowledge]]
 kind = "finding"

@@ -11,6 +11,9 @@ started = 2026-12-15 10:10:39+00:00
 completed = 2026-12-15 10:33:00+00:00
 agent = "haiku-s0316"
 commit = "01e839937"
+progress = [
+    { text = "installed: make wheel install", noted = 2026-12-15 10:33:01+00:00 },
+]
 
 [criterion]
 given = "a record with a v* tag on main and, after it, commits on main and no work item completed"

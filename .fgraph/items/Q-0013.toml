@@ -52,6 +52,7 @@ kind = "decision"
 text = "fgraph never adds an item created in the tracker: fgraph tracker pull lists each item under tracker.area whose external name no item of the record holds, with its title and a ready fgraph add line of its kind (title, description and --external-name filled, the parts of its criterion left as TODO), writes nothing, and lists nothing for an item once it is added. Why: every item of the record stays valid with one step left to the developer and about 6 files of fgraph changed. Not taken: reading the acceptance criteria and refusing items without them (items with none refused on every pull), a new unshaped kind of item (about 30 files, two steps per item, S-0251#3). Decided by the coordinator on 2026-12-11 under F-0052#3, from the comparison of lane sonnet-q0013 (Q-0013 progress)."
 noted = 2026-12-11 21:09:58+00:00
 mark = "standing"
+side = "project"
 about = [
     "tracker",
     "backlog",

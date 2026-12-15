@@ -52,6 +52,15 @@ check = "uv run pytest -q --runxfail tests/functional/test_risk_work.py -k add_r
 expected_output = "src/flowgraph/parser/add.py takes --depends-on for a Risk, src/flowgraph/parser/untagged.py warns of a Risk about no term, and the tests of tests/functional/test_risk_work.py named add_risk hold no xfail mark and pass."
 created = 2026-12-15 15:54:27+00:00
 
+[[tasks]]
+id = "T-1881"
+state = "backlog"
+title = "Take a Risk in fgraph note and warn of the lines knowledge leaves out"
+description = "fgraph show prints the lines of a Risk. note --progress of a Risk stays refused, naming it, until S-0320. knowledge warns of each Risk that keeps a line and leaves it out; show of a line, as R-0001#1, warns alone with exit 0; place of one is refused with exit 2. Changes src/flowgraph/command/note.py, src/flowgraph/parser/unread.py, tests/functional/test_risk_work.py, tests/functional/test_add_risk.py (the row of note goes), tests/functional/test_risk_unread.py, tests/functional/test_note_progress.py, tests/functional/test_note_refused.py and docs/reference.md.\nRead only: src/flowgraph/across/knowledge_list.py.\nOut of bounds: src/flowgraph/mcp/ and the listing of knowledge itself (S-0325)."
+check = "uv run pytest -q --runxfail tests/functional/test_risk_work.py -k \"note or knowledge or place\""
+expected_output = "src/flowgraph/command/note.py keeps a finding, a decision or a deviation on a Risk, src/flowgraph/parser/unread.py warns of its lines where they are not listed yet, and the tests of tests/functional/test_risk_work.py named note, knowledge or place hold no xfail mark and pass."
+created = 2026-12-15 15:54:29+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The amend, the note and the remove of a Risk work in a sample of five Tasks, the first a guard, which passed make check (10288 passed), but invariant 4 cannot hold as written: fgraph status reads the four kinds alone, so it lists no removed Risk, and only fgraph show tells that it is removed. From the draft of sonnet-s0326 of 2026-12-15 on main at 3fc919968. With it: a Risk waits for a Story, an Upkeep, a Bug or a Spike; a blank response clears it; note --progress of a Risk stays refused until S-0320; a Feature's remove takes the Risks under it along, for the same reason. Left to later Stories: the list of the lines of a Risk and --supersedes of one (S-0325), the trigger, the impact and the response on the tool amend (S-0323), --filed-during of a Risk (S-0321). Not tried: a started Feature with a Risk under it, removed. Noted by the coordinator on 2026-12-15."

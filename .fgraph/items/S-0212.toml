@@ -82,6 +82,15 @@ supersedes = [
     "S-0212#1",
 ]
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0212#3 is answered by S-0212 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:47:15+00:00
+side = "process"
+supersedes = [
+    "S-0212#3",
+]
+
 [[progress]]
 text = "red: exit 1 with --runxfail (13 failed, each argparse exit 2 unrecognized --unreached); under the marks 13 xfailed"
 noted = 2026-12-04 20:18:10+00:00

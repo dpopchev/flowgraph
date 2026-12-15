@@ -41,12 +41,13 @@ commit = "56715943fd4d05afa818d9cff2a157a14c8152ef"
 
 [[tasks]]
 id = "T-1863"
-state = "backlog"
+state = "started"
 title = "Move settled out of the criterion model"
 description = "Changes src/flowgraph/criterion/settle.py (new), src/flowgraph/criterion/model.py, src/flowgraph/criterion/__init__.py and docs/domain-model.md (the line that says settled is in the model file). No behavior changes: the model file is at 249 lines against the limit of 250 of the gate, and the form of a Risk adds to it.\nRead only: tests/criterion/test_settled_word.py.\nOut of bounds: any other function of the model."
 check = "uv run python -c \"from flowgraph.criterion.settle import settled\" && uv run pytest -q tests/criterion"
 expected_output = "src/flowgraph/criterion/settle.py, a new file, holds settled, and flowgraph.criterion exports it as before."
 created = 2026-12-15 13:38:18+00:00
+started = 2026-12-15 13:41:18+00:00
 
 [[tasks]]
 id = "T-1864"

@@ -25,10 +25,16 @@ wheel: | $(DIST) ## Build the wheel into build/dist/
 	@$(UV) build --wheel --out-dir $(DIST) >/dev/null
 	$(call log_done,wheel built: $$(ls $(DIST)/*.whl))
 
+# A version is installed once, in a folder of its own, and fgraph in the bin folder links to the
+# latest: a command or a server running from a version never has it replaced (B-0199#2).
+FGRAPH_ROOT ?= $(HOME)/.local/share/flowgraph
+FGRAPH_BIN  ?= $(HOME)/.local/bin
+
 .PHONY: install
-install: wheel ## Install the built wheel as a uv tool
-	@$(UV) tool install --force --reinstall $$(ls $(DIST)/*.whl) >/dev/null
-	$(call log_done,fgraph installed as a uv tool from $$(ls $(DIST)/*.whl))
+install: wheel ## Install the built wheel in the folder of its version unless it is there
+	@say=$$($(RUN) python scripts/utils/install_fgraph.py --wheel $$(ls $(DIST)/*.whl) \
+		--root $(FGRAPH_ROOT) --bin $(FGRAPH_BIN) --python $(PYTHON_VERSION)) || { echo "$$say"; exit 1; }; \
+	$(call _log_line,$(GREEN),DONE,$$say)
 
 # The smoke run: the built wheel installed alone into a venv of its own under
 # $(SMOKE) runs fgraph init, add story and status on a record of its own, status

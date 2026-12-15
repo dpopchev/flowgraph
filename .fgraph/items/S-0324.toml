@@ -18,6 +18,11 @@ depends_on = [
     "S-0317",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0324 on 2026-12-16 with the code of main at 044336051 against the fake tracker of tests/tracker/pushed.py, 1 run each; no real tracker was called, so what Azure DevOps accepts is not seen. (1) The push creates one counterpart of the Risk, type Issue, tag risk, its Feature the parent; a second push sends nothing and changes no file. (2) With tracker.tag-risk unset it is sent no tag; with tracker.type-risk unset plan and push exit 2 with \"no type is set for R-0001, a risk: set tracker.type-risk\", as a Story with tracker.type-story unset, which is how the invariant is read (S-0324#1). (3) The counterpart is Done once the Risk is completed, stepped by fgraph complete itself, so the next push sends nothing; a Risk completed as accepted or resolved before its first push is created as Done, a removed one as Removed. The installed fgraph 0.60.0 exits 2 for status and config show on a record that holds tracker.type-risk, as the docs say."
+on = 2026-12-15 23:02:22+00:00
+
 [criterion]
 given = "a record with a tracker set and an open Risk"
 when = "fgraph tracker push is run, then again once the Risk is completed"

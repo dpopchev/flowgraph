@@ -33,6 +33,15 @@ guard = true
 expected_output = "tests/functional/test_mcp_risk.py, a new file, holds the three invariants of S-0323 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0323."
 created = 2026-12-15 21:54:04+00:00
 
+[[tasks]]
+id = "T-1913"
+state = "backlog"
+title = "Cut the descriptions of the tools array that repeat the name of their argument"
+description = "The descriptions that go: id of the moves, of amend and of reorder; reason and waiting_on of block; filed_during and depends_on of the adds; output of add_task; means of add_term; before of reorder. Every fact a caller needs stays: the form of an id is in the instructions of the server, as S-0001, T-0001 or R-0001, and the word none of depends_on in amend stays. 18996 leaves the room the next Task takes; the ceiling is not changed. Changes src/flowgraph/mcp/moves.py, src/flowgraph/mcp/adds.py, src/flowgraph/mcp/planning.py (its constant ID, used by nothing, goes), src/flowgraph/mcp/protocol.py and tests/mcp/tools/test_listed_size.py (two tests: which tools still describe their id, and the instructions).\nRead only: src/flowgraph/mcp/tools.py, src/flowgraph/mcp/stdio.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/mcp/tools/test_listed_size.py && uv run python -c \"import json; from flowgraph.mcp.stdio import SERVED; from flowgraph.mcp.tools import tool_listed; raise SystemExit(len(json.dumps([tool_listed(t) for t in SERVED], separators=(chr(44), chr(58)))) > 18996)\""
+expected_output = "src/flowgraph/mcp/moves.py, src/flowgraph/mcp/adds.py and src/flowgraph/mcp/planning.py list no such description, src/flowgraph/mcp/protocol.py says the form of an id once, and the array is at most 18996 characters."
+created = 2026-12-15 21:54:05+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of S-0323 are the draft of sonnet-s0323 of 2026-12-15 on main at 403585fc7 (make check exit 0, 10457 passed), agreed by the coordinator with one change: the tool complete refuses the answer accepted of a Risk alone, by its id, since a Spike may name an option accepted. Measured: add_risk is 851 characters of the tools array and the Risk in the text of complete 38; 913 are freed from descriptions that repeat the name of their argument or what the refusal says, the id of eleven tools among them, said once in the instructions of the server; the array ends at 19861 under the ceiling of 19885, which is not raised. The refusal of accepted follows the request of the Feature, that this answer is never an agent's (F-0055#4), and the way of config_set and land (B-0150#3); the command line stays open to whoever has a shell. Not taken: the tools taking it as any answer, which leaves the rule to each session; a mark the command reads, code outside the server for the same refusal; a flag (F-0055#1). The developer is told and may turn it back: one Task holds it. Noted by the coordinator on 2026-12-15."

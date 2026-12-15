@@ -1,0 +1,18 @@
+id = "B-0190"
+state = "backlog"
+title = "Cut the meanings fgraph gives a term of the process that say a knowledge line is never amended, although fgraph place sets its side once, from one to none"
+description = "Found by the coordinator on 2026-12-15 at the landing of S-0313: the decision S-0313#3 says the passages that state the rule are reworded, and the description of S-0313 left the meaning of the term to the coordinator on main; fgraph amend knowledge-line --means refuses it with \"knowledge-line cannot be amended: it is a term of the process\", since the 22 terms of the process and their meanings are a closed set in the code (S-0308#2). So the meaning is changed in the code, by a Task. The observed and the expected give the meaning as the brief of an item prints it; the drafter makes the printed line exact. Its Tasks are drafted before its start, and it changes the file U-0127 changes, so the two are worked one after the other."
+about = [
+    "knowledge-line",
+    "term",
+    "side",
+]
+complexity = "low"
+created = 2026-12-15 07:19:58+00:00
+filed_during = "S-0313"
+
+[criterion]
+observed = "fgraph terms exits 0 and the line of the term knowledge-line gives its meaning as \"A finding, a decision or a deviation noted on a work item or a Feature, with its text and the time it was noted, never amended or removed.\""
+expected = "fgraph terms exits 0 and the line of the term knowledge-line gives its meaning as \"A finding, a decision or a deviation noted on a work item or a Feature, with its text and the time it was noted, never removed and never amended but for its side, set once.\""
+steps = "git init; git commit --allow-empty -m init; fgraph init; fgraph terms"
+seen_on = "1f90a627d"

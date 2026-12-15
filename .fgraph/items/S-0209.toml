@@ -120,3 +120,12 @@ noted = 2026-12-05 12:55:22+00:00
 kind = "deviation"
 text = "T-1024 removed on 2026-12-05 on the word of the developer (remove): its docs output (README.md, docs/domain-model.md) landed in b6580263 of T-1158 through the defect B-0098, filed during S-0209; T-1158 holds it."
 noted = 2026-12-05 13:23:19+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0209#1 is answered by the decision B-0087#5, a word ending in a slash shares no file at a start (src/flowgraph/development/overlap.py); the refusal for a file a Task only cites is the Bug B-0195 (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:56:11+00:00
+side = "project"
+supersedes = [
+    "S-0209#1",
+]

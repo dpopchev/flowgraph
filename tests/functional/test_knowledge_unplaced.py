@@ -38,19 +38,16 @@ def record(tmp_path: Path) -> Path:
     return tmp_path
 
 
-@pytest.mark.xfail(strict=True)
 def test_unplaced_lists_the_line_with_no_side_and_neither_other(record: Path) -> None:
     out = fgraph(["knowledge", "--unplaced"], record).out
     assert (THIRD in out, FIRST in out, SECOND in out) == (True, False, False)
 
 
-@pytest.mark.xfail(strict=True)
 def test_unplaced_json_holds_that_one_line_with_its_side_null(record: Path) -> None:
     lines = json.loads(fgraph(["knowledge", "--unplaced", "--format", "json"], record).out)
     assert [(line["text"], line["side"]) for line in lines["lines"]] == [(THIRD, None)]
 
 
-@pytest.mark.xfail(strict=True)
 def test_unplaced_with_side_is_refused_with_exit_2_naming_both_options(record: Path) -> None:
     outcome = fgraph(["knowledge", "--unplaced", "--side", "project"], record)
     last = outcome.err.splitlines()[-1]
@@ -61,7 +58,6 @@ def test_unplaced_with_side_lists_nothing(record: Path) -> None:
     assert fgraph(["knowledge", "--unplaced", "--side", "project"], record).out == ""
 
 
-@pytest.mark.xfail(strict=True)
 def test_once_placed_unplaced_lists_no_line_and_says_so(record: Path) -> None:
     placed = fgraph(["place", "S-0001#3", "--side", "project"], record)
     outcome = fgraph(["knowledge", "--unplaced"], record)

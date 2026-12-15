@@ -105,6 +105,15 @@ kind = "decision"
 text = "The developer decided on 2026-12-05 (docs-only): T-1032 is removed, README.md holding no passage on the refused cycle; the replacement Task says it in docs/domain-model.md alone."
 noted = 2026-12-05 10:16:03+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0074#2 is answered by B-0074 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:47:11+00:00
+side = "process"
+supersedes = [
+    "B-0074#2",
+]
+
 [[progress]]
 text = "red: exit 1 (status, show, knowledge, brief, write: exit 0 against 2 under --runxfail)"
 noted = 2026-12-05 09:27:50+00:00

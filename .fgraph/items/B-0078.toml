@@ -58,6 +58,7 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (agree group 3): the wide run of the check of T-1061 uses --basetemp=local/tmp/b0078, under local/ of the worktree (a folder .gitignore names), in place of $HOME/.cache/fgraph-tmp: the repository of the worktree encloses it, so the run proves the ceiling whether /home/dimitar holds a git repository or not, and writes nothing outside the worktree. The check, the output and the description of T-1061 are amended so. Not run: the check is read, not tried. The Tasks of B-0078 are still first drafts, reviewed before its lane starts."
 noted = 2026-12-04 18:14:59+00:00
 mark = "standing"
+side = "process"
 
 [[knowledge]]
 kind = "decision"

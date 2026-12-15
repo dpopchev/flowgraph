@@ -3797,7 +3797,7 @@ fgraph land S-0001 --message "feat: land the first Story" --approved
 
 Under `[development] merge = "pull-request"` with the tracker named
 (`[tracker] name`), the merge of the pull request in the tracker is the approval
-of the developer: the landing is not held and takes no `--approved`, since it
+of the developer: the landing is not held and needs no `--approved`, since it
 opens the pull request and completes the work item only once it is merged.
 Every other combination under `approver = "developer"` is held as above.
 

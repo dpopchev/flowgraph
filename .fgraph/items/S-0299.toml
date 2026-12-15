@@ -83,3 +83,12 @@ kind = "finding"
 text = "The draft of S-0299 by haiku-s0299 on 2026-12-14, on main at 31b3f51d0: the refusal in item_added (src/flowgraph/parser/added.py) covers fgraph add spike and the tool add_spike, which runs the same add; 78 existing tests add a Spike with no such lines and fail under the sample (58 failed, 23 errors), all passing at the parent, so T-1715 gives them the lines before T-1716 refuses; of the 21 Spikes of the record of flowgraph, Q-0001 to Q-0012 hold neither line and Q-0013 to Q-0021 both, and no read checks a description, so none is hurt. Not filed: a Task giving the tool add_spike a field description of the two lines (+63 bytes of the listed tools, the CEILING of tests/mcp/tools/test_listed_size.py from 19550 to 19613). Open: src/flowgraph/tracker/new_lines.py add_line (lines 44-53) prints \"fgraph add spike --hypothesis TODO --description TEXT\" for a counterpart, which is refused once S-0299 lands unless that text holds both lines. Not run by the drafter: the check of T-1715, the help change, make check."
 noted = 2026-12-14 11:33:20+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0299#1 is answered by B-0186, completed: the add of a Spike pulled from the tracker carries the two lines of its description (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:56:06+00:00
+side = "project"
+supersedes = [
+    "S-0299#1",
+]

@@ -18,6 +18,11 @@ depends_on = [
     "S-0317",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0321 on 2026-12-15 with the code of main at 01d7733f3, which holds the landing 0f3380b43, a throwaway repository per case, 1 run each. (1) With a Bug filed during R-0001, then with a Story: complete --answer occurred exit 0, the Risk listed as completed with answer occurred, the filed item in Backlog; graph, knowledge, shortfall and show of the Bug exit 0 after it. (2) With none filed, then with the only Bug removed: exit 2, \"R-0001 is completed as occurred once a Bug or a Story is filed during it: none is, file it with --filed-during R-0001\", every file of the record the same by checksum, the Risk still open."
+on = 2026-12-15 20:54:08+00:00
+
 [criterion]
 given = "a record with an open Risk"
 when = "fgraph complete R-0001 --answer occurred --decision TEXT is run"

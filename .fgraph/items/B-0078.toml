@@ -75,6 +75,15 @@ kind = "deviation"
 text = "On the word of the developer of 2026-12-04 (session): the ceiling moves from a function-scoped fixture at str(tmp_path.parent) to a session-scoped autouse fixture at str(tmp_path_factory.getbasetemp()). Lane sonnet-b0078 found 11 tests of tests/functional/test_mcp_planning.py failing on the wide line: their module-scoped fixtures filed and twin build records, and start fgraph mcp, before a function-scoped fixture sets the variable (cause inferred by the coordinator; the lane read it as filed0 lying outside the ceiling). The check is unchanged. The expected output still words the ceiling as str(tmp_path.parent) through monkeypatch, since fgraph amends the output of a Task in Backlog alone; the description governs the how."
 noted = 2026-12-04 20:12:03+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0078#1 is answered by B-0078 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:49:05+00:00
+side = "process"
+supersedes = [
+    "B-0078#1",
+]
+
 [[progress]]
 text = "red: exit 1 (file absent); under --runxfail test (1) fails on the inner session returncode"
 noted = 2026-12-04 20:07:47+00:00

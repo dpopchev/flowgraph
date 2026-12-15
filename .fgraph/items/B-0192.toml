@@ -1,0 +1,18 @@
+id = "B-0192"
+state = "backlog"
+title = "Cut the start warnings and complete refusals of a Task whose check already passes that tell to remove it and add it again with --guard from every one to none"
+description = "Filed from the open line B-0157#1 on the word of the developer of 2026-12-15 (all), after the review of the open lines by sonnet-openfindings, which read both texts still in the code on fgraph 0.58.0. The texts are pinned by tests/functional/test_start_warns_passing_check.py, tests/development/task_red/test_task_red.py and tests/functional/test_complete_red_proof.py, and quoted in docs/reference.md and docs/domain-model.md. The draft runs the steps first: if the advice works as written on a started Task, the Bug is not one and is removed. Its Tasks are drafted before its start."
+about = [
+    "task",
+    "guard",
+]
+complexity = "low"
+created = 2026-12-15 09:54:13+00:00
+filed_during = "B-0157"
+amends = "B-0157"
+
+[criterion]
+observed = "The warning fgraph start prints for a Task whose check already passes (WARNING of src/flowgraph/development/task_started.py) and the refusal of fgraph complete for it (ALREADY of src/flowgraph/development/task_red.py) both tell to remove the Task and add it again with --guard; fgraph amend of a started Task exits 2 with \"T-0003 is started: its title, its output and its check are amended in Backlog alone\" (seen on fgraph 0.53.0 by drafter haiku-b0157 on 2026-12-11). Whether fgraph remove of a started Task in its worktree works, which would make the advice right, was not run."
+expected = "Each of the two texts names a move fgraph accepts for a Task in the state it is in: for a started Task the move that makes it a guard or replaces it, shown to exit 0 in a run; the texts of fgraph add stay as B-0157 and B-0181 left them."
+steps = "In an empty throwaway repository: fgraph init with the development on; add one Story with one Task whose check is the command true; fgraph start the Story, then fgraph start the Task in its worktree and read the warning; commit a file with fgraph commit; fgraph complete the Task and read the refusal; then run the move each text names and read its exit status."
+seen_on = "0.58.0"

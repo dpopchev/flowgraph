@@ -110,6 +110,7 @@ kind = "decision"
 text = "A knowledge line already noted gets its side set once on the line itself, by fgraph place REF --side project or process: the key side is written into the line's own table, a line that holds a side is refused, and nothing else of the line changes, its text, ref, kind and mark staying as noted. This is the one exception to a knowledge line never being amended, and the passages that state the rule say so. Why: half the code of the other route and no read changed (6 source files against 13, S-0313#2); no line, ref or graph node is added for a placement, where this record has 136 live standing lines to place; and it keeps the side written on the line, as Q-0022#2 says. Not taken: a later line that names the old one and its side, which leaves every stored line untouched but puts sides in a second place and adds a visible line per placement. Decided by the developer on 2026-12-15 (on-line)."
 noted = 2026-12-15 06:41:20+00:00
 mark = "standing"
+side = "project"
 about = [
     "knowledge-line",
     "side",

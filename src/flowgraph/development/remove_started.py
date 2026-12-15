@@ -20,7 +20,7 @@ from flowgraph.development.on_main import check_on_main
 from flowgraph.item.commands import Written
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.record import Config
-from flowgraph.store.store import Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.work_item import IN_PROGRESS, WorkItemIdError, work_item_id_text
 
 # The line of a branch left, and of a branch removed with its worktree and without one.
@@ -38,7 +38,7 @@ def check_remove_on_main(item: str, store: Store, record: Path, open_git: OpenGi
     development off too, as a complete is.
     """
     try:
-        item_id = parse_work_item_id_of_any_kind(item)
+        item_id = parse_work_item_id_of_any_kind(item, HELD_KINDS)
     except WorkItemIdError:
         return
     named = work_item_id_text(item_id)

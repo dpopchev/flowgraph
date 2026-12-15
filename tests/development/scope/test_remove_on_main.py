@@ -9,9 +9,10 @@ import pytest
 from flowgraph.development.commit import WorkTree
 from flowgraph.development.remove_started import check_remove_on_main
 from flowgraph.development.scope import NotOnMainError
+from flowgraph.risk import RISK
 from flowgraph.store.store import Store
 from flowgraph.story import STORY
-from flowgraph.work_item import WorkItemRow
+from flowgraph.work_item import Kind, WorkItemRow
 
 pytestmark = pytest.mark.command
 
@@ -27,11 +28,11 @@ def never(*_: object) -> Never:
     raise AssertionError("the check asks for the rows, the branch and the work tree of main")
 
 
-def store(state: str) -> Store:
-    """The store of a record whose Story S-0001 is in that state."""
+def store(state: str, kind: Kind = STORY, named: str = "S-0001") -> Store:
+    """The store of a record whose work item of that kind and id is in that state."""
     return Store(
-        find_work_item_rows=lambda kind: (
-            [WorkItemRow("S-0001", "a title", state, created=CREATED)] if kind == STORY else []
+        find_work_item_rows=lambda found: (
+            [WorkItemRow(named, "a title", state, created=CREATED)] if found == kind else []
         ),
         load_work_item=never,
         find_work_item_detail=never,
@@ -65,6 +66,28 @@ def test_a_started_work_item_removed_on_a_branch_names_the_work_tree_on_main(sta
         r" /src/project\.worktrees/S-0001-a-slug is on wi/S-0001-a-slug$",
     ):
         check_remove_on_main("S-0001", store(state), RECORD, lambda _: work_tree(BRANCH))
+
+
+@pytest.mark.parametrize("state", ["started", "blocked"])
+def test_a_started_risk_removed_on_a_branch_names_the_work_tree_on_main(state: str) -> None:
+    with pytest.raises(
+        NotOnMainError,
+        match=r"^R-0001 is removed on main, in /src/project:"
+        r" /src/project\.worktrees/S-0001-a-slug is on wi/S-0001-a-slug$",
+    ):
+        check_remove_on_main(
+            "R-0001", store(state, RISK, "R-0001"), RECORD, lambda _: work_tree(BRANCH)
+        )
+
+
+@pytest.mark.parametrize("state", ["started", "blocked"])
+def test_a_started_risk_removed_on_main_passes(state: str) -> None:
+    assert (
+        check_remove_on_main(
+            "R-0001", store(state, RISK, "R-0001"), RECORD, lambda _: work_tree("main")
+        )
+        is None
+    )
 
 
 @pytest.mark.parametrize("state", ["started", "blocked"])

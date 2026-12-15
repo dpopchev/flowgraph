@@ -56,6 +56,7 @@ kind = "decision"
 text = "Plan agreed by the coordinator on 2026-12-09 on the word of the developer (make and record decision in sake of the progress): the four Tasks drafted by drafter haiku-b0096 are filed as two, one per file (docs/reference.md, docs/domain-model.md), each check the drafter's seen failing before and passing after; complexity low. Out of scope as other rules: governs_path at docs/domain-model.md near 1014 and the gitignore lines near docs/reference.md:4036 and docs/domain-model.md:4339. The criterion is proved by the step 1 read of the item and the rule run of its steps 2 and 3."
 noted = 2026-12-09 20:09:31+00:00
 mark = "standing"
+side = "process"
 about = [
     "task",
 ]

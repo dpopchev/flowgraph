@@ -42,6 +42,15 @@ check = "uv run pytest -q tests/mcp/tools/test_listed_size.py && uv run python -
 expected_output = "src/flowgraph/mcp/moves.py, src/flowgraph/mcp/adds.py and src/flowgraph/mcp/planning.py list no such description, src/flowgraph/mcp/protocol.py says the form of an id once, and the array is at most 18996 characters."
 created = 2026-12-15 21:54:05+00:00
 
+[[tasks]]
+id = "T-1914"
+state = "backlog"
+title = "Add the tool add_risk to fgraph mcp"
+description = "It takes title, trigger and impact, which it needs, and response, parent, complexity, depends_on, filed_during, about and description; realizes, amends and external_name are refused, as the command has none. Changes src/flowgraph/mcp/adds.py, src/flowgraph/mcp/moves.py (the text of complete), docs/agents.md (a test asks that it names every tool), tests/mcp/adds/test_add_risk_tool.py (new), tests/mcp/adds/test_add_tools.py, tests/mcp/moves/test_move_tools.py and tests/functional/test_mcp_risk.py (the marks, and the sentence of its docstring on them).\nRead only: src/flowgraph/mcp/tools.py, src/flowgraph/parser/add.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/mcp/adds/test_add_risk_tool.py tests/mcp/adds/test_add_tools.py tests/mcp/moves/test_move_tools.py tests/mcp/tools/test_listed_size.py tests/functional/test_mcp_risk.py tests/functional/test_agents.py && ! grep -q xfail tests/functional/test_mcp_risk.py"
+expected_output = "src/flowgraph/mcp/adds.py serves add_risk and src/flowgraph/mcp/moves.py says that complete takes a Risk; tests/functional/test_mcp_risk.py holds no xfail and passes."
+created = 2026-12-15 21:54:07+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of S-0323 are the draft of sonnet-s0323 of 2026-12-15 on main at 403585fc7 (make check exit 0, 10457 passed), agreed by the coordinator with one change: the tool complete refuses the answer accepted of a Risk alone, by its id, since a Spike may name an option accepted. Measured: add_risk is 851 characters of the tools array and the Risk in the text of complete 38; 913 are freed from descriptions that repeat the name of their argument or what the refusal says, the id of eleven tools among them, said once in the instructions of the server; the array ends at 19861 under the ceiling of 19885, which is not raised. The refusal of accepted follows the request of the Feature, that this answer is never an agent's (F-0055#4), and the way of config_set and land (B-0150#3); the command line stays open to whoever has a shell. Not taken: the tools taking it as any answer, which leaves the rule to each session; a mark the command reads, code outside the server for the same refusal; a flag (F-0055#1). The developer is told and may turn it back: one Task holds it. Noted by the coordinator on 2026-12-15."

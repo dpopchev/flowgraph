@@ -49,6 +49,15 @@ noted = 2026-12-04 18:15:00+00:00
 mark = "standing"
 side = "project"
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0054#1 is answered by U-0054 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:47:55+00:00
+side = "process"
+supersedes = [
+    "U-0054#1",
+]
+
 [[progress]]
 text = "red: exit 2 (collection error: waits_on not importable from flowgraph.status.waits)"
 noted = 2026-12-05 18:32:16+00:00

@@ -1,5 +1,5 @@
 id = "B-0191"
-state = "backlog"
+state = "removed"
 title = "Cut the refused pushes of main that fgraph release prints with no command to run from every one to none"
 description = "Filed from the open line B-0148#1 on the word of the developer of 2026-12-15 (all), after the review of the open lines by sonnet-openfindings: B-0148 changed the last push of a landing alone, and the release has the same gap. Its observed and its steps are read from the code and not run; the draft runs the steps in a throwaway record and makes both exact before its start. Its Tasks are drafted before its start."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-15 09:54:11+00:00
+removed = 2026-12-15 10:03:22+00:00
+reason = "Not shown: the steps of B-0191 never reach the line it names, since fgraph release pushes main only when delivery.bump or delivery.install made a commit and the steps set neither (B-0191#1, the three runs of drafter haiku-b0191 on 2026-12-15 on fgraph 0.58.0); its observed was read from the code and never run. Not taken: a rerun with delivery.bump set and the steps rewritten, and widening the Bug to the refused push of the tag, which those runs did show printing \"it is not pushed\" with no command to run. Filed again when a refused push at a release is met with nothing to run next. Removed on the word of the developer of 2026-12-15 (remove B-0191)."
 filed_during = "B-0148"
 amends = "B-0148"
 

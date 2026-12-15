@@ -44,3 +44,12 @@ kind = "finding"
 text = "From the draft of read-only subagent sonnet-u0058 of 2026-12-04: the home proposed for Slug, SlugError, make_slug and slug_of_title is a new src/flowgraph/work_item/slug.py (it imports re and dataclasses alone, so it adds no pair; development and item already import work_item). It assumes Q-0006 keeps development above item and work_item at the bottom. work_item is in pairs with item, knowledge, record and relation, so if Q-0006 orders a lower leaf for ids and slugs, a later step may move slug.py there; only the module path of the Task would change."
 noted = 2026-12-04 09:23:10+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: U-0058#1 is answered by U-0058 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:49:10+00:00
+side = "process"
+supersedes = [
+    "U-0058#1",
+]

@@ -1,0 +1,22 @@
+id = "S-0312"
+state = "backlog"
+title = "A developer notes a knowledge line on the side of the project or of the process"
+description = "An interim leaf of the third criterion of F-0054, landed before S-0309, which reads what this Story writes: the Given of S-0309 needs a line of each side, and nothing writes a side today (fgraph note --side is refused as an unrecognized argument, and a side key written into an item file is refused as no key of its state). Governed by Q-0022#2: the side is written on the line by whoever notes it, project or process, and a line with no side is unplaced, never guessed. Found by the draft of sonnet-s0309 on 2026-12-15, whose sample of this Story and S-0309 together changed about 15 source files for the writer and broke 13 existing tests that pin the JSON keys of a line. The tool note of fgraph mcp takes the side as the command does. Left out: the reads that list one side alone (S-0309), the side on the nodes of fgraph graph (S-0310), and placing a line already noted. Its Tasks are drafted before its start."
+parent = "F-0054"
+about = [
+    "knowledge-line",
+    "side",
+]
+complexity = "medium"
+created = 2026-12-15 05:10:03+00:00
+filed_during = "Q-0022"
+
+[criterion]
+given = "a record with a work item"
+when = "the developer runs fgraph note ID --finding TEXT --side project"
+invariants = [
+    "the line is kept with its side: fgraph show and fgraph knowledge print it with (side project), and their JSON holds \"side\": \"project\" for it",
+    "a line noted with no --side is kept as today, and its JSON holds \"side\": null",
+    "a side that is neither project nor process is refused with exit 2 and no line is kept",
+    "a progress line given --side is refused with exit 2, as one given --mark is",
+]

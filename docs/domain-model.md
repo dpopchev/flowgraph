@@ -1101,7 +1101,7 @@ its count and each linked item is one line, its id, its bucket and its title.
   a started work item is read, completed ones too. A ref no line holds is refused, exit 2,
   in one line: `S-0001#9 is no knowledge line of the record: fgraph knowledge lists each
   line with its ref`. `--format json` prints `governs`, `item`, `kind` (`line`), `ref`,
-  `started` (`bucket`, `id`, `names`, `title`), `superseded_by` (the nine keys of a line)
+  `started` (`bucket`, `id`, `names`, `title`), `superseded_by` (the ten keys of a line)
   and `text`. It is read by `line_touched` of `src/flowgraph/about/touched.py` with
   `named_paths` of `src/flowgraph/brief/model.py`, the rule of governing, and worded by
   the same module. `fgraph brief` tells the agent of a started work item (S-0172)
@@ -1115,7 +1115,7 @@ its count and each linked item is one line, its id, its bucket and its title.
   or `(gate part of lane)`. The walk goes up, as `fgraph about` of a term goes. A
   file no live line governs is said so in one line, exit 0; a word that is none of an id,
   a ref, a term and a file is refused, exit 2, in the one line above. A file is read from the disk or from the lines that govern it, never
-  from git. `--format json` prints `governed_by` (the nine keys of a line), `kind`
+  from git. `--format json` prints `governed_by` (the ten keys of a line), `kind`
   (`file`), `path` and `terms` (`from`, `meaning`, `name`, `relation`). It is read by
   `terms_reached` of `src/flowgraph/across/term_reach.py`, worded by `src/flowgraph/about/rules.py`
   and asked through `src/flowgraph/about/through.py`. The reading of path-to-invariant
@@ -1676,7 +1676,8 @@ worktree of the work item, and answers with its line, `committed T-0001 of S-000
 the tool `complete` takes, so a Task is committed and completed with no shell (S-0164);
 `src/flowgraph/mcp/moves.py` holds it.
 Also, the tool note takes the options of fgraph note (B-0048): mark -- standing or open, passed
-as --mark=standing or --mark=open -- and about, governs and supersedes, lists passed once per
+as --mark=standing or --mark=open -- side -- project or process, passed as --side=project or
+--side=process -- and about, governs and supersedes, lists passed once per
 value as --about=TERM, --governs=PATH and --supersedes=REF after the text; a progress line given
 one is refused by fgraph in its own line.
 The id of the tool start is optional:
@@ -3053,7 +3054,14 @@ and its merge tool.
   lines under `Knowledge (n)` after the Tasks, each with its kind, its date and
   its text, and no heading when there is none; the mark follows the text as
   `(standing)` or `(open)`, as in the line
-  `  finding  2026-11-22 UTC  is the queue one file too  (open)`. The later line of
+  `  finding  2026-11-22 UTC  is the queue one file too  (open)`. A knowledge line
+  is placed on a side when it is noted, with `fgraph note ID --finding TEXT --side
+  project` or `--side process` (Q-0022#2): the table holds the key `side`, written
+  only when given, so a file without it reads as no side, and a file with another
+  word is refused when read, naming the file; the views end the line with
+  `(side project)` right after its mark, and with nothing for a line with no
+  side, never guessed, and every JSON line holds `side`, the word or null, among its
+  ten keys; another word exits 2 by the choices of the option, nothing written. The later line of
   a supersede holds the key `supersedes`, the list of the refs it names, only
   when it names some; `fgraph note` takes `--supersedes REF` once per line. The
   file written is that of the item the later line is noted on, saved whole as
@@ -3085,7 +3093,9 @@ and its merge tool.
   item or a Task of it`), `--about` or `--governs` (`a progress line takes no
   --about and no --governs: it is no knowledge line`), `--mark`
   (`a progress line takes no --mark: it is no knowledge line`: a mark is for
-  a knowledge line, and a progress line keeps none), `--supersedes`
+  a knowledge line, and a progress line keeps none), `--side`
+  (`a progress line takes no --side: it is no knowledge line`: a progress line
+  is placed on no side), `--supersedes`
   (`a progress line takes no --supersedes: it is no knowledge line`: a progress
   line supersedes no line and none supersedes it, B-0037), a blank text (`text is
   empty`) and an id the record does not hold (`no Task T-0009 in the record`,

@@ -24,6 +24,16 @@ invariants = [
     "a command that would change the Risk or write an item that names it, and a command that never takes one, writes nothing, says so on error output and exits 2",
 ]
 
+[[tasks]]
+id = "T-1862"
+state = "backlog"
+title = "Write the criterion test of fgraph add risk"
+description = "Changes tests/functional/test_add_risk.py alone, run end to end through run on a record in a temporary directory. It covers: the add and the show of a Risk, as text and as JSON; the two refusals of a missing option, with no item written; each relation taken, and refused in the words a Story's is; the warning of status, context, graph and shortfall after their whole output, exit 0; the warning alone and exit 0 of about and brief given the Risk; exit 2, nothing on standard output and the record unchanged for amend, start, block, unblock, complete, land, remove, note and hand given the Risk, for an add that names it (--parent of a Task, --depends-on, --filed-during) and for goal, verify, reorder and commit; a start with no id that starts no Risk. Run the file once with --runxfail before the commit and see each test fail.\nRead only: tests/functional/command.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_add_risk.py && grep -q xfail tests/functional/test_add_risk.py"
+guard = true
+expected_output = "tests/functional/test_add_risk.py, a new file, holds the five invariants of S-0317 as tests, each marked pytest.mark.xfail(strict=True) with a reason naming S-0317."
+created = 2026-12-15 13:38:16+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "A Risk is added and shown safely when it stands beside the four kinds every command loops over, in a list of its own that only the commands taught to read it use. From the draft of opus-s0317 of 2026-12-15 on main at 62f51f164: eight Tasks, the first a guard; its sample passed make check (10232 passed), 43 files, +911 -121. With the Risk put in the one list instead, 67 tests failed, fgraph start with no id started the Risk as work, and an item filed during a Risk made every command tried exit 2. Invariant 4 cannot be held as written: goal, verify, reorder and commit never take a Risk, so they refuse its id, and it does not say that a listing still prints its output before the warning. Named by no Story of F-0055: the amend, the note and the remove of a Risk, and its depends_on, which S-0319 needs. Seen beside it: the prefix R makes r1 and r2 ids, so a term of such a name is refused, read in the code and not run. Not tried: the tracker with a Risk, and the time on a large record."

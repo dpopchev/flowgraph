@@ -86,3 +86,16 @@ about = [
     "knowledge-line",
     "spike",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph show prints the decision of a landed Spike once: it skips the copy, and the knowledge line stays the one home (F-0050#2). Built as the Bug B-0196. Not taken: the criterion reading the line, which changes the criterion forms of F-0049, and leaving both copies. Decided by the developer on 2026-12-15 (all)."
+noted = 2026-12-15 09:55:51+00:00
+side = "project"
+about = [
+    "knowledge-line",
+    "spike",
+]
+supersedes = [
+    "S-0262#1",
+]

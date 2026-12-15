@@ -16,3 +16,13 @@ observed = "fgraph terms exits 0 and the line of the term knowledge-line gives i
 expected = "fgraph terms exits 0 and the line of the term knowledge-line gives its meaning as \"A finding, a decision or a deviation noted on a work item or a Feature, with its text and the time it was noted, never removed and never amended but for its side, set once.\""
 steps = "git init; git commit --allow-empty -m init; fgraph init; fgraph terms"
 seen_on = "1f90a627d"
+
+[[knowledge]]
+kind = "finding"
+text = "B-0190 was filed by the coordinator on a false premise, for the developer to rule on before it is worked: the meaning of the term knowledge-line is not in the code but in the term file of this record, added on 2026-11-23; src/flowgraph/term/process.py holds the 22 names alone (drafter haiku-u0127 on 2026-12-15, main at 444116db0). So its steps do not reproduce: a record made by fgraph init holds no term knowledge-line, nothing seeding the 22 names (S-0307#1), and fgraph terms there prints no such line. What is true: on this record the meaning still reads \"never amended or removed\", and fgraph amend knowledge-line --means refuses it with \"knowledge-line cannot be amended: it is a term of the process\", a refusal by the name alone that S-0308#1 kept on purpose. The choice: rewrite B-0190 as an item that lets a developer reword the meaning of a term of the process, its name and its side staying fixed; or remove it and leave the meaning as it reads, the exception carried by S-0313#3 and the docs."
+noted = 2026-12-15 07:35:42+00:00
+mark = "open"
+about = [
+    "knowledge-line",
+    "term",
+]

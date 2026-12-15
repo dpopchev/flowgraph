@@ -56,3 +56,13 @@ description = "Changes docs/domain-model.md alone, at the passage its output nam
 check = "git grep -q -F \"knowledge --unplaced lists the lines placed on no side\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, near its lines 3214 to 3218 on the reads of one side, says what the option that reads the lines of no side lists and that it is refused beside the option of a side."
 created = 2026-12-15 08:46:13+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "What the draft of S-0315 by haiku-s0315 on 2026-12-15 (a clone of main at 018c0b794, baseline 10091 passed) found and chose, agreed by the coordinator. Today fgraph knowledge --unplaced is an unrecognized argument, exit 2. Chosen: the empty read prints \"no unplaced knowledge lines in the record\", worded as the empty read of one side; the two options together are refused with \"--unplaced is listed alone: not with --side, which lists one side\", modeled on the refusal of a hypothesis amended with an option; with --unreached the option is ignored without a word, as --side is since S-0309; the tool knowledge of fgraph mcp does not take it, an argument bringing the listed tools to 19940 against their ceiling of 19870. src/flowgraph/across/knowledge_list.py stays under its limit, 250 to 246 lines, by moving one function out and the new filter into a module of its own. The sample broke no test, 10097 passed with its six new tests. Known weak: the unmarked test that nothing is listed beside --side holds today only because the option is unknown. Not tried: make check as a whole, --about with the option, each Task as its own commit, the doc edits."
+noted = 2026-12-15 08:46:22+00:00
+mark = "open"
+about = [
+    "knowledge-line",
+    "side",
+]

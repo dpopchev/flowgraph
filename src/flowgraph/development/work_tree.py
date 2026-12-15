@@ -67,8 +67,9 @@ class WorkTree:
     """path -> the top of this work tree."""
     commit_files: Callable[[Sequence[Path], str], str]
     """commit_files(files, message) -> the whole sha of a commit on this branch holding those
-    files alone, a file gone a deletion, else staged or changed stays | refuses (a hook, no
-    identity, nothing to commit): no commit, the files unstaged."""
+    files alone, a file gone a deletion, else staged or changed stays; files that exist and that
+    git lists no change make no commit, and the sha of HEAD (B-0198) | refuses (a hook, no
+    identity): no commit, the files unstaged."""
     add_worktree: Callable[[str, Path, str], None]
     """add_worktree(branch, path, commit) -> None: a new branch at the commit (a sha or "HEAD"),
     its folder holding every file of the commit, no untracked one | refuses: the branch or the

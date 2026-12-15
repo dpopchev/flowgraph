@@ -13,6 +13,7 @@ from pathlib import Path
 
 import pytest
 
+from tests.functional.command import Effects, Outcome
 from tests.functional.command import fgraph_on_git as fgraph
 
 pytestmark = pytest.mark.functional
@@ -22,13 +23,39 @@ CONFIG = ".fgraph/config.toml"
 SET = ["config", "set", "status.backlog", "5"]
 UNSET_BACKLOG = ["config", "unset", "status.backlog"]
 HAND_EDITED = "[status]\nbacklog = 10\n"
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
+ON = "[development]\nenabled = true\n"
+ADD_STORY = [
+    "add",
+    "story",
+    "Raise the Stories fgraph lists from 0 to 1",
+    "--given",
+    "a state",
+    "--when",
+    "an action",
+    "--then",
+    "another",
+]
+ADD_TASK = [
+    "add",
+    "task",
+    "a title",
+    "--parent",
+    "S-0001",
+    "--output",
+    "changed: notes.txt",
+    "--description",
+    "Files notes.txt.",
+    "--check",
+    "true",
+]
+WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 IDENTITY = {
     "GIT_AUTHOR_NAME": "a developer",
     "GIT_AUTHOR_EMAIL": "developer@example.com",
     "GIT_COMMITTER_NAME": "a developer",
     "GIT_COMMITTER_EMAIL": "developer@example.com",
 }
-REASON = "B-0198: a write that returns the config file to the commit of main fails, with no commit"
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -71,14 +98,12 @@ def checkout(tmp_path: Path) -> Path:
     return path
 
 
-@pytest.mark.xfail(strict=True, reason=REASON)
 def test_a_set_of_the_committed_value_over_a_hand_edit_exits_zero(checkout: Path) -> None:
     hand_edit(checkout, HAND_EDITED)
     outcome = fgraph(SET, checkout)
     assert outcome.status == 0
 
 
-@pytest.mark.xfail(strict=True, reason=REASON)
 def test_a_set_of_the_committed_value_over_a_hand_edit_leaves_the_status_clean(
     checkout: Path,
 ) -> None:
@@ -96,7 +121,6 @@ def test_a_set_of_the_committed_value_over_a_hand_edit_makes_no_commit(
     assert subject(checkout) == before
 
 
-@pytest.mark.xfail(strict=True, reason=REASON)
 def test_an_unset_back_to_the_committed_file_over_a_hand_edit_exits_zero(
     checkout: Path,
 ) -> None:
@@ -106,7 +130,6 @@ def test_an_unset_back_to_the_committed_file_over_a_hand_edit_exits_zero(
     assert outcome.status == 0
 
 
-@pytest.mark.xfail(strict=True, reason=REASON)
 def test_an_unset_back_to_the_committed_file_over_a_hand_edit_prints_the_unset(
     checkout: Path,
 ) -> None:
@@ -116,7 +139,6 @@ def test_an_unset_back_to_the_committed_file_over_a_hand_edit_prints_the_unset(
     assert "unset status.backlog = 1" in outcome.out
 
 
-@pytest.mark.xfail(strict=True, reason=REASON)
 def test_an_unset_back_to_the_committed_file_over_a_hand_edit_leaves_the_status_clean(
     checkout: Path,
 ) -> None:
@@ -134,3 +156,30 @@ def test_an_unset_back_to_the_committed_file_over_a_hand_edit_makes_no_commit(
     hand_edit(checkout, HAND_EDITED)
     fgraph(UNSET_BACKLOG, checkout)
     assert subject(checkout) == before
+
+
+@pytest.fixture
+def task_worktree(tmp_path: Path) -> Path:
+    """The worktree of a started Story with T-0001 started; its one file, notes.txt, is on main."""
+    checkout = tmp_path / "project"
+    (checkout / ".fgraph").mkdir(parents=True)
+    git(checkout, "init", "--quiet", "--initial-branch", "main")
+    (checkout / ".fgraph" / "config.toml").write_text(ON, encoding="utf-8")
+    (checkout / "notes.txt").write_text("notes.txt\n", encoding="utf-8")
+    git(checkout, "add", ".")
+    git(checkout, "commit", "--quiet", "--message", "chore: track the notes")
+    for argv in (ADD_STORY, ADD_TASK, ["start", "S-0001"]):
+        fgraph(argv, checkout)
+    where = tmp_path / WORKTREE
+    fgraph(["start", "T-0001"], where)
+    return where
+
+
+def test_a_task_whose_one_file_was_staged_then_put_back_is_refused(task_worktree: Path) -> None:
+    (task_worktree / "notes.txt").write_text("a change\n", encoding="utf-8")
+    git(task_worktree, "add", "notes.txt")
+    (task_worktree / "notes.txt").write_text("notes.txt\n", encoding="utf-8")
+    outcome: Outcome = fgraph(
+        ["commit", "T-0001", "--message", "feat: notes"], task_worktree, **UNCHECKED
+    )
+    assert outcome.status == 2

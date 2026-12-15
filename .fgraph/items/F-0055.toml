@@ -118,3 +118,13 @@ about = [
     "risk",
     "release",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A Risk that holds unfinished Tasks cannot be closed with the answer that is true when its event occurs or its cause goes away: fgraph land takes mitigated alone (F-0055#1 (8)), fgraph complete refuses while a Task is open, and a Risk in Backlog that holds a Task, a removed one too, is refused as well. Two ways out exist: fgraph remove, which keeps a reason and no answer, or the Tasks removed in the worktree, the branch merged by hand and fgraph complete with the sha, with no gate run. Proposed to the developer on 2026-12-15: fgraph complete with an answer other than mitigated drops the unfinished Tasks and the branch, nothing merged, as a Story of F-0055 after S-0321; the other two are to document fgraph remove or the merge by hand. Waits for the developer. From the draft of sonnet-s0320, its closing runs. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 20:18:25+00:00
+mark = "open"
+about = [
+    "risk",
+    "answer",
+]

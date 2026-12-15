@@ -18,13 +18,14 @@ then = "make check exits 0 and leaves no file at the path git rev-parse --git-pa
 
 [[tasks]]
 id = "T-1828"
-state = "backlog"
+state = "started"
 title = "Pin the done line of a passing make check"
 description = "Changes tests/development/gate/test_check_marker.py alone: one new test, built as the tests of that file build their throwaway repository and run make check. One assert per test: if the exit status and the line need two asserts, write two tests and name the second in the hand-back; the check then selects the first.\nOut of bounds: mk/aggregates.mk and every other mk file, the Makefile, every file under src and docs, every other test file."
 check = "uv run pytest -q tests/development/gate/test_check_marker.py::test_a_passing_check_exits_zero_and_prints_its_done_line"
 guard = true
 expected_output = "tests/development/gate/test_check_marker.py holds the test test_a_passing_check_exits_zero_and_prints_its_done_line: in a throwaway repository with one passing check, make check exits 0 and its output contains \"all checks passed\". It passes today and after the marker is gone."
 created = 2026-12-15 08:18:37+00:00
+started = 2026-12-15 08:22:14+00:00
 
 [[tasks]]
 id = "T-1829"

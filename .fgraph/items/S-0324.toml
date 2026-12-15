@@ -1,0 +1,24 @@
+id = "S-0324"
+state = "backlog"
+title = "Extend the kinds fgraph gives a counterpart in the tracker from the Feature and four kinds of work item to the Risk"
+parent = "F-0055"
+realizes = 8
+about = [
+    "risk",
+    "tracker",
+    "mapping",
+]
+complexity = "medium"
+created = 2026-12-15 12:57:12+00:00
+depends_on = [
+    "S-0317",
+]
+
+[criterion]
+given = "a record with a tracker set and an open Risk"
+when = "fgraph tracker push is run, then again once the Risk is completed"
+invariants = [
+    "the Risk has a counterpart of the type tracker.type-risk names, with the tag tracker.tag-risk names",
+    "a default is used where a key is unset, as for each other kind",
+    "once the Risk is completed its counterpart is in the state the mapping gives a completed item",
+]

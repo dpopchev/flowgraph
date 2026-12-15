@@ -76,12 +76,13 @@ commit = "97aa080447290641741a5417d7683be376cb69f5"
 
 [[tasks]]
 id = "T-1923"
-state = "backlog"
+state = "started"
 title = "Document the counterpart of a Risk and its two keys"
 description = "Changes docs/reference.md (the lists and the table of the keys, the tracker, and in the section on the Risk the commands that still warn) and docs/domain-model.md (the tracker). The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: tests/tracker/test_push_risk.py, tests/tracker/test_risk_moves.py, tests/tracker/test_pull_risk.py, tests/record/config/test_config_tracker_risk.py, tests/tracker/risk_pushed.py, tests/functional/test_risk_unread.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config_file.py, src/flowgraph/record/tracker.py, src/flowgraph/record/config_refusal.py, src/flowgraph/record/config_text.py, src/flowgraph/tracker/plan.py, src/flowgraph/tracker/__init__.py, src/flowgraph/tracker/description.py, src/flowgraph/tracker/said.py, src/flowgraph/tracker/new_lines.py, src/flowgraph/parser/unread.py, src/flowgraph/command/tracker_pull.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, tests/record/config/test_config_tracker_blank.py.\nRead only: README.md.\nOut of bounds: docs/agents.md."
 check = "grep -qF 'A Risk has a counterpart in the tracker' docs/reference.md && grep -qF 'tracker.tag-risk' docs/reference.md && grep -qF 'tracker.tag-risk' docs/domain-model.md && uv run pytest -q tests/tracker/test_push_risk.py tests/tracker/test_risk_moves.py tests/tracker/test_pull_risk.py tests/record/config/test_config_tracker_risk.py"
 expected_output = "docs/reference.md and docs/domain-model.md name the two keys, what the counterpart of a Risk holds, the refusal with no type set, and what an older fgraph does with the keys."
 created = 2026-12-15 22:36:21+00:00
+started = 2026-12-15 22:46:47+00:00
 
 [[knowledge]]
 kind = "finding"

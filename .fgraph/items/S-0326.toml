@@ -34,6 +34,15 @@ guard = true
 expected_output = "tests/functional/test_risk_work.py, a new file, holds the five invariants of S-0326 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0326."
 created = 2026-12-15 15:54:24+00:00
 
+[[tasks]]
+id = "T-1879"
+state = "backlog"
+title = "Take a Risk in fgraph amend"
+description = "amend gains --trigger, --impact and --response. A blank trigger or impact is refused naming it, a blank response clears it; a part of another kind, --realizes among them, is refused naming it, and so is a trigger given to another kind. --depends-on takes a Story, an Upkeep, a Bug or a Spike; a Risk named by it stays refused. Changes src/flowgraph/work_item/amend.py, src/flowgraph/work_item/amend_criterion.py, src/flowgraph/parser/stated.py, src/flowgraph/parser/amend.py, src/flowgraph/item/id.py, src/flowgraph/parser/unread.py (amend leaves it), tests/functional/test_risk_work.py, tests/functional/test_add_risk.py (the row of amend in the table of refusals goes), tests/functional/test_wrong_kind_id.py, docs/reference.md (the section on the Risk) and docs/domain-model.md (Amendment).\nRead only: src/flowgraph/criterion/hazard.py.\nOut of bounds: src/flowgraph/mcp/ and src/flowgraph/store/store.py."
+check = "uv run pytest -q --runxfail tests/functional/test_risk_work.py -k amend"
+expected_output = "src/flowgraph/work_item/amend_criterion.py rewrites the trigger, the impact and the response of a Risk, and the tests of tests/functional/test_risk_work.py named amend hold no xfail mark and pass."
+created = 2026-12-15 15:54:25+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The amend, the note and the remove of a Risk work in a sample of five Tasks, the first a guard, which passed make check (10288 passed), but invariant 4 cannot hold as written: fgraph status reads the four kinds alone, so it lists no removed Risk, and only fgraph show tells that it is removed. From the draft of sonnet-s0326 of 2026-12-15 on main at 3fc919968. With it: a Risk waits for a Story, an Upkeep, a Bug or a Spike; a blank response clears it; note --progress of a Risk stays refused until S-0320; a Feature's remove takes the Risks under it along, for the same reason. Left to later Stories: the list of the lines of a Risk and --supersedes of one (S-0325), the trigger, the impact and the response on the tool amend (S-0323), --filed-during of a Risk (S-0321). Not tried: a started Feature with a Risk under it, removed. Noted by the coordinator on 2026-12-15."

@@ -1,5 +1,5 @@
 id = "B-0198"
-state = "started"
+state = "completed"
 title = "Cut the unsets by fgraph config unset that fail on a git commit with nothing to commit from every one to none"
 description = "Filed from the draft of B-0194 by haiku-b0194 on 2026-12-15. Run again by drafter haiku-b0198 on that day on main at 35f69219a, after B-0194 landed: it fails the same. Cause: a write of the record that puts a hand-edited file back to the bytes already committed is listed as a change by the journal of the store, and commit_files of src/flowgraph/development/commit_git.py then asks git for a commit with nothing in it, which git refuses with no text on stderr. Every writer of the record meets it: fgraph config set status.backlog 5 over a hand edit of a committed 5, and fgraph amend TERM --means over a hand-edited term file, were seen to fail alike. An unset of an absent key and every write over a clean file do not. The fix is in the one git step, so it cures the set and the amend too; the commit of the work of a Task and the version bump go through that step as well, each refused or passed over earlier when nothing is changed. Not taken: filtering the journal by the uncommitted files in commit_written, which breaks fgraph init in a repository with no commit and the fakes of seven test files."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-15 11:04:43+00:00
 started = 2026-12-15 12:31:38+00:00
+completed = 2026-12-15 12:43:55+00:00
 agent = "haiku-b0198"
+commit = "513baec6b"
 filed_during = "B-0194"
 
 [criterion]

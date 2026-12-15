@@ -132,3 +132,11 @@ kind = "finding"
 text = "docs/domain-model.md quotes the refusal of fgraph amend and fgraph remove of a wrong id without the Risk, \"Bug, Spike or Feature id\", while the command names it. Seen by lane sonnet-s0320 on 2026-12-15 and left, as its Task named the two refusals that name every kind alone. Mended by the Task of the docs of S-0321. Noted by the coordinator on 2026-12-15."
 noted = 2026-12-15 20:18:24+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "docs/domain-model.md quotes the refusals of fgraph amend and fgraph remove of a wrong id as the commands print them, the Risk among the kinds, since T-1905 of S-0321 (landed at 0f3380b43), which also mended two rows of remove T-0006 that quoted lines no command printed. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 20:52:48+00:00
+supersedes = [
+    "S-0320#2",
+]

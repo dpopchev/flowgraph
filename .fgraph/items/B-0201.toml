@@ -26,6 +26,15 @@ check = "uv run pytest -q tests/functional/test_risk_close_starts_none.py"
 expected_output = "src/flowgraph/command/react.py starts no work item at the close of a Risk, and tests/functional/test_risk_close_starts_none.py, a new file, pins it."
 created = 2026-12-15 19:52:09+00:00
 
+[[tasks]]
+id = "T-1901"
+state = "backlog"
+title = "Document what the close of a Risk starts in the reference"
+description = "Changes docs/reference.md (one sentence where the close of a Risk is told, with the words the check reads on one line). S-0320 changes the same section beside it: add the sentence and move no other line. The last Task: its commit runs the gate make check. Files of the earlier Task, changed here only where the gate fails in one: src/flowgraph/command/react.py, tests/functional/test_risk_close_starts_none.py.\nRead only: docs/domain-model.md.\nOut of bounds: every other file."
+check = "grep -q 'close of a Risk starts no work item' docs/reference.md && uv run pytest -q tests/functional/test_risk_close_starts_none.py"
+expected_output = "docs/reference.md says in the section on the Risk that its close begins no work item of its Feature."
+created = 2026-12-15 19:52:12+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of B-0201 are the draft of haiku-b0201 of 2026-12-15 on main at 9a704a8e3 (make check exit 0, 10370 passed), agreed by the coordinator. Its steps ran as written and printed the observed. The cure stands after the completion of the Feature, not before it as in the sample of S-0320: the close of the last open item of a started Feature, a Risk too, completes the Feature on main, and an earlier return would end that. Noted by the coordinator on 2026-12-15."

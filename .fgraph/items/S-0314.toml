@@ -1,5 +1,5 @@
 id = "S-0314"
-state = "backlog"
+state = "started"
 title = "The tool commit of fgraph mcp answers a refused last Task with the last lines its failing gate printed"
 description = "Filed from an inbox note of the coordinator session of ~/.claude of 2026-12-15 (commit gate and spike task): the lane of its U-0033 had the tool commit of its last Task refused with \"development.gate = make check landing exited with status 2 -- nothing is committed\" and none of the gate's output, so it could not see what failed. Rewritten on 2026-12-15 on the word of the developer (tool-only), after the draft showed the command line already prints the gate's lines live before the refusal and the tool commit alone drops them, the gate's output going to the server's own stderr (S-0314#3, S-0314#4). The command line keeps its live output. How many lines the answer carries, and how the gate's output reaches it under the server alone, are settled by the drafter from a sample. fgraph land runs its gate through the same adapter and loses its lines under the server the same way: whether the same change gives the tool land its gate's last lines for nothing is said by the drafter, and left out if it costs a Task. Its Tasks are drafted before its start."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-15 07:47:10+00:00
+started = 2026-12-15 09:23:09+00:00
+agent = "haiku-s0314"
 amends = "S-0303"
 
 [criterion]

@@ -77,6 +77,16 @@ check = "git grep -q -F 'A release of commits alone is tagged by' -- docs/domain
 expected_output = "docs/domain-model.md lists the refusals of fgraph release unbroken, as before T-1840 (\"when nothing is completed since the last tag, or nothing at all without one, and while a work item completed since the last tag holds no answer of fgraph verify\"), and says in a sentence of its own after that list that a release of commits alone is tagged by --patch and --version on a commit on main since the tag, the plain call, --yes and --minor keeping the refusal."
 created = 2026-12-15 10:22:57+00:00
 
+[[tasks]]
+id = "T-1843"
+state = "backlog"
+title = "Remove the xfail marks of the criterion test of S-0316"
+description = "Changes tests/functional/test_release.py alone: the two pytest.mark.xfail(strict=True) marks of the first Task are removed. The work is already committed at a8222dee755a75cba36088601618b077032b6913 under T-1841, which this Task replaces as a guard, since a Task that changes a test file alone shows no red to fgraph complete. It is completed at that commit, with no new one.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_release.py"
+guard = true
+expected_output = "tests/functional/test_release.py holds no xfail mark and passes whole, the four tests of TestACommitAfterTheTagWithNothingCompleted included."
+created = 2026-12-15 10:26:34+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Two questions the inbox note of ~/.claude of 2026-12-15 leaves open on S-0316, neither decided. (1) Whether a release that holds only commits of the record, no work item completed, is refused on purpose: the options of the note are to keep the refusal as it is, or to let a flag the developer names (--patch or --version) tag it. No live line about release rules that state: B-0160#2 gives the flags and F-0044#9 says main is tagged on the word of the developer alone (read by the coordinator on 2026-12-15, fgraph about release). The developer decides it when the item is ordered; kept, S-0316 is removed. (2) Whether the next fgraph release of ~/.claude computes its version from a tag fgraph did not write (v2.38.1, annotated, message \"release v2.38.1\", the form fgraph gave v2.38.0): not tried; the first release after the next landing there shows it, or a run in a throwaway record with a tag made by hand."

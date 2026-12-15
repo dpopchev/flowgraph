@@ -19,13 +19,15 @@ seen_on = "0.58.0"
 
 [[tasks]]
 id = "T-1870"
-state = "started"
+state = "completed"
 title = "Write the helper that installs a version of fgraph in a folder of its own"
 description = "Changes scripts/utils/install_fgraph.py (new), scripts/utils/test_install_fgraph.py (new) and pyproject.toml (the test paths). The environment of a version is built where it stays, since it holds its own path, and marked as whole last, once its fgraph answers its version; a failure removes the folder, and a folder with no mark is never listed, linked or counted. The link moves only after the build, by one rename of a link made beside it. The command runner is a parameter, so the tests run a fake and start no process. The helper prints one line, the result first.\nRead only: mk/wheel.mk and .fgraph/config.toml.\nOut of bounds: every file under src and under tests."
 check = "uv run pytest -q scripts/utils/test_install_fgraph.py"
 expected_output = "scripts/utils/install_fgraph.py, a new file, with scripts/utils/test_install_fgraph.py beside it holding five tests: versions are ordered by number, a version already there installs nothing, a version below the latest leaves the link, a failed install leaves no folder and the link where it was, and the latest five are kept and the linked one is never deleted. pyproject.toml names the folder scripts among its test paths, so make check runs them."
 created = 2026-12-15 13:51:33+00:00
 started = 2026-12-15 13:52:21+00:00
+completed = 2026-12-15 13:53:27+00:00
+commit = "bc0b4bbc61acaa24cfa13295264b25d4f8f6e8e9"
 
 [[tasks]]
 id = "T-1871"

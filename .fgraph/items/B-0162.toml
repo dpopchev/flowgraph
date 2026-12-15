@@ -101,3 +101,17 @@ about = [
 governs = [
     "src/flowgraph/tracker/said.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0162#1 is answered by B-0162, completed and verified yes; B-0162#2, its three leftovers not run, stays open (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:56:20+00:00
+side = "project"
+about = [
+    "tracker",
+    "external-name",
+    "worktree",
+]
+supersedes = [
+    "B-0162#1",
+]

@@ -31,3 +31,19 @@ about = [
     "blocked",
     "worktree",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph sync refuses a work tree that holds an uncommitted edit of a tracked file whatever the state of its Task, and its refusal tells only what lets the sync run: commit the Task's work, then sync. It never tells to block the Task, since sync reads the tracked files changed and never the record, so no block lets it run (B-0185#2). Why: the smallest change, one file and one existing test, and a lane holding an uncommitted edit while needing main was met once, on S-0299 on 2026-12-14; such a lane still sets its edit aside outside git. Not taken: letting the sync merge with an uncommitted edit, which changes sync for every lane and adds a refusal of git where main changed the edited file; and letting it merge for a blocked Task alone, which needs a read of the record that sync does not make and was not sampled. Filed again as its own item if a lane is stuck that way a second time. Decided by the developer on 2026-12-15 (reword)."
+noted = 2026-12-15 04:47:51+00:00
+mark = "standing"
+about = [
+    "blocked",
+    "worktree",
+]
+governs = [
+    "src/flowgraph/development/sync.py",
+]
+supersedes = [
+    "B-0185#1",
+]

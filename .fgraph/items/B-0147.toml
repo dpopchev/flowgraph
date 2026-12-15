@@ -55,3 +55,16 @@ about = [
 kind = "deviation"
 text = "The observed said exit 0: that was the status of the pipe through tail the coordinator ran the landing in, not of fgraph land, which exits 2 (drafter sonnet-b0147 saw exit 2 in its reproduction). Corrected to exit 2 on the word of the developer of 2026-12-11 (fix-observed); nothing else changed."
 noted = 2026-12-11 07:01:13+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0147#1 is answered by B-0148, which amends B-0147 after its criterion was answered no and is verified yes: after a refused push git status --short printed nothing (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:56:08+00:00
+side = "project"
+about = [
+    "landing",
+    "record",
+]
+supersedes = [
+    "B-0147#1",
+]

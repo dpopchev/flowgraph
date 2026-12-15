@@ -22,6 +22,16 @@ invariants = [
     "where none was filed, it is refused with exit 2, a line that says to file it with --filed-during R-0001, and the Risk stays open",
 ]
 
+[[tasks]]
+id = "T-1902"
+state = "backlog"
+title = "Write the criterion tests of the close of a Risk as occurred"
+description = "Changes tests/functional/test_complete_risk_occurred.py (new). It covers a Bug and a Story filed with --filed-during R-0001, after which the Risk is listed as completed with the answer occurred and the item stays in Backlog; the refusals with exit 2, the line that says to file it with --filed-during R-0001 and the record byte for byte as it was, where none is filed, where only a Spike, an Upkeep or a Risk is, and where the only Bug is removed; and the decision, a plain line that knowledge --mark standing does not list. Run it once with --runxfail before the commit and see each test fail.\nRead only: tests/functional/command.py, tests/functional/test_complete_risk.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_complete_risk_occurred.py && grep -q xfail tests/functional/test_complete_risk_occurred.py"
+guard = true
+expected_output = "tests/functional/test_complete_risk_occurred.py, a new file, holds the two invariants of S-0321 as tests, each marked pytest.mark.xfail(strict=True) with a reason naming S-0321."
+created = 2026-12-15 20:38:53+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of S-0321 are the draft of sonnet-s0321 of 2026-12-15 on main at 9d969583b (four sample commits, 10399 passed, ruff and pyright clean, make check itself not run), agreed by the coordinator. Chosen: a Bug or a Story filed during the Risk counts in any state but removed, as a removed item counts for nothing for mitigated (F-0055#1 (2)), and a Spike, an Upkeep or a Risk filed during it does not count; every add takes --filed-during of an open Risk, as it does of any item not removed; a Risk that holds unfinished Tasks is refused as for the other answers (F-0055, the open question of its close). Left to S-0325: the edge of fgraph graph whose end is a Risk that is no node. A trap: the check of the relations of the record knew no Risk, so one item filed during a Risk made every command exit 2. Noted by the coordinator on 2026-12-15."

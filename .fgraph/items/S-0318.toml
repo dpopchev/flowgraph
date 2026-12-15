@@ -36,6 +36,15 @@ guard = true
 expected_output = "tests/functional/test_risks_block.py, a new file, holds the five invariants of S-0318 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0318."
 created = 2026-12-15 16:37:46+00:00
 
+[[tasks]]
+id = "T-1884"
+state = "backlog"
+title = "Add the open Risks to the document of fgraph status --format json"
+description = "risks is a list of the open Risks in the shape of a work item, in the order filed, empty with none. The text of status keeps its warning in this Task. Changes src/flowgraph/status/document.py, src/flowgraph/status/view.py (the branch of the JSON), src/flowgraph/status/risks.py (new), tests/functional/test_risks_block.py, docs/domain-model.md (Status as JSON) and docs/reference.md (the JSON of status and its example).\nRead only: src/flowgraph/status/rows.py.\nOut of bounds: src/flowgraph/parser/unread.py, src/flowgraph/status/text.py and src/flowgraph/status/board.py."
+check = "uv run pytest -q --runxfail tests/functional/test_risks_block.py -k json"
+expected_output = "src/flowgraph/status/document.py writes the key risks, read by src/flowgraph/status/risks.py, a new file, and the tests of tests/functional/test_risks_block.py named json hold no xfail mark and pass."
+created = 2026-12-15 16:37:47+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The block of the open Risks in fgraph status and fgraph context works in a sample of three Tasks, the first a guard, whose suite passed (10319 passed, 2 skipped; lint, lines and pyright clean, the whole make check not run). From the draft of sonnet-s0318 of 2026-12-15 on main at a47b897d8. The open Risks are read apart from the rows the Backlog, its counts and the next item to start are read from, so none is ever counted or started. With it: the block is printed whole, whatever the tops of the buckets, as id and title; --board prints it above its columns; the JSON key risks is a list, always there, empty with no open Risk; a removed Risk counts as one item in the cut of the Removed list, and one removed with its Feature has no line of its own, as any item. In context the block comes before the Backlog, so on a small --budget it takes the room first. Tasks agreed by the coordinator. Noted by the coordinator on 2026-12-15."

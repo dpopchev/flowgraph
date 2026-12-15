@@ -27,3 +27,20 @@ about = [
     "development",
     "task",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A file a Task reads and does not change is written after the words \"Read only:\", and a text of a Task names no file after them, as after \"Out of bounds:\", for every reader of the named files: such a file refuses no start, a commit that changes it is refused, and its governing lines are not in the brief. Why: no reading of the prose tells a changed file from a cited one without missing files that commits changed -- over 612 completed work items and 6543 changed files the expected output alone misses 3114, the words after Changes 2512, sentences of reading dropped 1200 -- and a missed file is a silent overlap of two lanes (B-0195#1). A file cited in prose with no mark is read as changed, as before. Not taken: writing such a file after the existing \"Out of bounds:\", the same effect with no code but a word that says forbidden where reading is meant; and leaving the refusal as it is. Decided by the developer on 2026-12-15 (marker)."
+noted = 2026-12-15 11:34:54+00:00
+mark = "standing"
+side = "project"
+about = [
+    "development",
+    "task",
+]
+governs = [
+    "src/flowgraph/work_item/paths.py",
+]
+supersedes = [
+    "B-0195#1",
+]

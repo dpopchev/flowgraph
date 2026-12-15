@@ -1,0 +1,18 @@
+id = "B-0201"
+state = "backlog"
+title = "Cut the completions of a Risk that start a work item of its Feature from every one to none"
+description = "Found by drafter sonnet-s0320 on main at f152afc8a on 2026-12-15. A Risk is no work item of its Feature, so its close frees no place for the next one. Not in a release yet: 0.60.0 refuses the close of a Risk. The landing of a Risk, which S-0320 adds, starts none either, by the same rule."
+about = [
+    "risk",
+    "feature",
+]
+complexity = "low"
+created = 2026-12-15 19:35:53+00:00
+filed_during = "S-0320"
+amends = "S-0319"
+
+[criterion]
+observed = "fgraph complete R-0001 exits 0 and prints three lines: completed R-0001, started S-0002, and branch wi/S-0002-second with its worktree. A second worktree exists and S-0002 is in progress beside S-0001."
+expected = "fgraph complete R-0001 exits 0 and prints completed R-0001 alone. No worktree is made and S-0002 stays in Backlog."
+steps = "With the identity of git given by the environment, in an empty throwaway directory: mkdir repo ; cd repo ; git init -q -b main . ; git commit -q --allow-empty -m init ; fgraph init ; fgraph config set development.enabled true ; fgraph add feature \"A feature\" --criterion \"it holds\" ; fgraph add story \"A story\" --given g --when w --then t --complexity low --parent F-0001 --realizes 1 ; fgraph add task \"Write the a file\" --parent S-0001 --output a.txt --check \"test -f a.txt\" ; fgraph add story \"Second\" --given g --when w --then t --complexity low --parent F-0001 ; fgraph add task \"Write the b file\" --parent S-0002 --output b.txt --check \"test -f b.txt\" ; fgraph add risk \"The cache goes stale\" --trigger \"a stale read\" --impact \"wrong output\" --parent F-0001 ; fgraph start F-0001 ; fgraph complete R-0001 --answer resolved --decision \"the cause is gone\""
+seen_on = "f152afc8a"

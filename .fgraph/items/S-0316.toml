@@ -15,6 +15,11 @@ progress = [
     { text = "installed: make wheel install", noted = 2026-12-15 10:33:01+00:00 },
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0316 on 2026-12-15 on main at 01e839937, the installed fgraph, four throwaway records each with an annotated tag v0.1.0 on main, its tags read again by the coordinator. (1) Two commits after the tag, nothing completed, fgraph release --patch: \"tagged v0.1.1 at 6f2b7aa\", exit 0, 6f2b7aa the head of main. (2) The same, --version v0.2.0: \"tagged v0.2.0 at 163229e\", exit 0, 163229e the head of main. (3) The same, no flag, --yes and --minor: each exit 2 after the usage line with \"fgraph: error: nothing is completed since v0.1.0: no release -- complete a work item first\", the tags still v0.1.0 alone. (4) No commit after the tag, no flag, --yes, --minor, --patch and --version v0.2.0: each exit 2 with the same line, the tags still v0.1.0 alone. Every invariant holds. Not run: a push, delivery.bump, the tool release of fgraph mcp."
+on = 2026-12-15 10:37:20+00:00
+
 [criterion]
 given = "a record with a v* tag on main and, after it, commits on main and no work item completed"
 when = "the developer runs fgraph release in that record"

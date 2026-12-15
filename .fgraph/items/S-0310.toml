@@ -25,7 +25,7 @@ then = "each term node and each line node holds its side, so an edge whose two e
 
 [[tasks]]
 id = "T-1812"
-state = "started"
+state = "completed"
 title = "Write the criterion test of S-0310"
 description = "Changes tests/functional/test_graph_side.py alone, a new file, run in process through tests/functional/command.py: its terms made with fgraph add term and fgraph amend TERM --side process, its lines with fgraph note --side and --about. Run it once with --runxfail before the commit and see the four marked tests fail and the fifth pass, as drafter haiku-s0310 saw on main at 579434a03.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_graph_side.py"
@@ -33,6 +33,8 @@ guard = true
 expected_output = "tests/functional/test_graph_side.py, run in process, one assert per test, on a record with a term of the project, a term put on the side of the process, and a Story holding a line of the project and a line of the process about the first term and a line with no side about the second. Four tests marked pytest.mark.xfail(strict=True), each failing today: each term node of fgraph graph --format json holds its side; each line node of a side holds it; the node of a line placed on no side holds \"side\": null; the edge from the line of the process to the term of the project is one whose two ends differ in side. One test unmarked, holding today: every node keeps the four keys it has today."
 created = 2026-12-15 06:13:49+00:00
 started = 2026-12-15 06:21:05+00:00
+completed = 2026-12-15 06:22:10+00:00
+commit = "5e0ae3a0163e64a4c7fd8592ec981e3fc79ba651"
 
 [[tasks]]
 id = "T-1813"

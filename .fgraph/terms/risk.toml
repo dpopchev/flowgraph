@@ -1,0 +1,3 @@
+name = "risk"
+meaning = "a work item carrying an event that may happen and its impact, ending in a decision with one answer: resolved, mitigated, accepted or occurred"
+added = 2026-12-15 12:55:36.458071+00:00

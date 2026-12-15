@@ -16,6 +16,11 @@ commit = "714e19b3d"
 filed_during = "S-0324"
 amends = "S-0320"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0205 on 2026-12-16 with the code of main at 96e5ce5c5 (the landing 714e19b3d and the record after it), its steps as written in a throwaway repository, 1 run: fgraph remove R-0001 in the worktree of the started Risk exits 2 with \"R-0001 is removed on main, in <checkout>: <worktree> is on wi/R-0001-the-cache-goes-stale\", the files of .fgraph and both heads the same; from the checkout it exits 0, \"removed R-0001\", its branch removed. In a second repository a blocked Risk and a started Story are refused in their worktrees by the same line, nothing written."
+on = 2026-12-15 23:09:03+00:00
+
 [criterion]
 observed = "fgraph remove R-0001 --reason x in the worktree of the started Risk exits 0 and prints: removed R-0001, then: left branch wi/R-0001-the-cache-goes-stale in its worktree: main does not hold every commit of it. The remove is committed on that branch alone."
 expected = "It exits 2, writes nothing and prints the refusal a started Story gets there: fgraph: error: R-0001 is removed on main, in the checkout: the worktree is on wi/R-0001-the-cache-goes-stale, each by its path."

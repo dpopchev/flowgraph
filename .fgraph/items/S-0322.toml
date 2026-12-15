@@ -1,5 +1,5 @@
 id = "S-0322"
-state = "backlog"
+state = "started"
 title = "Extend what stands under a Feature from its work items to the Risks it watches"
 parent = "F-0055"
 realizes = 6
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-15 12:57:08+00:00
+started = 2026-12-15 21:15:26+00:00
+agent = "sonnet-s0322"
 depends_on = [
     "S-0317",
 ]

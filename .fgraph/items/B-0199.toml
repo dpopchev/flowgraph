@@ -43,12 +43,13 @@ commit = "f3c6050807aae160a101295176d0b011bdff8be5"
 
 [[tasks]]
 id = "T-1872"
-state = "backlog"
+state = "started"
 title = "Read the latest installed version of fgraph mcp from the folders beside its own"
 description = "Changes src/flowgraph/mcp/stdio.py (installed_version, and serve_stdio that binds it) and tests/mcp/stdio/test_installed_version.py (new): the highest whole version wins by number, a server run from no folder of versions answers the running one, and so does one whose own folder is gone. The package does not import the helper of the install; the form of a version and the mark of a whole install are written in both, and a test of each holds them. The note of B-0118, that the running server is older than the installed fgraph, is kept. The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: scripts/utils/install_fgraph.py, scripts/utils/test_install_fgraph.py, pyproject.toml, mk/wheel.mk, README.md.\nRead only: src/flowgraph/mcp/protocol.py and docs/domain-model.md.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/mcp/stdio/test_installed_version.py"
 expected_output = "src/flowgraph/mcp/stdio.py: installed_version, given the running version, answers the highest whole version installed beside the one the server runs from, and the running version when there is none or its own folder is gone, so no tool call fails for it. tests/mcp/stdio/test_installed_version.py, a new file, holds three tests of it."
 created = 2026-12-15 13:51:39+00:00
+started = 2026-12-15 13:54:42+00:00
 
 [[knowledge]]
 kind = "finding"

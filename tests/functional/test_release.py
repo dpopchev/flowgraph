@@ -134,7 +134,6 @@ class TestACommitAfterTheTagWithNothingCompleted:
         assert (refused.status, version_tags(tagged)) == (2, ["v0.1.0"])
 
 
-@pytest.mark.xfail(strict=True, reason="B-0197: a version below the last tag is refused by T-1857")
 class TestAVersionBelowTheLastTag:
     @pytest.fixture
     def refused(self, tagged: FakeGit) -> Outcome:

@@ -6,9 +6,10 @@ else the next patch, and v0.1.0 when there is no tag (flowgraph.development.vers
 for by --version is tagged in its place. With none of --yes, --patch, --minor and --version the
 release only prints its plan and tags nothing; --yes tags the version computed, --patch or
 --minor the next of that bump. A tag is never moved or deleted: one that exists is
-refused, and so is a release with nothing completed since the last tag, unless --patch or
---version tags the commits on main since it (_commits_alone), and one while a Story, a
-Bug or an Upkeep completed since it holds no answer of `fgraph verify`, each one named.
+refused, and so is a version below the last tag; so is a release with nothing completed since
+the last tag, unless --patch or --version tags the commits on main since it (_commits_alone),
+and one while a Story, a Bug or an Upkeep completed since it holds no answer of
+`fgraph verify`, each one named.
 
 A work item is completed since the last tag unless that tag holds it: by the commit it names,
 which the tag holds when it is on that commit or after it, so a work item landed just before the
@@ -80,6 +81,14 @@ def _nothing_since(last: Version | None) -> str:
     return f"nothing is completed{since}: no release -- complete a work item first"
 
 
+def _below(named: Version, last: Version) -> str:
+    """What a release says of a version asked for that is below the last tag."""
+    return (
+        f"{version_text(named)} is below {version_text(last)}, the last tag -- "
+        "name a version above it with --version"
+    )
+
+
 def _commits_alone(
     last: Version | None, named: Version | None, bump_asked: Bump | None, steps: ReleaseSteps
 ) -> bool:
@@ -147,10 +156,10 @@ def release_trunk(
     asked for; with none of them and no `yes`, the plan is returned: the version, why and the
     flags that tag it, the refusals made first, nothing tagged, bumped, installed or pushed.
     Raises ReleaseError when the record is outside a git work tree, when the version asked for is
-    tagged already, when nothing is
-    completed since the last tag, a patch or a version of the commits on main since it aside,
-    and, as UnverifiedError, when a Story, a Bug or an Upkeep
-    completed since it holds no answer of `fgraph verify`, a version asked for included;
+    tagged already or below the last tag, when nothing is completed since the last tag, a patch or
+    a version of the commits on main since it aside, and, as UnverifiedError, when a Story, a Bug
+    or an Upkeep completed since it holds no answer of `fgraph verify`, a version asked for
+    included;
     VersionError when the version asked for is none;
     NotOnMainError when the work tree of the record is not on main, as a start does; and
     GitError when git refuses a step. With the push of the delivery on, the tag is pushed to the
@@ -172,6 +181,8 @@ def release_trunk(
     if named is not None and version_text(named) in tags:
         tagged = f"{version_text(named)} is tagged already: a tag is never moved or deleted"
         raise ReleaseError(f"{tagged} -- name another with --version")
+    if named is not None and last is not None and named < last:
+        raise ReleaseError(_below(named, last))
     since = completed_since(store, last, steps)
     bump = bump_of([kind for kind, _ in since])
     if bump is None:

@@ -307,6 +307,26 @@ def test_a_version_asked_for_with_nothing_completed_since_is_refused() -> None:
         released({}, work_tree([], ["v0.1.0"]), "v1.0.0")
 
 
+def test_a_version_asked_for_below_the_last_tag_is_refused_and_tags_nothing() -> None:
+    steps: list[object] = []
+    with pytest.raises(
+        ReleaseError,
+        match=(
+            r"^v0\.0\.5 is below v0\.1\.0, the last tag -- "
+            r"name a version above it with --version$"
+        ),
+    ):
+        released({"S": [row("S-0001", "c0000a1")]}, work_tree(steps, ["v0.1.0"]), "v0.0.5")
+    assert steps == []
+
+
+def test_a_version_asked_for_below_the_last_tag_is_refused_with_commits_alone() -> None:
+    steps: list[object] = []
+    with pytest.raises(ReleaseError, match=r"^v0\.0\.5 is below v0\.1\.0, the last tag"):
+        released_by({}, work_tree(steps, ["v0.1.0"], commits=1), asked="v0.0.5")
+    assert steps == []
+
+
 def test_a_release_outside_a_git_work_tree_is_refused_naming_the_record() -> None:
     with pytest.raises(
         ReleaseError, match=rf"^fgraph release tags main: {RECORD} is not inside a git work tree$"

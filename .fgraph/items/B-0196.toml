@@ -1,5 +1,5 @@
 id = "B-0196"
-state = "backlog"
+state = "started"
 title = "Cut the copies of a Spike's decision and of a removal reason that fgraph show prints from two to one"
 description = "Filed from the open lines S-0262#1 and S-0264#1, two copies of one fact against F-0050#2, on the word of the developer of 2026-12-15 (all), who took the first of the three ways S-0262#1 names: fgraph show skips the copy. Not taken: the criterion reading the line, which changes the criterion forms of F-0049, and leaving both copies. Whether the JSON form of fgraph show drops a field or keeps both is said by the draft and kept as built unless it breaks a reader. The steps are a recipe not yet run as written; the draft runs them and makes the observed exact. Its Tasks are drafted before its start."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-15 09:54:21+00:00
+started = 2026-12-15 11:42:02+00:00
+agent = "haiku-b0196"
 filed_during = "S-0262"
 
 [criterion]

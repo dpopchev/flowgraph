@@ -18,3 +18,13 @@ filed_during = "S-0312"
 given = "a record with a term and a work item"
 when = "the developer runs fgraph note ID --finding TEXT --side nothing"
 then = "it is refused with exit 2 and the line it prints after S-0312, naming project and process, and fgraph amend TERM --side nothing is refused as it is today"
+
+[[tasks]]
+id = "T-1820"
+state = "backlog"
+title = "Pin the refusals of a word that is no side"
+description = "Changes tests/functional/test_side_refusals.py alone, a new file, run in process through tests/functional/command.py; the last line of a refusal by argparse is read from the standard error of the process, as tests/functional/test_knowledge_side.py reads it. It pins the behavior the step must keep, so it passes before the move and after it.\nOut of bounds: every file under src and docs, and every other test file."
+check = "uv run pytest -q tests/functional/test_side_refusals.py"
+guard = true
+expected_output = "tests/functional/test_side_refusals.py, run in process, one assert per test, with no xfail mark, passing today: fgraph note ID --finding TEXT --side nothing, fgraph knowledge --side nothing, fgraph place REF --side nothing and fgraph amend TERM --side nothing each exit 2 with the last line \"fgraph COMMAND: error: argument --side: invalid choice: 'nothing' (choose from 'project', 'process')\"; and the runs that take a side print as today: \"noted ID\", \"placed REF on project\", \"REF holds the side project already: a side is set once\" and \"put TERM on the side of the process\"."
+created = 2026-12-15 07:34:52+00:00

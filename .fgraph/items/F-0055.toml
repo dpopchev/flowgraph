@@ -87,3 +87,14 @@ side = "project"
 about = [
     "risk",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The remove of a Feature removes each open Risk under it with it, for the same reason, as it does its other open items. Why: a Risk left open would name a Feature that is gone, and a refusal would have the developer remove each Risk by hand first. The completion of a Feature is another move and leaves its Risks open. With it: a removed Risk is listed by fgraph status from S-0318 on, and until then fgraph show alone tells it, since status reads no Risk yet. Not taken: the refusal kept; the Risk left to stand alone; S-0318 before S-0326. Decided by the developer on 2026-12-15 (go), on the draft of sonnet-s0326 (S-0326#1)."
+noted = 2026-12-15 15:54:22+00:00
+mark = "standing"
+side = "project"
+about = [
+    "risk",
+    "feature",
+]

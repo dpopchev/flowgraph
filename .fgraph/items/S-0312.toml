@@ -67,3 +67,12 @@ description = "Changes src/flowgraph/parser/knowledge.py (the option --side with
 check = "uv run pytest -q --runxfail tests/functional/test_note_side.py"
 expected_output = "fgraph note ID --finding TEXT --side project, and the same with --decision or --deviation, keeps the line with its side, exit 0, in a commit of the item file alone. A side that is neither project nor process is refused with exit 2 by the choices of the option, and no line is kept. --progress given --side is refused with exit 2 and the line \"fgraph: error: a progress line takes no --side: it is no knowledge line\". The tool note takes side, project or process, described \"its side\". tests/functional/test_note_side.py holds no xfail mark and passes."
 created = 2026-12-15 05:18:00+00:00
+
+[[tasks]]
+id = "T-1805"
+state = "backlog"
+title = "Write the side of a note into docs/reference.md"
+description = "Changes docs/reference.md alone, near its lines 200, 293, 565, 840, 848, 3160 and 3184 as drafter sonnet-s0309 found them on main at f455989ca. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. If the check already passes before the edit, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
+check = "git grep -q -F \"fgraph note S-0001 --finding TEXT --side project\" -- docs/reference.md"
+expected_output = "docs/reference.md, where it gives fgraph note, the lines of fgraph show and fgraph knowledge, their JSON and the tool note, holds the example \"fgraph note S-0001 --finding TEXT --side project\", that the line then ends \"(side project)\", that its JSON holds \"side\": \"project\" or null, the refusal of another word, the refusal of a progress line, and the argument side of the tool note."
+created = 2026-12-15 05:18:06+00:00

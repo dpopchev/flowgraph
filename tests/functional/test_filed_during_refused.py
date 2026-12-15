@@ -123,7 +123,7 @@ def test_an_add_filed_during_a_removed_work_item_is_refused(tmp_path: Path) -> N
 
 def test_an_add_filed_during_a_task_is_refused(tmp_path: Path) -> None:
     add = [*ADD_BUG, "--filed-during", "T-0001"]
-    expected = "fgraph: error: 'T-0001' is no Story, Upkeep, Bug or Spike id"
+    expected = "fgraph: error: 'T-0001' is no Story, Upkeep, Bug, Spike or Risk id"
     assert refused(runs(tmp_path, ADD_STORY, add)) == (2, expected)
 
 

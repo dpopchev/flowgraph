@@ -25,7 +25,7 @@ READERS = ("about", "brief")
 NOT_TAKEN = "occurred"
 
 # The options of a relation that takes no Risk yet, by the argument each is parsed into.
-RELATIONS = ("depends_on", "filed_during", "amends", "superseded_by")
+RELATIONS = ("depends_on", "amends", "superseded_by")
 
 # The commands that list the record and leave every Risk out; knowledge leaves out those that
 # keep a line and are not completed, as it lists the lines of a completed one.

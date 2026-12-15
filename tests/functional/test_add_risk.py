@@ -154,10 +154,7 @@ def test_a_command_that_only_reads_given_the_risk_warns_alone(
 
 @pytest.mark.parametrize(
     "argv",
-    [
-        (*STORY, "--depends-on", "R-0001"),
-        (*STORY, "--filed-during", "R-0001"),
-    ],
+    [(*STORY, "--depends-on", "R-0001")],
     ids=lambda argv: f"{named(argv)} {argv[-2]}".replace(" ", "-"),
 )
 def test_a_command_that_would_change_the_risk_or_name_it_is_refused_and_writes_nothing(

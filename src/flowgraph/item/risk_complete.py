@@ -19,7 +19,13 @@ from flowgraph.status.rows import held_rows_by_id
 from flowgraph.store.store import Store
 from flowgraph.story import STORY
 from flowgraph.task import CompletedTask, RemovedTask
-from flowgraph.work_item import RemovedWorkItem, WorkItemState, state_name, work_item_id_text
+from flowgraph.work_item import (
+    BlockedWorkItem,
+    RemovedWorkItem,
+    WorkItemState,
+    state_name,
+    work_item_id_text,
+)
 
 
 def risk_evidence(named: str, sha: str | None) -> Evidence:
@@ -55,6 +61,17 @@ def check_task_completed(held: WorkItemState) -> None:
         raise DecisionError(f"{named} has no completed Task: the answer mitigated needs one")
 
 
+def is_open_risk(held: WorkItemState) -> bool:
+    """True when the item is a Risk that its answer may still complete: neither removed nor blocked.
+
+    The answer is checked only for such a Risk, so a refusal of the completion that names its
+    state (removed, blocked, completed) is the one said.
+    """
+    return isinstance(held.criterion, Hazard) and not isinstance(
+        held, (RemovedWorkItem, BlockedWorkItem)
+    )
+
+
 def check_mitigated(held: WorkItemState, decision: Decision | None, store: Store) -> None:
     """Raise DecisionError unless an item the Risk depends on is completed, when the decision
     answers mitigated; the other answers and every other item are left alone.
@@ -63,7 +80,7 @@ def check_mitigated(held: WorkItemState, decision: Decision | None, store: Store
     Risk depends on with its state, or says it depends on none. A Risk that holds Tasks is
     mitigated by them: none of its depends_on is read, and one Task at least is completed.
     """
-    if decision is None or not isinstance(held.criterion, Hazard):
+    if decision is None or not is_open_risk(held):
         return
     if decision.answer != RiskAnswer.MITIGATED:
         return
@@ -91,9 +108,9 @@ def check_occurred(held: WorkItemState, decision: Decision | None, store: Store)
     A removed Bug or Story counts for nothing, as a removed item does for mitigated; one of any
     other state counts, and a Spike, an Upkeep or a Risk filed during it does not.
     """
-    if decision is None or not isinstance(held.criterion, Hazard):
+    if decision is None or not is_open_risk(held):
         return
-    if decision.answer != RiskAnswer.OCCURRED or isinstance(held, RemovedWorkItem):
+    if decision.answer != RiskAnswer.OCCURRED:
         return
     named = work_item_id_text(held.id)
     live = [
@@ -122,7 +139,7 @@ def check_lands_mitigated(held: WorkItemState, decision: Decision | None) -> Non
     The Tasks of the Risk are what mitigates it (F-0055#1 (8)), so no item it depends on is read,
     and one of its Tasks at least is completed.
     """
-    if not isinstance(held.criterion, Hazard):
+    if not is_open_risk(held):
         return
     named = work_item_id_text(held.id)
     answer = None if decision is None else decision.answer

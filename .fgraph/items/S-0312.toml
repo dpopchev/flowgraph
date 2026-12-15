@@ -18,6 +18,11 @@ progress = [
 ]
 filed_during = "Q-0022"
 
+[verified]
+answer = "yes"
+text = "Run on main at 9f7764fed by runner sonnet-s0312 on 2026-12-15, in a throwaway repository with one Story, one run of each. (1) fgraph note S-0001 --finding alpha --side project: exit 0, \"noted S-0001\"; fgraph show S-0001 prints \"finding  2026-12-15 UTC  S-0001#1  alpha  (side project)\", fgraph knowledge prints \"2026-12-15 UTC  finding  S-0001#1  alpha  (side project)\", and the JSON of each holds \"side\": \"project\" for S-0001#1. (2) fgraph note S-0001 --finding beta: exit 0, no side words on its line, \"side\": null in the JSON of each. (3) --side nothing: exit 2, \"fgraph note: error: argument --side: invalid choice: 'nothing' (choose from 'project', 'process')\", 2 lines before and after, 4 commits before and after. (4) --progress p --side project: exit 2, \"fgraph: error: a progress line takes no --side: it is no knowledge line\"; --progress p --mark standing: exit 2, \"fgraph: error: a progress line takes no --mark: it is no knowledge line\"; the log unchanged."
+on = 2026-12-15 05:57:40+00:00
+
 [criterion]
 given = "a record with a work item"
 when = "the developer runs fgraph note ID --finding TEXT --side project"

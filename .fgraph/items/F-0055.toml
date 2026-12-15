@@ -77,3 +77,12 @@ about = [
 supersedes = [
     "F-0055#3",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Until its Story lands, a command that would change a Risk writes nothing and exits 2, and a command that only reads or lists warns and exits 0; the description of F-0055 had exit 0 for both. Why: an exit 0 of a start or a landing that did nothing is read as done by an agent. With it: a tenth criterion and its Story, for the amend, the note and the remove of a Risk and its depends_on, worked before S-0319; and the term risk is of the process, as story, bug, spike and upkeep are, its parts trigger, impact and response and the term answer staying of the project, as option and measure do. Not taken: exit 0 everywhere; widening S-0319; risk as a 23rd name of the closed set of S-0308#2. Decided by the developer on 2026-12-15 (go), on the draft of opus-s0317."
+noted = 2026-12-15 13:37:25+00:00
+side = "project"
+about = [
+    "risk",
+]

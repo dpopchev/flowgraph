@@ -66,12 +66,13 @@ commit = "e87297bc051d066de76fccc3d171fd9c61e3b775"
 
 [[tasks]]
 id = "T-1896"
-state = "backlog"
+state = "started"
 title = "Take a started Risk in fgraph block, unblock, hand and note --progress"
 description = "A lane that works a Risk is blocked and handed as one that works a Story. Changes src/flowgraph/item/id.py, src/flowgraph/item/hand.py, src/flowgraph/item/moves.py (block and unblock), src/flowgraph/parser/unread.py, tests/functional/test_risk_land.py, tests/functional/test_risk_unread.py, tests/functional/test_risk_work.py, tests/functional/test_add_risk.py, tests/functional/test_block_work_item.py, tests/functional/test_block_feature.py, tests/functional/test_remove_task.py, tests/functional/test_hand_refused.py, tests/functional/test_wrong_kind_id.py and tests/item/test_item_id.py (the refusal of a wrong id names the Risk).\nRead only: src/flowgraph/item/progress.py, src/flowgraph/command/block.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q --runxfail tests/functional/test_risk_land.py -k 'blocked_and_unblocked or handed_and_noted' && ! grep -q '^@WORKS' tests/functional/test_risk_land.py"
 expected_output = "src/flowgraph/item/id.py and src/flowgraph/item/hand.py take a Risk; the tests of tests/functional/test_risk_land.py named blocked_and_unblocked and handed_and_noted hold no WORKS mark and pass."
 created = 2026-12-15 19:36:37+00:00
+started = 2026-12-15 19:48:44+00:00
 
 [[tasks]]
 id = "T-1897"

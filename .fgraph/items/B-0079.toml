@@ -29,3 +29,14 @@ kind = "finding"
 text = "No Task drafted on 2026-12-04 by read-only subagent sonnet-b0078, asked for first-draft Tasks on the word of the developer of 2026-12-04: the developer's word that B-0079 is a duplicate of B-0078 and may be removed (or kept with its two open findings decided); no Task is drafted, since after B-0078 nothing of B-0079 is left that a check could fail on. Assumptions of the draft, each for the developer to keep or change: (1) B-0079 is a duplicate candidate of B-0078: its two open findings (probe sonnet-u0039, run haiku-u0039) put the cause in the stray /home/dimitar/.git and in where the temp dir sits, not in the worktree of a started item or in any code; the lane's worktree lies under /home/dimitar (flowgraph.worktrees/) so its pytest basetemp (when TMPDIR points there) is enclosed, as in B-0078. (2) Once the ceiling of B-0078 lands, the tests named by B-0079 (test_mcp_planning, TestAStoryStartedOutsideAGitWorkTree of test_start_branch) are covered by the check of B-0078, which runs them with --basetemp inside $HOME; no behavior of B-0079 is left, so no Task is drafted. Closing it as a duplicate is the developer's word. Stale in the item against main on 2026-12-04: (1) The item says make check fails in the worktree of a started work item and 'main not yet run to compare'; its own later finding (haiku-u0039, TMPDIR=/tmp make check 6919 passed in the same worktree) shows the worktree is not the cause. OBSERVED: git -C /home/dimitar rev-parse --show-toplevel prints /home/dimitar and git -C /home/dimitar branch --list 'wi/S-0001*' lists wi/S-0001-raise-the-stories-fgraph and wi/S-0001-hello-prints-hello, the branches the refusal names. (2) The finding cites src/flowgraph/development/start_branch.py:106-140; that file is now src/flowgraph/command/start_branch.py (check_branch_free at about line 107, the refusal text at about line 41). Remark of the coordinator at the filing: kept in the Backlog as it is; removing it as a duplicate of B-0078 is the word of the developer."
 noted = 2026-12-04 17:40:12+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0079#1, B-0079#2 and B-0079#3 closed with the removal of B-0079, a duplicate of B-0078, which is completed and verified yes; no work is left on a removed item (review of sonnet-openfindings, 2026-12-15, which read its state). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:52:04+00:00
+side = "process"
+supersedes = [
+    "B-0079#1",
+    "B-0079#2",
+    "B-0079#3",
+]

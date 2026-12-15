@@ -70,6 +70,18 @@ def test_what_else_was_staged_stays_so_beside_a_deletion(checkout: Path) -> None
     assert git(checkout, "status", "--porcelain") == "A  other.txt"
 
 
+def test_files_equal_to_main_make_no_commit_and_answer_the_head(checkout: Path) -> None:
+    head = git(checkout, "rev-parse", "HEAD")
+    (checkout / "README").write_text("a project\n", encoding="utf-8")
+    assert commit_files(checkout, [Path("README")], "a message") == head
+
+
+def test_one_file_equal_and_one_changed_commit_only_the_changed_one(checkout: Path) -> None:
+    (checkout / "gone.txt").write_text("changed\n", encoding="utf-8")
+    commit_files(checkout, [Path("README"), Path("gone.txt")], "a message")
+    assert git(checkout, "show", "--name-status", "--format=", "HEAD") == "M\tgone.txt"
+
+
 def test_a_path_git_does_not_know_raises_naming_the_command(checkout: Path) -> None:
     with pytest.raises(GitError, match=r"^git commit .*missing\.toml.* failed: .*missing\.toml"):
         commit_files(checkout, [Path("missing.toml")], "a message")

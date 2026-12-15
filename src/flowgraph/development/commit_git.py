@@ -20,12 +20,19 @@ def commit_files(work_tree: Path, files: Sequence[Path], message: str) -> str:
     Whatever else is staged or changed stays as it was and out of the commit. Raises GitError
     when git refuses a step; a commit refused leaves the files unstaged. A named path gone from
     the work tree gets no git add, which refuses it: git commit --only commits its deletion
-    (B-0062).
+    (B-0062). Files that exist and that git lists no change for make no commit, and the sha of
+    HEAD is answered: git refuses such a commit with nothing to commit, which a write that
+    returns a file to the commit of main is no failure of (B-0198).
     """
     named = [str(file) for file in files]
     present = [path for path in named if (work_tree / path).exists()]
     if present:
         run_git(work_tree, "add", "--", *present)
+    if len(present) == len(named) and not run_git(
+        work_tree, "status", "--porcelain", "-z", "--", *named
+    ):
+        run_git(work_tree, "reset", "--quiet", "--", *named)
+        return run_git(work_tree, "rev-parse", "HEAD")
     try:
         run_git(work_tree, "commit", "--quiet", "--only", "--message", message, "--", *named)
     except GitError:

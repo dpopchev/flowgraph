@@ -14,3 +14,13 @@ amends = "S-0303"
 given = "a started work item with one open Task, its check green, and a gate named by development.gate that prints lines and exits non-zero"
 when = "the developer runs fgraph commit T-nnnn --message TEXT in its worktree"
 then = "the commit is refused, exit 2, with the line naming the gate and the status it exited with as today, and with the last lines the gate printed, and nothing is committed"
+
+[[knowledge]]
+kind = "finding"
+text = "The cause of the refused commit S-0314 was filed from is not found: the gate make check landing of ~/.claude exited with status 2 at the first tool commit of a last Task and passed unchanged at the second (inbox note of the session of ~/.claude of 2026-12-15). Its first guess, not tested: another lane ran its own gate in a sibling worktree at about that time, two gates at once. Seen here once and alike: a gate of lane haiku-s0310 timed out while a drafter ran a full suite (S-0310#2). Also open from that note, neither tried here: whether the gate run by the server of fgraph mcp needs the TMPDIR a lane gave its own make check (~/.claude U-0032#4). Settled here by S-0303#4: a gate of 129 to 183 s run by the tool commit returns in the foreground, where ~/.claude had tried 54 s alone."
+noted = 2026-12-15 07:47:19+00:00
+mark = "open"
+about = [
+    "gate",
+    "mcp-server",
+]

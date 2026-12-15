@@ -85,3 +85,13 @@ about = [
 supersedes = [
     "B-0190#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "What the draft of B-0190 by haiku-b0190 on 2026-12-15 (main at 84fd17832, baseline 10086 passed, 2 skipped) found, and what the coordinator chose from it. The steps reproduce with a git identity given in the environment; the observed and the expected were made exact from that run. The refusal is two lines of src/flowgraph/across/term_amend.py; the rename, the removal and the change of side are refused elsewhere and stay. The tool amend of fgraph mcp runs the same code, and the listed tools do not change, 19870 at the ceiling. Chosen by the coordinator, not asked of the developer: the warning of fgraph add term on one of the 22 names says today that \"the meaning given with --means stays\", which the fix makes false, so B-0190 rewords it too, to \"NAME is a term of the process: it cannot be removed or renamed, and it stays on the side of the process\"; the draft proposed other words and held it for the developer. The draft's seven Tasks are filed as five: the warning goes with the amend in one code Task, since it describes that behavior. The sample, both changes together: 8 failed, 10085 passed, the 8 being the three criterion tests and the five tests that pin the old refusal and the old warning, each named in T-1823. Not tried: make check as a whole, each Task as its own commit, the fourth criterion test on the warning, the doc edits, the tool amend with a rename or a side."
+noted = 2026-12-15 08:02:48+00:00
+mark = "open"
+about = [
+    "term",
+    "side",
+]

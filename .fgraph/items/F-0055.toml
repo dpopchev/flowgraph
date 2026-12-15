@@ -137,3 +137,15 @@ mark = "open"
 about = [
     "risk",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The tools array of fgraph mcp holds the tool of the Risk: S-0323 freed 913 characters from descriptions that repeat the name of their argument, and the array is 19861 of 19885 with add_risk in it, the ceiling not raised. Settles F-0055#2. Noted by the coordinator on 2026-12-16."
+noted = 2026-12-15 22:14:49+00:00
+about = [
+    "risk",
+    "mcp-server",
+]
+supersedes = [
+    "F-0055#2",
+]

@@ -16,6 +16,11 @@ progress = [
 ]
 amends = "U-0125"
 
+[verified]
+answer = "yes"
+text = "Run on main at 2dc031768 by runner sonnet-u0128 on 2026-12-15, one run of each. In a plain clone with its origin removed and one tracked file edited: PYTHONDONTWRITEBYTECODE=1 make check exits 0, prints \"10091 passed in 151.59s\" and \"[DONE] all checks passed\" and no line about a marker; ls of the path git rev-parse --git-path check-passed prints exits 2, \"No such file or directory\"; git grep of check-passed and check-unmark over mk and the Makefile exits 1. In a throwaway repository with a gate that exits 0, the tool commit of fgraph mcp over stdio of the last Task answers \"committed T-0001 of S-0001 at bb5dac060593bb914dfc87da4fb216ff1e0e1998\", and find of a file named check-passed prints nothing. In the worktree of U-0128 itself the tool commit of its last Task was taken with no marker written (lane haiku-u0128, 5428dde40)."
+on = 2026-12-15 08:40:01+00:00
+
 [criterion]
 given = "the worktree of a started work item whose last open Task is edited, its check green"
 when = "the lane runs make check in that worktree, then the tool commit of fgraph for that Task"

@@ -82,6 +82,7 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (go with recommendations): the JSON of fgraph terms names the relations of a term is_a and part_of, as fgraph show and fgraph about of a term do, and never kinds and parts, which there mean the inverse -- one word keeps one meaning in every output. The Then of the Story and its first-draft Tasks T-1088 to T-1091 are amended; the session of ~/.claude that sent the inbox note is told."
 noted = 2026-12-04 18:01:27+00:00
 mark = "standing"
+side = "project"
 
 [[knowledge]]
 kind = "finding"

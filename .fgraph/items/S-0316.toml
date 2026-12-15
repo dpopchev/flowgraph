@@ -22,13 +22,14 @@ invariants = [
 
 [[tasks]]
 id = "T-1838"
-state = "backlog"
+state = "started"
 title = "Write the criterion test of S-0316"
 description = "Changes tests/functional/test_release.py alone, driven as the tests already in that file are. Run the class once with --runxfail before the commit and see the two marked tests fail on the refusal \"nothing is completed since\". Run ruff check and ruff format --check on the file before the commit.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_release.py -k TestACommitAfterTheTagWithNothingCompleted"
 guard = true
 expected_output = "tests/functional/test_release.py holds a class TestACommitAfterTheTagWithNothingCompleted of four tests, one per invariant of S-0316, one assert each. Two marked pytest.mark.xfail(strict=True), failing today: fgraph release --patch tags the next patch on the head of main and prints its tagged line; fgraph release --version with a version above the last tag tags that version. Two unmarked, holding today: no flag, --yes and --minor are refused naming that nothing is completed since the tag, with no tag made; with no commit on main since the last tag every flag is refused and no tag is made."
 created = 2026-12-15 10:10:27+00:00
+started = 2026-12-15 10:11:03+00:00
 
 [[tasks]]
 id = "T-1839"

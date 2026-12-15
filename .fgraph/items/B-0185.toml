@@ -85,3 +85,16 @@ governs = [
 supersedes = [
     "B-0185#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0185#2 is answered by B-0185 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:44:34+00:00
+side = "process"
+about = [
+    "blocked",
+    "worktree",
+]
+supersedes = [
+    "B-0185#2",
+]

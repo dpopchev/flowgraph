@@ -26,6 +26,16 @@ invariants = [
     "no command prints [WARN] not implemented yet for a Risk any more",
 ]
 
+[[tasks]]
+id = "T-1925"
+state = "backlog"
+title = "Write the criterion tests of a Risk read by the commands"
+description = "Changes tests/functional/test_risk_read.py (new): a record with a term, a Feature, a Story, three Risks, a Task, knowledge lines and a Bug filed during a Risk. Run it once with --runxfail before the commit and say how many fail.\nRead only: tests/functional/command.py, src/flowgraph/graph/view.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_risk_read.py && grep -q xfail tests/functional/test_risk_read.py"
+guard = true
+expected_output = "tests/functional/test_risk_read.py, a new file, holds the five invariants of S-0325 as tests, each marked pytest.mark.xfail(strict=True) with the reason graph, lines, brief or end, by the Task that takes it off."
+created = 2026-12-15 23:47:33+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of S-0325 are the draft of sonnet-s0325 of 2026-12-16 on main at b05fbf0df (make check exit 0, 10542 passed), agreed by the coordinator with checks that run the existing tests they change too. What it settles: --depends-on, --amends and --superseded-by refuse a Risk for good, exit 2, as no Story, Upkeep, Bug or Spike id, the line any other wrong id gets, and no module is kept for it (F-0055#11); about of a Feature lists its Risks in every state, as it does its work items, while show lists the open ones; a Risk about no term is reported by shortfall as any item is, and none for no Task or no complexity; knowledge lists the lines of every Risk; the block of the open Risks is always in the frame of fgraph watch, with no new word of watch.buckets, in a Task of its own that can be dropped alone (F-0055#8, the recommendation of the coordinator, told to the developer). Not taken: a module that names the option in the refusal; a word of watch.buckets, which would hide the Risks of a record that names its buckets. fgraph flow still counts no Risk, which no criterion asks. Noted by the coordinator on 2026-12-16."

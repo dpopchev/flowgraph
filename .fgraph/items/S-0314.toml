@@ -37,12 +37,13 @@ commit = "2bf86a53d681fa6a89e0a5e8c3149211f784ab48"
 
 [[tasks]]
 id = "T-1835"
-state = "backlog"
+state = "started"
 title = "Answer the last lines of a failing gate on the tool commit"
 description = "Changes src/flowgraph/development/gate.py (a second adapter beside run_gate that runs the gate with both streams captured as one, keeps its last 20 lines and prints them when the gate fails, nothing when it passes; 65 lines today, about 94 after), src/flowgraph/entry.py (the binding of the server alone takes that adapter as its gate; the command line and the check of a Task keep run_gate), src/flowgraph/mcp/stdio.py (the call of a tool takes what the command printed on stdout too), src/flowgraph/mcp/tools.py (the answer of a refusal holds the stdout lines before the last error line; no line over 100 characters) and tests/functional/test_commit_gate_output.py (its two xfail marks removed, its effects given the new adapter). The sample of drafter haiku-s0314 broke no existing test, 10105 passed, and is kept outside the repository in the session scratchpad as sample2.diff, to be read as a guide and not applied blindly. Another failing test is a block naming it, never an edit. The listed tools do not change.\nOut of bounds: src/flowgraph/cli.py, src/flowgraph/development/commit_gate.py, src/flowgraph/command/land.py, src/flowgraph/mcp/moves.py and every tool description, tests/mcp/tools/test_listed_size.py, every existing test file, every doc."
 check = "uv run pytest -q --runxfail tests/functional/test_commit_gate_output.py"
 expected_output = "The answer of the tool commit of fgraph mcp on a failing gate holds the last 20 lines the gate printed, both streams in the order written, then the refusal line of today as its last text, an error, nothing committed; a gate that printed nothing answers the refusal alone; a passing gate answers as today. The tool land answers a failing gate the same way, through the same binding. fgraph commit on the command line prints as before. tests/functional/test_commit_gate_output.py holds no xfail mark and passes."
 created = 2026-12-15 09:12:46+00:00
+started = 2026-12-15 09:26:35+00:00
 
 [[tasks]]
 id = "T-1836"

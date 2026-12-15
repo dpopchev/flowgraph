@@ -191,8 +191,8 @@ def test_the_goal_of_a_feature_is_printed_and_warns_of_the_risk_under_it(tmp_pat
 
 def test_two_risks_left_out_are_named_in_one_line(held: Path) -> None:
     runs(held, RISK)
-    assert fgraph(("status",), held).err == (
-        "[WARN] not implemented yet: fgraph status of a Risk: R-0001, R-0002 are left out\n"
+    assert fgraph(("graph",), held).err == (
+        "[WARN] not implemented yet: fgraph graph of a Risk: R-0001, R-0002 are left out\n"
     )
 
 

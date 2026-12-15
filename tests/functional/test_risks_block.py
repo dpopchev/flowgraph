@@ -10,11 +10,10 @@ from pathlib import Path
 import pytest
 
 from flowgraph.cli import read_config
-from tests.functional.command import Outcome, fgraph, runs, runs_ticking
+from tests.functional.command import Outcome, fgraph, fgraph_on_fake, runs, runs_ticking
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
-
-TODO = pytest.mark.xfail(strict=True, reason="S-0318: the Risks block is not listed yet")
 
 TERM = ("add", "term", "lane", "--means", "a path of work")
 FEATURE = ("add", "feature", "A feature", "--criterion", "it holds")
@@ -65,20 +64,17 @@ REST = "In Progress (0)\nCompleted (0)\n"
 REMOVED = "Removed (1)\n  R-0003  Risk three may happen\n  it cannot happen\n"
 
 
-@TODO
 def test_status_prints_the_open_risks_by_id_and_title_above_the_backlog_as_filed(
     held: Path,
 ) -> None:
     assert fgraph(("status",), held) == Outcome(0, BLOCK + BACKLOG + REST + REMOVED, "")
 
 
-@TODO
 def test_context_prints_the_same_block_above_the_backlog(held: Path) -> None:
     context = fgraph(("context",), held)
     assert (context.status, context.out.startswith(BLOCK + BACKLOG), context.err) == (0, True, "")
 
 
-@TODO
 def test_a_risk_is_not_counted_in_the_backlog_nor_named_next_to_start(tmp_path: Path) -> None:
     runs_ticking(tmp_path, TERM, risk("Risk one may happen", "--complexity", "high"))
     listed = fgraph(("status",), tmp_path)
@@ -149,10 +145,11 @@ def test_with_no_open_risk_the_json_key_is_an_empty_list(tmp_path: Path) -> None
     assert document["risks"] == []
 
 
-@TODO
 def test_a_risk_holding_a_task_is_not_counted_nor_named_next_nor_started(tmp_path: Path) -> None:
-    runs_ticking(tmp_path, TERM, risk("Risk one may happen", "--complexity", "high"))
-    path = tmp_path / ".fgraph" / "items" / "R-0001.toml"
+    repo = FakeGit(tmp_path / "project")
+    checkout = repo.checkout
+    runs_ticking(checkout, TERM, risk("Risk one may happen", "--complexity", "high"))
+    path = checkout / ".fgraph" / "items" / "R-0001.toml"
     path.write_text(
         path.read_text(encoding="utf-8")
         + '\n[[tasks]]\nid = "T-0001"\nstate = "backlog"\ntitle = "Handle it"\n'
@@ -160,17 +157,17 @@ def test_a_risk_holding_a_task_is_not_counted_nor_named_next_nor_started(tmp_pat
         + "created = 2026-01-01T00:00:00+00:00\n",
         encoding="utf-8",
     )
-    runs_ticking(tmp_path, story("Story one"), story("Story two"))
-    listed = fgraph(("status",), tmp_path)
-    started = fgraph(("start",), tmp_path)
-    assert (listed.out, listed.err, started.out) == (
+    runs_ticking(checkout, story("Story one"), story("Story two"))
+    listed = fgraph(("status",), checkout)
+    started = fgraph_on_fake(("start",), checkout, repo)
+    assert (listed.out, listed.err, started.err) == (
         "Risks (1)\n  R-0001  Risk one may happen\n" + BACKLOG + REST,
         "",
-        "started S-0001\n",
+        "usage: fgraph [-h] [-d PATH] [--version] COMMAND ...\n"
+        "fgraph: error: S-0001 has no Task to start with\n",
     )
 
 
-@TODO
 def test_a_removed_risk_is_listed_under_removed_with_its_reason_and_is_not_open(held: Path) -> None:
     listed = fgraph(("status",), held).out
     document = json.loads(fgraph(("status", "--format", "json"), held).out)
@@ -183,7 +180,6 @@ def test_a_removed_risk_is_listed_under_removed_with_its_reason_and_is_not_open(
     assert "R-0003" not in [r["id"] for r in document["risks"]]
 
 
-@TODO
 def test_a_removed_risk_is_one_item_of_the_removed_cut_and_listed_after_a_story_of_its_time(
     tmp_path: Path,
 ) -> None:
@@ -206,7 +202,6 @@ def test_a_removed_risk_is_one_item_of_the_removed_cut_and_listed_after_a_story_
     ]
 
 
-@TODO
 def test_a_risk_under_a_feature_is_in_the_block_and_the_feature_still_warns_in_show(
     tmp_path: Path,
 ) -> None:
@@ -223,7 +218,6 @@ def test_a_risk_under_a_feature_is_in_the_block_and_the_feature_still_warns_in_s
     assert shown.err == "[WARN] not implemented yet: fgraph show of a Risk: R-0001 is left out\n"
 
 
-@TODO
 def test_status_with_times_all_and_the_board_print_the_block(held: Path) -> None:
     times = fgraph(("status", "--times"), held).out
     every = fgraph(("status", "--all"), held).out

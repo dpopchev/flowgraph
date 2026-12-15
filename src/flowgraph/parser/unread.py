@@ -28,7 +28,7 @@ RELATIONS = ("depends_on", "filed_during", "amends", "superseded_by")
 
 # The commands that list the record and leave every Risk out; knowledge leaves out those that
 # keep a line.
-LISTINGS = ("status", "context", "watch", "graph", "shortfall", "tracker")
+LISTINGS = ("watch", "graph", "shortfall", "tracker")
 
 # The ref of a line a Risk keeps, as written or in any spelling of its id: `R-0001#2`, `r1#2`.
 LINE_OF_RISK = re.compile(r"[Rr]-?\d+#\d+")

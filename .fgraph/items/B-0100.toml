@@ -82,6 +82,7 @@ kind = "finding"
 text = "Filed as B-0126 on the word of the developer of 2026-12-09 (file): fgraph about of one text and of the same text among several ids read it differently (a dotted name with no slash)."
 noted = 2026-12-09 08:07:17+00:00
 mark = "standing"
+side = "process"
 about = [
     "knowledge-line",
 ]

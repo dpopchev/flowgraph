@@ -16,6 +16,9 @@ from flowgraph.record import DEVELOPMENT_GATE, Gate, Gated, Ungated
 # Run a command line through the shell in a directory; the status it exits with.
 RunGate = Callable[[str, Path], int]
 
+# The lines of a failing gate that run_gate_tail keeps and prints: the last ones it wrote.
+TAIL_LINES = 20
+
 
 class GateError(Exception):
     """A landing its gate refuses; the message names the command and the status it exited with."""
@@ -46,6 +49,27 @@ def run_gate(command: str, directory: Path) -> int:
     them: nothing is captured.
     """
     return subprocess.run(command, shell=True, cwd=directory, check=False).returncode
+
+
+def run_gate_tail(command: str, directory: Path) -> int:
+    """Adapter: run the command line as run_gate does, both streams as one; its exit status.
+
+    When it exits with another status than 0, its last TAIL_LINES lines are printed to stdout,
+    where the call of a tool of fgraph mcp takes them; a passing command prints nothing.
+    """
+    done = subprocess.run(
+        command,
+        shell=True,
+        cwd=directory,
+        check=False,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        errors="replace",
+    )
+    if done.returncode != 0 and done.stdout:
+        print("\n".join(done.stdout.splitlines()[-TAIL_LINES:]))
+    return done.returncode
 
 
 def run_quiet(command: str, directory: Path) -> int:

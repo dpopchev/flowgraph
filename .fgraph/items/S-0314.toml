@@ -24,40 +24,52 @@ invariants = [
 
 [[tasks]]
 id = "T-1834"
-state = "backlog"
+state = "completed"
 title = "Write the criterion test of S-0314"
 description = "Changes tests/functional/test_commit_gate_output.py alone, a new file driven as tests/functional/test_mcp_commit.py drives the tool commit, through tests/functional/command.py and tests/functional/fake_git.py, the gate run by run_gate of src/flowgraph/development/gate.py. The draft of it, run on main as 6 passed and 2 xfailed, is kept outside the repository in the session scratchpad as test_commit_gate_output.py and may be read as a guide. Run it once with --runxfail before the commit and see the two marked tests fail. Run ruff check and ruff format --check on the file before the commit. Lines at most 100 characters.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_commit_gate_output.py"
 guard = true
 expected_output = "tests/functional/test_commit_gate_output.py, eight tests that call the tool commit in process on a record whose gate is a real script, one assert per test. Two marked pytest.mark.xfail(strict=True), failing today: the answer holds the lines the gate printed before the refusal; a gate of a thousand lines answers its last line and not its first. Six unmarked, holding today: the answer ends with the refusal line; the refused answer is a tool error; a refused commit commits nothing; a gate that prints nothing answers the refusal alone; a passing gate answers the committed line; the command line prints the lines of the gate before its refusal."
 created = 2026-12-15 09:12:35+00:00
+started = 2026-12-15 09:24:04+00:00
+completed = 2026-12-15 09:26:08+00:00
+commit = "2bf86a53d681fa6a89e0a5e8c3149211f784ab48"
 
 [[tasks]]
 id = "T-1835"
-state = "backlog"
+state = "completed"
 title = "Answer the last lines of a failing gate on the tool commit"
 description = "Changes src/flowgraph/development/gate.py (a second adapter beside run_gate that runs the gate with both streams captured as one, keeps its last 20 lines and prints them when the gate fails, nothing when it passes; 65 lines today, about 94 after), src/flowgraph/entry.py (the binding of the server alone takes that adapter as its gate; the command line and the check of a Task keep run_gate), src/flowgraph/mcp/stdio.py (the call of a tool takes what the command printed on stdout too), src/flowgraph/mcp/tools.py (the answer of a refusal holds the stdout lines before the last error line; no line over 100 characters) and tests/functional/test_commit_gate_output.py (its two xfail marks removed, its effects given the new adapter). The sample of drafter haiku-s0314 broke no existing test, 10105 passed, and is kept outside the repository in the session scratchpad as sample2.diff, to be read as a guide and not applied blindly. Another failing test is a block naming it, never an edit. The listed tools do not change.\nOut of bounds: src/flowgraph/cli.py, src/flowgraph/development/commit_gate.py, src/flowgraph/command/land.py, src/flowgraph/mcp/moves.py and every tool description, tests/mcp/tools/test_listed_size.py, every existing test file, every doc."
 check = "uv run pytest -q --runxfail tests/functional/test_commit_gate_output.py"
 expected_output = "The answer of the tool commit of fgraph mcp on a failing gate holds the last 20 lines the gate printed, both streams in the order written, then the refusal line of today as its last text, an error, nothing committed; a gate that printed nothing answers the refusal alone; a passing gate answers as today. The tool land answers a failing gate the same way, through the same binding. fgraph commit on the command line prints as before. tests/functional/test_commit_gate_output.py holds no xfail mark and passes."
 created = 2026-12-15 09:12:46+00:00
+started = 2026-12-15 09:26:35+00:00
+completed = 2026-12-15 09:30:47+00:00
+commit = "11817951541d05e4a72b9a13bf30eadd9b95379b"
 
 [[tasks]]
 id = "T-1836"
-state = "backlog"
+state = "completed"
 title = "Write the last lines of a failing gate into docs/reference.md"
 description = "Changes docs/reference.md alone, at the passage its output names; the words of the check are written on one line of the file.\nOut of bounds: every file under src and tests, every other doc."
 check = "git grep -q -F 'holds the last 20 lines the gate printed' -- docs/reference.md"
 expected_output = "docs/reference.md, in its paragraph on fgraph commit near its lines 664 to 670, says what the answer of the tool commit and of the tool land carries on a failing gate before the refusal, and that the command line prints the gate as it runs, as before."
 created = 2026-12-15 09:12:50+00:00
+started = 2026-12-15 09:30:53+00:00
+completed = 2026-12-15 09:31:19+00:00
+commit = "513cd8b376a94b15cc70843153ebf64a941a3737"
 
 [[tasks]]
 id = "T-1837"
-state = "backlog"
+state = "completed"
 title = "Write the last lines of a failing gate into docs/domain-model.md"
 description = "Changes docs/domain-model.md alone, at the passage its output names; the words of the check are written on one line of the file.\nThe last Task of the work item: it also names tests/functional/test_commit_gate_output.py, src/flowgraph/development/gate.py, src/flowgraph/entry.py, src/flowgraph/mcp/stdio.py, src/flowgraph/mcp/tools.py and docs/reference.md, so a failure of the gate in one of them is fixed within it. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit, since a refused commit prints none of the gate's output until this item lands.\nOut of bounds: every other file."
 check = "git grep -q -F 'holds the last 20 lines the gate printed' -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, in its paragraph on the commit of a Task near its lines 1249 to 1257, says what the answer of the tool commit and of the tool land carries on a failing gate before the refusal."
 created = 2026-12-15 09:12:56+00:00
+started = 2026-12-15 09:31:23+00:00
+completed = 2026-12-15 09:39:03+00:00
+commit = "bb00432944a1f5eea7b28dcfe2eecbe20f1cb6fa"
 
 [[knowledge]]
 kind = "finding"

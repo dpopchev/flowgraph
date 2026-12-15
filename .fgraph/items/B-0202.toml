@@ -21,12 +21,13 @@ seen_on = "9d969583b"
 
 [[tasks]]
 id = "T-1906"
-state = "backlog"
+state = "started"
 title = "Read the state of a Risk before its answer"
 description = "The checks of the answers of a Risk pass over one that is removed or blocked, so the move that completes it refuses it in its own words: removed already, or blocked, unblock it first. A completed Risk passes over them today. No line printed for an open Risk changes. Changes src/flowgraph/item/risk_complete.py and tests/functional/test_complete_risk_state.py (new: fgraph complete of a removed Risk with mitigated, occurred and accepted; of a blocked Risk with mitigated and occurred; of a completed Risk; fgraph land of a removed Risk with accepted; and fgraph land of a started Risk that is blocked, its Tasks completed, with mitigated and with accepted, refused as blocked with main and the branch where they were). No doc quotes a line it changes. The only Task: its commit runs the gate make check.\nRead only: tests/functional/command.py, tests/functional/risk_setup.py, tests/functional/test_complete_risk.py, tests/functional/test_risk_land.py, src/flowgraph/command/land_checks.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_complete_risk_state.py"
 expected_output = "src/flowgraph/item/risk_complete.py refuses a removed or blocked Risk by its state, whatever the answer, as tests/functional/test_complete_risk_state.py, a new file, pins."
 created = 2026-12-15 21:02:07+00:00
+started = 2026-12-15 21:02:34+00:00
 
 [[knowledge]]
 kind = "finding"

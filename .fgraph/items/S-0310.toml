@@ -11,6 +11,7 @@ about = [
 complexity = "low"
 created = 2026-12-14 11:34:50+00:00
 started = 2026-12-15 06:20:29+00:00
+agent = "haiku-s0310"
 depends_on = [
     "S-0308",
     "Q-0022",
@@ -24,40 +25,52 @@ then = "each term node and each line node holds its side, so an edge whose two e
 
 [[tasks]]
 id = "T-1812"
-state = "backlog"
+state = "completed"
 title = "Write the criterion test of S-0310"
 description = "Changes tests/functional/test_graph_side.py alone, a new file, run in process through tests/functional/command.py: its terms made with fgraph add term and fgraph amend TERM --side process, its lines with fgraph note --side and --about. Run it once with --runxfail before the commit and see the four marked tests fail and the fifth pass, as drafter haiku-s0310 saw on main at 579434a03.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_graph_side.py"
 guard = true
 expected_output = "tests/functional/test_graph_side.py, run in process, one assert per test, on a record with a term of the project, a term put on the side of the process, and a Story holding a line of the project and a line of the process about the first term and a line with no side about the second. Four tests marked pytest.mark.xfail(strict=True), each failing today: each term node of fgraph graph --format json holds its side; each line node of a side holds it; the node of a line placed on no side holds \"side\": null; the edge from the line of the process to the term of the project is one whose two ends differ in side. One test unmarked, holding today: every node keeps the four keys it has today."
 created = 2026-12-15 06:13:49+00:00
+started = 2026-12-15 06:21:05+00:00
+completed = 2026-12-15 06:22:10+00:00
+commit = "5e0ae3a0163e64a4c7fd8592ec981e3fc79ba651"
 
 [[tasks]]
 id = "T-1813"
-state = "backlog"
+state = "completed"
 title = "Add the side to the term nodes and the line nodes of fgraph graph"
 description = "Changes src/flowgraph/graph/view.py (a term node takes its side as fgraph terms gives it, a line of the knowledge array takes its side; 206 lines today, 210 in the sample), src/flowgraph/graph/rules.py (a line node takes its side, null for none; 47 lines today), tests/graph/test_rule_parts.py (its pinned line node gains the key side as null) and tests/functional/test_graph_side.py (all four xfail marks removed in this same commit). The side of a line is the one its entry already holds since S-0312; the side of a term is read as S-0308#2 rules. Governed by Q-0022#2 and S-0308#2. Left out: a graph of one side printed alone, and a node for a Spike decision kept with no ref. Lines at most 100 characters.\nOut of bounds: src/flowgraph/across/knowledge_list.py, src/flowgraph/term/process.py, every file under src/flowgraph/mcp, tests/mcp/tools/test_listed_size.py, the docs, every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_graph_side.py"
 expected_output = "fgraph graph --format json gives each term node its side, project or process, and each line node its side, project or process, or null for a line placed on no side; each entry of its knowledge array holds the side too; every other node keeps its four keys. tests/functional/test_graph_side.py holds no xfail mark and passes, and tests/graph/test_rule_parts.py expects the key side on a line node."
 created = 2026-12-15 06:13:59+00:00
+started = 2026-12-15 06:22:13+00:00
+completed = 2026-12-15 06:25:06+00:00
+commit = "25e3a1b314c11e62bd790c85e94ac499eeaae8a0"
 
 [[tasks]]
 id = "T-1814"
-state = "backlog"
+state = "completed"
 title = "Write the side of the graph nodes into docs/reference.md"
 description = "Changes docs/reference.md alone, in its section on fgraph graph, near its lines 727 to 745 as drafter haiku-s0310 found them on main at 579434a03, before S-0309 changed the file. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. Run the check once before the edit and see it fail.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"a term node and a line node hold a side\" -- docs/reference.md"
 expected_output = "docs/reference.md, where it gives fgraph graph and its JSON, says that a term node and a line node hold a side, project or process, null for a line placed on no side, that each line of the knowledge array holds it too, and that an edge whose two ends differ in side crosses from one side to the other."
 created = 2026-12-15 06:14:07+00:00
+started = 2026-12-15 06:31:25+00:00
+completed = 2026-12-15 06:31:52+00:00
+commit = "306d22bd3e3b6202a896d4139d91f92e3263e4ba"
 
 [[tasks]]
 id = "T-1815"
-state = "backlog"
+state = "completed"
 title = "Write the side of the graph nodes into docs/domain-model.md"
 description = "Changes docs/domain-model.md, in its section on the graph, near its lines 1454 to 1466 and 1625 as drafter haiku-s0310 found them on main at 579434a03, before S-0309 changed the file. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. Run the check once before the edit and see it fail.\nThe last Task of the work item: run make check with PYTHONDONTWRITEBYTECODE=1 after the edit and before the commit. By B-0166#3 it also names every file the earlier Tasks change, so that a gate failure in one of them is fixed and committed within this Task: tests/functional/test_graph_side.py, src/flowgraph/graph/view.py, src/flowgraph/graph/rules.py, tests/graph/test_rule_parts.py and docs/reference.md.\nOut of bounds: every other file under src and tests, and every other doc."
 check = "git grep -q -F \"a term node and a line node hold a side\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, where it describes the graph and its nodes, says that a term node and a line node hold a side, project or process, null for a line placed on no side, and that an edge whose two ends differ in side crosses from one side to the other."
 created = 2026-12-15 06:14:16+00:00
+started = 2026-12-15 06:32:06+00:00
+completed = 2026-12-15 06:41:24+00:00
+commit = "8329fb24ade7425fc25decd0eeb525aa1603d696"
 
 [[knowledge]]
 kind = "finding"

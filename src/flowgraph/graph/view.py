@@ -3,7 +3,8 @@
 A view: it reads the record as plain data and changes nothing. A node is a Feature, a criterion
 of it that a work item realizes, a work item, a Task or a term, with its id, its kind, its title
 -- the meaning of a term -- and its bucket where it has one. A Task node also holds its state, as
-status writes it. An edge has a kind and two ends, from and to: a work item is under a Feature
+status writes it; a term node and a line node hold their side, project or process, null for a
+line placed on no side. An edge has a kind and two ends, from and to: a work item is under a Feature
 and realizes its criterion, a Task is of its work item, a work item depends on, was filed
 during, is superseded by or amends another, a term is a kind of or part of another, and a work
 item or a Feature is about a term. A knowledge line with a ref is a node, its
@@ -28,6 +29,7 @@ from flowgraph.status import rows_by_id
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.store.store import Store
 from flowgraph.task import TaskRow
+from flowgraph.term.process import term_of
 from flowgraph.work_item import WorkItemId, WorkItemRow
 
 # The one format of the graph, and the default.
@@ -152,7 +154,7 @@ def _term_parts(store: Store) -> tuple[list[Node], list[Edge]]:
     edges: list[Edge] = []
     for name in store.terms.find_term_names():
         term = store.terms.load_term(name)
-        nodes.append(_node(name, "term", term.meaning))
+        nodes.append({**_node(name, "term", term.meaning), "side": term_of(name, term.side).value})
         edges += [("is a", name, each) for each in term.is_a]
         edges += [("part of", name, each) for each in term.part_of]
     return nodes, edges
@@ -168,6 +170,7 @@ def _line(entry: KnowledgeEntry) -> dict[str, str | list[str] | None]:
         "about": entry.about,
         "governs": entry.governs,
         "ref": entry.ref or None,
+        "side": entry.side or None,
     }
 
 

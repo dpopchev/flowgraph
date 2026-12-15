@@ -41,3 +41,14 @@ about = [
     "mcp-server",
     "risk",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Whether the four kinds of work item are gathered in one place before the fifth is added is not decided: the note of ~/.claude counts about a dozen places that repeat them beside KINDS of the store, read in the code at 77ce83e3c and not run. Settled at the draft of the first Story of F-0055, as an Upkeep before it or not at all. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 12:56:22+00:00
+mark = "open"
+side = "project"
+about = [
+    "work-item",
+    "risk",
+]

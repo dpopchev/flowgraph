@@ -49,3 +49,13 @@ about = [
     "mcp-server",
     "task",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "S-0314 gives the gate's last lines to the answer of the tool commit of fgraph mcp alone, and the command line keeps printing the gate's output as it runs. Why: on the command line the lines already print before the refusal, and the tool commit, which a lane uses, is where they are lost (S-0314#3). The criterion is rewritten to that When, with four invariants. Not taken: capturing the gate everywhere and printing its last 20 lines on the command line too, sampled at 13 files, which leaves the command line silent while a gate of three minutes runs and puts src/flowgraph/cli.py over its limit; and removing S-0314. Decided by the developer on 2026-12-15 (tool-only)."
+noted = 2026-12-15 09:01:41+00:00
+about = [
+    "gate",
+    "mcp-server",
+    "task",
+]

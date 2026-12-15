@@ -26,3 +26,12 @@ check = "uv run pytest -q tests/functional/test_config_unset_uncommitted.py && g
 guard = true
 expected_output = "tests/functional/test_config_unset_uncommitted.py, a new file of three tests, one assert each, each marked pytest.mark.xfail(strict=True) with a reason naming B-0194: after fgraph config unset of an absent key over a config.toml with one value edited by hand, the history ends with \"fgraph: unset development.gate in the record\"; nothing is left uncommitted; that commit holds the config file alone."
 created = 2026-12-15 11:04:41+00:00
+
+[[tasks]]
+id = "T-1849"
+state = "backlog"
+title = "Commit a hand-edited config.toml at an unset of an absent key"
+description = "Changes src/flowgraph/across/record_setting.py (unset_setting alone: the Written it returns takes also=(CONFIG,); set_setting and without_setting stay as they are), tests/across/test_unset_setting.py (new, one test written first and seen failing, built as the test of set_setting is) and tests/functional/test_config_unset_uncommitted.py (its three xfail marks and their reason removed, nothing else). The sample of drafter haiku-b0194 passed make check with 10126 tests and broke none. docs/reference.md and docs/domain-model.md already say an unset is committed as a set is, so neither changes.\nThe last Task of the work item: its commit runs the gate make check.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/across/test_unset_setting.py tests/across/test_set_setting.py tests/functional/test_config_unset_uncommitted.py tests/functional/test_config_command.py tests/functional/test_config_commit.py && ! grep -q xfail tests/functional/test_config_unset_uncommitted.py"
+expected_output = "unset_setting of src/flowgraph/across/record_setting.py names the config file among the files its write commits when git lists it uncommitted, as set_setting does, and the line it prints does not change. tests/across/test_unset_setting.py, a new file, shows it. tests/functional/test_config_unset_uncommitted.py holds no xfail mark and its three tests pass."
+created = 2026-12-15 11:04:42+00:00

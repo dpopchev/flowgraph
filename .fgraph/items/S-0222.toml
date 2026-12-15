@@ -104,6 +104,19 @@ kind = "deviation"
 text = "T-1176: its description names the four functional test files the Done block makes fail, which it asked the lane to find: tests/functional/test_complete_story.py, tests/functional/test_complete_upkeep.py, tests/functional/test_complete_without_commit.py and tests/functional/test_verify_kinds.py; its check and its output do not change"
 noted = 2026-12-07 19:28:07+00:00
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0222#1 is answered by S-0222 as landed and completed, verified yes after a first no that B-0109 amended, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:46:14+00:00
+side = "process"
+about = [
+    "delivery",
+    "completed",
+]
+supersedes = [
+    "S-0222#1",
+]
+
 [[progress]]
 text = "red: exit 2"
 noted = 2026-12-07 19:01:17+00:00

@@ -19,3 +19,12 @@ kind = "finding"
 text = "Unknowns of the inbox note 2026-12-08-claude-about-item-shows-no-mark.md, as its sender wrote them:  - the JSON form and the tool: `mcp__fgraph__about` of a term returned `mark` on each line in the sender's record; whether about of an item does was not observed. - brief and show: whether their text forms omit the mark too was not observed. Beside them, reported on 2026-12-08 by read-only subagent sonnet-s0227 at main 1b90ad51 and not re-run by the coordinator: `fgraph about S-0222 --format json` lists each knowledge line with the keys about, governs, kind, mark, noted, supersedes, text, so the JSON of about of an item holds the mark; the knowledge lines of `fgraph brief S-0222 --format json` hold about, governs, kind, noted, text, no mark. The text forms were not read by it."
 noted = 2026-12-08 08:04:20+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0111#1 closed with the removal of B-0111, its defect fixed by T-1246 of S-0227 as its removal reason says; no work is left on a removed item (review of sonnet-openfindings, 2026-12-15, which read its state). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:51:55+00:00
+side = "process"
+supersedes = [
+    "B-0111#1",
+]

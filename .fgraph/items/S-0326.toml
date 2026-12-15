@@ -24,6 +24,16 @@ invariants = [
     "the remove of a Feature removes each open Risk under it with it, for the same reason",
 ]
 
+[[tasks]]
+id = "T-1878"
+state = "backlog"
+title = "Write the criterion test of fgraph amend, note and remove of a Risk"
+description = "Changes tests/functional/test_risk_work.py alone, run end to end through run on a record in a temporary directory that holds a term, a Feature, a Story and a Risk under the Feature. Amend: each part, the blank trigger, impact and response, the parts of another kind, a trigger given to a Story, --depends-on and none. Add: --depends-on, and the warning of a Risk about no term. Note: a finding, a decision and a deviation, the refused progress line, the warning of knowledge, place and show of a line. Remove: with a reason, a blank reason, --superseded-by, twice, and the remove of a Feature in Backlog and of a started one with an open Risk under it, a Risk removed before keeping its own reason. Run the file once with --runxfail before the commit and see each marked test fail.\nRead only: tests/functional/command.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_risk_work.py && grep -q xfail tests/functional/test_risk_work.py"
+guard = true
+expected_output = "tests/functional/test_risk_work.py, a new file, holds the five invariants of S-0326 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0326."
+created = 2026-12-15 15:54:24+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The amend, the note and the remove of a Risk work in a sample of five Tasks, the first a guard, which passed make check (10288 passed), but invariant 4 cannot hold as written: fgraph status reads the four kinds alone, so it lists no removed Risk, and only fgraph show tells that it is removed. From the draft of sonnet-s0326 of 2026-12-15 on main at 3fc919968. With it: a Risk waits for a Story, an Upkeep, a Bug or a Spike; a blank response clears it; note --progress of a Risk stays refused until S-0320; a Feature's remove takes the Risks under it along, for the same reason. Left to later Stories: the list of the lines of a Risk and --supersedes of one (S-0325), the trigger, the impact and the response on the tool amend (S-0323), --filed-during of a Risk (S-0321). Not tried: a started Feature with a Risk under it, removed. Noted by the coordinator on 2026-12-15."

@@ -98,3 +98,13 @@ about = [
     "risk",
     "feature",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "No Story of F-0055 teaches fgraph watch the Risk: after S-0318 it still leaves every Risk out, the removed ones too, with its warning. Its frame is chosen by watch.buckets, which names buckets and has no word for the Risks, so the open question is whether the block is always in the frame or chosen by a new word of that key. Seen in the draft of sonnet-s0318 of 2026-12-15; for the developer, before F-0055 is closed. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 16:37:44+00:00
+mark = "open"
+side = "project"
+about = [
+    "risk",
+]

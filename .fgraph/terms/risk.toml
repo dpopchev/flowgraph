@@ -4,3 +4,4 @@ added = 2026-12-15 12:55:36.458071+00:00
 is_a = [
     "work-item",
 ]
+side = "process"

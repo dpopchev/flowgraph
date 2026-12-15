@@ -52,6 +52,7 @@ kind = "decision"
 text = "On 2026-12-08 the developer decided (agree): the mark of a knowledge line is spelled one way on the command line, --mark standing|open; fgraph note sets the mark with it and fgraph knowledge filters by it, with no flag of its own for each mark."
 noted = 2026-12-08 11:13:32+00:00
 mark = "standing"
+side = "project"
 about = [
     "mark",
 ]

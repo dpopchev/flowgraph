@@ -7,13 +7,11 @@ A command leaves this module once it reads HELD_KINDS in place of KINDS.
 """
 
 import argparse
-import re
 
 from flowgraph.criterion import not_implemented
 from flowgraph.development.commit import Said
 from flowgraph.item.id import ItemIdError
 from flowgraph.risk import RISK, is_risk_id
-from flowgraph.status.rows import COMPLETED
 from flowgraph.store.store import Store
 from flowgraph.term import is_term_name
 from flowgraph.work_item import WorkItemRow, parse_work_item_id
@@ -24,12 +22,8 @@ READERS = ("about", "brief")
 # The options of a relation that takes no Risk yet, by the argument each is parsed into.
 RELATIONS = ("depends_on", "amends", "superseded_by")
 
-# The commands that list the record and leave every Risk out; knowledge leaves out those that
-# keep a line and are not completed, as it lists the lines of a completed one.
+# The commands that list the record and leave every Risk out.
 LISTINGS = ("watch",)
-
-# The ref of a line a Risk keeps, as written or in any spelling of its id: `R-0001#2`, `r1#2`.
-LINE_OF_RISK = re.compile(r"[Rr]-?\d+#\d+")
 
 # The commands that list what is under the Feature they are given, and those that list what was
 # filed during the work item they are given; show of a Feature lists its Risks itself (S-0322).
@@ -67,14 +61,6 @@ def _given(args: argparse.Namespace) -> list[str]:
     return list(dict.fromkeys(text for _, text in _named(args)))
 
 
-def _line_of_risk(args: argparse.Namespace) -> str:
-    """The ref of a line of a Risk a place or a show is given, as given; "" for any other."""
-    if args.command not in ("place", "show"):
-        return ""
-    named = args.ref if args.command == "place" else args.id
-    return named if isinstance(named, str) and LINE_OF_RISK.fullmatch(named) else ""
-
-
 def _left_out(args: argparse.Namespace, store: Store) -> list[WorkItemRow]:
     """The rows of the Risks the output of the command leaves out; none for one that lists none.
 
@@ -82,13 +68,6 @@ def _left_out(args: argparse.Namespace, store: Store) -> list[WorkItemRow]:
     """
     if args.command in LISTINGS:
         return store.find_work_item_rows(RISK)
-    if args.command == "knowledge":
-        return [
-            row
-            for row in store.find_work_item_rows(RISK)
-            if row.state != COMPLETED
-            and store.load_work_item(parse_work_item_id(RISK, row.id)).knowledge
-        ]
     if args.command not in (*UNDER, *DURING):
         return []
     named = _texts(args.id)
@@ -112,12 +91,6 @@ def risk_said(args: argparse.Namespace, store: Store) -> Said | None:
     given = _given(args)
     for text in given:
         store.load_work_item(parse_work_item_id(RISK, text))
-    line = _line_of_risk(args)
-    if line:
-        nothing = f"nothing is done with {line}"
-        if args.command == "place":
-            raise RiskUnreadError(f"fgraph place does not take a Risk yet: {nothing}")
-        return Said("", f"{not_implemented(f'fgraph show of a line of a Risk: {nothing}')}\n")
     nothing = f"nothing is done with {', '.join(given)}"
     if given and args.command in READERS:
         return Said("", f"{not_implemented(f'fgraph {args.command} of a Risk: {nothing}')}\n")

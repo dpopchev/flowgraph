@@ -11,7 +11,7 @@ from flowgraph.across.knowledge_place import line_found, side_set
 from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.parent import parse_feature_id
-from flowgraph.store.store import Store
+from flowgraph.store.store import HELD_KINDS, Store
 
 
 def place_line(ref: str, side: str, store: Store) -> Written:
@@ -27,7 +27,7 @@ def place_line(ref: str, side: str, store: Store) -> Written:
         lines = side_set(feature.knowledge, where.place, side)
         store.features.save_feature(replace(feature, knowledge=lines))
     else:
-        item_id = parse_work_item_id_of_any_kind(where.item)
+        item_id = parse_work_item_id_of_any_kind(where.item, HELD_KINDS)
         item = store.load_work_item(item_id)
         store.save_work_item(replace(item, knowledge=side_set(item.knowledge, where.place, side)))
     return Written(f"placed {where.ref} on {side}\n", MESSAGE.format(f"place {where.ref}"))

@@ -148,23 +148,23 @@ def test_note_of_a_progress_line_on_a_risk_is_taken(held: Path) -> None:
     assert (noted.status, noted.out, noted.err) == (0, "noted R-0001\n", "")
 
 
-def test_knowledge_warns_of_the_risk_whose_line_it_leaves_out(held: Path) -> None:
+def test_knowledge_lists_the_line_of_an_open_risk_and_warns_of_none(held: Path) -> None:
     runs(held, ("note", "R-0001", "--finding", "a fact"))
     listed = fgraph(("knowledge",), held)
-    assert (listed.status, listed.err) == (
+    assert (listed.status, listed.out, listed.err) == (
         0,
-        "[WARN] not implemented yet: fgraph knowledge of a Risk: R-0001 is left out\n",
+        "2026-01-01 UTC  finding  R-0001#1  a fact\n",
+        "",
     )
 
 
-def test_place_and_show_of_a_line_of_a_risk_say_it_is_not_read_yet(held: Path) -> None:
+def test_place_and_show_of_a_line_of_a_risk_take_it(held: Path) -> None:
     runs(held, ("note", "R-0001", "--finding", "a fact"))
     placed = fgraph(("place", "R-0001#1", "--side", "project"), held)
     shown = fgraph(("show", "R-0001#1"), held)
-    nothing = "nothing is done with R-0001#1"
-    assert (error_of(placed), (shown.status, shown.out, shown.err)) == (
-        (2, f"fgraph: error: fgraph place does not take a Risk yet: {nothing}"),
-        (0, "", f"[WARN] not implemented yet: fgraph show of a line of a Risk: {nothing}\n"),
+    assert (placed, shown) == (
+        Outcome(0, "placed R-0001#1 on project\n", ""),
+        Outcome(0, "2026-01-01 UTC  finding  R-0001#1  a fact  (side project)\n", ""),
     )
 
 

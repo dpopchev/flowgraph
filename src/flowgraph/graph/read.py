@@ -128,7 +128,7 @@ def check_relations(record: Path, store: Store, elsewhere: Elsewhere) -> None:
     nodes, edges = nodes_and_edges(store)
     kinds = {str(node["id"]): str(node["kind"]) for node in nodes}
     buckets = {str(node["id"]): node["bucket"] for node in nodes}
-    every = collected(store, risks=True)
+    every = collected(store)
     entries = [entry for entry in every if entry.item in kinds]
     lines = [("about", entry.item, term) for entry in entries for term in entry.about]
     named = sorted({edge for edge in [*edges, *lines] if edge[0] in ENDS})

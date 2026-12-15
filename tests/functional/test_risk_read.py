@@ -109,7 +109,6 @@ def test_shortfall_reports_a_risk_about_no_term_and_none_for_no_task_or_complexi
     assert "R-0003" not in answered(("shortfall",), held).out.split("term-nothing-is-about")[1]
 
 
-@pytest.mark.xfail(strict=True, reason="lines")
 def test_knowledge_lists_the_lines_of_a_risk_that_is_not_completed(held: Path) -> None:
     listed = answered(("knowledge",), held).out
     assert (
@@ -122,7 +121,6 @@ def test_knowledge_lists_the_lines_of_a_risk_that_is_not_completed(held: Path) -
     assert answered(("knowledge", "--mark", "standing"), held).out.count("R-0001#") == 0
 
 
-@pytest.mark.xfail(strict=True, reason="lines")
 def test_show_and_place_of_a_line_of_a_risk_read_it(held: Path) -> None:
     shown = answered(("show", "R-0001#1"), held)
     assert shown.out == "2026-01-01 UTC  finding  R-0001#1  a fact  (about lane)\n"

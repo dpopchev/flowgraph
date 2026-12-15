@@ -33,13 +33,15 @@ commit = "2ffc3c77c2cf0bf85d56882d8b0fc53ab020e488"
 
 [[tasks]]
 id = "T-1918"
-state = "started"
+state = "completed"
 title = "Document the parts of a Risk in the tool amend"
 description = "Changes docs/reference.md (the section on fgraph mcp, beside the other lines on the tool amend) and docs/domain-model.md (the paragraph that S-0323 adds). The last Task: its commit runs the gate make check. Files of the first Task, changed here only where the gate fails in one: src/flowgraph/mcp/planning.py, src/flowgraph/mcp/reads.py, tests/mcp/planning/test_amend_risk.py, tests/functional/test_mcp_risk.py.\nRead only: docs/agents.md.\nOut of bounds: the sections on the tracker, which S-0324 changes."
 check = "grep -qF 'The tool amend takes trigger, impact and response' docs/reference.md && grep -qF 'B-0204' docs/domain-model.md"
 expected_output = "docs/reference.md says the tool amend takes trigger, impact and response, and docs/domain-model.md says so beside add_risk."
 created = 2026-12-15 22:18:28+00:00
 started = 2026-12-15 22:21:32+00:00
+completed = 2026-12-15 22:25:38+00:00
+commit = "2852a2c26758083fd80e8f185def77e09341bf3b"
 
 [[knowledge]]
 kind = "finding"

@@ -23,3 +23,13 @@ invariants = [
     "a line that already holds a side is refused with exit 2 and nothing is written",
     "a ref the record lacks is refused with exit 2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "How the side reaches a line already noted is not decided, for the developer when S-0313 is ordered: a knowledge line is never amended, so either a later line is written that names the ref and its side, supersedes nothing, and every read of one side looks for it, a second place that holds sides; or the side alone may be set once on the line itself, the one exception to a line never being amended, with one place to read. The first was proposed by drafter sonnet-s0309 on 2026-12-15 as the smallest item and was not sampled; the second was not looked at. Also open: the name of the command (fgraph place in the criterion is a proposal), and who gives the 136 live standing lines of this record their sides: two readers agreed on 47 of 50 (Q-0022#1), so an agent could give them and the developer review the lines it marks hard."
+noted = 2026-12-15 05:10:29+00:00
+mark = "open"
+about = [
+    "knowledge-line",
+    "side",
+]

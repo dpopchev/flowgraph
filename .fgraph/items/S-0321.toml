@@ -41,6 +41,15 @@ check = "uv run pytest -q tests/functional/test_filed_during_risk.py"
 expected_output = "src/flowgraph/across/relation_depends.py takes a Risk for --filed-during and src/flowgraph/graph/read.py reads a record that holds that relation, as tests/functional/test_filed_during_risk.py, a new file, pins."
 created = 2026-12-15 20:38:54+00:00
 
+[[tasks]]
+id = "T-1904"
+state = "backlog"
+title = "Take the answer occurred in fgraph complete of an open Risk"
+description = "A Bug or a Story in any state but removed counts. The refusal writes nothing. A removed Risk is refused as removed already. Changes src/flowgraph/item/risk_complete.py, src/flowgraph/item/moves.py (at 248 lines: one call that checks both answers), src/flowgraph/parser/unread.py (the warning of occurred goes), tests/functional/test_complete_risk_occurred.py (the marks and the sentence of the docstring on them) and tests/functional/test_complete_risk.py (the test that occurred is not taken yet goes).\nRead only: src/flowgraph/status/rows.py, src/flowgraph/criterion/hazard.py.\nOut of bounds: src/flowgraph/mcp/."
+check = "uv run pytest -q --runxfail tests/functional/test_complete_risk_occurred.py && ! grep -q xfail tests/functional/test_complete_risk_occurred.py"
+expected_output = "src/flowgraph/item/risk_complete.py takes occurred once a Bug or a Story is filed during the Risk and refuses it before; tests/functional/test_complete_risk_occurred.py holds no xfail and passes."
+created = 2026-12-15 20:38:56+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of S-0321 are the draft of sonnet-s0321 of 2026-12-15 on main at 9d969583b (four sample commits, 10399 passed, ruff and pyright clean, make check itself not run), agreed by the coordinator. Chosen: a Bug or a Story filed during the Risk counts in any state but removed, as a removed item counts for nothing for mitigated (F-0055#1 (2)), and a Spike, an Upkeep or a Risk filed during it does not count; every add takes --filed-during of an open Risk, as it does of any item not removed; a Risk that holds unfinished Tasks is refused as for the other answers (F-0055, the open question of its close). Left to S-0325: the edge of fgraph graph whose end is a Risk that is no node. A trap: the check of the relations of the record knew no Risk, so one item filed during a Risk made every command exit 2. Noted by the coordinator on 2026-12-15."

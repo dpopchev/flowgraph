@@ -1,7 +1,7 @@
 id = "B-0194"
 state = "backlog"
 title = "Cut the unsets of an absent key by fgraph config unset that leave a hand-edited config.toml uncommitted from every one to none"
-description = "Filed from the open line B-0056#1 on the word of the developer of 2026-12-15 (all), after the review of the open lines by sonnet-openfindings. Its observed and its steps are read from the code and not run; the draft runs the steps in a throwaway record and makes both exact before its start, and removes the Bug if the unset already commits the file. Its Tasks are drafted before its start."
+description = "Filed from the open line B-0056#1 on the word of the developer of 2026-12-15 (all), after the review of the open lines by sonnet-openfindings. Its observed was read from the code; drafter haiku-b0194 ran it on 2026-12-15 (fgraph 0.58.0, main at 77ce83e3c) and it holds in a narrower form: the steps as first filed write the whole file by hand, the unset rewrites it in the form of the store and commits it, so only a hand edit that leaves the file as the store would write it is left uncommitted. Observed, expected and steps are amended to that run. Beside it in the same record fgraph config set status.backlog 10 and fgraph config unset status.backlog, a key present, each commit the edit. fgraph mcp has no tool for an unset."
 about = [
     "configuration",
     "record",
@@ -12,7 +12,7 @@ filed_during = "B-0056"
 amends = "B-0056"
 
 [criterion]
-observed = "fgraph config unset of a key already absent, over a config.toml edited by hand and not committed, leaves that edit uncommitted: fgraph config set passes also=(CONFIG,) to the commit of the write (src/flowgraph/across/record_setting.py) and the unset does not. Read in the code by reviewer sonnet-openfindings on 2026-12-15 and at the planning of B-0056 on 2026-11-30, not run."
-expected = "After fgraph config unset of an absent key over a hand-edited config.toml, git status --short of the record prints nothing: the file is committed by the unset as fgraph config set commits it since B-0056."
-steps = "Not run yet, so written as the recipe to try, the one of B-0056 with unset in place of set: in an empty throwaway repository fgraph init; write a [status] table with backlog = 10 into the config.toml of the record by hand and do not commit; fgraph config unset of a key the file does not hold; git status --short."
+observed = "fgraph config unset development.gate, a key the file does not hold, over a config.toml whose one line backlog = 5 was edited by hand to backlog = 10 and not committed, prints \"unset development.gate = none\", exit 0, and commits nothing: git status --short still prints \" M .fgraph/config.toml\", and the top line of git log --oneline is still \"fgraph: set status.backlog in the record\"."
+expected = "The same unset prints \"unset development.gate = none\", exit 0, and commits the hand edit: git status --short prints nothing, and the top line of git log --oneline is \"fgraph: unset development.gate in the record\", as fgraph config set commits it since B-0056."
+steps = "In an empty throwaway directory, the git identity given by the environment: git init -q -b main . ; echo \"# r\" > README.md ; git add README.md ; git commit -qm init ; fgraph init ; fgraph config set status.backlog 5 ; sed -i 's/^backlog = 5$/backlog = 10/' .fgraph/config.toml ; fgraph config unset development.gate ; git status --short ; git log --oneline"
 seen_on = "0.58.0"

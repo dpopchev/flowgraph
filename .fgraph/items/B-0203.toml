@@ -1,5 +1,5 @@
 id = "B-0203"
-state = "backlog"
+state = "started"
 title = "Cut the removes of a Feature in Backlog that a closed Risk under it refuses from every one to none"
 description = "Read by the coordinator in the remove of a Feature and seen by runner haiku-b0202 on 2026-12-15. The refusal was written for a work item completed under a Feature in Backlog, which fgraph itself never makes: a Story there is not completed before it is started, and a Risk is closed from Backlog since S-0319."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-15 21:17:06+00:00
+started = 2026-12-15 21:27:15+00:00
+agent = "haiku-b0203"
 filed_during = "B-0202"
 amends = "S-0319"
 

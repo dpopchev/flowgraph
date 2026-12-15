@@ -1,11 +1,30 @@
 """The parser of each kind of item `fgraph add` takes: a Story, a Task, an Upkeep, a Bug, a Spike,
-a Feature and a term."""
+a Risk, a Feature and a term."""
 
 import argparse
 
 from flowgraph.parser.base import Commands, WholeWordsFormatter, new_command
 from flowgraph.parser.case import case_split
 from flowgraph.parser.renamed import refuse_renamed
+
+
+def _risk(kinds: Commands) -> argparse.ArgumentParser:
+    """The parser of the add of a Risk; the relations it does not take yet are left unset."""
+    risk = new_command(
+        kinds, "risk", "an event that may happen, with what shows it, what it costs and the plan"
+    )
+    risk.add_argument("title", metavar="TITLE", help="the event that may happen")
+    risk.add_argument(
+        "--trigger", required=True, metavar="TEXT", help="what is observed when it happens"
+    )
+    risk.add_argument(
+        "--impact", required=True, metavar="TEXT", help="what it costs once it happens"
+    )
+    risk.add_argument(
+        "--response", metavar="TEXT", help="what is planned for it while it is open; optional"
+    )
+    risk.set_defaults(realizes=None, depends_on=None, amends=None, external_name=None)
+    return risk
 
 
 def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
@@ -127,36 +146,42 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
         metavar="TEXT",
         help="what the options are compared on, with --option; once per measure, 1 or more",
     )
-    for kind in (story, upkeep, bug, spike):
+    risk = _risk(kinds)
+    for kind in (story, upkeep, bug, spike, risk):
         kind.add_argument(
             "--parent", metavar="ID", help="the Feature it is under; it stands alone without one"
         )
-        kind.add_argument(
-            "--realizes",
-            metavar="N",
-            help="the criterion of its Feature it realizes, by its place from 1; none without it",
-        )
+        if kind is not risk:
+            kind.add_argument(
+                "--realizes",
+                metavar="N",
+                help="the criterion of its Feature it realizes, by its place from 1; none without "
+                "it",
+            )
         kind.add_argument(
             "--complexity",
             metavar="WORD",
             help="low, medium or high, read by the one who hands it to an agent; none by default",
         )
-        kind.add_argument(
-            "--depends-on",
-            action="append",
-            metavar="ID",
-            help="a work item it waits for, which must be completed before it starts; once per id",
-        )
+        if kind is not risk:
+            kind.add_argument(
+                "--depends-on",
+                action="append",
+                metavar="ID",
+                help="a work item it waits for, which must be completed before it starts; once "
+                "per id",
+            )
         kind.add_argument(
             "--filed-during",
             metavar="ID",
             help="the work item it was found during; it does not change after the add",
         )
-        kind.add_argument(
-            "--amends",
-            metavar="ID",
-            help="the completed work item whose landed behavior it changes; once, at the add",
-        )
+        if kind is not risk:
+            kind.add_argument(
+                "--amends",
+                metavar="ID",
+                help="the completed work item whose landed behavior it changes; once, at the add",
+            )
     feature = new_command(
         kinds, "feature", "a bigger outcome that groups work items, with its criteria"
     )
@@ -184,14 +209,16 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
         "upkeep": upkeep,
         "bug": bug,
         "spike": spike,
+        "risk": risk,
         "feature": feature,
     }
-    for kind in (story, upkeep, bug, spike, feature):
-        kind.add_argument(
-            "--external-name",
-            metavar="NAME",
-            help="the name its counterpart in the tracker has, as AB#123; once, at the add",
-        )
+    for kind in (story, upkeep, bug, spike, risk, feature):
+        if kind is not risk:
+            kind.add_argument(
+                "--external-name",
+                metavar="NAME",
+                help="the name its counterpart in the tracker has, as AB#123; once, at the add",
+            )
         kind.add_argument(
             "--about", action="append", metavar="TERM", help="a term it is about; once per term"
         )

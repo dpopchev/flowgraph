@@ -182,7 +182,7 @@ given `guard` true (S-0288); its check is needed, and an amend keeps the kind of
 the check it holds. There is no way yet to make a guard a plain Task again:
 the Task is removed and added anew.
 
-A Story, a Bug, an Upkeep and a Spike carry a complexity: `low`, `medium` or
+A Story, a Bug, an Upkeep, a Spike and a Risk carry a complexity: `low`, `medium` or
 `high`, none when it is left out, the reading of S-0112. It is set by `fgraph
 add` and by `fgraph amend`, the latter in Backlog alone, and every move carries it: the start, the completion and the removal
 keep the complexity the item had. It is built by `make_complexity`, so any other

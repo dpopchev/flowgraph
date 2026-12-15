@@ -44,12 +44,10 @@ def named(argv: Sequence[str]) -> str:
     return " ".join(argv[:2]) if argv[0] == "add" else argv[0]
 
 
-@WAITING
 def test_a_risk_is_added_under_the_first_id_of_its_kind(tmp_path: Path) -> None:
     assert fgraph(RISK, tmp_path) == Outcome(0, "added R-0001\n", "")
 
 
-@WAITING
 def test_a_risk_is_shown_with_its_trigger_and_its_impact(tmp_path: Path) -> None:
     assert runs(tmp_path, RISK, ("show", "R-0001")).out == (
         f"R-0001  {TITLE}\n"
@@ -60,13 +58,11 @@ def test_a_risk_is_shown_with_its_trigger_and_its_impact(tmp_path: Path) -> None
     )
 
 
-@WAITING
 def test_the_response_given_is_shown_under_the_impact(tmp_path: Path) -> None:
     shown = runs(tmp_path, (*RISK, "--response", "watch"), ("show", "R-0001"))
     assert "  impact       main and the record disagree\n  response     watch\n" in shown.out
 
 
-@WAITING
 def test_the_json_of_a_risk_holds_its_kind_and_its_parts(tmp_path: Path) -> None:
     shown = runs(tmp_path, RISK, ("show", "R-0001", "--format", "json"))
     read = json.loads(shown.out)
@@ -78,7 +74,6 @@ def test_the_json_of_a_risk_holds_its_kind_and_its_parts(tmp_path: Path) -> None
     )
 
 
-@WAITING
 @pytest.mark.parametrize(
     ("given", "missing"), [(IMPACT, "--trigger"), (TRIGGER, "--impact")], ids=["trigger", "impact"]
 )
@@ -94,7 +89,6 @@ def test_a_risk_with_a_part_missing_is_refused_naming_it(
     )
 
 
-@WAITING
 def test_the_relations_of_a_risk_are_taken_and_shown(tmp_path: Path) -> None:
     options = (*UNDER, "--complexity", "low", "--filed-during", "S-0001")
     shown = runs(tmp_path, TERM, FEATURE, STORY, (*RISK, *options), ("show", "R-0001"))
@@ -106,7 +100,6 @@ def test_the_relations_of_a_risk_are_taken_and_shown(tmp_path: Path) -> None:
     ]
 
 
-@WAITING
 @pytest.mark.parametrize(
     ("option", "said"),
     [
@@ -191,7 +184,6 @@ def test_a_command_that_would_change_the_risk_or_name_it_is_refused_and_writes_n
     )
 
 
-@WAITING
 @pytest.mark.parametrize(
     "argv",
     [
@@ -216,7 +208,6 @@ def test_a_command_that_never_takes_a_risk_refuses_the_one_the_record_holds(
     )
 
 
-@WAITING
 def test_a_start_with_no_id_never_starts_the_risk(held: Path) -> None:
     runs(held, ("remove", "S-0001", "--reason", "r"))
     refused = fgraph(("start",), held)

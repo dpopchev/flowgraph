@@ -232,7 +232,7 @@ fgraph show S-0001
 #   installed  off
 ```
 
-A Story, an Upkeep, a Bug and a Spike carry a complexity, `low`, `medium` or
+A Story, an Upkeep, a Bug, a Spike and a Risk carry a complexity, `low`, `medium` or
 `high`, none when it is left out: `fgraph add` takes `--complexity`, and `fgraph
 amend` takes it in Backlog alone, in place of the one the item had. Every move
 carries it. `fgraph show` lists it, after the terms, only when there is one, and
@@ -4093,6 +4093,32 @@ The prefix `Q` is the developer's choice of 2026-11-21; until then a Spike
 was written `SP-0001`. `fgraph` reads `Q` alone: an `items/SP-0001.toml` of
 an older record is left alone as a file of a prefix no kind knows, neither
 read as a Spike nor renamed.
+
+A Risk is an event that may happen. Its title names the event, and its criterion is what is
+observed when it happens, what it costs then and, where one is given, what is planned for it
+while it is open. Its id counts on its own, `R-0001`:
+
+```sh
+fgraph add risk "The push of main is refused by the host" \
+  --trigger "fgraph land exits non-zero after the merge" \
+  --impact "main and its remote disagree until a push by hand" \
+  --response "read the exit status of every landing"
+# added R-0001
+
+fgraph show R-0001
+# R-0001  The push of main is refused by the host
+#   bucket       backlog
+#   trigger      fgraph land exits non-zero after the merge
+#   impact       main and its remote disagree until a push by hand
+#   response     read the exit status of every landing
+# Tasks (0)
+```
+
+`--trigger` and `--impact` are required: a missing one exits 2, named, and nothing is added. It
+takes `--parent`, `--about`, `--filed-during`, `--complexity` and `--description` as a Story
+does, and no `--realizes`, `--depends-on`, `--amends` or `--external-name`. `fgraph show
+--format json` holds `trigger`, `impact` and `response` in its `criterion`, `null` for a part not
+stated, and `kind` is `risk`.
 
 A Feature groups work items toward one bigger outcome. It states one or more
 criteria, what the user experiences, and holds no Task. A work item is added

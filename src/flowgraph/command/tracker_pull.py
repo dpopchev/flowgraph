@@ -27,7 +27,7 @@ from flowgraph.knowledge import DEVIATION, make_knowledge_line
 from flowgraph.record import Config, Now
 from flowgraph.record.config_file import Resolution
 from flowgraph.record.listing import Bucket
-from flowgraph.store.store import OpenStore, Store, open_files
+from flowgraph.store.store import HELD_KINDS, OpenStore, Store, open_files
 from flowgraph.tracker import push_rows
 from flowgraph.tracker.drift import Drift, DriftRow, New, drifts_of, shown_at
 from flowgraph.tracker.last import (
@@ -111,7 +111,7 @@ def _places(ids: Iterable[str], record: Path, open_git: OpenGit) -> dict[str, Pa
     for each in ids:
         if is_feature_id(each):
             continue
-        where = written_in(record, open_git, parse_work_item_id_of_any_kind(each))
+        where = written_in(record, open_git, parse_work_item_id_of_any_kind(each, HELD_KINDS))
         if where is not None:
             places[each] = where
     return places

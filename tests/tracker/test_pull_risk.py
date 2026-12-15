@@ -17,8 +17,6 @@ from tests.tracker.test_risk_moves import PUSH, RISK, TASK, WORKTREE, mapped
 
 pytestmark = pytest.mark.command
 
-# Mark of the tests that fail until the pull reads the Risk where it reads a work item by its id.
-PULLED = pytest.mark.xfail(strict=True, reason="S-0324: the pull does not read a Risk yet")
 WHEN = "2026-12-11T10:00:00Z"
 
 
@@ -53,7 +51,6 @@ def test_a_title_edited_in_the_tracker_is_a_drift_of_the_risk(pushed: FakeGit) -
     )
 
 
-@PULLED
 def test_the_title_is_taken_under_tracker_and_the_risk_holds_it(pushed: FakeGit) -> None:
     tracker = FakeTracker(seen=(seen("AB#2", "Edited"),))
     taken = pull(pushed, tracker, "--resolution", "tracker")
@@ -68,7 +65,6 @@ def test_a_risk_in_backlog_moved_to_removed_in_the_tracker_is_removed(pushed: Fa
     assert (said, "bucket       removed" in shown) == ("R-0002\tAB#2\tremoved\tstate\n", True)
 
 
-@PULLED
 def test_the_tag_blocked_on_a_started_risk_blocks_it_in_its_worktree(pushed: FakeGit) -> None:
     tracker = FakeTracker(seen=(seen("AB#1", "The cache goes stale", "Doing", "risk; blocked"),))
     said = pull(pushed, tracker)
@@ -87,7 +83,6 @@ def test_a_risk_moved_to_done_in_the_tracker_is_asked_and_never_completed(pushed
     )
 
 
-@PULLED
 def test_a_new_counterpart_of_the_type_of_the_risk_is_listed_with_no_add_line(
     pushed: FakeGit,
 ) -> None:

@@ -108,3 +108,13 @@ side = "project"
 about = [
     "risk",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "main is released as the next minor, v0.60.0, once S-0318 passes its criterion run on main, before S-0319 lands. Why: criteria 1 and 2 of F-0055 hold then, which ~/.claude waits for to start its side, and the key delivery.install_at (B-0200) can be set here once the installed fgraph knows it. Until a later release a Risk is filed, seen, amended and removed with the installed fgraph, not closed with an answer. With it: a Risk closed with an answer is an item of Completed, as any other. Not taken: a release after S-0319. Decided by the developer on 2026-12-15 (release)."
+noted = 2026-12-15 16:53:48+00:00
+side = "project"
+about = [
+    "risk",
+    "release",
+]

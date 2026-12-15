@@ -77,6 +77,7 @@ def test_show_lists_every_key_at_its_default_on_a_record_without_a_config_file(
         'delivery.tag = "none"\n'
         "delivery.bump = none\n"
         "delivery.install = none\n"
+        'delivery.install_at = "landing-and-release"\n'
         "limits.started = none\n"
         "limits.agent = none\n"
         "archive.board = none\n"

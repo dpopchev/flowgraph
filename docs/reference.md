@@ -214,7 +214,8 @@ completed, and `fgraph verify` answered yes (a Spike takes no answer); tagged is
 `yes` with the first `v*` tag that holds the commit; pushed is `off` under
 `delivery.push = false`, else `yes` when the ref `main` tracks holds the commit;
 installed is `off` with `delivery.install` unset, else `yes` when the work item
-holds the progress line `installed: COMMAND`, or the first `v*` tag that holds its
+holds the progress line `installed: COMMAND` (read under `delivery.install_at`
+`landing-and-release` alone, the default), or the first `v*` tag that holds its
 commit has `.fgraph/releases/TAG.toml`. The show writes nothing. What the
 answers do not prove: tests is read from the gate of the configuration as it is now,
 not from a run, and pushed from the last fetch or push, with no call to the
@@ -2094,6 +2095,14 @@ landing through a pull request that only publishes its branch runs no install.
 The key holds a command, so it is the developer's to set: `config_set` of the
 tools refuses it, as it refuses `delivery.bump`.
 
+`[delivery] install_at` says when the install runs: `landing-and-release`, the
+default, as above, or `release`. Under `release` a landing runs no install,
+prints no `installed:` line and keeps no progress line, and `fgraph show` of its
+work item answers `installed no`, with no such line under Progress, until a
+release that holds its commit has run the install: then it answers `installed
+yes`. A line noted at an earlier landing is not read under `release`. Any other
+value is refused with exit 2, naming the two. `config_set` of the tools takes it.
+
 ```toml
 [delivery]
 install = "make install"
@@ -2235,6 +2244,7 @@ fgraph config show
 # delivery.tag = "none"
 # delivery.bump = none
 # delivery.install = none
+# delivery.install_at = "landing-and-release"
 # limits.started = none
 # limits.agent = none
 # archive.board = none
@@ -2675,6 +2685,7 @@ fgraph config show
 # delivery.tag = "none"
 # delivery.bump = none
 # delivery.install = none
+# delivery.install_at = "landing-and-release"
 # limits.started = none
 # limits.agent = none
 # archive.board = none
@@ -2731,6 +2742,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `delivery.tag`         | `feature-close`, `close` or `none`                         | `fgraph config set delivery.tag close`            |
 | `delivery.bump`        | a command line that holds `{version}`                      | `fgraph config set delivery.bump "make bump V={version}"` |
 | `delivery.install`     | a command line                                             | `fgraph config set delivery.install "make install"` |
+| `delivery.install_at`  | `landing-and-release` or `release`                         | `fgraph config set delivery.install_at release`   |
 | `limits.started`       | a whole number of 1 or more                                | `fgraph config set limits.started 2`              |
 | `limits.agent`         | a whole number of 1 or more                                | `fgraph config set limits.agent 1`                |
 | `archive.board`        | the path of the `.board/` of board 1                       | `fgraph config set archive.board .board`          |

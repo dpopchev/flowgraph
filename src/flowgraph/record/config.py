@@ -23,15 +23,13 @@ completion runs with the files of the Task appended; it has no default, so left 
 completion runs none.
 `[delivery] bump` is the command line a release runs, with `{version}` put in place, before it
 tags; it has no default, so left out a release bumps nothing. `[delivery] install` is the command
-line a landing and a release end by running; it has no default either.
-`[delivery] push = true` pushes main once a landing is whole; it is false by
-default. `[delivery] tag` tags main with its version at `feature-close`, `close` (a work item
-alone too) or never, `none`, the default. `[archive] board` is the path of the `.board/` of
-board 1 the record points at, with no default, so left out the record points at none. `[limits]
-started` and `agent` limit the work items started and the work items an agent holds. Each layer
-is a value (`flowgraph.record.layers`). `[status]` sets how many lines each bucket lists and
-`[watch] buckets` the buckets a frame of watch shows (`flowgraph.record.listing`).
-Refusals are `config_refusal`, the file tables `config_file`, `[tracker]` `tracker` (all record).
+line a landing and a release end by running, with no default; `install_at` is
+`landing-and-release` or `release`. `[delivery] push = true` pushes main once a landing is whole;
+false by default. `[delivery] tag` tags main at `feature-close`, `close` (a work item alone too)
+or never, `none`, the default. `[archive] board` is the path of the `.board/` of board 1 the
+record points at. `[limits] started` and `agent` limit the work items started and the work items
+an agent holds. Each layer is a value (`flowgraph.record.layers`); `[status]` and `[watch]` list
+(`flowgraph.record.listing`). Refusals: `config_refusal`; file tables: `config_file`, `tracker`.
 """
 
 import tomllib
@@ -75,6 +73,7 @@ from flowgraph.record.tracker import Tracker, make_tracker
 # The dotted names of the keys, offered here as the importers name them; defined in config_key.
 DELIVERY_BUMP = config_key.DELIVERY_BUMP
 DELIVERY_INSTALL = config_key.DELIVERY_INSTALL
+DELIVERY_INSTALL_AT = config_key.DELIVERY_INSTALL_AT
 DELIVERY_PUSH = config_key.DELIVERY_PUSH
 DELIVERY_TAG = config_key.DELIVERY_TAG
 DEVELOPMENT_APPROVER = config_key.DEVELOPMENT_APPROVER
@@ -178,6 +177,7 @@ def make_config(text: str) -> Config:
         tag=held.delivery.tag,
         bump=NOT_BUMPED if bump is None else BumpedBy(bump),
         install=NOT_INSTALLED if install is None else InstalledBy(install),
+        install_at=held.delivery.install_at,
     )
     git = Git(commit=held.git.commit)
     return Config(

@@ -195,6 +195,17 @@ class TagAt(Enum):
     NONE = "none"
 
 
+class InstallAt(Enum):
+    """When `delivery.install` runs; each is its word in the file.
+
+    `landing-and-release` runs it at each landing and each release, as before the key;
+    `release` runs it at a release alone, so a landing installs nothing.
+    """
+
+    LANDING_AND_RELEASE = "landing-and-release"
+    RELEASE = "release"
+
+
 @dataclass(frozen=True)
 class Delivery:
     """What a landing takes after the write that completes its work item.
@@ -211,3 +222,5 @@ class Delivery:
     bump: Bumping = field(default=NOT_BUMPED, kw_only=True)
     # The command a landing and a release end by running; keyword-only, off by default.
     install: Installing = field(default=NOT_INSTALLED, kw_only=True)
+    # When the install runs; keyword-only, at each landing and release by default.
+    install_at: InstallAt = field(default=InstallAt.LANDING_AND_RELEASE, kw_only=True)

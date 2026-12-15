@@ -31,7 +31,8 @@ work completed since the last one, and why; `--yes`, `--patch`, `--minor` or `--
 takes `{version}`, it runs the command and commits what it changed first, so
 the tag sits on the commit that names the version. With `delivery.install` set
 to a command, a landing and a release each end by running it, and a failure
-undoes neither. `fgraph config` shows the configuration
+undoes neither; `delivery.install_at` set to `release` (the default is
+`landing-and-release`) runs it at a release alone. `fgraph config` shows the configuration
 and sets a key of it. `config_set` of the tools refuses the held keys
 (`development.approver`, `development.gate`, `delivery.push`, `delivery.bump`
 and `delivery.install`). A work item, and a Feature, keeps the findings,

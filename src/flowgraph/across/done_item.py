@@ -13,7 +13,7 @@ from flowgraph.development.commit import OpenGit, WorkTree
 from flowgraph.development.git import GitError
 from flowgraph.development.release import RELEASE_TAGS
 from flowgraph.development.version import VersionError, make_version
-from flowgraph.record import Config, Gated, InstalledBy, Mode
+from flowgraph.record import Config, Gated, InstallAt, InstalledBy, Mode
 from flowgraph.status.done import DoneFacts, DoneStep, done_steps
 from flowgraph.work_item import WorkItemDetail
 
@@ -75,11 +75,14 @@ def _facts(
 ) -> DoneFacts:
     """The facts of the work item: the record's, the configuration's, then what git says.
 
-    The install is noted by the progress line of a landing, or by the file of the first tag that
-    holds the commit.
+    The install is noted by the progress line of a landing, which counts only where a landing
+    installs (`delivery.install_at`), or by the file of the first tag that holds the commit.
     """
     gate = config.development.gate
-    noted = any(line.task == "" and line.text.startswith(INSTALLED) for line in detail.progress)
+    lands = config.delivery.install_at is InstallAt.LANDING_AND_RELEASE
+    noted = lands and any(
+        line.task == "" and line.text.startswith(INSTALLED) for line in detail.progress
+    )
     on_main, tag, on_remote = _from_git(work_tree, detail.commit)
     return DoneFacts(
         commit=detail.commit,

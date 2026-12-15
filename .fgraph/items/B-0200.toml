@@ -20,39 +20,51 @@ seen_on = "0.58.0"
 
 [[tasks]]
 id = "T-1874"
-state = "backlog"
+state = "completed"
 title = "Add the key delivery.install_at to the configuration"
 description = "Changes src/flowgraph/record/layers.py (an Enum of the two words and the field of Delivery, landing-and-release by default), src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config.py, src/flowgraph/record/__init__.py, src/flowgraph/record/config_text.py (its purpose), src/flowgraph/record/config_refusal.py (the words of the refusal), src/flowgraph/across/record_setting.py (the key after delivery.install), tests/record/config/test_config_install_at.py (new: the default, release, the refusal of sometimes, landing, true and 3, a set that keeps the other keys of delivery), tests/across/test_show_config.py and tests/functional/test_config_command.py (the listing gains the key) and tests/mcp/record/test_record_tools.py (the tool config_set takes it, as delivery.tag).\nRead only: src/flowgraph/mcp/record.py.\nOut of bounds: the landing, the release and the docs."
 check = "uv run pytest -q tests/record/config/test_config_install_at.py tests/across/test_show_config.py tests/functional/test_config_command.py tests/mcp/record/test_record_tools.py"
 expected_output = "src/flowgraph/record/layers.py holds the two words of the key, landing-and-release and release; fgraph config show lists it, and fgraph config set takes the two and refuses any other value naming them, as tests/record/config/test_config_install_at.py, a new file, pins."
 created = 2026-12-15 14:41:24+00:00
+started = 2026-12-15 14:42:03+00:00
+completed = 2026-12-15 14:45:56+00:00
+commit = "e03951e2abfad6a19070afe5aa82f8da7e2cd921"
 
 [[tasks]]
 id = "T-1875"
-state = "backlog"
+state = "completed"
 title = "End the landing with no install under delivery.install_at release"
 description = "Changes src/flowgraph/command/land_install.py and tests/development/land/test_land_install.py. The install of a release is unchanged.\nRead only: src/flowgraph/development/install.py, src/flowgraph/development/release_install.py.\nOut of bounds: the help of fgraph land."
 check = "uv run pytest -q tests/development/land/test_land_install.py -k install_at"
 expected_output = "src/flowgraph/command/land_install.py: under release the end of a landing runs no install, prints no installed line and keeps no progress line, as three tests of tests/development/land/test_land_install.py named install_at pin."
 created = 2026-12-15 14:41:26+00:00
+started = 2026-12-15 14:45:59+00:00
+completed = 2026-12-15 14:46:54+00:00
+commit = "e3d90d58c9b17059e5960ea3592d143b12ccebaf"
 
 [[tasks]]
 id = "T-1876"
-state = "backlog"
+state = "completed"
 title = "Read installed of a work item from its release alone under delivery.install_at release"
 description = "Changes src/flowgraph/across/done_item.py and tests/functional/test_install_at_release.py (new, on the fake git of the functional tests): a landing under release shows installed no and no line; by default it shows yes with its line; a release that holds the commit shows yes; a line noted before the key was set is not read.\nRead only: src/flowgraph/status/done.py, tests/functional/land_setup.py, tests/functional/test_show_release_install.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_install_at_release.py"
 expected_output = "src/flowgraph/across/done_item.py: the installed line of a landing counts under landing-and-release alone, and the release that holds the commit always counts, as tests/functional/test_install_at_release.py, a new file of four tests, pins."
 created = 2026-12-15 14:41:28+00:00
+started = 2026-12-15 14:46:55+00:00
+completed = 2026-12-15 14:48:08+00:00
+commit = "6f928a921d117eeee0c1858f501701f7eec9ce19"
 
 [[tasks]]
 id = "T-1877"
-state = "backlog"
+state = "completed"
 title = "Document delivery.install_at in the README and the references"
 description = "Changes README.md (the sentence on delivery.install), docs/reference.md (the paragraph on Done, the passage on the install of a landing and a release, the two listings of the configuration, the table of the keys) and docs/domain-model.md (the list of the keys, the install, Done). The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: src/flowgraph/record/layers.py, src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config.py, src/flowgraph/record/__init__.py, src/flowgraph/record/config_text.py, src/flowgraph/record/config_refusal.py, src/flowgraph/across/record_setting.py, src/flowgraph/command/land_install.py, src/flowgraph/across/done_item.py, tests/record/config/test_config_install_at.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/mcp/record/test_record_tools.py, tests/development/land/test_land_install.py, tests/functional/test_install_at_release.py.\nOut of bounds: every other file."
 check = "bash -c 'for f in README.md docs/reference.md docs/domain-model.md; do grep -q install_at $f || exit 1; done'"
 expected_output = "README.md, docs/reference.md and docs/domain-model.md say what delivery.install_at is, its two values and its default, and what installed answers under each."
 created = 2026-12-15 14:41:30+00:00
+started = 2026-12-15 14:48:11+00:00
+completed = 2026-12-15 14:55:07+00:00
+commit = "d60b5a1ed540d7ffc933bf526266af8593492966"
 
 [[knowledge]]
 kind = "finding"

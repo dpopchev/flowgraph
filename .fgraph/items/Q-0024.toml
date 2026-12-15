@@ -1,5 +1,5 @@
 id = "Q-0024"
-state = "backlog"
+state = "started"
 title = "Settle whether hazard is a term of the record or a name of the code alone"
 description = "falsified by: every text a user reads, the help, the show and the docs, says what a Risk states with the words risk, trigger, impact and response alone.\nbudget: one reading of those texts."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-15 14:30:49+00:00
+started = 2026-12-15 15:00:54+00:00
+agent = "haiku-q0024"
 filed_during = "S-0317"
 
 [criterion]

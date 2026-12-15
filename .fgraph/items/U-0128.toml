@@ -31,12 +31,13 @@ commit = "af3f92c5a722ad2fbb362b61c4bb6c87fcd370cc"
 
 [[tasks]]
 id = "T-1829"
-state = "backlog"
+state = "started"
 title = "Remove the check-passed marker from make check"
 description = "Changes mk/aggregates.mk (near its lines 13 to 26: the check-unmark target, the ifneq block and the write line removed, check left depending on its checks, no stray blank line left) and tests/development/gate/test_check_marker.py (the new test written first and seen failing on the marker; then, with the marker gone, these five removed: test_a_passing_check_leaves_the_digest_of_the_tree, test_a_changed_tracked_file_no_longer_matches_the_marker, test_a_passing_check_with_an_untracked_file_leaves_its_digest, test_an_untracked_file_changed_after_a_pass_no_longer_matches, test_a_failing_check_removes_the_marker_of_an_earlier_pass, with the helpers nothing else uses). The hook of ~/.claude that read the marker is gone (drafter haiku-u0128, read on 2026-12-15), so nothing reads it. The last Task of the work item: run make check with PYTHONDONTWRITEBYTECODE=1 before the commit and see it print its done line and leave no marker.\nOut of bounds: every other mk file, the Makefile, every file under src and docs, every other test file, every file of ~/.claude."
 check = "uv run pytest -q tests/development/gate/test_check_marker.py::test_a_passing_check_leaves_no_marker"
 expected_output = "mk/aggregates.mk holds no check-unmark target, no block that makes each check depend on it and no line that writes the marker; its check target depends on the checks alone. tests/development/gate/test_check_marker.py holds the test test_a_passing_check_leaves_no_marker, passing: after a passing make check no file is at the path git rev-parse --git-path check-passed prints. The five tests of that file that pin the marker, and the helpers they alone use, are gone."
 created = 2026-12-15 08:18:39+00:00
+started = 2026-12-15 08:22:38+00:00
 
 [[knowledge]]
 kind = "finding"

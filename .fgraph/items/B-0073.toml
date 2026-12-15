@@ -65,6 +65,7 @@ kind = "decision"
 text = "The developer agreed on 2026-12-03 (agree-all) the Tasks of B-0073 drafted by read-only subagent sonnet-b0073 (reproduced on main: a refused remove F-0001 leaves items/F-0001.toml written; cli.py except REFUSED does not call restore_files): T-1027 the red test, T-1028 the fix, T-1029 a docs Task in docs/domain-model.md. Scope as filed: only a refused command restores; a traceback or another non-zero status is not in it."
 noted = 2026-12-03 16:22:32+00:00
 mark = "standing"
+side = "process"
 
 [[knowledge]]
 kind = "finding"

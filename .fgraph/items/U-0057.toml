@@ -52,3 +52,4 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (agree group 3): U-0057 depends on U-0056, written as its relation -- U-0056 moves the inline refusals of src/flowgraph/task/refusal.py into named functions and U-0057 then retypes the same match with StrEnum members, so the one file is changed in that order."
 noted = 2026-12-04 18:15:01+00:00
 mark = "standing"
+side = "process"

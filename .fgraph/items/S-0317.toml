@@ -77,13 +77,15 @@ commit = "a5435a691435ab0faeb879ec418b16ef4f54c034"
 
 [[tasks]]
 id = "T-1866"
-state = "started"
+state = "completed"
 title = "Print the trigger, the impact and the response of a Risk in fgraph show"
 description = "The criterion of the JSON of show and of brief gains trigger, impact and response, null for every other kind; the text of every other kind is unchanged. Changes src/flowgraph/work_item/views.py, src/flowgraph/status/show_document.py, tests/status/test_risk_shown.py (new), tests/status/test_show_document.py, tests/status/test_criterion_unchanged.py, tests/brief/test_document.py, tests/functional/test_show_json.py and docs/domain-model.md (the criterion keys of brief and of show, eleven parts become fourteen).\nRead only: src/flowgraph/status/show.py.\nOut of bounds: the brief of a Risk (S-0325)."
 check = "uv run pytest -q tests/status/test_risk_shown.py"
 expected_output = "src/flowgraph/work_item/views.py carries the three parts, and tests/status/test_risk_shown.py, a new file, pins the text and the JSON of fgraph show of a Risk."
 created = 2026-12-15 13:38:25+00:00
 started = 2026-12-15 13:55:00+00:00
+completed = 2026-12-15 13:58:40+00:00
+commit = "b33bd9f02f00dbe668921d6b9115fede0cf2fafd"
 
 [[tasks]]
 id = "T-1867"

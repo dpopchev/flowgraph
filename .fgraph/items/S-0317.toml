@@ -1,5 +1,5 @@
 id = "S-0317"
-state = "backlog"
+state = "started"
 title = "Raise the kinds of work item fgraph add files from four to five, the fifth the Risk"
 description = "The skeleton of F-0055: the item file of a Risk, its add and its show. The title of a Risk names the event that may happen, where every other kind has an outcome title (docs/domain-model.md, Titles). Its landing is when the meaning of the term work-item, which names four kinds, is reworded. Its Tasks are drafted before its start and shown to the developer."
 parent = "F-0055"
@@ -12,6 +12,8 @@ about = [
 ]
 complexity = "high"
 created = 2026-12-15 12:56:17+00:00
+started = 2026-12-15 13:38:32+00:00
+agent = "opus-s0317"
 
 [criterion]
 given = "a record with no Risk"

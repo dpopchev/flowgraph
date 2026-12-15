@@ -1,3 +1,6 @@
 name = "impact"
 meaning = "what the risk costs once it happens"
 added = 2026-12-15 12:55:40.355983+00:00
+part_of = [
+    "risk",
+]

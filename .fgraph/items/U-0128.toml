@@ -1,5 +1,5 @@
 id = "U-0128"
-state = "started"
+state = "completed"
 title = "Keep make check passing and the last Task of a work item committing with no check-passed marker written"
 description = "Filed from an inbox note of the coordinator session of ~/.claude of 2026-12-15 (commit gate and spike task), as written: its commit hook is retired (its U-0032, landed at 12422e84) and its Makefile template writes no marker (its U-0034, landed at 6849679b), since fgraph commit of the last open Task runs the gate itself (S-0303); so flowgraph can drop the marker its make check writes, added by U-0125 and changed by B-0188, with the tests of it. Before any edit the drafter reads, read-only, that the hook of ~/.claude no longer reads the marker: with the hook still on, a make check that writes no marker locks every lane out of its last commit. The briefs of the coordinator to its lanes drop the marker step once it lands. Its Tasks are drafted before its start."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-15 07:47:11+00:00
 started = 2026-12-15 08:21:52+00:00
+completed = 2026-12-15 08:34:00+00:00
 agent = "haiku-u0128"
+commit = "2dc031768"
 amends = "U-0125"
 
 [criterion]

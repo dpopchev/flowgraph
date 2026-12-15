@@ -42,3 +42,12 @@ kind = "finding"
 text = "First-draft Tasks B-0082, drafted on 2026-12-04 by read-only subagent sonnet-b0082 on the word of the developer of 2026-12-04 (populate first draft tasks), filed as drafted and not reviewed: reviewed before the lane of B-0082 starts. Complexity proposed by the draft: low. Assumptions of the draft, each for the developer to keep or change: (1) the rows go in alphabetical place (brief/ after across/, goal/ after feature/) with the column widths of the table kept Stale in the item against main on 2026-12-04: (1) the item says brief/ and goal/ are the two subpackages missing: on main every other subpackage of src/flowgraph/ has a row (checked by loop over ls -d src/flowgraph/*/), so the two are all that is missing; the table is now at README.md lines 156-182, not 156-177"
 noted = 2026-12-04 17:40:16+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0082#1 is answered by B-0082 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:49:01+00:00
+side = "process"
+supersedes = [
+    "B-0082#1",
+]

@@ -76,3 +76,16 @@ about = [
     "knowledge-line",
     "removed",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph show prints the reason of a work item removed with --about or --governs once, as S-0262 decides for the decision of a Spike on the same day; built with it as the Bug B-0196. Not taken: leaving both copies. Decided by the developer on 2026-12-15 (all)."
+noted = 2026-12-15 09:55:53+00:00
+side = "project"
+about = [
+    "knowledge-line",
+    "removed",
+]
+supersedes = [
+    "S-0264#1",
+]

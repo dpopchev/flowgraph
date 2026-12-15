@@ -50,6 +50,15 @@ check = "uv run pytest -q --runxfail tests/functional/test_complete_risk_occurre
 expected_output = "src/flowgraph/item/risk_complete.py takes occurred once a Bug or a Story is filed during the Risk and refuses it before; tests/functional/test_complete_risk_occurred.py holds no xfail and passes."
 created = 2026-12-15 20:38:56+00:00
 
+[[tasks]]
+id = "T-1905"
+state = "backlog"
+title = "Document the answer occurred and the Risk --filed-during names"
+description = "Changes docs/reference.md (the section of --filed-during, the list of the options that refuse a Risk, the paragraph of the four answers) and docs/domain-model.md (the row of the Risk, the paragraph on the relation, the table of the refused adds and that of the item files refused when read). It also mends the quotes of the refusals of amend and of remove of a wrong id, which leave the Risk out (S-0320, its open finding), and the two rows of remove T-0006 in the table, each quoted from a run of the command. The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: src/flowgraph/across/relation_depends.py, src/flowgraph/store/store.py, src/flowgraph/graph/read.py, src/flowgraph/parser/unread.py, src/flowgraph/item/risk_complete.py, src/flowgraph/item/moves.py, tests/functional/test_complete_risk_occurred.py, tests/functional/test_filed_during_risk.py, tests/functional/test_add_risk.py, tests/functional/test_risk_unread.py, tests/functional/test_filed_during_refused.py, tests/functional/test_complete_risk.py.\nRead only: docs/agents.md.\nOut of bounds: src/flowgraph/mcp/."
+check = "grep -q 'is completed as occurred once a Bug or a Story is filed' docs/reference.md && ! grep -q 'taken yet (S-0321)' docs/reference.md && grep -q 'Spike or Risk id' docs/domain-model.md && uv run pytest -q tests/functional/test_complete_risk_occurred.py tests/functional/test_filed_during_risk.py"
+expected_output = "docs/reference.md and docs/domain-model.md say when occurred is taken and refused, that an item is filed during a Risk, and quote the refusals as the commands print them."
+created = 2026-12-15 20:38:57+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of S-0321 are the draft of sonnet-s0321 of 2026-12-15 on main at 9d969583b (four sample commits, 10399 passed, ruff and pyright clean, make check itself not run), agreed by the coordinator. Chosen: a Bug or a Story filed during the Risk counts in any state but removed, as a removed item counts for nothing for mitigated (F-0055#1 (2)), and a Spike, an Upkeep or a Risk filed during it does not count; every add takes --filed-during of an open Risk, as it does of any item not removed; a Risk that holds unfinished Tasks is refused as for the other answers (F-0055, the open question of its close). Left to S-0325: the edge of fgraph graph whose end is a Risk that is no node. A trap: the check of the relations of the record knew no Risk, so one item filed during a Risk made every command exit 2. Noted by the coordinator on 2026-12-15."

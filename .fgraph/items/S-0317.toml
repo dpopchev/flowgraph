@@ -79,6 +79,15 @@ check = "uv run pytest -q --runxfail tests/functional/test_add_risk.py -k \"is_a
 expected_output = "src/flowgraph/parser/add.py holds the parser of add risk, and the tests of tests/functional/test_add_risk.py for the add, the show, the missing parts, the relations and the start with no id hold no xfail mark and pass."
 created = 2026-12-15 13:38:27+00:00
 
+[[tasks]]
+id = "T-1868"
+state = "backlog"
+title = "Keep the terms of a Risk through a rename and a removal"
+description = "The show of a term lists a Risk about it, a rename of the term writes the new name into the Risk, and its removal is refused while a Risk is about it; without this the Risk names a term that is gone. Changes src/flowgraph/across/term_item.py, src/flowgraph/across/term_rename.py and tests/functional/test_risk_terms.py (new).\nRead only: src/flowgraph/store/store.py.\nOut of bounds: fgraph shortfall and fgraph about of a Risk (S-0325)."
+check = "uv run pytest -q tests/functional/test_risk_terms.py"
+expected_output = "src/flowgraph/across/term_item.py and src/flowgraph/across/term_rename.py read HELD_KINDS, and tests/functional/test_risk_terms.py, a new file, pins it."
+created = 2026-12-15 13:38:29+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "A Risk is added and shown safely when it stands beside the four kinds every command loops over, in a list of its own that only the commands taught to read it use. From the draft of opus-s0317 of 2026-12-15 on main at 62f51f164: eight Tasks, the first a guard; its sample passed make check (10232 passed), 43 files, +911 -121. With the Risk put in the one list instead, 67 tests failed, fgraph start with no id started the Risk as work, and an item filed during a Risk made every command tried exit 2. Invariant 4 cannot be held as written: goal, verify, reorder and commit never take a Risk, so they refuse its id, and it does not say that a listing still prints its output before the warning. Named by no Story of F-0055: the amend, the note and the remove of a Risk, and its depends_on, which S-0319 needs. Seen beside it: the prefix R makes r1 and r2 ids, so a term of such a name is refused, read in the code and not run. Not tried: the tracker with a Risk, and the time on a large record."

@@ -54,7 +54,6 @@ def shown(ref: str, record: Path) -> dict[str, Any]:
     return json.loads(fgraph(["show", ref, "--format", "json"], record).out)
 
 
-@pytest.mark.xfail(strict=True, reason="fgraph place does not exist yet")
 def test_place_process_lists_the_line_on_the_process_and_not_on_the_project(record: Path) -> None:
     fgraph(PLACE, record)
     process = fgraph(["knowledge", "--side", "process"], record).out
@@ -62,7 +61,6 @@ def test_place_process_lists_the_line_on_the_process_and_not_on_the_project(reco
     assert (FIRST in process, FIRST in project) == (True, False)
 
 
-@pytest.mark.xfail(strict=True, reason="fgraph place does not exist yet")
 def test_place_changes_the_side_of_the_line_and_nothing_else_of_any_line(record: Path) -> None:
     before = lines_of(record)
     outcome = fgraph(PLACE, record)
@@ -72,7 +70,6 @@ def test_place_changes_the_side_of_the_line_and_nothing_else_of_any_line(record:
     assert (outcome.out, lines_of(record)) == ("placed S-0001#1 on process\n", expected)
 
 
-@pytest.mark.xfail(strict=True, reason="fgraph place does not exist yet")
 def test_show_of_the_placed_line_holds_the_side_with_its_ref_kind_mark_and_text(
     record: Path,
 ) -> None:
@@ -82,50 +79,42 @@ def test_show_of_the_placed_line_holds_the_side_with_its_ref_kind_mark_and_text(
     assert kept == ("S-0001#1", "finding", None, FIRST, "process")
 
 
-@pytest.mark.xfail(strict=True, reason="fgraph place does not exist yet")
 def test_the_ref_is_taken_in_any_spelling_of_its_id(record: Path) -> None:
     fgraph(["place", "s1#1", "--side", "process"], record)
     assert shown("S-0001#1", record)["side"] == "process"
 
 
-@pytest.mark.xfail(strict=True, reason="fgraph place does not exist yet")
 def test_a_line_of_a_feature_is_placed(record: Path) -> None:
     fgraph(["place", "F-0001#1", "--side", "project"], record)
     assert shown("F-0001#1", record)["side"] == "project"
 
 
-@pytest.mark.xfail(strict=True, reason="fgraph place does not exist yet")
 def test_a_line_a_later_one_supersedes_is_placed(record: Path) -> None:
     fgraph(["place", "S-0001#2", "--side", "process"], record)
     assert shown("S-0001#2", record)["side"] == "process"
 
 
-@pytest.mark.xfail(strict=True, reason="fgraph place does not exist yet")
 def test_a_line_of_a_removed_item_is_placed(record: Path) -> None:
     fgraph(["place", "S-0002#1", "--side", "process"], record)
     assert shown("S-0002#1", record)["side"] == "process"
 
 
-@pytest.mark.xfail(strict=True, reason="fgraph place does not exist yet")
 def test_a_line_that_holds_a_side_is_refused_naming_its_ref_and_its_word(record: Path) -> None:
     outcome = fgraph(["place", "S-0001#4", "--side", "process"], record)
     assert ALREADY in outcome.err
 
 
-@pytest.mark.xfail(strict=True, reason="fgraph place does not exist yet")
 def test_a_second_place_of_one_ref_is_refused_and_the_first_side_stays(record: Path) -> None:
     fgraph(PLACE, record)
     outcome = fgraph(["place", "S-0001#1", "--side", "project"], record)
     assert (outcome.status, shown("S-0001#1", record)["side"]) == (2, "process")
 
 
-@pytest.mark.xfail(strict=True, reason="fgraph place does not exist yet")
 def test_a_ref_the_record_lacks_is_refused_naming_fgraph_knowledge(record: Path) -> None:
     outcome = fgraph(["place", "S-0001#9", "--side", "process"], record)
     assert "S-0001#9 is no knowledge line of the record: fgraph knowledge lists" in outcome.err
 
 
-@pytest.mark.xfail(strict=True, reason="fgraph place does not exist yet")
 def test_another_word_than_a_side_is_refused_with_the_choices_named(
     record: Path, capfd: pytest.CaptureFixture[str]
 ) -> None:

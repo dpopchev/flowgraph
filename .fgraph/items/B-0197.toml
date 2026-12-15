@@ -44,12 +44,13 @@ commit = "ac7998e4c8752b74845cae1bbd43b7dea11b3bd4"
 
 [[tasks]]
 id = "T-1858"
-state = "backlog"
+state = "started"
 title = "Write the refusal below the last tag into the two docs"
 description = "Changes docs/reference.md (the release section: the sentence after the one that says a version tagged already is refused, and the example after the one of fgraph release --version v0.2.1) and docs/domain-model.md (the passage on fgraph release near its line 4888, and the list of refusals of the tool release near its line 1728). Each is a sentence of its own, put where the sentence after it still speaks of what it did.\nOut of bounds: every other file."
 check = "git grep -q -F \"A version below the last tag is refused\" -- docs/reference.md && git grep -q -F \"A version below the last tag is refused\" -- docs/domain-model.md && git grep -q -F \"is below v0.2.1, the last tag\" -- docs/reference.md"
 expected_output = "docs/reference.md and docs/domain-model.md each hold the sentence \"A version below the last tag is refused, exit 2, naming the version and the last tag.\", on one line; docs/reference.md shows an example of it with its printed line, \"v0.1.5 is below v0.2.1, the last tag -- name a version above it with --version\"; the refusals of the tool release listed in docs/domain-model.md name it too."
 created = 2026-12-15 12:07:47+00:00
+started = 2026-12-15 12:09:49+00:00
 
 [[tasks]]
 id = "T-1859"

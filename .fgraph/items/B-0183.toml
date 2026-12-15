@@ -149,6 +149,7 @@ kind = "decision"
 text = "A started Task takes a new expected output or description only with a deviation, and its title and its check are amended in Backlog alone; a blocked Task takes none of its title, its output and its check. fgraph complete reads each word of a brief that holds a slash or an extension as a file its commit must change, guard or not, and its refusal names the words it read. Why: a Task locked out by a word of its brief (B-0183) is amended and completed without being removed, while the check, what proves the work, stays frozen once the Task is started. The rule landed with B-0183 at d683ca5ba (B-0183#4); decided by the developer on 2026-12-14."
 noted = 2026-12-14 20:21:57+00:00
 mark = "standing"
+side = "project"
 about = [
     "task",
     "guard",

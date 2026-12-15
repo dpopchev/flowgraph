@@ -114,6 +114,18 @@ supersedes = [
     "B-0122#8",
 ]
 
+[[knowledge]]
+kind = "decision"
+text = "The default run_red of the functional helper tests/functional/command.py keeps returning 1. Why: the cost is a functional test that wrongly reaches the red runner and passes silently, which run() of src/flowgraph/cli.py still guards. Not taken: a Task making the default opt-in across the functional tests. Decided by the developer on 2026-12-15 (all), from the recommendation of the review of the open lines by sonnet-openfindings."
+noted = 2026-12-15 09:55:58+00:00
+side = "process"
+about = [
+    "check",
+]
+supersedes = [
+    "B-0134#1",
+]
+
 [[progress]]
 text = "red: exit 1"
 noted = 2026-12-09 15:16:59+00:00

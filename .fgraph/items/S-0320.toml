@@ -35,6 +35,15 @@ guard = true
 expected_output = "tests/functional/risk_setup.py, tests/functional/test_risk_start.py and tests/functional/test_risk_land.py, three new files, hold the four invariants of S-0320 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0320."
 created = 2026-12-15 19:36:29+00:00
 
+[[tasks]]
+id = "T-1894"
+state = "backlog"
+title = "Take a Risk as the parent in fgraph add task"
+description = "The Tasks of a Risk count for the next Task id as those of any item do. Changes src/flowgraph/item/commands.py, src/flowgraph/store/store.py, src/flowgraph/parser/unread.py (add task --parent is refused no more), tests/functional/test_risk_start.py (the ADDS marks), tests/functional/test_add_risk.py, tests/functional/test_add_task.py and tests/functional/test_wrong_kind_id.py (the refusal names the Risk among the kinds). The first two are at 250 lines, the most the gate takes.\nRead only: src/flowgraph/item/id.py, src/flowgraph/work_item/task_commands.py, tests/functional/command.py.\nOut of bounds: src/flowgraph/mcp/."
+check = "uv run pytest -q --runxfail tests/functional/test_risk_start.py -k 'add_task or no_id or another_item' && ! grep -q '^@ADDS' tests/functional/test_risk_start.py"
+expected_output = "src/flowgraph/item/commands.py adds a Task to a Risk and src/flowgraph/store/store.py counts its id; the tests of tests/functional/test_risk_start.py named add_task, no_id and another_item hold no ADDS mark and pass."
+created = 2026-12-15 19:36:32+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of S-0320 are the draft of sonnet-s0320 of 2026-12-15 on main at f152afc8a (seven sample commits, make check exit 0, 10380 passed), agreed by the coordinator with two changes. (1) The answer mitigated of a Risk that holds Tasks needs one completed Task, at the landing and at fgraph complete: a removed Task mitigates nothing, as a removed item it depends on does not (F-0055#1 (2)); the sample took a landing with every Task removed. (2) The close of a Risk that starts the next work item of its Feature is a defect of main, filed as a Bug of its own and not mended here. Chosen with the draft: a started Risk counts in limits.started and development.parallel and is listed in In Progress; a Risk under a Feature starts whatever the state of the Feature; block, unblock, hand and note --progress take it, as no other Story of F-0055 teaches them. Left out: fgraph flow and fgraph watch of a Risk, a landing through a pull request with a tracker set (S-0324), fgraph brief (S-0325). Noted by the coordinator on 2026-12-15."

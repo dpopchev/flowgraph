@@ -33,3 +33,13 @@ about = [
     "knowledge-line",
     "side",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The two routes of S-0313#1 compared by drafter sonnet-s0313 on 2026-12-15 (main at f584e7ce3, baseline 10051 passed, 2 skipped), each sampled in its own clone as fgraph place REF --side WORD and run by hand through the four invariants, which both pass; the pick is still the developer's. A placement line: 13 source files, 4 of them new, 156 lines added; the old line's table is untouched and a new finding is written that names the ref and holds the side, so each placement is one more line, one more ref and one more node of the graph, and the reads take the side through two changed readers; src/flowgraph/across/knowledge_list.py goes from 250 to 232 lines by moving its entry type out; no statement that a line is never amended is reworded, but the docs gain a paragraph on the placement line, and Q-0022#2 says the side is written on the line. The side set once on the line itself: 6 source files, 2 new, 88 lines added; one line, side = \"process\", is inserted into the old line's own table, no read changes and no line is added; it is the one exception to a line never being amended, and about ten passages that state the rule are reworded (the meaning of the term knowledge-line, docs/domain-model.md near its lines 198, 207 and 212, docs/reference.md near 3284 and 3380, three docstrings). Each breaks one existing test, tests/parser/test_help.py::test_every_command_kind_under_add_and_action_under_config_has_its_help, which pins the list of commands. A tool place would bring the listed tools to 20215 against the ceiling 19870; neither route needs it. Both refuse a line that holds a side with \"REF holds the side WORD already: a side is set once\" and a ref the record lacks with \"REF is no knowledge line of the record\", exit 2, nothing written. The command as an option of fgraph note or of fgraph amend was read, not run. Not tried: make check as a whole, the new tests, a placement on a completed or removed item or on a Spike decision, from a wi/ worktree, two placements of one ref, the graph after S-0310, a run over the 136 standing lines."
+noted = 2026-12-15 06:34:28+00:00
+mark = "open"
+about = [
+    "knowledge-line",
+    "side",
+]

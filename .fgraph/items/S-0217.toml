@@ -84,6 +84,7 @@ kind = "decision"
 text = "The developer decided on 2026-12-04 (agree, open point 3): the age in days of a started work item is shown only with limits.started set, as drafted, so the line of a started item in a record with no limit, and every existing test that prints one, stays as it is. Not counted: how many tests an age shown always would rewrite."
 noted = 2026-12-04 20:01:33+00:00
 mark = "standing"
+side = "project"
 
 [[knowledge]]
 kind = "finding"

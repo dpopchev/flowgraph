@@ -84,6 +84,21 @@ class SpikeArguments(_Piece):
     measure: list[str] = Field(default_factory=list)
 
 
+class RiskArguments(_Item):
+    """The arguments of add_risk: the event, what is observed, what it costs, its response."""
+
+    title: str = Field(description="the event that may happen")
+    trigger: str = Field(description="what is observed when it happens")
+    impact: str = Field(description="what it costs once it happens")
+    response: str | None = Field(default=None, description="what is planned for it while open")
+    parent: str | None = Field(default=None, description="the Feature it is under")
+    complexity: str | None = Field(default=None, description="low, medium or high")
+    depends_on: list[str] = Field(default_factory=list)
+    filed_during: str | None = None
+    about: list[str] = Field(default_factory=list, description="a term it is about")
+    description: str | None = None
+
+
 class FeatureArguments(_Item):
     """The arguments of add_feature: its criteria, each what the user experiences."""
 
@@ -165,6 +180,10 @@ def _feature(given: FeatureArguments) -> list[str]:
     return _add("feature", given)
 
 
+def _risk(given: RiskArguments) -> list[str]:
+    return _add("risk", given)
+
+
 def _task(given: TaskArguments) -> list[str]:
     return _add("task", given)
 
@@ -195,6 +214,7 @@ ADD_TOOLS = (
         SpikeArguments,
         _spike,
     ),
+    Tool("add_risk", "Add a Risk with its trigger and impact, on main", RiskArguments, _risk),
     Tool(
         "add_task",
         "Add a Task with its expected output, in the worktree of a started work item, else on main",

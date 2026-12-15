@@ -50,7 +50,7 @@ Each tool runs the command of its name and gives back what it prints; the order 
 - `mcp__fgraph__unblock`: unblock it
 - `mcp__fgraph__note`: note a finding, a decision, a deviation or progress, with the files it governs
 - `mcp__fgraph__commit`: commit the work of a started Task
-- `mcp__fgraph__complete`: complete a Task at its commit, refused when its check fails
+- `mcp__fgraph__complete`: complete a Task at its commit, refused when its check fails, or a Risk with no Task by its answer and decision
 - `mcp__fgraph__sync`: merge main into the branch of a started work item, run in its worktree
 - `mcp__fgraph__land`: land a work item on main
 - `mcp__fgraph__verify`: keep the answer of the closing of a completed work item
@@ -59,6 +59,7 @@ Each tool runs the command of its name and gives back what it prints; the order 
 - `mcp__fgraph__add_upkeep`: add an Upkeep
 - `mcp__fgraph__add_bug`: add a Bug
 - `mcp__fgraph__add_spike`: add a Spike
+- `mcp__fgraph__add_risk`: add a Risk, with its trigger and impact
 - `mcp__fgraph__add_task`: add a Task of a work item
 - `mcp__fgraph__add_term`: add a term; of a term of the process its answer holds a second text, the warning that it cannot be removed or renamed, and it stays on the side of the process
 - `mcp__fgraph__amend`: rewrite parts of a work item, a Feature or a Task, or, with means, the meaning of a term, or, with name, the name of a term, or, with side, the side of a term, project or process

@@ -192,6 +192,19 @@ def test_a_complete_with_no_commit_runs_complete_of_the_id() -> None:
     assert argv("complete", id="T-0001") == ["complete", "T-0001"]
 
 
+def test_a_complete_of_a_risk_gives_its_decision_and_its_answer() -> None:
+    assert argv("complete", id="R-0001", decision="kept", answer="resolved") == [
+        "complete",
+        "R-0001",
+        "--decision=kept",
+        "--answer=resolved",
+    ]
+
+
+def test_the_tool_complete_says_it_completes_a_risk() -> None:
+    assert "Risk" in tool("complete").description
+
+
 @pytest.mark.parametrize("name", ["commit", "complete"])
 def test_a_move_that_runs_a_check_says_it_takes_the_environment_of_the_server(name: str) -> None:
     assert "environment of the server" in tool(name).description

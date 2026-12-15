@@ -23,13 +23,14 @@ def argv(name: str, /, **arguments: Any) -> list[str]:
     return command_of(tool(name), {"directory": DIRECTORY, **arguments}).argv
 
 
-def test_the_adds_are_the_seven_kinds_in_order() -> None:
+def test_the_adds_are_the_eight_kinds_in_order() -> None:
     assert [each.name for each in ADD_TOOLS] == [
         "add_feature",
         "add_story",
         "add_upkeep",
         "add_bug",
         "add_spike",
+        "add_risk",
         "add_task",
         "add_term",
     ]

@@ -3,8 +3,8 @@
 Run end to end in process, `fgraph mcp`, on the fake git of tests/functional/fake_git.py with the
 development on: a started Risk whose one Task is completed, a Risk to complete with no Task and a
 Risk that waits for nothing. One session calls add_risk, then complete and land with the answer and
-the decision of a Risk. The tests that fail on main, where add_risk is no tool, are marked
-pytest.mark.xfail(strict=True) with the reason S-0323.
+the decision of a Risk. Each test failed on main until add_risk was a tool, and carried a
+strict expected-failure mark with the reason S-0323 till then.
 """
 
 import json
@@ -21,7 +21,6 @@ from tests.mcp.tools.test_listed_size import CEILING
 
 pytestmark = pytest.mark.functional
 
-ABSENT = pytest.mark.xfail(strict=True, reason="S-0323: add_risk is no tool yet")
 SPIKE_RISK = ["add", "risk", "The disk fills", "--trigger", "a full write", "--impact", "lost"]
 WAITING = ["add", "risk", "The queue stalls", "--trigger", "a stuck job", "--impact", "late"]
 ADDED = {
@@ -83,12 +82,10 @@ def text_of(reply: dict[str, Any]) -> str:
     return reply["result"]["content"][0]["text"]
 
 
-@ABSENT
 def test_add_risk_is_answered_as_its_command_prints(replies: dict[int, dict[str, Any]]) -> None:
     assert text_of(replies[2]) == "added R-0004\n"
 
 
-@ABSENT
 def test_a_call_the_command_refuses_is_answered_as_an_error_with_its_text(
     replies: dict[int, dict[str, Any]],
 ) -> None:
@@ -99,14 +96,12 @@ def test_a_call_the_command_refuses_is_answered_as_an_error_with_its_text(
     )
 
 
-@ABSENT
 def test_a_call_that_lacks_the_trigger_is_refused_with_its_name(
     replies: dict[int, dict[str, Any]],
 ) -> None:
     assert text_of(replies[4]).startswith("the arguments of add_risk are refused: trigger")
 
 
-@ABSENT
 def test_the_array_lists_add_risk_within_the_ceiling(replies: dict[int, dict[str, Any]]) -> None:
     tools = replies[1]["result"]["tools"]
     listed = json.dumps(tools, separators=(",", ":"))

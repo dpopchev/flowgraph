@@ -74,6 +74,15 @@ text = "The developer decided on 2026-12-05 (widen): one rule for fgraph commit,
 noted = 2026-12-05 10:27:33+00:00
 mark = "open"
 
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0071#1 is answered by B-0071 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). B-0071#4 stays open: whether README.md or docs/domain-model.md describe the old rule is still not checked. Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:47:09+00:00
+side = "process"
+supersedes = [
+    "B-0071#1",
+]
+
 [[progress]]
 text = "red: --runxfail exit 1 (the test fails, 1 failed 11 passed); grep red seen before the edit not run separately"
 noted = 2026-12-05 09:57:09+00:00

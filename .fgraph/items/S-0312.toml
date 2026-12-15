@@ -51,13 +51,15 @@ commit = "2d0df99287799d990b94e0b2c109dc3a71ac18c9"
 
 [[tasks]]
 id = "T-1802"
-state = "started"
+state = "completed"
 title = "Move the words a line ends with out of src/flowgraph/knowledge/model.py"
 description = "Changes src/flowgraph/knowledge/ends.py (new), src/flowgraph/knowledge/model.py (245 lines today; the four functions go), src/flowgraph/knowledge/__init__.py (imports the four from the new module), src/flowgraph/knowledge/line_text.py and src/flowgraph/across/knowledge_list.py (their imports of the four). A move alone, no behavior changes: it makes room for the side of a line, which the next Task adds to the model. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit; a failing test is a block waiting on coordinator, with its id.\nOut of bounds: every other file under src, every file under tests, and the docs."
 check = "uv run python -c \"from flowgraph.knowledge.ends import about_text, governs_text, mark_text, superseded_text\""
 expected_output = "The new src/flowgraph/knowledge/ends.py holds about_text, governs_text, mark_text and superseded_text, moved from src/flowgraph/knowledge/model.py with their docstrings unchanged, so that module is at most 233 lines; the four are still imported from flowgraph.knowledge as today; no test changes and the suite passes."
 created = 2026-12-15 05:17:36+00:00
 started = 2026-12-15 05:20:48+00:00
+completed = 2026-12-15 05:27:00+00:00
+commit = "19df444df803573ff6637bee3c25a8c197c4a15a"
 
 [[tasks]]
 id = "T-1803"

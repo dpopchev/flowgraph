@@ -25,6 +25,7 @@ FindInstall = Callable[[str], str | None]
 
 INSTALLED = "installed: "
 SPIKE = "Q-"
+RISK_PREFIX = "R-"
 CLOSED = ("completed", "removed")
 
 
@@ -111,10 +112,13 @@ def done_of(
 ) -> DoneOf:
     """The steps of done of a work item read from the configuration, git and its own record.
 
-    `releases` finds the install a release kept, by its tag; the default finds none.
+    `releases` finds the install a release kept, by its tag; the default finds none. A Risk
+    completed with no commit has no work to merge, test, tag or install, so it has no steps.
     """
 
-    def of(detail: WorkItemDetail) -> list[DoneStep]:
+    def of(detail: WorkItemDetail) -> list[DoneStep] | None:
+        if detail.id.startswith(RISK_PREFIX) and detail.commit == "":
+            return None
         return done_steps(_facts(detail, config, open_git(record), releases))
 
     return of

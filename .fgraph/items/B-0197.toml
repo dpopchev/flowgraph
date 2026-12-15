@@ -19,13 +19,14 @@ seen_on = "0.58.0"
 
 [[tasks]]
 id = "T-1856"
-state = "backlog"
+state = "started"
 title = "Write the criterion test of B-0197"
 description = "Changes tests/functional/test_release.py alone, driven as the tests already in that file are. The class is marked since the Task after it makes the refusal and removes the mark. Run the class once with --runxfail before the commit and see the three fail, v0.0.5 tagged.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_release.py -k VersionBelowTheLastTag"
 guard = true
 expected_output = "tests/functional/test_release.py holds a class TestAVersionBelowTheLastTag, marked pytest.mark.xfail(strict=True) with a reason naming B-0197, of three tests, one assert each: after one Story landed and verified since v0.1.0, fgraph release --version v0.0.5 exits 2; its error line names v0.0.5 and v0.1.0; no tag is made."
 created = 2026-12-15 12:07:44+00:00
+started = 2026-12-15 12:08:09+00:00
 
 [[tasks]]
 id = "T-1857"

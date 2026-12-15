@@ -4258,11 +4258,12 @@ R-0002`, since the command takes a Risk and the option takes none yet.
 `fgraph show` then prints its bucket `removed` and its reason, a second remove or an amend is
 refused as `R-0001 is removed already`, and a blank reason exits 2. `--superseded-by` is refused,
 `R-0001 is a Risk: it is removed with --reason alone`. `--about` and `--governs` keep the reason
-as a decision line, as for a work item. `fgraph remove F-0001` removes the Risk under the Feature
-in Backlog with it, for the same reason, as it removes a work item; a Risk removed before stays
-with its reason, and a Risk standing alone or under another Feature is left as it is. A Feature
-with a started work item is refused first, and its Risks stay open. `fgraph status` lists a
-Risk removed under Removed with its reason, as any item (S-0318).
+as a decision line, as for a work item. `fgraph remove F-0001` removes the open Risks under the
+Feature in Backlog with it, for the same reason, as it removes a work item; a Risk removed before
+stays with its reason, a completed Risk stays completed with its answer, and a Risk standing alone
+or under another Feature is left as it is. A Feature with a started or blocked Risk, or a started
+work item, is refused first, and its Risks stay open. `fgraph status` lists a Risk removed under
+Removed with its reason, as any item (S-0318).
 
 `fgraph status` and `fgraph context` list the open Risks in a block of their own (S-0318), above
 the Backlog and below the Inbox, headed with their count and one line each, `id  title`, in the

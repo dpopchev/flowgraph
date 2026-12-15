@@ -50,6 +50,7 @@ kind = "finding"
 text = "B-0130#1 settled on 2026-12-09 by lane haiku-b0130: make check in the worktree with T-1294 at 5acef61d, exit 0, 7873 passed in 118.82s, lint and typecheck clean; no test fails with the change. The coordinator read the diff of 5acef61d: two files, the _PATHS entry in src/flowgraph/record/config_refusal.py and one test in tests/record/config/test_config_test_paths.py."
 noted = 2026-12-09 13:33:55+00:00
 mark = "standing"
+side = "process"
 about = [
     "configuration",
 ]

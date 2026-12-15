@@ -78,6 +78,7 @@ kind = "decision"
 text = "The developer decided on 2026-12-03 (agree, Q1): the refusal of fgraph add in a wi/ worktree stays; its words name the way -- the finding goes in the hand-back of the lane and the coordinator files it on main with --filed-during. fgraph does not write an add on main from a worktree. The lane instructions live in ~/.claude, outside this record, and are not changed by this work item. Its expected is read in this sense (criterion 5 of F-0042). Noted again whole on 2026-12-04, on the word of the developer (agree), to attach it to the file it governs and the term it is about; the line it supersedes held the same words."
 noted = 2026-12-04 18:57:12+00:00
 mark = "standing"
+side = "project"
 about = [
     "development",
 ]

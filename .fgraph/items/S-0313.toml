@@ -93,3 +93,13 @@ about = [
 supersedes = [
     "S-0313#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "What the draft of S-0313 by sonnet-s0313 on 2026-12-15 (a clone of main at 96f828acb, baseline 10051 passed, 2 skipped) found and chose, agreed by the coordinator and reviewed at the close of F-0054: the sample of all four Tasks ran 10064 passed, the 13 more being the new tests, and the one existing test that changes is the list of commands of tests/parser/test_help.py, named in T-1817. Chosen, each run on a throwaway record: fgraph place takes a line of a completed, a removed and a Backlog item, of a Feature, and a line a later one supersedes, since most of the 136 standing lines of this record sit on completed items and a superseded line is dropped from the live reads anyway; a second place of one ref, with the same side or the other, is refused and the first side stays; it prints \"placed REF on SIDE\". The scope of a branch holds for it as for any write: from the worktree of another item it is refused with \"S-0002 is not written here: the branch wi/S-0001-story-1 writes S-0001 alone\", and from main on a line of a started item with \"S-0001 is started: its Tasks are written in its worktree\"; no test pins those two. Found in the writer, not filed: an item whose lines are all plain keeps them as one inline array, and once a line holds a side the writer rewrites them as tables, so that placement shows 6 insertions and 3 deletions where the value changes by the side alone; the record of flowgraph holds no such item (0 of 490), so a placement here is one inserted line. Not tried: make check as a whole, each Task as a commit of its own, two placements at once, an item in the archive, a Spike decision kept with no ref, the docs of S-0310 as they landed."
+noted = 2026-12-15 06:57:26+00:00
+mark = "open"
+about = [
+    "knowledge-line",
+    "side",
+]

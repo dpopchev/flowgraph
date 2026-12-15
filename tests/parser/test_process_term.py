@@ -8,8 +8,8 @@ pytestmark = pytest.mark.model
 
 ADDED = "added gate\n"
 LINE = (
-    "fgraph: warning: gate is a term of the process: it cannot be removed, renamed or amended, "
-    "so the meaning given with --means stays\n"
+    "fgraph: warning: gate is a term of the process: it cannot be removed or renamed, "
+    "and it stays on the side of the process\n"
 )
 
 

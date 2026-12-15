@@ -21,49 +21,64 @@ seen_on = "1f90a627d"
 
 [[tasks]]
 id = "T-1822"
-state = "backlog"
+state = "completed"
 title = "Write the steps test of B-0190"
 description = "Changes tests/functional/test_process_term_means.py alone, a new file run in process through tests/functional/command.py. The refusals that stay, each exit 2 with the prefix \"fgraph: error: \": \"knowledge-line cannot be renamed: it is a term of the process\", \"knowledge-line cannot be put on a side: it is a term of the process\", \"knowledge-line cannot be removed: it is a term of the process\", \"knowledge-line has no --means: --name renames a term alone\". Run it once with --runxfail before the commit and see the four marked tests fail and the four others pass.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_process_term_means.py"
 guard = true
 expected_output = "tests/functional/test_process_term_means.py, run in process on a record with the term knowledge-line added, one assert per test. Four tests marked pytest.mark.xfail(strict=True), failing today: the amend of the meaning of that term exits 0; it prints \"amended knowledge-line\"; fgraph terms then gives the reworded meaning under \"process (1)\"; the add of the term writes on stderr the warning that ends \"it cannot be removed or renamed, and it stays on the side of the process\". Four unmarked tests, holding today: the rename, the change of side and the removal of the term are each refused with their line of today, and a meaning given with a name is refused as before."
 created = 2026-12-15 08:02:31+00:00
+started = 2026-12-15 08:03:16+00:00
+completed = 2026-12-15 08:04:45+00:00
+commit = "ee81b811bd4739714a06cce29f812f80374724ad"
 
 [[tasks]]
 id = "T-1823"
-state = "backlog"
+state = "completed"
 title = "Allow the amend of the meaning of a term of the process"
 description = "Changes src/flowgraph/across/term_amend.py (the refusal of a term of the process in the amend of a meaning is removed, near its lines 75 to 76, with the import it alone used and the two docstrings that state it; 78 lines), src/flowgraph/parser/process_term.py (the words of the warning alone), tests/functional/test_process_term_means.py (its four xfail marks removed), and the five tests that pin the old behavior, each rewritten to what holds now: tests/across/test_term_amend.py (test_a_term_of_the_process_is_refused and test_a_refused_amend_saves_nothing), tests/functional/test_term_amend.py (test_a_term_of_the_process_is_refused), tests/parser/test_process_term.py (test_an_add_of_a_term_of_the_process_warns) and tests/functional/test_add_process_term.py (test_add_warns_once_on_stderr). A test that pinned the refusal of the meaning now asserts the amend is taken, or pins a refusal that stays; none is deleted without one in its place. The tool amend of fgraph mcp runs the same code and its listed description does not change. Another failing test is a block naming it, never an edit. Lines at most 100 characters.\nOut of bounds: src/flowgraph/across/term_rename.py, the removal of a term, the list of the 22 names, every file under src/flowgraph/mcp, every doc, every other test file."
 check = "uv run pytest -q --runxfail tests/functional/test_process_term_means.py"
 expected_output = "fgraph amend TERM --means TEXT on a term of the process exits 0, prints \"amended TERM\" and saves the meaning, as for any term; its rename, its removal and its change of side are refused as before. The add of a term of the process writes on stderr \"fgraph: warning: NAME is a term of the process: it cannot be removed or renamed, and it stays on the side of the process\". tests/functional/test_process_term_means.py holds no xfail mark and passes."
 created = 2026-12-15 08:02:33+00:00
+started = 2026-12-15 08:04:55+00:00
+completed = 2026-12-15 08:08:12+00:00
+commit = "021c5f51aa030061b0ad9e8f7f43486f353d37df"
 
 [[tasks]]
 id = "T-1824"
-state = "backlog"
+state = "completed"
 title = "Write the amend of the meaning of a term of the process into docs/reference.md"
 description = "Changes docs/reference.md alone, at the two passages its output names; the words of the check are written on one line of the file. Every other passage stays as it is.\nOut of bounds: every file under src and tests, every other doc."
 check = "git grep -q -F \"a term of the process keeps its name and its side\" -- docs/reference.md"
 expected_output = "docs/reference.md says that fgraph amend TERM --means rewords the meaning of a term of the process while the term keeps what is fixed, in place of the passage near its lines 127 to 129 that says the amend is refused, and gives the warning of an add of such a term as fgraph writes it now, near its lines 176 to 178."
 created = 2026-12-15 08:02:35+00:00
+started = 2026-12-15 08:08:17+00:00
+completed = 2026-12-15 08:09:02+00:00
+commit = "ca7c9e608480656e52c9ce100072b46f0b4822cb"
 
 [[tasks]]
 id = "T-1825"
-state = "backlog"
+state = "completed"
 title = "Write the new warning of a term of the process into docs/agents.md"
 description = "Changes docs/agents.md alone, at the passage its output names; the words of the check are written on one line of the file.\nOut of bounds: every file under src and tests, every other doc."
 check = "git grep -q -F \"cannot be removed or renamed, and it stays\" -- docs/agents.md"
 expected_output = "docs/agents.md, near its line 63, gives the warning of the add of a term of the process as fgraph writes it now, and no longer says that the meaning given at the add stays."
 created = 2026-12-15 08:02:37+00:00
+started = 2026-12-15 08:09:06+00:00
+completed = 2026-12-15 08:09:31+00:00
+commit = "cea8b7d863de675e8c1daa57a7a8fad926efdd09"
 
 [[tasks]]
 id = "T-1826"
-state = "backlog"
+state = "completed"
 title = "Write the amend of the meaning of a term of the process into docs/domain-model.md"
 description = "Changes docs/domain-model.md alone, at the passage its output names; the words of the check are written on one line of the file.\nThe last Task of the work item: it also names src/flowgraph/across/term_amend.py, src/flowgraph/parser/process_term.py, tests/functional/test_process_term_means.py, tests/across/test_term_amend.py, tests/functional/test_term_amend.py, tests/parser/test_process_term.py, tests/functional/test_add_process_term.py, docs/reference.md and docs/agents.md, so a failure of the gate in one of them is fixed within it. Run make check with PYTHONDONTWRITEBYTECODE=1 before the commit, since a refused commit prints none of the gate's output.\nOut of bounds: every other file."
 check = "git grep -q -F \"is reworded by fgraph amend TERM --means\" -- docs/domain-model.md"
 expected_output = "docs/domain-model.md, near its lines 1361 to 1371, gives the warning of the add of a term of the process as fgraph writes it now and says how the meaning of such a term is changed, its name and its side fixed; the sentence on the refused rename stays."
 created = 2026-12-15 08:02:39+00:00
+started = 2026-12-15 08:09:37+00:00
+completed = 2026-12-15 08:17:55+00:00
+commit = "2a8114c0664ba88a8fa69a96727baa86c7d6bea7"
 
 [[knowledge]]
 kind = "finding"

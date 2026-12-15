@@ -1,7 +1,7 @@
 """The meaning of a term amended in place: its relations and its day added stay, git keeps the old.
 
 It runs on the store of a record, as the commands of a work item do. A term of the process keeps
-its meaning, and the other parts of a term are not amended here.
+its name and its side; its meaning is amended as that of any term is.
 """
 
 from collections.abc import Sequence
@@ -14,7 +14,7 @@ from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.id import id_spelled
 from flowgraph.store.store import Store
 from flowgraph.term import TermError, is_term_name
-from flowgraph.term.process import PROCESS, TermOf, term_of
+from flowgraph.term.process import PROCESS, TermOf
 from flowgraph.work_item import NoPartError, NoSuchPartError
 from flowgraph.work_item.amend_criterion import listed
 
@@ -55,7 +55,8 @@ def amend_term_item(
 
     The options given beside --means are named by beside. Raises NoSuchPartError for one of them,
     NoPartError when means is None, EmptyPartError when it is blank, TermNotFoundError when the
-    record holds no such term and ProcessTermError for a term of the process; nothing is saved.
+    record holds no such term and ProcessTermError for a term of the process renamed or put on a
+    side; nothing is saved.
     A new name renames the term (`rename_term_item`), and --means or any option beside it is
     refused. A side puts the term on it (`put_term_side`), the other parts left as they were.
     """
@@ -72,7 +73,5 @@ def amend_term_item(
         raise NoPartError(f"amend rewrites no part of {name}: name one")
     meaning = said("meaning", means)
     term = store.terms.load_term(name)
-    if term_of(name) is TermOf.PROCESS:
-        raise ProcessTermError(f"{name} cannot be amended: it is a term of the process")
     store.terms.save_term(replace(term, meaning=meaning))
     return Written(f"amended {name}\n", MESSAGE.format(f"amend term {name}"))

@@ -124,9 +124,11 @@ fgraph amend gate --means "a check a work item passes before it lands"
 The term keeps its relations and its day added, and the items and the knowledge lines about it
 stay about it. The old meaning is kept in git alone, in the history of the record: the commit
 says `amend term gate`, and no Decision line is written. It is written on `main` alone, as
-`fgraph add term` is, and exits 2 writing nothing for a term of the process, which keeps its
-meaning, a term the record lacks, a blank meaning, no `--means`, another option beside it, and
-`--means` on the id of a work item, a Feature or a Task.
+`fgraph add term` is, and exits 2 writing nothing for a term the record lacks, a blank meaning, no
+`--means`, another option beside it, and `--means` on the id of a work item, a Feature or a Task.
+The meaning of a term of the process is reworded as that of any term is, and the amend prints
+`amended gate`; a term of the process keeps its name and its side, which `--name` and `--side`
+below refuse to change.
 
 A term is renamed with `fgraph amend` and `--name`:
 
@@ -174,8 +176,8 @@ means: `fgraph: warning: T-0001: b.py names no file: write its path from the rep
 tests/item/b.py` (S-0300). An add of a Task whose title opens with `Handle`, `Update` or `Work on`
 writes one line on stderr naming that verb and asking for the verb of the change in its place: `fgraph: warning: T-0001: the title opens with Update, which names no change: write the verb of the change in its place, as Add or Change` (S-0301). An add of a term of the process (`fgraph add term gate`, a name of the process)
 is taken and writes one line on stderr, naming it and saying what it cannot be
-(`fgraph: warning: gate is a term of the process: it cannot be removed, renamed or amended, so
-the meaning given with --means stays`, B-0136). A term of the project is never warned. An add of
+(`fgraph: warning: gate is a term of the process: it cannot be removed or renamed, and it stays
+on the side of the process`, B-0136). A term of the project is never warned. An add of
 a guard Task of a Spike whose title, output or description holds a word that `fgraph complete`
 reads as a path, with the development on, writes one line on stderr, exit 0, naming the words:
 `fgraph: warning: T-0001 is a guard Task of a Spike whose brief reads as paths: wi/; fgraph complete asks its commit to change one of them: write the brief without them` (B-0183).

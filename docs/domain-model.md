@@ -1367,8 +1367,10 @@ a term of the process (S-0216).
 - `fgraph add term NAME --means TEXT` adds it as one write and one commit, `fgraph:
   add term gate in the record`, and says `added gate`. The name of a term the record
   holds already is refused. A name of the process is taken too, with one line on stderr:
-  `fgraph: warning: gate is a term of the process: it cannot be removed, renamed or amended,
-  so the meaning given with --means stays`; a term of the project is never warned. `fgraph terms` lists the terms in two groups,
+  `fgraph: warning: gate is a term of the process: it cannot be removed or renamed, and it stays
+  on the side of the process`; a term of the project is never warned. The meaning of a term of the
+  process is reworded by fgraph amend TERM --means, as that of any term is, its name and its side
+  fixed. `fgraph terms` lists the terms in two groups,
   `project (N)` then `process (N)`, each term two columns in by name with its
   meaning, a group that holds none left out, or says in one line that the record
   holds none; `fgraph terms --format json` lists them as one JSON list by name, each

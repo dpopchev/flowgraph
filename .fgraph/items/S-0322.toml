@@ -39,13 +39,15 @@ commit = "897fc468babc8b772b18d992158a89fcfa6bffac"
 
 [[tasks]]
 id = "T-1908"
-state = "started"
+state = "completed"
 title = "List the Risks of a Feature apart from its work items in the text of fgraph show"
 description = "The block holds each Risk under the Feature that is neither completed nor removed, in the order filed, a line as that of a work item: id, title, bucket. With none there is no block. fgraph show of a Feature warns of its Risks no more; about and goal of it still do, until S-0325. Changes src/flowgraph/status/show.py, src/flowgraph/status/risks.py (the Risks under a Feature), src/flowgraph/across/feature_item.py, src/flowgraph/parser/unread.py, tests/functional/test_feature_risks.py (the marks of the text tests), tests/functional/test_risk_unread.py and tests/functional/test_risks_block.py.\nRead only: src/flowgraph/status/buckets.py, src/flowgraph/status/rows.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q --runxfail tests/functional/test_feature_risks.py tests/functional/test_risk_unread.py tests/functional/test_risks_block.py -k 'not json'"
 expected_output = "src/flowgraph/status/show.py prints the block Risks (n) after the work items, and the text tests of tests/functional/test_feature_risks.py hold no xfail mark and pass."
 created = 2026-12-15 21:15:02+00:00
 started = 2026-12-15 21:17:00+00:00
+completed = 2026-12-15 21:20:44+00:00
+commit = "5475ba204ebc3fe01465ec39146c7535f2e2f147"
 
 [[tasks]]
 id = "T-1909"

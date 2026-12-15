@@ -21,12 +21,13 @@ seen_on = "0.58.0"
 
 [[tasks]]
 id = "T-1852"
-state = "backlog"
+state = "started"
 title = "Skip the decision of a Spike its knowledge line holds in the text of fgraph show"
 description = "Changes src/flowgraph/status/show.py (show_text leaves the decision out of what the criterion states when a decision line of the item holds it, exactly or with its answer after it; one helper asks that, and the docstring of show_text says it), tests/functional/test_show_decision_once.py (new, written first and seen failing), tests/functional/test_complete_spike.py and tests/functional/test_complete_spike_answer.py (the one test of each that pins the decision under the hypothesis pins it under Knowledge instead, and is renamed for it) and docs/reference.md (the example of fgraph show of a Spike near its line 3990 loses its decision line, with a sentence after it that says where the decision is printed). The sample of drafter haiku-b0196 broke those two tests alone; another failing test is a block naming it, never an edit. The standing line B-0143#2 on the layout of a field of several lines still holds.\nOut of bounds: every other file, the JSON form and every writer of the record."
 check = "uv run pytest -q tests/functional/test_show_decision_once.py tests/functional/test_complete_spike.py tests/functional/test_complete_spike_answer.py"
 expected_output = "The text of fgraph show of a Spike whose knowledge line holds its decision prints that decision once, on the line under Knowledge with its ref, and its answer stays under the hypothesis; a decision no line holds is printed under the hypothesis as before; the JSON form does not change. tests/functional/test_show_decision_once.py, a new file, shows it, a line superseded later included, and docs/reference.md says it."
 created = 2026-12-15 11:42:00+00:00
+started = 2026-12-15 11:42:28+00:00
 
 [[tasks]]
 id = "T-1853"

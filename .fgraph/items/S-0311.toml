@@ -104,3 +104,17 @@ about = [
     "task",
     "guard",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0311#1 is answered by S-0311 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:44:40+00:00
+side = "process"
+about = [
+    "spike",
+    "task",
+    "guard",
+]
+supersedes = [
+    "S-0311#1",
+]

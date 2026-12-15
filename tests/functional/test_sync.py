@@ -246,9 +246,7 @@ class TestAnUncommittedChange:
             2,
             [
                 "fgraph: error: fgraph sync merges main into a work tree with nothing"
-                f" uncommitted: {worktree} holds work.txt -- commit the Task's work,"
-                " or block the Task first (fgraph block T-nnnn --reason TEXT"
-                " --waiting-on TEXT), then sync"
+                f" uncommitted: {worktree} holds work.txt -- commit the Task's work, then sync"
             ],
         )
 

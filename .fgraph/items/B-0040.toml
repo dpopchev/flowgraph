@@ -63,3 +63,12 @@ mark = "open"
 kind = "decision"
 text = "The developer reviewed the first-pass Tasks of B-0040 on 2026-12-02 (keep): T-0789 and T-0790 kept as drafted. The open points of B-0040#2 are decided: (1) no docs Task; (2) the red test reads importlib.metadata of the editable install, no wheel built in the test (make smoke of S-0179 runs the built wheel); (3) the classifiers as drafted, Development Status :: 3 - Alpha included, and [project.urls] holds Repository alone; (4) the description is the first sentence of README.md alone; (5) nothing to do. B-0040 may be worked."
 noted = 2026-12-02 13:16:41+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: B-0040#2 is answered by B-0040 as landed, completed and verified yes, with no part of its draft report left for a review (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:50:42+00:00
+side = "process"
+supersedes = [
+    "B-0040#2",
+]

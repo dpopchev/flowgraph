@@ -26,40 +26,52 @@ invariants = [
 
 [[tasks]]
 id = "T-1902"
-state = "backlog"
+state = "completed"
 title = "Write the criterion tests of the close of a Risk as occurred"
 description = "Changes tests/functional/test_complete_risk_occurred.py (new). It covers a Bug and a Story filed with --filed-during R-0001, after which the Risk is listed as completed with the answer occurred and the item stays in Backlog; the refusals with exit 2, the line that says to file it with --filed-during R-0001 and the record byte for byte as it was, where none is filed, where only a Spike, an Upkeep or a Risk is, and where the only Bug is removed; and the decision, a plain line that knowledge --mark standing does not list. Run it once with --runxfail before the commit and see each test fail.\nRead only: tests/functional/command.py, tests/functional/test_complete_risk.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_complete_risk_occurred.py && grep -q xfail tests/functional/test_complete_risk_occurred.py"
 guard = true
 expected_output = "tests/functional/test_complete_risk_occurred.py, a new file, holds the two invariants of S-0321 as tests, each marked pytest.mark.xfail(strict=True) with a reason naming S-0321."
 created = 2026-12-15 20:38:53+00:00
+started = 2026-12-15 20:39:20+00:00
+completed = 2026-12-15 20:39:57+00:00
+commit = "b8d2204046b5e90249e2d99f5440c22981b2c5fd"
 
 [[tasks]]
 id = "T-1903"
-state = "backlog"
+state = "completed"
 title = "Take an open Risk as the item --filed-during names"
 description = "The relation takes an item in any state but removed, so an open Risk needs no rule of its own. The trap: the check of the relations of the record knows no Risk, so with the add alone taught every later command exits 2. Changes src/flowgraph/across/relation_depends.py, src/flowgraph/store/store.py, src/flowgraph/graph/read.py, src/flowgraph/parser/unread.py, tests/functional/test_filed_during_risk.py (new: the add of a Bug, a Story, an Upkeep, a Spike and a Risk filed during a Risk, show of both sides, the commands that read the record after it, a removed Risk, one the record lacks and an item file that names a Task, each of the three refused), tests/functional/test_add_risk.py, tests/functional/test_risk_unread.py and tests/functional/test_filed_during_refused.py. The store module is at 250 lines, the most the gate takes.\nRead only: src/flowgraph/parser/added.py, src/flowgraph/work_item/depends.py, src/flowgraph/status/rows.py, tests/functional/command.py.\nOut of bounds: src/flowgraph/item/ and src/flowgraph/mcp/."
 check = "uv run pytest -q tests/functional/test_filed_during_risk.py"
 expected_output = "src/flowgraph/across/relation_depends.py takes a Risk for --filed-during and src/flowgraph/graph/read.py reads a record that holds that relation, as tests/functional/test_filed_during_risk.py, a new file, pins."
 created = 2026-12-15 20:38:54+00:00
+started = 2026-12-15 20:40:01+00:00
+completed = 2026-12-15 20:41:42+00:00
+commit = "b6e50aaf6c808987f9d1eec3c7398db57f5e9d8d"
 
 [[tasks]]
 id = "T-1904"
-state = "backlog"
+state = "completed"
 title = "Take the answer occurred in fgraph complete of an open Risk"
 description = "A Bug or a Story in any state but removed counts. The refusal writes nothing. A removed Risk is refused as removed already. Changes src/flowgraph/item/risk_complete.py, src/flowgraph/item/moves.py (at 248 lines: one call that checks both answers), src/flowgraph/parser/unread.py (the warning of occurred goes), tests/functional/test_complete_risk_occurred.py (the marks and the sentence of the docstring on them) and tests/functional/test_complete_risk.py (the test that occurred is not taken yet goes).\nRead only: src/flowgraph/status/rows.py, src/flowgraph/criterion/hazard.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q --runxfail tests/functional/test_complete_risk_occurred.py && ! grep -q xfail tests/functional/test_complete_risk_occurred.py"
 expected_output = "src/flowgraph/item/risk_complete.py takes occurred once a Bug or a Story is filed during the Risk and refuses it before; tests/functional/test_complete_risk_occurred.py holds no xfail and passes."
 created = 2026-12-15 20:38:56+00:00
+started = 2026-12-15 20:41:52+00:00
+completed = 2026-12-15 20:43:22+00:00
+commit = "32b3a5e337660c789a86a43bfc3d6310ebf84483"
 
 [[tasks]]
 id = "T-1905"
-state = "backlog"
+state = "completed"
 title = "Document the answer occurred and the Risk --filed-during names"
 description = "Changes docs/reference.md (the section of --filed-during, the list of the options that refuse a Risk, the paragraph of the four answers) and docs/domain-model.md (the row of the Risk, the paragraph on the relation, the table of the refused adds and that of the item files refused when read). It also mends the quotes of the refusals of amend and of remove of a wrong id, which leave the Risk out (S-0320, its open finding), and the two rows of remove T-0006 in the table, each quoted from a run of the command. The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: src/flowgraph/across/relation_depends.py, src/flowgraph/store/store.py, src/flowgraph/graph/read.py, src/flowgraph/parser/unread.py, src/flowgraph/item/risk_complete.py, src/flowgraph/item/moves.py, tests/functional/test_complete_risk_occurred.py, tests/functional/test_filed_during_risk.py, tests/functional/test_add_risk.py, tests/functional/test_risk_unread.py, tests/functional/test_filed_during_refused.py, tests/functional/test_complete_risk.py.\nRead only: docs/agents.md.\nOut of bounds: src/flowgraph/mcp/."
 check = "grep -q 'is completed as occurred once a Bug or a Story is filed' docs/reference.md && ! grep -q 'taken yet (S-0321)' docs/reference.md && grep -q 'Spike or Risk id' docs/domain-model.md && uv run pytest -q tests/functional/test_complete_risk_occurred.py tests/functional/test_filed_during_risk.py"
 expected_output = "docs/reference.md and docs/domain-model.md say when occurred is taken and refused, that an item is filed during a Risk, and quote the refusals as the commands print them."
 created = 2026-12-15 20:38:57+00:00
+started = 2026-12-15 20:43:26+00:00
+completed = 2026-12-15 20:49:29+00:00
+commit = "2c6ff45ab97e4b9c95f9d049c3ead686e13da12b"
 
 [[knowledge]]
 kind = "finding"

@@ -31,7 +31,7 @@ A type exists because the work ends differently, never because of its size.
 | `Bug` | a behavior that fails | the fixed behavior is on `main` |
 | `Spike` | a question to answer | the decision and the yes or no are written, the decision kept as a standing knowledge line |
 | `Upkeep` | work that keeps the behavior and changes the inside | the behavior is proven unchanged on `main` |
-| `Risk` | an event that may happen | with no Task, its decision and its answer, resolved, mitigated, accepted or occurred, are written (S-0319); the decision of an accepted Risk alone is a standing knowledge line; with Tasks it is started by its id and lands with the answer mitigated alone, one of its Tasks at least completed (S-0320) |
+| `Risk` | an event that may happen | with no Task, its decision and its answer, resolved, mitigated, accepted or occurred, are written (S-0319), occurred once a Bug or a Story is filed during it (S-0321); the decision of an accepted Risk alone is a standing knowledge line; with Tasks it is started by its id and lands with the answer mitigated alone, one of its Tasks at least completed (S-0320) |
 
 A `Feature` groups work items toward one bigger outcome. It is not worked on
 directly, so it holds no Task.
@@ -884,9 +884,9 @@ and `--depends-on none` alone takes them all away.
 ## Filed during
 
 A work item names the work item it was found during, the reading of S-0067:
-`fgraph add --filed-during ID` of a Story, an Upkeep, a Bug or a Spike, one id
-of any kind of work item, in any state but Removed. A Task and a Feature take
-none.
+`fgraph add --filed-during ID` of a Story, an Upkeep, a Bug, a Spike or a Risk, one id
+of any kind of work item, a Risk included (S-0321), in any state but Removed. A Task and a
+Feature take none.
 
 - It is given at the add alone: when a work item was found does not change, so
   `fgraph amend` does not take `--filed-during`, and an amend keeps it.
@@ -3570,8 +3570,9 @@ and its merge tool.
 - `fgraph start`, `fgraph complete`, `fgraph amend` and `fgraph remove` take
   a Feature too, so their refusal of a wrong id names it (B-0018): start and
   complete, which take a Task as well, `'X-1' is no Story, Upkeep, Bug,
-  Spike, Risk, Task or Feature id`; amend and remove `'X-1' is no Story, Upkeep,
-  Bug, Spike or Feature id`. A text written `F-` and a number below 1 goes to
+  Spike, Risk, Task or Feature id`; amend `'X-1' is no Story, Upkeep,
+  Bug, Spike, Risk or Feature id`, remove `'X-1' is no Story, Upkeep, Bug, Spike, Risk, Task or
+  Feature id`. A text written `F-` and a number below 1 goes to
   the Feature and is refused as a Feature id by each of the four, `a Feature
   id counts from 1: 0 is below 1`.
 - A Feature has a state of its own, kept in its file as that of a work item
@@ -5343,12 +5344,12 @@ Refused, each exit 2:
 | `add story --hypothesis` | `fgraph: error: unrecognized arguments: --hypothesis ...` |
 | `add bug --input --steps --technical` | `fgraph: error: unrecognized arguments: --input ... --steps ... --technical ...` |
 | `add story --token AB#3128` | `fgraph: error: unrecognized arguments: --token AB#3128` |
-| `add story --filed-during T-0001` | `fgraph: error: 'T-0001' is no Story, Upkeep, Bug or Spike id` |
+| `add story --filed-during T-0001` | `fgraph: error: 'T-0001' is no Story, Upkeep, Bug, Spike or Risk id` |
 | `add story --amends F-0001`, `--amends F-0001/AC3` | `fgraph: error: 'F-0001/AC3' is no Story, Upkeep, Bug or Spike id` |
 | `add story --amends S-0003`, in Backlog | `fgraph: error: a work item cannot amend S-0003: it is not completed` |
 | `add story --depends-on Q-0001`, removed | `fgraph: error: a work item cannot depend on Q-0001: it is removed` |
-| `remove T-0006` | `fgraph: error: 'T-0006' is no Story, Upkeep, Bug, Spike or Feature id` |
-| `remove T-0006 --superseded-by T-0008` | `fgraph: error: 'T-0008' is no Story, Upkeep, Bug or Spike id` |
+| `remove T-0006` | `fgraph: error: a remove takes --reason or --superseded-by, or both` |
+| `remove T-0006 --superseded-by T-0008` | `fgraph: error: T-0006 is a Task: it is removed with --reason alone` |
 | `remove S-0001`, started | `fgraph: error: S-0001 is started already` |
 | `block S-0004` | `fgraph: error: 'S-0004' is no Task or Feature id` |
 | `start U-0001`, no Task | `fgraph: error: U-0001 has no Task to start with` |
@@ -5379,7 +5380,7 @@ the validator; a time with no offset is refused in the one line alone.
 | a Feature with `hypothesis`, `outcome`, `depends_on` | refused | `started.hypothesis Extra inputs are not permitted` (the same for each) |
 | a Bug with `input`, `steps`, `technical` | refused | `backlog.input Extra inputs are not permitted` (the same for each) |
 | a `token` | refused | `backlog.token Extra inputs are not permitted` |
-| `filed_during = "T-0001"` | refused | `filed during names T-0001, which is not a bug or spike or story or upkeep` |
+| `filed_during = "T-0001"` | refused | `filed during names T-0001, which is not a bug or risk or spike or story or upkeep` |
 | `amends = "F-0001/AC1"` | refused | `amends names F-0001/AC1, which is not in the record` |
 | `amends` a work item in Backlog | read as of the probe; refused since B-0028 | `amends S-0001`, `amended by S-0002`: the write refused it and the read did not; since B-0028 exit 2: `fgraph: error: <file>: amends names S-0001, which is not completed` |
 | a knowledge line with `type`, `supersedes` | refused | `backlog.knowledge.0.type Extra inputs are not permitted` |

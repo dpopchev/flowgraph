@@ -5,7 +5,7 @@ reads that data from the store, checks the ids a command names before a write, g
 each work item a view lists, and refuses the start of a work item that still waits.
 """
 
-from collections.abc import Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import replace
 
 from flowgraph.across.knowledge_supersede import superseded_rows
@@ -31,6 +31,7 @@ from flowgraph.work_item import (
     WorkItemDetail,
     WorkItemId,
     WorkItemNotFoundError,
+    WorkItemRow,
     work_item_id_text,
 )
 
@@ -44,7 +45,9 @@ def _bucket_of(state: str) -> str:
     return next(name for name, states in BUCKETS if state in states)
 
 
-def record_standing(store: Store) -> dict[str, Standing]:
+def record_standing(
+    store: Store, rows: Callable[[Store], Mapping[WorkItemId, WorkItemRow]] = rows_by_id
+) -> dict[str, Standing]:
     """Every work item of the record under its id as written, as the views of a relation read it."""
     return {
         row.id: Standing(
@@ -55,7 +58,7 @@ def record_standing(store: Store) -> dict[str, Standing]:
             row.superseded_by,
             row.amends,
         )
-        for row in rows_by_id(store).values()
+        for row in rows(store).values()
     }
 
 
@@ -96,9 +99,9 @@ def filed_during_asked(text: str | None, store: Store) -> WorkItemId | None:
     """
     if text is None:
         return None
-    asked = parse_work_item_id_of_any_kind(text)
+    asked = parse_work_item_id_of_any_kind(text, HELD_KINDS)
     named = work_item_id_text(asked)
-    record = record_standing(store)
+    record = record_standing(store, held_rows_by_id)
     if named not in record:
         raise WorkItemNotFoundError(asked)
     if record[named].bucket == APART:

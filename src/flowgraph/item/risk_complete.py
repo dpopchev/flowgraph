@@ -4,6 +4,7 @@ A Risk with no Task is completed from Backlog, so no work of its own stands in a
 answer mitigated is taken once an item it depends on is completed (F-0055#1).
 """
 
+from flowgraph.bug import BUG
 from flowgraph.criterion import (
     NO_COMMIT,
     CommitError,
@@ -14,9 +15,11 @@ from flowgraph.criterion import (
     RiskAnswer,
 )
 from flowgraph.knowledge import STANDING, UNMARKED, Mark
+from flowgraph.status.rows import held_rows_by_id
 from flowgraph.store.store import Store
+from flowgraph.story import STORY
 from flowgraph.task import CompletedTask, RemovedTask
-from flowgraph.work_item import WorkItemState, state_name, work_item_id_text
+from flowgraph.work_item import RemovedWorkItem, WorkItemState, state_name, work_item_id_text
 
 
 def risk_evidence(named: str, sha: str | None) -> Evidence:
@@ -79,6 +82,38 @@ def check_mitigated(held: WorkItemState, decision: Decision | None, store: Store
     raise DecisionError(
         f"{named} is completed as mitigated once an item it depends on is completed: {why}"
     )
+
+
+def check_occurred(held: WorkItemState, decision: Decision | None, store: Store) -> None:
+    """Raise DecisionError unless a Bug or a Story filed during the Risk is in the record, when
+    the decision answers occurred; the other answers and every other item are left alone.
+
+    A removed Bug or Story counts for nothing, as a removed item does for mitigated; one of any
+    other state counts, and a Spike, an Upkeep or a Risk filed during it does not.
+    """
+    if decision is None or not isinstance(held.criterion, Hazard):
+        return
+    if decision.answer != RiskAnswer.OCCURRED or isinstance(held, RemovedWorkItem):
+        return
+    named = work_item_id_text(held.id)
+    live = [
+        row.id
+        for each, row in held_rows_by_id(store).items()
+        if row.filed_during == named and each.kind in (STORY, BUG) and row.state != "removed"
+    ]
+    if live:
+        return
+    raise DecisionError(
+        f"{named} is completed as occurred once a Bug or a Story is filed during it: "
+        f"none is, file it with --filed-during {named}"
+    )
+
+
+def check_answer(held: WorkItemState, decision: Decision | None, store: Store) -> None:
+    """Raise DecisionError unless what the answer of a Risk asks of the record holds: an item it
+    depends on completed for mitigated, a Bug or a Story filed during it for occurred."""
+    check_mitigated(held, decision, store)
+    check_occurred(held, decision, store)
 
 
 def check_lands_mitigated(held: WorkItemState, decision: Decision | None) -> None:

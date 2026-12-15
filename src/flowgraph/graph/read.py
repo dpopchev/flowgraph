@@ -19,6 +19,7 @@ from flowgraph.feature.file import feature_file
 from flowgraph.graph.view import Edge, nodes_and_edges
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.parent import parse_feature_id
+from flowgraph.risk import RISK
 from flowgraph.status.buckets import COMPLETED_BUCKET
 from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term import term_file
@@ -30,12 +31,13 @@ Elsewhere = Callable[[], frozenset[str]]
 FEATURE = "feature"
 TERM = "term"
 WORK_ITEMS = frozenset({"story", "upkeep", "bug", "spike"})
+HELD = WORK_ITEMS | {"risk"}
 
 # What the end of each kind of edge must be, and what the refusal calls the relation.
 ENDS: dict[str, frozenset[str]] = {
     "under": frozenset({FEATURE}),
     "depends on": WORK_ITEMS,
-    "filed during": WORK_ITEMS,
+    "filed during": HELD,
     "superseded by": WORK_ITEMS,
     "amends": WORK_ITEMS,
     "is a": frozenset({TERM}),
@@ -107,7 +109,7 @@ def _names(
             return f"amends names {end}, which is not completed"
         return None
     if end not in kinds:
-        if ends is WORK_ITEMS and end in elsewhere():
+        if ends in (WORK_ITEMS, HELD) and end in elsewhere():
             return None
         return f"{NAMED.get(kind, kind)} names {end}, which is not in the record"
     return f"{NAMED.get(kind, kind)} names {end}, which is not a {' or '.join(sorted(ends))}"
@@ -127,6 +129,9 @@ def check_relations(record: Path, store: Store, elsewhere: Elsewhere) -> None:
     nodes, edges = nodes_and_edges(store)
     kinds = {str(node["id"]): str(node["kind"]) for node in nodes}
     buckets = {str(node["id"]): node["bucket"] for node in nodes}
+    for risk in store.find_work_item_rows(RISK):
+        kinds[risk.id] = "risk"
+        buckets[risk.id] = None
     every = collected(store, risks=True)
     entries = [entry for entry in every if entry.item in kinds]
     lines = [("about", entry.item, term) for entry in entries for term in entry.about]

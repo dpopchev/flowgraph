@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Outcome, fgraph, files_of, runs
+from tests.functional.command import fgraph, files_of, runs
 
 pytestmark = pytest.mark.functional
 
@@ -253,23 +253,6 @@ def test_a_complete_with_no_answer_no_decision_or_another_word_is_refused_and_th
     before = files_of(tmp_path / ".fgraph")
     assert (refused(argv, tmp_path), files_of(tmp_path / ".fgraph") == before) == (
         (2, "", f"fgraph: error: {said}"),
-        True,
-    )
-
-
-def test_occurred_is_not_taken_yet_it_warns_writes_nothing_and_exits_with_two(
-    tmp_path: Path,
-) -> None:
-    runs(tmp_path, TERM, RISK)
-    before = files_of(tmp_path / ".fgraph")
-    outcome = fgraph(close("occurred"), tmp_path)
-    assert (outcome, files_of(tmp_path / ".fgraph") == before) == (
-        Outcome(
-            2,
-            "",
-            "[WARN] not implemented yet: fgraph complete of a Risk with the answer occurred: "
-            "nothing is done with R-0001\n",
-        ),
         True,
     )
 

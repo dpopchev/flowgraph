@@ -70,12 +70,13 @@ reason = "Filed without --guard though it changes a test file alone: the red pro
 
 [[tasks]]
 id = "T-1842"
-state = "backlog"
+state = "started"
 title = "Reword the release of commits alone in docs/domain-model.md"
 description = "Changes docs/domain-model.md alone, at the passage T-1840 changed near its line 4869: the clause on --patch and --version put inside the list of refusals makes the unverified refusal read as part of what --patch tags. The words of the check are each written on one line of the file.\nThe last Task of the work item: its commit runs the gate make check.\nOut of bounds: every other file."
 check = "git grep -q -F 'A release of commits alone is tagged by' -- docs/domain-model.md && git grep -q -F 'on a commit on main since the tag' -- docs/domain-model.md"
 expected_output = "docs/domain-model.md lists the refusals of fgraph release unbroken, as before T-1840 (\"when nothing is completed since the last tag, or nothing at all without one, and while a work item completed since the last tag holds no answer of fgraph verify\"), and says in a sentence of its own after that list that a release of commits alone is tagged by --patch and --version on a commit on main since the tag, the plain call, --yes and --minor keeping the refusal."
 created = 2026-12-15 10:22:57+00:00
+started = 2026-12-15 10:26:59+00:00
 
 [[tasks]]
 id = "T-1843"

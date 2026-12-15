@@ -26,6 +26,15 @@ check = "uv run pytest -q tests/mcp/planning/test_amend_risk.py tests/functional
 expected_output = "src/flowgraph/mcp/planning.py takes trigger, impact and response in amend, as tests/mcp/planning/test_amend_risk.py, a new file, and tests/functional/test_mcp_risk.py pin, and the tools array stays within its ceiling."
 created = 2026-12-15 22:18:24+00:00
 
+[[tasks]]
+id = "T-1918"
+state = "backlog"
+title = "Document the parts of a Risk in the tool amend"
+description = "Changes docs/reference.md (the section on fgraph mcp, beside the other lines on the tool amend) and docs/domain-model.md (the paragraph that S-0323 adds). The last Task: its commit runs the gate make check. Files of the first Task, changed here only where the gate fails in one: src/flowgraph/mcp/planning.py, src/flowgraph/mcp/reads.py, tests/mcp/planning/test_amend_risk.py, tests/functional/test_mcp_risk.py.\nRead only: docs/agents.md.\nOut of bounds: the sections on the tracker, which S-0324 changes."
+check = "grep -qF 'The tool amend takes trigger, impact and response' docs/reference.md && grep -qF 'B-0204' docs/domain-model.md"
+expected_output = "docs/reference.md says the tool amend takes trigger, impact and response, and docs/domain-model.md says so beside add_risk."
+created = 2026-12-15 22:18:28+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The Tasks of B-0204 are the draft of sonnet-b0204 of 2026-12-16 on main at 75bd79d95 (full suite 10473 passed), agreed by the coordinator with two changes. Its steps on main print the refusal of the server for trigger, impact and response, on a Risk and on a Story alike; they are the only options fgraph amend takes of a Risk that the tool lacks. The three cost 118 characters of the tools array, which has 24 free, and two descriptions that the text of their own tool says already, backlog of status and not_named of brief, free 124. Changed: the descriptions of given, when and then of amend stay, since they are not needed for the room and S-0325 may need them; the Bug is pinned by a call through the server too, beside the argv. Noted by the coordinator on 2026-12-16."

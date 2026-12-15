@@ -52,3 +52,14 @@ about = [
     "work-item",
     "risk",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "How the answer accepted is kept to the developer is not decided: the request says it is never an agent's, and fgraph cannot tell who runs a command. One way is that the tools of fgraph mcp refuse it, as the tool land takes no approval (B-0150#3), which leaves the command line open to an agent. Settled at the draft of the Story of the tools. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 12:56:24+00:00
+mark = "open"
+side = "project"
+about = [
+    "answer",
+    "risk",
+]

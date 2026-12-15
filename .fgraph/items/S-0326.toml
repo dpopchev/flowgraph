@@ -1,0 +1,24 @@
+id = "S-0326"
+state = "backlog"
+title = "Extend the items fgraph amend, note and remove change from the four kinds of work item to the Risk"
+description = "Added to F-0055 on 2026-12-15 after the draft of S-0317 found that no Story of it names these commands, so a Risk filed by mistake could be neither corrected nor removed. S-0319 needs the depends_on of a Risk, so this is worked before it. The warning of a Risk about no term, which fgraph add prints for the other kinds, is printed from here on, since the amend it advises works then."
+parent = "F-0055"
+realizes = 10
+about = [
+    "risk",
+]
+complexity = "medium"
+created = 2026-12-15 13:37:22+00:00
+depends_on = [
+    "S-0317",
+]
+
+[criterion]
+given = "a record with an open Risk and a Story in Backlog"
+when = "fgraph amend, fgraph note and fgraph remove are run on the Risk, then fgraph show of it"
+invariants = [
+    "amend rewrites its title, its trigger, its impact, its response, its description, its complexity and its terms, and a blank trigger or impact is refused with exit 2",
+    "amend --depends-on and fgraph add risk --depends-on name the Story it waits for, and fgraph show prints it",
+    "note adds a finding or a decision to it, and fgraph show prints the line",
+    "remove with a reason lists it as removed, and it is no open Risk any more",
+]

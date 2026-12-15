@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0299"
 
+[verified]
+answer = "yes"
+text = "Run on main at 4c93990e8 by runner haiku-b0185 on 2026-12-15, in a throwaway repository, the steps as written, the block made in the worktree. Before the block: fgraph sync exit 2, \"fgraph: error: fgraph sync merges main into a work tree with nothing uncommitted: WORKTREE holds README.md -- commit the Task's work, then sync\". fgraph block T-0001 --reason x --waiting-on coordinator: exit 0, \"blocked T-0001 of S-0001\", the Task reads blocked. After the block: fgraph sync exit 2 with the same line. Neither line holds \"block the Task\". The log of the branch gained the record commit of the block alone, no merge; git diff of README.md still shows the edit. A first try of the second sync was inconclusive, the block having been run from the checkout of main and refused there; it was run again once from the worktree."
+on = 2026-12-15 05:11:47+00:00
+
 [criterion]
 observed = "fgraph sync in the worktree of a started work item whose started Task holds an edit of a tracked file not committed exits 2 and prints \"fgraph: error: fgraph sync merges main into a work tree with nothing uncommitted: WORKTREE holds FILE -- commit the Task's work, or block the Task first (fgraph block T-nnnn --reason TEXT --waiting-on TEXT), then sync\". After fgraph block of that Task, fgraph sync exits 2 and prints the same line: the block it tells to make does not let the sync run."
 expected = "fgraph sync exits 2 and prints \"fgraph: error: fgraph sync merges main into a work tree with nothing uncommitted: WORKTREE holds FILE -- commit the Task's work, then sync\", before the block and after it alike. The line names no block, nothing is merged, and the edit is unchanged."

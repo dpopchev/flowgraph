@@ -31,13 +31,15 @@ commit = "bc0b4bbc61acaa24cfa13295264b25d4f8f6e8e9"
 
 [[tasks]]
 id = "T-1871"
-state = "started"
+state = "completed"
 title = "Install each version of fgraph once from the install target of mk/wheel.mk"
 description = "Changes mk/wheel.mk (the install target and its two variables, whose defaults are the flowgraph folder of the data folder of the user and their local bin folder) and README.md (the paragraph on make install: the folder of the version, the link, a version left as it is, the latest five kept). The check sets every folder of the install to a temporary one, the two of uv included, so that its failing run on the code before never touches the fgraph of the machine; keep them.\nRead only: scripts/utils/install_fgraph.py and .fgraph/config.toml.\nOut of bounds: every file under src, under tests and under docs."
 check = "bash -c 'h=$(mktemp -d) && export UV_TOOL_DIR=$h/u UV_TOOL_BIN_DIR=$h/ub FGRAPH_ROOT=$h/r FGRAPH_BIN=$h/b && make install >/dev/null 2>&1 && a=$(readlink -f $h/b/fgraph) && case $a in $h/r/*) ;; *) exit 1;; esac && make install 2>&1 | tail -1 | grep -q \"nothing installed\" && [ \"$(readlink -f $h/b/fgraph)\" = \"$a\" ] && \"$a\" --version >/dev/null'"
 expected_output = "mk/wheel.mk: make install puts the version in a folder of its own under FGRAPH_ROOT and links fgraph in FGRAPH_BIN to the latest; a version already there leaves the folder and the link alone, and the last line then says nothing installed."
 created = 2026-12-15 13:51:36+00:00
 started = 2026-12-15 13:53:30+00:00
+completed = 2026-12-15 13:54:40+00:00
+commit = "f3c6050807aae160a101295176d0b011bdff8be5"
 
 [[tasks]]
 id = "T-1872"

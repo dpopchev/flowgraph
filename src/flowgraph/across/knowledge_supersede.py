@@ -27,7 +27,7 @@ def supersedes_asked(texts: Sequence[str] | None, store: Store) -> tuple[str, ..
     """
     if texts is None:
         return ()
-    held = {entry.ref for entry in collected(store) if entry.ref}
+    held = {entry.ref for entry in collected(store, risks=True) if entry.ref}
     refs: list[str] = []
     for text in texts:
         item, mark, place = text.rpartition("#")
@@ -48,7 +48,7 @@ def superseded_rows(item: str, rows: Sequence[KnowledgeRow], store: Store) -> li
     """
     if not rows:
         return list(rows)
-    named = superseded_by(collected(store))
+    named = superseded_by(collected(store, risks=True))
     return [
         replace(row, superseded_by=named.get(line_ref(item, place), []))
         for place, row in enumerate(rows, start=1)

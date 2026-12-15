@@ -9,7 +9,6 @@ from flowgraph.criterion import (
     criterion_compared,
     criterion_invariants,
     criterion_parts,
-    make_decision,
     make_hazard,
     run_line,
     settled,
@@ -50,6 +49,6 @@ def test_a_hazard_states_no_invariant_and_compares_nothing_and_has_no_run_line()
     assert (criterion_invariants(BARE), criterion_compared(BARE), run_line(BARE)) == ([], {}, "")
 
 
-def test_a_hazard_takes_no_decision_yet() -> None:
-    with pytest.raises(DecisionError, match=r"^R-0001 takes no decision"):
-        settled(BARE, make_decision("kept", "accepted"), "R-0001")
+def test_a_hazard_settled_with_no_decision_is_refused_naming_what_it_states() -> None:
+    with pytest.raises(DecisionError, match=r"^R-0001 is completed with its decision: it states a"):
+        settled(BARE, None, "R-0001")

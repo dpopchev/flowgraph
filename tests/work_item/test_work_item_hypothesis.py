@@ -97,7 +97,7 @@ def test_a_blank_decision_is_refused() -> None:
 def test_a_work_item_with_another_criterion_takes_no_decision() -> None:
     with pytest.raises(
         DecisionError,
-        match=r"^CH-0001 takes no decision: only a Spike is completed with one$",
+        match=r"^CH-0001 takes no decision: only a Spike or a Risk is completed with one$",
     ):
         completed_work_item(PLAIN_READY, ON, COMMIT, Decision("yes", "yes"))
 

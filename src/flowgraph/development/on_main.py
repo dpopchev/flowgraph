@@ -8,6 +8,7 @@ from flowgraph.development.commit import OpenGit
 from flowgraph.development.scope import NotOnMainError
 from flowgraph.item.commands import ItemIdError, parse_item_id
 from flowgraph.parent import FeatureIdError, feature_id_text, parse_feature_id
+from flowgraph.store.store import HELD_KINDS
 from flowgraph.task import TaskId
 from flowgraph.work_item import WorkItemId, work_item_id_text
 
@@ -22,7 +23,7 @@ def _started_on_main(item: str) -> str | None:
     except FeatureIdError:
         pass
     try:
-        item_id = parse_item_id(item)
+        item_id = parse_item_id(item, HELD_KINDS)
     except ItemIdError:
         return None
     match item_id:

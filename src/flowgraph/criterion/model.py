@@ -8,7 +8,7 @@ from flowgraph.criterion.blank import said
 from flowgraph.criterion.cases import Cases
 from flowgraph.criterion.comparison import Chosen, Comparison
 from flowgraph.criterion.failing import Failing
-from flowgraph.criterion.hazard import Hazard
+from flowgraph.criterion.hazard import AnsweredHazard, Hazard
 from flowgraph.criterion.invariants import Invariants
 
 
@@ -103,6 +103,7 @@ Criterion = (
     | Comparison
     | Chosen
     | Hazard
+    | AnsweredHazard
 )
 
 # The criterion of a work item not completed: the one its kind takes, never yet answered.
@@ -123,6 +124,7 @@ STATES: Mapping[type[Criterion], str] = {
     Comparison: "options compared on measures",
     Chosen: "options compared on measures and its decision",
     Hazard: "a trigger and an impact",
+    AnsweredHazard: "a trigger and an impact and its decision",
 }
 
 

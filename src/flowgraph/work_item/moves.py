@@ -5,10 +5,20 @@ from dataclasses import replace
 from datetime import datetime
 from typing import assert_never
 
-from flowgraph.criterion import Answer, Chosen, Criterion, Decision, Evidence, settled
+from flowgraph.criterion import (
+    Answer,
+    AnsweredHazard,
+    Chosen,
+    Criterion,
+    Decision,
+    Evidence,
+    Hazard,
+    settled,
+)
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.task import (
     Move,
+    NotStartedError,
     StartedAlreadyError,
     all_completed,
     completed_already,
@@ -26,6 +36,7 @@ from flowgraph.work_item.model import (
     WorkItem,
     WorkItemState,
 )
+from flowgraph.work_item.started import NEVER_STARTED
 from flowgraph.work_item.state import state_name, work_item_refusal
 from flowgraph.work_item.verification import (
     TAKES,
@@ -110,7 +121,8 @@ def completed_work_item(
     naming the Tasks neither completed nor removed, DecisionError when a hypothesis has no
     decision or no answer or another criterion is given a decision, BlockedError when it is
     blocked and CompletedAlreadyError when it is completed. The line, when given, is appended to
-    its knowledge.
+    its knowledge. A Risk in Backlog that holds no Task is completed too, as never started:
+    it holds no started time, and NotStartedError names the Tasks of one that holds some.
     """
     match item:
         case StartedWorkItem():
@@ -135,6 +147,31 @@ def completed_work_item(
                 progress=item.progress,
                 external_name=item.external_name,
             )
+        case WorkItem(criterion=Hazard(), tasks=()):
+            return CompletedWorkItem(
+                item.id,
+                item.title,
+                settle(item.criterion, decision, work_item_id_text(item.id)),
+                item.description,
+                item.created,
+                NEVER_STARTED,
+                on.replace(microsecond=0),
+                commit,
+                (),
+                item.parent,
+                item.complexity,
+                item.knowledge if line is None else (*item.knowledge, line),
+                item.relations,
+                about=item.about,
+                realizes=item.realizes,
+                progress=item.progress,
+                external_name=item.external_name,
+            )
+        case WorkItem(criterion=Hazard()):
+            named = work_item_id_text(item.id)
+            raise NotStartedError(
+                f"{named} holds Tasks: only a Risk with no Task is completed from Backlog"
+            )
         case WorkItem() | BlockedWorkItem() | CompletedWorkItem() | RemovedWorkItem():
             raise work_item_refusal(Move.COMPLETE, item)
         case _ as unreachable:
@@ -147,14 +184,16 @@ def verified_work_item(
     """The completed work item with the answer of its closing, yes by default, the text the run
     printed and the time; it stays completed whatever the answer.
 
-    Raises NotVerifiableError when it is not completed or is a Spike, VerifiedAlreadyError when
-    it holds an answer already (a second answer is refused, never added or replaced) and
-    EmptyPartError when the text is blank.
+    Raises NotVerifiableError when it is not completed or is a Spike or a Risk,
+    VerifiedAlreadyError when it holds an answer already (a second answer is refused, never added
+    or replaced) and EmptyPartError when the text is blank.
     """
     named = work_item_id_text(item.id)
     match item:
         case CompletedWorkItem(criterion=Answer() | Chosen()):
             raise NotVerifiableError(f"{named} is a Spike: {TAKES}")
+        case CompletedWorkItem(criterion=AnsweredHazard()):
+            raise NotVerifiableError(f"{named} is a Risk: {TAKES}")
         case CompletedWorkItem(verified=NoVerification()):
             return replace(item, verified=make_verification(answer, text, on))
         case CompletedWorkItem():

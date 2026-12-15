@@ -24,7 +24,7 @@ from flowgraph.criterion import (
     InvariantsError,
 )
 from flowgraph.held import NoOffsetError, task_row, write_checked
-from flowgraph.held.criterion_file import AnswerFile, ChosenFile
+from flowgraph.held.criterion_file import AnsweredHazardFile, AnswerFile, ChosenFile
 from flowgraph.held.file_refusal import file_refusal
 from flowgraph.parent import FeatureIdError, RealizesError
 from flowgraph.record import ITEMS
@@ -49,12 +49,13 @@ from flowgraph.work_item.held_file import (
     StartedItemFile,
     agent_held,
     block_held,
+    closing_answer_held,
     commit_held,
     completed_held,
     reason_held,
+    risk_answer_held,
     started_held,
     superseded_held,
-    verified_held,
 )
 from flowgraph.work_item.id import (
     Kind,
@@ -103,11 +104,12 @@ def read_named(path: Path, kind: Kind, parse: Parse = tomllib.loads) -> HeldItem
     if (
         isinstance(held, CompletedItemFile)
         and held.verified is not None
-        and isinstance(held.criterion, AnswerFile | ChosenFile)
+        and isinstance(held.criterion, AnswerFile | ChosenFile | AnsweredHazardFile)
     ):
+        form = "a Risk" if isinstance(held.criterion, AnsweredHazardFile) else "a Spike"
         raise WorkItemFileError(
             f"{path} holds no {kind.noun}: "
-            "a Spike holds no answer of a closing: fgraph verify takes none"
+            f"{form} holds no answer of a closing: fgraph verify takes none"
         )
     return held
 
@@ -145,12 +147,6 @@ def _removed_held(held: HeldItemFile) -> datetime | None:
             assert_never(unreachable)
 
 
-def _answer_held(held: HeldItemFile) -> str:
-    """The answer of the closing a validated file holds as a text; empty for none."""
-    answer = verified_held(held)
-    return "" if answer is None else answer.answer
-
-
 def read_work_item_rows(
     record: Path, kind: Kind, parse: Parse = tomllib.loads
 ) -> list[WorkItemRow]:
@@ -181,7 +177,8 @@ def read_work_item_rows(
             filed_during=held.filed_during,
             superseded_by=superseded_held(held),
             amends=held.amends,
-            verified=_answer_held(held),
+            verified=closing_answer_held(held),
+            answer=risk_answer_held(held),
             about=held.about,
             external_name=held_external_name_or_none(held.external_name),
         )

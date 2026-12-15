@@ -133,6 +133,19 @@ class HazardFile(BaseModel):
     response: str | None = None
 
 
+class AnsweredHazardFile(BaseModel):
+    """The criterion table of the file of a completed Risk: its trigger, its impact, its response
+    where it has one, its decision and its answer, one of the four words a Risk is closed with."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    trigger: str
+    impact: str
+    response: str | None = None
+    decision: str
+    answer: Literal["resolved", "mitigated", "accepted", "occurred"]
+
+
 # The criterion table of a work item file, in the form its kind takes.
 AnyCriterionFile = (
     CriterionFile
@@ -146,4 +159,5 @@ AnyCriterionFile = (
     | ComparisonFile
     | ChosenFile
     | HazardFile
+    | AnsweredHazardFile
 )

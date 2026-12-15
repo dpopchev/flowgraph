@@ -81,6 +81,7 @@ from flowgraph.work_item.progress import (
 )
 from flowgraph.work_item.projection import work_item_detail, work_item_row
 from flowgraph.work_item.removal import removed_work_item
+from flowgraph.work_item.started import NEVER_STARTED, NeverStarted, Started
 from flowgraph.work_item.state import BLOCKED, IN_PROGRESS, STARTED, commit_sha, state_name
 from flowgraph.work_item.task_commands import (
     LoadHolder,
@@ -119,6 +120,7 @@ __all__ = [
     "BLOCKED",
     "COMPLEXITIES",
     "IN_PROGRESS",
+    "NEVER_STARTED",
     "STARTED",
     "Amendment",
     "BlockedWorkItem",
@@ -137,6 +139,7 @@ __all__ = [
     "KindError",
     "LoadHolder",
     "LoadWorkItem",
+    "NeverStarted",
     "NoPartError",
     "NoSuchPartError",
     "NotVerifiableError",
@@ -146,6 +149,7 @@ __all__ = [
     "RemovedAlreadyError",
     "RemovedWorkItem",
     "SaveWorkItem",
+    "Started",
     "StartedWorkItem",
     "Verification",
     "VerifiedAlreadyError",

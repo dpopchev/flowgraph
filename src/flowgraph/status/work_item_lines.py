@@ -32,7 +32,8 @@ def work_item_lines(row: StoryRow | UpkeepRow) -> str:
     listed with its Tasks completed of all but the removed, between its id and its title, then
     the agent it is handed to in brackets, if any, and under it each Task of it being worked on a
     line of its own, in the order written. A completed one holds a commit or not: one it holds
-    stands before the title, so a line cut to a width keeps it; a reason is on a line below it.
+    stands before the title, as the answer of a completed Risk, which holds none, so a line cut
+    to a width keeps it; a reason is on a line below it.
     One in Backlog is listed with the count of its Tasks in brackets, `[]` for none, between its id
     and its title: the developer's frame of 2026-11-23; the ids it depends on are on a line below
     it, opening with `--`. A row that holds the times of its flow
@@ -55,6 +56,8 @@ def work_item_lines(row: StoryRow | UpkeepRow) -> str:
         return f"{added_below(added_below(f'{mark}{line}', older), timed)}\n{worked}"
     if row.commit:
         return f"{added_below(f'  {row.id}  {row.commit}  {row.title}', timed)}\n"
+    if row.answer:
+        return f"{added_below(f'  {row.id}  {row.answer}  {row.title}', timed)}\n"
     why = ", ".join(
         part
         for part in (f"superseded by {row.superseded_by}" if row.superseded_by else "", row.reason)

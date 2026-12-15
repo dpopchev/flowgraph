@@ -6,6 +6,7 @@ from typing import Protocol, assert_never
 from flowgraph.criterion import (
     STATES,
     Answer,
+    AnsweredHazard,
     Cases,
     Chosen,
     Comparison,
@@ -194,6 +195,8 @@ def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> 
             return _spike_amended(was, amendment)
         case Answer() | Chosen():
             raise NoSuchPartError(f"{named} is answered: its hypothesis is not amended")
+        case AnsweredHazard():
+            raise NoSuchPartError(f"{named} is answered: its trigger and impact are not amended")
         case Hazard():
             response = kept(amendment.response, was.response)
             return make_hazard(

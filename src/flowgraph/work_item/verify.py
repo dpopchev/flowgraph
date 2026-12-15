@@ -11,6 +11,7 @@ from typing import assert_never
 
 from flowgraph.criterion import (
     Answer,
+    AnsweredHazard,
     Cases,
     Chosen,
     Commit,
@@ -75,7 +76,7 @@ def _expected_of(item: CompletedWorkItem) -> str:
             return item.criterion.expected
         case Hypothesis() | Answer() | Comparison() | Chosen():
             raise NotVerifiableError(f"{work_item_id_text(item.id)} is a Spike: {TAKES}")
-        case Hazard():
+        case Hazard() | AnsweredHazard():
             raise NotVerifiableError(f"{work_item_id_text(item.id)} is a Risk: {TAKES}")
         case _ as unreachable:
             assert_never(unreachable)

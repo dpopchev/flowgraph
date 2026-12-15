@@ -22,7 +22,14 @@ from flowgraph.criterion.evidence import (
     make_commit,
 )
 from flowgraph.criterion.failing import Failing, FailingTestError, make_failing
-from flowgraph.criterion.hazard import Hazard, make_hazard
+from flowgraph.criterion.hazard import (
+    ANSWERS_LISTED,
+    AnsweredHazard,
+    Hazard,
+    RiskAnswer,
+    make_answered_hazard,
+    make_hazard,
+)
 from flowgraph.criterion.invariants import (
     LEAST_INVARIANTS,
     Invariants,
@@ -62,6 +69,7 @@ from flowgraph.criterion.settle import settled
 from flowgraph.criterion.warn import not_implemented
 
 __all__ = [
+    "ANSWERS_LISTED",
     "LEAST_CASES",
     "LEAST_INVARIANTS",
     "LEAST_MEASURES",
@@ -70,6 +78,7 @@ __all__ = [
     "NO_REPLY",
     "STATES",
     "Answer",
+    "AnsweredHazard",
     "Case",
     "Cases",
     "CasesError",
@@ -98,6 +107,7 @@ __all__ = [
     "Replied",
     "Reply",
     "Reproduced",
+    "RiskAnswer",
     "Scenario",
     "answered_before",
     "criterion_compared",
@@ -105,6 +115,7 @@ __all__ = [
     "criterion_parts",
     "evidence_text",
     "evidence_written",
+    "make_answered_hazard",
     "make_cases",
     "make_commit",
     "make_comparison",

@@ -29,58 +29,88 @@ invariants = [
 
 [[tasks]]
 id = "T-1886"
-state = "backlog"
+state = "completed"
 title = "Write the criterion test of the close of a Risk by fgraph complete"
 description = "Changes tests/functional/test_complete_risk.py alone, run end to end through run. It covers resolved and accepted listed in status as text, as JSON and on the board, and by show; the decision listed by knowledge with its answer, standing for accepted and unmarked for resolved and mitigated; the item file with no started and no commit; mitigated taken with one of several items completed, and refused where the Risk depends on none, on one in Backlog or on a removed one alone; no decision, no answer, another word and --commit, each refused with the Risk as it was; occurred, which warns and exits 2; a Risk whose item file is written by hand with a Task, refused; verify of a completed Risk, refused; a later line that supersedes the standing decision; and a completed Risk under a started Feature in status. The reason of a mark says which half it waits for: \"fgraph complete takes a Risk\" or \"status and knowledge list it\". Run the file once with --runxfail before the commit and see each marked test fail.\nRead only: tests/functional/command.py, tests/functional/test_risks_block.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_complete_risk.py && grep -q xfail tests/functional/test_complete_risk.py"
 guard = true
 expected_output = "tests/functional/test_complete_risk.py, a new file, holds the four invariants of S-0319 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0319."
 created = 2026-12-15 17:40:45+00:00
+started = 2026-12-15 17:41:16+00:00
+completed = 2026-12-15 17:42:40+00:00
+commit = "a2c49701871bb523860adca40187c4158fc4f9a1"
 
 [[tasks]]
 id = "T-1887"
-state = "backlog"
+state = "completed"
 title = "Add the answered form of the criterion of a Risk"
 description = "A Hazard settled by a decision becomes the answered form, AnsweredHazard; a decision that is missing, or an answer that is none of the four, is refused naming them. The refusal of a decision on another kind says that only a Spike or a Risk is completed with one. Changes src/flowgraph/criterion/hazard.py, src/flowgraph/criterion/model.py, src/flowgraph/criterion/__init__.py, src/flowgraph/criterion/settle.py, src/flowgraph/criterion/parts.py, src/flowgraph/criterion/run.py, src/flowgraph/held/criterion_file.py, src/flowgraph/held/file.py, src/flowgraph/work_item/amend_criterion.py, src/flowgraph/work_item/verify.py, tests/criterion/test_risk_answer.py (new), tests/criterion/test_hazard.py, tests/work_item/test_work_item_hypothesis.py and tests/functional/test_complete_spike.py.\nRead only: src/flowgraph/criterion/comparison.py, src/flowgraph/work_item/amend.py.\nOut of bounds: src/flowgraph/mcp/ and src/flowgraph/store/store.py."
 check = "uv run pytest -q tests/criterion/test_risk_answer.py"
 expected_output = "src/flowgraph/criterion/hazard.py holds the closed set of the four answers and the form that keeps a decision and its answer beside the trigger, the impact and the response, as tests/criterion/test_risk_answer.py, a new file, pins."
 created = 2026-12-15 17:40:46+00:00
+started = 2026-12-15 17:42:45+00:00
+completed = 2026-12-15 17:46:31+00:00
+commit = "376956fde19e3ec5119f2df85e3b4bdcfda3c474"
 
 [[tasks]]
 id = "T-1888"
-state = "backlog"
+state = "completed"
 title = "Add the completion of a Risk with no Task to the moves of a work item"
 description = "A completed work item holds its start or the value that it never started. Its file holds a start and at least one Task together or neither, and neither for a Risk alone. A Risk that holds a Task is refused, and so is verify of a completed Risk, as that of a Spike. Changes src/flowgraph/work_item/started.py (new), src/flowgraph/work_item/completed_file.py (new, moved out of the file of the held item for the 250 lines), src/flowgraph/work_item/held_settle.py (new, moved out of the primitives for the same), src/flowgraph/work_item/model.py, src/flowgraph/work_item/__init__.py, src/flowgraph/work_item/moves.py, src/flowgraph/work_item/primitives.py, src/flowgraph/work_item/projection.py, src/flowgraph/work_item/held_file.py, src/flowgraph/work_item/file.py and tests/work_item/test_complete_risk.py (new).\nRead only: src/flowgraph/work_item/state.py, src/flowgraph/work_item/flow.py, tests/work_item/test_work_item_file.py.\nOut of bounds: src/flowgraph/mcp/ and src/flowgraph/store/store.py."
 check = "uv run pytest -q tests/work_item/test_complete_risk.py"
 expected_output = "src/flowgraph/work_item/moves.py completes a Risk in Backlog that holds no Task, as never started and with no commit, and its file holds no started key, as tests/work_item/test_complete_risk.py, a new file, pins."
 created = 2026-12-15 17:40:47+00:00
+started = 2026-12-15 17:46:36+00:00
+completed = 2026-12-15 17:55:09+00:00
+commit = "babca012773c872e86b11c891a47bda0d0b0d0f4"
 
 [[tasks]]
 id = "T-1889"
-state = "backlog"
+state = "completed"
 title = "Take a Risk with its answer in fgraph complete"
 description = "The decision is kept as a line with its answer, standing for accepted alone, a plain decision for the other answers of a Risk; that of a Spike stays standing. mitigated is taken once one item the Risk depends on is completed, and refused naming each with its state, or that it depends on none. --commit is refused. occurred prints that it is not implemented yet, writes nothing and exits 2. Changes src/flowgraph/item/risk_complete.py (new), src/flowgraph/item/moves.py, src/flowgraph/item/id.py, src/flowgraph/parser/unread.py, src/flowgraph/development/on_main.py, src/flowgraph/command/verify.py, tests/functional/test_complete_risk.py, tests/functional/test_add_risk.py, tests/functional/test_risk_unread.py, tests/functional/test_wrong_kind_id.py and tests/functional/test_complete_spike.py.\nRead only: src/flowgraph/store/store.py, src/flowgraph/parser/command.py, src/flowgraph/development/commit.py.\nOut of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q tests/functional/test_complete_risk.py tests/functional/test_add_risk.py tests/functional/test_risk_unread.py tests/functional/test_wrong_kind_id.py tests/functional/test_complete_spike.py && ! grep -q \"xfail.*fgraph complete takes a Risk\" tests/functional/test_complete_risk.py"
 expected_output = "src/flowgraph/item/risk_complete.py, a new file, holds the refusals of the close of a Risk, fgraph complete closes one, and the tests of tests/functional/test_complete_risk.py that wait for fgraph complete hold no xfail mark and pass."
 created = 2026-12-15 17:40:48+00:00
+started = 2026-12-15 17:55:10+00:00
+completed = 2026-12-15 17:59:43+00:00
+commit = "986d33575c91693ef68c5c6c66765db55e2add06"
 
 [[tasks]]
 id = "T-1890"
-state = "backlog"
+state = "completed"
 title = "List a completed Risk with its answer in fgraph status and its decision in fgraph knowledge"
-description = "The answer stands where the commit of another item does, and the JSON of an item gains the key answer, null for any other kind. knowledge reads the lines of the completed Risks, a later line supersedes one, and its warning names the Risks not completed alone. Changes src/flowgraph/status/view.py, src/flowgraph/status/work_item_lines.py, src/flowgraph/status/board.py, src/flowgraph/status/document.py, src/flowgraph/work_item/views.py, src/flowgraph/work_item/projection.py, src/flowgraph/work_item/file.py, src/flowgraph/work_item/held_file.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_supersede.py, src/flowgraph/parser/unread.py and tests/functional/test_complete_risk.py.\nRead only: src/flowgraph/status/risks.py, src/flowgraph/status/rows.py, src/flowgraph/work_item/flow.py.\nOut of bounds: src/flowgraph/mcp/ and src/flowgraph/store/store.py."
+description = "The answer stands where the commit of another item does, and the JSON of an item gains the key answer, null for any other kind. knowledge reads the lines of the completed Risks, a later line supersedes one, the check of the relations of the record takes that line as held, and the warning of knowledge names the Risks not completed alone. Changes src/flowgraph/status/view.py, src/flowgraph/status/work_item_lines.py, src/flowgraph/status/board.py, src/flowgraph/status/document.py, src/flowgraph/work_item/views.py, src/flowgraph/work_item/projection.py, src/flowgraph/work_item/file.py, src/flowgraph/work_item/held_file.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_supersede.py, src/flowgraph/graph/read.py (check_relations alone), src/flowgraph/parser/unread.py and tests/functional/test_complete_risk.py.\nRead only: src/flowgraph/status/risks.py, src/flowgraph/status/rows.py, src/flowgraph/work_item/flow.py.\nOut of bounds: src/flowgraph/mcp/ and src/flowgraph/store/store.py."
 check = "uv run pytest -q tests/functional/test_complete_risk.py && ! grep -q xfail tests/functional/test_complete_risk.py"
 expected_output = "src/flowgraph/status/view.py lists a completed Risk with its answer under Completed, src/flowgraph/across/knowledge_list.py lists its decision, and tests/functional/test_complete_risk.py holds no xfail mark and passes."
 created = 2026-12-15 17:40:50+00:00
+started = 2026-12-15 17:59:45+00:00
+completed = 2026-12-15 18:17:34+00:00
+commit = "82f9f1fdef17c212e4e7ffcc3d20c4a96f264bc9"
 
 [[tasks]]
 id = "T-1891"
-state = "backlog"
+state = "completed"
 title = "Document the close of a Risk in the reference and the domain model"
 description = "Changes docs/reference.md (the section on the Risk, the lists of the commands that refuse one, the JSON of status) and docs/domain-model.md (the row of the Risk, its answered criterion, a completed item that never started, the key answer). The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: src/flowgraph/criterion/hazard.py, src/flowgraph/criterion/model.py, src/flowgraph/criterion/settle.py, src/flowgraph/held/criterion_file.py, src/flowgraph/held/file.py, src/flowgraph/work_item/started.py, src/flowgraph/work_item/completed_file.py, src/flowgraph/work_item/held_settle.py, src/flowgraph/work_item/model.py, src/flowgraph/work_item/moves.py, src/flowgraph/work_item/primitives.py, src/flowgraph/work_item/projection.py, src/flowgraph/work_item/held_file.py, src/flowgraph/work_item/file.py, src/flowgraph/work_item/views.py, src/flowgraph/item/risk_complete.py, src/flowgraph/item/moves.py, src/flowgraph/item/id.py, src/flowgraph/parser/unread.py, src/flowgraph/status/view.py, src/flowgraph/status/document.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_supersede.py, tests/criterion/test_risk_answer.py, tests/work_item/test_complete_risk.py, tests/functional/test_complete_risk.py, tests/functional/test_risk_unread.py.\nRead only: docs/agents.md.\nOut of bounds: src/flowgraph/mcp/ and src/flowgraph/store/store.py."
 check = "grep -q \"fgraph complete R-0001 --decision TEXT --answer WORD\" docs/reference.md && grep -q AnsweredHazard docs/domain-model.md && uv run pytest -q tests/functional/test_complete_risk.py tests/functional/test_risk_unread.py"
 expected_output = "docs/reference.md and docs/domain-model.md say how a Risk is closed, its four answers and their refusals, the mark of its decision, and how status and knowledge list it."
 created = 2026-12-15 17:40:51+00:00
+started = 2026-12-15 18:19:19+00:00
+completed = 2026-12-15 18:24:25+00:00
+commit = "49aa108d34fc4040225ab0d30681c63f383296ef"
+
+[[tasks]]
+id = "T-1892"
+state = "completed"
+title = "End the show of a Risk completed with no commit without the block Done"
+description = "A Risk closed with its answer has no work to merge, to test, to tag or to install, and the block said merged no, record no. A Risk that lands with a commit, from S-0320 on, keeps the block. Worked after T-1890 and before T-1891, whose commit runs the gate and whose text of the reference says it. Changes src/flowgraph/across/done_item.py and tests/status/test_show_done.py.\nRead only: src/flowgraph/status/done.py, src/flowgraph/across/feature_item.py.\nOut of bounds: every other file."
+check = "uv run pytest -q tests/status/test_show_done.py -k risk"
+expected_output = "src/flowgraph/across/done_item.py gives no steps of done for a Risk completed with no commit, so fgraph show prints no Done and its JSON holds done null, as a test of tests/status/test_show_done.py named risk pins."
+created = 2026-12-15 18:09:33+00:00
+started = 2026-12-15 18:17:44+00:00
+completed = 2026-12-15 18:19:18+00:00
+commit = "9547b9bb580ebf2a4f1d3c6e730f647e4203068c"
 
 [[knowledge]]
 kind = "finding"
@@ -102,3 +132,8 @@ about = [
     "risk",
     "answer",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1890 also changes src/flowgraph/graph/read.py: with a line that supersedes the decision of a completed Risk, the check of the relations read no line of a Risk and refused the whole record, so every later command exited 2. Seen by lane sonnet-s0319 on 2026-12-15 before its commit; the sample of the draft did not reach it. The check and the expected output of the Task are unchanged. Not taken: the supersede left to S-0325, with the record broken by such a note until then; a refusal of the note. Decided by the coordinator on 2026-12-15."
+noted = 2026-12-15 18:09:30+00:00

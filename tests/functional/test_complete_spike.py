@@ -115,7 +115,7 @@ def test_the_hypothesis_of_a_spike_is_amended(tmp_path: Path) -> None:
         ),
         (
             [*STARTED, [*TASK_DONE, "--decision", "yes"]],
-            "T-0001 takes no decision: only a Spike is completed with one",
+            "T-0001 takes no decision: only a Spike or a Risk is completed with one",
         ),
         (
             [ADD_STORY, ["amend", "S-0001", "--hypothesis", "Can it?"]],
@@ -150,5 +150,5 @@ def test_a_story_completed_with_a_decision_is_refused(tmp_path: Path) -> None:
     )
     assert (outcome.status, outcome.err.splitlines()[-1:]) == (
         2,
-        ["fgraph: error: S-0001 takes no decision: only a Spike is completed with one"],
+        ["fgraph: error: S-0001 takes no decision: only a Spike or a Risk is completed with one"],
     )

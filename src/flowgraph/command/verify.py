@@ -15,7 +15,7 @@ from flowgraph.item.happened import ClosingAnsweredNo
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.parent import STANDALONE, FeatureId, Parent, Standalone, feature_id_text
 from flowgraph.record import Now
-from flowgraph.store.store import Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.task import CompletedAlreadyError
 from flowgraph.work_item import NotVerifiableError, WorkItemId, WorkItemIdError, work_item_id_text
 from flowgraph.work_item.verification import TAKES
@@ -24,7 +24,7 @@ from flowgraph.work_item.verification import TAKES
 def _verified_id(item: str) -> WorkItemId:
     """The id of the work item to verify; raises NotVerifiableError when the text is none."""
     try:
-        return parse_work_item_id_of_any_kind(item)
+        return parse_work_item_id_of_any_kind(item, HELD_KINDS)
     except WorkItemIdError:
         raise NotVerifiableError(f"{item!r} is no work item id: {TAKES}") from None
 
@@ -33,9 +33,9 @@ def verify_item(item: str, text: str, store: Store, now: Now) -> Written:
     """Keep the answer yes of the closing of the work item of that id, with what the run printed.
 
     Returns what the write says. Raises NotVerifiableError when the text is the id of a Task, a
-    Feature or no item, or the item is not completed or is a Spike, WorkItemNotFoundError when the
-    record holds no such item, VerifiedAlreadyError when it holds an answer already and
-    EmptyPartError when the text is blank; nothing is saved.
+    Feature or no item, or the item is not completed or is a Spike or a Risk,
+    WorkItemNotFoundError when the record holds no such item, VerifiedAlreadyError when it holds
+    an answer already and EmptyPartError when the text is blank; nothing is saved.
     """
     item_id = _verified_id(item)
     work_item.verify_work_item(

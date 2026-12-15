@@ -69,6 +69,14 @@ def find_backlog(store: Store) -> list[Entry]:
     return [*(Line(placed) for placed in _backlog_lines(alone, features)), *inside]
 
 
+def _completed_risks(store: Store, risks: bool) -> list[WorkItemRow]:
+    """The completed Risks, each listed by Completed as any other row; none unless risks is set.
+
+    A Risk holds no Task, so no Feature waits on one and none is a row of a Feature.
+    """
+    return [row for row in risk_rows(store) if row.state == COMPLETED] if risks else []
+
+
 def status_rows(
     store: Store, limit: StartLimit = NEXT_ONLY, risks: bool = False
 ) -> list[WorkItemRow | FeatureRow]:
@@ -86,7 +94,8 @@ def status_rows(
     they are on no line: removed with it or before, or completed. A work item under a Feature
     the record does not hold, as a file edited by hand names, is listed as one standing alone,
     since no line of a Feature lists it. With risks, a removed Risk is listed in Removed as any
-    other row, after the work items of its time; an open one is on no row, see risk_rows.
+    other row, after the work items of its time, and a completed one in Completed by its
+    completed time; an open one is on no row, see risk_rows.
     """
     rows = with_waits(rows_by_id(store))
     features = waiting_features(placed_features(store, rows.values()), rows, store)
@@ -95,7 +104,9 @@ def status_rows(
     backlog = _backlog_lines(alone, features)
     in_queue = queued(store.load_queue(), backlog)
     started = [row for row in alone.values() if row.state in IN_PROGRESS]
-    completed = [row for row in alone.values() if row.state == COMPLETED]
+    completed = [
+        row for row in [*alone.values(), *_completed_risks(store, risks)] if row.state == COMPLETED
+    ]
     with_them = {row.id for _, row in features if row.bucket == REMOVED_BUCKET}
     removed = [
         row

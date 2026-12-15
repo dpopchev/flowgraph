@@ -4149,12 +4149,48 @@ The rest of fgraph does not read a Risk yet (S-0317), and each command says so o
   term it is about. `show` and `about` of that term list it.
 - A command that only reads, given the Risk, `about` or `brief`, prints `[WARN] not implemented
   yet: fgraph brief of a Risk: nothing is done with R-0001` alone, exit 0.
-- A command that would change the Risk, `start`, `block`, `unblock`, `complete`, `land`,
+- A command that would change the Risk, `start`, `block`, `unblock`, `land`,
   `note --progress` or `hand`, or write an item that names it, `add task --parent`, `--depends-on`,
   `--filed-during`, `--amends` or `--superseded-by`, writes nothing and exits 2:
   `fgraph: error: fgraph start does not take a Risk yet: nothing is done with R-0001`.
-- `goal`, `verify`, `reorder` and `commit` take no Risk: they refuse its id with exit 2, as any
-  text that is no id they take. A `start` with no id never starts one.
+- `goal`, `reorder` and `commit` take no Risk: they refuse its id with exit 2, as any text that is
+  no id they take. A `start` with no id never starts one. `verify` refuses a completed Risk as a
+  Spike: `fgraph: error: R-0001 is a Risk: fgraph verify takes a completed Story, Bug or Upkeep`.
+
+A Risk with no Task is closed by `fgraph complete R-0001 --decision TEXT --answer WORD` (S-0319),
+the flags a Spike takes, with the answer `resolved` (its cause is gone), `mitigated` (what handles
+it is on `main`) or `accepted` (it is kept as it is, the reason in the decision):
+
+```sh
+fgraph complete R-0001 --decision "the host retries the push" --answer accepted
+# completed R-0001
+
+fgraph status
+# Backlog (0)
+# In Progress (0)
+# Completed (1)
+#   R-0001  accepted  The push of main is refused by the host
+```
+
+The Risk goes from Backlog to Completed and is never started: its file holds no `started` time
+and no commit, and `fgraph status --times` lists no flow for it. `--commit` is refused with exit 2
+(`R-0001 is completed with no commit: a Risk with no Task has no work`), with the development on
+as off. The decision is kept as a knowledge line, `R-0001#1  the host retries the push (answer
+accepted)`, listed by `fgraph knowledge`; the line of an accepted Risk alone is standing, so
+`fgraph knowledge --mark standing` lists it, and that of `resolved` or `mitigated` is a plain decision with no mark,
+as the Risk rules nothing after it. `--about` and `--governs` give it its terms and files as for a
+Spike, and a later line supersedes it as it does any line, `fgraph note R-0001 --decision TEXT
+--supersedes R-0001#1`. `mitigated` is taken once an item the Risk depends on is completed, one of
+several is enough, and a removed one is none: with none completed it exits 2 and the Risk stays
+open, `R-0001 is completed as mitigated once an item it depends on is completed: S-0001 is
+backlog`, or `it depends on none, amend it with --depends-on ID`. No answer, no decision or another
+word exits 2 naming the four answers, `resolved, mitigated, accepted or occurred`. `occurred` is
+not taken yet (S-0321): it prints `[WARN] not implemented yet: fgraph complete of a Risk with the
+answer occurred: nothing is done with R-0001` on stderr, writes nothing and exits 2. `fgraph status
+--format json` lists the Risk in the bucket `completed` with its `answer`, `kind` `risk` and
+`commit` and `flow` null; the board lists it as `R-0001  accepted  title`. `fgraph show R-0001`
+prints `answer` beside its trigger and impact and no Done block, its JSON holding `done` null: a
+Risk completed with no commit has no work to merge, to test, to tag or to install.
 
 `fgraph amend` rewrites a Risk in Backlog as it rewrites a Story (S-0326): `--title`,
 `--description`, `--complexity`, `--parent`, `--about` and `--depends-on`, and the parts of its
@@ -4170,9 +4206,10 @@ of those it had, and `none` takes them away; a Risk, a Feature or an id the reco
 `fgraph note` keeps a finding, a decision or a deviation on a Risk as on a Story, and `fgraph
 show` prints the line under Knowledge (S-0326). A progress line, `fgraph note R-0001 --progress`,
 exits 2 as `fgraph note --progress does not take a Risk yet: nothing is done with R-0001`: a
-Risk takes no Task yet. `fgraph knowledge` does not list the lines of a Risk (S-0325): it prints
-its output, then `[WARN] not implemented yet: fgraph knowledge of a Risk: R-0001 is left out` for
-each Risk that keeps a line, exit 0. `fgraph show R-0001#1` of one of them prints `[WARN] not
+Risk takes no Task yet. `fgraph knowledge` lists the lines of a completed Risk, its decision among
+them (S-0319), and not those of an open or a removed one (S-0325): it prints its output, then
+`[WARN] not implemented yet: fgraph knowledge of a Risk: R-0001 is left out` for each such Risk
+that keeps a line, exit 0. `fgraph show R-0001#1` of one of them prints `[WARN] not
 implemented yet: fgraph show of a line of a Risk: nothing is done with R-0001#1` alone, exit 0, and
 `fgraph place R-0001#1` exits 2 with `fgraph place does not take a Risk yet`.
 

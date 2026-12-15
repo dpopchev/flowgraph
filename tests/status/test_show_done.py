@@ -9,6 +9,7 @@ from flowgraph.across.feature_item import show_any_item
 from flowgraph.record import make_config
 from flowgraph.status import show_text
 from flowgraph.status.done import Answer, DoneStep, Step, done_text
+from flowgraph.work_item import WorkItemDetail
 from tests.status.show_done_store import detail, store
 
 pytestmark = pytest.mark.view
@@ -49,6 +50,17 @@ def test_with_no_git_work_tree_the_block_is_still_printed() -> None:
         (Step.PUSHED, Answer.OFF),
         (Step.INSTALLED, Answer.OFF),
     ]
+
+
+def test_a_risk_completed_with_no_commit_has_no_steps_of_done() -> None:
+    risk = WorkItemDetail("R-0001", "a title", "completed", "", [])
+    assert done_of(make_config(""), lambda _: None, Path())(risk) is None
+
+
+def test_a_risk_completed_with_a_commit_keeps_the_steps_of_done() -> None:
+    risk = WorkItemDetail("R-0001", "a title", "completed", "", [], commit="3e9ae5c1f0")
+    steps = done_of(make_config(""), lambda _: None, Path())(risk)
+    assert steps is not None and len(steps) == len(Step)
 
 
 def test_a_gate_set_answers_yes_for_the_tests() -> None:

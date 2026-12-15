@@ -7,6 +7,7 @@ from datetime import datetime
 from typing import assert_never
 
 from flowgraph.criterion import (
+    AnsweredHazard,
     Cases,
     Criterion,
     criterion_compared,
@@ -29,16 +30,22 @@ from flowgraph.work_item.model import (
 )
 from flowgraph.work_item.progress import progress_row
 from flowgraph.work_item.removal import reason_of, superseded_by_of
+from flowgraph.work_item.started import NeverStarted
 from flowgraph.work_item.state import commit_sha, state_name
 from flowgraph.work_item.verification import Verification
 from flowgraph.work_item.views import CaseRow, DependsRow, VerifiedRow, WorkItemDetail, WorkItemRow
 
 
 def _started_on(item: WorkItemState) -> datetime | None:
-    """The started time of a work item, a completed one's too; none for any other, as its file."""
+    """The started time of a work item, a completed one's too; none for any other, as its file.
+
+    A Risk completed from Backlog was never started, so none too.
+    """
     match item:
-        case StartedWorkItem() | BlockedWorkItem() | CompletedWorkItem():
+        case StartedWorkItem() | BlockedWorkItem():
             return item.started
+        case CompletedWorkItem():
+            return None if isinstance(item.started, NeverStarted) else item.started
         case WorkItem() | RemovedWorkItem():
             return None
         case _ as unreachable:
@@ -81,6 +88,15 @@ def _verified_row(item: WorkItemState) -> VerifiedRow | None:
             return None
 
 
+def _risk_answer(item: WorkItemState) -> str:
+    """The answer a completed Risk holds: resolved, mitigated, accepted or occurred; else empty."""
+    match item:
+        case CompletedWorkItem(criterion=AnsweredHazard() as answered):
+            return answered.answer.value
+        case _:
+            return ""
+
+
 def work_item_row(item: WorkItemState) -> WorkItemRow:
     """The work item as the row a view reads, whole: the row its file is read as."""
     answer = _verified_row(item)
@@ -106,6 +122,7 @@ def work_item_row(item: WorkItemState) -> WorkItemRow:
         superseded_by=superseded_by_of(item),
         amends=_named_text(item.relations.amends),
         verified="" if answer is None else answer.answer,
+        answer=_risk_answer(item),
         external_name=item.external_name,
     )
 

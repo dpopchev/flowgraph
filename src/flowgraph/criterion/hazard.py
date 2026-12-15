@@ -1,6 +1,7 @@
 """The form Hazard of the criterion of a Risk: its trigger, its impact and its response."""
 
 from dataclasses import dataclass
+from enum import StrEnum
 
 from flowgraph.criterion.blank import said
 
@@ -25,3 +26,39 @@ def make_hazard(trigger: str, impact: str, response: str | None = None) -> Hazar
     """
     planned = "" if response is None else said("response", response)
     return Hazard(said("trigger", trigger), said("impact", impact), planned)
+
+
+class RiskAnswer(StrEnum):
+    """How a Risk ends: its cause is gone, what handles it is on main, it is kept as it is, or it
+    happened and a Bug or a Story was filed from it."""
+
+    RESOLVED = "resolved"
+    MITIGATED = "mitigated"
+    ACCEPTED = "accepted"
+    OCCURRED = "occurred"
+
+
+# The answers a Risk takes, in the words a refusal lists them.
+ANSWERS_LISTED = "resolved, mitigated, accepted or occurred"
+
+
+@dataclass(frozen=True)
+class AnsweredHazard:
+    """The criterion of a completed Risk: its trigger, its impact, its response, its decision and
+    the answer, one of the four words of RiskAnswer.
+
+    Built only by make_answered_hazard: the decision says something.
+    """
+
+    trigger: str
+    impact: str
+    response: str
+    decision: str
+    answer: RiskAnswer
+
+
+def make_answered_hazard(hazard: Hazard, decision: str, answer: RiskAnswer) -> AnsweredHazard:
+    """The criterion of the Risk of that hazard once completed; raises EmptyPartError when the
+    decision is blank."""
+    held = said("decision", decision)
+    return AnsweredHazard(hazard.trigger, hazard.impact, hazard.response, held, answer)

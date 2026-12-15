@@ -12,6 +12,7 @@ complexity = "medium"
 created = 2026-12-14 11:34:40+00:00
 depends_on = [
     "Q-0022",
+    "S-0312",
 ]
 
 [criterion]

@@ -26,3 +26,16 @@ about = [
     "knowledge-line",
     "term",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The meaning of a term of the process is reworded by fgraph amend TERM --means as that of any term is; its name and its side stay fixed, so the amend of its name or its side, its removal and its rename are refused by the name alone as before. Why: the meaning is the record's own text, written by its developer, not part of the closed set in the code, which holds the 22 names alone (B-0190#1), and a meaning that can never be reworded cannot follow a decision, as the meaning of knowledge-line could not follow S-0313#3. It narrows what S-0308#1 kept: the refusal of the amend of a term of the process now covers its name and its side, not its meaning. Not taken: removing B-0190 and leaving the meaning of knowledge-line as it reads. Decided by the developer on 2026-12-15 (rewrite)."
+noted = 2026-12-15 07:37:27+00:00
+mark = "standing"
+about = [
+    "term",
+    "side",
+]
+supersedes = [
+    "B-0190#1",
+]

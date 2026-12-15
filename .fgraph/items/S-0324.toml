@@ -64,12 +64,13 @@ commit = "27417fbd4e12f50d0491f9bdc9a7c6aa266f12b3"
 
 [[tasks]]
 id = "T-1922"
-state = "backlog"
+state = "started"
 title = "Read a Risk in the pull of the tracker"
 description = "The pull takes or puts back its title, removes a Risk moved to Removed, blocks a started one tagged blocked, and asks for a move to Done. Changes src/flowgraph/command/tracker_pull.py, src/flowgraph/tracker/new_lines.py and tests/tracker/test_pull_risk.py (its marks, and the words on them in its docstring).\nRead only: src/flowgraph/tracker/pull_moves.py, src/flowgraph/command/tracker_moved.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/tracker/test_pull_risk.py tests/tracker/test_push_risk.py tests/tracker/test_risk_moves.py && ! grep -q xfail tests/tracker/test_pull_risk.py"
 expected_output = "src/flowgraph/command/tracker_pull.py places a Risk by its id and src/flowgraph/tracker/new_lines.py lists a new counterpart of its type with no add line; tests/tracker/test_pull_risk.py holds no xfail."
 created = 2026-12-15 22:36:19+00:00
+started = 2026-12-15 22:45:07+00:00
 
 [[tasks]]
 id = "T-1923"

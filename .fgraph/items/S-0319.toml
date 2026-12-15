@@ -139,3 +139,16 @@ about = [
 kind = "deviation"
 text = "T-1890 also changes src/flowgraph/graph/read.py: with a line that supersedes the decision of a completed Risk, the check of the relations read no line of a Risk and refused the whole record, so every later command exited 2. Seen by lane sonnet-s0319 on 2026-12-15 before its commit; the sample of the draft did not reach it. The check and the expected output of the Task are unchanged. Not taken: the supersede left to S-0325, with the record broken by such a note until then; a refusal of the note. Decided by the coordinator on 2026-12-15."
 noted = 2026-12-15 18:09:30+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph verify refuses a completed Risk as it does a Spike, \"R-0001 is a Risk: fgraph verify takes a completed Story, Bug or Upkeep\", exit 2: settled by T-1888 and T-1889 of S-0319, landed at 786badd6f on 2026-12-15."
+noted = 2026-12-15 18:28:37+00:00
+side = "project"
+about = [
+    "risk",
+    "answer",
+]
+supersedes = [
+    "S-0319#1",
+]

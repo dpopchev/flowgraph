@@ -53,6 +53,7 @@ kind = "decision"
 text = "The criterion runs against DPS-Productlines map a Feature to Epic, every work item to Issue, and the buckets backlog, in-progress, completed and removed to To Do, Doing, Done and Removed: the project platform-engineering takes each of the four states for both types by a PATCH of System.State (Q-0014, ten calls, 2026-12-11). Not taken: the type Task, never probed. Decided at the landing of Q-0014 by the coordinator on the run of lane haiku-q0014."
 noted = 2026-12-11 20:45:55+00:00
 mark = "standing"
+side = "project"
 about = [
     "tracker",
     "mapping",

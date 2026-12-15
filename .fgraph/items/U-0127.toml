@@ -21,6 +21,11 @@ depends_on = [
 ]
 filed_during = "S-0312"
 
+[verified]
+answer = "yes"
+text = "Run on main at 8cfae6d94 by runner haiku-u0127 on 2026-12-15, in a throwaway repository with a Story S-0001 and a term sprint, one run of each. fgraph note S-0001 --finding x --side nothing: exit 2, last line \"fgraph note: error: argument --side: invalid choice: 'nothing' (choose from 'project', 'process')\", the git log and git status the same before and after. fgraph amend sprint --side nothing: exit 2, last line \"fgraph amend: error: argument --side: invalid choice: 'nothing' (choose from 'project', 'process')\", the log and the status unchanged. On the checkout, read-only: the type of a side of the term package and the words of the knowledge package are the objects of src/flowgraph/side.py (\"True True\"). The words are still written out in the allowed values of a stored line and of two tools, each pinned to the one home by a test (U-0127#1)."
+on = 2026-12-15 07:51:05+00:00
+
 [criterion]
 given = "a record with a term and a work item"
 when = "the developer runs fgraph note ID --finding TEXT --side nothing"

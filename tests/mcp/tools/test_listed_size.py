@@ -45,3 +45,16 @@ def test_no_directory_argument_carries_a_description() -> None:
 
 def test_the_instructions_say_once_the_directory_every_tool_takes() -> None:
     assert ("directory" in INSTRUCTIONS, ". " not in INSTRUCTIONS) == (True, True)
+
+
+def test_the_id_of_a_move_carries_no_description() -> None:
+    described = [
+        tool.name
+        for tool in SERVED
+        if "description" in tool_listed(tool)["inputSchema"]["properties"].get("id", {})
+    ]
+    assert described == ["brief", "show", "about", "start", "goal"]
+
+
+def test_the_instructions_say_once_the_id_a_move_takes() -> None:
+    assert ("R-0001" in INSTRUCTIONS, ". " not in INSTRUCTIONS) == (True, True)

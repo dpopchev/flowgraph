@@ -31,8 +31,8 @@ class _Piece(_Item):
     parent: str | None = Field(default=None, description="the Feature it is under")
     realizes: str | None = Field(default=None, description="its Feature criterion, from 1")
     complexity: str | None = Field(default=None, description="low, medium or high")
-    depends_on: list[str] = Field(default_factory=list, description="a work item it waits for")
-    filed_during: str | None = Field(default=None, description="the work item it was found during")
+    depends_on: list[str] = Field(default_factory=list)
+    filed_during: str | None = None
     amends: str | None = Field(default=None, description="the completed work item it changes")
     about: list[str] = Field(default_factory=list, description="a term it is about")
     external_name: str | None = None
@@ -84,6 +84,21 @@ class SpikeArguments(_Piece):
     measure: list[str] = Field(default_factory=list)
 
 
+class RiskArguments(_Item):
+    """The arguments of add_risk: the event, what is observed, what it costs, its response."""
+
+    title: str = Field(description="the event that may happen")
+    trigger: str = Field(description="what is observed when it happens")
+    impact: str = Field(description="what it costs once it happens")
+    response: str | None = Field(default=None, description="what is planned for it while open")
+    parent: str | None = Field(default=None, description="the Feature it is under")
+    complexity: str | None = Field(default=None, description="low, medium or high")
+    depends_on: list[str] = Field(default_factory=list)
+    filed_during: str | None = None
+    about: list[str] = Field(default_factory=list, description="a term it is about")
+    description: str | None = None
+
+
 class FeatureArguments(_Item):
     """The arguments of add_feature: its criteria, each what the user experiences."""
 
@@ -102,7 +117,7 @@ class TaskArguments(_Item):
         description="an action verb and its work object, with no arrow or target state"
     )
     parent: str = Field(description="the work item it is written for")
-    output: str = Field(description="the expected output")
+    output: str
     check: str | None = Field(
         default=None,
         description="the command that checks it; needed with the development on, not for a Spike's",
@@ -117,7 +132,7 @@ class TermArguments(ToolArguments):
     """The arguments of add_term: its name and what it means."""
 
     name: str = Field(description="lowercase words joined by -")
-    means: str = Field(description="what the term means")
+    means: str
 
 
 def _option(name: str, value: object) -> list[str]:
@@ -165,6 +180,10 @@ def _feature(given: FeatureArguments) -> list[str]:
     return _add("feature", given)
 
 
+def _risk(given: RiskArguments) -> list[str]:
+    return _add("risk", given)
+
+
 def _task(given: TaskArguments) -> list[str]:
     return _add("task", given)
 
@@ -195,6 +214,7 @@ ADD_TOOLS = (
         SpikeArguments,
         _spike,
     ),
+    Tool("add_risk", "Add a Risk with its trigger and impact, on main", RiskArguments, _risk),
     Tool(
         "add_task",
         "Add a Task with its expected output, in the worktree of a started work item, else on main",

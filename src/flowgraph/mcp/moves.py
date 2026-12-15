@@ -11,16 +11,21 @@ from typing import Literal
 
 from pydantic import Field
 
-from flowgraph.mcp.tools import Tool, ToolArguments
+from flowgraph.item.id import id_spelled
+from flowgraph.mcp.tools import Tool, ToolArguments, ToolArgumentsError
+from flowgraph.risk import is_risk_id
 
-ID = "S-0001 or T-0001"
 AGENT = "agent name, one word of 32 characters or fewer"
+ACCEPTED = (
+    "refused: the answer accepted is the developer's to give; "
+    "run `fgraph complete {id} --answer accepted --decision TEXT` yourself"
+)
 
 
 class ItemArguments(ToolArguments):
     """The arguments of a move: the directory and the id of the item it moves."""
 
-    id: str = Field(description=ID)
+    id: str
 
 
 class StartArguments(ToolArguments):
@@ -42,8 +47,8 @@ class HandArguments(ItemArguments):
 class BlockArguments(ItemArguments):
     """The arguments of block: why the item waits and on whom."""
 
-    reason: str = Field(description="why it cannot go on")
-    waiting_on: str = Field(description="who or what it waits on")
+    reason: str
+    waiting_on: str
 
 
 class NoteArguments(ItemArguments):
@@ -125,6 +130,8 @@ def _commit(given: CommitArguments) -> list[str]:
 
 
 def _complete(given: CompleteArguments) -> list[str]:
+    if given.answer == "accepted" and is_risk_id(id_spelled(given.id)):
+        raise ToolArgumentsError(ACCEPTED.format(id=given.id))
     return [
         "complete",
         given.id,
@@ -168,7 +175,8 @@ MOVE_TOOLS = (
     ),
     Tool(
         "complete",
-        "Complete a Task at the commit of its work, refused when its check fails" + CHECK_RUNS,
+        "Complete a Task at the commit of its work, refused when its check fails, or a Risk by its "
+        "answer and decision" + CHECK_RUNS,
         CompleteArguments,
         _complete,
     ),

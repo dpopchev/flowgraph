@@ -27,49 +27,64 @@ invariants = [
 
 [[tasks]]
 id = "T-1912"
-state = "backlog"
+state = "completed"
 title = "Write the criterion tests of the Risk in the tools of fgraph mcp"
 description = "Changes tests/functional/test_mcp_risk.py (new), one session of the server on the fake git. Marked: add_risk answers what its command prints; a call the command refuses is an error with its text; a missing trigger is refused naming it; the listing holds add_risk and is within the ceiling. Passing on main: complete of a Risk as resolved, the refusal of mitigated with nothing it depends on, and land of a started Risk as mitigated, each with the text of its command. That the answer accepted is refused is tested by its own Task. Run it once with --runxfail before the commit and say which fail.\nRead only: tests/functional/risk_setup.py, tests/functional/fake_git.py, tests/functional/command.py, tests/mcp/tools/test_listed_size.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_mcp_risk.py && grep -q xfail tests/functional/test_mcp_risk.py"
 guard = true
 expected_output = "tests/functional/test_mcp_risk.py, a new file, holds the three invariants of S-0323 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0323."
 created = 2026-12-15 21:54:04+00:00
+started = 2026-12-15 21:54:46+00:00
+completed = 2026-12-15 21:55:23+00:00
+commit = "0d85d39e6410ddc52418de187587ee482d98434a"
 
 [[tasks]]
 id = "T-1913"
-state = "backlog"
+state = "completed"
 title = "Cut the descriptions of the tools array that repeat the name of their argument"
 description = "The descriptions that go: id of the moves, of amend and of reorder; reason and waiting_on of block; filed_during and depends_on of the adds; output of add_task; means of add_term; before of reorder. Every fact a caller needs stays: the form of an id is in the instructions of the server, as S-0001, T-0001 or R-0001, and the word none of depends_on in amend stays. 18996 leaves the room the next Task takes; the ceiling is not changed. Changes src/flowgraph/mcp/moves.py, src/flowgraph/mcp/adds.py, src/flowgraph/mcp/planning.py (its constant ID, used by nothing, goes), src/flowgraph/mcp/protocol.py and tests/mcp/tools/test_listed_size.py (two tests: which tools still describe their id, and the instructions).\nRead only: src/flowgraph/mcp/tools.py, src/flowgraph/mcp/stdio.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/mcp/tools/test_listed_size.py && uv run python -c \"import json; from flowgraph.mcp.stdio import SERVED; from flowgraph.mcp.tools import tool_listed; raise SystemExit(len(json.dumps([tool_listed(t) for t in SERVED], separators=(chr(44), chr(58)))) > 18996)\""
 expected_output = "src/flowgraph/mcp/moves.py, src/flowgraph/mcp/adds.py and src/flowgraph/mcp/planning.py list no such description, src/flowgraph/mcp/protocol.py says the form of an id once, and the array is at most 18996 characters."
 created = 2026-12-15 21:54:05+00:00
+started = 2026-12-15 21:55:24+00:00
+completed = 2026-12-15 21:56:38+00:00
+commit = "e2ae8e57fae1bcb9bebf1fb3631e3b0c4eebc4a8"
 
 [[tasks]]
 id = "T-1914"
-state = "backlog"
+state = "completed"
 title = "Add the tool add_risk to fgraph mcp"
 description = "It takes title, trigger and impact, which it needs, and response, parent, complexity, depends_on, filed_during, about and description; realizes, amends and external_name are refused, as the command has none. Changes src/flowgraph/mcp/adds.py, src/flowgraph/mcp/moves.py (the text of complete), docs/agents.md (a test asks that it names every tool), tests/mcp/adds/test_add_risk_tool.py (new), tests/mcp/adds/test_add_tools.py, tests/mcp/moves/test_move_tools.py and tests/functional/test_mcp_risk.py (the marks, and the sentence of its docstring on them).\nRead only: src/flowgraph/mcp/tools.py, src/flowgraph/parser/add.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/mcp/adds/test_add_risk_tool.py tests/mcp/adds/test_add_tools.py tests/mcp/moves/test_move_tools.py tests/mcp/tools/test_listed_size.py tests/functional/test_mcp_risk.py tests/functional/test_agents.py && ! grep -q xfail tests/functional/test_mcp_risk.py"
 expected_output = "src/flowgraph/mcp/adds.py serves add_risk and src/flowgraph/mcp/moves.py says that complete takes a Risk; tests/functional/test_mcp_risk.py holds no xfail and passes."
 created = 2026-12-15 21:54:07+00:00
+started = 2026-12-15 21:56:39+00:00
+completed = 2026-12-15 21:59:16+00:00
+commit = "159f636224220d20b03c61a93ac72d9713781e06"
 
 [[tasks]]
 id = "T-1915"
-state = "backlog"
+state = "completed"
 title = "Refuse the answer accepted of a Risk in the tool complete"
 description = "The one Task that holds this choice. The line: refused: the answer accepted is the developer's to give; run fgraph complete R-0001 --answer accepted --decision TEXT yourself, in the form config_set refuses a key. It is read by the id of the call: an item that is no Risk keeps the word, since an option of a Spike may be named so. Changes src/flowgraph/mcp/moves.py, tests/mcp/moves/test_complete_accepted.py (new: the line; the other answers of a Risk, and accepted of a Spike, given to the command; a call that runs nothing), docs/reference.md and docs/domain-model.md (the paragraphs on what the tools leave to the developer). No text of the listing changes.\nRead only: src/flowgraph/mcp/tools.py, src/flowgraph/mcp/record.py, src/flowgraph/risk/model.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/mcp/moves/test_complete_accepted.py && grep -qF 'The tool complete refuses the answer accepted of a Risk' docs/reference.md"
 expected_output = "src/flowgraph/mcp/moves.py refuses it as a tool error that names the command the developer types, and runs nothing, as tests/mcp/moves/test_complete_accepted.py, a new file, pins; docs/reference.md and docs/domain-model.md say so."
 created = 2026-12-15 21:54:09+00:00
+started = 2026-12-15 21:59:18+00:00
+completed = 2026-12-15 22:00:42+00:00
+commit = "03e3480836bf6f39f7392e71c4446ef3c6437075"
 
 [[tasks]]
 id = "T-1916"
-state = "backlog"
+state = "completed"
 title = "Document the tools of the Risk in the reference and the domain model"
 description = "Changes docs/reference.md (the section on fgraph mcp, the section on the Risk) and docs/domain-model.md (the paragraphs on the tools). The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: src/flowgraph/mcp/moves.py, src/flowgraph/mcp/adds.py, src/flowgraph/mcp/planning.py, src/flowgraph/mcp/protocol.py, docs/agents.md, tests/functional/test_mcp_risk.py, tests/mcp/tools/test_listed_size.py, tests/mcp/adds/test_add_risk_tool.py, tests/mcp/moves/test_complete_accepted.py, tests/mcp/adds/test_add_tools.py, tests/mcp/moves/test_move_tools.py.\nRead only: README.md.\nOut of bounds: src/flowgraph/mcp/tools.py."
 check = "grep -qF 'The tool add_risk takes' docs/reference.md && grep -qF 'S-0323 adds `add_risk`' docs/domain-model.md && uv run pytest -q tests/functional/test_mcp_risk.py tests/mcp/tools/test_listed_size.py"
 expected_output = "docs/reference.md and docs/domain-model.md say what add_risk takes, that complete and land take a Risk, and where the form of an id is said."
 created = 2026-12-15 21:54:12+00:00
+started = 2026-12-15 22:00:45+00:00
+completed = 2026-12-15 22:04:36+00:00
+commit = "84b738e5ee83d0e26baee9986ca491ce259c77fc"
 
 [[knowledge]]
 kind = "finding"

@@ -1734,7 +1734,11 @@ landing: under `development.approver = developer` the tool
 `land` is a tool error holding `fgraph: error: S-0001 cannot land: development.approver =
 developer, the landing waits for the developer -- run fgraph land S-0001 --approved once the
 developer approves it`, and the developer lands it on the command line. The gate of the landing
-writes on the stderr of the server. The tools are `CLOSING_TOOLS` of
+writes on the stderr of the server. The tool `complete` refuses the answer `accepted` of a Risk
+(S-0323): fgraph cannot tell who runs a command and the answer is the developer's alone, so the call
+is a tool error that names the command the developer types, as the tool `land` is given no approval;
+it reads the id of the call, so a Spike keeps the word, and the command line stays open to whoever
+has a shell. The tools are `CLOSING_TOOLS` of
 `src/flowgraph/mcp/closing.py`.
 
 S-0185 adds the planning moves: `add_feature`, `add_story`, `add_upkeep`, `add_bug`, `add_spike`,
@@ -1746,6 +1750,12 @@ name after `--`, so a text that starts with a dash is kept. Each is written wher
 in the directory of the call writes it (Who writes what). No tool confirms a plan: the developer
 agrees a plan before the first add, outside fgraph. The tools are `ADD_TOOLS` of
 `src/flowgraph/mcp/adds.py` and `PLANNING_TOOLS` of `src/flowgraph/mcp/planning.py`.
+
+S-0323 adds `add_risk` (`directory`, `title`, `trigger`, `impact`, `response`, `parent`,
+`complexity`, `depends_on`, `filed_during`, `about`, `description`) beside the other adds, and the
+tools `complete` and `land` take a Risk as their commands do. To keep the array of tools/list
+within its ceiling the tools of the moves list no description of their `id`, which the
+instructions of the server say once.
 
 S-0186 adds four tools on the record as a whole: `release` (directory, version), `goal` (directory,
 id, hours), `config_show` (directory) and `config_set` (directory, key, value). `goal` and

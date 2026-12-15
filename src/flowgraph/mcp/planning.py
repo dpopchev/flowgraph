@@ -10,7 +10,6 @@ from pydantic import Field
 from flowgraph.mcp.moves import ItemArguments
 from flowgraph.mcp.tools import Tool
 
-ID = "the id of the work item, of the Feature or of the Task"
 NONE = "; none clears them"
 
 
@@ -76,7 +75,7 @@ class RemoveArguments(ItemArguments):
 class ReorderArguments(ItemArguments):
     """The arguments of reorder: the item of the Backlog the first goes before."""
 
-    before: str = Field(description="the id it goes before")
+    before: str
 
 
 def _options(given: ItemArguments) -> list[str]:

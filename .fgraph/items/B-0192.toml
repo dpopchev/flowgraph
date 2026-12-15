@@ -1,5 +1,5 @@
 id = "B-0192"
-state = "backlog"
+state = "removed"
 title = "Cut the start warnings and complete refusals of a Task whose check already passes that tell to remove it and add it again with --guard from every one to none"
 description = "Filed from the open line B-0157#1 on the word of the developer of 2026-12-15 (all), after the review of the open lines by sonnet-openfindings, which read both texts still in the code on fgraph 0.58.0. The texts are pinned by tests/functional/test_start_warns_passing_check.py, tests/development/task_red/test_task_red.py and tests/functional/test_complete_red_proof.py, and quoted in docs/reference.md and docs/domain-model.md. The draft runs the steps first: if the advice works as written on a started Task, the Bug is not one and is removed. Its Tasks are drafted before its start."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-15 09:54:13+00:00
+removed = 2026-12-15 10:01:31+00:00
+reason = "Not a defect: the advice of the start warning and of the complete refusal of a Task whose check already passes -- remove it and add it again with fgraph add task --guard -- works as written on a started Task (B-0192#1, the run of drafter haiku-b0192 on 2026-12-15 on fgraph 0.58.0: fgraph remove of the started Task in its worktree exit 0, fgraph add task --guard exit 0, start, commit and complete of the new Task exit 0, the Story landed). The remove is refused from the checkout, and that refusal names the worktree. Not taken: narrowing the Bug to add \"in its worktree\" to both texts, pinned by three test files and quoted in two docs. Filed again if a lane is seen stuck after following the advice. Removed on the word of the developer of 2026-12-15 (remove)."
 filed_during = "B-0157"
 amends = "B-0157"
 

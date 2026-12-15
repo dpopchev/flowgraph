@@ -67,13 +67,15 @@ commit = "7fb231122af8e5213e735e29bf2122bbc6953058"
 
 [[tasks]]
 id = "T-1928"
-state = "started"
+state = "completed"
 title = "Read a Risk in the brief, the about and the show of what is beside it"
 description = "Changes src/flowgraph/brief/read.py, src/flowgraph/brief/document.py, src/flowgraph/about/view.py, src/flowgraph/about/through.py, src/flowgraph/about/several.py, src/flowgraph/about/document.py, src/flowgraph/about/waits.py, src/flowgraph/about/carried.py, src/flowgraph/about/file.py, src/flowgraph/across/relation_depends.py (bucketed alone), src/flowgraph/across/knowledge_unreached.py, src/flowgraph/parser/unread.py, tests/functional/test_risk_read.py (its marks), tests/functional/test_mcp_risk_reads.py (new: the reads of fgraph mcp answer a Risk as their commands do), tests/functional/test_add_risk.py, tests/functional/test_feature_risks.py, tests/functional/test_risk_unread.py, tests/functional/test_about_term.py, tests/functional/test_about_file_refused.py, tests/functional/test_about_item_refused.py and tests/functional/test_brief.py (the texts that name the kinds, and the warnings that end).\nRead only: src/flowgraph/about/text.py, src/flowgraph/mcp/reads.py.\nOut of bounds: every other file."
 check = "! grep -qF 'xfail(strict=True, reason=\"brief\")' tests/functional/test_risk_read.py && uv run pytest -q tests/functional/test_risk_read.py tests/functional/test_mcp_risk_reads.py tests/functional/test_add_risk.py tests/functional/test_feature_risks.py tests/functional/test_risk_unread.py tests/functional/test_about_term.py tests/functional/test_about_file_refused.py tests/functional/test_about_item_refused.py tests/functional/test_brief.py"
 expected_output = "src/flowgraph/brief/read.py and src/flowgraph/about/view.py take the id of a Risk, and the about of a Feature, a term, a file and an item lists the Risks beside it, as tests/functional/test_risk_read.py and tests/functional/test_mcp_risk_reads.py, a new file, pin."
 created = 2026-12-15 23:47:38+00:00
 started = 2026-12-15 23:53:10+00:00
+completed = 2026-12-15 23:58:26+00:00
+commit = "6a57be3f8be160fcc96436f145cfd60d8359fc48"
 
 [[tasks]]
 id = "T-1929"

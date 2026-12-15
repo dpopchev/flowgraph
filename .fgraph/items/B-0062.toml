@@ -95,6 +95,19 @@ kind = "deviation"
 text = "T-1005 now names tests/development/git/test_git.py: its change makes test_a_commit_git_refuses_raises_naming_the_command fail (git commit --only now raises for a path absent from the work tree, no git add runs for it); the developer decided on 2026-12-02 (reaim) to re-aim that test by name to the git commit message, nothing else loosened. The red of the check is exit 1, not 4, as observed by sonnet-b0062."
 noted = 2026-12-02 11:36:09+00:00
 
+[[knowledge]]
+kind = "decision"
+text = "fgraph complete keeps running the check of a Task in the work tree as it stands, not in a clean checkout of the commit. Why: since B-0062 no deletion or rename was seen left behind, the condition the line itself set. Not taken: the check on a clean checkout of the commit (slower, a new adapter) and the refusal of a complete with staged files; filed if a complete passes on a work tree that differs from its commit. Decided by the developer on 2026-12-15 (all)."
+noted = 2026-12-15 09:56:01+00:00
+side = "project"
+about = [
+    "task",
+    "check",
+]
+supersedes = [
+    "B-0062#3",
+]
+
 [[progress]]
 text = "red: exit 4"
 noted = 2026-12-02 10:57:05+00:00

@@ -17,6 +17,11 @@ progress = [
 ]
 filed_during = "S-0309"
 
+[verified]
+answer = "yes"
+text = "Run on main at a59a383ea by runner haiku-s0315 on 2026-12-15, in a throwaway repository whose Story holds S-0001#1 on the project, S-0001#2 on the process and S-0001#3 with no side, one run of each. (1) fgraph knowledge --unplaced: exit 0, prints \"2026-12-15 UTC  finding  S-0001#3  the line has no side\" alone. (2) With --format json: exit 0, one line, ref S-0001#3, \"side\": null. (3) fgraph knowledge --unplaced --side project: exit 2, stdout empty, last line \"fgraph: error: --unplaced is listed alone: not with --side, which lists one side\". (4) After fgraph place S-0001#3 --side project (\"placed S-0001#3 on project\"), fgraph knowledge --unplaced: exit 0, \"no unplaced knowledge lines in the record\"."
+on = 2026-12-15 09:00:33+00:00
+
 [criterion]
 given = "a record holding three live knowledge lines: one on the side of the project, one on the side of the process and one that holds no side"
 when = "the developer runs fgraph knowledge --unplaced"

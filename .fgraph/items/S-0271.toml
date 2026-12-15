@@ -91,3 +91,15 @@ about = [
 supersedes = [
     "S-0271#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: S-0271#2 is answered by B-0184 with S-0308#2: the terms of the process count, and the packages named after no term went from 11 to none (review of sonnet-openfindings, 2026-12-15). Settled on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:56:12+00:00
+side = "project"
+about = [
+    "term",
+]
+supersedes = [
+    "S-0271#2",
+]

@@ -1555,11 +1555,13 @@ and a refusal stay one line, never JSON (the decision of F-0018).
   holds `about`, `governs`, `kind`, `mark`, `noted`, `superseded_by` (the refs that
   supersede it), `supersedes` and `text`. `verified` holds `answer`, `on` and `text`, or
   is `null`. `progress` holds the lines of the work item itself, each `noted` and `text`.
-- Feature (13 keys): `about`, `bucket`, `commit`, `criteria`, `description`,
+- Feature (14 keys): `about`, `bucket`, `commit`, `criteria`, `description`,
   `external_name` (as a work item's), `id`,
-  `kind`, `knowledge`, `reason`, `title`, `waiting_on`, `work_items`. `criteria` holds
+  `kind`, `knowledge`, `reason`, `risks`, `title`, `waiting_on`, `work_items`. `criteria` holds
   `met`, `number`, `realized_by` and `text`; `work_items` holds `bucket`, `id` and
-  `title`; its knowledge lines are those of a work item.
+  `title`; its knowledge lines are those of a work item. It holds `risks` (S-0322), the Risks
+  under it that are neither completed nor removed, each `bucket`, `id` and `title` as
+  `work_items`, an empty list for none.
 - Term (10 keys): `added`, `is_a`, `items`, `kind`, `kinds`, `knowledge`, `meaning`,
   `name`, `part_of`, `parts`. Each knowledge line holds `about`, `governs`, `item`,
   `kind`, `mark`, `noted`, `ref`, `supersedes` and `text`, as `fgraph knowledge --format

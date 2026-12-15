@@ -4149,9 +4149,9 @@ The rest of fgraph does not read a Risk yet (S-0317), and each command says so o
 
 - A command that lists the record and leaves the Risk out prints its output whole, then
   `[WARN] not implemented yet: fgraph watch of a Risk: R-0001 is left out`, exit 0: `watch`,
-  `graph`, `shortfall` and `tracker`; `show`, `about` and `goal` of the Feature
-  it is under; `show` and `about` of the work item it was filed during; and `about --through` of a
-  term it is about. `show` and `about` of that term list it.
+  `graph`, `shortfall` and `tracker`; `about` and `goal` of the Feature
+  it is under (`show` of it lists its open Risks, S-0322); `show` and `about` of the work item it
+  was filed during; and `about --through` of a term it is about. `show` and `about` of that term list it.
 - A command that only reads, given the Risk, `about` or `brief`, prints `[WARN] not implemented
   yet: fgraph brief of a Risk: nothing is done with R-0001` alone, exit 0.
 - A command that would write an item that names the Risk, `--depends-on`, `--amends` or
@@ -4281,14 +4281,43 @@ fgraph status
 
 The block lists every open Risk whatever `--all`, `--backlog` and the `status.*` cuts, which cut the
 buckets alone, and it is the same under `--times`, where a Risk holds no times. A Risk under a
-Feature is listed in the block and not under the Feature, whose `fgraph show` still warns of it
-(S-0322). An open Risk is no line of the Backlog: it is not in its count, the lines `... N more`,
-`M can start` and `next ID` do not hold it, and `fgraph start` with no id never takes it, whatever
+Feature is listed in the block and, with its bucket, in the block of `fgraph show` of the Feature
+(S-0322, below). An open Risk is no line of the Backlog: it is not in its count, the lines
+`... N more`, `M can start` and `next ID` do not hold it, and `fgraph start` with no id never takes it, whatever
 its complexity. `fgraph status --board` prints the block above its three columns; `fgraph watch`
 still leaves the Risks out and warns of them. The JSON of status holds the open Risks under
 `risks` (see Status as JSON of `docs/domain-model.md`). A Risk removed is a line of Removed with its
 reason, one item of the cut `status.removed` as any other, and not in the block; one removed with
 its Feature is on no line of its own, as the work items removed with it.
+
+A Risk stands under a Feature with `--parent` and is no work item of it (S-0322). `fgraph show
+F-0001` lists the Risks under it that are neither completed nor removed, those in Backlog, started
+and blocked, in a block of their own after its work items, in the order they were filed, each line
+`id  title  bucket` as a line of its work items (a blocked Risk in `in-progress`, as a blocked work
+item); with none the block is not printed and the output is what it was. `show` of the Feature
+warns of none of them. A Risk completed or removed is on no line of the block: `fgraph status`
+lists it in its place, as above, and `fgraph show R-0001` tells its bucket and its parent. The JSON
+holds them under `risks`, each with `bucket`, `id` and `title` as the items of `work_items`, and an
+empty list for none. The block `Risks` of `fgraph status` is as it was: Backlog alone, no bucket.
+
+```sh
+fgraph show F-0001
+# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   bucket       in-progress
+# Criteria (1), met 1 of 1
+#   1  met      a developer adds every kind of work  S-0001
+# Work items (1)
+#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  completed
+# Risks (1)
+#   R-0001  The push of main is refused by the host  in-progress
+```
+
+A Risk counts in no number of the Feature: not `0/2 W` of `fgraph status`, not its Done count, not
+the criteria met. The Feature is completed with its last work item while a Risk under it is open,
+started or blocked, and the Risk stays as it was, under the Feature; the remove of its last work
+item leaves it started, as with no Risk, and a Risk added with `--realizes` or amended with it is
+refused with exit 2, `fgraph add risk` as an argument it does not know. A Risk is no work item of
+a Feature: `fgraph about` and `fgraph goal` of the Feature still warn of its Risks (S-0325).
 
 A Feature groups work items toward one bigger outcome. It states one or more
 criteria, what the user experiences, and holds no Task. A work item is added

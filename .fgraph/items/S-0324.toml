@@ -52,12 +52,13 @@ commit = "faf968407d313ba242e015fac617763ae35ba257"
 
 [[tasks]]
 id = "T-1921"
-state = "backlog"
+state = "started"
 title = "Give a Risk its counterpart in the plan, the push, the moves and the drift"
 description = "The state is that of its bucket and its Feature the parent, as for a work item; a move of a Risk and its landing through a pull request step its counterpart. Changes src/flowgraph/tracker/plan.py, src/flowgraph/tracker/__init__.py (within 250 lines), src/flowgraph/tracker/description.py, src/flowgraph/tracker/said.py, src/flowgraph/parser/unread.py (the listing tracker goes, the others stay for S-0325), tests/tracker/test_push_risk.py, tests/tracker/test_risk_moves.py and tests/tracker/test_pull_risk.py (the marks this ends), and tests/functional/test_risk_unread.py (its test of the plan: the Risk is listed, with no warning).\nRead only: src/flowgraph/status/rows.py, src/flowgraph/status/buckets.py, src/flowgraph/command/land_pull.py.\nOut of bounds: src/flowgraph/parser/tracker.py and every other file."
 check = "uv run pytest -q tests/tracker/test_push_risk.py tests/tracker/test_risk_moves.py tests/tracker/test_pull_risk.py tests/functional/test_risk_unread.py && ! grep -q xfail tests/tracker/test_push_risk.py tests/tracker/test_risk_moves.py"
 expected_output = "src/flowgraph/tracker/plan.py and src/flowgraph/tracker/__init__.py read the Risks among the rows, src/flowgraph/parser/unread.py warns of no Risk for the tracker, and tests/tracker/test_push_risk.py and tests/tracker/test_risk_moves.py hold no xfail."
 created = 2026-12-15 22:36:17+00:00
+started = 2026-12-15 22:41:39+00:00
 
 [[tasks]]
 id = "T-1922"

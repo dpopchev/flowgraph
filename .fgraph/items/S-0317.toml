@@ -162,3 +162,16 @@ about = [
     "form",
     "risk",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "hazard is no term of the record: the Spike Q-0024, filed for the word lane opus-s0317 proposed, was answered no and landed at fbd39e764 on 2026-12-15, and its decision holds the reasons."
+noted = 2026-12-15 15:05:48+00:00
+side = "project"
+about = [
+    "form",
+    "risk",
+]
+supersedes = [
+    "S-0317#3",
+]

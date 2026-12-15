@@ -119,3 +119,8 @@ about = [
 supersedes = [
     "S-0316#3",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "A fifth Task is added to S-0316 after its start: the sentence T-1840 wrote into docs/domain-model.md sits inside the list of refusals of fgraph release and makes the refusal of an unverified work item read as something --patch tags. The scope and the criterion do not change. Added by the coordinator at the check of the hand-back on 2026-12-15."
+noted = 2026-12-15 10:22:59+00:00

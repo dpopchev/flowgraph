@@ -45,6 +45,15 @@ check = "git grep -q -F \"a term of the process keeps its name and its side\" --
 expected_output = "docs/reference.md says that fgraph amend TERM --means rewords the meaning of a term of the process while the term keeps what is fixed, in place of the passage near its lines 127 to 129 that says the amend is refused, and gives the warning of an add of such a term as fgraph writes it now, near its lines 176 to 178."
 created = 2026-12-15 08:02:35+00:00
 
+[[tasks]]
+id = "T-1825"
+state = "backlog"
+title = "Write the new warning of a term of the process into docs/agents.md"
+description = "Changes docs/agents.md alone, at the passage its output names; the words of the check are written on one line of the file.\nOut of bounds: every file under src and tests, every other doc."
+check = "git grep -q -F \"cannot be removed or renamed, and it stays\" -- docs/agents.md"
+expected_output = "docs/agents.md, near its line 63, gives the warning of the add of a term of the process as fgraph writes it now, and no longer says that the meaning given at the add stays."
+created = 2026-12-15 08:02:37+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "B-0190 was filed by the coordinator on a false premise, for the developer to rule on before it is worked: the meaning of the term knowledge-line is not in the code but in the term file of this record, added on 2026-11-23; src/flowgraph/term/process.py holds the 22 names alone (drafter haiku-u0127 on 2026-12-15, main at 444116db0). So its steps do not reproduce: a record made by fgraph init holds no term knowledge-line, nothing seeding the 22 names (S-0307#1), and fgraph terms there prints no such line. What is true: on this record the meaning still reads \"never amended or removed\", and fgraph amend knowledge-line --means refuses it with \"knowledge-line cannot be amended: it is a term of the process\", a refusal by the name alone that S-0308#1 kept on purpose. The choice: rewrite B-0190 as an item that lets a developer reword the meaning of a term of the process, its name and its side staying fixed; or remove it and leave the meaning as it reads, the exception carried by S-0313#3 and the docs."

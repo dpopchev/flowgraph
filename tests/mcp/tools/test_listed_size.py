@@ -23,7 +23,8 @@ pytestmark = pytest.mark.view
 # 19644 with the side of the tool amend, S-0308
 # 19663 with the check of a Spike's Task left to fgraph in the tool add_task, S-0311
 # 19706 with the title of the tool add_task named by its rule, B-0187
-CEILING = 19706
+# 19785 with the side of the tool note, S-0312
+CEILING = 19785
 
 
 def test_the_compact_tools_array_is_within_its_ceiling() -> None:

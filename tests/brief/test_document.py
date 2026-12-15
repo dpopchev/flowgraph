@@ -232,6 +232,7 @@ def test_the_feature_holds_its_parts_and_its_knowledge() -> None:
                 "mark": None,
                 "noted": "2026-01-01T12:30:00+00:00",
                 "ref": "F-0001#1",
+                "side": None,
                 "superseded_by": [],
                 "supersedes": [],
                 "text": "one gate",
@@ -259,6 +260,7 @@ def test_a_line_that_governs_holds_its_item_kind_day_text_terms_and_files() -> N
             "mark": None,
             "noted": "2026-01-01T12:30:00+00:00",
             "ref": None,
+            "side": None,
             "supersedes": [],
             "text": "no state",
         }

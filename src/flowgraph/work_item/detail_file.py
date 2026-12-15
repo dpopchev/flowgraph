@@ -65,6 +65,7 @@ def read_work_item_detail(
                 line.governs,
                 line.mark or "",
                 line.supersedes,
+                side=line.side or "",
             )
             for line in held.knowledge
         ],

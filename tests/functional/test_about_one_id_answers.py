@@ -63,6 +63,7 @@ ITEM_JSON = """{
       "mark": "standing",
       "noted": "2026-01-01T00:00:00+00:00",
       "ref": "S-0001#1",
+      "side": null,
       "superseded_by": [],
       "supersedes": [],
       "text": "the work holds no state"
@@ -113,6 +114,7 @@ TERM_JSON = """{
       "mark": "standing",
       "noted": "2026-01-01T00:00:00+00:00",
       "ref": "S-0001#1",
+      "side": null,
       "supersedes": [],
       "text": "the work holds no state",
       "via": null
@@ -142,6 +144,7 @@ FILE_JSON = """{
       "mark": "standing",
       "noted": "2026-01-01T00:00:00+00:00",
       "ref": "S-0001#1",
+      "side": null,
       "supersedes": [],
       "text": "the work holds no state"
     }

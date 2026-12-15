@@ -122,6 +122,7 @@ def _entry_text(entry: KnowledgeEntry, zone: tzinfo) -> str:
         entry.governs,
         entry.mark,
         entry.supersedes,
+        side=entry.side,
     )
     item, _, place = entry.ref.partition("#")
     if place:

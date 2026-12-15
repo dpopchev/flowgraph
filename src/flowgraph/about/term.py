@@ -15,7 +15,7 @@ from flowgraph.about.touched import bucket_of
 from flowgraph.across.knowledge_list import KnowledgeEntry, newest_first
 from flowgraph.across.term_reach import IS_A_EDGE, PART_OF_EDGE
 from flowgraph.brief.model import named_paths
-from flowgraph.knowledge import mark_text, zoned_day
+from flowgraph.knowledge import mark_text, side_text, zoned_day
 from flowgraph.status.buckets import BACKLOG_BUCKET, IN_PROGRESS_BUCKET
 from flowgraph.term.model import Term
 from flowgraph.work_item import WorkItemRow
@@ -128,7 +128,7 @@ def _line_text(entry: KnowledgeEntry, zone: tzinfo) -> str:
     governs = f"  (governs {', '.join(entry.governs)})" if entry.governs else ""
     return (
         f"  {entry.kind}  {zoned_day(entry.noted, zone)}  {entry.ref or entry.item}  {entry.text}"
-        f"{mark_text(entry.mark)}{governs}\n"
+        f"{mark_text(entry.mark)}{side_text(entry.side)}{governs}\n"
     )
 
 

@@ -153,6 +153,7 @@ def test_a_knowledge_row_holds_nine_keys() -> None:
         "mark",
         "noted",
         "ref",
+        "side",
         "superseded_by",
         "supersedes",
         "text",

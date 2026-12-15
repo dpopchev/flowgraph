@@ -3,13 +3,8 @@
 from datetime import UTC, tzinfo
 
 from flowgraph.knowledge.day import zoned_day
-from flowgraph.knowledge.model import (
-    KnowledgeRow,
-    about_text,
-    governs_text,
-    line_ref,
-    mark_text,
-)
+from flowgraph.knowledge.ends import about_text, governs_text, mark_text, side_text
+from flowgraph.knowledge.model import KnowledgeRow, line_ref
 
 
 def line_text(item: str, place: int, row: KnowledgeRow, zone: tzinfo = UTC) -> str:
@@ -19,5 +14,6 @@ def line_text(item: str, place: int, row: KnowledgeRow, zone: tzinfo = UTC) -> s
     """
     return (
         f"{row.kind}  {zoned_day(row.noted, zone)}  {line_ref(item, place)}  {row.text}"
-        f"{mark_text(row.mark)}{about_text(row.about)}{governs_text(row.governs)}"
+        f"{mark_text(row.mark)}{side_text(row.side)}{about_text(row.about)}"
+        f"{governs_text(row.governs)}"
     )

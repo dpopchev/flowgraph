@@ -15,6 +15,7 @@ from flowgraph.knowledge import (
     governs_text,
     knowledge_fields,
     mark_text,
+    side_text,
     superseded_text,
     zoned_day,
 )
@@ -32,8 +33,8 @@ def _text(entry: KnowledgeEntry, superseding: list[str], zone: tzinfo) -> str:
     """The line as one text line: day, kind, ref, text, then its mark, terms, files, supersedes."""
     return (
         f"{zoned_day(entry.noted, zone)}  {entry.kind}  {entry.ref}  {entry.text}"
-        f"{mark_text(entry.mark)}{about_text(entry.about)}{governs_text(entry.governs)}"
-        f"{superseded_text(superseding)}\n"
+        f"{mark_text(entry.mark)}{side_text(entry.side)}{about_text(entry.about)}"
+        f"{governs_text(entry.governs)}{superseded_text(superseding)}\n"
     )
 
 

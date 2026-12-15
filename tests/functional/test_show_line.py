@@ -86,6 +86,7 @@ def test_show_of_a_line_ref_in_json_holds_the_keys_of_the_knowledge_line(record:
         "mark",
         "noted",
         "ref",
+        "side",
         "superseded_by",
         "supersedes",
         "text",

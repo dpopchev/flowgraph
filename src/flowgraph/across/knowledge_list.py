@@ -16,18 +16,16 @@ from flowgraph.across.knowledge_day import none_listed, sought
 from flowgraph.across.term_about import term_asked
 from flowgraph.feature import feature_detail
 from flowgraph.knowledge import zoned_day
+from flowgraph.knowledge.ends import about_text, governs_text, mark_text, side_text
 from flowgraph.knowledge.model import (
     DECISION,
     DEVIATION,
     FINDING,
     KnowledgeRow,
-    about_text,
-    governs_text,
     kind_name,
     line_ref,
     make_mark,
     mark_name,
-    mark_text,
 )
 from flowgraph.parent import parse_feature_id
 from flowgraph.store.store import KINDS, Store
@@ -58,6 +56,7 @@ class KnowledgeEntry:
     mark: str = ""
     ref: str = ""
     supersedes: list[str] = field(default_factory=list[str])
+    side: str = ""
 
 
 def chosen_kind(kind: str | None) -> str | None:
@@ -88,6 +87,7 @@ def entries_of(item: str, rows: Iterable[KnowledgeRow]) -> list[KnowledgeEntry]:
             row.mark,
             line_ref(item, place),
             row.supersedes,
+            row.side,
         )
         for place, row in enumerate(rows, start=1)
     ]
@@ -167,7 +167,8 @@ def knowledge_text(
         return none_listed(kind, about, search, live, mark)
     return "".join(
         f"{zoned_day(entry.noted, zone)}  {entry.kind}  {entry.ref or entry.item}  {entry.text}"
-        f"{mark_text(entry.mark)}{about_text(entry.about)}{governs_text(entry.governs)}\n"
+        f"{mark_text(entry.mark)}{side_text(entry.side)}{about_text(entry.about)}"
+        f"{governs_text(entry.governs)}\n"
         for entry in entries
     )
 

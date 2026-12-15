@@ -81,6 +81,7 @@ def test_the_first_knowledge_line_holds_all_its_parts() -> None:
         "mark": "open",
         "noted": "2026-01-01T00:00:00+00:00",
         "ref": "S-0001#1",
+        "side": None,
         "supersedes": [],
         "text": "a thing learned",
     }

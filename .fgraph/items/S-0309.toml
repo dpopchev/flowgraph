@@ -66,12 +66,13 @@ commit = "7a4509f92dbbfc688c5635b9f0d8bad3ec742878"
 
 [[tasks]]
 id = "T-1810"
-state = "backlog"
+state = "started"
 title = "Write the side of fgraph knowledge into docs/reference.md"
 description = "Changes docs/reference.md alone, near its lines 3247 and 836 as drafter sonnet-s0309 found them on main at b5b0322ce. Plain ASCII, wrapped as the lines around it, the searched words kept on one line. Run the check once before the edit and see it fail; if it already passes, block this Task waiting on coordinator.\nOut of bounds: every file under src and tests, and every other doc."
 check = "git grep -q -F \"no project knowledge lines in the record\" -- docs/reference.md"
 expected_output = "docs/reference.md, where it gives the options of fgraph knowledge, holds the example \"fgraph knowledge --side project\", says that --side process lists the other side, that a line placed on no side is in neither list, that another word exits 2, and the line \"no project knowledge lines in the record\"; its sentence on the tool knowledge names side."
 created = 2026-12-15 06:01:31+00:00
+started = 2026-12-15 06:11:26+00:00
 
 [[tasks]]
 id = "T-1811"

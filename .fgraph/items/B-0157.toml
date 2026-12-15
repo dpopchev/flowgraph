@@ -70,3 +70,16 @@ about = [
     "mcp-server",
     "check",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed: the texts of B-0157#1, the start warning and the complete refusal that tell to remove a Task and add it again with --guard, are the Bug B-0192 and are no longer open here. B-0157#2, the stale server seen once, stays open. Filed on the word of the developer of 2026-12-15 (all)."
+noted = 2026-12-15 09:55:43+00:00
+side = "project"
+about = [
+    "task",
+    "guard",
+]
+supersedes = [
+    "B-0157#1",
+]

@@ -39,6 +39,7 @@ kind = "decision"
 text = "catch-up is a term of the record, part-of landing: the fetch of main from the remote it tracks and its fast-forward to it; it names that one move in every use (src/flowgraph/development/pull_git.py:22, src/flowgraph/command/land_pull.py:149 and 153, docs/domain-model.md:4563) and neither landing nor pull-request means it. When it runs (once the tracker answers the pull request merged) is a rule of the landing, not part of its meaning. Read by lane haiku-q0015 on 2026-12-11; decided by the coordinator under F-0052#3. (answer yes)"
 noted = 2026-12-11 21:21:47+00:00
 mark = "standing"
+side = "project"
 
 [[knowledge]]
 kind = "decision"

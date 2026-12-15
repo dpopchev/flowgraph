@@ -43,12 +43,13 @@ commit = "56d2243a0f4d3925916aa10b863a75ab0b6f28c5"
 
 [[tasks]]
 id = "T-1884"
-state = "backlog"
+state = "started"
 title = "Add the open Risks to the document of fgraph status --format json"
 description = "risks is a list of the open Risks in the shape of a work item, in the order filed, empty with none. The text of status keeps its warning in this Task. Changes src/flowgraph/status/document.py, src/flowgraph/status/view.py (the branch of the JSON), src/flowgraph/status/risks.py (new), tests/functional/test_risks_block.py, docs/domain-model.md (Status as JSON) and docs/reference.md (the JSON of status and its example).\nRead only: src/flowgraph/status/rows.py.\nOut of bounds: src/flowgraph/parser/unread.py, src/flowgraph/status/text.py and src/flowgraph/status/board.py."
 check = "uv run pytest -q --runxfail tests/functional/test_risks_block.py -k json"
 expected_output = "src/flowgraph/status/document.py writes the key risks, read by src/flowgraph/status/risks.py, a new file, and the tests of tests/functional/test_risks_block.py named json hold no xfail mark and pass."
 created = 2026-12-15 16:37:47+00:00
+started = 2026-12-15 16:39:55+00:00
 
 [[tasks]]
 id = "T-1885"

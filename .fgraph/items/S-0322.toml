@@ -26,7 +26,7 @@ invariants = [
 
 [[tasks]]
 id = "T-1907"
-state = "started"
+state = "completed"
 title = "Write the criterion tests of the Risks under a Feature"
 description = "Changes tests/functional/test_feature_risks.py (new), on the fake git. Marked, since they fail on main: fgraph show of a Feature lists its Risks in Backlog, started and blocked in a block after its work items, each with its bucket; a completed and a removed Risk are on no line of the block; no warning is printed for any of them; the JSON holds them under risks, and an empty list for none. Passing on main: the text of show of a Feature with no Risk is as before; the counts of the Feature and its criteria met with a started and with a landed Risk; the Feature completes while a Risk under it is open, started or blocked, by the landing of its last work item and by fgraph complete after the remove of it, and the Risk keeps its parent and its state; add risk --realizes and amend R-0001 --realizes exit 2 and write nothing; status lists a Risk under a Feature in its own place. Run it once with --runxfail before the commit and say which fail.\nRead only: tests/functional/risk_setup.py, tests/functional/fake_git.py, tests/functional/command.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_feature_risks.py && grep -q xfail tests/functional/test_feature_risks.py"
@@ -34,6 +34,8 @@ guard = true
 expected_output = "tests/functional/test_feature_risks.py, a new file, holds the three invariants of S-0322 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0322."
 created = 2026-12-15 21:14:59+00:00
 started = 2026-12-15 21:16:01+00:00
+completed = 2026-12-15 21:16:58+00:00
+commit = "897fc468babc8b772b18d992158a89fcfa6bffac"
 
 [[tasks]]
 id = "T-1908"

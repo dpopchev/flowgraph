@@ -104,6 +104,17 @@ def messages(record: Path) -> str:
                 "mark": "settled",
             },
         ),
+        call(
+            5,
+            "note",
+            {
+                "directory": directory,
+                "id": "S-0001",
+                "kind": "finding",
+                "text": "a line of the process",
+                "side": "process",
+            },
+        ),
     )
     return "".join(json.dumps(message) + "\n" for message in sent)
 
@@ -180,6 +191,10 @@ def test_a_decision_superseding_a_line_is_read_back_superseding_it(
 
 def test_a_finding_kept_open_is_read_back_open(session: Outcome, record: Path) -> None:
     assert line(record, "is the queue one file too").get("mark") == "open"
+
+
+def test_a_finding_noted_on_a_side_is_read_back_on_it(session: Outcome, record: Path) -> None:
+    assert line(record, "a line of the process").get("side") == "process"
 
 
 def test_a_mark_that_is_neither_is_refused_naming_both(session: Outcome) -> None:

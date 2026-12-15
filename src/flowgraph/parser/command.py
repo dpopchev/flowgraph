@@ -123,7 +123,7 @@ def _written(
             ask = (about_asked(args.about, store) or (), governs_asked(args.governs, cwd, open_git))
             return remove_named(args.id, args.reason, store, now, args.superseded_by, *ask)
         case "note" if args.progress is not None:
-            asked = (args.about, args.governs, args.mark, args.supersedes)
+            asked = (args.about, args.governs, args.mark, args.supersedes, args.side)
             return note_progress(args.id, args.progress, store, now, *asked)
         case "note":
             kind, text = next(
@@ -139,7 +139,10 @@ def _written(
             governs = governs_asked(args.governs, cwd, open_git)
             mark = make_mark(args.mark)
             supersedes = supersedes_asked(args.supersedes, store)
-            return note_named(args.id, kind, text, store, now, about, governs, mark, supersedes)
+            side = args.side or ""
+            return note_named(
+                args.id, kind, text, store, now, about, governs, mark, supersedes, side
+            )
         case "verify" if args.no is not None:
             return verify_item_no(args.id, args.no, store, now)
         case "verify":

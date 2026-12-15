@@ -60,6 +60,7 @@ class NoteArguments(ItemArguments):
     supersedes: list[str] = Field(
         default_factory=list, description="a line it supersedes, by ref, as S-0001#2"
     )
+    side: Literal["project", "process"] | None = Field(default=None, description="its side")
 
 
 class CommitArguments(ItemArguments):
@@ -112,6 +113,7 @@ def _note(given: NoteArguments) -> list[str]:
         given.id,
         f"--{given.kind}={given.text}",
         *([f"--mark={given.mark}"] if given.mark is not None else []),
+        *([f"--side={given.side}"] if given.side is not None else []),
         *[f"--about={term}" for term in given.about],
         *[f"--governs={path}" for path in given.governs],
         *[f"--supersedes={ref}" for ref in given.supersedes],

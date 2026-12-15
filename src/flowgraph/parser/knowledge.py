@@ -3,6 +3,7 @@
 import argparse
 
 from flowgraph.across.knowledge_document import JSON, TEXT
+from flowgraph.knowledge import SIDES
 from flowgraph.parser.base import Commands, new_command
 
 # The summary of note, the help of its ID and of its --progress, each too long for its call.
@@ -36,6 +37,11 @@ def note_command(commands: Commands) -> argparse.ArgumentParser:
         metavar="MARK",
         help="mark the line: standing, it holds until a later line supersedes it; "
         "open, not settled yet",
+    )
+    note.add_argument(
+        "--side",
+        choices=SIDES,
+        help="place the line on the side of the project or of the process",
     )
     return note
 

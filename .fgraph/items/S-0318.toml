@@ -22,6 +22,11 @@ depends_on = [
     "S-0317",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0318 on 2026-12-15 with the code of main at 353beeec7, which holds the landing b6636cedc, in throwaway repositories, 1 run of each, each the When in full: fgraph status, fgraph context, fgraph status --format json, exit 0. (1) One and three open Risks were printed by id and title as Risks (1) and Risks (3) above the Backlog, in the order filed, one under a Feature among them. (2) Backlog (3) held two Stories and a Feature and no Risk; a Risk with complexity high and a Task written by hand was in no count, can_start or next_to_start; fgraph start with no id took S-0001, and with the Risk alone it was refused, \"nothing to start: the Backlog is empty\". (3) The JSON gave the open Risks under risks. (4) With no Risk, and with the only one removed, no block was printed and risks was empty. (5) A removed Risk was listed under Removed with its reason and not among the open ones; one removed with its Feature had no line of its own, as any item."
+on = 2026-12-15 16:55:27+00:00
+
 [criterion]
 given = "a record with an open Risk and a Story in Backlog"
 when = "fgraph status is run, then fgraph context, then fgraph status --format json"

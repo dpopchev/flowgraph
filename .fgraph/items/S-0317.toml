@@ -22,3 +22,13 @@ invariants = [
     "--parent, --about, --filed-during and --complexity are taken as fgraph add story takes them",
     "a command that does not yet read a Risk prints [WARN] not implemented yet: WHAT and exits 0 on a record that holds one",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A Risk is added and shown safely when it stands beside the four kinds every command loops over, in a list of its own that only the commands taught to read it use. From the draft of opus-s0317 of 2026-12-15 on main at 62f51f164: eight Tasks, the first a guard; its sample passed make check (10232 passed), 43 files, +911 -121. With the Risk put in the one list instead, 67 tests failed, fgraph start with no id started the Risk as work, and an item filed during a Risk made every command tried exit 2. Invariant 4 cannot be held as written: goal, verify, reorder and commit never take a Risk, so they refuse its id, and it does not say that a listing still prints its output before the warning. Named by no Story of F-0055: the amend, the note and the remove of a Risk, and its depends_on, which S-0319 needs. Seen beside it: the prefix R makes r1 and r2 ids, so a term of such a name is refused, read in the code and not run. Not tried: the tracker with a Risk, and the time on a large record."
+noted = 2026-12-15 13:35:35+00:00
+side = "project"
+about = [
+    "risk",
+    "work-item",
+]

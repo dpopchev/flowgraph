@@ -43,6 +43,15 @@ check = "git grep -q -F \"A version below the last tag is refused\" -- docs/refe
 expected_output = "docs/reference.md and docs/domain-model.md each hold the sentence \"A version below the last tag is refused, exit 2, naming the version and the last tag.\", on one line; docs/reference.md shows an example of it with its printed line, \"v0.1.5 is below v0.2.1, the last tag -- name a version above it with --version\"; the refusals of the tool release listed in docs/domain-model.md name it too."
 created = 2026-12-15 12:07:47+00:00
 
+[[tasks]]
+id = "T-1859"
+state = "backlog"
+title = "Move the UnverifiedError sentence back beside its refusal in docs/domain-model.md"
+description = "Changes docs/domain-model.md alone, near its line 4883: the sentence on a release of commits alone, put there by S-0316, moves after the whole of the sentence on the UnverifiedError.\nThe last Task of the work item: its commit runs the gate make check. It also names src/flowgraph/development/release.py, tests/development/release/test_release.py, tests/functional/test_release.py and docs/reference.md, so a failure of the gate in one of them is fixed within it.\nOut of bounds: every other file."
+check = "tr -s '[:space:]' ' ' < docs/domain-model.md | grep -q -E 'asked for does not pass it\\. It is an .UnverifiedError.'"
+expected_output = "docs/domain-model.md, in its passage on fgraph release, holds \"It is an UnverifiedError, a ReleaseError, and release_landing is not asked\" directly after the refusal of an unverified work item, which ends \"does not pass it.\", and the sentence that opens \"A release of commits alone is tagged by\" after both."
+created = 2026-12-15 12:07:48+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Whether fgraph release --version refuses a version below the last tag is for the developer: it tags one today, exit 0, and no line, doc or test of this record says that is meant (draft of haiku-b0197 on 2026-12-15, main at d517e99c4). For the refusal: the tag is made on the head of main, so it cannot serve an older line of versions, and a pushed tag is never moved or deleted, so a mistyped version stays. Against it: --version is the word of the developer. The harm seen is the stray tag alone, the next version still computed from the highest one. Drafted for the refusal, sample make check 10144 passed: after the usage line \"fgraph: error: v0.0.5 is below v0.1.0, the last tag -- name a version above it with --version\", exit 2, no tag; compared with the highest v* tag, so a version between two tags is refused too, and with no tag any version is taken. Four Tasks: the criterion test, the refusal, the two docs, and the misplaced sentence of docs/domain-model.md moved back. Not tried: the tool release of fgraph mcp with a lower version."

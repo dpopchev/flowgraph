@@ -30,3 +30,14 @@ about = [
     "risk",
     "answer",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The tools array of fgraph mcp has no room for a tool of the Risk: it lists 19885 characters against a ceiling of 19885 (tests/mcp/tools/test_listed_size.py, measured at the landing of U-0129 on 2026-12-15). The Story of the tools frees characters first, as U-0098 did, or raises the ceiling; settled at its draft. Noted by the coordinator on 2026-12-15."
+noted = 2026-12-15 12:56:21+00:00
+mark = "open"
+side = "project"
+about = [
+    "mcp-server",
+    "risk",
+]

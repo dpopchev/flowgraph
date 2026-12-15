@@ -24,3 +24,12 @@ about = [
     "gate",
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "S-0314 is built, ordered after U-0128: a lane whose last commit is refused on a failing gate has nothing to read today. The note of ~/.claude it was filed from left that to this repository. Not taken: leaving it in the Backlog unordered. Decided by the developer on 2026-12-15 (build)."
+noted = 2026-12-15 08:09:45+00:00
+about = [
+    "gate",
+    "task",
+]

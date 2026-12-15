@@ -132,3 +132,21 @@ class TestACommitAfterTheTagWithNothingCompleted:
     ) -> None:
         refused = fgraph(["release", *flags], tagged.checkout, tagged)
         assert (refused.status, version_tags(tagged)) == (2, ["v0.1.0"])
+
+
+@pytest.mark.xfail(strict=True, reason="B-0197: a version below the last tag is refused by T-1857")
+class TestAVersionBelowTheLastTag:
+    @pytest.fixture
+    def refused(self, tagged: FakeGit) -> Outcome:
+        """The tagged repository, one Story completed since, and a release asked for below it."""
+        land(tagged, ADD_STORY)
+        return fgraph(["release", "--version", "v0.0.5"], tagged.checkout, tagged)
+
+    def test_it_exits_with_two(self, refused: Outcome) -> None:
+        assert refused.status == 2
+
+    def test_it_names_the_version_and_the_last_tag(self, refused: Outcome) -> None:
+        assert "v0.0.5 is below v0.1.0, the last tag" in refused.err
+
+    def test_no_tag_is_made(self, refused: Outcome, tagged: FakeGit) -> None:
+        assert version_tags(tagged) == ["v0.1.0"]

@@ -12,3 +12,13 @@ filed_during = "S-0317"
 
 [criterion]
 hypothesis = "If hazard means the form of criterion a Risk states, its trigger, its impact and its response, then does the record need the word beside risk and form to say what S-0317 landed?"
+
+[[tasks]]
+id = "T-1873"
+state = "backlog"
+title = "Read whether the texts a user sees need the word hazard"
+description = "Reads the help of the add and the show of a Risk and the passages of the docs on it, and notes each place where hazard is said to a user or would be needed."
+check = "fgraph show Q-0024 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
+guard = true
+expected_output = "A progress note on the Spike with the proposed answer and decision, and the texts that show it."
+created = 2026-12-15 14:30:55+00:00

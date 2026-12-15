@@ -1,0 +1,24 @@
+id = "S-0317"
+state = "backlog"
+title = "Raise the kinds of work item fgraph add files from four to five, the fifth the Risk"
+description = "The skeleton of F-0055: the item file of a Risk, its add and its show. The title of a Risk names the event that may happen, where every other kind has an outcome title (docs/domain-model.md, Titles). Its landing is when the meaning of the term work-item, which names four kinds, is reworded. Its Tasks are drafted before its start and shown to the developer."
+parent = "F-0055"
+realizes = 1
+about = [
+    "risk",
+    "trigger",
+    "impact",
+    "response",
+]
+complexity = "high"
+created = 2026-12-15 12:56:17+00:00
+
+[criterion]
+given = "a record with no Risk"
+when = "fgraph add risk is run with a title, then fgraph show of the id it printed"
+invariants = [
+    "with --trigger and --impact it prints added R-0001, and fgraph show prints the title, the trigger and the impact, and the response where --response was given",
+    "with no --trigger, or with no --impact, it is refused with exit 2, the missing option is named and no item is added",
+    "--parent, --about, --filed-during and --complexity are taken as fgraph add story takes them",
+    "a command that does not yet read a Risk prints [WARN] not implemented yet: WHAT and exits 0 on a record that holds one",
+]

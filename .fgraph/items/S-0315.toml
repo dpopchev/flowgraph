@@ -24,7 +24,7 @@ invariants = [
 
 [[tasks]]
 id = "T-1830"
-state = "started"
+state = "completed"
 title = "Write the criterion test of S-0315"
 description = "Changes tests/functional/test_knowledge_unplaced.py alone, a new file in the style of tests/functional/test_knowledge_side.py, run in process through tests/functional/command.py. Run it once with --runxfail before the commit and see the four marked tests fail and the two others pass. Lines at most 100 characters.\nOut of bounds: every file under src and docs, and every other test file."
 check = "uv run pytest -q tests/functional/test_knowledge_unplaced.py"
@@ -32,6 +32,8 @@ guard = true
 expected_output = "tests/functional/test_knowledge_unplaced.py, run in process on a record with one line on the project, one on the process and one with no side, one assert per test. Four tests marked pytest.mark.xfail(strict=True), failing today: fgraph knowledge --unplaced lists the line with no side and neither other; with --format json it holds that one line, its side null; with --side beside it the command exits 2 and its last line names both options; once the line is placed with fgraph place, the command prints \"no unplaced knowledge lines in the record\", exit 0. Two unmarked tests, holding today: with --side beside it nothing is listed on stdout; fgraph knowledge with no option still lists the line with no side."
 created = 2026-12-15 08:46:10+00:00
 started = 2026-12-15 08:46:46+00:00
+completed = 2026-12-15 08:47:14+00:00
+commit = "fe3eaa80e95ed14ce6b8414b36fe8d3deae29d93"
 
 [[tasks]]
 id = "T-1831"

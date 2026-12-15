@@ -1,0 +1,27 @@
+id = "S-0325"
+state = "backlog"
+title = "Extend the kinds of work item fgraph brief, about, graph, shortfall and knowledge read from four to five, the fifth the Risk"
+description = "The last Story of F-0055, so the warnings its first Story left end here."
+parent = "F-0055"
+realizes = 9
+about = [
+    "risk",
+    "graph",
+    "brief",
+]
+complexity = "medium"
+created = 2026-12-15 12:57:14+00:00
+depends_on = [
+    "S-0317",
+]
+
+[criterion]
+given = "a record with a Risk that is about a term and holds a knowledge line"
+when = "fgraph brief R-0001, fgraph about of its term, fgraph graph, fgraph shortfall and fgraph knowledge are run"
+invariants = [
+    "the brief prints its trigger, its impact and its response",
+    "about and graph give the Risk and its relations as those of any work item",
+    "knowledge lists its lines",
+    "shortfall reports no open Risk for holding no Task or no complexity",
+    "no command prints [WARN] not implemented yet for a Risk any more",
+]

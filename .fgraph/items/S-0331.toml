@@ -1,0 +1,23 @@
+id = "S-0331"
+state = "backlog"
+title = "Raise the new gaps between the terms and the code that stop a check from none to every one"
+description = "The gaps are those of the kinds term-no-module and package-no-term. A team puts the command in the gate of its repository; flowgraph puts it in make check."
+parent = "F-0056"
+realizes = 4
+about = [
+    "term",
+    "gate",
+]
+complexity = "medium"
+created = 2026-12-16 08:22:14+00:00
+
+[criterion]
+given = "a record whose main holds a term with no module, and a branch that adds a package named after no term"
+when = "fgraph shortfall --since main runs on the branch"
+invariants = [
+    "it exits 1 and names the new package alone",
+    "the term with no module, a gap main holds already, is not named",
+    "with no new gap it prints that there is none and exits 0",
+    "a ref git does not know is refused with exit 2 and named",
+    "fgraph shortfall with no --since prints and exits as before",
+]

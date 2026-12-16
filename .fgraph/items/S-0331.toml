@@ -171,3 +171,22 @@ mark = "open"
 kind = "finding"
 text = "Limits of fgraph shortfall --since, from the hand-back of lane opus-s0331 on 2026-12-16: a bytecode folder that git does not ignore counts as a file it could add, so it names its package now; a link is a name alone, where fgraph shortfall with no --since follows it and reads its types; not run, a part-of term covered only by a type in a file a sparse checkout leaves off the disk may show as a new gap, and a package name that is not UTF-8 may fail to print."
 noted = 2026-12-16 12:49:44+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph shortfall --since REF names only the gaps the state now has and REF has not, and reads both states by one rule: every file under src/ that git does not ignore. Each such file names its stem and its folders whatever its language, the types come from the Python files, and now includes uncommitted work, so a run on REF itself with nothing changed finds no new gap. The kinds are term-no-module and package-no-term; it exits 1 with one, 0 with none, printing no new gap since REF, and 2 for a ref git does not know or a record in no git work tree. Each state is read in a fixed number of git commands and nothing is stored. The tool of fgraph mcp takes no since. make check runs it last, and warns and goes on where git has no main. fgraph shortfall with no --since reads the disk. Why: a first build read Python files alone at REF and named an old package of one HTML file as new. Not taken: a read of HEAD as now; Python files alone on both sides; origin/main where main is absent. Decided by the coordinator on 2026-12-16; it holds S-0331#1 and S-0331#3, now standing with its files."
+noted = 2026-12-16 17:47:57+00:00
+mark = "standing"
+about = [
+    "term",
+    "gate",
+]
+governs = [
+    "src/flowgraph/shortfall/since.py",
+    "src/flowgraph/development/tree_git.py",
+    "mk/python.mk",
+]
+supersedes = [
+    "S-0331#1",
+    "S-0331#3",
+]

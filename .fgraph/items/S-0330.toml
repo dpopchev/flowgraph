@@ -54,3 +54,13 @@ noted = 2026-12-16 11:57:45+00:00
 supersedes = [
     "S-0330#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A landing that renames a governed file prints no governed line for it: branch_files lists the new path alone, since git reads the change as a rename, and the decision governs the old path. It is the case where the decision most needs a successor. Open: whether the read lists both paths, which changes the same field fgraph brief reads for the files a Task does not name (src/flowgraph/brief/not_named.py). A governed file that is deleted is listed. From the draft of sonnet-s0330 on 2026-12-16. For the close of F-0056."
+noted = 2026-12-16 11:57:46+00:00
+mark = "open"
+about = [
+    "landing",
+    "knowledge-line",
+]

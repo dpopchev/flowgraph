@@ -22,3 +22,12 @@ invariants = [
     "a commit of main that the remote lacks and that changes a file outside the record is refused by name, exit 2, with nothing pushed and no pull request opened",
     "a pull request of the record not merged within the wait bound is named as open, exit 0, and the next run takes up that same pull request and opens no second one",
 ]
+
+[[tasks]]
+id = "T-1970"
+state = "backlog"
+title = "Shorten the configuration module"
+description = "It changes src/flowgraph/record/config.py and src/flowgraph/record/layers.py. The first stands at 250 lines, the limit, and the key delivery.main takes it to 252 (sample edit of drafter opus-s0334). The sentences on the delivery keys in the module docstring of src/flowgraph/record/config.py move to the docstring of Delivery in src/flowgraph/record/layers.py. A refactor: no printed text changes and no doc shows the docstring. Read only: src/flowgraph/record/config_key.py, mk/python.mk. Out of bounds: any key, default or refusal."
+check = "bash -c 'test \"$(wc -l < src/flowgraph/record/config.py)\" -le 246 && uv run pytest -q -p no:cacheprovider tests/record/config'"
+expected_output = "src/flowgraph/record/config.py holds 246 lines or fewer, and the configuration behaves as before"
+created = 2026-12-16 19:43:21+00:00

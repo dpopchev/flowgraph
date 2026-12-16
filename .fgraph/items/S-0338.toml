@@ -1,0 +1,25 @@
+id = "S-0338"
+state = "backlog"
+title = "Raise the pushes of main refused by a policy of the remote that say the case and the key in one line from none to every one"
+description = "Governed by the standing decision of F-0057: fgraph names the key and never sets it or switches by itself. Today the landing is completed, the push fails with exit 2 and the lines it printed are lost (read of opus-f0057, 2026-12-16)."
+parent = "F-0057"
+realizes = 5
+about = [
+    "record",
+    "delivery",
+    "record-pull-request",
+]
+complexity = "low"
+created = 2026-12-16 19:20:12+00:00
+depends_on = [
+    "S-0335",
+]
+
+[criterion]
+given = "a record with delivery.push = true and delivery.main not set, a remote that refuses a direct push of main with TF402455, and a started Story S-0001 whose Tasks are completed"
+when = "fgraph land S-0001 runs"
+invariants = [
+    "one line says that the remote takes changes of main by pull request alone and names the key delivery.main = \"pull-request\"",
+    "the lines of the landing are printed before it",
+    "a push refused for another reason prints the words of git as before and names no key",
+]

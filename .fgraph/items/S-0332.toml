@@ -1,0 +1,26 @@
+id = "S-0332"
+state = "backlog"
+title = "Raise the landings that name a term whose types they changed and that their work item is not about from none to every one"
+description = "Waits for the numbers of the Spike Q-0025, on which the developer decides whether it is built as written."
+parent = "F-0056"
+realizes = 2
+about = [
+    "landing",
+    "model",
+]
+complexity = "medium"
+created = 2026-12-16 08:22:30+00:00
+depends_on = [
+    "Q-0025",
+    "S-0329",
+]
+
+[criterion]
+given = "a record with the term order, its module src/shop/order.py, and a started Story S-0002 about no term whose commits added a field to the type Order"
+when = "fgraph land S-0002 runs"
+invariants = [
+    "it prints one [WARN] line that names the term order and the type Order, and how to say it: tag the work item or note a line about the term",
+    "the landing is made and exits 0 with the warning printed",
+    "a work item that is about order, or holds a knowledge line about it, prints no such line",
+    "a landing that changed no type of a term prints no such line",
+]

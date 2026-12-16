@@ -102,12 +102,13 @@ commit = "9182a63ac840126aaea81c03898056187e590f81"
 
 [[tasks]]
 id = "T-1991"
-state = "backlog"
+state = "started"
 title = "Keep the note of the install of a release on main for the next record-pull-request"
 description = "It changes src/flowgraph/development/release_install.py, tests/functional/test_release_record_install.py (new), docs/reference.md (the sentence on the push of main after the install of a release, and its example) and docs/domain-model.md. Why it waits: carrying it would cost a second record-pull-request for each release. As the last Task of S-0336 it may also mend what the gate finds in src/flowgraph/development/release.py, src/flowgraph/development/release_tag.py, src/flowgraph/command/land_checks.py, tests/development/release/test_release_landing.py, tests/development/release/test_tags_landing.py, src/flowgraph/development/tag_git.py, src/flowgraph/development/steps.py, src/flowgraph/development/work_tree.py, tests/functional/fake_git.py, tests/development/git/test_differs_from.py, src/flowgraph/development/bump.py, tests/development/bump/test_bumped_before.py, tests/development/bump/test_bump_said.py, tests/development/bump/test_bump_release.py, src/flowgraph/command/release_record.py, src/flowgraph/command/record_pull_request.py, src/flowgraph/parser/command.py, tests/functional/test_release_record_pull.py, tests/functional/test_release_record_refused.py and tests/functional/test_release_record_open.py. Read only: src/flowgraph/development/install.py, src/flowgraph/store/release_store.py, src/flowgraph/development/commit.py, src/flowgraph/record/layers.py. Out of bounds: a second record-pull-request for the note."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_release_record_install.py"
 expected_output = "src/flowgraph/development/release_install.py: under delivery.main = \"pull-request\" a release whose install passes commits its note as before, does not push main and ends with the note of the install of vX.Y.Z waits on main for fgraph record push, exit 0; with the key left out it pushes main as before"
 created = 2026-12-16 21:33:56+00:00
+started = 2026-12-16 21:53:26+00:00
 
 [[knowledge]]
 kind = "finding"

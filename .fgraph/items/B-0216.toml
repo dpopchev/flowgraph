@@ -12,3 +12,13 @@ observed = "in a repository with no src/ and the term order-line, fgraph shortfa
 expected = "the first run prints beside that line that no src/ was read, exit 0 as before; the second run prints as before"
 steps = "git init -b main .; fgraph init; fgraph add term order-line --means 'one product and its quantity'; fgraph shortfall; mkdir -p src/shop; touch src/shop/__init__.py; fgraph shortfall"
 seen_on = "0.63.0"
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph shortfall --since main says nothing of a missing src/ either, run on 2026-12-16 on fgraph 0.63.0: with no src/ on both sides, or with src/ removed now, it prints no new gap since main, exit 0. And where main has no src/ and the branch adds the first, every term with no module is named as a new gap, exit 1, though the terms were there before: a repository that writes its vocabulary first and runs the check in its gate is stopped at its first code. Open, for the developer when B-0216 is ordered: whether a ref with no src/ counts its terms as gaps already there."
+noted = 2026-12-16 18:03:22+00:00
+mark = "open"
+about = [
+    "term",
+    "gate",
+]

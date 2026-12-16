@@ -7,8 +7,11 @@ about = [
     "landing",
     "knowledge-line",
 ]
-complexity = "low"
+complexity = "medium"
 created = 2026-12-16 08:22:13+00:00
+depends_on = [
+    "S-0329",
+]
 
 [criterion]
 given = "a started Story S-0002 whose commits changed hello.sh, which the standing decision S-0001#1 governs"

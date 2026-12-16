@@ -52,13 +52,15 @@ commit = "47342aa5949d34caea3e786b649425a4259fc3ed"
 
 [[tasks]]
 id = "T-1934"
-state = "started"
+state = "completed"
 title = "Drop the branch and the worktree of a Risk closed and print its last sha"
 description = "Order of effects, run in real git: the record of main is written and committed first, then the worktree is removed, then the branch is deleted with -D (it is unmerged by design), so a commit refused (a failing pre-commit hook) leaves main, the record, the worktree and the branch as they were, and a step git refuses after it (a locked worktree) leaves the Risk closed and the branch kept, exit 2 with the error of git followed by 'R-0001 is closed, its branch BRANCH is kept at SHA'. Dropped in the other order the branch would be gone with a refused write behind it. The sha is the short one (work_tree.short_sha(branch)), read before any step; the line is 'dropped branch BRANCH at SHA: git branch BRANCH SHA makes it again'. Nothing is asked of git with the development off, outside a git work tree, or when no branch wi/R-0001-* is there (a Risk in Backlog). branch_dropped(named, said, record, open_git) is added to risk_branch.py and called in command_said after branch_removed, for a complete that closes (decided before the write, as the record then says completed). command.py grows to 241 lines. Changes src/flowgraph/development/risk_branch.py, src/flowgraph/parser/command.py, tests/functional/test_risk_close.py (the BRANCH_DROPPED marks and their definition). No doc shows this line before the last Task. Read only: src/flowgraph/development/remove_started.py, src/flowgraph/development/steps.py. Out of bounds: src/flowgraph/mcp/."
 check = "uv run pytest -q --runxfail tests/functional/test_risk_close.py tests/functional/test_risk_close_beside.py tests/tracker/test_risk_close_move.py && ! grep -q 'BRANCH_DROPPED' tests/functional/test_risk_close.py"
 expected_output = "src/flowgraph/development/risk_branch.py drops the worktree and the branch of a Risk closed and says the sha of its last commit; the tests of tests/functional/test_risk_close.py named prints_its_branch, drops_its_worktree and drop_the_branch_of hold no BRANCH_DROPPED mark and pass."
 created = 2026-12-16 04:51:10+00:00
 started = 2026-12-16 04:55:02+00:00
+completed = 2026-12-16 04:56:01+00:00
+commit = "60ebc067aa413e052d6c2e4f75d932a55d174cf0"
 
 [[tasks]]
 id = "T-1935"

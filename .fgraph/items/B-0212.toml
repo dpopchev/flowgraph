@@ -1,0 +1,17 @@
+id = "B-0212"
+state = "backlog"
+title = "Cut the landings through a pull request whose own merge fgraph tracker push reads as a drift from every one seen to none"
+description = "Reported by the coordinator of cal-parser on 2026-12-16 in the inbox note cal-parser-protected-main; seen once, its cause not known."
+about = [
+    "tracker",
+    "counterpart",
+    "drift",
+    "pull-request",
+]
+created = 2026-12-16 13:15:12+00:00
+
+[criterion]
+observed = "after the landing of S-0004 of cal-parser through its pull request, fgraph tracker push printed: [WARN] S-0004 AB#3979 left as it is: it is Doing in the tracker, the record implies Done; the drift named the developer at 2026-12-16 09:30, the moment fgraph completed the pull request; fgraph tracker pull --resolution record S-0004 put it right"
+expected = "fgraph tracker push moves the counterpart of S-0004 to Done and prints no drift"
+steps = "No commands from an empty repository show it yet: it needs a project of Azure DevOps whose main takes pull requests alone. In words: with tracker.name set and development.merge pull-request, land a work item until its pull request is completed by fgraph and the work item is completed, then run fgraph tracker push. To be written against the fake of the tracker before it is worked."
+seen_on = "0.61.0"

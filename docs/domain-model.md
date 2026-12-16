@@ -5065,7 +5065,12 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   the lines of the landing are kept, the error output says `<id> is landed at <sha>,
   its record is not carried -- run fgraph record push` and the status is 2
   (`NOT_CARRIED`), as a failed install ends. A `LeftOpen` past the bound is said by
-  `carried_lines`, exit 0, the work item completed.
+  `carried_lines`, exit 0, the work item completed. A release that tags under it is
+  made by `released_by_pull_request` of `src/flowgraph/command/release_record.py`,
+  which `tags_by` hands to `release_trunk` as its `tag_release` (development imports
+  no module of command): the bump, then one `carry` with the whole sha of the bump
+  commit (`Committed.commit`) allowed, then the tag on the head of main, the merge
+  commit of the record-pull-request, and its push; main is pushed at no step.
 - `fgraph show` of a completed work item ends its text with `Done` and its JSON
   holds `done` (`null` before the completion): the six steps
   merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off` with its

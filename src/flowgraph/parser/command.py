@@ -26,6 +26,7 @@ from flowgraph.command.note import note_named
 from flowgraph.command.place import place_line
 from flowgraph.command.react import reacted
 from flowgraph.command.record_push import record_push_said
+from flowgraph.command.release_record import tags_by
 from flowgraph.command.remove import remove_named
 from flowgraph.command.start import start_feature_item
 from flowgraph.command.tracker_pull import tracker_said
@@ -229,7 +230,8 @@ def command_said(
         case "release":
             kept = (store, record, open_git, config)
             flags = {"bump_asked": args.bump, "yes": args.yes, "run_step": run_gate}
-            return release_trunk(args.version, *kept, **flags)
+            made = tags_by(config, open_tracker, now, wait)
+            return release_trunk(args.version, *kept, **flags, tag_release=made)
         case "sync":
             return sync_branch(record, open_git, config)
         case "tracker":

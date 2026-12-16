@@ -142,11 +142,13 @@ def carry(
     open_tracker: OpenTracker,
     now: Now,
     wait: Wait,
+    allowed: frozenset[str] = frozenset(),
 ) -> Carry:
     """Carry the commits main holds beyond its remote to the remote main by a record-pull-request.
 
     Nothing is opened when main holds none, the tracker neither; one that changes a file outside
-    the record folder is refused by judged, before the tracker is opened. Else, in order: main
+    the record folder is refused by judged, before the tracker is opened, unless its sha is
+    allowed, as the bump commit of a release is. Else, in order: main
     caught up, main pushed to the branch fgraph/record of the remote, the pull request to main
     opened, approved, completed with a merge commit and read again until merged, and main caught
     up again. A record-pull-request still open is taken up, no second one opened: the push brings
@@ -160,7 +162,7 @@ def carry(
     commits = work_tree.landing.ahead(MAIN)
     if not commits:
         return NOTHING
-    judged(commits, record.resolve().relative_to(work_tree.path.resolve()).as_posix())
+    judged(commits, record.resolve().relative_to(work_tree.path.resolve()).as_posix(), allowed)
     tracked = tracked_record(config, work_tree, open_tracker)
     work_tree.landing.catch_up(MAIN)
     held = found(RECORD_BRANCH, tracked)

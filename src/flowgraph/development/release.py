@@ -30,11 +30,14 @@ the tag, as releases/TAG.toml, committed on main and pushed under the push
 
 `[delivery] push` pushes the tag to the remote main tracks once it is made: a push that fails
 leaves the tag as it is, since a tag is never deleted. When the bump made a commit, main is
-pushed before the tag, so the remote holds the commit the tag names.
+pushed before the tag, so the remote holds the commit the tag names. Under `[delivery] main =
+"pull-request"` the caller gives the tail of the release that carries the bump by a
+record-pull-request in place of that push (tag_release).
 
 A landing tags main too: flowgraph.development.release_tag.
 """
 
+from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
 
@@ -120,6 +123,30 @@ def _bumped(work_tree: WorkTree, tag: str, config: Config, run_step: RunGate) ->
     return f"{said}pushed {MAIN} to {remote}\n"
 
 
+# What makes a release once its tag is computed, given the tag, the lines of the work items it
+# verifies, the work tree, the store, the record, the configuration and the runner of commands;
+# what fgraph says. Raises ReleaseError and GitError, as release_trunk.
+TagRelease = Callable[[str, str, WorkTree, Store, Path, Config, RunGate], Said]
+
+
+def released_by_push(
+    tag: str,
+    verified: str,
+    work_tree: WorkTree,
+    store: Store,
+    record: Path,
+    config: Config,
+    run_step: RunGate,
+) -> Said:
+    """Bump, tag the head of main, push under the delivery and install; what fgraph says."""
+    bumped = _bumped(work_tree, tag, config, run_step)
+    steps = work_tree.release
+    sha = steps.make_tag(tag, f"release {tag}", MAIN)
+    lines = f"{bumped}tagged {tag} at {sha}\n{pushed_tag(steps, tag, sha, config)}{verified}"
+    installed = installed_at_release(tag, work_tree, run_step, store, record, config)
+    return replace(installed, out=lines + installed.out)
+
+
 def release_trunk(
     asked: str | None,
     store: Store,
@@ -130,6 +157,7 @@ def release_trunk(
     bump_asked: Bump | None = None,
     yes: bool = False,
     run_step: RunGate = no_step,
+    tag_release: TagRelease = released_by_push,
 ) -> Said:
     """Tag the head of main with its next version, annotated; what fgraph says of the release.
 
@@ -150,6 +178,7 @@ def release_trunk(
     before it under the push when the bump made one. A bump refused is a ReleaseError, no tag.
     With `delivery.install` set, its command runs last, through run_step, after the tag and its
     push: a failure leaves the tag, with the status 2 and a warning; a pass is kept for the tag.
+    Once the tag is computed, tag_release makes the release, released_by_push unless given.
     """
     work_tree = open_git(record)
     if work_tree is None:
@@ -179,9 +208,5 @@ def release_trunk(
         tag = version_text(next_version(last, bump_asked or bump))
     else:
         tag = version_text(named)
-    bumped = _bumped(work_tree, tag, config, run_step)
-    sha = steps.make_tag(tag, f"release {tag}", MAIN)
-    lines = f"{bumped}tagged {tag} at {sha}\n{pushed_tag(steps, tag, sha, config)}"
-    lines += verified_by_release(by_release, tag)
-    installed = installed_at_release(tag, work_tree, run_step, store, record, config)
-    return replace(installed, out=lines + installed.out)
+    verified = verified_by_release(by_release, tag)
+    return tag_release(tag, verified, work_tree, store, record, config, run_step)

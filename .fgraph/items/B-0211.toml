@@ -9,6 +9,11 @@ agent = "haiku-b0211"
 commit = "161b6554d"
 amends = "S-0328"
 
+[verified]
+answer = "yes"
+text = "Run on main on 2026-12-16 after the landing at 161b6554d: README.md:12 reads Status: alpha; commands and file formats may still change. CONTRIBUTING.md:77 reads flowgraph keeps its own work in .fgraph/ since 0.4.0. With the three fixes together, uv run pytest of tests/functional/test_readme.py, test_agents.py and test_quickstart.py printed 51 passed. The two facts S-0328 was answered no for are both held."
+on = 2026-12-16 07:44:07+00:00
+
 [criterion]
 observed = "neither README.md, CONTRIBUTING.md nor a page under docs/ says that the project is early, as the Status of README.md at ae1617c68 did, or that flowgraph keeps its own work in .fgraph/ since 0.4.0, as the last row of its table did"
 expected = "README.md says the status of the project in one line, as the developer words it, and CONTRIBUTING.md says since which version flowgraph keeps its own work in .fgraph/"

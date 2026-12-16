@@ -25,6 +25,15 @@ check = "uv run pytest -q tests/functional/test_complete_risk_refused.py"
 expected_output = "src/flowgraph/item/risk_state.py holds check_risk_state, which complete_item runs for a Risk before it asks a commit, so a completed, removed or blocked Risk and a started one with a Task open in its worktree are refused in their own words"
 created = 2026-12-16 06:10:24+00:00
 
+[[tasks]]
+id = "T-1939"
+state = "backlog"
+title = "Document the state refusal of fgraph complete of a Risk"
+description = "Changes docs/reference.md (in the paragraph of the close of a Risk, after the line 'R-0001 has Tasks to complete first: T-0001' of a started Risk: the Tasks of a started Risk are read in its worktree, not in the copy of main, and any fgraph complete of a Risk is refused for its state before a commit is asked, with the development on, as 'R-0001 is completed already', 'R-0001 is removed already' and 'R-0001 is blocked: unblock it first'; the sentence wraps at 100 columns). This is the last Task of the work item: it also names the files its earlier Task changes, src/flowgraph/item/risk_state.py, src/flowgraph/item/moves.py and tests/functional/test_complete_risk_refused.py, so a gate failure in one of them is fixed and committed within it. Read only: docs/domain-model.md."
+check = "bash -c 'grep -q \"of a Risk is refused for the state of the\" docs/reference.md'"
+expected_output = "docs/reference.md says, under the close of a Risk, that fgraph complete of a Risk is refused for its state before a commit is asked, the Tasks of a started one read in its worktree"
+created = 2026-12-16 06:10:29+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "B-0207 holds the two refusals of fgraph complete of a Risk that S-0327 left (S-0327#3). Filed on the word of the developer of 2026-12-16 (recommend actions and then release). Noted by the coordinator on 2026-12-16."

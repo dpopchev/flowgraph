@@ -8,12 +8,13 @@ about = [
     "drift",
     "pull-request",
 ]
+complexity = "medium"
 created = 2026-12-16 13:15:12+00:00
 
 [criterion]
 observed = "after the landing of S-0004 of cal-parser through its pull request, fgraph tracker push printed: [WARN] S-0004 AB#3979 left as it is: it is Doing in the tracker, the record implies Done; the drift named the developer at 2026-12-16 09:30, the moment fgraph completed the pull request; fgraph tracker pull --resolution record S-0004 put it right"
 expected = "fgraph tracker push moves the counterpart of S-0004 to Done and prints no drift"
-steps = "No commands from an empty repository show it yet: it needs a project of Azure DevOps whose main takes pull requests alone. In words: with tracker.name set and development.merge pull-request, land a work item until its pull request is completed by fgraph and the work item is completed, then run fgraph tracker push. To be written against the fake of the tracker before it is worked."
+steps = "No commands from an empty repository show it: it needs a tracker, and no run is made against a real one. In words, as a test runs them on the fakes of git and of the tracker, the fake refusing a state a step does not accept as the port of Azure DevOps does: with tracker.name set and development.merge pull-request, push a Story to the tracker, start it, which moves its counterpart to Doing, and merge its pull request; complete it in the record by a command that reaches no tracker, as a record brought by a pull request made by hand does; then run fgraph tracker push."
 seen_on = "0.61.0"
 
 [[knowledge]]

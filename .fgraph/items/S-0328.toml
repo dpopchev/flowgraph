@@ -1,5 +1,5 @@
 id = "S-0328"
-state = "started"
+state = "completed"
 title = "Raise the main features README.md shows with a tested example from none to six"
 description = "A developer new to fgraph meets a long Status text and a table of features before the installation, and no example of a feature. README.md follows the template of makeareadme.com in the order the developer gave on 2026-12-16: a short introduction, the installation, then the usage of the main features with examples. The six features shown with a tested example: plan a Story and its Task; work it and land it; verify it and compute the next release; keep a decision that governs a file; name a term and read its links; read the brief an agent gets. Left out: any change to what fgraph does or prints."
 about = [
@@ -11,7 +11,9 @@ about = [
 complexity = "medium"
 created = 2026-12-16 06:48:50+00:00
 started = 2026-12-16 06:49:11+00:00
+completed = 2026-12-16 07:09:28+00:00
 agent = "sonnet-s0328"
+commit = "fa99fd523"
 
 [criterion]
 given = "git, and fgraph installed from a checkout of flowgraph"

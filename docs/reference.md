@@ -87,10 +87,16 @@ fgraph shortfall            # item-about-no-term (1)
 
 `fgraph shortfall --since REF` lists the gaps of the two kinds `term-no-module` and
 `package-no-term` alone that the state now has and REF has not (S-0331), so a team puts it in the
-gate of its repository and a gap already there stops nothing. Now is the disk under `src/` and the
-record as `fgraph shortfall` reads them, uncommitted work included; REF is read from git, its
-Python files under `src/` and its terms, in three git commands however many the files, and
-nothing is stored. A gap is new when its subject is listed now and was not at REF: a package added,
+gate of its repository and a gap already there stops nothing. The two states are read by one rule
+(S-0331#3): every file under `src/` that git does not ignore names its stem and its folders,
+whatever its language, and only a Python file is read for its types. Now is the record as `fgraph
+shortfall` reads it and the files under `src/` git tracks or could add, read from the disk,
+uncommitted work included, in one git command; REF is its files under `src/` and its terms, read
+from git in three git commands however many the files, and nothing is stored. An empty folder or
+one git ignores, as a folder left with a bytecode cache alone, names nothing on either side; a link
+or a submodule is a name alone; a file a sparse checkout leaves off the disk is still a file now.
+So a run on REF with nothing changed finds no new gap. `fgraph shortfall` with no `--since` reads
+every path under `src/` on the disk as before. A gap is new when its subject is listed now and was not at REF: a package added,
 a term added with no module, a term whose module the work removed; a part-of term covered at REF
 by a type in the module of its whole is no gap (S-0304). It prints the two kinds as `fgraph
 shortfall` does, each with its new gaps, or `no new gap since REF` when there is none, and ends

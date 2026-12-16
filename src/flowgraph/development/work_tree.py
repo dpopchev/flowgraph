@@ -102,9 +102,13 @@ class WorkTree:
     the first commit that touched it and after the last, None where it is absent on that side,
     in three git commands however many (S-0329); a commit git does not know is left out."""
     tree_at: Callable[[str, str], dict[str, str] | None] = reads_no_tree
-    """tree_at(ref, record) -> the text of each Python file under src/ and of each term file of the
-    record folder at the ref, by path from the top, in three git commands however many (S-0331);
-    None for a ref git does not know."""
+    """tree_at(ref, record) -> every path under src/ and each term file of the record folder at the
+    ref, by path from the top, with the text of each Python file and term file and an empty one for
+    any other file or link, in three git commands however many (S-0331); None for a ref git does
+    not know."""
+    source_files: Callable[[], list[str]] = lists_no_change
+    """source_files() -> the paths under src/ from the top, sorted, once each, of the files git
+    tracks or could add that the disk holds, in one git command however many (S-0331#3)."""
     changes_since: Callable[[datetime], list[tuple[datetime, list[str]]]] = knows_no_changes
     """changes_since(since) -> the committer time in UTC and the paths from the top of each commit
     of the history of HEAD committed at or after since, a merge by what it brought to its first
@@ -184,6 +188,7 @@ def open_git(directory: Path) -> WorkTree | None:
         changed_files_of=partial(changed_git.changed_files_of, top),
         sources_of=partial(types_git.sources_of, top),
         tree_at=partial(tree_git.tree_at, top),
+        source_files=partial(tree_git.source_files, top),
         changes_since=partial(since_git.changes_since, top),
         uncommitted_files=partial(uncommitted_git.uncommitted_files, top),
         branch_files=partial(uncommitted_git.branch_files, top, MAIN),

@@ -1,7 +1,8 @@
 """The terms no module is named after and the packages named after no term.
 
-A view that writes nothing. The modules are read from the disk under src/ (read_modules, the one
-effect); the two readers are pure over what it read and the terms given.
+A view that writes nothing. The modules are read from the disk under src/, every path there
+(read_modules) or the files git listed (listed_modules), the two effects; modules_of builds them
+from texts and the two readers are pure over what was read and the terms given.
 """
 
 from collections.abc import Iterable, Mapping, Sequence
@@ -81,20 +82,39 @@ def _modules(
 
 
 def modules_of(texts: Mapping[str, str]) -> Modules:
-    """The Modules of the Python files given as their texts by path from the top of a work tree.
+    """The Modules of the files given as their texts by path from the top of a work tree.
 
     The same answer as read_modules for the same files, but for the folders with no file, which a
-    text cannot name: git holds none. A path outside src/ or not ending in .py is not read.
+    text cannot name: git holds none. Every file under src/ names its stem and its folders,
+    whatever its language, and only the text of a .py file is read for its types (S-0331#3); a
+    path outside src/ is not read.
     """
     held = {
         PurePosixPath(path).parts[1:]: text
         for path, text in texts.items()
-        if path.startswith("src/") and path.endswith(".py")
+        if path.startswith("src/") and path.rstrip("/") != "src"
     }
     entries = {
         below[:size]: size < len(below) for below in held for size in range(1, len(below) + 1)
     }
-    return _modules(entries, held)
+    python = {below: text for below, text in held.items() if below[-1].endswith(".py")}
+    return _modules(entries, python)
+
+
+def listed_modules(root: Path, paths: Iterable[str]) -> Modules:
+    """Adapter: the Modules of the files listed by path from the root, as modules_of reads them.
+
+    The text of each Python file is read from the disk; a link or any other file is a name alone,
+    as git holds a link as the path it points to.
+    """
+    return modules_of({path: _source(root / path) for path in paths})
+
+
+def _source(path: Path) -> str:
+    """The text of a Python file that is no link; empty for any other path."""
+    if path.suffix != ".py" or path.is_symlink():
+        return ""
+    return _text(path)
 
 
 def read_modules(root: Path) -> Modules:

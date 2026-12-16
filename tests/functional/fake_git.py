@@ -340,8 +340,9 @@ class FakeGit:
         return {name: (was, now) for name, (was, now) in ends.items() if was != now}
 
     def tree_at(self, ref: str, record: str) -> dict[str, str] | None:
-        """The text of each Python file under src/ and of each term file of the record at the ref;
-        None for a ref the repository does not know."""
+        """Every file under src/ and each term file of the record at the ref, with the text of each
+        Python file and term file, an empty one for any other; None for a ref the repository does
+        not know."""
         self.tree_reads.append(ref)
         try:
             tree = self.at(ref).tree
@@ -350,10 +351,21 @@ class FakeGit:
         terms = f"{record}/terms/"
         return {
             name: held.decode(errors="replace")
+            if name.endswith(".py") or name.startswith(terms)
+            else ""
             for name, held in sorted(tree.items())
-            if (name.startswith("src/") and name.endswith(".py"))
-            or (name.startswith(terms) and name.endswith(".toml"))
+            if name.startswith("src/") or (name.startswith(terms) and name.endswith(".toml"))
         }
+
+    def source_files(self, top: Path) -> list[str]:
+        """The files under src/ the folder holds that its commit holds or no rule ignores."""
+        held = self.head(top).tree
+        return [
+            name
+            for name in sorted(read_tree(top))
+            if name.startswith("src/")
+            and (name in held or self.ignore_rule(top, top / name) is None)
+        ]
 
     @staticmethod
     def text(tree: Tree, name: str) -> str | None:
@@ -548,6 +560,7 @@ class FakeGit:
             changed_files_of=self.changed_files_of,
             sources_of=self.sources_of,
             tree_at=self.tree_at,
+            source_files=partial(self.source_files, top),
             changes_since=partial(self.changes_since, top),
             uncommitted_files=lambda: self.uncommitted(top),
             branch_files=lambda: differs(

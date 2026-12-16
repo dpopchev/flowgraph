@@ -15,6 +15,11 @@ completed = 2026-12-16 12:54:17+00:00
 agent = "opus-s0331"
 commit = "0dadc8ae7"
 
+[verified]
+answer = "yes"
+text = "Run on main on 2026-12-16 by runner sonnet-s0331 after the landing at 0dadc8ae7, in a throwaway repository whose main holds the term ledger with no module, the term widget with its package and the package legacy with no term. 1 and 2: on a branch that adds the package parcel, fgraph shortfall --since main printed term-no-module (0), package-no-term (1), parcel, exit 1 in text and JSON; ledger and legacy not named. 3: on main and on a branch that changes a function alone, no new gap since main, exit 0. 4: nosuchref is a ref git does not know, exit 2, nothing on the output. 5: with no --since the text and the JSON are those of the installed 0.61.0 by diff, exit 0. Also, once the term parcel was added on main and merged into the branch: no new gap since main, exit 0."
+on = 2026-12-16 12:55:41+00:00
+
 [criterion]
 given = "a record whose main holds a term with no module, and a branch that adds a package named after no term"
 when = "fgraph shortfall --since main runs on the branch"

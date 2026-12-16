@@ -25,12 +25,13 @@ invariants = [
 
 [[tasks]]
 id = "T-1940"
-state = "backlog"
+state = "started"
 title = "Write CONTRIBUTING.md from the Develop section of the README"
 description = "CONTRIBUTING.md holds what a contributor needs: the requirements (uv, make, the Python of the version file), the make targets with what each does, what make smoke, make bench and the line limit of make check hold, and that a change lands through a work item of the record. Every fact of the Develop section is kept, each target checked against make help. Plain ASCII. Read only: README.md, Makefile, mk/python.mk, mk/wheel.mk. Out of bounds: every file of the source and of the tests."
 check = "grep -q 'make bench' CONTRIBUTING.md"
 expected_output = "created: CONTRIBUTING.md"
 created = 2026-12-16 06:48:59+00:00
+started = 2026-12-16 06:49:32+00:00
 
 [[tasks]]
 id = "T-1941"

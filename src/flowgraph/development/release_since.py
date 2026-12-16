@@ -7,13 +7,15 @@ or a commit git does not know, is held when it was completed by the time the tag
 plan is what a release with no flag that tags says: the version, why and the flags that tag it.
 """
 
+import re
 from collections.abc import Iterator
 
 from flowgraph.criterion import Hazard, Hypothesis
 from flowgraph.development.commit import ReleaseSteps, Said
 from flowgraph.development.version import MINOR_KINDS, Bump, Version, is_released, version_text
 from flowgraph.store.store import HELD_KINDS, Store
-from flowgraph.work_item import Kind, WorkItemRow
+from flowgraph.story.model import STORY
+from flowgraph.work_item import Kind, WorkItemRow, make_work_item_id
 
 # The state a row of a completed work item is in.
 COMPLETED = "completed"
@@ -54,13 +56,54 @@ def kinds_since(store: Store, last: Version | None, steps: ReleaseSteps) -> list
     return [kind for kind, _ in completed_since(store, last, steps)]
 
 
-def unverified_ids(since: list[tuple[Kind, WorkItemRow]]) -> list[str]:
-    """The ids of the work items that take an answer of their closing and hold none, as read."""
+def unverified_ids(
+    since: list[tuple[Kind, WorkItemRow]], excused: list[str] | None = None
+) -> list[str]:
+    """The ids of the work items that take an answer of their closing and hold none, as read,
+    those of `excused` left out."""
     return [
         row.id
         for kind, row in since
-        if not {Hypothesis, Hazard} & set(kind.takes) and not row.verified
+        if not {Hypothesis, Hazard} & set(kind.takes)
+        and not row.verified
+        and row.id not in (excused or [])
     ]
+
+
+def not_verified(ids: list[str], last: Version | None) -> str:
+    """What a release says while work items completed since the last tag hold no answer."""
+    since = "" if last is None else f" since {version_text(last)}"
+    return f"{', '.join(ids)} not verified{since}: no release -- run fgraph verify on each first"
+
+
+# What a When opens with when its Story is a release: the command alone, with or without `runs`,
+# or the command with --yes, --patch, --minor or --version X, whatever words follow.
+RELEASE_WHEN = re.compile(
+    r"fgraph release(?:(?: runs)?$| (?:--yes|--patch|--minor|--version \S+)(?:$|\s))"
+)
+
+
+def release_stories(since: list[tuple[Kind, WorkItemRow]], store: Store) -> list[str]:
+    """The ids of the Stories holding no answer whose When opens with the command that tags."""
+    return [
+        row.id
+        for kind, row in since
+        if kind == STORY
+        and not row.verified
+        and RELEASE_WHEN.match(
+            store.find_work_item_detail(make_work_item_id(kind, int(row.id[2:]))).when.strip()
+        )
+    ]
+
+
+def verified_by_release(ids: list[str], tag: str) -> str:
+    """What a release that tagged says of each such Story: the run is its answer, and the command
+    that keeps it."""
+    return "".join(
+        f"{item} is verified on the run of {tag}: keep the answer with "
+        f"fgraph verify {item} --yes TEXT or --no TEXT\n"
+        for item in ids
+    )
 
 
 def kinds_said(since: list[tuple[Kind, WorkItemRow]], bump: Bump) -> str:

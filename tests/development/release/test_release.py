@@ -15,7 +15,7 @@ from flowgraph.development.scope import NotOnMainError
 from flowgraph.development.version import Bump, VersionError
 from flowgraph.record import Config, make_config
 from flowgraph.store.store import Store
-from flowgraph.work_item import Kind, WorkItemRow
+from flowgraph.work_item import Kind, WorkItemDetail, WorkItemId, WorkItemRow, work_item_id_text
 
 pytestmark = pytest.mark.command
 
@@ -59,16 +59,27 @@ def row(
     )
 
 
-def store(rows: Mapping[str, Sequence[WorkItemRow]]) -> Store:
-    """The store of a record holding the rows, by the prefix of their kind."""
+def store(
+    rows: Mapping[str, Sequence[WorkItemRow]], whens: Mapping[str, str] | None = None
+) -> Store:
+    """The store of a record holding the rows, by the prefix of their kind.
+
+    It answers the When of a work item from `whens`, by id: `an action` for one it names not.
+    """
 
     def find_work_item_rows(kind: Kind) -> list[WorkItemRow]:
         return list(rows.get(kind.prefix, ()))
 
+    def find_work_item_detail(item_id: WorkItemId) -> WorkItemDetail:
+        text = work_item_id_text(item_id)
+        return WorkItemDetail(
+            text, "a title", "completed", "", [], when=(whens or {}).get(text, "an action")
+        )
+
     return Store(
         find_work_item_rows=find_work_item_rows,
         load_work_item=never,
-        find_work_item_detail=never,
+        find_work_item_detail=find_work_item_detail,
         find_task_ids=never,
         save_work_item=never,
         load_queue=never,
@@ -119,9 +130,10 @@ def released(
     tree: WorkTree,
     asked: str | None = None,
     config: Config = OFF,
+    whens: Mapping[str, str] | None = None,
 ) -> Said:
     """Release the trunk of the record holding the rows in the work tree."""
-    return release_trunk(asked, store(rows), RECORD, lambda _: tree, config, yes=True)
+    return release_trunk(asked, store(rows, whens), RECORD, lambda _: tree, config, yes=True)
 
 
 class TestAStoryCompletedSinceTheLastTag:
@@ -461,6 +473,26 @@ def test_a_version_asked_for_does_not_pass_the_refusal() -> None:
     rows = {"S": [row("S-0001", "c0000a1", verified="")]}
     with pytest.raises(UnverifiedError, match=not_verified("S-0001")):
         released(rows, work_tree([], ["v0.1.0"]), "v1.0.0")
+
+
+def test_a_story_whose_when_is_the_release_is_let_through_and_its_line_is_said() -> None:
+    rows = {"S": [row("S-0001", "c0000a1", verified="")]}
+    whens = {"S-0001": "fgraph release --version v0.1.0 runs"}
+    said = released(rows, work_tree([], ["v0.1.0"]), whens=whens)
+    assert said.out == (
+        f"tagged v0.2.0 at {HEAD}\nS-0001 is verified on the run of v0.2.0: keep the answer "
+        "with fgraph verify S-0001 --yes TEXT or --no TEXT\n"
+    )
+
+
+def test_a_story_whose_when_is_the_release_does_not_excuse_a_bug() -> None:
+    rows = {
+        "S": [row("S-0001", "c0000a1", verified="")],
+        "B": [row("B-0001", "c0000b2", verified="")],
+    }
+    whens = {"S-0001": "fgraph release runs"}
+    with pytest.raises(UnverifiedError, match=not_verified("B-0001")):
+        released(rows, work_tree([], ["v0.1.0"]), whens=whens)
 
 
 def test_a_verified_story_beside_one_that_holds_no_answer_names_the_second_alone() -> None:

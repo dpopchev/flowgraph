@@ -100,6 +100,7 @@ def test_the_keys_of_a_work_item_are_its_parts_and_each_relation() -> None:
         "supersedes",
         "terms",
         "title",
+        "types",
     ]
 
 

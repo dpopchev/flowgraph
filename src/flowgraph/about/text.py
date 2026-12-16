@@ -2,6 +2,7 @@
 
 from datetime import UTC, tzinfo
 
+from flowgraph.about.changed import Changed
 from flowgraph.about.links import FileLinks, ItemLinks, TermLinks, Touching
 from flowgraph.about.model import ModelMember, ModelType
 from flowgraph.about.modelled import ModelFile
@@ -29,11 +30,31 @@ def item_text(links: ItemLinks, zone: tzinfo = UTC) -> str:
             ],
         ),
     ]
-    return f"{links.id}  {links.title}\n" + "".join(
-        f"  {heading} ({len(lines)})\n" + "".join(f"    {line}\n" for line in lines)
-        for heading, lines in sections
-        if lines
+    return (
+        f"{links.id}  {links.title}\n"
+        + "".join(
+            f"  {heading} ({len(lines)})\n" + "".join(f"    {line}\n" for line in lines)
+            for heading, lines in sections
+            if lines
+        )
+        + _types_text(links.types)
     )
+
+
+def _types_text(types: Changed | None) -> str:
+    """The types a work item changed: `types (N)`, each term and no term with its types, or
+    `types  none changed`; empty for a work item with no commit (S-0329)."""
+    if types is None:
+        return ""
+    if not types.types:
+        return "  types  none changed\n"
+    text = f"  types ({len(types.types)})\n"
+    for place, each in enumerate(types.types):
+        if place == 0 or types.types[place - 1].term != each.term:
+            text += f"    {each.term or 'no term'}\n"
+        detail = f"  {', '.join(each.detail)}" if each.detail else ""
+        text += f"      {each.name}  {each.path}  {each.change}{detail}\n"
+    return text
 
 
 def term_about_text(links: TermLinks, zone: tzinfo = UTC) -> str:

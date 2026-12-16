@@ -2,7 +2,6 @@
 
 Run end to end on the fake of git, the commits of the Tasks of a started Story each changing
 files of src/shop; the types are the net of those commits, listed under their term or under none.
-The tests are strict xfails until the types a work item changed are listed.
 """
 
 import json
@@ -15,7 +14,7 @@ from tests.functional.command import Outcome
 from tests.functional.fake_git import FakeGit
 from tests.functional.land_setup import ADD_STORY, ADD_TASK, DEVELOPMENT, WORKTREE, fgraph
 
-pytestmark = [pytest.mark.functional, pytest.mark.xfail(strict=True, reason="S-0329")]
+pytestmark = pytest.mark.functional
 
 ORDER = "src/shop/order.py"
 SHIPPING = "src/shop/shipping.py"
@@ -53,8 +52,8 @@ def worked(tmp_path: Path, before: Edit, *tasks: Edit) -> tuple[FakeGit, Path]:
     write(checkout, before)
     repo.commit_all(checkout, "chore: the shop before the Story")
     fgraph(ADD_STORY, checkout, repo)
-    for _ in tasks:
-        fgraph(ADD_TASK, checkout, repo)
+    for edit in tasks:
+        fgraph([*ADD_TASK[:-4], "--output", " and ".join(edit), *ADD_TASK[-2:]], checkout, repo)
     fgraph(["start", "S-0001"], checkout, repo)
     worktree = tmp_path / WORKTREE
     for place, edit in enumerate(tasks, 1):
@@ -116,7 +115,7 @@ def test_a_file_that_is_not_python_is_skipped_and_named_with_exit_zero(tmp_path:
     assert (
         shown.status,
         "src/shop/broken.py is not valid Python" in shown.err,
-        CHANGED in shown.out,
+        "types (1)\n    order\n      Order  src/shop/order.py  changed" in shown.out,
     ) == (
         0,
         True,

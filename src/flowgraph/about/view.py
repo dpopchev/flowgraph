@@ -15,6 +15,7 @@ from typing import assert_never
 
 from flowgraph.about.carried import term_files_here
 from flowgraph.about.file import file_links, is_file_here, is_governed, is_touched
+from flowgraph.about.item_types import item_types
 from flowgraph.about.links import (
     About,
     ItemLinks,
@@ -64,8 +65,11 @@ def _feature_line(text: str, store: Store) -> Linked:
     return Linked(text, feature_bucket(held, states), held.title)
 
 
-def _item_links(detail: WorkItemDetail, store: Store) -> ItemLinks:
-    """The relations of a work item, in the order the view lists them, each with its links."""
+def _item_links(
+    detail: WorkItemDetail, store: Store, directory: Path, open_git: OpenGit
+) -> ItemLinks:
+    """The relations of a work item, in the order the view lists them, each with its links,
+    then the types its commits changed, read from the git of the directory."""
     detail = bucketed(detail, store)
     record = record_standing(store, held_rows_by_id)
     titles = {row.id: row.title for row in held_rows_by_id(store).values()}
@@ -84,7 +88,8 @@ def _item_links(detail: WorkItemDetail, store: Store) -> ItemLinks:
         "amended by": _listed(detail.amended_by, titles, record),
     }
     knowledge = superseded_rows(detail.id, detail.knowledge, store)
-    return ItemLinks(detail.id, detail.title, links, _terms(detail.about, store), knowledge)
+    types = item_types(detail, store, directory, open_git)
+    return ItemLinks(detail.id, detail.title, links, _terms(detail.about, store), knowledge, types)
 
 
 def _feature_links(detail: FeatureDetail, feature: FeatureId, store: Store) -> ItemLinks:
@@ -220,6 +225,6 @@ def about_links(item: str, store: Store, directory: Path, open_git: OpenGit, rec
             detail = feature_detail(store.features.load_feature(feature))
             return _feature_links(detail, feature, store)
         case WorkItemId() as work_item:
-            return _item_links(store.find_work_item_detail(work_item), store)
+            return _item_links(store.find_work_item_detail(work_item), store, directory, open_git)
         case _ as unreachable:
             assert_never(unreachable)

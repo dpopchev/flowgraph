@@ -9,6 +9,7 @@ sorted and the text ends with a newline, so two runs on one record print the sam
 import json
 from typing import Any, assert_never
 
+from flowgraph.about.changed import Changed
 from flowgraph.about.links import (
     About,
     FileLinks,
@@ -74,7 +75,25 @@ def _item(links: ItemLinks) -> Part:
         },
         "terms": [{"meaning": term.meaning, "name": term.name} for term in links.terms],
         "knowledge": with_refs(links.id, [_row(row) for row in links.knowledge]),
+        **({} if prefix == "F" else {"types": _types(links.types)}),
     }
+
+
+def _types(types: Changed | None) -> list[Part] | None:
+    """The types a work item changed, each with its term (null for none), path, how it changed
+    and its detail; null for a work item with no commit."""
+    if types is None:
+        return None
+    return [
+        {
+            "change": each.change.value,
+            "detail": list(each.detail),
+            "name": each.name,
+            "path": each.path,
+            "term": each.term,
+        }
+        for each in types.types
+    ]
 
 
 def _term(links: TermLinks) -> Part:

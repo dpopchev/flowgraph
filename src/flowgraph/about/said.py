@@ -1,5 +1,6 @@
 """What fgraph about says of one id: its answer, and a warning for each module left out (S-0294)."""
 
+from collections.abc import Iterable
 from datetime import UTC, tzinfo
 from pathlib import Path
 from typing import assert_never
@@ -32,7 +33,8 @@ def about_said(
     links = about_links(item, store, directory, open_git, record)
     match links:
         case ItemLinks():
-            return Said(about_json(links) if chosen != TEXT else item_text(links, zone))
+            out = about_json(links) if chosen != TEXT else item_text(links, zone)
+            return Said(out, _warned(links.types.unread if links.types else (), "types", item))
         case FileLinks():
             return Said(about_json(links) if chosen != TEXT else file_text(links, zone))
         case TermLinks():
@@ -41,14 +43,15 @@ def about_said(
                 if chosen != TEXT
                 else term_head(links.name, store, zone) + term_about_text(links, zone)
             )
-            return Said(out, _warned(links, item))
+            return Said(out, _warned(links.unread, "model", item))
         case _ as unreachable:
             assert_never(unreachable)
 
 
-def _warned(links: TermLinks, term: str) -> str:
-    """One warning line for each module of the term that is not valid Python."""
+def _warned(unread: Iterable[str], what: str, item: str) -> str:
+    """One warning line for each module of the item that is not valid Python, left out of its
+    model (a term) or of its types (a work item)."""
     return "".join(
-        f"fgraph: warning: {path} is not valid Python: left out of the model of {term}\n"
-        for path in links.unread
+        f"fgraph: warning: {path} is not valid Python: left out of the {what} of {item}\n"
+        for path in unread
     )

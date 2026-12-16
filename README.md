@@ -9,6 +9,8 @@ checks and the decisions of a project kept in plain files next to its code. Its
 command is `fgraph`. The record is a folder of TOML files tracked by git, so git
 is its history and its backup.
 
+Status: alpha; commands and file formats may still change.
+
 ## Installation
 
 You need git, `make`, [uv](https://docs.astral.sh/uv/) and Python 3.14. Then:

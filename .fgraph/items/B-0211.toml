@@ -15,21 +15,39 @@ seen_on = "fa99fd523"
 
 [[tasks]]
 id = "T-1944"
-state = "backlog"
+state = "completed"
 title = "Write the status line under the introduction of README.md"
 description = "README.md gains one paragraph of one line between the introduction and the heading Installation, word for word: Status: alpha; commands and file formats may still change. Nothing else of the page changes, and uv run pytest tests/functional/test_readme.py stays green. Read only: tests/functional/test_readme.py, pyproject.toml. Out of bounds: every other file."
 check = "grep -q '^Status: alpha; commands and file formats may still change' README.md"
 expected_output = "changed: README.md"
 created = 2026-12-16 07:14:52+00:00
+started = 2026-12-16 07:15:44+00:00
+completed = 2026-12-16 07:22:18+00:00
+commit = "2e5231e6b1a9dee77c93f4534d20d258fe00c355"
 
 [[tasks]]
 id = "T-1945"
-state = "backlog"
+state = "completed"
 title = "Write in CONTRIBUTING.md since which version flowgraph keeps its own work"
 description = "The first sentence of the section A change lands through a work item of CONTRIBUTING.md says that flowgraph keeps its own work in its record since 0.4.0, the words since 0.4.0 on one line. Nothing else changes. Out of bounds: every other file."
 check = "grep -q 'since 0\\.4\\.0' CONTRIBUTING.md"
 expected_output = "changed: CONTRIBUTING.md"
 created = 2026-12-16 07:14:53+00:00
+started = 2026-12-16 07:22:26+00:00
+completed = 2026-12-16 07:29:28+00:00
+commit = "a8554ec99b3c3a015cf62903b4b1fceeb1d8447f"
+
+[[tasks]]
+id = "T-1949"
+state = "completed"
+title = "Correct what CONTRIBUTING.md says began at 0.4.0"
+description = "In CONTRIBUTING.md the sentence reads: flowgraph keeps its own work in `.fgraph/` since 0.4.0, with the development turned on: run `uv run fgraph status` in the checkout to see what is next. It is the record that began at 0.4.0, not the development. The paragraph is wrapped at 80 columns. In README.md the status line ends with a full stop. Nothing else changes, and the test of the README stays green. Read only: tests/functional/test_readme.py. Out of bounds: every other file."
+check = "grep -q 'since 0\\.4\\.0, with the development' CONTRIBUTING.md"
+expected_output = "changed: CONTRIBUTING.md and README.md"
+created = 2026-12-16 07:29:54+00:00
+started = 2026-12-16 07:30:09+00:00
+completed = 2026-12-16 07:36:34+00:00
+commit = "a71a845df9ece727e9020cbf68f8d0589a87ac00"
 
 [[knowledge]]
 kind = "decision"

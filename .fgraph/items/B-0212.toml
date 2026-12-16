@@ -26,6 +26,15 @@ check = "uv run pytest -q tests/tracker/test_push_after_arrival.py"
 expected_output = "src/flowgraph/tracker/step.py: fgraph tracker push moves to Done, with nothing printed, the counterpart in Doing of a completed Story whose last-written state is To Do; one a person moved back to Doing after Done was written, and one a person removed, are still left as they are with the [WARN] line"
 created = 2026-12-16 23:04:32+00:00
 
+[[tasks]]
+id = "T-1997"
+state = "backlog"
+title = "Leave the states fgraph can have sent out of the drifts"
+description = "It changes src/flowgraph/tracker/drift.py, tests/tracker/test_drift_after_arrival.py (new) and docs/domain-model.md (what a drift is). As the last Task of B-0212 it may also mend what the gate finds in src/flowgraph/tracker/earlier.py, src/flowgraph/tracker/step.py, tests/tracker/test_push_after_arrival.py, tests/tracker/test_earlier.py and docs/reference.md. Read only: src/flowgraph/tracker/last.py, tests/tracker/test_drift.py, tests/tracker/test_drift_command.py, tests/tracker/test_drift_blocked.py. Out of bounds: the drift of a title, a description and the blocked tag; fgraph tracker pull; src/flowgraph/command/land.py, src/flowgraph/development/delivery.py."
+check = "uv run pytest -q tests/tracker/test_drift_after_arrival.py"
+expected_output = "src/flowgraph/tracker/drift.py: fgraph tracker drift prints the record and the tracker are in step for that counterpart in Doing, and still lists the state of one a person moved back to Doing after Done was written"
+created = 2026-12-16 23:04:34+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "fgraph tracker push leaves a counterpart that fgraph itself moved to Doing as a drift once its work item is completed and the step of the completion never reached the tracker: the step after a start writes no state to tracker-last.toml, so the push knows To Do and Done alone. Shown on the fakes by sonnet-b0212 on 2026-12-17 on main at 08621c3e0, with the tracker down during the landing. No revision, author or date decides a drift, so a revision the host writes at the completion of a pull request is not the cause. Open: whether cal-parser met it this way; its landing had its push of main refused, and a landing that ends in that error never steps the counterpart (src/flowgraph/parser/command.py, read, not run yet)."

@@ -50,6 +50,15 @@ started = 2026-12-16 21:16:43+00:00
 completed = 2026-12-16 21:27:13+00:00
 commit = "f1ae0d6c8212f6e09f5a171eff40f7732f17bf05"
 
+[[tasks]]
+id = "T-1984"
+state = "backlog"
+title = "Correct what docs/reference.md says of the rerun after a policy refusal at the merge"
+description = "It changes docs/reference.md. Why: the text of T-1982 says the rerun goes on once the key is set, under an example that merges on main with --message; there the merge is on the local main already, changes files outside the record, and the rerun under the key is refused (S-0338#1, read in the code). The case is run first, by the CLI on a throwaway repository with a local bare remote whose hook refuses main with TF402455: the landing refused, the three keys set with a made-up tracker that is never reached, the landing run again; the docs then say what it printed, in one or two sentences, and that the developer brings that merge to the remote by a pull request of your own, the words the check reads. Nothing is sent to a host and no token file but a made-up one is read. Read only: src/flowgraph/command/land_record.py, src/flowgraph/command/land.py, src/flowgraph/development/delivery.py. Out of bounds: the line fgraph prints; every other file."
+check = "grep -q 'by a pull request of your own' docs/reference.md"
+expected_output = "docs/reference.md says, beside the example of the push refused at the merge, that the rerun goes on under development.merge = pull-request, and what the rerun prints where the merge was made on main itself, with the words: by a pull request of your own"
+created = 2026-12-16 21:28:17+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Where development.merge merges on main itself, the line of S-0338 does not bring the developer all the way: the merge is already on the local main, it changes files outside the record, and with the key set the rerun of the landing refuses it (read in src/flowgraph/command/land.py and src/flowgraph/command/land_record.py by haiku-s0338, not run). The developer brings that merge to the remote by a pull request of their own. Under development.merge = pull-request, the case F-0057 was asked for, main holds commits of the record alone and the rerun goes on. Left out of S-0338 too: a tag whose push the same policy refuses, and the pushes of fgraph release with delivery.main not set, which name no key."

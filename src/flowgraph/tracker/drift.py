@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from datetime import datetime, tzinfo
 
 from flowgraph.record.tracker import Tracker
+from flowgraph.tracker.earlier import sent_since
 from flowgraph.tracker.last import flag
 from flowgraph.tracker.plain_text import taken_text
 from flowgraph.tracker.port import Seen
@@ -86,8 +87,10 @@ def _drifts_of_row(
             plain(written.get("description", "")),
         ),
     ]
-    if state is not None:
-        fields.append(("state", state, seen.state, written.get("state")))
+    kept = written.get("state")
+    sent = () if kept is None else sent_since(kept, row.bucket, tracker.states)
+    if state is not None and seen.state not in sent:
+        fields.append(("state", state, seen.state, kept))
     held = flag(tracker.tag_blocked in _tags(seen.tags))
     fields.append(("blocked", flag(row.blocked), held, written.get("blocked")))
     return [

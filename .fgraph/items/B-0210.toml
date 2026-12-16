@@ -1,5 +1,5 @@
 id = "B-0210"
-state = "backlog"
+state = "started"
 title = "Cut the keys README.md says fgraph tracker plan stops without, though it runs without them, from five to none"
 about = [
     "tracker",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-16 07:09:50+00:00
+started = 2026-12-16 07:15:15+00:00
+agent = "haiku-b0210"
 filed_during = "S-0328"
 
 [criterion]

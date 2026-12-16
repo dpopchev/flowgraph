@@ -15,3 +15,15 @@ observed = "The help exits 0 and ends its text on what the delivery did with: \"
 expected = "The help exits 0 and says that the landing prints \"installed: CMD passed\" under delivery.install, and none when delivery.install_at is release."
 steps = "fgraph land --help"
 seen_on = "5c734f50c"
+
+[[knowledge]]
+kind = "finding"
+text = "B-0208 holds the help of fgraph land that leaves delivery.install_at out (B-0200#1). Filed on the word of the developer of 2026-12-16 (recommend actions and then release). Noted by the coordinator on 2026-12-16."
+noted = 2026-12-16 05:53:12+00:00
+about = [
+    "landing",
+    "delivery",
+]
+supersedes = [
+    "B-0200#1",
+]

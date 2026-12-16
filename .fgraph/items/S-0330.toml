@@ -1,0 +1,21 @@
+id = "S-0330"
+state = "backlog"
+title = "Raise the landings that name the standing decisions governing the files they changed from none to every one"
+parent = "F-0056"
+realizes = 3
+about = [
+    "landing",
+    "knowledge-line",
+]
+complexity = "low"
+created = 2026-12-16 08:22:13+00:00
+
+[criterion]
+given = "a started Story S-0002 whose commits changed hello.sh, which the standing decision S-0001#1 governs"
+when = "fgraph land S-0002 runs"
+invariants = [
+    "it prints the ref S-0001#1 with its first sentence, as a decision to keep or to replace",
+    "a decision that a line noted on S-0002 supersedes is not printed",
+    "a landing that changed no governed file prints no such line",
+    "the landing is made whether or not a decision is printed",
+]

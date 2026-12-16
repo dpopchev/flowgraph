@@ -63,12 +63,13 @@ commit = "ad2319d38d1186cd26fae0f01f02324449db142d"
 
 [[tasks]]
 id = "T-1973"
-state = "backlog"
+state = "started"
 title = "Open a pull request linked to no work item and complete it with a merge commit through the tracker port"
 description = "It changes src/flowgraph/tracker/port_pull.py, src/flowgraph/tracker/port.py, src/flowgraph/tracker/azure_pull.py, src/flowgraph/command/land_pull.py (approved takes the kind of merge and the landing passes the default, so the decision of S-0283 is kept), src/flowgraph/command/land_tracked.py (Tracked.linked may be none), tests/tracker/pushed.py (the completion of the fake takes the kind of merge and keeps it), tests/tracker/test_azure_approve.py and tests/tracker/test_azure_record_pull.py (new). Until the fake takes it, tests/functional/test_land_tracker_agent_rerun.py, tests/functional/test_land_tracker_approve.py, tests/functional/test_land_tracker_policy.py and tests/functional/test_land_tracker_settle.py fail too; they are not edited. Every run is against the fakes: nothing is sent to a host and no token is read. Read only: src/flowgraph/tracker/azure_send.py, src/flowgraph/tracker/azure.py, tests/functional/test_land_tracker_agent_rerun.py, tests/functional/test_land_tracker_approve.py, tests/functional/test_land_tracker_policy.py, tests/functional/test_land_tracker_settle.py. Out of bounds: how a landing opens, finds and approves its pull request."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_record_pull.py"
 expected_output = "src/flowgraph/tracker/port_pull.py takes a pull request linked to no work item and a completion that asks for the default of the repository or for a merge commit; src/flowgraph/tracker/azure_pull.py leaves workItemRefs out for the first and sets completionOptions.mergeStrategy to noFastForward for the merge commit; the request of a landing is unchanged"
 created = 2026-12-16 19:43:25+00:00
+started = 2026-12-16 19:54:49+00:00
 
 [[tasks]]
 id = "T-1974"

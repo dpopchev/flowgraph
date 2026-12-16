@@ -63,12 +63,13 @@ commit = "75330cb1914bfcef5227b6baafa4ca5122b6b3d0"
 
 [[tasks]]
 id = "T-1954"
-state = "backlog"
+state = "started"
 title = "Show the types a work item changed in fgraph about"
 description = "The text of fgraph about of a work item gains a heading types (N), under it each term with its types, their path, the word added, changed or removed and their detail, then no term with the types no term covers; types  none changed when its commits changed none, and no line with no commit. The JSON gains the key types, null with no commit, and a Feature gains no key. The commits are those of its Tasks, the commit of the work item only where no Task has one. A file that is not Python is named on the error stream as the read of a term names it. The xfail marks of tests/functional/test_about_item_types.py leave and nothing of it is weakened. Also changed: tests/functional/test_about_item_reads.py, new, one read of the sources for a work item of four Tasks; tests/about/test_item_types_text.py, new; tests/about/test_about_document.py and tests/functional/test_about_one_id_answers.py, which gain the new key and nothing else. Read only: tests/functional/fake_git.py, src/flowgraph/about/changed.py, src/flowgraph/development/types_git.py. Out of bounds: every other file."
 check = "uv run pytest -q --runxfail tests/functional/test_about_item_types.py tests/functional/test_about_item_reads.py tests/about/test_item_types_text.py"
 expected_output = "changed: src/flowgraph/about/links.py, src/flowgraph/about/view.py, src/flowgraph/about/text.py and src/flowgraph/about/document.py; created: src/flowgraph/about/item_types.py"
 created = 2026-12-16 08:55:41+00:00
+started = 2026-12-16 09:03:48+00:00
 
 [[tasks]]
 id = "T-1955"

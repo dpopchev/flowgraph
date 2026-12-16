@@ -214,6 +214,13 @@ class Delivery:
     Feature, a work item that stands alone too, or never. A step of a landing, so it says
     nothing while the development is off. The `bump` is a step of a release, not of a landing;
     the `install` ends both.
+
+    `[delivery] bump` is the command line a release runs, with `{version}` put in place, before
+    it tags; it has no default, so left out a release bumps nothing. `[delivery] install` is the
+    command line a landing and a release end by running, with no default; `install_at` is
+    `landing-and-release` or `release`. `[delivery] push = true` pushes main once a landing is
+    whole; false by default. `[delivery] tag` tags main at `feature-close`, `close` (a work item
+    alone too) or never, `none`, the default.
     """
 
     push: bool

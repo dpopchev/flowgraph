@@ -20,16 +20,11 @@ names others; the red proof of a Task takes the files under them from the Task's
 `[development] shared_paths` names the paths two started work items may both name, separated by
 commas: `README.md, docs/` unless it names others. `[development] lint` is the command line a
 completion runs with the files of the Task appended; it has no default, so left out a
-completion runs none.
-`[delivery] bump` is the command line a release runs, with `{version}` put in place, before it
-tags; it has no default, so left out a release bumps nothing. `[delivery] install` is the command
-line a landing and a release end by running, with no default; `install_at` is
-`landing-and-release` or `release`. `[delivery] push = true` pushes main once a landing is whole;
-false by default. `[delivery] tag` tags main at `feature-close`, `close` (a work item alone too)
-or never, `none`, the default. `[archive] board` is the path of the `.board/` of board 1 the
-record points at. `[limits] started` and `agent` limit the work items started and the work items
-an agent holds. Each layer is a value (`flowgraph.record.layers`); `[status]` and `[watch]` list
-(`flowgraph.record.listing`). Refusals: `config_refusal`; file tables: `config_file`, `tracker`.
+completion runs none. `[delivery]` is told at `Delivery`. `[archive] board` is the path of the
+`.board/` of board 1 the record points at. `[limits] started` and `agent` limit the work items
+started and the work items an agent holds. Each layer is a value (`flowgraph.record.layers`);
+`[status]` and `[watch]` list (`flowgraph.record.listing`). Refusals: `config_refusal`; file
+tables: `config_file`, `tracker`.
 """
 
 import tomllib

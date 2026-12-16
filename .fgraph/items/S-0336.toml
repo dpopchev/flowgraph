@@ -66,12 +66,13 @@ commit = "dc6483734f800656bcf34e99f89b409401d56751"
 
 [[tasks]]
 id = "T-1988"
-state = "backlog"
+state = "started"
 title = "Carry the bump commit and the record of a release by one record-pull-request before its tag"
 description = "It changes src/flowgraph/command/release_record.py (new), src/flowgraph/development/release.py (the tail of a release that bumps, tags, pushes and installs taken as a parameter, since development imports no module of command; 215 lines or fewer), src/flowgraph/command/record_pull_request.py (carry takes the shas allowed, none by default, and gives them to judged), src/flowgraph/parser/command.py (250 lines or fewer), tests/functional/test_release_record_pull.py (new), docs/reference.md (the release under the key with its example; the sentence that main is pushed before the tag) and docs/domain-model.md (the bullet on delivery.main). In order: the bump commit, the carry with the whole sha of that commit allowed, the tag on the head of main, which is then the merge commit of the record-pull-request, the push of the tag. Kept: S-0334#2, B-0197#2. Read only: src/flowgraph/development/bump.py, src/flowgraph/development/release_tag.py, src/flowgraph/development/release_since.py, src/flowgraph/command/land_record.py, src/flowgraph/tracker/port.py, tests/functional/test_release_bump.py, tests/tracker/pushed.py, tests/functional/fake_git.py, tests/functional/command.py. Out of bounds: the refusals, the open pull request and the note of the install, each a later Task of S-0336; src/flowgraph/command/land.py, src/flowgraph/development/delivery.py."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_release_record_pull.py"
 expected_output = "src/flowgraph/command/release_record.py: on the Given of S-0336 fgraph release --yes prints bumped to X.Y.Z at SHA, carried N commits of the record to main by its record-pull-request URL at MERGE, tagged vX.Y.Z at MERGE and pushed vX.Y.Z to origin, exit 0, one pull request opened, no push of main, the remote main holding the tagged commit; with delivery.main left out a release pushes main as before"
 created = 2026-12-16 21:33:40+00:00
+started = 2026-12-16 21:42:40+00:00
 
 [[tasks]]
 id = "T-1989"

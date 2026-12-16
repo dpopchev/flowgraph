@@ -1,0 +1,22 @@
+id = "S-0328"
+state = "backlog"
+title = "Raise the main features README.md shows with a tested example from none to six"
+description = "A developer new to fgraph meets a long Status text and a table of features before the installation, and no example of a feature. README.md follows the template of makeareadme.com in the order the developer gave on 2026-12-16: a short introduction, the installation, then the usage of the main features with examples. The six features shown with a tested example: plan a Story and its Task; work it and land it; verify it and compute the next release; keep a decision that governs a file; name a term and read its links; read the brief an agent gets. Left out: any change to what fgraph does or prints."
+about = [
+    "record",
+    "landing",
+    "knowledge-line",
+    "mcp-server",
+]
+complexity = "medium"
+created = 2026-12-16 06:48:50+00:00
+
+[criterion]
+given = "git, and fgraph installed from a checkout of flowgraph"
+when = "a reader follows README.md from top to bottom"
+invariants = [
+    "the sections of README.md are, in order: the introduction under the title, Installation, Usage, Documentation, Contributing, License",
+    "the fgraph commands under Usage, run in order from an empty directory, print what README.md shows",
+    "an example that needs Claude Code or Azure DevOps says so in README.md, and the test does not run it",
+    "each fact taken out of README.md is in CONTRIBUTING.md or under docs/",
+]

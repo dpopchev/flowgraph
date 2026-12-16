@@ -87,3 +87,21 @@ about = [
 governs = [
     "src/flowgraph/command/record_pull_request.py",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A landing under delivery.main = \"pull-request\" pushes main at no step: it is checked before anything is merged, and its last step carries the record by one record-pull-request. Why: a merge made on main, or a commit outside the record, can never be carried, so it is refused while nothing has moved; and one carry at the end holds the completion, the start of the next work item and the note of the install together. With it: a carry that fails after the completion leaves the work item landed, keeps every printed line and exits 2 naming fgraph record push, as a failed install does; with delivery.push = false nothing is carried. In place of S-0335#3, whose clause that each caller of carry checks the approver first no longer holds, since carry reads it. Not taken: a carry right after the merge, which would cost a second pull request, and a failed carry that exits 0 with a warning. Decided by the coordinator on 2026-12-17 under F-0057#3, from the lane of sonnet-s0337."
+noted = 2026-12-16 22:35:50+00:00
+mark = "standing"
+about = [
+    "landing",
+    "record-pull-request",
+    "delivery",
+]
+governs = [
+    "src/flowgraph/command/land_record.py",
+    "src/flowgraph/command/land.py",
+]
+supersedes = [
+    "S-0335#3",
+]

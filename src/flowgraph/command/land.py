@@ -145,7 +145,8 @@ def land_item(
     failure leaves the landing whole with the status 2 and a warning. Under the delivery main
     pull-request main is pushed at neither step, and under the push of the delivery the landing
     ends, after the install, with the line of its record carried by a record-pull-request
-    (`flowgraph.command.land_record`).
+    (`flowgraph.command.land_record`); a carry refused there leaves the landing whole with the
+    status 2 and an error line, as a failed install does.
     """
     item_id = parse_work_item_id_of_any_kind(item, HELD_KINDS)
     text = work_item_id_text(item_id)
@@ -226,6 +227,7 @@ def land_item(
     out = opened + said + at_merge + installed.out
     if carrier is None or not config.delivery.push:
         return replace(installed, out=out)
-    carried = land_record.carried_at_end(work_tree, record, config, carrier, now, wait)
+    held = (record, config, carrier, now, wait)
+    carried = land_record.carried_at_end(text, sha, work_tree, *held)
     status = max(installed.status, carried.status)
     return Said(out + carried.out, installed.warning + carried.warning, status)

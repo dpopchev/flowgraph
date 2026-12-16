@@ -2305,14 +2305,7 @@ the commits of the record `main` holds beyond its remote -- the completion, the
 start of the next work item and the progress line of the install -- by one
 record-pull-request, as `fgraph record push` does, in one more line. With
 `delivery.push = false` nothing is carried: the record waits for `fgraph record
-push`. Under `development.approver = developer` the landing, once the pull
-request of the work item is merged, completes it, pushes nothing to `main`,
-opens no record-pull-request and prints one `[WARN]` line, exit 0:
-
-```sh
-fgraph land S-0001
-# [WARN] not implemented yet: the record-pull-request of a landing under delivery.main = "pull-request" and development.approver = developer -- main is not pushed, run fgraph record push once the developer approves
-```
+push`.
 
 ```sh
 fgraph land S-0001
@@ -2323,6 +2316,31 @@ fgraph land S-0001
 # landed S-0001 at 3e9ae5c
 # run: a Story is added -> fgraph status lists it under Backlog
 # carried 1 commit of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 at 5d1e0a2
+```
+
+A record-pull-request not merged within the bound of `fgraph record push` leaves
+the work item completed: the landing ends with the line that names that pull
+request and `fgraph record push`, exit 0, and the next `fgraph record push` takes
+it up. A carry that git, the tracker, a key or a token refuses after the
+completion keeps every line of the landing and exits 2, as a failed install
+does, saying on the error output that the work item is landed and its record
+not carried; `fgraph land` run again is refused as completed already and moves
+nothing:
+
+```sh
+fgraph land S-0001
+# landed S-0001 at 3e9ae5c
+# run: a Story is added -> fgraph status lists it under Backlog
+# fgraph: error: git push --quiet origin refs/heads/main:refs/heads/fgraph/record failed: the remote refused it -- fgraph/record is not pushed and no record-pull-request is opened -- S-0001 is landed at 3e9ae5c, its record is not carried -- run fgraph record push
+```
+
+Under `development.approver = developer` the landing, once the pull request of
+the work item is merged, completes it, pushes nothing to `main`, opens no
+record-pull-request and prints one `[WARN]` line, exit 0:
+
+```sh
+fgraph land S-0001
+# [WARN] not implemented yet: the record-pull-request of a landing under delivery.main = "pull-request" and development.approver = developer -- main is not pushed, run fgraph record push once the developer approves
 ```
 
 The delivery tags `main` at a landing when the record says so:

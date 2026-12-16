@@ -5059,7 +5059,13 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   `development.approver = developer` `carried_at_end` calls no `carry`, which would
   approve the record-pull-request as the owner of the token, and answers the one
   `[WARN] not implemented yet` line `NOT_YET` (S-0337 builds it); `land_item` passes
-  the warning and the status of the carry through beside its lines.
+  the warning and the status of the carry through beside its lines. A carry refused
+  after the completion -- `GitError`, `TrackerError`, `OutsideRecordError`,
+  `ConfigError` or `TokenMissingError` -- is caught around the one call of `carry`:
+  the lines of the landing are kept, the error output says `<id> is landed at <sha>,
+  its record is not carried -- run fgraph record push` and the status is 2
+  (`NOT_CARRIED`), as a failed install ends. A `LeftOpen` past the bound is said by
+  `carried_lines`, exit 0, the work item completed.
 - `fgraph show` of a completed work item ends its text with `Done` and its JSON
   holds `done` (`null` before the completion): the six steps
   merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off` with its

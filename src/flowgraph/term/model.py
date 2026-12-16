@@ -145,25 +145,30 @@ def term_file(record: Path, name: str) -> Path:
     return record / TERMS / f"{name}.toml"
 
 
-def _read_file(path: Path, parse: Parse) -> Term:
-    """The term one file holds, built through its constructor.
+def parse_term(text: str, source: object, parse: Parse = tomllib.loads) -> Term:
+    """The term the text of a file holds, built through its constructor.
 
-    Raises TermFileError naming the path when the file holds no term; a key the model does not
-    take is refused in one line, the first such error; a time with no offset is refused so.
+    Raises TermFileError naming the source (a path) when the text holds no term; a key the model
+    does not take is refused in one line, the first such error; a time with no offset is refused so.
     """
     try:
-        held = _TermFile.model_validate(parse(path.read_text(encoding="utf-8")))
+        held = _TermFile.model_validate(parse(text))
         made = make_term(held.name, held.meaning, held.added)
         return replace(made, is_a=tuple(held.is_a), part_of=tuple(held.part_of), side=held.side)
     except ValidationError as error:
-        raise TermFileError(f"{path} holds no term: {file_refusal(error)}") from error
+        raise TermFileError(f"{source} holds no term: {file_refusal(error)}") from error
     except (
         tomllib.TOMLDecodeError,
         TermError,
         EmptyPartError,
         NoOffsetError,
     ) as error:
-        raise TermFileError(f"{path} holds no term: {error}") from error
+        raise TermFileError(f"{source} holds no term: {error}") from error
+
+
+def _read_file(path: Path, parse: Parse) -> Term:
+    """The term one file holds; TermFileError naming the path when it holds none."""
+    return parse_term(path.read_text(encoding="utf-8"), path, parse)
 
 
 def read_term(record: Path, name: str, parse: Parse = tomllib.loads) -> Term:

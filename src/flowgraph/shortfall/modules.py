@@ -6,7 +6,7 @@ effect); the two readers are pure over what it read and the terms given.
 
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from flowgraph.shortfall.model import Finding
 from flowgraph.shortfall.parts import class_names, matches, wholes_of
@@ -36,47 +36,87 @@ def _kept(path: Path) -> bool:
     return not path.name.startswith(("_", "."))
 
 
-def _classes(path: Path) -> list[str]:
-    """The top-level classes of a Python file; none when it cannot be read or is not Python."""
+def _classes(text: str) -> list[str]:
+    """The top-level classes of a Python text; none when it is not Python."""
     try:
-        return class_names(path.read_text(encoding="utf-8"))
-    except SyntaxError, ValueError, OSError:
+        return class_names(text)
+    except SyntaxError, ValueError:
         return []
 
 
-def _types(source: Path) -> dict[str, frozenset[str]]:
-    """The classes of each kept .py file, under its stem and under each kept folder above it."""
+def _types(texts: Mapping[tuple[str, ...], str]) -> dict[str, frozenset[str]]:
+    """The classes of each kept .py file, under its stem and under each kept folder above it.
+
+    The texts are by the parts of the path under src/.
+    """
     held: dict[str, set[str]] = {}
-    for path in sorted(source.rglob("*.py")):
-        below = path.relative_to(source).parts
+    for below, text in sorted(texts.items()):
         if not all(_kept(Path(part)) for part in below):
             continue
-        for name in (path.stem, *below[:-1]):
-            held.setdefault(name, set()).update(_classes(path))
+        for name in (Path(below[-1]).stem, *below[:-1]):
+            held.setdefault(name, set()).update(_classes(text))
     return {name: frozenset(each) for name, each in held.items() if each}
 
 
-def read_modules(root: Path) -> Modules:
-    """The packages, names and types of the folders under root/src; no src/, nothing known.
+def _modules(
+    entries: Mapping[tuple[str, ...], bool], texts: Mapping[tuple[str, ...], str]
+) -> Modules:
+    """The Modules of the entries under src/, by the parts of their paths, each true for a folder.
 
     A package is each folder directly under a folder of src/; a name is every file stem and folder
     name at any depth. Names starting with _ or . are skipped. The types of a module or folder are
     the top-level classes of its files, a file that is not valid Python skipped.
     """
+    packages = frozenset(
+        below[1]
+        for below, folder in entries.items()
+        if folder and len(below) == 2 and _kept(Path(below[0])) and _kept(Path(below[1]))
+    )
+    names = frozenset(
+        below[-1] if folder else Path(below[-1]).stem
+        for below, folder in entries.items()
+        if _kept(Path(below[-1]))
+    )
+    return Modules(packages, names, _types(texts))
+
+
+def modules_of(texts: Mapping[str, str]) -> Modules:
+    """The Modules of the Python files given as their texts by path from the top of a work tree.
+
+    The same answer as read_modules for the same files, but for the folders with no file, which a
+    text cannot name: git holds none. A path outside src/ or not ending in .py is not read.
+    """
+    held = {
+        PurePosixPath(path).parts[1:]: text
+        for path, text in texts.items()
+        if path.startswith("src/") and path.endswith(".py")
+    }
+    entries = {
+        below[:size]: size < len(below) for below in held for size in range(1, len(below) + 1)
+    }
+    return _modules(entries, held)
+
+
+def read_modules(root: Path) -> Modules:
+    """The packages, names and types of the folders under root/src; no src/, nothing known."""
     source = root / "src"
     if not source.is_dir():
         return Modules(frozenset(), frozenset())
-    packages = frozenset(
-        package.name
-        for top in source.iterdir()
-        if top.is_dir() and _kept(top)
-        for package in top.iterdir()
-        if package.is_dir() and _kept(package)
-    )
-    names = frozenset(
-        (path.name if path.is_dir() else path.stem) for path in source.rglob("*") if _kept(path)
-    )
-    return Modules(packages, names, _types(source))
+    entries = {path.relative_to(source).parts: path.is_dir() for path in source.rglob("*")}
+    texts = {
+        path.relative_to(source).parts: _text(path)
+        for path in source.rglob("*.py")
+        if path.is_file()
+    }
+    return _modules(entries, texts)
+
+
+def _text(path: Path) -> str:
+    """The text of a file; empty when it cannot be read."""
+    try:
+        return path.read_text(encoding="utf-8")
+    except ValueError, OSError:
+        return ""
 
 
 def _covered(term: str, modules: Modules, part_of: Mapping[str, Sequence[str]]) -> bool:

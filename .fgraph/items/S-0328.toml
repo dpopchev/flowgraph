@@ -54,5 +54,6 @@ state = "backlog"
 title = "List the test of the README among the tests that may start fgraph as a process"
 description = "The tuple PROCESS_TESTS of tests/conftest.py gains the entry of the test that runs the usage of the README, beside the entry of the quickstart, and the comment above it, which names the pages of the docs, names the README too. Nothing else of the guard changes. Read only: tests/test_conftest_process.py. Out of bounds: every other file."
 check = "grep -q '\"tests/functional/test_readme.py\"' tests/conftest.py"
+guard = true
 expected_output = "changed: tests/conftest.py"
 created = 2026-12-16 06:53:39+00:00

@@ -109,6 +109,15 @@ started = 2026-12-16 12:16:20+00:00
 completed = 2026-12-16 12:22:44+00:00
 commit = "6a8ddc16fb978a8a4c402d7a6374ca1243d9cc39"
 
+[[tasks]]
+id = "T-1966"
+state = "backlog"
+title = "Read the files of the state now and of the ref by one rule"
+description = "Both states hold every file under src/ that git does not ignore, whatever its language, and only a Python file is read for its types. The ref stays at three git commands, and now takes a fixed number too. The new test runs fgraph shortfall --since main with nothing changed and finds no new gap, exit 0, for: a package that holds no Python file; a term named by the stem of such a file; an empty folder left under a package; a folder git ignores; a part-of term covered by a type in the module of its whole. It also finds, exit 1, a package with no Python file added and not committed, and a term whose one file, not Python, the branch removed. The reads are proven on real git in tests/development/commit/test_tree_git.py, since a fake hides the difference. fgraph shortfall with no since prints as before. The reference says the rule. May change too: src/flowgraph/shortfall/since.py, src/flowgraph/development/work_tree.py, src/flowgraph/development/no_steps.py, src/flowgraph/development/types_git.py, src/flowgraph/term/model.py, src/flowgraph/parser/shortfall.py, src/flowgraph/parser/refusals.py, tests/functional/test_shortfall_since.py, tests/shortfall/test_modules_of.py, tests/shortfall/test_since.py, tests/term/test_term_text.py, mk/python.mk. Read only: src/flowgraph/development/uncommitted_git.py, src/flowgraph/shortfall/disk.py. Out of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_shortfall_since_unchanged.py tests/development/commit/test_tree_git.py"
+expected_output = "created: tests/functional/test_shortfall_since_unchanged.py; changed: src/flowgraph/development/tree_git.py, src/flowgraph/shortfall/modules.py, src/flowgraph/parser/views.py, tests/development/commit/test_tree_git.py, tests/functional/fake_git.py, docs/reference.md"
+created = 2026-12-16 12:23:57+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "fgraph shortfall --since REF prints the gaps of the kinds term-no-module and package-no-term that the state now has and REF has not, and exits 1 with one, 0 with none, 2 for a refusal. Now is the disk under src/ and the record as fgraph shortfall reads them, uncommitted work included; REF is read from git, its files under src/ and its terms, in a fixed number of commands, and nothing is stored. With none it prints: no new gap since REF. A ref git does not know, or a record in no git work tree, is refused and named. The tool shortfall of fgraph mcp takes no since, so the list of tools keeps its size. The target gaps of mk/python.mk runs it last in make check, about 6 s of 5 minutes by the estimate of the draft; where git has no main, as a pipeline on a detached commit, it warns naming main and exits 0. Not taken: a read of HEAD as now, which hides uncommitted work; origin/main tried when main is absent. Decided by the coordinator on 2026-12-16 from the draft of drafter sonnet-s0331."

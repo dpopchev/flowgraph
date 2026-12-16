@@ -1,5 +1,5 @@
 id = "S-0327"
-state = "backlog"
+state = "started"
 title = "Extend the answers fgraph complete takes of a Risk with unfinished Tasks from none to three: resolved, accepted and occurred"
 description = "When the event of a Risk occurs or its cause goes away while its Tasks are open, the developer has no way to close it with the answer that is true: fgraph land takes mitigated alone and fgraph complete refuses while a Task is open (F-0055#10). fgraph land keeps taking mitigated alone (F-0055#1 (8)), and the tool complete of fgraph mcp keeps refusing accepted (F-0055#13)."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-16 04:34:38+00:00
+started = 2026-12-16 04:51:17+00:00
+agent = "sonnet-s0327"
 filed_during = "S-0320"
 amends = "S-0319"
 

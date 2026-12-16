@@ -1,0 +1,15 @@
+id = "B-0219"
+state = "backlog"
+title = "Cut the landings whose last push of main is refused and that lose their printed lines from every one to none"
+about = [
+    "landing",
+    "delivery",
+]
+created = 2026-12-16 21:14:00+00:00
+filed_during = "S-0338"
+
+[criterion]
+observed = "fgraph land S-0001 exits 2 with nothing on the output and, after the words of git, the error S-0001 is landed at SHA, main is not pushed -- run git push origin refs/heads/main:refs/heads/main; S-0001 is completed, a rerun says S-0001 is completed already, and the lines landed S-0001 at SHA and run: are printed by neither"
+expected = "it prints landed S-0001 at SHA and run: bash hello.sh runs -> it prints on the output, then the same error on the error output, exit 2"
+steps = "git init --bare -b main o.git; git init -b main r; cd r; fgraph init; fgraph config set development.enabled true; fgraph config set delivery.push true; echo a > a.txt; git add -A; git commit -m 'chore: start'; fgraph add story 'Say hello' --given g --when 'bash hello.sh runs' --then 'it prints'; fgraph add task 'Write hello' --parent S-0001 --output 'created: hello.sh' --check 'test -f hello.sh'; git remote add origin ../o.git; git push -u origin main; printf '#!/bin/sh\\n[ -e once ] && { echo refused by the hook >&2; exit 1; }\\ntouch once\\n' > ../o.git/hooks/pre-receive; chmod +x ../o.git/hooks/pre-receive; fgraph start S-0001; then in its worktree: fgraph start T-0001; echo 'echo hi' > hello.sh; git add -A; git commit -m 'feat: say hello (S-0001, T-0001)'; fgraph complete T-0001 --commit HEAD_SHA; then in r: fgraph land S-0001 --message 'feat: say hello (S-0001)'"
+seen_on = "0.63.0"

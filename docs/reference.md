@@ -2254,8 +2254,13 @@ commit (`noFastForward`, so `main` then holds nothing its remote lacks) and catc
 `main` up again. It prints one line and exits 0; with nothing to carry it opens no
 tracker and says so. Under `push` it is refused with exit 2, naming the key and the
 command that sets it, and so it is with no tracker, naming `tracker.name`, and off
-`main`. Under `development.approver = developer` it prints one `[WARN]` line, that
-it is not implemented yet, and pushes nothing. The key is the developer's to set:
+`main`. Under `development.approver = developer` the merge of the pull request on the
+host is the approval: it pushes `main` to `fgraph/record`, opens the pull request or
+takes up the open one (the push brings the later commits to it), approves, completes
+and waits for nothing, prints one line that asks the developer to merge it with a merge
+commit and one that names it as open, and exits 0; run again once it is merged it says
+nothing is left to carry, and where the host deleted the branch at the merge a later
+commit of the record is carried by a new pull request. The key is the developer's to set:
 `config_set` of the tools refuses it. It carries the commits of the record alone:
 after the fetch, before anything else, a commit `main` holds beyond its remote
 that changes a file outside the record folder (the folder `git config

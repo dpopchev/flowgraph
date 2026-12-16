@@ -5043,8 +5043,13 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   30 (`WAIT_BOUND`, `WAIT_INTERVAL`, `WAIT_READS`), with an ask run before each read
   again that asks a completion a policy refused once more. Past the bound `carry`
   answers `LeftOpen`; the next run finds that pull request active, reads it again
-  after the push for its new last source commit, and opens no second one. An
-  abandoned one is refused by its url before the push. A landing under it is checked
+  after the push for its new last source commit, and opens no second one. Under
+  `development.approver = developer` (`Tracked.approves` false) `carry` approves,
+  completes and waits for nothing: after the push and the open, or the take-up, it
+  answers `LeftOpen` whose `said` is `FOR_THE_DEVELOPER`, the line that asks for a
+  merge commit, since a squash or a rebase leaves main holding the commits; a host that
+  deletes `fgraph/record` at the merge needs no care, the next run pushes it again and
+  opens a new pull request. An abandoned one is refused by its url before the push. A landing under it is checked
   before anything is merged by `carrier` and `check_judged` of
   `src/flowgraph/command/land_record.py`: another `development.merge` than
   `pull-request` is refused, since a merge made on main puts a commit outside the

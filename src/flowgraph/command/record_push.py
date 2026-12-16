@@ -12,15 +12,9 @@ from flowgraph.development.git_command import GitError
 from flowgraph.development.on_main import check_on_main
 from flowgraph.record import Config, ConfigError, Now
 from flowgraph.record.config_key import DELIVERY_MAIN, TRACKER_NAME
-from flowgraph.record.layers import Approver, MainTakes
+from flowgraph.record.layers import MainTakes
 from flowgraph.status.watch import Wait
 from flowgraph.tracker.port import OpenTracker
-
-# What it says under the approver developer, which S-0337 builds.
-NOT_YET = (
-    f"[WARN] not implemented yet: {COMMAND} under development.approver = developer"
-    " -- nothing is pushed\n"
-)
 
 
 def _check_asked(config: Config) -> None:
@@ -43,15 +37,12 @@ def record_push_said(
 
     Refused before anything is fetched: off main, raising NotOnMainError as fgraph tracker push
     does; under delivery.main = "push" or with no tracker, raising ConfigError naming the key; a
-    record in no git work tree, raising GitError. Under the approver developer it warns that it is
-    not implemented yet and pushes nothing. Raises as carry does, OutsideRecordError among them
-    for a commit outside the record, after the fetch and before anything is pushed.
+    record in no git work tree, raising GitError. Raises as carry does, OutsideRecordError among
+    them for a commit outside the record, after the fetch and before anything is pushed.
     """
     check_on_main(COMMAND, "runs", record, open_git)
     _check_asked(config)
     work_tree = open_git(record)
     if work_tree is None:
         raise GitError(f"{COMMAND} carries the commits of a record git keeps: {record} is in none")
-    if config.development.approver is Approver.DEVELOPER:
-        return Said("", NOT_YET)
     return Said(carried_lines(carry(work_tree, record, config, open_tracker, now, wait)))

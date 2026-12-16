@@ -1,5 +1,5 @@
 id = "S-0334"
-state = "started"
+state = "completed"
 title = "Raise the record commits that one command brings to a main which takes pull requests alone from none to every one"
 description = "Governed by Q-0015#2 (src/flowgraph/command/land_pull.py, src/flowgraph/development/pull_git.py) and B-0173#3 (src/flowgraph/development/pull_git.py), both kept, and by the standing decision of F-0057. It adds the key delivery.main. Facts from the read of opus-f0057 on 2026-12-16: PullRequestAsked.linked is required today and a record-pull-request is linked to no work item; complete_request sets no merge strategy, and a squash or a rebase would leave main holding commits its remote lacks. The wait bound is about 5 minutes and is told apart from the 10 s of B-0172. Held against a fake host alone: a run on a host with such a policy needs a repository the developer names."
 parent = "F-0057"
@@ -12,7 +12,9 @@ about = [
 complexity = "high"
 created = 2026-12-16 19:20:05+00:00
 started = 2026-12-16 19:43:33+00:00
+completed = 2026-12-16 20:27:04+00:00
 agent = "opus-s0334"
+commit = "068008c5d"
 
 [criterion]
 given = "a record with delivery.main = \"pull-request\", a tracker set and development.approver = agent, on a main that holds three commits of the record its remote lacks, the remote refusing every direct push of main"

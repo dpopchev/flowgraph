@@ -75,12 +75,13 @@ commit = "c74d8e691aa26efba6418b918c28740fd5e309dc"
 
 [[tasks]]
 id = "T-1955"
-state = "backlog"
+state = "started"
 title = "Write the types a work item changed in the reference and the domain model"
 description = "Both pages say, where they describe fgraph about of a work item, that it lists the types its commits added, changed or removed, under their term and under no term, as the net of its Task commits, with an example of the text and the key of the JSON, the line types  none changed, the work item with no commit, the file that is not Python, and the three git commands whatever the number of commits. Run make check before the commit; what it refuses in a file of an earlier Task of S-0329 is reported, not mended here. Read only: src/flowgraph/about/text.py, src/flowgraph/about/document.py. Out of bounds: every other file."
 check = "grep -q 'types  none changed' docs/reference.md && grep -q 'types  none changed' docs/domain-model.md"
 expected_output = "changed: docs/reference.md and docs/domain-model.md"
 created = 2026-12-16 08:55:43+00:00
+started = 2026-12-16 09:14:02+00:00
 
 [[knowledge]]
 kind = "decision"

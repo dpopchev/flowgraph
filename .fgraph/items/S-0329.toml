@@ -21,3 +21,11 @@ invariants = [
     "a work item whose commits changed no type says that it changed none",
     "a Python file that cannot be read as Python is skipped and the command exits 0",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The types a work item changed are the net of its Task commits, per file: the text before its first commit that touched the file against the text after its last, so a type changed and changed back is not listed, and one added then changed is listed as added. A work item with no commit prints no types line and its JSON key is null; one whose commits changed no type prints types  none changed. A file that is not Python is skipped and named on the error stream, as the read of a term does, exit 0. The read takes three git commands whatever the number of commits, since the log names the blobs and does not hold their text; B-0139#2 holds in its aim, never one read per commit. Limit: a change of the same file that a sync brought in between two Tasks is counted as the work item's. Not taken: the union over the commits, which lists what a later Task took back. Decided by the coordinator on 2026-12-16 from the draft of drafter sonnet-s0329 (sample edit in a clone, 10611 passed, 3 failed as named in the Tasks)."
+noted = 2026-12-16 08:55:32+00:00
+about = [
+    "model",
+]

@@ -1,0 +1,14 @@
+id = "B-0217"
+state = "backlog"
+title = "Cut the keys fgraph config show lists that the key list of docs/domain-model.md leaves out from two to none"
+about = [
+    "configuration",
+]
+created = 2026-12-16 20:28:02+00:00
+filed_during = "S-0334"
+
+[criterion]
+observed = "docs/domain-model.md says the keys built are the ones fgraph config show lists, in its order, and its list holds neither limits.started nor limits.agent, which fgraph config show prints"
+expected = "the list of docs/domain-model.md holds every key fgraph config show prints, limits.started and limits.agent among them, in its order"
+steps = "The defect is in a document of flowgraph itself, so no empty repository shows it. In a clone of flowgraph: fgraph config show, read the keys that start with limits; then read the item of docs/domain-model.md that opens with The keys built are the ones fgraph config show lists"
+seen_on = "068008c5d"

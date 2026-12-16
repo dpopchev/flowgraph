@@ -35,12 +35,18 @@ def note(repo: FakeGit, item: str, cwd: Path, *words: str) -> None:
 
 
 def landing(
-    tmp_path: Path, governs: str, mark: str, *changes: str, supersedes: bool = False
+    tmp_path: Path,
+    governs: str,
+    mark: str,
+    *changes: str,
+    supersedes: bool = False,
+    own: str = "",
 ) -> Outcome:
     """Land S-0002, whose commit changes the files named, after S-0001 noted a decision.
 
     The decision governs the path and carries the mark; with supersedes, a decision of S-0002
-    supersedes it before the landing.
+    supersedes it before the landing; with own, S-0002 notes a standing decision governing that
+    path on itself.
     """
     repo = FakeGit(tmp_path / "project")
     checkout = repo.checkout
@@ -61,6 +67,9 @@ def landing(
     fgraph(["start", "T-0001"], worktree, repo)
     if supersedes:
         note(repo, "S-0002", worktree, "--decision", "Drop it.", "--supersedes", "S-0001#1")
+    if own:
+        mine = ("--decision", DECISION, "--governs", own, "--mark", "standing")
+        note(repo, "S-0002", worktree, *mine)
     for name in changes:
         (worktree / name).parent.mkdir(parents=True, exist_ok=True)
         (worktree / name).write_text(f"changed {name}\n", encoding="utf-8")
@@ -83,6 +92,11 @@ def test_a_changed_file_a_standing_decision_governs_prints_the_line_after_the_ru
 
 def test_a_decision_the_landed_item_supersedes_is_not_printed(tmp_path: Path) -> None:
     landed = landing(tmp_path, "hello.sh", "standing", "hello.sh", supersedes=True)
+    assert (landed.status, shown(landed)) == (0, [RUN])
+
+
+def test_a_decision_the_landed_item_notes_on_itself_is_not_printed(tmp_path: Path) -> None:
+    landed = landing(tmp_path, "src", "standing", "hello.sh", own="hello.sh")
     assert (landed.status, shown(landed)) == (0, [RUN])
 
 

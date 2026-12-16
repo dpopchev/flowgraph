@@ -10,14 +10,14 @@ about = [
     "record-pull-request",
     "release",
 ]
-complexity = "medium"
+complexity = "high"
 created = 2026-12-16 19:20:08+00:00
 depends_on = [
     "S-0334",
 ]
 
 [criterion]
-given = "a record with delivery.main = \"pull-request\", a tracker set, development.approver = agent and delivery.bump set, on a main that holds a completed Story not yet released and commits of the record its remote lacks, the remote refusing every direct push of main"
+given = "a record with delivery.main = \"pull-request\", delivery.push = true, a tracker set, development.approver = agent and delivery.bump set, on a main that holds a completed and verified Story not yet released and commits of the record its remote lacks, the remote refusing every direct push of main"
 when = "fgraph release runs with the flag that tags"
 invariants = [
     "the commits of the record and the bump commit reach the remote main through one pull request of the record, and the tag pushed after it names a commit the remote main holds, exit 0",

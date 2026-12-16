@@ -4250,7 +4250,25 @@ counts for nothing, as a removed item does for `mitigated`; with none left it ex
 nothing and the Risk stays open, `R-0001 is completed as occurred once a Bug or a Story is filed
 during it: none is, file it with --filed-during R-0001`. Its decision is a plain line, as that of
 `resolved`: no mark, and `fgraph knowledge --mark standing` does not list it. A Risk that holds
-Tasks is refused the answer as it is refused any other, exit 2 and nothing written:
+Tasks is closed by `fgraph complete R-0001 --decision TEXT --answer WORD` with `resolved`,
+`accepted` or `occurred` (S-0327), a started one and one in Backlog alike: each Task neither
+completed nor removed is removed with the reason `R-0001 is closed as ANSWER`, the completed ones
+stay completed, the decision is kept with its answer, and main takes the write of the record
+alone, nothing of the branch merged. A started Risk is read where its Tasks are written, in its
+worktree. With the development on its worktree and its branch are then dropped, and the command
+prints `dropped branch BRANCH at SHA: git branch BRANCH SHA makes it again`, the short sha of the
+last commit of the branch, from which it can be made again; a step git refuses after the write
+leaves the Risk closed and the branch kept, exit 2, with the error of git followed by
+`R-0001 is closed, its branch BRANCH is kept at SHA`. Before any write the close is refused,
+exit 2 and nothing changed, while the worktree holds a change not committed
+(`R-0001 cannot be closed: the worktree of BRANCH holds changes not committed: FILE`) or the branch
+has no worktree (`BRANCH has no worktree`); a Risk whose worktree and branch are both gone is
+closed from the copy of main, and a blocked one is refused as blocked until it is unblocked. With
+the development off the Tasks are read on main and no branch is asked of git. A `--commit` is
+refused, the close having none, and the close starts no work item, a Feature's next one included.
+The counterpart of the Risk in the tracker is Done after it. The tool complete of `fgraph mcp`
+gives `resolved` and `occurred` to this command and still refuses `accepted`. The answer
+`mitigated` is refused of a Risk that holds Tasks as before, exit 2 and nothing written:
 `R-0001 holds Tasks: only a Risk with no Task is completed from Backlog` in Backlog,
 `R-0001 has Tasks to complete first: T-0001` started. `fgraph status
 --format json` lists the Risk in the bucket `completed` with its `answer`, `kind` `risk` and

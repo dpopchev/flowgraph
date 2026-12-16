@@ -2053,7 +2053,18 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 A push of `main` that the remote refuses for its policy -- the remote takes
 changes of `main` by pull request alone -- ends on a line of its own that names
 the case and the key that answers it. The Story stays merged and not completed,
-as above, and the rerun goes on once the key is set:
+as above. The key does not let the rerun of a landing that merges on `main`
+itself go on: that merge is already on the local `main`, and the rerun under
+the key is refused, as a case run on a throwaway repository with a local bare
+remote printed:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# fgraph: error: S-0001 cannot land with --message: development.merge = pull-request makes no commit to word
+```
+
+The developer brings that merge to the remote by a pull request of your own;
+the rerun goes on from the merge of that pull request.
 
 ```sh
 fgraph land S-0001 --message "feat: land the Stories listed under Backlog"

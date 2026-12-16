@@ -1,5 +1,5 @@
 id = "S-0325"
-state = "started"
+state = "completed"
 title = "Extend the kinds of work item fgraph brief, about, graph, shortfall and knowledge read from four to five, the fifth the Risk"
 description = "The last Story of F-0055, so the warnings its first Story left end here."
 parent = "F-0055"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-15 12:57:14+00:00
 started = 2026-12-15 23:47:47+00:00
+completed = 2026-12-16 00:11:49+00:00
 agent = "sonnet-s0325"
+commit = "4d51a5a56"
 depends_on = [
     "S-0317",
 ]

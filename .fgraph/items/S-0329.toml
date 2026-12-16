@@ -95,3 +95,13 @@ about = [
 kind = "deviation"
 text = "T-1954 also changes src/flowgraph/about/said.py, the one writer of the error stream of fgraph about: its check asks the warning of a file that is not Python, and the draft did not name that file. Its check and its expected output stay. Decided by the coordinator on 2026-12-16 from the hand-back of lane sonnet-s0329."
 noted = 2026-12-16 09:12:51+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "A type that two terms match is listed under both: fgraph about B-0200 lists Delivery of src/flowgraph/record/layers.py under delivery, by its type name, and under record, by its folder, and counts it twice. It follows Q-0010#3 as the read of a term does. Open: whether the list of a work item gives a type once, under the term that names it nearest, the folder last; the four false or weak alarms of Q-0025 were all folder matches. Seen by lane sonnet-s0329 on 2026-12-16. For the close of F-0056, or before S-0332 is built."
+noted = 2026-12-16 09:12:53+00:00
+mark = "open"
+about = [
+    "model",
+    "term",
+]

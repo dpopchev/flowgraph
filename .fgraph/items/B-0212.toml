@@ -15,6 +15,11 @@ completed = 2026-12-16 23:13:06+00:00
 agent = "sonnet-b0212"
 commit = "d1a05ad42"
 
+[verified]
+answer = "yes"
+text = "Run by sonnet-b0212 on main at d1a05ad42 on 2026-12-17, against the fakes of git and of the tracker, never a real host. The steps of the Bug: fgraph tracker push printed nothing and moved the counterpart from Doing to Done, fgraph tracker drift printed the record and the tracker are in step, a second push printed nothing. The same steps at 979a01e3b printed the line of the Bug, [WARN] S-0001 AB#1 left as it is: it is Doing in the tracker, the record implies Done, and left it in Doing. With the tracker down during the landing the next push moved it to Done too. A counterpart a person moved back to Doing after Done was written, and one a person removed, were left as they are, each with its [WARN] line and its drift. Not shown: that cal-parser met the Bug this way (B-0212#2)."
+on = 2026-12-16 23:14:35+00:00
+
 [criterion]
 observed = "after the landing of S-0004 of cal-parser through its pull request, fgraph tracker push printed: [WARN] S-0004 AB#3979 left as it is: it is Doing in the tracker, the record implies Done; the drift named the developer at 2026-12-16 09:30, the moment fgraph completed the pull request; fgraph tracker pull --resolution record S-0004 put it right"
 expected = "fgraph tracker push moves the counterpart of S-0004 to Done and prints no drift"

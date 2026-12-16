@@ -68,12 +68,13 @@ commit = "0dc99b8a604db5592dbec34be906ae4b87c9ac0f"
 
 [[tasks]]
 id = "T-1980"
-state = "backlog"
+state = "started"
 title = "Warn that the record-pull-request of a landing under the approver developer is not implemented yet"
 description = "It changes src/flowgraph/command/land_record.py (checked before the carry), tests/functional/test_land_record_developer.py (new), docs/reference.md and docs/domain-model.md. Why it is needed: carry approves and completes whatever the approver is, so without this a landing would approve its own record-pull-request as the owner of the token where the developer approves. S-0337 replaces the line by the behavior. Read only: src/flowgraph/command/record_push.py, src/flowgraph/command/record_pull_request.py, tests/functional/land_record_setup.py, tests/tracker/landing.py, tests/tracker/pushed.py. Out of bounds: what S-0337 builds."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_record_developer.py"
 expected_output = "src/flowgraph/command/land_record.py: under development.approver = developer the rerun after the merge of the pull request completes S-0001, prints one [WARN] not implemented yet line that names fgraph record push, exits 0, pushes no main and opens no record-pull-request"
 created = 2026-12-16 20:42:35+00:00
+started = 2026-12-16 20:50:52+00:00
 
 [[tasks]]
 id = "T-1981"

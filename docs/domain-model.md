@@ -5034,7 +5034,14 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   ahead that changes a file outside the record folder, the record's own path from the
   top, raising `OutsideRecordError` (exit 2) with one line per commit; it takes an
   allowance of shas that pass whatever they change, empty here, for the bump commit
-  of a release (S-0336).
+  of a release (S-0336). The wait for the merge is `settled` of
+  `src/flowgraph/command/land_pull.py`, which takes the bound, the interval and the
+  reads: a landing passes 10, 1 and 10 (B-0172), a record-pull-request 300, 10 and
+  30 (`WAIT_BOUND`, `WAIT_INTERVAL`, `WAIT_READS`), with an ask run before each read
+  again that asks a completion a policy refused once more. Past the bound `carry`
+  answers `LeftOpen`; the next run finds that pull request active, reads it again
+  after the push for its new last source commit, and opens no second one. An
+  abandoned one is refused by its url before the push.
 - `fgraph show` of a completed work item ends its text with `Done` and its JSON
   holds `done` (`null` before the completion): the six steps
   merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off` with its

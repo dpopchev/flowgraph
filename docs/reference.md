@@ -2257,6 +2257,18 @@ fgraph.record` names, where it names one) is refused with exit 2, one line per s
 commit, `main` not moved and no tracker opened. A merge made by the catch-up
 changes no file of its own and is carried.
 
+Once completed, the pull request is read again every 10 s, for at most 30 reads
+and no longer than 300 s, a completion a policy refused asked again before each
+read: a build the policy requires may take that long, and a landing waits 10 s
+alone. Past that bound it prints `the record-pull-request URL is open: N commits
+of the record wait for its merge -- run fgraph record push again once it is
+merged` and exits 0. The next run takes up that same pull request, opens no second
+one, pushes the later commits of the record to `fgraph/record` and carries all. An
+abandoned record-pull-request is refused with exit 2, by its url, before anything
+is pushed: it is reactivated, never replaced. A push of `fgraph/record` the remote
+refuses exits 2 with the words of git and says `fgraph/record is not pushed and no
+record-pull-request is opened`.
+
 ```sh
 fgraph record push
 # fgraph: error: fgraph record push carries the commits of the record alone: 9b1c2d3 feat: write the source changes src/app.py -- nothing is pushed and no record-pull-request is opened

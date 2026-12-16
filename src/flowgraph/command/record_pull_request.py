@@ -20,7 +20,15 @@ from flowgraph.development.steps import CommitAhead
 from flowgraph.record import Config, Now
 from flowgraph.record.layers import Approver
 from flowgraph.status.watch import Wait
-from flowgraph.tracker.port import Completed, MergeKind, OpenTracker, PullRequestAsked
+from flowgraph.tracker.port import (
+    Abandoned,
+    Active,
+    Completed,
+    MergeKind,
+    OpenTracker,
+    PullRequestAsked,
+    TrackerError,
+)
 from flowgraph.tracker.push import access_of
 from flowgraph.tracker.repository import repository_of
 from flowgraph.tracker.token import read_token
@@ -33,6 +41,12 @@ RECORD_BRANCH = "fgraph/record"
 
 # The title of a record-pull-request.
 TITLE = "fgraph: the commits of the record"
+
+# The wait for its merge: a read every WAIT_INTERVAL seconds, at most WAIT_READS reads, for no
+# longer than WAIT_BOUND seconds; about 5 minutes (F-0057#2), apart from the 10 s of a landing.
+WAIT_BOUND = 300
+WAIT_INTERVAL = 10
+WAIT_READS = 30
 
 
 @dataclass(frozen=True)
@@ -135,8 +149,13 @@ def carry(
     the record folder is refused by judged, before the tracker is opened. Else, in order: main
     caught up, main pushed to the branch fgraph/record of the remote, the pull request to main
     opened, approved, completed with a merge commit and read again until merged, and main caught
-    up again. Raises GitError when git refuses a step, TrackerError when the tracker refuses a call,
-    and as tracked_record.
+    up again. A record-pull-request still open is taken up, no second one opened: the push brings
+    the later commits to it. It is read again every WAIT_INTERVAL seconds, at most WAIT_READS
+    times and until WAIT_BOUND seconds of now have passed, a completion a policy refused asked
+    again before each read; past that it is left open. Raises GitError when git refuses a step,
+    saying fgraph/record is not pushed for its push, TrackerError when the tracker refuses a call
+    or holds the record-pull-request abandoned, which is reactivated and never replaced, before
+    anything is pushed, and as tracked_record.
     """
     commits = work_tree.landing.ahead(MAIN)
     if not commits:
@@ -144,14 +163,44 @@ def carry(
     judged(commits, record.resolve().relative_to(work_tree.path.resolve()).as_posix())
     tracked = tracked_record(config, work_tree, open_tracker)
     work_tree.landing.catch_up(MAIN)
-    work_tree.landing.push_to(MAIN, RECORD_BRANCH)
-    asked = PullRequestAsked(tracked.repository, RECORD_BRANCH, MAIN, TITLE, None)
-    active = called(tracked, partial(tracked.port.open_pull_request, asked))
+    held = found(RECORD_BRANCH, tracked)
+    if isinstance(held, Abandoned):
+        raise TrackerError(
+            f"the record-pull-request {held.url} is abandoned -- reactivate it and run"
+            f" {COMMAND} again"
+        )
+    _pushed(work_tree)
+    if isinstance(held, Active):  # read again: the push moved its last source commit
+        held = found(RECORD_BRANCH, tracked)
+    active = held if isinstance(held, Active) else _opened(tracked)
     said, done = approved(active, tracked, MergeKind.MERGE_COMMIT)
-    pull = settled(RECORD_BRANCH, tracked, now, wait) if done else found(RECORD_BRANCH, tracked)
+    again = partial(approved, active, tracked, MergeKind.MERGE_COMMIT)
+    asked = (RECORD_BRANCH, tracked, now, wait, WAIT_BOUND, WAIT_INTERVAL, WAIT_READS)
+    pull = settled(*asked) if done else settled(*asked, again)
     if isinstance(pull, Completed):
         return Carried(len(commits), pull.url, _caught_up(pull, work_tree))
     return LeftOpen(len(commits), active.url, "" if done else said)
+
+
+def _pushed(work_tree: WorkTree) -> None:
+    """Push main to the branch of the record on its remote.
+
+    Raises GitError with the words of git, saying the branch is not pushed and no
+    record-pull-request is opened.
+    """
+    try:
+        work_tree.landing.push_to(MAIN, RECORD_BRANCH)
+    except GitError as error:
+        raise GitError(
+            f"{error} -- {RECORD_BRANCH} is not pushed and no record-pull-request is opened"
+        ) from error
+
+
+def _opened(tracked: Tracked) -> Active:
+    """Open the record-pull-request from the branch of the record to main, linked to no work
+    item; raises TrackerError when the tracker refuses it."""
+    asked = PullRequestAsked(tracked.repository, RECORD_BRANCH, MAIN, TITLE, None)
+    return called(tracked, partial(tracked.port.open_pull_request, asked))
 
 
 def _commits(count: int) -> str:

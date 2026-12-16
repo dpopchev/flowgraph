@@ -9,6 +9,7 @@ Without a tracker, the branch is published and the command that opens it is name
 (`flowgraph.development.delivery`).
 """
 
+from collections.abc import Callable
 from datetime import timedelta
 from functools import partial
 from typing import assert_never
@@ -156,14 +157,30 @@ def _published(text: str, branch: str, landing: Landing) -> str:
         raise GitError(f"{error} -- {branch} is not pushed, {text} is not landed") from error
 
 
-def settled(branch: str, tracked: Tracked, now: Now, wait: Wait) -> PullRequest | None:
-    """The pull request read again each SETTLE_INTERVAL of wait until merged; the last read."""
+def _asks_nothing() -> None:
+    """What is asked of the tracker before a read again: nothing, for a landing."""
+
+
+def settled(
+    branch: str,
+    tracked: Tracked,
+    now: Now,
+    wait: Wait,
+    bound: float,
+    interval: float,
+    reads: int,
+    ask: Callable[[], object] = _asks_nothing,
+) -> PullRequest | None:
+    """The pull request read again each interval of wait until merged, at most that many reads
+    and until bound seconds of now have passed; the last read. ask runs before each read again,
+    as the completion a policy refused is asked again."""
     start = now()
     pull = found(branch, tracked)
-    for _ in range(SETTLE_READS - 1):
-        if isinstance(pull, Completed) or now() - start >= timedelta(seconds=SETTLE_BOUND):
+    for _ in range(reads - 1):
+        if isinstance(pull, Completed) or now() - start >= timedelta(seconds=bound):
             break
-        wait(SETTLE_INTERVAL)
+        wait(interval)
+        ask()
         pull = found(branch, tracked)
     return pull
 
@@ -200,7 +217,7 @@ def requested(
     lines += said
     if not done:
         return lines + WAITS.format(id=text), None
-    pull = settled(branch, tracked, now, wait)
+    pull = settled(branch, tracked, now, wait, SETTLE_BOUND, SETTLE_INTERVAL, SETTLE_READS)
     if isinstance(pull, Completed):
         return lines, pull
     unmerged = f"its completion is not yet merged: the pull request {active.url} is open\n"

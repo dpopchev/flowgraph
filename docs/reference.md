@@ -398,6 +398,46 @@ error stream, the exit status staying 0:
 fgraph: warning: src/shop/order.py is not valid Python: left out of the model of order
 ```
 
+`fgraph about` of a work item ends with the types its commits changed, read from
+git and the code, nothing stored (S-0329). They are the net of its Task commits,
+or of the commit of the work item where no Task has one: per Python file under
+`src/`, the text before the first commit that touched it against the text after
+the last, so a type changed and changed back is not listed and a type added then
+changed is listed as added. A type is listed `added`, `changed` or `removed`,
+with its path and, for a changed one, its detail: `+ total: int`, `- total: int`,
+`+ base Entity` or, of an Enum, `+ member LOW = 'low'`. Each term comes with its
+types, then `no term` with the types no term covers; a file is matched to a term
+by the name rule above, and a type that two terms match is listed under both.
+The read is of git alone and takes three git commands however many the commits;
+the net orders the commits by their committer time, ties by the order of the
+Tasks, and reads no ancestry.
+
+```sh
+fgraph about S-0001
+# S-0001  Ship an order
+#   types (2)
+#     order
+#       Order  src/shop/order.py  changed  + total: int
+#     no term
+#       Parcel  src/shop/shipping.py  added
+```
+
+A work item whose commits changed no type prints `types  none changed`:
+
+```text
+  types  none changed
+```
+
+A work item with no commit prints no types line, and a Feature none. With
+`--format json` a work item holds the key `types`, null for no commit and `[]`
+for none changed, else a list of objects of `term` (null for no term), `name`,
+`path`, `change` and `detail`; a Feature has no such key. A file that is not valid
+Python is skipped and named on the error stream, the exit status staying 0:
+
+```text
+fgraph: warning: src/shop/order.py is not valid Python: left out of the types of S-0001
+```
+
 `fgraph about` of the path of a file lists the completed work items and Tasks
 whose commits changed it, newest first, each on a line of its id, its commit and
 its title, a Task under its work item. Nothing is stored for a file: the answer

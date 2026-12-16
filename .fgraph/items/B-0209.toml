@@ -1,0 +1,16 @@
+id = "B-0209"
+state = "backlog"
+title = "Cut the keys config_set refuses that docs/agents.md leaves out from one to none"
+about = [
+    "mcp-server",
+    "configuration",
+]
+complexity = "low"
+created = 2026-12-16 06:53:40+00:00
+filed_during = "S-0328"
+
+[criterion]
+observed = "the config_set line of docs/agents.md names seven refused keys: development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint and tracker.token-file; grep -c tracker.resolution-text docs/agents.md prints 0"
+expected = "the config_set line of docs/agents.md names the eight keys of HeldKey in src/flowgraph/mcp/record.py, tracker.resolution-text the eighth"
+steps = "In a checkout of flowgraph run: grep -c tracker.resolution-text docs/agents.md. It cannot be shown from an empty repository: the defect is the text of a page flowgraph tracks."
+seen_on = "0.61.0"

@@ -1,5 +1,5 @@
 id = "S-0338"
-state = "backlog"
+state = "started"
 title = "Raise the pushes of main refused by a policy of the remote that say the case and the key in one line from none to every one"
 description = "Governed by the standing decision of F-0057: fgraph names the key and never sets it or switches by itself. Today the landing is completed, the push fails with exit 2 and the lines it printed are lost (read of opus-f0057, 2026-12-16)."
 parent = "F-0057"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-16 19:20:12+00:00
+started = 2026-12-16 21:14:06+00:00
+agent = "haiku-s0338"
 depends_on = [
     "S-0335",
 ]

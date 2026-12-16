@@ -206,6 +206,17 @@ class InstallAt(Enum):
     RELEASE = "release"
 
 
+class MainTakes(Enum):
+    """How the remote main takes the commits of main; each is its word in the file.
+
+    `push` takes a push of main; `pull-request` takes a pull request alone, so the commits of the
+    record reach it by a record-pull-request.
+    """
+
+    PUSH = "push"
+    PULL_REQUEST = "pull-request"
+
+
 @dataclass(frozen=True)
 class Delivery:
     """What a landing takes after the write that completes its work item.
@@ -220,7 +231,8 @@ class Delivery:
     command line a landing and a release end by running, with no default; `install_at` is
     `landing-and-release` or `release`. `[delivery] push = true` pushes main once a landing is
     whole; false by default. `[delivery] tag` tags main at `feature-close`, `close` (a work item
-    alone too) or never, `none`, the default.
+    alone too) or never, `none`, the default. `[delivery] main` is how the remote main takes the
+    commits of main: `push` unless it names `pull-request`.
     """
 
     push: bool
@@ -231,3 +243,5 @@ class Delivery:
     install: Installing = field(default=NOT_INSTALLED, kw_only=True)
     # When the install runs; keyword-only, at each landing and release by default.
     install_at: InstallAt = field(default=InstallAt.LANDING_AND_RELEASE, kw_only=True)
+    # How the remote main takes the commits of main; keyword-only, a push by default.
+    main: MainTakes = field(default=MainTakes.PUSH, kw_only=True)

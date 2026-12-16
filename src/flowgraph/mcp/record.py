@@ -16,6 +16,7 @@ from flowgraph.mcp.tools import Tool, ToolArguments, ToolArgumentsError
 from flowgraph.record.config import (
     DELIVERY_BUMP,
     DELIVERY_INSTALL,
+    DELIVERY_MAIN,
     DELIVERY_PUSH,
     DEVELOPMENT_APPROVER,
     DEVELOPMENT_GATE,
@@ -31,7 +32,9 @@ class HeldKey(StrEnum):
     fifth a command a delivery runs through the shell, the sixth a command a completion runs, the
     seventh the file the token of the tracker is read from, so no session points the push at a
     file of its choosing, the eighth how a pull resolves an edited text, since under record fgraph
-    overwrites a text other people wrote in the team's tracker; a ninth key is one more member.
+    overwrites a text other people wrote in the team's tracker, the ninth how the commits of main
+    reach the remote main, since the developer knows whether its host takes a push of main; a
+    tenth key is one more member.
     """
 
     APPROVER = DEVELOPMENT_APPROVER
@@ -42,6 +45,7 @@ class HeldKey(StrEnum):
     LINT = DEVELOPMENT_LINT
     TOKEN_FILE = TRACKER_TOKEN_FILE
     RESOLUTION_TEXT = TRACKER_RESOLUTION_TEXT
+    MAIN = DELIVERY_MAIN
 
 
 HELD = "refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself"

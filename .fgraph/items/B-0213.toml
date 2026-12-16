@@ -5,6 +5,7 @@ about = [
     "landing",
     "knowledge-line",
 ]
+complexity = "low"
 created = 2026-12-16 18:02:09+00:00
 filed_during = "S-0330"
 

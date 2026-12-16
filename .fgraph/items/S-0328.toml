@@ -15,6 +15,11 @@ completed = 2026-12-16 07:09:28+00:00
 agent = "sonnet-s0328"
 commit = "fa99fd523"
 
+[verified]
+answer = "no"
+text = "Run on main on 2026-12-16 by runner sonnet-s0328, README.md as landed at fa99fd523, fgraph 0.61.0. Invariants 1 to 3 hold: the sections are in order, every command under Usage exits 0 and prints the lines README.md shows, and the Claude Code and Azure DevOps examples say what they need and are not run by the test. Invariant 4 fails: two facts of the README at ae1617c68 are in neither README.md, CONTRIBUTING.md nor docs/ -- that the project is early (its Status paragraph) and that flowgraph keeps its own work in .fgraph/ since 0.4.0 (the last row of its table). A third the runner missed, where the record is looked for, is at docs/reference.md:909."
+on = 2026-12-16 07:11:15+00:00
+
 [criterion]
 given = "git, and fgraph installed from a checkout of flowgraph"
 when = "a reader follows README.md from top to bottom"

@@ -91,13 +91,15 @@ commit = "89f13ceba26f878c6ff9fda343ae18ab3594a4ac"
 
 [[tasks]]
 id = "T-1930"
-state = "started"
+state = "completed"
 title = "Add the block of the open Risks to the frame of watch"
 description = "A Task of its own, so it can be dropped alone. The count of work items in the head of a Feature leaves its Risks out. Changes src/flowgraph/status/text.py, src/flowgraph/status/view.py, tests/functional/test_watch_risks.py (new) and tests/functional/test_risks_block.py (the test of watch).\nRead only: src/flowgraph/status/board.py, src/flowgraph/status/watch.py.\nOut of bounds: every other file, the other tests of watch among them."
 check = "uv run pytest -q tests/functional/test_watch_risks.py tests/functional/test_risks_block.py tests/status"
 expected_output = "src/flowgraph/status/text.py and src/flowgraph/status/view.py put the block in each frame as fgraph status prints it, whatever watch.buckets names, as tests/functional/test_watch_risks.py, a new file, pins."
 created = 2026-12-15 23:47:42+00:00
 started = 2026-12-16 00:01:10+00:00
+completed = 2026-12-16 00:02:09+00:00
+commit = "ce0073848b33dd08eb6b03bd42155cf28406d0f6"
 
 [[tasks]]
 id = "T-1931"

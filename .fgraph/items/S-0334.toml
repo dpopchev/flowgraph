@@ -99,12 +99,13 @@ commit = "fed0545f4aa1c5101f2a821840905a9b892c318d"
 
 [[tasks]]
 id = "T-1976"
-state = "backlog"
+state = "started"
 title = "Take up the open record-pull-request and wait for its merge"
 description = "It changes src/flowgraph/command/record_pull_request.py, src/flowgraph/command/land_pull.py (settled takes the bound, the interval and the reads; the landing passes 10, 1 and 10, as B-0172 decided), tests/functional/test_record_push_open.py (new), docs/reference.md and docs/domain-model.md. A completion a policy refuses is asked again at each read. An abandoned pull request is refused, exit 2, by name. A refused push of the branch exits 2 with the words of git and says that fgraph/record is not pushed and no record-pull-request is opened. As the last Task of S-0334 it may also mend what the gate finds in src/flowgraph/record/config.py, src/flowgraph/record/layers.py, src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config_text.py, src/flowgraph/across/record_setting.py, src/flowgraph/mcp/record.py, src/flowgraph/development/record_git.py, src/flowgraph/development/steps.py, src/flowgraph/development/work_tree.py, src/flowgraph/tracker/port_pull.py, src/flowgraph/tracker/port.py, src/flowgraph/tracker/azure_pull.py, src/flowgraph/command/land_tracked.py, src/flowgraph/command/record_push.py, src/flowgraph/parser/record.py, src/flowgraph/parser/arguments.py, src/flowgraph/parser/command.py, src/flowgraph/parser/refusals.py, tests/functional/fake_git.py, tests/tracker/pushed.py, tests/tracker/test_azure_approve.py, tests/tracker/test_azure_record_pull.py, tests/development/git/test_record_git.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/mcp/record/test_record_tools.py, tests/parser/test_help.py, tests/functional/test_record_push.py, tests/functional/test_record_push_outside.py, docs/agents.md and README.md. Read only: src/flowgraph/status/watch.py, tests/functional/test_land_tracker_settle.py. Out of bounds: the bound of a landing; the landing, the release and the approver developer (S-0335, S-0336, S-0337)."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_record_push_open.py"
 expected_output = "src/flowgraph/command/record_pull_request.py re-reads the pull request every 10 s, bounded by 300 s of the injected clock and by 30 reads; past the bound it prints the record-pull-request URL is open: N commits of the record wait for its merge -- run fgraph record push again once it is merged, exit 0; the next run finds that same pull request, opens no second one, brings the later commits of the record to it and carries all"
 created = 2026-12-16 19:43:30+00:00
+started = 2026-12-16 20:14:14+00:00
 
 [[knowledge]]
 kind = "finding"

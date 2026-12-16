@@ -128,3 +128,11 @@ supersedes = [
     "S-0330#1",
     "S-0330#3",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed: a landing that renames a governed file and prints no governed line for it is the Bug B-0213, run on real git on 2026-12-16 on fgraph 0.63.0; fgraph shortfall names the moved path all the same, under standing-line-path-gone. It settles S-0330#5. Filed on the word of the developer at the close of F-0056 on 2026-12-16 (close)."
+noted = 2026-12-16 18:02:34+00:00
+supersedes = [
+    "S-0330#5",
+]

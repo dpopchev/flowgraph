@@ -3379,7 +3379,9 @@ and its merge tool.
 - A drift is a change made in the tracker since the record last wrote a
   counterpart: a title, a description or a state of it that differs both from
   what its item implies now and from what `.fgraph/tracker-last.toml` holds
-  (S-0284#1); of the tags, the blocked tag alone is a drift, as the field
+  (S-0284#1); a state is no drift either when it is one a move of fgraph can
+  have sent since that write, the mapped state of a bucket after the kept one
+  and before the one of the item now (B-0212); of the tags, the blocked tag alone is a drift, as the field
   `blocked`, `yes` or `no`, compared with the flag of the item and the flag kept
   (S-0286). `fgraph tracker drift` lists each one, and each counterpart under
   the area that no item names and that carries the tag `tracker.tag-new` names

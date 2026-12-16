@@ -227,4 +227,5 @@ def land_item(
     if carrier is None or not config.delivery.push:
         return replace(installed, out=out)
     carried = land_record.carried_at_end(work_tree, record, config, carrier, now, wait)
-    return replace(installed, out=out + carried.out)
+    status = max(installed.status, carried.status)
+    return Said(out + carried.out, installed.warning + carried.warning, status)

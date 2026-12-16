@@ -2305,7 +2305,14 @@ the commits of the record `main` holds beyond its remote -- the completion, the
 start of the next work item and the progress line of the install -- by one
 record-pull-request, as `fgraph record push` does, in one more line. With
 `delivery.push = false` nothing is carried: the record waits for `fgraph record
-push`.
+push`. Under `development.approver = developer` the landing, once the pull
+request of the work item is merged, completes it, pushes nothing to `main`,
+opens no record-pull-request and prints one `[WARN]` line, exit 0:
+
+```sh
+fgraph land S-0001
+# [WARN] not implemented yet: the record-pull-request of a landing under delivery.main = "pull-request" and development.approver = developer -- main is not pushed, run fgraph record push once the developer approves
+```
 
 ```sh
 fgraph land S-0001

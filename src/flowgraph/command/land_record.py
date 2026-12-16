@@ -15,15 +15,28 @@ for fgraph record push.
 
 from pathlib import Path
 
-from flowgraph.command.record_pull_request import OutsideRecordError, carried_lines, carry, judged
+from flowgraph.command.record_pull_request import (
+    COMMAND,
+    OutsideRecordError,
+    carried_lines,
+    carry,
+    judged,
+)
 from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import Said, WorkTree
 from flowgraph.development.way import LandError
 from flowgraph.record import Config, Merge, Now
 from flowgraph.record.config_key import DELIVERY_MAIN, DEVELOPMENT_MERGE, TRACKER_NAME
-from flowgraph.record.layers import MainTakes
+from flowgraph.record.layers import Approver, MainTakes
 from flowgraph.status.watch import Wait
 from flowgraph.tracker.port import OpenTracker
+
+# What a landing says under the approver developer, whose record-pull-request S-0337 builds.
+NOT_YET = (
+    f"[WARN] not implemented yet: the record-pull-request of a landing under {DELIVERY_MAIN} ="
+    f' "pull-request" and development.approver = developer -- {MAIN} is not pushed, run'
+    f" {COMMAND} once the developer approves\n"
+)
 
 
 def takes_pull_requests(config: Config) -> bool:
@@ -81,6 +94,10 @@ def carried_at_end(
     """Carry the record of a whole landing to the remote main by its record-pull-request; the
     line that says it.
 
-    Raises as `carry` of `flowgraph.command.record_pull_request`.
+    Under the approver developer it carries nothing, since `carry` approves its pull request as
+    the owner of the token, and warns that it is not implemented yet. Raises as `carry` of
+    `flowgraph.command.record_pull_request`.
     """
+    if config.development.approver is Approver.DEVELOPER:
+        return Said("", NOT_YET)
     return Said(carried_lines(carry(work_tree, record, config, open_tracker, now, wait)))

@@ -5055,7 +5055,11 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   install, with `carried_at_end`, which calls `carry` once and appends the line of
   `carried_lines`: one record-pull-request holds the completion, the start of the
   next work item and the progress line of the install. With `delivery.push = false`
-  nothing is carried, and the record waits for `fgraph record push`.
+  nothing is carried, and the record waits for `fgraph record push`. Under
+  `development.approver = developer` `carried_at_end` calls no `carry`, which would
+  approve the record-pull-request as the owner of the token, and answers the one
+  `[WARN] not implemented yet` line `NOT_YET` (S-0337 builds it); `land_item` passes
+  the warning and the status of the carry through beside its lines.
 - `fgraph show` of a completed work item ends its text with `Done` and its JSON
   holds `done` (`null` before the completion): the six steps
   merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off` with its

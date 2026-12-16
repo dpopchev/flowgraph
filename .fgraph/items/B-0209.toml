@@ -19,9 +19,12 @@ seen_on = "0.61.0"
 
 [[tasks]]
 id = "T-1947"
-state = "backlog"
+state = "completed"
 title = "Add the eighth refused key to the config_set line of docs/agents.md"
 description = "The line of the tool config_set in docs/agents.md names the eight keys of HeldKey, tracker.resolution-text after tracker.token-file. Nothing else changes, and the tests of the page stay green. Read only: src/flowgraph/mcp/record.py, docs/reference.md, tests/functional/test_agents.py. Out of bounds: every other file."
 check = "grep -q 'tracker.resolution-text' docs/agents.md"
 expected_output = "changed: docs/agents.md"
 created = 2026-12-16 07:14:56+00:00
+started = 2026-12-16 07:15:39+00:00
+completed = 2026-12-16 07:22:15+00:00
+commit = "5472500ef578a5e46ee4a18b2d284765be6c9290"

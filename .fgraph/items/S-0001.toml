@@ -65,3 +65,14 @@ about = [
 governs = [
     "hello.sh",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "hello.sh prints one line and nothing else"
+noted = 2026-12-16 19:29:51+00:00
+about = [
+    "greeting",
+]
+governs = [
+    "hello.sh",
+]

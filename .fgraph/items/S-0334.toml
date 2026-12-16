@@ -16,6 +16,11 @@ completed = 2026-12-16 20:27:04+00:00
 agent = "opus-s0334"
 commit = "068008c5d"
 
+[verified]
+answer = "yes"
+text = "Run by opus-s0334 on main at 63ce3f953 (src and tests as at 068008c5d) on 2026-12-16, against the fakes and a local bare remote whose hook refuses main, never a real host. (1) carried 3 commits of the record to main by its record-pull-request .../pullrequest/1 at 8cd3a28, exit 0, one pull request, its merge commit of two parents. (2) main then held nothing its remote lacked; the one push was main to fgraph/record. (3) nothing to carry: main holds no commit its remote lacks, exit 0, by the CLI on real git. (4) b0ad27e feat: write the source changes src/app.py -- nothing is pushed and no record-pull-request is opened, exit 2, by the CLI on real git. (5) past the bound .../pullrequest/1 is open: 3 commits of the record wait for its merge, exit 0, and the next run carried 4 by that same pull request. Beside the criterion: a run after a merged one opened and named pull request 2."
+on = 2026-12-16 20:30:21+00:00
+
 [criterion]
 given = "a record with delivery.main = \"pull-request\", a tracker set and development.approver = agent, on a main that holds three commits of the record its remote lacks, the remote refusing every direct push of main"
 when = "fgraph record push runs"

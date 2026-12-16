@@ -1,0 +1,22 @@
+id = "S-0329"
+state = "backlog"
+title = "Raise the work items for which a developer reads the types of a term they changed from none to every one with commits"
+description = "Read from git and the code at the commits of the work item, nothing stored."
+parent = "F-0056"
+realizes = 1
+about = [
+    "model",
+    "term",
+]
+complexity = "medium"
+created = 2026-12-16 08:22:11+00:00
+
+[criterion]
+given = "a record with the term order, its module src/shop/order.py, and a completed Story S-0001 whose commits added a field to the type Order"
+when = "fgraph about S-0001 runs"
+invariants = [
+    "it lists the term order with its type Order as changed, and the field that was added",
+    "a type the commits added or removed is listed as added or removed under its term",
+    "a work item whose commits changed no type of a term says that it changed none",
+    "a Python file that cannot be read as Python is skipped and the command exits 0",
+]

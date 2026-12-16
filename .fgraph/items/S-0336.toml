@@ -1,0 +1,27 @@
+id = "S-0336"
+state = "backlog"
+title = "Raise the releases on a main which takes pull requests alone that tag a commit the remote main holds from none to every one"
+description = "Governed by B-0197#2 (src/flowgraph/development/release.py), kept, and by the standing decision of F-0057. Today fgraph release tags a commit the remote main does not hold (read of opus-f0057, 2026-12-16). src/flowgraph/development/release.py stands at 249 of 250 lines."
+parent = "F-0057"
+realizes = 3
+about = [
+    "record",
+    "delivery",
+    "record-pull-request",
+    "release",
+]
+complexity = "medium"
+created = 2026-12-16 19:20:08+00:00
+depends_on = [
+    "S-0334",
+]
+
+[criterion]
+given = "a record with delivery.main = \"pull-request\", a tracker set, development.approver = agent and delivery.bump set, on a main that holds a completed Story not yet released and commits of the record its remote lacks, the remote refusing every direct push of main"
+when = "fgraph release runs with the flag that tags"
+invariants = [
+    "the commits of the record and the bump commit reach the remote main through one pull request of the record, and the tag pushed after it names a commit the remote main holds, exit 0",
+    "where that pull request is not merged within the wait bound, nothing is tagged, the pull request is named, and the next run tags once it is merged with no second bump",
+    "a commit the remote lacks that changes a file outside the record and is not the bump commit is refused by name, exit 2, with nothing tagged",
+    "with delivery.main not set a release pushes as before",
+]

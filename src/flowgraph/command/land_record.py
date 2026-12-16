@@ -29,20 +29,13 @@ from flowgraph.development.git_command import GitError
 from flowgraph.development.way import LandError
 from flowgraph.record import Config, ConfigError, Merge, Now
 from flowgraph.record.config_key import DELIVERY_MAIN, DEVELOPMENT_MERGE, TRACKER_NAME
-from flowgraph.record.layers import Approver, MainTakes
+from flowgraph.record.layers import MainTakes
 from flowgraph.status.watch import Wait
 from flowgraph.tracker.port import OpenTracker, TrackerError
 from flowgraph.tracker.token import TokenMissingError
 
 # The status of a landing whose carry failed after its completion, as a failed install ends.
 NOT_CARRIED = 2
-
-# What a landing says under the approver developer, whose record-pull-request S-0337 builds.
-NOT_YET = (
-    f"[WARN] not implemented yet: the record-pull-request of a landing under {DELIVERY_MAIN} ="
-    f' "pull-request" and development.approver = developer -- {MAIN} is not pushed, run'
-    f" {COMMAND} once the developer approves\n"
-)
 
 
 def takes_pull_requests(config: Config) -> bool:
@@ -102,14 +95,12 @@ def carried_at_end(
     """Carry the record of the landing of that item at that sha to the remote main by its
     record-pull-request; the line that says it.
 
-    Under the approver developer it carries nothing, since `carry` approves its pull request as
-    the owner of the token, and warns that it is not implemented yet. A carry refused, by git,
-    the tracker, a key, a token or a commit outside the record, is said on the error output with
-    the status 2, the work item landed and fgraph record push named; nothing is raised, so the
-    lines of the landing are kept.
+    Under the approver developer `carry` opens the record-pull-request, or takes up the open one,
+    and leaves it open with the lines that ask for its merge; nothing is approved, completed or
+    waited for. A carry refused, by git, the tracker, a key, a token or a commit outside the
+    record, is said on the error output with the status 2, the work item landed and fgraph record
+    push named; nothing is raised, so the lines of the landing are kept.
     """
-    if config.development.approver is Approver.DEVELOPER:
-        return Said("", NOT_YET)
     try:
         done = carry(work_tree, record, config, open_tracker, now, wait)
     except (GitError, TrackerError, OutsideRecordError, ConfigError, TokenMissingError) as error:

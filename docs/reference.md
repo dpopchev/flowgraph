@@ -2345,12 +2345,17 @@ fgraph land S-0001
 ```
 
 Under `development.approver = developer` the landing, once the pull request of
-the work item is merged, completes it, pushes nothing to `main`, opens no
-record-pull-request and prints one `[WARN]` line, exit 0:
+the work item is merged, completes it, pushes nothing to `main`, opens one
+record-pull-request (or takes up the open one) and ends with the two lines that ask
+the developer to merge it with a merge commit and name it as open, exit 0; it
+approves, completes and waits for nothing:
 
 ```sh
 fgraph land S-0001
-# [WARN] not implemented yet: the record-pull-request of a landing under delivery.main = "pull-request" and development.approver = developer -- main is not pushed, run fgraph record push once the developer approves
+# landed S-0001 at d07eb3f
+# run: an action -> another
+# merge the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/2 with a merge commit: a squash or a rebase leaves main holding its commits, which the next record-pull-request carries again
+# the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/2 is open: 1 commit of the record waits for its merge -- run fgraph record push again once it is merged
 ```
 
 Under `pull-request` with `delivery.push = true`, a release that tags pushes

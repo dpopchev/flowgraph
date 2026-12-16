@@ -13,6 +13,11 @@ agent = "haiku-b0213"
 commit = "a844ba6c5"
 filed_during = "S-0330"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-b0213 on main at a844ba6c5 on 2026-12-17, by the CLI on real git in throwaway repositories. The steps of the Bug: landed S-0002 at 2d0775a, run: bash src/new.sh runs -> it prints, governed: S-0001#1 governs src/old.sh, keep it or replace it: The greeting stays in three lines., exit 0. The same steps at d1a05ad42, before the fix, printed no governed line. Beside the steps, at a844ba6c5: a governed file renamed and changed by one line prints the same line; a renamed file that no decision governs prints none; a decision the branch had superseded by one that governs src/new.sh is not named."
+on = 2026-12-16 23:37:28+00:00
+
 [criterion]
 observed = "fgraph land S-0002 prints landed S-0002 at SHA and the run line, exit 0, and no governed line, though the branch renamed src/old.sh, which the standing decision S-0001#1 governs"
 expected = "it also prints after the run line: governed: S-0001#1 governs src/old.sh, keep it or replace it: The greeting stays in three lines."

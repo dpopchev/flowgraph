@@ -11,10 +11,11 @@ is its history and its backup.
 
 ## Installation
 
-You need git, `make`, [uv](https://docs.astral.sh/uv/) and Python 3.14. Then,
-from a checkout of flowgraph:
+You need git, `make`, [uv](https://docs.astral.sh/uv/) and Python 3.14. Then:
 
 ```sh
+git clone https://github.com/dpopchev/flowgraph
+cd flowgraph
 make install    # builds the wheel and puts fgraph on your path
 fgraph --version
 ```
@@ -26,9 +27,17 @@ other targets are in [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Usage
 
 Everything below runs in order, in one shell, in an empty directory, and a test
-runs it: the lines after `#` are what each command prints. A work item here is
-one unit of work. A Story is a work item that adds a behavior, and a Task is one
-step of it with a check, a command that must pass.
+runs it: the lines after `#` are what each command prints. A work item is one
+unit of work, of one of five kinds:
+
+- a Story adds a behavior;
+- an Upkeep changes the inside and keeps every behavior;
+- a Bug fixes a behavior that is wrong;
+- a Spike answers a question;
+- a Risk watches for what may go wrong.
+
+A Feature groups work items under one goal. A work item is done in Tasks: a Task
+is one step with a check, a command that must pass.
 
 ### Plan a Story and its Task
 
@@ -179,7 +188,7 @@ fgraph brief S-0001
 #   greeting  the one line hello.sh prints
 ```
 
-#### With Claude Code
+### With Claude Code
 
 This needs Claude Code, so a test does not run it. `fgraph mcp` serves the
 commands of fgraph as tools to an agent session; give it to Claude Code from the
@@ -189,16 +198,33 @@ repository:
 claude mcp add fgraph -- fgraph mcp
 ```
 
-#### With Azure DevOps
+### With Azure DevOps
 
-This needs an Azure DevOps organization, so a test does not run it. With
-`tracker.organization` and `tracker.project` set, `fgraph tracker plan` prints
-the counterpart of each item in the tracker and `fgraph tracker push` creates
-them:
+This needs an Azure DevOps organization, so a test does not run it. `fgraph
+tracker plan` prints the counterpart each item would have in the tracker, and
+calls nothing; `fgraph tracker push` creates them. Both exit 2, naming the key,
+until every key below is set: the tracker, the organization and project, the
+type of each kind of item, the state of each bucket, the area and iteration
+paths, and the file holding your token, which stays out of the record. The
+values are examples; the keys are described in [docs/reference.md](docs/reference.md).
 
 ```bash
+fgraph config set tracker.name azure-devops
 fgraph config set tracker.organization my-org
 fgraph config set tracker.project my-project
+fgraph config set tracker.type-feature Epic
+fgraph config set tracker.type-story Issue
+fgraph config set tracker.type-bug Bug
+fgraph config set tracker.type-spike Task
+fgraph config set tracker.type-upkeep Task
+fgraph config set tracker.type-risk Issue
+fgraph config set tracker.state-backlog "To Do"
+fgraph config set tracker.state-in-progress Doing
+fgraph config set tracker.state-completed Done
+fgraph config set tracker.state-removed Removed
+fgraph config set tracker.area my-project
+fgraph config set tracker.iteration "my-project\Sprint 1"
+fgraph config set tracker.token-file ~/.config/fgraph/azure-token
 fgraph tracker plan
 fgraph tracker push
 ```

@@ -8,6 +8,7 @@ sentence above it says so.
 import shutil
 import subprocess
 import sys
+import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -23,6 +24,30 @@ README = Path(__file__).parents[2] / "README.md"
 SECTIONS = ["Installation", "Usage", "Documentation", "Contributing", "License"]
 NEEDS = ("Claude Code", "Azure DevOps")
 FENCE = "```"
+REPOSITORY = tomllib.loads((README.parent / "pyproject.toml").read_text())["project"]["urls"][
+    "Repository"
+]
+# What fgraph tracker plan and fgraph tracker push refuse to run without, read from the refusals of
+# a record of one Story and one Upkeep (docs/reference.md, tracker.*): the tracker, the type of each
+# kind, the state of each bucket, the organization and project, the area and iteration, the token.
+TRACKER_KEYS = [
+    "tracker.name",
+    "tracker.organization",
+    "tracker.project",
+    "tracker.type-feature",
+    "tracker.type-story",
+    "tracker.type-bug",
+    "tracker.type-spike",
+    "tracker.type-upkeep",
+    "tracker.type-risk",
+    "tracker.state-backlog",
+    "tracker.state-in-progress",
+    "tracker.state-completed",
+    "tracker.state-removed",
+    "tracker.area",
+    "tracker.iteration",
+    "tracker.token-file",
+]
 
 
 @dataclass(frozen=True)
@@ -59,6 +84,34 @@ def section(text: str, title: str) -> str:
         elif inside:
             held.append(line)
     return "\n".join(held)
+
+
+def subsections(text: str) -> list[str]:
+    """The titles of the level three headings of the text outside a fence."""
+    found: list[str] = []
+    fenced = False
+    for line in text.splitlines():
+        if line.startswith(FENCE):
+            fenced = not fenced
+        elif not fenced and line.startswith("### "):
+            found.append(line[4:].strip())
+    return found
+
+
+def lead(text: str) -> str:
+    """The text before the first level three heading."""
+    return text.split("\n### ", 1)[0]
+
+
+def azure_keys(text: str) -> list[str]:
+    """The keys the bash block of the Azure DevOps example sets with fgraph config set."""
+    keys: list[str] = []
+    for block in blocks(text):
+        for line in block.lines:
+            words = line.split()
+            if block.fence == "bash" and words[:3] == ["fgraph", "config", "set"]:
+                keys.append(words[3])
+    return keys
 
 
 def sentences_above(text: str, fence: str) -> list[str]:
@@ -116,7 +169,30 @@ def test_every_command_prints_the_lines_written_under_it(ran: Ran) -> None:
 
 
 def test_the_usage_shows_six_features(ran: Ran) -> None:
-    assert len([x for x in ran.usage.splitlines() if x.startswith("### ")]) == 6
+    assert len([t for t in subsections(ran.usage) if not t.startswith("With ")]) == 6
+
+
+def test_claude_code_is_a_section_of_the_usage(ran: Ran) -> None:
+    assert "With Claude Code" in subsections(ran.usage)
+
+
+def test_azure_devops_is_a_section_of_the_usage(ran: Ran) -> None:
+    assert "With Azure DevOps" in subsections(ran.usage)
+
+
+def test_installation_starts_with_the_clone_of_the_repository(ran: Ran) -> None:
+    clone = f"git clone {REPOSITORY}"
+    assert clone in section(ran.text, "Installation")
+
+
+@pytest.mark.parametrize("kind", ["Feature", "Story", "Upkeep", "Bug", "Spike", "Risk"])
+def test_the_usage_names_each_kind_of_item(ran: Ran, kind: str) -> None:
+    assert kind in lead(ran.usage)
+
+
+@pytest.mark.parametrize("key", TRACKER_KEYS)
+def test_the_azure_example_sets_each_key_the_tracker_needs(ran: Ran, key: str) -> None:
+    assert key in azure_keys(ran.usage)
 
 
 def test_the_sections_are_in_order(ran: Ran) -> None:
@@ -129,7 +205,11 @@ def test_the_title_and_its_first_sentence_are_kept(ran: Ran) -> None:
 
 def test_each_example_not_run_says_what_it_needs(ran: Ran) -> None:
     above = sentences_above(ran.usage, "bash")
-    assert [x for x in above if not any(n in x for n in NEEDS)] == [] and len(above) == 2
+    assert [x for x in above if not any(n in x for n in NEEDS)] == []
+
+
+def test_the_usage_holds_two_examples_not_run(ran: Ran) -> None:
+    assert len(sentences_above(ran.usage, "bash")) == 2
 
 
 def test_the_readme_is_plain_ascii(ran: Ran) -> None:

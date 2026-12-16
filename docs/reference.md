@@ -47,10 +47,10 @@ whole list; a name given twice is listed once, and a name that is no term is ref
 show` refuses it, with nothing on stdout.
 
 `fgraph shortfall` lists where the record falls short of its vocabulary, one heading a kind, as
-`item-about-no-term (2)`; the first kind lists the Features and work items about no term, never a
+`item-about-no-term (2)`; the first kind lists the Features, the work items and the Risks about no term, never a
 Task, under their bucket (`backlog`, `in-progress`, `completed`; a removed item is left out), each
 as its id and its title. The second kind, `term-nothing-is-about`, lists each project term that no
-Feature or work item (a removed one included) and no knowledge line is about, by name, with its
+Feature, work item or Risk (a removed one included) and no knowledge line is about, by name, with its
 meaning and no bucket; a term of the process is left out. A kind that found nothing prints its
 heading with the count 0. The third kind, `standing-line-no-file-no-term`, lists each live
 standing line that governs no file and is about no term, whatever the bucket of its item, by its
@@ -289,6 +289,12 @@ fgraph about S-0002
 #   terms (1)
 #     gate  a check every deliverable passes before it lands
 ```
+
+`fgraph about` takes a Risk as any work item (S-0325): its Feature, what it depends on, the item it was
+filed during and the Bugs and Stories filed during it, its terms and its lines are listed as above.
+`fgraph about F-0001` lists the Risks under the Feature under `risks (n)` after its `work items (n)`, each
+as its id, its bucket and its title, and `fgraph about` of a Story, a Bug or any item lists a Risk that
+depends on it under `depended on by` and one filed during it under `filed here`.
 
 `fgraph about` of a term walks the terms above it, each it is part of or a kind
 of, and those above them. It lists the term with its meaning and relations, then the
@@ -585,7 +591,7 @@ fgraph about src/gate.py lane src/new.py --through
 #   src/new.py
 ```
 
-`fgraph brief` prints the whole brief of a work item in any state, the input a
+`fgraph brief` prints the whole brief of a work item, a Risk too (S-0325), in any state, the input a
 coordinator hands an agent: the text of `fgraph show`, then the branch and the
 worktree git holds for it under `Worktree`, its Feature with its knowledge, the
 lines of the record that govern a path one of its Tasks names under `Governed by`,
@@ -728,7 +734,7 @@ fgraph goal F-0001 --hours 4
 ```
 
 `fgraph graph` exports the whole record as one JSON document another tool reads:
-every node with its kind -- feature, criterion, story, upkeep, bug, spike, task, term, line or file --
+every node with its kind -- feature, criterion, story, upkeep, bug, spike, risk, task, term, line or file --
 its title, which for a term is its meaning, and its bucket where it has one, a
 task also its `state` (backlog, started, blocked or completed); every edge with its kind and its two ends, `from` and `to`; and the knowledge
 lines as a list of their own; a term node and a line node hold a side, project or process,
@@ -799,6 +805,10 @@ fgraph graph --format json
 The kinds of edge, in the order the document lists them, are `under`, `realizes`,
 `task of`, `depends on`, `filed during`, `superseded by`, `supersedes`, `amends`, `is a`,
 `part of`, `about`, `noted on`, `governs` and `names`.
+
+A Risk is a node of kind `risk` with its bucket, and its edges are those of a work item: `under` its Feature,
+`depends on`, `filed during`, `about` and `task of`, an item filed during it and a line noted on it
+(S-0325). The graph has one format, `json`, and no colour or shape of a node.
 
 Every knowledge line with a ref is a node of kind `line` under its ref, its bucket `null`
 when it is live and `superseded` when a later line supersedes it. A line is `noted on` its
@@ -872,6 +882,7 @@ no realizes, amends or external_name, as the command takes none, and refuses eac
 known. It is called on main and answers what the command prints. The tools complete and land take a Risk as their commands do: complete of a Risk with
 no Task, with its decision and its answer, and land of a Risk started, with the answer mitigated and
 its decision; a call the command refuses is the tool error holding its line.
+The tools brief, about, shortfall, knowledge and show answer a Risk as their commands do (S-0325).
 The tool add_task takes guard, true for a Task whose check is meant to pass on its first run, as fgraph add task --guard does (S-0206).
 The tool add_task follows the add of a Task as it is: its check is left out for a Spike, whose one Task
 fgraph makes a guard with its built check, and a second Task of a Spike is refused (S-0311).
@@ -2322,7 +2333,7 @@ lists every line of every bucket and `--backlog` the whole Backlog.
 `watch.buckets` names the buckets a frame of `fgraph watch` shows, `backlog`,
 `in-progress`, `completed` and `removed`, in the order of the flow whatever the
 order written; left out it names the four, and `fgraph status` lists every
-bucket whatever it says.
+bucket whatever it says. It names no Risk: the block of the open Risks is in every frame.
 
 `time.zone` names the zone every time `fgraph` prints in text is shown in, an
 IANA name as `Europe/Sofia`; left out it is none, and every time is in UTC.
@@ -4169,19 +4180,13 @@ S-0001 (backlog)`; a Risk, a Feature or an id the record lacks exits 2 and adds 
 --format json` holds `trigger`, `impact` and `response` in its `criterion`, `null` for a part not
 stated, and `kind` is `risk`.
 
-The rest of fgraph does not read a Risk yet (S-0317), and each command says so on stderr:
-
-- A command that lists the record and leaves the Risk out prints its output whole, then
-  `[WARN] not implemented yet: fgraph watch of a Risk: R-0001 is left out`, exit 0: `watch`,
-  `graph` and `shortfall`; `about` and `goal` of the Feature
-  it is under (`show` of it lists its open Risks, S-0322); `show` and `about` of the work item it
-  was filed during; and `about --through` of a term it is about. `show` and `about` of that term list it.
-- A command that only reads, given the Risk, `about` or `brief`, prints `[WARN] not implemented
-  yet: fgraph brief of a Risk: nothing is done with R-0001` alone, exit 0.
-- A command that would write an item that names the Risk, `--depends-on`, `--amends` or
-  `--superseded-by`, writes nothing and exits 2; `--filed-during` takes it (S-0321):
-  `fgraph: error: fgraph add story --depends-on does not take a Risk yet: nothing is done with
-  R-0001`.
+`fgraph brief`, `about`, `graph`, `shortfall`, `knowledge` and `watch` read a Risk as they read any
+work item (S-0325): no command prints `[WARN] not implemented yet` of one. The three options that
+relate an item to another take no Risk for good, since a Risk is no work another item waits for,
+changes or is replaced by: `--depends-on`, `--amends` and `--superseded-by`, of an add, an amend or a
+remove, write nothing and exit 2 with the line of any id the option takes none of, `fgraph: error:
+'R-0001' is no Story, Upkeep, Bug or Spike id`. So a Risk depends on a Story, an Upkeep, a Bug or a
+Spike and on no Risk; `--filed-during` takes it (S-0321).
 - `goal`, `reorder` and `commit` take no Risk: they refuse its id with exit 2, as any text that is
   no id they take. A `start` with no id never starts one. `verify` refuses a completed Risk as a
   Spike: `fgraph: error: R-0001 is a Risk: fgraph verify takes a completed Story, Bug or Upkeep`.
@@ -4267,16 +4272,9 @@ of those it had, and `none` takes them away; a Risk, a Feature or an id the reco
 
 `fgraph note` keeps a finding, a decision or a deviation on a Risk as on a Story, and `fgraph
 show` prints the line under Knowledge (S-0326). A progress line, `fgraph note R-0001 --progress TEXT`,
-is kept on a Risk as on a Story (S-0320). `fgraph knowledge` lists the lines of a completed Risk, its decision among
-them (S-0319), and not those of an open or a removed one (S-0325): it prints its output, then
-`[WARN] not implemented yet: fgraph knowledge of a Risk: R-0001 is left out` for each such Risk
-that keeps a line, exit 0. `fgraph show R-0001#1` of one of them prints `[WARN] not
-implemented yet: fgraph show of a line of a Risk: nothing is done with R-0001#1` alone, exit 0, and
-`fgraph place R-0001#1` exits 2 with `fgraph place does not take a Risk yet`.
-
-A Risk named by a relation, as `fgraph amend S-0001 --depends-on R-0002`, is refused with exit 2
-naming the option, `fgraph amend --depends-on does not take a Risk yet: nothing is done with
-R-0002`, since the command takes a Risk and the option takes none yet.
+is kept on a Risk as on a Story (S-0320). `fgraph knowledge` lists the lines of every Risk, open, completed or removed, as it lists those of a
+work item, its decision among them (S-0319, S-0325), with each filter of the command; `fgraph show
+R-0001#1` prints a line of a Risk, and `fgraph place R-0001#1 --side project` sets its side.
 
 `fgraph remove R-0001 --reason TEXT` removes a Risk in Backlog as it removes a Story (S-0326):
 `fgraph show` then prints its bucket `removed` and its reason, a second remove or an amend is
@@ -5109,9 +5107,10 @@ do the keys of the configuration.
 own, the work items of the record completed of those it holds and
 the time of the frame, and a second, `record: <path>`, the record it reads:
 the `.fgraph` the run reads, the record of main on main and that worktree's own
-in a worktree of a work item. Then it lists what `fgraph status` lists, for the buckets
+in a worktree of a work item. Then it lists what `fgraph status` lists: the block of the open
+Risks, `Risks (n)`, whatever `watch.buckets` says (S-0325), then the buckets
 `watch.buckets` names; the line is cut to the width and counts toward the
-height as any other. Watch writes a frame, waits 5 seconds and writes the
+height as any other, so on a short terminal the block is kept before the Backlog. Watch writes a frame, waits 5 seconds and writes the
 next, each frame read anew from the record. On a terminal a frame replaces
 the one before it, each line cut to the width the terminal has then, and a
 frame as tall as the terminal or taller is cut to one line under its height,
@@ -5150,7 +5149,7 @@ in the zone said by its abbreviation, as 2026-01-02 EET, and in summer
 2026-07-02 EEST (S-0277). So it is in `show`, `knowledge`, `about`, `brief`
 and `context`. The times of the JSON hold +00:00 whatever the zone.
 
-A frame shows the buckets `watch.buckets` names.
+A frame shows the block of the open Risks and the buckets `watch.buckets` names.
 
 So a Story started while `fgraph watch` runs is listed under InProgress in
 its next frame, and on main the frames read a started Story where its Tasks

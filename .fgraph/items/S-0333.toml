@@ -35,3 +35,12 @@ about = [
 supersedes = [
     "S-0333#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A Story alone is let through, and by a When that opens with the command that tags: fgraph release with --yes, --patch, --minor or --version X, whatever words follow, as runs on main; or fgraph release alone, with or without runs, for the plan. A When that opens otherwise, as the developer runs fgraph release, or holds another flag, as --help, is held as before, and so are a Bug and an Upkeep. After a tag is made the release prints for each: S-0001 is verified on the run of v0.1.0: keep the answer with fgraph verify S-0001 --yes TEXT or --no TEXT; the plan prints no such line. Why: a rule that took the bare command alone left fgraph release --version v0.1.0 runs on main in the loop, and of the 12 criteria of this record that name the command this one takes S-0333 alone. Accepted: the flag and the version of the When are not compared with those of the release. It adds to S-0333#2. Decided by the coordinator on 2026-12-16 from the draft of drafter sonnet-s0333."
+noted = 2026-12-16 17:14:52+00:00
+about = [
+    "release",
+    "criterion",
+]

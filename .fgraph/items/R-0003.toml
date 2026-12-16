@@ -1,0 +1,18 @@
+id = "R-0003"
+state = "backlog"
+title = "A Story whose criterion is a release cannot be released once its landing completes it in one run"
+description = "A remark of the coordinator of ~/.claude of 2026-12-16 (inbox note claude-release-fix-before-landing-fix), inferred there from the two notes of cal-parser and not run. Whether the window stays open under approver developer is likely and not tried."
+parent = "F-0057"
+about = [
+    "release",
+    "landing",
+]
+created = 2026-12-16 13:15:28+00:00
+depends_on = [
+    "S-0333",
+]
+
+[criterion]
+trigger = "fgraph release prints not verified: no release on a Story whose When is fgraph release, right after its landing"
+impact = "the release waits for a second fix, since the window between the merge and the completion, which the workaround of today uses, is gone"
+response = "S-0333 is released before F-0057 or with it"

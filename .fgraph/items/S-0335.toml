@@ -70,7 +70,7 @@ commit = "0dc99b8a604db5592dbec34be906ae4b87c9ac0f"
 id = "T-1980"
 state = "blocked"
 title = "Warn that the record-pull-request of a landing under the approver developer is not implemented yet"
-description = "It changes src/flowgraph/command/land_record.py (checked before the carry), tests/functional/test_land_record_developer.py (new), docs/reference.md and docs/domain-model.md. Why it is needed: carry approves and completes whatever the approver is, so without this a landing would approve its own record-pull-request as the owner of the token where the developer approves. S-0337 replaces the line by the behavior. Read only: src/flowgraph/command/record_push.py, src/flowgraph/command/record_pull_request.py, tests/functional/land_record_setup.py, tests/tracker/landing.py, tests/tracker/pushed.py. Out of bounds: what S-0337 builds."
+description = "It changes src/flowgraph/command/land_record.py (checked before the carry), src/flowgraph/command/land.py (the warning and the status of the carry passed through beside its lines), tests/functional/test_land_record_developer.py (new), docs/reference.md and docs/domain-model.md. Why it is needed: carry approves and completes whatever the approver is, so without this a landing would approve its own record-pull-request as the owner of the token where the developer approves. S-0337 replaces the line by the behavior. Read only: src/flowgraph/command/record_push.py, src/flowgraph/command/record_pull_request.py, tests/functional/land_record_setup.py, tests/tracker/landing.py, tests/tracker/pushed.py. Out of bounds: what S-0337 builds."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_record_developer.py"
 expected_output = "src/flowgraph/command/land_record.py: under development.approver = developer the rerun after the merge of the pull request completes S-0001, prints one [WARN] not implemented yet line that names fgraph record push, exits 0, pushes no main and opens no record-pull-request"
 created = 2026-12-16 20:42:35+00:00
@@ -97,3 +97,8 @@ about = [
     "landing",
     "record-pull-request",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1980 names src/flowgraph/command/land.py too: the landing drops the warning and the status of the carry since T-1979, and the [WARN] line of T-1980 needs them passed through. Its check, its output and the scope of S-0335 are unchanged. Found by lane opus-s0335, amended by the coordinator on 2026-12-16."
+noted = 2026-12-16 20:53:04+00:00

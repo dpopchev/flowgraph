@@ -28,3 +28,20 @@ about = [
     "pull-request",
     "delivery",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A main that takes pull requests alone is told to fgraph by the key delivery.main = \"pull-request\", set by the developer, and the record then reaches the remote main by one record-pull-request in place of every push of main. Why: every direct push there is refused, and fgraph writes the record as commits on main. With it: the completion of a work item stays outside its own pull request, since it names the merge commit, which does not exist before that merge; the wait for the build of the record-pull-request is bounded at about 5 minutes and the next run picks it up past that; the bump commit of a release is the one commit outside the record that a record-pull-request may hold; whether the build policy leaves out .fgraph/ is the developer's, set on the host. Dropped from the Feature before its start: the criterion that a start pushes nothing to main, which already holds (read of opus-f0057, 2026-12-16). Not taken: finding the case in the refusal TF402455 and switching by itself, granting a bypass of the policy, a completion that names the pull request or the head of the branch. Decided by the developer on 2026-12-16 (go with suggestions), with the five Stories of the plan."
+noted = 2026-12-16 19:20:04+00:00
+mark = "standing"
+about = [
+    "record-pull-request",
+    "record",
+    "delivery",
+]
+governs = [
+    "src/flowgraph/development/delivery.py",
+]
+supersedes = [
+    "F-0057#1",
+]

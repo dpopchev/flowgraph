@@ -136,3 +136,13 @@ governs = [
     "src/flowgraph/command/record_push.py",
     "src/flowgraph/development/record_git.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Two words lane opus-s0334 proposes as terms: main-takes -- how the remote main takes the commits of main: by a push, or by pull requests alone (MainTakes in src/flowgraph/record/layers.py, the words of delivery.main); merge-kind -- how a completion merges a pull request: the default of the repository, or a merge commit (MergeKind in src/flowgraph/tracker/port_pull.py)."
+noted = 2026-12-16 20:27:58+00:00
+mark = "open"
+about = [
+    "delivery",
+    "pull-request",
+]

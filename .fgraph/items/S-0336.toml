@@ -138,3 +138,20 @@ governs = [
     "src/flowgraph/command/release_record.py",
     "src/flowgraph/development/bump.py",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The install a release ran is kept in .fgraph/releases/TAG.toml, written on a pass alone and committed on main after the tag as fgraph: note the install of TAG; it is pushed under delivery.push, and under delivery.main = \"pull-request\" it waits on main for the next record-pull-request. Why: fgraph show reads tagged from git and installed from that file, and carrying the note at once would cost a second record-pull-request for each release. In place of B-0109#4, which knew the push alone; its rest holds: one file per tag, no annotated tag and no git note, and no back-fill for the releases made before. Decided by the coordinator on 2026-12-17 under F-0057#3, from the draft of opus-s0336."
+noted = 2026-12-16 22:05:03+00:00
+mark = "standing"
+about = [
+    "delivery",
+    "release",
+    "record",
+]
+governs = [
+    "src/flowgraph/development/release_install.py",
+]
+supersedes = [
+    "B-0109#4",
+]

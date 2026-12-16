@@ -159,3 +159,8 @@ kind = "finding"
 text = "A file name that is not UTF-8 ended fgraph shortfall --since in a UnicodeDecodeError traceback, since run_git of src/flowgraph/development/git_command.py decodes what git prints as strict UTF-8; mended for the listings of src/flowgraph/development/tree_git.py alone. The other reads of paths through run_git, as uncommitted_files, branch_files, changed_files and renamed, are inferred to fail alike and not run. Open: a Bug once its steps are run. By lane opus-s0331 on 2026-12-16 on fgraph 0.61.0."
 noted = 2026-12-16 12:49:42+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Limits of fgraph shortfall --since, from the hand-back of lane opus-s0331 on 2026-12-16: a bytecode folder that git does not ignore counts as a file it could add, so it names its package now; a link is a name alone, where fgraph shortfall with no --since follows it and reads its types; not run, a part-of term covered only by a type in a file a sparse checkout leaves off the disk may show as a new gap, and a package name that is not UTF-8 may fail to print."
+noted = 2026-12-16 12:49:44+00:00

@@ -5071,6 +5071,15 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   no module of command): the bump, then one `carry` with the whole sha of the bump
   commit (`Committed.commit`) allowed, then the tag on the head of main, the merge
   commit of the record-pull-request, and its push; main is pushed at no step.
+  Before the bump, after the plan, `_check_asked` refuses a record with no tracker
+  and a bump with `delivery.push = false`, and `_allowed` takes the commits ahead
+  that `bumped_before` (`src/flowgraph/development/bump.py`) finds to be the bump of
+  that version by an earlier run, through `differs_from` of `ReleaseSteps` in a
+  worktree of their parent, and refuses by `judged` every other commit outside the
+  record, each a `ReleaseError` (exit 2). Under `development.approver = developer`
+  it answers the one `[WARN] not implemented yet` line `NOT_YET`, since `carry`
+  approves and completes its pull request whatever the approver is (S-0337 builds
+  it).
 - `fgraph show` of a completed work item ends its text with `Done` and its JSON
   holds `done` (`null` before the completion): the six steps
   merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off` with its

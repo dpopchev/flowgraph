@@ -2352,7 +2352,7 @@ remote by one record-pull-request, as `fgraph record push` does, the bump commit
 being the one commit outside the record it takes and counted with them; only
 then is the tag made, on the head of `main`, which is the merge commit of that
 pull request and so a commit the remote `main` holds, and pushed. With
-`delivery.push = false` it pushes nothing, as before the key.
+`delivery.push = false` and no bump it pushes nothing, as before the key.
 
 ```sh
 fgraph release --yes
@@ -2360,6 +2360,29 @@ fgraph release --yes
 # carried 2 commits of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 at 7c2e9f1
 # tagged v0.2.0 at 7c2e9f1
 # pushed v0.2.0 to origin
+```
+
+Such a release is refused with exit 2 once its plan is made and before anything
+is bumped, tagged or pushed: where no tracker is set, naming `tracker.name`;
+where `delivery.bump` is set and `delivery.push = false`, since `fgraph record
+push` never carries a bump commit, naming `delivery.push`; and where `main`
+holds beyond its remote a commit that changes a file outside the record and is
+no bump of that version an earlier run made, named as `fgraph record push`
+names it. A bump an earlier run made is a commit with the subject of the bump
+whose files the command of `delivery.bump`, run with the version in a worktree
+of its parent, makes exactly: one that changes one more file is refused. A plain
+`fgraph release` prints its plan as before. Under `development.approver =
+developer` it prints one `[WARN]` line, bumps nothing, opens no pull request and
+exits 0, since a record-pull-request is approved and completed by the owner of
+the token:
+
+```sh
+fgraph release --yes
+# fgraph: error: v0.2.0 is not tagged, nothing is bumped: fgraph record push carries the commits of the record alone: 9b1c2d3 docs: write a note changes notes.txt -- nothing is pushed and no record-pull-request is opened
+fgraph release --yes
+# fgraph: error: v0.2.0 is not tagged: delivery.main = "pull-request" carries a bump commit by a record-pull-request alone, and delivery.push is false -- run fgraph config set delivery.push true
+fgraph release --yes
+# [WARN] not implemented yet: a release under delivery.main = "pull-request" and development.approver = developer -- nothing is bumped or tagged
 ```
 
 The delivery tags `main` at a landing when the record says so:

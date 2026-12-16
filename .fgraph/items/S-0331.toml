@@ -75,12 +75,13 @@ commit = "91ce49595de997d58dd0e37beb66d209ccad703f"
 
 [[tasks]]
 id = "T-1960"
-state = "backlog"
+state = "started"
 title = "Add the option --since to fgraph shortfall"
 description = "The option takes the ref, reads its state through tree_at, the folder of the record taken from the top of the work tree, and prints the new gaps. It ends with exit 1 for a new gap as fgraph scope does, 0 with none, 2 for a refusal; it writes nothing and takes no lock. The xfail marks leave, nothing of the test is weakened, and one test is added: one read of the tree for one run. Read only: src/flowgraph/shortfall/since.py, src/flowgraph/development/tree_git.py, src/flowgraph/mcp/reads.py. Out of bounds: every other file."
 check = "uv run pytest -q --runxfail tests/functional/test_shortfall_since.py"
 expected_output = "changed: src/flowgraph/parser/shortfall.py, src/flowgraph/parser/views.py, src/flowgraph/parser/refusals.py, tests/functional/test_shortfall_since.py"
 created = 2026-12-16 11:52:04+00:00
+started = 2026-12-16 12:06:15+00:00
 
 [[tasks]]
 id = "T-1961"

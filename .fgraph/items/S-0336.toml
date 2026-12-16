@@ -20,6 +20,11 @@ depends_on = [
     "S-0334",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by opus-s0336 on main at 1377740f7 on 2026-12-17, against the fakes of git and of the tracker and, for the last invariant, by the CLI on real git with a local bare remote; never a real host. (1) bumped to 0.2.0 at 56bf1f9, carried 2 commits of the record to main by its record-pull-request .../pullrequest/1 at 7c31144, tagged v0.2.0 at 7c31144, pushed v0.2.0 to origin, exit 0; the remote main held 7c31144 when the tag was pushed, and main was never pushed. (2) left open: no tag, the pull request named with fgraph release --version v0.2.0, exit 0; that run tagged by the same pull request, 56bf1f9 the only bump commit. (3) 1b866e6 docs: write a note changes notes.txt, v0.2.0 is not tagged, nothing is bumped, exit 2. (4) with delivery.main left out the output is that of d4bbeb645 but for the shas. Beside the criterion: under the approver developer one [WARN] line and nothing bumped, opened or tagged; a commit with the subject of the bump that changes one more file is refused by name, exit 2; the note of an install waits on main and the next fgraph record push carried it."
+on = 2026-12-16 22:06:56+00:00
+
 [criterion]
 given = "a record with delivery.main = \"pull-request\", delivery.push = true, a tracker set, development.approver = agent and delivery.bump set, on a main that holds a completed and verified Story not yet released and commits of the record its remote lacks, the remote refusing every direct push of main"
 when = "fgraph release runs with the flag that tags"

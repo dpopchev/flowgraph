@@ -63,12 +63,13 @@ commit = "be970723495c9c52a845d2f7691d8adac44af0d3"
 
 [[tasks]]
 id = "T-1959"
-state = "backlog"
+state = "started"
 title = "Add the comparison of the gaps of two states"
 description = "Pure over the terms and the Modules of two states: terms_no_module and packages_no_term run on each, and a gap is new when its subject is in the list now and not in that of the ref. It gives the text, the JSON of the two kinds, the exit status 1 or 0, and the refusal of a ref git does not know or of a record in no git work tree. Tests: a new package, a term added with no module, an old gap, a part-of term covered by the type of its whole, a gap closed, none new, the two states equal. Read only: src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/document.py, src/flowgraph/shortfall/model.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/shortfall/test_since.py"
 expected_output = "created: src/flowgraph/shortfall/since.py, tests/shortfall/test_since.py"
 created = 2026-12-16 11:52:03+00:00
+started = 2026-12-16 11:59:59+00:00
 
 [[tasks]]
 id = "T-1960"

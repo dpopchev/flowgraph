@@ -1,8 +1,7 @@
 """The criterion of S-0325: brief, about, graph, shortfall and knowledge take a Risk as they take
 the other kinds, and no command warns that it does not read one.
 
-Run end to end through `run` on the files of a record in a temporary directory. Each group of
-tests ends its mark with the Task that makes it pass.
+Run end to end through `run` on the files of a record in a temporary directory.
 """
 
 import json
@@ -189,7 +188,6 @@ def test_show_of_an_item_a_risk_was_filed_during_lists_it_and_the_goal_warns_of_
     assert answered(("goal", "F-0001"), held).out.startswith("/goal Develop F-0001 ")
 
 
-@pytest.mark.xfail(strict=True, reason="end")
 @pytest.mark.parametrize(
     "argv",
     [
@@ -212,7 +210,6 @@ def test_a_risk_named_by_a_relation_is_refused_for_good_and_nothing_is_written(
     assert files_of(held / ".fgraph") == before
 
 
-@pytest.mark.xfail(strict=True, reason="end")
 def test_no_command_prints_that_it_does_not_read_a_risk(held: Path) -> None:
     said = {
         " ".join(argv): fgraph(argv, held).err

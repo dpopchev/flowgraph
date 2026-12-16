@@ -40,7 +40,6 @@ from flowgraph.parser.not_given import (
     no_wait,
 )
 from flowgraph.parser.seed import Seed, seed_said
-from flowgraph.parser.unread import risks_left_out
 from flowgraph.record import (
     Config,
     FindNamed,
@@ -205,7 +204,6 @@ def run(
                     check_relations(path, store, held)
                     if args.command == "watch":
                         watch_frames(args, store, write, wait, width, height, config, now, path)
-                        write_error(risks_left_out(args, store))
                         return 0
                     if args.command == "flow":
                         write(flow_said(args, store, now(), path, cwd, open_git, config))

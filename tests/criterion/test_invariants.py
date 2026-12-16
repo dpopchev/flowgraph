@@ -15,7 +15,6 @@ from flowgraph.criterion import (
     make_defect,
     make_invariants,
     make_scenario,
-    not_implemented,
     run_line,
 )
 from flowgraph.story import make_story_id
@@ -58,10 +57,6 @@ def test_one_invariant_alone_is_refused() -> None:
         match=r"^a Then stated in invariants takes 2 invariants or more, not 1$",
     ):
         make_invariants("a state", "an action", ["one invariant"])
-
-
-def test_the_warning_of_what_is_not_implemented_names_it() -> None:
-    assert not_implemented("a thing") == "[WARN] not implemented yet: a thing"
 
 
 def test_the_parts_of_invariants_are_its_given_and_its_when() -> None:

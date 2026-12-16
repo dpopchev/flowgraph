@@ -17,7 +17,6 @@ RISK = ("add", "risk", "It is refused", "--trigger", "t", "--impact", "i")
 STORY = ("add", "story", "A story", "--given", "a", "--when", "b", "--then", "c", "--about", "lane")
 TERM = ("add", "term", "lane", "--means", "a path of work")
 FEATURE = ("add", "feature", "A feature", "--criterion", "it holds")
-LEFT_OUT = "[WARN] not implemented yet: fgraph {} of a Risk: R-0001 is left out\n"
 
 
 @pytest.fixture
@@ -35,33 +34,6 @@ def refusal(argv: Sequence[str], cwd: Path) -> tuple[int, str, str, bool]:
     refused = fgraph(argv, cwd)
     unchanged = files_of(cwd / ".fgraph") == before
     return refused.status, refused.out, refused.err.splitlines()[-1], unchanged
-
-
-@pytest.mark.parametrize(
-    ("argv", "command"),
-    [
-        (("amend", "S-0001", "--depends-on", "R-0001"), "amend --depends-on"),
-        (("remove", "S-0001", "--superseded-by", "R-0001"), "remove --superseded-by"),
-        (
-            ("remove", "S-0001", "--reason", "r", "--superseded-by", "R-0001"),
-            "remove --superseded-by",
-        ),
-        ((*STORY, "--amends", "R-0001"), "add story --amends"),
-        ((*STORY, "--depends-on", "S-0001", "--depends-on", "R-0001"), "add story --depends-on"),
-    ],
-    ids=[
-        "amend-depends-on",
-        "remove-superseded-by",
-        "remove-with-a-reason",
-        "amends",
-        "second-depends-on",
-    ],
-)
-def test_a_command_that_would_change_a_risk_or_name_it_is_refused(
-    argv: Sequence[str], command: str, held: Path
-) -> None:
-    said = f"fgraph {command} does not take a Risk yet: nothing is done with R-0001"
-    assert refusal(argv, held) == (2, "", f"fgraph: error: {said}", True)
 
 
 def test_a_feature_no_risk_is_under_is_removed(held: Path) -> None:
@@ -130,16 +102,9 @@ def test_the_plan_of_the_tracker_lists_the_story_and_the_risk_and_warns_of_none(
     )
 
 
-def test_two_risks_left_out_are_named_in_one_line(held: Path) -> None:
-    runs(held, RISK)
-    assert fgraph(("watch", "--count", "1"), held).err == (
-        "[WARN] not implemented yet: fgraph watch of a Risk: R-0001, R-0002 are left out\n"
-    )
-
-
-def test_a_watch_warns_once_after_its_frames(held: Path) -> None:
+def test_a_watch_warns_of_no_risk_after_its_frames(held: Path) -> None:
     watched = fgraph(("watch", "--count", "2"), held)
-    assert (watched.status, watched.err) == (0, LEFT_OUT.format("watch"))
+    assert (watched.status, watched.err) == (0, "")
 
 
 def test_a_file_of_a_risk_that_holds_none_is_refused_before_a_listing(held: Path) -> None:

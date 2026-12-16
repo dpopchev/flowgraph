@@ -120,3 +120,19 @@ about = [
     "record-pull-request",
     "record",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A record-pull-request goes from the branch fgraph/record of the remote, to which main itself is pushed, and is completed with a merge commit, never a squash or a rebase. Why: one fixed branch lets a rerun find the open pull request by its name and bring later commits of the record to it, and any other merge would leave main holding commits its remote lacks. With it: each commit main holds beyond its remote is judged by the files it changes on its own, a merge by those it changes from every parent, so a merge of the catch-up passes and a commit that changes a file outside the record is refused by name before anything is pushed; an abandoned record-pull-request is refused by name and never replaced; the parts live in functions the landing and the release call, apart from the command. Not taken: a local branch or a worktree for it, a new branch for each pull request, auto-complete set on the host. Decided by the coordinator on 2026-12-16 under F-0057#3, from the draft and the lane of opus-s0334."
+noted = 2026-12-16 20:27:57+00:00
+mark = "standing"
+about = [
+    "record-pull-request",
+    "record",
+    "catch-up",
+]
+governs = [
+    "src/flowgraph/command/record_pull_request.py",
+    "src/flowgraph/command/record_push.py",
+    "src/flowgraph/development/record_git.py",
+]

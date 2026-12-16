@@ -25,3 +25,12 @@ invariants = [
     "a run while it is open opens no second one and names it again",
     "a run after the developer merged it leaves main holding nothing its remote lacks",
 ]
+
+[[tasks]]
+id = "T-1993"
+state = "backlog"
+title = "Leave the record-pull-request open for the developer who approves landings"
+description = "It changes src/flowgraph/command/record_pull_request.py (carry reads Tracked.approves, so no caller can approve by mistake, and answers LeftOpen with the line for the developer in its said; 250 lines or fewer), src/flowgraph/command/record_push.py (NOT_YET and its branch removed), tests/functional/test_record_push_developer.py (new), tests/functional/test_record_push.py (the test of the warning removed), docs/reference.md and docs/domain-model.md. The line for the developer says why: a squash or a rebase leaves main holding the commits, which the next record-pull-request then carries again. Tested: the first run; a run while it is open, which opens no second one and brings later commits of the record to it; a run after the developer merged it with a merge commit, which leaves main holding nothing its remote lacks, also where the host deleted the branch fgraph/record at the merge and a later commit of the record is carried by a new pull request; no approval, completion or wait asked in any of them. In place of the draft of sonnet-s0337: no new answer beside LeftOpen, and no refusal of a squash told by the branch of the remote, which a host may delete. Read only: src/flowgraph/command/land_tracked.py, src/flowgraph/command/land_pull.py, src/flowgraph/development/record_git.py, src/flowgraph/record/layers.py, tests/functional/test_record_push_open.py, tests/functional/fake_git.py, tests/tracker/pushed.py. Out of bounds: the landing and the release, later Tasks of S-0337; src/flowgraph/command/land.py, src/flowgraph/development/delivery.py, which S-0338 changes."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_record_push_developer.py"
+expected_output = "src/flowgraph/command/record_pull_request.py: under development.approver = developer carry opens the record-pull-request or takes up the open one, approves, completes and waits for nothing, and answers it left open; fgraph record push then prints one line that asks the developer to merge URL with a merge commit, then the record-pull-request URL is open: N commits of the record wait for its merge -- run fgraph record push again once it is merged, exit 0"
+created = 2026-12-16 22:20:26+00:00

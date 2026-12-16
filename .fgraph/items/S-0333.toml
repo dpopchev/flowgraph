@@ -35,6 +35,15 @@ check = "uv run pytest -q --runxfail tests/functional/test_release_by_release.py
 expected_output = "changed: src/flowgraph/development/release_since.py, src/flowgraph/development/release.py, tests/development/release/test_release.py, tests/functional/test_release_by_release.py"
 created = 2026-12-16 17:14:57+00:00
 
+[[tasks]]
+id = "T-1969"
+state = "backlog"
+title = "Write the release of a Story whose criterion is the release in the reference and the domain model"
+description = "Both pages say which When lets a Story through, with the two forms, that a Bug, an Upkeep and any other wording are held, the line printed, and that the answer is still to be kept with fgraph verify, yes or no. Every sentence of the two pages that says a release is refused for a work item not verified gains the exception, that of the tool release of fgraph mcp included. A failure of the gate is mended in the files of the earlier Tasks: src/flowgraph/development/release_since.py, src/flowgraph/development/release.py, tests/development/release/test_release.py, tests/functional/test_release_by_release.py. Read only: README.md. Out of bounds: every other file."
+check = "grep -q 'is verified on the run of v' docs/reference.md && grep -q 'is verified on the run of v' docs/domain-model.md"
+expected_output = "changed: docs/reference.md, docs/domain-model.md"
+created = 2026-12-16 17:14:58+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Left open by the note S-0333 was filed from, for the developer when it is ordered: whether fgraph release finds such a Story by the words fgraph release in its When, or the coordinator names it with a flag, as fgraph release --verifies S-0004; and whether such a Story should use delivery.tag close instead, which tags at the landing and asks no answer of verify. The note proposes a term: release Story -- a Story whose When is fgraph release, so its criterion runs only after a release."

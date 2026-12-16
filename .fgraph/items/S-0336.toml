@@ -1,5 +1,5 @@
 id = "S-0336"
-state = "backlog"
+state = "started"
 title = "Raise the releases on a main which takes pull requests alone that tag a commit the remote main holds from none to every one"
 description = "Governed by B-0197#2 (src/flowgraph/development/release.py), kept, and by the standing decision of F-0057. Today fgraph release tags a commit the remote main does not hold (read of opus-f0057, 2026-12-16). src/flowgraph/development/release.py stands at 249 of 250 lines."
 parent = "F-0057"
@@ -12,6 +12,8 @@ about = [
 ]
 complexity = "high"
 created = 2026-12-16 19:20:08+00:00
+started = 2026-12-16 21:34:05+00:00
+agent = "opus-s0336"
 depends_on = [
     "S-0334",
 ]

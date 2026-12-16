@@ -1,3 +1,6 @@
 name = "record-pull-request"
 meaning = "A pull request that brings the commits of the record to main."
 added = 2026-12-16 19:19:59.431010+00:00
+is_a = [
+    "pull-request",
+]

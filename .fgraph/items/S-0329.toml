@@ -137,3 +137,11 @@ governs = [
 supersedes = [
     "S-0329#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: a type that two terms match stays listed under both in fgraph about of a work item, since each match holds by the rule of Q-0010#3 and no warning is built on the list. It settles S-0329#3. Accepted by the developer at the close of F-0056 on 2026-12-16 (close)."
+noted = 2026-12-16 18:02:32+00:00
+supersedes = [
+    "S-0329#3",
+]

@@ -20,13 +20,15 @@ seen_on = "5c734f50c"
 
 [[tasks]]
 id = "T-1938"
-state = "started"
+state = "completed"
 title = "Add the state refusal of fgraph complete of a Risk"
 description = "Changes src/flowgraph/item/risk_state.py (new, check_risk_state(held, store): a Completed, Removed or Blocked work item raises work_item_refusal(Move.COMPLETE, held); a Started one is re-read with store.load_written when the store has it, a Blocked copy raises the same refusal, a Started copy goes through all_completed, which raises 'R-0001 has Tasks to complete first: T-0002'; a Risk in Backlog and a started one with every Task finished pass, so what they print stays as today), src/flowgraph/item/moves.py (complete_item calls check_risk_state for a Risk right after it loads it, before risk_evidence or _evidence_given asks a commit; its docstring says so) and tests/functional/test_complete_risk_refused.py (new, on the fake git of tests/functional/risk_setup.py, the development on: mitigated of a started Risk with T-0001 completed and T-0002 open in its worktree, with and without --commit, prints 'fgraph: error: R-0001 has Tasks to complete first: T-0002' and exits 2; resolved and mitigated of a completed Risk print 'R-0001 is completed already' and of a removed one 'R-0001 is removed already', with no --commit; mitigated of a blocked Risk, with and without --commit, prints 'R-0001 is blocked: unblock it first'; mitigated of a started Risk with every Task completed still prints 'R-0001 is completed with --commit: the development is on, development.enabled = true'). The change alters what fgraph complete prints: docs/reference.md shows the text and is changed by the last Task of the work item, the next one. The existing tests need no change: the full suite passes with the edit, and no existing test fails under it. The tests that fail under it without the source are the 8 of tests/functional/test_complete_risk_refused.py: the two of the started Risk, the four of the completed and the removed Risk and the two of the blocked one. Read only: src/flowgraph/work_item/state.py, src/flowgraph/task/list.py, src/flowgraph/item/risk_close.py, tests/functional/risk_setup.py. Out of bounds: src/flowgraph/command/ (B-0206), src/flowgraph/parser/land_command.py (B-0208), src/flowgraph/parser/checks.py."
 check = "uv run pytest -q tests/functional/test_complete_risk_refused.py"
 expected_output = "src/flowgraph/item/risk_state.py holds check_risk_state, which complete_item runs for a Risk before it asks a commit, so a completed, removed or blocked Risk and a started one with a Task open in its worktree are refused in their own words"
 created = 2026-12-16 06:10:24+00:00
 started = 2026-12-16 06:13:56+00:00
+completed = 2026-12-16 06:18:27+00:00
+commit = "dce60f538eadfa99dd304c94e68368c75a21af1a"
 
 [[tasks]]
 id = "T-1939"

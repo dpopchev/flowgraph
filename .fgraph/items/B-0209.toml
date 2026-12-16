@@ -13,6 +13,11 @@ agent = "haiku-b0209"
 commit = "2c250e675"
 filed_during = "S-0328"
 
+[verified]
+answer = "yes"
+text = "Read on main on 2026-12-16 after the landing at 2c250e675: the config_set line of docs/agents.md names each of the eight keys of HeldKey in src/flowgraph/mcp/record.py (development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text), compared one by one; grep -c tracker.resolution-text docs/agents.md printed 1."
+on = 2026-12-16 07:29:23+00:00
+
 [criterion]
 observed = "the config_set line of docs/agents.md names seven refused keys: development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint and tracker.token-file; grep -c tracker.resolution-text docs/agents.md prints 0"
 expected = "the config_set line of docs/agents.md names the eight keys of HeldKey in src/flowgraph/mcp/record.py, tracker.resolution-text the eighth"

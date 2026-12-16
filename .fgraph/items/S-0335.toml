@@ -1,0 +1,28 @@
+id = "S-0335"
+state = "backlog"
+title = "Raise the landings on a main which takes pull requests alone that end with their completion on the remote main from none to every one"
+description = "Governed by Q-0015#2 (src/flowgraph/command/land_pull.py, src/flowgraph/development/pull_git.py) and B-0173#3 (src/flowgraph/development/pull_git.py), both kept, and by the standing decision of F-0057. Today such a landing completes and then fails its last push, exit 2, its printed lines lost, or ends on every run at \"merged and not completed\" when main holds a record commit the pull request lacks (read of opus-f0057, 2026-12-16)."
+parent = "F-0057"
+realizes = 1
+about = [
+    "record",
+    "delivery",
+    "record-pull-request",
+    "landing",
+]
+complexity = "high"
+created = 2026-12-16 19:20:07+00:00
+depends_on = [
+    "S-0334",
+]
+
+[criterion]
+given = "a record with delivery.main = \"pull-request\", delivery.push = true, development.merge = \"pull-request\", a tracker set and development.approver = agent, the remote refusing every direct push of main, and a started Story S-0001 whose Tasks are completed"
+when = "fgraph land S-0001 runs"
+invariants = [
+    "S-0001 is landed and completed, exit 0, and the remote main holds its completion through one pull request of the record",
+    "no direct push of main is made",
+    "it lands the same where main held a commit of the record that the pull request of S-0001 lacks",
+    "where the pull request of the record is not merged within the wait bound, the landing stays completed, names that pull request and the command that takes it up, and exits 0",
+    "with delivery.main not set a landing pushes main as before",
+]

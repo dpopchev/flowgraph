@@ -4837,6 +4837,9 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   <remote>` once, on a line of its own. A step refused before a push takes
   no push. The branch `main` tracks is read before the merge, through the step
   `upstream` of the landing, so a `main` that tracks none merges nothing.
+  Under `[delivery] main = "pull-request"` `main` is pushed at neither step:
+  the landing ends, after the install, with its record carried by one
+  record-pull-request (below).
 - A first push git refuses -- a remote it cannot reach -- leaves the work item
   started and merged, its
   branch and its worktree as they were, no next work item started and no tag
@@ -5041,7 +5044,28 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   again that asks a completion a policy refused once more. Past the bound `carry`
   answers `LeftOpen`; the next run finds that pull request active, reads it again
   after the push for its new last source commit, and opens no second one. An
-  abandoned one is refused by its url before the push.
+  abandoned one is refused by its url before the push. A landing under it is checked
+  before anything is merged by `carrier` and `check_judged` of
+  `src/flowgraph/command/land_record.py`: another `development.merge` than
+  `pull-request` is refused, since a merge made on main puts a commit outside the
+  record there, a record with no tracker too, naming `tracker.name`, and under
+  `delivery.push` a commit main holds beyond its remote that `judged` refuses, each
+  `LandError` (exit 2) with nothing merged or pushed. Such a landing pushes main
+  neither at the merge nor at its end; under `delivery.push` it ends, after the
+  install, with `carried_at_end`, which calls `carry` once and appends the line of
+  `carried_lines`: one record-pull-request holds the completion, the start of the
+  next work item and the progress line of the install. With `delivery.push = false`
+  nothing is carried, and the record waits for `fgraph record push`. Under
+  `development.approver = developer` `carried_at_end` calls no `carry`, which would
+  approve the record-pull-request as the owner of the token, and answers the one
+  `[WARN] not implemented yet` line `NOT_YET` (S-0337 builds it); `land_item` passes
+  the warning and the status of the carry through beside its lines. A carry refused
+  after the completion -- `GitError`, `TrackerError`, `OutsideRecordError`,
+  `ConfigError` or `TokenMissingError` -- is caught around the one call of `carry`:
+  the lines of the landing are kept, the error output says `<id> is landed at <sha>,
+  its record is not carried -- run fgraph record push` and the status is 2
+  (`NOT_CARRIED`), as a failed install ends. A `LeftOpen` past the bound is said by
+  `carried_lines`, exit 0, the work item completed.
 - `fgraph show` of a completed work item ends its text with `Done` and its JSON
   holds `done` (`null` before the completion): the six steps
   merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off` with its

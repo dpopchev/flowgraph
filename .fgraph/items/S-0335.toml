@@ -31,49 +31,64 @@ invariants = [
 
 [[tasks]]
 id = "T-1977"
-state = "backlog"
+state = "completed"
 title = "Add the test of a second record-pull-request after a first one merged"
 description = "It changes tests/functional/test_record_push_again.py (new), which imports the helpers of the test module it extends. A guard: main does it already (criterion run of S-0334, 2026-12-16) and no test holds it. Read only: tests/functional/test_record_push.py, tests/functional/fake_git.py, tests/tracker/pushed.py, src/flowgraph/command/record_pull_request.py. Out of bounds: the landing; B-0218."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_record_push_again.py"
 guard = true
 expected_output = "tests/functional/test_record_push_again.py: after a first record-pull-request merged, two more commits of the record are carried by a second one, which the line names, both from the branch fgraph/record, and main then holds nothing its remote lacks"
 created = 2026-12-16 20:42:31+00:00
+started = 2026-12-16 20:43:21+00:00
+completed = 2026-12-16 20:43:54+00:00
+commit = "7e8edc8e71a169ca4dd387e6968f373e264df307"
 
 [[tasks]]
 id = "T-1978"
-state = "backlog"
+state = "completed"
 title = "Refuse a landing that no record-pull-request can carry before anything is merged"
 description = "It changes src/flowgraph/command/land_record.py (new), src/flowgraph/command/land.py (the checks called before the merge; 250 lines or fewer), tests/functional/land_record_setup.py (new; the setup the tests of S-0335 share), tests/functional/test_land_record_refused.py (new), docs/reference.md (the refusals beside the paragraph on delivery.main) and docs/domain-model.md (the bullet on delivery.main). The lines: S-0001 cannot land: delivery.main = \"pull-request\" brings the record alone to main by a pull request, and development.merge = \"MERGE\" merges on main -- run fgraph config set development.merge pull-request; S-0001 cannot land: delivery.main = \"pull-request\" carries the record by a record-pull-request in the tracker, and no tracker is set -- set tracker.name with fgraph config set; S-0001 cannot land, nothing is merged: and the line of judged. Why: today such a merge is made, its push refused, and every run ends there again. Read only: src/flowgraph/command/record_pull_request.py, src/flowgraph/development/delivery.py, src/flowgraph/development/way.py, src/flowgraph/record/layers.py, src/flowgraph/record/config_key.py, src/flowgraph/parser/refusals.py, tests/functional/land_setup.py, tests/tracker/landing.py, tests/tracker/pushed.py, tests/functional/fake_git.py, src/flowgraph/command/land_pull.py, src/flowgraph/development/pull_git.py. Out of bounds: the carry, a later Task of S-0335; the files Q-0015#2 and B-0173#3 govern."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_record_refused.py"
 expected_output = "src/flowgraph/command/land_record.py holds the checks fgraph land runs before the merge under delivery.main = \"pull-request\": another merge than pull-request is refused naming development.merge and the command that sets it, a record with no tracker naming tracker.name, and under delivery.push a commit of main outside the record naming that commit, each with exit 2, nothing merged and nothing pushed"
 created = 2026-12-16 20:42:32+00:00
+started = 2026-12-16 20:44:20+00:00
+completed = 2026-12-16 20:46:22+00:00
+commit = "7466c7cdd50400ed35686959f2d4fdcd491ecc6a"
 
 [[tasks]]
 id = "T-1979"
-state = "backlog"
+state = "completed"
 title = "Carry the completion of a landing by a record-pull-request in place of the pushes of main"
 description = "It changes src/flowgraph/command/land.py (neither push of main under the key; the carry as the last step, after the install, under delivery.push, its lines appended; the docstrings; 250 lines or fewer), src/flowgraph/command/land_record.py (the carry through carry and carried_lines), src/flowgraph/parser/land_command.py (the help of the landing names the carried line), tests/functional/test_land_help_landing.py, tests/functional/test_land_record_pull.py (new), docs/reference.md (the paragraph on the delivery and that on delivery.main, with an example of the line), docs/domain-model.md (the bullets on delivery.push and delivery.main) and README.md (the sentence on delivery.main). One record-pull-request holds the completion, the start of the next work item and the note of the install. With delivery.push = false nothing is carried: the record waits for fgraph record push. A test of invariant 3 leaves the count out, which B-0218 mends. Read only: src/flowgraph/command/record_pull_request.py, src/flowgraph/command/land_pull.py, src/flowgraph/command/land_checks.py, src/flowgraph/command/land_install.py, src/flowgraph/development/delivery.py, src/flowgraph/development/commit.py, src/flowgraph/tracker/port.py, tests/functional/land_record_setup.py, tests/functional/land_setup.py, tests/tracker/landing.py, tests/tracker/pushed.py, tests/functional/fake_git.py. Out of bounds: the release with its bump and install note (S-0336); the approver developer, the next Task of S-0335."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_record_pull.py"
 expected_output = "src/flowgraph/command/land_record.py: under delivery.main = \"pull-request\" and delivery.push, fgraph land S-0001 ends with the line carried N commits of the record to main by its record-pull-request URL at SHORT, exit 0, S-0001 completed, no push of main made, and main holds nothing its remote lacks, also where main held a commit of the record the pull request of S-0001 lacks; with delivery.main left out main is pushed as before"
 created = 2026-12-16 20:42:33+00:00
+started = 2026-12-16 20:46:28+00:00
+completed = 2026-12-16 20:50:51+00:00
+commit = "0dc99b8a604db5592dbec34be906ae4b87c9ac0f"
 
 [[tasks]]
 id = "T-1980"
-state = "backlog"
+state = "completed"
 title = "Warn that the record-pull-request of a landing under the approver developer is not implemented yet"
-description = "It changes src/flowgraph/command/land_record.py (checked before the carry), tests/functional/test_land_record_developer.py (new), docs/reference.md and docs/domain-model.md. Why it is needed: carry approves and completes whatever the approver is, so without this a landing would approve its own record-pull-request as the owner of the token where the developer approves. S-0337 replaces the line by the behavior. Read only: src/flowgraph/command/record_push.py, src/flowgraph/command/record_pull_request.py, tests/functional/land_record_setup.py, tests/tracker/landing.py, tests/tracker/pushed.py. Out of bounds: what S-0337 builds."
+description = "It changes src/flowgraph/command/land_record.py (checked before the carry), src/flowgraph/command/land.py (the warning and the status of the carry passed through beside its lines), tests/functional/test_land_record_developer.py (new), docs/reference.md and docs/domain-model.md. Why it is needed: carry approves and completes whatever the approver is, so without this a landing would approve its own record-pull-request as the owner of the token where the developer approves. S-0337 replaces the line by the behavior. Read only: src/flowgraph/command/record_push.py, src/flowgraph/command/record_pull_request.py, tests/functional/land_record_setup.py, tests/tracker/landing.py, tests/tracker/pushed.py. Out of bounds: what S-0337 builds."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_record_developer.py"
 expected_output = "src/flowgraph/command/land_record.py: under development.approver = developer the rerun after the merge of the pull request completes S-0001, prints one [WARN] not implemented yet line that names fgraph record push, exits 0, pushes no main and opens no record-pull-request"
 created = 2026-12-16 20:42:35+00:00
+started = 2026-12-16 20:50:52+00:00
+completed = 2026-12-16 20:53:52+00:00
+commit = "45850811fd0211d0d3e5f407b6eed8b09c91750d"
 
 [[tasks]]
 id = "T-1981"
-state = "backlog"
+state = "completed"
 title = "Keep the lines of a landing whose carry fails after the completion"
 description = "It changes src/flowgraph/command/land_record.py (a try over the one call of carry; status 2, as a failed install has), tests/functional/test_land_record_open.py (new), docs/reference.md and docs/domain-model.md. As the last Task of S-0335 it may also mend what the gate finds in src/flowgraph/command/land.py, src/flowgraph/parser/land_command.py, tests/functional/land_record_setup.py, tests/functional/test_land_record_refused.py, tests/functional/test_land_record_pull.py, tests/functional/test_land_record_developer.py, tests/functional/test_land_help_landing.py, tests/functional/test_record_push_again.py and README.md. Read only: src/flowgraph/command/record_pull_request.py, src/flowgraph/parser/refusals.py, src/flowgraph/development/install.py, src/flowgraph/command/land_install.py, tests/tracker/pushed.py. Out of bounds: the bound of the wait."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_record_open.py"
 expected_output = "src/flowgraph/command/land_record.py: a carry that git, the tracker, a key or a token refuses after the completion keeps every printed line of the landing and ends with exit 2 and the line ERROR -- S-0001 is landed at SHA, its record is not carried -- run fgraph record push; a rerun of the landing is refused as completed already and moves nothing; a record-pull-request not merged within the bound leaves S-0001 completed, is named with the command that takes it up, exit 0"
 created = 2026-12-16 20:42:36+00:00
+started = 2026-12-16 20:53:53+00:00
+completed = 2026-12-16 21:01:48+00:00
+commit = "a6b315945ab1a0ac974ec5b32a156d2f97536ec4"
 
 [[knowledge]]
 kind = "finding"
@@ -84,3 +99,8 @@ about = [
     "landing",
     "record-pull-request",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1980 names src/flowgraph/command/land.py too: the landing drops the warning and the status of the carry since T-1979, and the [WARN] line of T-1980 needs them passed through. Its check, its output and the scope of S-0335 are unchanged. Found by lane opus-s0335, amended by the coordinator on 2026-12-16."
+noted = 2026-12-16 20:53:04+00:00

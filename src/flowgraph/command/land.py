@@ -28,13 +28,19 @@ Feature, and at close a work item that stands alone too: the tag of the landing
 (`flowgraph.development.release`), on the commit of the merge,
 pushed under `[delivery] push`. A tag or its push that fails leaves the work item started and
 merged, as the first push does, and `fgraph land` run again takes it up.
+
+`[delivery] main = "pull-request"` is checked before anything is merged
+(`flowgraph.command.land_record`): another merge than a pull request, a record with no tracker
+and, under `[delivery] push`, a commit of main outside the record are refused. Main is then
+pushed at neither step: under `[delivery] push` the landing ends, after the install, with the
+record carried to the remote main by one record-pull-request.
 """
 
 from dataclasses import replace
 from functools import partial
 from pathlib import Path
 
-from flowgraph.command import land_governed, land_pull
+from flowgraph.command import land_governed, land_pull, land_record
 from flowgraph.command.land_checks import (
     Landing,
     branch_to_land,
@@ -104,7 +110,8 @@ def land_item(
     branch is looked for), when the record is outside
     a git work tree, when the work tree is not on main, when the push of the delivery is on and
     main tracks no branch of a remote, when the work item has no branch or
-    several, when the checkout holds a change not committed or when a fast-forward finds a
+    several, when `flowgraph.command.land_record` refuses a landing under the delivery main
+    pull-request, when the checkout holds a change not committed or when a fast-forward finds a
     commit on main that the branch lacks, the refusal of
     the complete when a Task of it is not completed or its decision is missing, GateError when
     the gate exits with another status than 0, and GitError when git refuses a step. Nothing is
@@ -135,7 +142,11 @@ def land_item(
     it. Run once main holds the branch, it lands as one taken up.
     The install of the delivery, when it names one, is run through run_gate before the last push of
     main, once the work item is completed and its worktree removed: its line ends the output, a
-    failure leaves the landing whole with the status 2 and a warning.
+    failure leaves the landing whole with the status 2 and a warning. Under the delivery main
+    pull-request main is pushed at neither step, and under the push of the delivery the landing
+    ends, after the install, with the line of its record carried by a record-pull-request
+    (`flowgraph.command.land_record`); a carry refused there leaves the landing whole with the
+    status 2 and an error line, as a failed install does.
     """
     item_id = parse_work_item_id_of_any_kind(item, HELD_KINDS)
     text = work_item_id_text(item_id)
@@ -156,10 +167,13 @@ def land_item(
     if on != MAIN:
         raise LandError(f"{text} lands on {MAIN}: {work_tree.path} is on {on or 'no branch'}")
     check_not_closed(item_id, store)
+    carrier = land_record.carrier(text, config, open_tracker)
     if config.delivery.push:
         delivery.check_main_tracked(text, work_tree)
     branch = branch_to_land(text, work_tree.find_branches(f"wi/{text}-*"))
     check_checkout_clean(text, record, open_git)
+    if carrier is not None and config.delivery.push:
+        land_record.check_judged(text, work_tree, record)
     changed = land_governed.changed_by(branch, work_tree, open_git)
     landing = Landing(store, now, work_tree)
     tracked = land_pull.tracked(item_id, landing, config, open_tracker)
@@ -185,7 +199,8 @@ def land_item(
             if sha is None:
                 return Said(opened)
     run = run_line(store.load_work_item(item_id).criterion)
-    at_merge = delivery.pushed_at_merge(text, sha, work_tree) if config.delivery.push else ""
+    pushes = config.delivery.push and carrier is None
+    at_merge = delivery.pushed_at_merge(text, sha, work_tree) if pushes else ""
     at_merge += tag_at_merge(item_id, sha, decision, landing, config)
     written = reacted(complete_item(text, sha, store, now, config, decision), store, now, config)
     # The branch of the next work item is made last, once the landing is whole.
@@ -207,6 +222,12 @@ def land_item(
     if written.branch is not None:
         said += branch_started(written.branch, work_tree)
     installed = installed_at_end(text, work_tree, run_gate, store, now, record, config)
-    if config.delivery.push:
+    if pushes:
         delivery.pushed(text, sha, work_tree)
-    return replace(installed, out=opened + said + at_merge + installed.out)
+    out = opened + said + at_merge + installed.out
+    if carrier is None or not config.delivery.push:
+        return replace(installed, out=out)
+    held = (record, config, carrier, now, wait)
+    carried = land_record.carried_at_end(text, sha, work_tree, *held)
+    status = max(installed.status, carried.status)
+    return Said(out + carried.out, installed.warning + carried.warning, status)

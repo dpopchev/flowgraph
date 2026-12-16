@@ -1,0 +1,17 @@
+id = "B-0208"
+state = "backlog"
+title = "Cut the conditions of the installed line that the help of fgraph land leaves out from one to none"
+description = "From B-0200#1. Two test files pin the help."
+about = [
+    "landing",
+    "delivery",
+]
+complexity = "low"
+created = 2026-12-16 05:52:40+00:00
+filed_during = "B-0200"
+
+[criterion]
+observed = "The help exits 0 and ends its text on what the delivery did with: \"installed: CMD passed\" under delivery.install. It does not hold delivery.install_at, though a landing under delivery.install_at = release prints no installed line."
+expected = "The help exits 0 and says that the landing prints \"installed: CMD passed\" under delivery.install, and none when delivery.install_at is release."
+steps = "fgraph land --help"
+seen_on = "5c734f50c"

@@ -71,3 +71,12 @@ about = [
 supersedes = [
     "F-0055#10",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks of S-0327 are the draft of sonnet-s0327 of 2026-12-16 on main at 716efddf2 (sample edit, whole suite with --runxfail 10567 passed, 2 skipped; make check not run), agreed by the coordinator as drafted. Chosen with the draft: the record of main is written before the worktree and the branch go, so a refused write loses nothing; a Risk whose branch is there and whose worktree is gone is refused, since its completed Tasks are written in that worktree; one whose worktree and branch are both gone is closed from the copy of main; a blocked Risk is refused until it is unblocked. The words a removed one too of the fifth invariant name a case that cannot occur: fgraph remove of a Task of a Risk in Backlog exits 2 with T-0001 cannot be removed: R-0001 is in Backlog, seen by the coordinator in a throwaway repository on fgraph of main. Noted by the coordinator on 2026-12-16."
+noted = 2026-12-16 04:51:14+00:00
+about = [
+    "risk",
+    "answer",
+]

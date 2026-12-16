@@ -39,13 +39,15 @@ commit = "a8554ec99b3c3a015cf62903b4b1fceeb1d8447f"
 
 [[tasks]]
 id = "T-1949"
-state = "started"
+state = "completed"
 title = "Correct what CONTRIBUTING.md says began at 0.4.0"
 description = "In CONTRIBUTING.md the sentence reads: flowgraph keeps its own work in `.fgraph/` since 0.4.0, with the development turned on: run `uv run fgraph status` in the checkout to see what is next. It is the record that began at 0.4.0, not the development. The paragraph is wrapped at 80 columns. In README.md the status line ends with a full stop. Nothing else changes, and the test of the README stays green. Read only: tests/functional/test_readme.py. Out of bounds: every other file."
 check = "grep -q 'since 0\\.4\\.0, with the development' CONTRIBUTING.md"
 expected_output = "changed: CONTRIBUTING.md and README.md"
 created = 2026-12-16 07:29:54+00:00
 started = 2026-12-16 07:30:09+00:00
+completed = 2026-12-16 07:36:34+00:00
+commit = "a71a845df9ece727e9020cbf68f8d0589a87ac00"
 
 [[knowledge]]
 kind = "decision"

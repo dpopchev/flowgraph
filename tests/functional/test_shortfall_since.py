@@ -1,9 +1,8 @@
-"""The criterion of S-0331: fgraph shortfall --since REF names the gaps the state has and REF has not.
+"""The criterion of S-0331: fgraph shortfall --since REF names the gaps REF has not.
 
 Run end to end on the fake of git: main holds the term audit with no module and the terms widgets
 and ledger with their packages; a branch adds the package other, named after no term. The gaps are
-those of the kinds term-no-module and package-no-term. Each case red before the option is a strict
-xfail with the reason S-0331.
+those of the kinds term-no-module and package-no-term.
 """
 
 import json
@@ -18,7 +17,6 @@ from tests.functional.land_setup import fgraph
 
 pytestmark = pytest.mark.functional
 
-RED = pytest.mark.xfail(strict=True, reason="S-0331")
 PART = "src/app/widget/part.py"
 ENTRY = "src/app/ledger/entry.py"
 OTHER = "src/app/other/thing.py"
@@ -34,7 +32,7 @@ def put(top: Path, name: str, text: str) -> None:
 
 def main_state(tmp_path: Path) -> FakeGit:
     """A repository whose main holds the terms audit, widgets, ledger and entry, a part of ledger,
-    the packages widget and ledger, and the class Entry in the module ledger; audit has no module."""
+    the packages widget and ledger, and the class Entry in the module ledger; audit has none."""
     repo = FakeGit(tmp_path / "project")
     top = repo.checkout
     (top / ".fgraph").mkdir()
@@ -66,7 +64,6 @@ def since(repo: FakeGit, ref: str = "main", *more: str) -> Outcome:
     return fgraph(["shortfall", "--since", ref, *more], repo.checkout, repo)
 
 
-@RED
 def test_a_new_package_named_after_no_term_is_the_one_gap_named_with_exit_one(
     tmp_path: Path,
 ) -> None:
@@ -74,13 +71,11 @@ def test_a_new_package_named_after_no_term_is_the_one_gap_named_with_exit_one(
     assert (shown.status, shown.out.endswith(NEW_PACKAGE)) == (1, True)
 
 
-@RED
 def test_the_term_with_no_module_main_holds_already_is_not_named(tmp_path: Path) -> None:
     shown = since(branched(tmp_path))
     assert (shown.status, "audit" in shown.out) == (1, False)
 
 
-@RED
 def test_a_branch_with_no_new_gap_prints_none_new_and_exits_zero(tmp_path: Path) -> None:
     repo = main_state(tmp_path)
     repo.switch(repo.checkout, "wi/S-0001-same")
@@ -90,13 +85,11 @@ def test_a_branch_with_no_new_gap_prints_none_new_and_exits_zero(tmp_path: Path)
     assert (shown.status, shown.out) == (0, NONE_NEW)
 
 
-@RED
 def test_a_run_on_main_itself_prints_none_new_and_exits_zero(tmp_path: Path) -> None:
     shown = since(main_state(tmp_path))
     assert (shown.status, shown.out) == (0, NONE_NEW)
 
 
-@RED
 def test_a_ref_git_does_not_know_is_refused_with_exit_two_and_named(tmp_path: Path) -> None:
     shown = since(branched(tmp_path), "nowhere")
     assert (
@@ -106,13 +99,11 @@ def test_a_ref_git_does_not_know_is_refused_with_exit_two_and_named(tmp_path: Pa
     ) == (2, True, "")
 
 
-@RED
 def test_a_record_in_no_git_work_tree_is_refused_with_exit_two(tmp_path: Path) -> None:
     shown = plain(["shortfall", "--since", "main"], tmp_path)
     assert (shown.status, "git work tree" in shown.err, shown.out) == (2, True, "")
 
 
-@RED
 def test_the_json_holds_the_two_kinds_alone(tmp_path: Path) -> None:
     shown = since(branched(tmp_path), "main", "--format", "json")
     listed = json.loads(shown.out)
@@ -122,7 +113,6 @@ def test_the_json_holds_the_two_kinds_alone(tmp_path: Path) -> None:
     )
 
 
-@RED
 def test_a_part_of_term_covered_by_a_type_in_the_module_of_its_whole_is_no_new_gap(
     tmp_path: Path,
 ) -> None:
@@ -131,7 +121,6 @@ def test_a_part_of_term_covered_by_a_type_in_the_module_of_its_whole_is_no_new_g
     assert (shown.status, found) == (1, ["other"])
 
 
-@RED
 def test_a_term_whose_module_the_branch_removed_is_a_new_gap(tmp_path: Path) -> None:
     repo = main_state(tmp_path)
     repo.switch(repo.checkout, "wi/S-0001-remove")
@@ -140,6 +129,12 @@ def test_a_term_whose_module_the_branch_removed_is_a_new_gap(tmp_path: Path) -> 
     repo.commit_all(repo.checkout, "refactor: remove the widget")
     shown = since(repo)
     assert (shown.status, "term-no-module (1)\n  widgets" in shown.out) == (1, True)
+
+
+def test_one_run_reads_the_tree_of_the_ref_once(tmp_path: Path) -> None:
+    repo = branched(tmp_path)
+    since(repo)
+    assert repo.tree_reads == ["main"]
 
 
 def test_shortfall_with_no_since_prints_and_exits_as_before(tmp_path: Path) -> None:

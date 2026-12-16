@@ -122,3 +122,12 @@ about = [
 kind = "finding"
 text = "A work item that adds a package named after no term will stop at make check once S-0331 lands, and its lane cannot mend it alone, since a term is added on main and never on a wi/ branch: the coordinator adds the term on main and the lane takes it with fgraph sync, or the package takes the name of a term. The draft of sonnet-s0331 on main at 441bf8cf3: the suite with the option alone added passed, 10653 tests; the real edit and the new target of make check were not sampled."
 noted = 2026-12-16 11:51:59+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The two states fgraph shortfall --since compares are read by one rule: every file under src/ that git does not ignore names its stem and its folders, whatever its language, and the types come from the Python files. So now is the files git tracks or could add, uncommitted work included, and an empty folder or an ignored one names nothing on either side; a run on REF itself with nothing changed finds no new gap in any repository. It narrows what S-0331#1 calls now; fgraph shortfall with no --since reads the disk as before. Why: the first build read Python files alone at REF, and on main itself a package that holds one HTML file was printed as new, exit 1. Not taken: Python files alone on both sides, which hides a package of another language. Decided by the coordinator on 2026-12-16 from its run on the branch at 6a8ddc16f."
+noted = 2026-12-16 12:23:55+00:00
+about = [
+    "term",
+    "gate",
+]

@@ -1,0 +1,17 @@
+id = "B-0207"
+state = "backlog"
+title = "Cut the completes of a started or closed Risk that fgraph refuses for a reason that is not its own from every one to none"
+description = "From S-0327#3: the need of a commit is read before the state of the Risk, and its Tasks are read from the copy of main, which is stale while its worktree holds them."
+about = [
+    "risk",
+    "answer",
+]
+complexity = "medium"
+created = 2026-12-16 05:52:37+00:00
+filed_during = "S-0327"
+
+[criterion]
+observed = "Three of the last four commands exit 2 and write nothing. The first, mitigated with T-0002 unfinished, prints: fgraph: error: R-0001 is completed with --commit: the development is on, development.enabled = true. The second, the same with --commit, prints: fgraph: error: R-0001 has Tasks to complete first: T-0001, T-0002, though T-0001 is completed. The fourth, resolved of the Risk the third closed, prints the line of the first."
+expected = "Three of the last four commands exit 2 and write nothing. The first and the second print: fgraph: error: R-0001 has Tasks to complete first: T-0002. The fourth prints: fgraph: error: R-0001 is completed already."
+steps = "With the identity of git given by the environment, in an empty throwaway directory: mkdir repo ; cd repo ; git init -q -b main . ; git commit -q --allow-empty -m init ; fgraph init ; fgraph config set development.enabled true ; fgraph config set development.gate true ; fgraph add risk \"The cache goes stale\" --trigger \"a key outlives its source\" --impact \"an old value is served\" --complexity low ; fgraph add task \"Write the first file\" --parent R-0001 --output \"a.txt holds x\" --check \"test -f a.txt\" --description \"Changes a.txt.\" ; fgraph add task \"Write the second file\" --parent R-0001 --output \"b.txt holds x\" --check \"test -f b.txt\" --description \"Changes b.txt.\" ; fgraph start R-0001 ; cd ../repo.worktrees/R-0001-the-cache-goes-stale ; fgraph start T-0001 ; echo x > a.txt ; fgraph commit T-0001 --message \"feat: add a file\" ; fgraph complete T-0001 --commit $(git rev-parse HEAD) ; cd ../../repo ; fgraph complete R-0001 --answer mitigated --decision d ; fgraph complete R-0001 --answer mitigated --decision d --commit $(git rev-parse HEAD) ; fgraph complete R-0001 --answer resolved --decision d ; fgraph complete R-0001 --answer resolved --decision d"
+seen_on = "5c734f50c"

@@ -67,3 +67,12 @@ description = "It changes src/flowgraph/command/record_pull_request.py (new; the
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_record_push.py"
 expected_output = "src/flowgraph/command/record_push.py: on a main that holds three commits of the record its remote lacks, the remote refusing every push of main, fgraph record push prints carried 3 commits of the record to main by its record-pull-request URL at SHORT, exit 0, main then holds nothing its remote lacks and no push of main was made; with nothing to carry it prints nothing to carry: main holds no commit its remote lacks, exit 0, and opens no tracker"
 created = 2026-12-16 19:43:27+00:00
+
+[[tasks]]
+id = "T-1975"
+state = "backlog"
+title = "Refuse a commit outside the record before anything is pushed"
+description = "It changes src/flowgraph/command/record_pull_request.py (the judge, which takes an allowance, so that S-0336 can let the bump commit through), src/flowgraph/command/record_push.py, src/flowgraph/parser/refusals.py (the new error; 250 lines or fewer), tests/functional/test_record_push_outside.py (new), docs/reference.md and docs/domain-model.md. The refusal comes after the fetch and before the catch-up. A merge made by the catch-up changes no file of its own and is carried. The record folder is the record's own path, so one named by git config fgraph.record holds too. Read only: src/flowgraph/development/record_git.py, src/flowgraph/development/steps.py, src/flowgraph/record/location.py. Out of bounds: the bump commit of a release (S-0336)."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_record_push_outside.py"
+expected_output = "src/flowgraph/command/record_pull_request.py judges each commit ahead: one that changes a file outside the record folder is refused, exit 2, with the line fgraph record push carries the commits of the record alone: SHORT SUBJECT changes PATH -- nothing is pushed and no record-pull-request is opened, once per such commit, main not moved and no tracker opened"
+created = 2026-12-16 19:43:28+00:00

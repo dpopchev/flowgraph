@@ -15,3 +15,15 @@ observed = "Three of the last four commands exit 2 and write nothing. The first,
 expected = "Three of the last four commands exit 2 and write nothing. The first and the second print: fgraph: error: R-0001 has Tasks to complete first: T-0002. The fourth prints: fgraph: error: R-0001 is completed already."
 steps = "With the identity of git given by the environment, in an empty throwaway directory: mkdir repo ; cd repo ; git init -q -b main . ; git commit -q --allow-empty -m init ; fgraph init ; fgraph config set development.enabled true ; fgraph config set development.gate true ; fgraph add risk \"The cache goes stale\" --trigger \"a key outlives its source\" --impact \"an old value is served\" --complexity low ; fgraph add task \"Write the first file\" --parent R-0001 --output \"a.txt holds x\" --check \"test -f a.txt\" --description \"Changes a.txt.\" ; fgraph add task \"Write the second file\" --parent R-0001 --output \"b.txt holds x\" --check \"test -f b.txt\" --description \"Changes b.txt.\" ; fgraph start R-0001 ; cd ../repo.worktrees/R-0001-the-cache-goes-stale ; fgraph start T-0001 ; echo x > a.txt ; fgraph commit T-0001 --message \"feat: add a file\" ; fgraph complete T-0001 --commit $(git rev-parse HEAD) ; cd ../../repo ; fgraph complete R-0001 --answer mitigated --decision d ; fgraph complete R-0001 --answer mitigated --decision d --commit $(git rev-parse HEAD) ; fgraph complete R-0001 --answer resolved --decision d ; fgraph complete R-0001 --answer resolved --decision d"
 seen_on = "5c734f50c"
+
+[[knowledge]]
+kind = "finding"
+text = "B-0207 holds the two refusals of fgraph complete of a Risk that S-0327 left (S-0327#3). Filed on the word of the developer of 2026-12-16 (recommend actions and then release). Noted by the coordinator on 2026-12-16."
+noted = 2026-12-16 05:53:10+00:00
+about = [
+    "risk",
+    "answer",
+]
+supersedes = [
+    "S-0327#3",
+]

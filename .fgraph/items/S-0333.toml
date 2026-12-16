@@ -1,5 +1,5 @@
 id = "S-0333"
-state = "backlog"
+state = "started"
 title = "Raise the completed Stories whose criterion is a release that fgraph release lets through from none to every one"
 description = "Asked by the coordinator of cal-parser on 2026-12-16 (inbox note cal-parser-release-verify-loop). fgraph release refuses while a Story completed since the last tag holds no answer of fgraph verify, and a Story whose criterion is the release itself cannot be verified before it: a loop. Met in cal-parser by S-0004, a v tag on main publishes the wheel to the feed; the workaround was to release while the Story was merged and not yet completed. The refusal was read by the sender in the code of fgraph 0.61.0 and not run."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-16 13:15:09+00:00
+started = 2026-12-16 17:15:00+00:00
+agent = "sonnet-s0333"
 
 [criterion]
 given = "a record whose one completed work item not verified is a Story whose When is fgraph release"

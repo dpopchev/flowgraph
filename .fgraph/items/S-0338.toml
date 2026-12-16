@@ -41,3 +41,13 @@ description = "It changes src/flowgraph/command/land.py (the last push alone; 25
 check = "uv run pytest -q -p no:cacheprovider tests/development/land/test_policy_last_push.py"
 expected_output = "src/flowgraph/command/land.py: the last push of main refused with TF402455 keeps the printed lines of the landing on the output and ends on the error output, exit 2, with one line of its own: REMOTE takes changes of main by pull request alone: set delivery.main = \"pull-request\", development.merge = \"pull-request\" and tracker.name with fgraph config set, then run fgraph record push; it says S-0001 is landed and does not tell to run git push"
 created = 2026-12-16 21:14:03+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Where development.merge merges on main itself, the line of S-0338 does not bring the developer all the way: the merge is already on the local main, it changes files outside the record, and with the key set the rerun of the landing refuses it (read in src/flowgraph/command/land.py and src/flowgraph/command/land_record.py by haiku-s0338, not run). The developer brings that merge to the remote by a pull request of their own. Under development.merge = pull-request, the case F-0057 was asked for, main holds commits of the record alone and the rerun goes on. Left out of S-0338 too: a tag whose push the same policy refuses, and the pushes of fgraph release with delivery.main not set, which name no key."
+noted = 2026-12-16 21:14:04+00:00
+mark = "open"
+about = [
+    "landing",
+    "delivery",
+]

@@ -13,6 +13,11 @@ agent = "haiku-b0210"
 commit = "82d13b7bd"
 filed_during = "S-0328"
 
+[verified]
+answer = "yes"
+text = "Run on main on 2026-12-16 by runner haiku-b0210 after the landing at 82d13b7bd, fgraph 0.61.0, in a throwaway repository: with tracker.name, tracker.type-story and tracker.state-backlog alone set, fgraph tracker plan printed S-0001 Issue To Do - - - and exited 0; fgraph tracker push exited 2 with: the push needs tracker.organization. The section With Azure DevOps of README.md says the plan needs the tracker name and the type and state of the items the record holds, and the push the organization, the project, the area, the iteration and the token file too."
+on = 2026-12-16 07:43:14+00:00
+
 [criterion]
 observed = "the section With Azure DevOps of README.md says that fgraph tracker plan and fgraph tracker push both exit 2 until every key of its example is set; fgraph tracker plan exits 0 with tracker.organization, tracker.project, tracker.area, tracker.iteration and tracker.token-file unset, and with the type or state of a kind or bucket the record holds no item of unset"
 expected = "README.md says that the plan needs tracker.name and the type and state of the items the record holds, and that the push needs the organization, the project, the area, the iteration and the token file too"

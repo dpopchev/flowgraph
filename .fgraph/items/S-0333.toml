@@ -104,3 +104,20 @@ mark = "open"
 about = [
     "release",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph release lets through, with no answer of fgraph verify, a Story whose When opens with the command that tags, and no other work item. The When opens with fgraph release and --yes, --patch, --minor or --version X, whatever words follow, or is fgraph release alone, with or without runs; any other wording or flag, a Bug and an Upkeep are held. The release writes no answer: after the tag it prints for each that it is verified on the run of the tag and the fgraph verify command, yes or no, never with the plan. Why: the release cannot wait for the answer of its own run, and what the tag sets off may still fail. Accepted: the flag and the version of the When are not compared with those of the release. Not taken: a flag as --verifies ID; an answer written by the release; the bare command alone, which left fgraph release --version v0.1.0 runs on main held. Decided by the coordinator on 2026-12-16; it holds S-0333#2 and S-0333#3, now standing with its file."
+noted = 2026-12-16 17:48:00+00:00
+mark = "standing"
+about = [
+    "release",
+    "criterion",
+]
+governs = [
+    "src/flowgraph/development/release_since.py",
+]
+supersedes = [
+    "S-0333#2",
+    "S-0333#3",
+]

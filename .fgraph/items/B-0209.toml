@@ -1,5 +1,5 @@
 id = "B-0209"
-state = "backlog"
+state = "started"
 title = "Cut the keys config_set refuses that docs/agents.md leaves out from one to none"
 about = [
     "mcp-server",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-16 06:53:40+00:00
+started = 2026-12-16 07:15:04+00:00
+agent = "haiku-b0209"
 filed_during = "S-0328"
 
 [criterion]

@@ -52,7 +52,7 @@ commit = "1d4ab8ce7de1cd151f63e6bc3f27b4595fd92776"
 
 [[tasks]]
 id = "T-1965"
-state = "started"
+state = "completed"
 title = "Add the test of a decision the landed work item notes on itself"
 description = "A case T-1963 names and its test does not hold: S-0002 notes on itself a standing decision that governs the file it changes, and its landing prints no governed line for it. The name of the test holds the words notes_on_itself. Seen red by hand: with the condition on the item taken out of governed_lines the test fails, and the condition is put back before the commit. No other case changes. Read only: src/flowgraph/command/land_governed.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_land_governed.py -k notes_on_itself | grep -q '1 passed'"
@@ -60,6 +60,8 @@ guard = true
 expected_output = "changed: tests/functional/test_land_governed.py"
 created = 2026-12-16 12:07:19+00:00
 started = 2026-12-16 12:07:37+00:00
+completed = 2026-12-16 12:12:02+00:00
+commit = "a0c71843ca0ad084881afac1cb68a3cc24936fb7"
 
 [[knowledge]]
 kind = "decision"

@@ -21,7 +21,6 @@ pytestmark = pytest.mark.functional
 RUN = "run: an action -> another"
 SENTENCE = "Keep hello.sh one line."
 DECISION = f"{SENTENCE} Why: the shell reads it."
-S_0330 = pytest.mark.xfail(strict=True, reason="S-0330")
 
 
 def governed(path: str) -> str:
@@ -75,7 +74,6 @@ def shown(landed: Outcome) -> list[str]:
     return landed.out.splitlines()[1:]
 
 
-@S_0330
 def test_a_changed_file_a_standing_decision_governs_prints_the_line_after_the_run_line(
     tmp_path: Path,
 ) -> None:
@@ -105,7 +103,6 @@ def test_an_open_line_is_not_printed(tmp_path: Path) -> None:
     assert (landed.status, shown(landed)) == (0, [RUN])
 
 
-@S_0330
 def test_a_folder_a_decision_governs_prints_once_for_two_files_changed_under_it(
     tmp_path: Path,
 ) -> None:
@@ -118,7 +115,6 @@ def test_the_landing_is_made_when_a_decision_is_printed(tmp_path: Path) -> None:
     assert landed.out.startswith("landed S-0002 at ")
 
 
-@S_0330
 def test_the_help_of_land_says_the_governed_line_comes_after_the_run_lines() -> None:
     helped = run_fgraph(["land", "--help"], Path("/work"), record=False, is_dir=lambda _: False)
     assert "governed: REF governs PATH, keep it or replace it: FIRST SENTENCE" in " ".join(

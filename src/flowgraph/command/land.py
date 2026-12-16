@@ -34,7 +34,7 @@ from dataclasses import replace
 from functools import partial
 from pathlib import Path
 
-from flowgraph.command import land_pull
+from flowgraph.command import land_governed, land_pull
 from flowgraph.command.land_checks import (
     Landing,
     branch_to_land,
@@ -160,6 +160,7 @@ def land_item(
         delivery.check_main_tracked(text, work_tree)
     branch = branch_to_land(text, work_tree.find_branches(f"wi/{text}-*"))
     check_checkout_clean(text, record, open_git)
+    changed = land_governed.changed_by(branch, work_tree, open_git)
     landing = Landing(store, now, work_tree)
     tracked = land_pull.tracked(item_id, landing, config, open_tracker)
     pull = land_pull.found(branch, tracked)
@@ -201,7 +202,8 @@ def land_item(
     # What the complete says after the line of the work item: the Feature completed with it,
     # or the next work item of the Feature, started or not.
     _, _, with_it = written.out.partition("\n")
-    said = f"landed {text} at {sha}\n{run}{with_it}"
+    governed = land_governed.governed_lines(changed, text, store)
+    said = f"landed {text} at {sha}\n{run}{governed}{with_it}"
     if written.branch is not None:
         said += branch_started(written.branch, work_tree)
     installed = installed_at_end(text, work_tree, run_gate, store, now, record, config)

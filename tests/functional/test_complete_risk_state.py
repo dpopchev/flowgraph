@@ -108,7 +108,7 @@ def test_a_landing_of_a_removed_risk_given_accepted_is_refused_with_main_where_i
     )
     assert (landed.status, last(landed), repo.heads["main"]) == (
         2,
-        "fgraph: error: R-0001 has no branch wi/R-0001-* to land",
+        "fgraph: error: R-0001 is removed already",
         before,
     )
 

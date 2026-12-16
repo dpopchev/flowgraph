@@ -40,6 +40,7 @@ from flowgraph.command.land_checks import (
     branch_to_land,
     check_completes,
     check_lands,
+    check_not_closed,
     tag_at_merge,
     without_branch,
 )
@@ -98,7 +99,9 @@ def land_item(
     development is off in the configuration, naming the fgraph config set that turns it on and,
     with the commits off, the one that turns them on first, or the mode is trunk, which makes no
     branch to land, when the merge
-    makes a commit and no message is given or makes none and one is, when the record is outside
+    makes a commit and no message is given or makes none and one is, when the work item is
+    completed or removed on main (CompletedAlreadyError, RemovedAlreadyError, said before its
+    branch is looked for), when the record is outside
     a git work tree, when the work tree is not on main, when the push of the delivery is on and
     main tracks no branch of a remote, when the work item has no branch or
     several, when the checkout holds a change not committed or when a fast-forward finds a
@@ -152,6 +155,7 @@ def land_item(
     on = work_tree.current_branch()
     if on != MAIN:
         raise LandError(f"{text} lands on {MAIN}: {work_tree.path} is on {on or 'no branch'}")
+    check_not_closed(item_id, store)
     if config.delivery.push:
         delivery.check_main_tracked(text, work_tree)
     branch = branch_to_land(text, work_tree.find_branches(f"wi/{text}-*"))

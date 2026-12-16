@@ -3720,9 +3720,11 @@ that message, completes the Story at that commit, commits the record as
 branch. A land exits 2 and names why, with nothing merged, when the
 development is off, when a Task of the Story is not completed, when the
 checkout it runs in is not on `main`, when `delivery.push` is `true` and
-`main` tracks no branch of a remote, when the Story has no branch or
-several, when the record is outside a git work tree, when git refuses the
-merge, or when the gate of the record fails.
+`main` tracks no branch of a remote, when the Story is completed or removed
+already, said as `S-0001 is completed already` or `S-0001 is removed already`
+before its branch is looked for, so a branch gone or kept changes nothing of it,
+when the Story has no branch or several, when the record is outside a git work
+tree, when git refuses the merge, or when the gate of the record fails.
 
 A land is refused too, before the merge and with nothing merged, while the
 checkout of `main` holds a file changed and not committed: a tracked file

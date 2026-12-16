@@ -12,3 +12,8 @@ created = 2026-12-16 08:22:32+00:00
 trigger = "most landings print a warning of an unsaid change or a governed file"
 impact = "a real gap between the code and the documented domain passes unread, and the landing is longer to read for nothing"
 response = "the bound of 1 in 3 of the Spike Q-0025 is read before the warning is built, and the share of landings that warn is counted again at the close of the Feature"
+
+[[knowledge]]
+kind = "finding"
+text = "Counted at the close of F-0056 on 2026-12-16: 20 of the last 50 landings of flowgraph would print a governed line, by the decisions noted before each and live today, 14 of the 20 one line and the most 6 (S-0320). It is under the half the trigger names and over the 1 in 3 set for the warning of S-0332, which is removed. The Risk is kept open for the governed lines alone: the developer was first told it could close as resolved, which was wrong, since its trigger names a governed file too. Read again when a landing prints more lines than are acted on. Counted by the coordinator with the paths of the live standing decisions against the files of each landing commit, the decisions superseded since left out, so the count is a low one."
+noted = 2026-12-16 18:02:40+00:00

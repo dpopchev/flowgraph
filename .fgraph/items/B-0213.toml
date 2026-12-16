@@ -1,0 +1,15 @@
+id = "B-0213"
+state = "backlog"
+title = "Cut the landings that rename a governed file and print no governed line for it from every one to none"
+about = [
+    "landing",
+    "knowledge-line",
+]
+created = 2026-12-16 18:02:09+00:00
+filed_during = "S-0330"
+
+[criterion]
+observed = "fgraph land S-0002 prints landed S-0002 at SHA and the run line, exit 0, and no governed line, though the branch renamed src/old.sh, which the standing decision S-0001#1 governs"
+expected = "it also prints after the run line: governed: S-0001#1 governs src/old.sh, keep it or replace it: The greeting stays in three lines."
+steps = "git init -b main; fgraph init; fgraph config set development.enabled true; mkdir src; printf 'echo one\\necho two\\necho three\\n' > src/old.sh; git add -A; git commit -m 'chore: start'; fgraph add story 'Say hello' --given g --when 'bash src/old.sh runs' --then 'it prints'; fgraph note S-0001 --decision 'The greeting stays in three lines. Why: it is read aloud.' --mark standing --governs src/old.sh; fgraph add story 'Rename the greeting' --given g --when 'bash src/new.sh runs' --then 'it prints'; fgraph add task 'Rename the script' --parent S-0002 --output 'created: src/new.sh; removed: src/old.sh' --check 'test -f src/new.sh'; fgraph start S-0002; then in its worktree: fgraph start T-0001; git mv src/old.sh src/new.sh; git commit -m 'refactor: rename the greeting (S-0002, T-0001)'; fgraph complete T-0001 --commit HEAD_SHA; then in the checkout: fgraph land S-0002 --message 'refactor: rename the greeting (S-0002)'"
+seen_on = "0.63.0"

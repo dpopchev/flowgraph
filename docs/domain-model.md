@@ -5041,7 +5041,13 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   again that asks a completion a policy refused once more. Past the bound `carry`
   answers `LeftOpen`; the next run finds that pull request active, reads it again
   after the push for its new last source commit, and opens no second one. An
-  abandoned one is refused by its url before the push.
+  abandoned one is refused by its url before the push. A landing under it is checked
+  before anything is merged by `carrier` and `check_judged` of
+  `src/flowgraph/command/land_record.py`: another `development.merge` than
+  `pull-request` is refused, since a merge made on main puts a commit outside the
+  record there, a record with no tracker too, naming `tracker.name`, and under
+  `delivery.push` a commit main holds beyond its remote that `judged` refuses, each
+  `LandError` (exit 2) with nothing merged or pushed.
 - `fgraph show` of a completed work item ends its text with `Done` and its JSON
   holds `done` (`null` before the completion): the six steps
   merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off` with its

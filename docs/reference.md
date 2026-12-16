@@ -2282,6 +2282,22 @@ fgraph record push
 # nothing to carry: main holds no commit its remote lacks
 ```
 
+Under `pull-request` `fgraph land` is refused before anything is merged, exit 2,
+with nothing merged or pushed: where `development.merge` is another word than
+`pull-request`, since a merge made on `main` puts there a commit outside the
+record that no record-pull-request carries; where no tracker is set; and, under
+`delivery.push = true`, where `main` holds beyond its remote a commit that changes
+a file outside the record, named as `fgraph record push` names it:
+
+```sh
+fgraph land S-0001
+# fgraph: error: S-0001 cannot land: delivery.main = "pull-request" brings the record alone to main by a pull request, and development.merge = "squash" merges on main -- run fgraph config set development.merge pull-request
+fgraph land S-0001
+# fgraph: error: S-0001 cannot land: delivery.main = "pull-request" carries the record by a record-pull-request in the tracker, and no tracker is set -- set tracker.name with fgraph config set
+fgraph land S-0001
+# fgraph: error: S-0001 cannot land, nothing is merged: fgraph record push carries the commits of the record alone: 9b1c2d3 docs: write a note changes notes.txt -- nothing is pushed and no record-pull-request is opened
+```
+
 The delivery tags `main` at a landing when the record says so:
 
 ```toml

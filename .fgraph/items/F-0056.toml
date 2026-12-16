@@ -21,3 +21,8 @@ criteria = [
 kind = "deviation"
 text = "The plan of F-0056 is reshaped after its Spike: S-0329 also lists the changed types no term covers, and S-0332, the warning of a landing for an unsaid term, is held in the Backlog until the developer orders it. Why: the Spike found the warning quiet (4 of 50) and of little use (1 of the 4), and the larger part of the gap in types of no term (about 14 of the 22 work items that touched a type). Not taken: building the warning with the error classes left out, and closing the Feature at the Spike. Decided by the developer on 2026-12-16 (reshape)."
 noted = 2026-12-16 08:42:27+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "S-0330 takes a third Task before its landing: the test of a decision the landed work item notes on itself, which T-1963 names and its output does not hold. Found by the coordinator on 2026-12-16 on reading the hand-back of lane sonnet-s0330; the behavior itself is in the code of T-1964."
+noted = 2026-12-16 12:07:21+00:00

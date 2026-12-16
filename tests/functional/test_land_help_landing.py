@@ -16,6 +16,7 @@ PHRASES = [
     "starts the next work item of the Feature",
     "not started: WHY",
     "pushed main to REMOTE",
+    "carried N commits of the record to main by its record-pull-request URL at SHA",
     "tagged TAG at SHA",
     "installed: CMD passed",
     "no installed line under delivery.install_at = release",

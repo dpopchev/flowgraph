@@ -4837,6 +4837,9 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   <remote>` once, on a line of its own. A step refused before a push takes
   no push. The branch `main` tracks is read before the merge, through the step
   `upstream` of the landing, so a `main` that tracks none merges nothing.
+  Under `[delivery] main = "pull-request"` `main` is pushed at neither step:
+  the landing ends, after the install, with its record carried by one
+  record-pull-request (below).
 - A first push git refuses -- a remote it cannot reach -- leaves the work item
   started and merged, its
   branch and its worktree as they were, no next work item started and no tag
@@ -5047,7 +5050,12 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   `pull-request` is refused, since a merge made on main puts a commit outside the
   record there, a record with no tracker too, naming `tracker.name`, and under
   `delivery.push` a commit main holds beyond its remote that `judged` refuses, each
-  `LandError` (exit 2) with nothing merged or pushed.
+  `LandError` (exit 2) with nothing merged or pushed. Such a landing pushes main
+  neither at the merge nor at its end; under `delivery.push` it ends, after the
+  install, with `carried_at_end`, which calls `carry` once and appends the line of
+  `carried_lines`: one record-pull-request holds the completion, the start of the
+  next work item and the progress line of the install. With `delivery.push = false`
+  nothing is carried, and the record waits for `fgraph record push`.
 - `fgraph show` of a completed work item ends its text with `Done` and its JSON
   holds `done` (`null` before the completion): the six steps
   merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off` with its

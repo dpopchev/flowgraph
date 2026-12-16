@@ -213,7 +213,9 @@ either key unset, the plan then reads the team's default ones from Azure
 DevOps, and it needs the token too. The values are examples; the keys are
 described in [docs/reference.md](docs/reference.md). Where main takes pull
 requests alone, `fgraph config set delivery.main pull-request` and then
-`fgraph record push` carry the commits of the record to it by one pull request.
+`fgraph record push` carry the commits of the record to it by one pull request;
+`fgraph land` carries the completion of a work item the same way, in place of
+its pushes of main.
 
 ```bash
 fgraph config set tracker.name azure-devops

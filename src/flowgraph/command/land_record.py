@@ -5,17 +5,24 @@ Under `[delivery] main = "pull-request"` a landing is checked before anything is
 merge is a pull request, since a merge made on main puts there a commit outside the record that no
 record-pull-request carries; a tracker is set, to open the record-pull-request in; and under
 `[delivery] push` each commit main holds beyond its remote is one of the record.
+
+Such a landing pushes main neither at the merge nor at its end: once whole, under `[delivery]
+push`, it carries the commits of the record main holds beyond its remote (the completion, the
+start of the next work item, the progress line of the install) by `carry` of
+`flowgraph.command.record_pull_request`. With `push` off nothing is carried, and the record waits
+for fgraph record push.
 """
 
 from pathlib import Path
 
-from flowgraph.command.record_pull_request import OutsideRecordError, judged
+from flowgraph.command.record_pull_request import OutsideRecordError, carried_lines, carry, judged
 from flowgraph.development.branch import MAIN
-from flowgraph.development.commit import WorkTree
+from flowgraph.development.commit import Said, WorkTree
 from flowgraph.development.way import LandError
-from flowgraph.record import Config, Merge
+from flowgraph.record import Config, Merge, Now
 from flowgraph.record.config_key import DELIVERY_MAIN, DEVELOPMENT_MERGE, TRACKER_NAME
 from flowgraph.record.layers import MainTakes
+from flowgraph.status.watch import Wait
 from flowgraph.tracker.port import OpenTracker
 
 
@@ -61,3 +68,19 @@ def check_judged(item: str, work_tree: WorkTree, record: Path) -> None:
         judged(work_tree.landing.ahead(MAIN), inside)
     except OutsideRecordError as error:
         raise LandError(f"{item} cannot land, nothing is merged: {error}") from error
+
+
+def carried_at_end(
+    work_tree: WorkTree,
+    record: Path,
+    config: Config,
+    open_tracker: OpenTracker,
+    now: Now,
+    wait: Wait,
+) -> Said:
+    """Carry the record of a whole landing to the remote main by its record-pull-request; the
+    line that says it.
+
+    Raises as `carry` of `flowgraph.command.record_pull_request`.
+    """
+    return Said(carried_lines(carry(work_tree, record, config, open_tracker, now, wait)))

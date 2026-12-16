@@ -27,7 +27,9 @@ LANDING = (
     'it or replace it: FIRST SENTENCE". Then it starts '
     "the next work item of the Feature the landed one is under, or prints "
     '"not started: WHY" when that one cannot start. Then it prints what the delivery did: '
-    '"pushed main to REMOTE" under delivery.push, "tagged TAG at SHA" under delivery.tag, '
+    '"pushed main to REMOTE" under delivery.push, or under delivery.main = pull-request "carried N '
+    'commits of the record to main by its record-pull-request URL at SHA" in its place, '
+    '"tagged TAG at SHA" under delivery.tag, '
     '"installed: CMD passed" under delivery.install, and no installed line under '
     "delivery.install_at = release."
 )

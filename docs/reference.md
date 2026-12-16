@@ -2017,7 +2017,8 @@ land` pushes `main` to the branch it tracks on its remote right after the
 merge and before the write that completes the Story, and again as its last
 step, to carry that write: after the removal of its worktree and its branch,
 and the branch of the next work item of a Feature. The landing names the
-remote once, on a line of its own:
+remote once, on a line of its own (where `delivery.main` is `pull-request`,
+below, neither push is made and the record is carried by a record-pull-request):
 
 ```sh
 fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
@@ -2296,6 +2297,25 @@ fgraph land S-0001
 # fgraph: error: S-0001 cannot land: delivery.main = "pull-request" carries the record by a record-pull-request in the tracker, and no tracker is set -- set tracker.name with fgraph config set
 fgraph land S-0001
 # fgraph: error: S-0001 cannot land, nothing is merged: fgraph record push carries the commits of the record alone: 9b1c2d3 docs: write a note changes notes.txt -- nothing is pushed and no record-pull-request is opened
+```
+
+Under `pull-request` a landing pushes `main` neither after its merge nor as its
+last step. With `delivery.push = true` it ends, after the install, by carrying
+the commits of the record `main` holds beyond its remote -- the completion, the
+start of the next work item and the progress line of the install -- by one
+record-pull-request, as `fgraph record push` does, in one more line. With
+`delivery.push = false` nothing is carried: the record waits for `fgraph record
+push`.
+
+```sh
+fgraph land S-0001
+# pushed wi/S-0001-raise-the-stories-fgraph to origin
+# opened its pull request: https://dev.azure.com/org/Proj/_git/project/pullrequest/6
+# approved its pull request
+# completed its pull request
+# landed S-0001 at 3e9ae5c
+# run: a Story is added -> fgraph status lists it under Backlog
+# carried 1 commit of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 at 5d1e0a2
 ```
 
 The delivery tags `main` at a landing when the record says so:

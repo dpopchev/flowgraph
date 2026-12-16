@@ -11,6 +11,15 @@ expected = "README.md says the status of the project in one line, as the develop
 steps = "In a checkout of flowgraph run: git show ae1617c68:README.md, then git grep -n -i -E \"0\\.4\\.0|early\" -- README.md CONTRIBUTING.md docs. It cannot be shown from an empty repository: the defect is the text of pages flowgraph tracks."
 seen_on = "fa99fd523"
 
+[[tasks]]
+id = "T-1944"
+state = "backlog"
+title = "Write the status line under the introduction of README.md"
+description = "README.md gains one paragraph of one line between the introduction and the heading Installation, word for word: Status: alpha; commands and file formats may still change. Nothing else of the page changes, and uv run pytest tests/functional/test_readme.py stays green. Read only: tests/functional/test_readme.py, pyproject.toml. Out of bounds: every other file."
+check = "grep -q '^Status: alpha; commands and file formats may still change' README.md"
+expected_output = "changed: README.md"
+created = 2026-12-16 07:14:52+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "README.md says the status of the project in one line under its introduction: Status: alpha; commands and file formats may still change. Why: the old README said Early, pyproject.toml labels the project Alpha, and a reader needs to know how far to trust it. Not taken: leaving the status out of README.md. Decided by the developer on 2026-12-16 (alpha)."

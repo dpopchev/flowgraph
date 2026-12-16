@@ -133,31 +133,6 @@ class TestABumpWithThePushOff:
         assert "v0.2.0" not in refused[0].tags
 
 
-class TestTheApproverDeveloper:
-    @pytest.fixture
-    def warned(self, tmp_path: Path) -> Refused:
-        approver = f'{DEVELOPMENT}approver = "developer"\n'
-        return refused_by(tmp_path, f"{approver}{KEY}{MAPPING}{token_line(tmp_path)}")
-
-    def test_it_exits_with_zero(self, warned: Refused) -> None:
-        assert warned[2].status == 0
-
-    def test_it_prints_one_warning_line(self, warned: Refused) -> None:
-        assert warned[2].err == (
-            '[WARN] not implemented yet: a release under delivery.main = "pull-request" and'
-            " development.approver = developer -- nothing is bumped or tagged\n"
-        )
-
-    def test_nothing_is_bumped(self, warned: Refused) -> None:
-        assert not bumped(warned[0])
-
-    def test_no_pull_request_is_opened_or_approved(self, warned: Refused) -> None:
-        assert (warned[1].asked, warned[1].calls) == ([], [])
-
-    def test_nothing_is_tagged(self, warned: Refused) -> None:
-        assert "v0.2.0" not in warned[0].tags
-
-
 def test_a_plain_release_prints_its_plan_as_before(tmp_path: Path) -> None:
     repo = taking_pull_requests(tmp_path)
     (repo.checkout / "notes.txt").write_text("a note\n", encoding="utf-8")

@@ -48,6 +48,12 @@ WAIT_BOUND = 300
 WAIT_INTERVAL = 10
 WAIT_READS = 30
 
+# What a carry says of the record-pull-request left to the developer, who approves landings.
+FOR_THE_DEVELOPER = (
+    "merge the record-pull-request {url} with a merge commit: a squash or a rebase leaves main"
+    " holding its commits, which the next record-pull-request carries again\n"
+)
+
 
 @dataclass(frozen=True)
 class Carried:
@@ -154,8 +160,11 @@ def carry(
     up again. A record-pull-request still open is taken up, no second one opened: the push brings
     the later commits to it. It is read again every WAIT_INTERVAL seconds, at most WAIT_READS
     times and until WAIT_BOUND seconds of now have passed, a completion a policy refused asked
-    again before each read; past that it is left open. Raises GitError when git refuses a step,
-    saying fgraph/record is not pushed for its push, TrackerError when the tracker refuses a call
+    again before each read; past that it is left open. Under approver developer it is opened or
+    taken up and left open at once, with the line that asks for a merge commit: nothing is
+    approved, completed or waited for, as the merge of the developer is the approval. Raises
+    GitError when git refuses a step, saying fgraph/record is not pushed for its push,
+    TrackerError when the tracker refuses a call
     or holds the record-pull-request abandoned, which is reactivated and never replaced, before
     anything is pushed, and as tracked_record.
     """
@@ -175,6 +184,8 @@ def carry(
     if isinstance(held, Active):  # read again: the push moved its last source commit
         held = found(RECORD_BRANCH, tracked)
     active = held if isinstance(held, Active) else _opened(tracked)
+    if not tracked.approves:  # the merge of the developer is the approval: nothing is waited for
+        return LeftOpen(len(commits), active.url, FOR_THE_DEVELOPER.format(url=active.url))
     said, done = approved(active, tracked, MergeKind.MERGE_COMMIT)
     again = partial(approved, active, tracked, MergeKind.MERGE_COMMIT)
     asked = (RECORD_BRANCH, tracked, now, wait, WAIT_BOUND, WAIT_INTERVAL, WAIT_READS)

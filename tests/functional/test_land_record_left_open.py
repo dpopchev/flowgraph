@@ -1,9 +1,9 @@
-"""A landing on a main that takes pull requests alone, under the developer as approver.
+"""A landing on a main that takes pull requests alone, under the developer as approver (S-0337).
 
-S-0337 builds the record-pull-request the developer approves; until then the landing, once the
-pull request of its work item is merged, completes the work item, pushes nothing to main, opens
-no record-pull-request and says so in one [WARN] line, exit 0. Run on the fakes of git and of the
-tracker; no socket is opened and no token is read.
+The landing, once the developer merged the pull request of its work item, completes the work
+item, pushes nothing to main, opens one record-pull-request, ends with the two lines that ask
+for its merge and name it as open, exit 0, and approves, completes and waits for nothing. Run on
+the fakes of git and of the tracker; no socket is opened and no token is read.
 """
 
 from pathlib import Path
@@ -15,6 +15,7 @@ from tests.functional.command import Outcome
 from tests.functional.fake_git import FakeGit
 from tests.functional.land_record_setup import (
     PULLS,
+    RECORD,
     TAKES_PULL_REQUESTS,
     merging,
     taking_pull_requests,
@@ -24,10 +25,12 @@ from tests.tracker.pushed import FakeTracker
 
 pytestmark = pytest.mark.functional
 
-NOT_YET = (
-    "[WARN] not implemented yet: the record-pull-request of a landing under delivery.main ="
-    ' "pull-request" and development.approver = developer -- main is not pushed, run fgraph'
-    " record push once the developer approves\n"
+URL = f"{PULLS}/2"
+ENDS = (
+    f"merge the record-pull-request {URL} with a merge commit: a squash or a rebase leaves main"
+    " holding its commits, which the next record-pull-request carries again\n"
+    f"the record-pull-request {URL} is open: 1 commit of the record waits for its merge"
+    " -- run fgraph record push again once it is merged\n"
 )
 
 
@@ -53,8 +56,9 @@ def landed(tmp_path: Path, repo: FakeGit, tracker: FakeTracker) -> Outcome:
     return fgraph(LAND, checkout, repo, tracker)
 
 
-def test_it_warns_in_one_line_and_exits_with_zero(landed: Outcome) -> None:
-    assert (landed.status, landed.err) == (0, NOT_YET)
+def test_it_ends_with_the_two_lines_and_exits_with_zero(landed: Outcome) -> None:
+    lines = landed.out.splitlines(keepends=True)
+    assert (landed.status, "".join(lines[-2:]), landed.err) == (0, ENDS, "")
 
 
 def test_the_work_item_is_completed(landed: Outcome, repo: FakeGit, tracker: FakeTracker) -> None:
@@ -62,7 +66,14 @@ def test_the_work_item_is_completed(landed: Outcome, repo: FakeGit, tracker: Fak
     assert "bucket       completed" in shown
 
 
-def test_nothing_is_pushed_to_main_and_no_record_pull_request_is_opened(
+def test_nothing_is_pushed_to_main_and_one_record_pull_request_is_opened(
     landed: Outcome, repo: FakeGit, tracker: FakeTracker
 ) -> None:
-    assert ([push for push in repo.pushes if push[0] == "main"], len(tracker.asked)) == ([], 1)
+    assert (
+        [push for push in repo.pushes if push[1] == "main"],
+        [asked.source for asked in tracker.asked],
+    ) == ([], [BRANCH, RECORD])
+
+
+def test_nothing_is_approved_or_completed(landed: Outcome, tracker: FakeTracker) -> None:
+    assert [call for call in tracker.calls if call in ("approve", "complete")] == []

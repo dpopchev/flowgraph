@@ -19,7 +19,6 @@ pytestmark = pytest.mark.functional
 
 PULL_REQUEST = '[delivery]\nmain = "pull-request"\n'
 PUSH = "[delivery]\n"
-DEVELOPER = '[development]\napprover = "developer"\n'
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 RECORD_PUSH = ["record", "push"]
 URL = "https://dev.azure.com/org/Proj/_git/project/pullrequest/1"
@@ -176,15 +175,3 @@ def test_a_run_off_main_is_refused_naming_main(
         f"fgraph: error: fgraph record push runs on main: {checkout} is on other",
         [],
     )
-
-
-def test_under_the_developer_it_warns_that_it_is_not_implemented_and_pushes_nothing(
-    tmp_path: Path, repo: FakeGit, tracker: FakeTracker
-) -> None:
-    checkout = ahead(configured(tmp_path, repo, f"{PULL_REQUEST}{DEVELOPER}"), repo, tracker)
-    outcome = run(RECORD_PUSH, checkout, repo, tracker)
-    warning = (
-        "[WARN] not implemented yet: fgraph record push under development.approver = developer"
-        " -- nothing is pushed\n"
-    )
-    assert (outcome, repo.pushes, tracker.opened) == (Outcome(0, "", warning), [], [])

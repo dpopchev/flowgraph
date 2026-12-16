@@ -5043,8 +5043,13 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   30 (`WAIT_BOUND`, `WAIT_INTERVAL`, `WAIT_READS`), with an ask run before each read
   again that asks a completion a policy refused once more. Past the bound `carry`
   answers `LeftOpen`; the next run finds that pull request active, reads it again
-  after the push for its new last source commit, and opens no second one. An
-  abandoned one is refused by its url before the push. A landing under it is checked
+  after the push for its new last source commit, and opens no second one. Under
+  `development.approver = developer` (`Tracked.approves` false) `carry` approves,
+  completes and waits for nothing: after the push and the open, or the take-up, it
+  answers `LeftOpen` whose `said` is `FOR_THE_DEVELOPER`, the line that asks for a
+  merge commit, since a squash or a rebase leaves main holding the commits; a host that
+  deletes `fgraph/record` at the merge needs no care, the next run pushes it again and
+  opens a new pull request. An abandoned one is refused by its url before the push. A landing under it is checked
   before anything is merged by `carrier` and `check_judged` of
   `src/flowgraph/command/land_record.py`: another `development.merge` than
   `pull-request` is refused, since a merge made on main puts a commit outside the
@@ -5056,10 +5061,10 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   `carried_lines`: one record-pull-request holds the completion, the start of the
   next work item and the progress line of the install. With `delivery.push = false`
   nothing is carried, and the record waits for `fgraph record push`. Under
-  `development.approver = developer` `carried_at_end` calls no `carry`, which would
-  approve the record-pull-request as the owner of the token, and answers the one
-  `[WARN] not implemented yet` line `NOT_YET` (S-0337 builds it); `land_item` passes
-  the warning and the status of the carry through beside its lines. A carry refused
+  `development.approver = developer` `carried_at_end` calls `carry` as under the
+  agent, which reads `Tracked.approves` itself and leaves the record-pull-request open
+  with the two lines of `FOR_THE_DEVELOPER` and `carried_lines`; nothing is approved,
+  completed or waited for. A carry refused
   after the completion -- `GitError`, `TrackerError`, `OutsideRecordError`,
   `ConfigError` or `TokenMissingError` -- is caught around the one call of `carry`:
   the lines of the landing are kept, the error output says `<id> is landed at <sha>,
@@ -5077,9 +5082,9 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   that version by an earlier run, through `differs_from` of `ReleaseSteps` in a
   worktree of their parent, and refuses by `judged` every other commit outside the
   record, each a `ReleaseError` (exit 2). Under `development.approver = developer`
-  it answers the one `[WARN] not implemented yet` line `NOT_YET`, since `carry`
-  approves and completes its pull request whatever the approver is (S-0337 builds
-  it). A `LeftOpen` leaves the version bumped and untagged and names `fgraph release
+  it bumps and calls `carry` as under the agent, which reads `Tracked.approves`
+  itself and answers `LeftOpen` at once with the line of `FOR_THE_DEVELOPER`, so
+  nothing is approved, completed or waited for. A `LeftOpen` leaves the version bumped and untagged and names `fgraph release
   --version vX.Y.Z`, exit 0; run again, the bump of the earlier run is allowed, the
   bump changes no file, and `carry` takes up the same pull request. A carry refused
   after the bump -- `GitError`, `TrackerError`, `OutsideRecordError`, `ConfigError`

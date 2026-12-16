@@ -2254,8 +2254,13 @@ commit (`noFastForward`, so `main` then holds nothing its remote lacks) and catc
 `main` up again. It prints one line and exits 0; with nothing to carry it opens no
 tracker and says so. Under `push` it is refused with exit 2, naming the key and the
 command that sets it, and so it is with no tracker, naming `tracker.name`, and off
-`main`. Under `development.approver = developer` it prints one `[WARN]` line, that
-it is not implemented yet, and pushes nothing. The key is the developer's to set:
+`main`. Under `development.approver = developer` the merge of the pull request on the
+host is the approval: it pushes `main` to `fgraph/record`, opens the pull request or
+takes up the open one (the push brings the later commits to it), approves, completes
+and waits for nothing, prints one line that asks the developer to merge it with a merge
+commit and one that names it as open, and exits 0; run again once it is merged it says
+nothing is left to carry, and where the host deleted the branch at the merge a later
+commit of the record is carried by a new pull request. The key is the developer's to set:
 `config_set` of the tools refuses it. It carries the commits of the record alone:
 after the fetch, before anything else, a commit `main` holds beyond its remote
 that changes a file outside the record folder (the folder `git config
@@ -2340,12 +2345,17 @@ fgraph land S-0001
 ```
 
 Under `development.approver = developer` the landing, once the pull request of
-the work item is merged, completes it, pushes nothing to `main`, opens no
-record-pull-request and prints one `[WARN]` line, exit 0:
+the work item is merged, completes it, pushes nothing to `main`, opens one
+record-pull-request (or takes up the open one) and ends with the two lines that ask
+the developer to merge it with a merge commit and name it as open, exit 0; it
+approves, completes and waits for nothing:
 
 ```sh
 fgraph land S-0001
-# [WARN] not implemented yet: the record-pull-request of a landing under delivery.main = "pull-request" and development.approver = developer -- main is not pushed, run fgraph record push once the developer approves
+# landed S-0001 at d07eb3f
+# run: an action -> another
+# merge the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/2 with a merge commit: a squash or a rebase leaves main holding its commits, which the next record-pull-request carries again
+# the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/2 is open: 1 commit of the record waits for its merge -- run fgraph record push again once it is merged
 ```
 
 Under `pull-request` with `delivery.push = true`, a release that tags pushes
@@ -2379,17 +2389,26 @@ names it. A bump an earlier run made is a commit with the subject of the bump
 whose files the command of `delivery.bump`, run with the version in a worktree
 of its parent, makes exactly: one that changes one more file is refused. A plain
 `fgraph release` prints its plan as before. Under `development.approver =
-developer` it prints one `[WARN]` line, bumps nothing, opens no pull request and
-exits 0, since a record-pull-request is approved and completed by the owner of
-the token:
+developer` the merge of the pull request on the host is the approval: the
+release bumps, opens the record-pull-request, ends with the line that asks the
+developer to merge it with a merge commit and the one that names the command
+that tags, exit 0, and tags, approves, completes and waits for nothing; the
+command it names, run once the developer merged the pull request, tags:
+
+```sh
+fgraph release --yes
+# bumped to 0.2.0 at 3becb1b
+# merge the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 with a merge commit: a squash or a rebase leaves main holding its commits, which the next record-pull-request carries again
+# the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 is open: 2 commits wait for its merge -- v0.2.0 is not tagged, run fgraph release --version v0.2.0 again once it is merged
+```
+
+The refusals, before anything is bumped:
 
 ```sh
 fgraph release --yes
 # fgraph: error: v0.2.0 is not tagged, nothing is bumped: fgraph record push carries the commits of the record alone: 9b1c2d3 docs: write a note changes notes.txt -- nothing is pushed and no record-pull-request is opened
 fgraph release --yes
 # fgraph: error: v0.2.0 is not tagged: delivery.main = "pull-request" carries a bump commit by a record-pull-request alone, and delivery.push is false -- run fgraph config set delivery.push true
-fgraph release --yes
-# [WARN] not implemented yet: a release under delivery.main = "pull-request" and development.approver = developer -- nothing is bumped or tagged
 ```
 
 A record-pull-request not merged within the bound of `fgraph record push` leaves

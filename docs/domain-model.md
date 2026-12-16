@@ -5030,7 +5030,11 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   made. The completion asks `MergeKind.MERGE_COMMIT` of the tracker port
   (`noFastForward` in Azure DevOps), since a squash or a rebase would leave main
   holding commits its remote lacks; a landing asks `REPOSITORY_DEFAULT`, as S-0283
-  decided.
+  decided. `judged` refuses, after the fetch and before the catch-up, each commit
+  ahead that changes a file outside the record folder, the record's own path from the
+  top, raising `OutsideRecordError` (exit 2) with one line per commit; it takes an
+  allowance of shas that pass whatever they change, empty here, for the bump commit
+  of a release (S-0336).
 - `fgraph show` of a completed work item ends its text with `Done` and its JSON
   holds `done` (`null` before the completion): the six steps
   merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off` with its

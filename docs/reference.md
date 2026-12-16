@@ -2250,7 +2250,17 @@ tracker and says so. Under `push` it is refused with exit 2, naming the key and 
 command that sets it, and so it is with no tracker, naming `tracker.name`, and off
 `main`. Under `development.approver = developer` it prints one `[WARN]` line, that
 it is not implemented yet, and pushes nothing. The key is the developer's to set:
-`config_set` of the tools refuses it.
+`config_set` of the tools refuses it. It carries the commits of the record alone:
+after the fetch, before anything else, a commit `main` holds beyond its remote
+that changes a file outside the record folder (the folder `git config
+fgraph.record` names, where it names one) is refused with exit 2, one line per such
+commit, `main` not moved and no tracker opened. A merge made by the catch-up
+changes no file of its own and is carried.
+
+```sh
+fgraph record push
+# fgraph: error: fgraph record push carries the commits of the record alone: 9b1c2d3 feat: write the source changes src/app.py -- nothing is pushed and no record-pull-request is opened
+```
 
 ```sh
 fgraph config set delivery.main pull-request

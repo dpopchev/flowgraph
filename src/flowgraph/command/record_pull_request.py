@@ -5,8 +5,10 @@ The parts a command calls: tracked_record opens the tracker the pull request is 
 brings the commits there and answers what it did, carried_lines says it. Run on main.
 """
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from functools import partial
+from pathlib import Path
 from typing import assert_never
 
 from flowgraph.command.land_pull import approved, found, settled
@@ -14,6 +16,7 @@ from flowgraph.command.land_tracked import Tracked, called
 from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import WorkTree
 from flowgraph.development.git_command import GitError
+from flowgraph.development.steps import CommitAhead
 from flowgraph.record import Config, Now
 from flowgraph.record.layers import Approver
 from flowgraph.status.watch import Wait
@@ -21,6 +24,9 @@ from flowgraph.tracker.port import Completed, MergeKind, OpenTracker, PullReques
 from flowgraph.tracker.push import access_of
 from flowgraph.tracker.repository import repository_of
 from flowgraph.tracker.token import read_token
+
+# The command that carries them, as its lines name it.
+COMMAND = "fgraph record push"
 
 # The branch of the remote main is pushed to, the source of every record-pull-request.
 RECORD_BRANCH = "fgraph/record"
@@ -61,6 +67,33 @@ Carry = Carried | NothingToCarry | LeftOpen
 NOTHING = NothingToCarry()
 
 
+class OutsideRecordError(Exception):
+    """Commits main holds beyond its remote that change a file outside the record: one line
+    each, naming the commit, its subject and those files; nothing is pushed."""
+
+
+def judged(
+    commits: Sequence[CommitAhead], inside: str, allowed: frozenset[str] = frozenset()
+) -> None:
+    """Check each commit changes files under the folder `inside` alone, a path from the top.
+
+    A commit whose sha is allowed passes whatever it changes, as the bump commit of a release
+    will. A merge of the catch-up changes none of its own and passes. Raises OutsideRecordError
+    with one line per commit refused, in the order given.
+    """
+    folder = f"{inside.rstrip('/')}/"
+    lines = [
+        f"{COMMAND} carries the commits of the record alone: {each.sha[:7]} {each.subject}"
+        f" changes {', '.join(paths)} -- nothing is pushed and no record-pull-request is opened"
+        for each in commits
+        if each.sha not in allowed
+        for paths in [[path for path in each.files if not path.startswith(folder)]]
+        if paths
+    ]
+    if lines:
+        raise OutsideRecordError("\n".join(lines))
+
+
 def tracked_record(config: Config, work_tree: WorkTree, open_tracker: OpenTracker) -> Tracked:
     """The tracker a record-pull-request is opened in, linked to no work item.
 
@@ -89,19 +122,26 @@ def _caught_up(pull: Completed, work_tree: WorkTree) -> str:
 
 
 def carry(
-    work_tree: WorkTree, config: Config, open_tracker: OpenTracker, now: Now, wait: Wait
+    work_tree: WorkTree,
+    record: Path,
+    config: Config,
+    open_tracker: OpenTracker,
+    now: Now,
+    wait: Wait,
 ) -> Carry:
     """Carry the commits main holds beyond its remote to the remote main by a record-pull-request.
 
-    Nothing is opened when main holds none, the tracker neither. Else, in order: main caught up,
-    main pushed to the branch fgraph/record of the remote, the pull request to main opened,
-    approved, completed with a merge commit and read again until merged, and main caught up
-    again. Raises GitError when git refuses a step, TrackerError when the tracker refuses a call,
+    Nothing is opened when main holds none, the tracker neither; one that changes a file outside
+    the record folder is refused by judged, before the tracker is opened. Else, in order: main
+    caught up, main pushed to the branch fgraph/record of the remote, the pull request to main
+    opened, approved, completed with a merge commit and read again until merged, and main caught
+    up again. Raises GitError when git refuses a step, TrackerError when the tracker refuses a call,
     and as tracked_record.
     """
     commits = work_tree.landing.ahead(MAIN)
     if not commits:
         return NOTHING
+    judged(commits, record.resolve().relative_to(work_tree.path.resolve()).as_posix())
     tracked = tracked_record(config, work_tree, open_tracker)
     work_tree.landing.catch_up(MAIN)
     work_tree.landing.push_to(MAIN, RECORD_BRANCH)

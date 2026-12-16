@@ -17,6 +17,7 @@ from flowgraph.across.term_rename import TermAboutStartedError
 from flowgraph.brief.document import BriefFormatError
 from flowgraph.brief.not_named import NotNamedError
 from flowgraph.brief.path_scope import PathScopeError
+from flowgraph.command.record_pull_request import OutsideRecordError
 from flowgraph.command.start import FeatureNotStartedError, NoWorkItemError
 from flowgraph.command.start_branch import BranchExistsError
 from flowgraph.context import ContextBudgetError
@@ -240,4 +241,5 @@ REFUSED = (
     TokenMissingError,
     ExternalNameError,
     ExternalNameHeldError,
+    OutsideRecordError,
 )

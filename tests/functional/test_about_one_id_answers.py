@@ -77,7 +77,8 @@ ITEM_JSON = """{
       "name": "gate"
     }
   ],
-  "title": "the first title"
+  "title": "the first title",
+  "types": null
 }
 """
 TERM_TEXT = (

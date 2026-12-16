@@ -38,6 +38,11 @@ def knows_no_commits(commits: Iterable[str]) -> dict[str, list[str] | None]:
     return {commit: None for commit in commits if commit}
 
 
+def reads_no_sources(commits: Iterable[str]) -> dict[str, tuple[str | None, str | None]]:
+    """The `sources_of` of a work tree built without it: no source is read."""
+    return {}
+
+
 def knows_no_changes(since: datetime) -> list[tuple[datetime, list[str]]]:
     """The `changes_since` of a work tree built without it: no commit is read."""
     return []

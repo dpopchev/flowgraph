@@ -6,6 +6,7 @@ Data alone: `about/view.py` and `about/file.py` read them, `about/text.py` words
 from dataclasses import dataclass, field
 from datetime import datetime
 
+from flowgraph.about.changed import Changed
 from flowgraph.about.modelled import ModelFile
 from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.brief.model import TermLine
@@ -27,7 +28,8 @@ class ItemLinks:
 
     The headings come in the order of the text, every one present, empty or not: feature,
     depends on, depended on by, filed during, filed here, supersedes, superseded by, amends and
-    amended by for a work item; work items for a Feature.
+    amended by for a work item; work items for a Feature. The types its commits changed are
+    None for a work item with no commit and for a Feature (S-0329).
     """
 
     id: str
@@ -35,6 +37,7 @@ class ItemLinks:
     links: dict[str, list[Linked]]
     terms: list[TermLine]
     knowledge: list[KnowledgeRow]
+    types: Changed | None = None
 
 
 @dataclass(frozen=True)

@@ -26,49 +26,64 @@ invariants = [
 
 [[tasks]]
 id = "T-1951"
-state = "backlog"
+state = "completed"
 title = "Write the functional test of the types a work item changed, as a strict xfail"
 description = "Every test is xfail strict with the reason S-0329, through fgraph_on_fake and the commit_all of the fake of git, as the test of an Enum in a model does. It holds the Given of the Story, the When in text and in JSON, and one test per fact of the five invariants: the type Order listed under order as changed with the added field; Parcel listed apart as added with its file, under the types no term covers; a removed type listed as removed; a work item whose commits changed no type printing that none changed; a file that is not Python skipped with exit 0. One more test: a type changed by one Task and changed back by the next is not listed. Read only: tests/functional/test_about_enum.py, tests/functional/fake_git.py, src/flowgraph/about/view.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_about_item_types.py"
 guard = true
 expected_output = "created: tests/functional/test_about_item_types.py"
 created = 2026-12-16 08:55:34+00:00
+started = 2026-12-16 08:56:17+00:00
+completed = 2026-12-16 08:58:11+00:00
+commit = "4e80c1e40955f426b8d045eaa22ca3df94854c84"
 
 [[tasks]]
 id = "T-1952"
-state = "backlog"
+state = "completed"
 title = "Add the comparison of the types in two texts of a source file"
 description = "A pure module: changed_types takes, per path, the text before and the text after, each a text or none, with the terms and their part-of map, and answers the types added, changed and removed under each term and under no term, each with its path and its detail, as + total: int, - total: int or + base X, and the paths that are not Python. A path is matched to a term by the rule of Q-0010#3, its stem or any kept folder equal under normal; a part-of term is matched by a type of the module of its whole (S-0304), with matches and wholes_of. The types are read with types_of. The tests hold a field added, a type added, a type removed, an Enum member, a part-of type, a type of no term, a file that is not Python, a file deleted and no change. Read only: src/flowgraph/about/model.py, src/flowgraph/about/modelled.py, src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/parts.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/about/test_changed_types.py"
 expected_output = "created: src/flowgraph/about/changed.py and tests/about/test_changed_types.py"
 created = 2026-12-16 08:55:36+00:00
+started = 2026-12-16 08:58:13+00:00
+completed = 2026-12-16 08:59:47+00:00
+commit = "17d326b835d40b65de868b3d84b5fb25b298a046"
 
 [[tasks]]
 id = "T-1953"
-state = "backlog"
+state = "completed"
 title = "Read the Python sources that several commits changed in one read of git"
 description = "sources_of takes the commits of a work item and answers, per Python path below the source folder, the text before the first of them that touched it and the text after the last, in the order of the history, none where the file is absent on that side; a commit git does not know is left out. It runs three git commands whatever the number of commits: the batch check of the commits, the raw log of their changes against the first parent, and one batch read of the blobs, decoded with errors replaced. It is a field of WorkTree with a default that reads nothing, and the fake of git answers it and records each read. The test runs on real git in a temporary directory: a file added, changed and deleted, two commits on one file, a merge, a sha git does not know, a file that is not UTF-8, and the same count of git commands for one and for five commits. Read only: src/flowgraph/development/changed_git.py, src/flowgraph/development/git_command.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/development/commit/test_types_git.py"
 expected_output = "created: src/flowgraph/development/types_git.py and tests/development/commit/test_types_git.py; changed: src/flowgraph/development/work_tree.py, src/flowgraph/development/no_steps.py and tests/functional/fake_git.py"
 created = 2026-12-16 08:55:39+00:00
+started = 2026-12-16 08:59:49+00:00
+completed = 2026-12-16 09:03:46+00:00
+commit = "75330cb1914bfcef5227b6baafa4ca5122b6b3d0"
 
 [[tasks]]
 id = "T-1954"
-state = "backlog"
+state = "completed"
 title = "Show the types a work item changed in fgraph about"
-description = "The text of fgraph about of a work item gains a heading types (N), under it each term with its types, their path, the word added, changed or removed and their detail, then no term with the types no term covers; types  none changed when its commits changed none, and no line with no commit. The JSON gains the key types, null with no commit, and a Feature gains no key. The commits are those of its Tasks, the commit of the work item only where no Task has one. A file that is not Python is named on the error stream as the read of a term names it. The xfail marks of tests/functional/test_about_item_types.py leave and nothing of it is weakened. Also changed: tests/functional/test_about_item_reads.py, new, one read of the sources for a work item of four Tasks; tests/about/test_item_types_text.py, new; tests/about/test_about_document.py and tests/functional/test_about_one_id_answers.py, which gain the new key and nothing else. Read only: tests/functional/fake_git.py, src/flowgraph/about/changed.py, src/flowgraph/development/types_git.py. Out of bounds: every other file."
+description = "The text of fgraph about of a work item gains a heading types (N), under it each term with its types, their path, the word added, changed or removed and their detail, then no term with the types no term covers; types  none changed when its commits changed none, and no line with no commit. The JSON gains the key types, null with no commit, and a Feature gains no key. The commits are those of its Tasks, the commit of the work item only where no Task has one. A file that is not Python is named on the error stream as the read of a term names it, which src/flowgraph/about/said.py writes: its case of a work item warns of each unread path. The xfail marks of tests/functional/test_about_item_types.py leave and nothing of it is weakened. Also changed: tests/functional/test_about_item_reads.py, new, one read of the sources for a work item of four Tasks; tests/about/test_item_types_text.py, new; tests/about/test_about_document.py and tests/functional/test_about_one_id_answers.py, which gain the new key and nothing else. Read only: tests/functional/fake_git.py, src/flowgraph/about/changed.py, src/flowgraph/development/types_git.py. Out of bounds: every other file."
 check = "uv run pytest -q --runxfail tests/functional/test_about_item_types.py tests/functional/test_about_item_reads.py tests/about/test_item_types_text.py"
 expected_output = "changed: src/flowgraph/about/links.py, src/flowgraph/about/view.py, src/flowgraph/about/text.py and src/flowgraph/about/document.py; created: src/flowgraph/about/item_types.py"
 created = 2026-12-16 08:55:41+00:00
+started = 2026-12-16 09:03:48+00:00
+completed = 2026-12-16 09:14:00+00:00
+commit = "c74d8e691aa26efba6418b918c28740fd5e309dc"
 
 [[tasks]]
 id = "T-1955"
-state = "backlog"
+state = "completed"
 title = "Write the types a work item changed in the reference and the domain model"
 description = "Both pages say, where they describe fgraph about of a work item, that it lists the types its commits added, changed or removed, under their term and under no term, as the net of its Task commits, with an example of the text and the key of the JSON, the line types  none changed, the work item with no commit, the file that is not Python, and the three git commands whatever the number of commits. Run make check before the commit; what it refuses in a file of an earlier Task of S-0329 is reported, not mended here. Read only: src/flowgraph/about/text.py, src/flowgraph/about/document.py. Out of bounds: every other file."
 check = "grep -q 'types  none changed' docs/reference.md && grep -q 'types  none changed' docs/domain-model.md"
 expected_output = "changed: docs/reference.md and docs/domain-model.md"
 created = 2026-12-16 08:55:43+00:00
+started = 2026-12-16 09:14:02+00:00
+completed = 2026-12-16 09:21:28+00:00
+commit = "10665265019ab28303a190c2e47e72b279fe3b03"
 
 [[knowledge]]
 kind = "decision"
@@ -77,3 +92,23 @@ noted = 2026-12-16 08:55:32+00:00
 about = [
     "model",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-1954 also changes src/flowgraph/about/said.py, the one writer of the error stream of fgraph about: its check asks the warning of a file that is not Python, and the draft did not name that file. Its check and its expected output stay. Decided by the coordinator on 2026-12-16 from the hand-back of lane sonnet-s0329."
+noted = 2026-12-16 09:12:51+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "A type that two terms match is listed under both: fgraph about B-0200 lists Delivery of src/flowgraph/record/layers.py under delivery, by its type name, and under record, by its folder, and counts it twice. It follows Q-0010#3 as the read of a term does. Open: whether the list of a work item gives a type once, under the term that names it nearest, the folder last; the four false or weak alarms of Q-0025 were all folder matches. Seen by lane sonnet-s0329 on 2026-12-16. For the close of F-0056, or before S-0332 is built."
+noted = 2026-12-16 09:12:53+00:00
+mark = "open"
+about = [
+    "model",
+    "term",
+]
+
+[[knowledge]]
+kind = "finding"
+text = "The net of the types of a work item orders its commits by committer time, ties by the order of its Tasks, and reads no ancestry: a history whose dates were skewed, by a rebase on another clock for instance, can give the first and the last text of a file in the wrong order. Kept as a limit, since a work item of fgraph is committed forward in one worktree. Seen by lane sonnet-s0329 on 2026-12-16 in src/flowgraph/development/types_git.py."
+noted = 2026-12-16 09:12:56+00:00

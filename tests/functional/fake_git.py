@@ -116,6 +116,8 @@ class FakeGit:
     config: dict[str, str] = field(default_factory=dict)
     reads: list[tuple[str, ...]] = field(default_factory=list)
     """The commits each read of the files of commits asked for, one entry per git command."""
+    source_reads: list[tuple[str, ...]] = field(default_factory=list[tuple[str, ...]])
+    """The commits each read of the Python sources of commits asked for, one entry per read."""
     dates: dict[str, datetime] = field(default_factory=dict)
     """The time of each commit a test dated, by its sha; a commit not dated has none."""
     since_reads: list[datetime] = field(default_factory=list)
@@ -315,6 +317,31 @@ class FakeGit:
         self.reads.append(asked)
         return {sha: self.files_of(sha) for sha in asked}
 
+    def sources_of(self, shas: Iterable[str]) -> dict[str, tuple[str | None, str | None]]:
+        """The Python files under src/ the commits changed, each with its text before the first
+        commit that touched it and after the last, the commits in the order of the history."""
+        asked = tuple(dict.fromkeys(sha for sha in shas if sha))
+        self.source_reads.append(asked)
+        known: list[Commit] = []
+        for sha in asked:
+            try:
+                known.append(self.at(sha))
+            except GitError:
+                continue
+        ends: dict[str, list[str | None]] = {}
+        for commit in sorted(known, key=lambda each: len(each.after)):
+            before = self.commits[commit.parents[0]].tree
+            for name in differs(before, commit.tree):
+                if name.startswith("src/") and name.endswith(".py"):
+                    held = ends.setdefault(name, [self.text(before, name), None])
+                    held[1] = self.text(commit.tree, name)
+        return {name: (was, now) for name, (was, now) in ends.items() if was != now}
+
+    @staticmethod
+    def text(tree: Tree, name: str) -> str | None:
+        """The text of a file of the tree, undecodable bytes replaced; None for no such file."""
+        return tree[name].decode(errors="replace") if name in tree else None
+
     def changed_files(self, sha: str) -> list[str] | None:
         self.reads.append((sha,))
         return self.files_of(sha)
@@ -501,6 +528,7 @@ class FakeGit:
             checked_out_with_tests=self.checked_out_with_tests,
             changed_files=self.changed_files,
             changed_files_of=self.changed_files_of,
+            sources_of=self.sources_of,
             changes_since=partial(self.changes_since, top),
             uncommitted_files=lambda: self.uncommitted(top),
             branch_files=lambda: differs(

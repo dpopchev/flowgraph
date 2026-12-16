@@ -1040,6 +1040,15 @@ its count and each linked item is one line, its id, its bucket and its title.
   Left out: a field set in a method, a type defined only in the init module of a package,
   and a type whose name matches a term while its module is named after another. A module
   that is not valid Python is left out and named on the error stream.
+  A work item lists, under `types (N)`, the types its commits added, changed or removed
+  (S-0329): the net of its Task commits per Python file under `src/`, the text before the
+  first commit that touched it against the text after the last, so a type changed and changed
+  back is not listed. Each is listed under its term, by the name rule above (a type two terms
+  match is listed under both), then under `no term`. The commits are read from git in three
+  commands however many, ordered by committer time with no ancestry read. A work item whose
+  commits changed none prints `types  none changed`, one with no commit no line, its JSON key
+  `types` being null; a Feature has none. A file that is not valid Python is skipped and named
+  on the error stream, exit 0.
 - A text that is no id and no term name, or a term name the record holds no term of,
   is read as the path of a file when it is a file from the directory fgraph runs in.
   A file a later commit deleted is answered the same (S-0080): a text is read as the

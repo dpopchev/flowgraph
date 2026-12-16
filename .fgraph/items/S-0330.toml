@@ -27,22 +27,41 @@ invariants = [
 
 [[tasks]]
 id = "T-1963"
-state = "backlog"
+state = "completed"
 title = "Write the functional test of the governed line of a landing, as a strict xfail"
 description = "End to end on the fake of git: a standing decision of S-0001 governs the script hello.sh at the root, and the Story S-0002 lands a change of it. One test per fact: the line governed: S-0001#1 governs hello.sh, keep it or replace it: and the first sentence of the decision, right after the run line; a decision that a line of S-0002 supersedes is not printed; a landing that changed no governed file prints no such line; a decision with no standing mark and an open line are not printed; a decision S-0002 notes on itself is not printed; a decision that governs a folder prints once, with the folder, for two files changed under it; the landing is made, exit 0, in each case; the help of fgraph land gives the form of the line. Each case red today is a strict xfail with the reason S-0330; a case that passes already carries no mark. Read only: src/flowgraph/command/land.py, tests/functional/land_setup.py, tests/functional/fake_git.py, tests/functional/command.py, tests/functional/test_land_run_line.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_land_governed.py"
 guard = true
 expected_output = "created: tests/functional/test_land_governed.py"
 created = 2026-12-16 11:57:48+00:00
+started = 2026-12-16 11:58:18+00:00
+completed = 2026-12-16 11:59:28+00:00
+commit = "5a179647dd853872a2484a27b248d8d5e6d8b606"
 
 [[tasks]]
 id = "T-1964"
-state = "backlog"
+state = "completed"
 title = "Print the standing decisions that govern the files a landing changed"
 description = "The changed files are read through branch_files in the worktree of the branch, before the merge and before the catch-up of a pull request; the decisions are read from the merged record, kind decision and mark standing alone, those of the landed work item left out. With no changed file the record is not read. The help of fgraph land, the domain model where it gives the order of the lines of a landing, and the reference where it shows a landing say the new line. The xfail marks leave and nothing of the test is weakened. Read only: src/flowgraph/development/work_tree.py, src/flowgraph/across/knowledge_governed.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/context/sentence.py, tests/functional/fake_git.py, tests/functional/test_land_run_line.py, tests/functional/test_land_delivered.py, tests/functional/test_land_help_landing.py. Out of bounds: every other file."
 check = "uv run pytest -q --runxfail tests/functional/test_land_governed.py"
 expected_output = "created: src/flowgraph/command/land_governed.py; changed: src/flowgraph/command/land.py, src/flowgraph/parser/land_command.py, tests/functional/test_land_governed.py, docs/domain-model.md, docs/reference.md"
 created = 2026-12-16 11:57:50+00:00
+started = 2026-12-16 11:59:31+00:00
+completed = 2026-12-16 12:06:31+00:00
+commit = "1d4ab8ce7de1cd151f63e6bc3f27b4595fd92776"
+
+[[tasks]]
+id = "T-1965"
+state = "completed"
+title = "Add the test of a decision the landed work item notes on itself"
+description = "A case T-1963 names and its test does not hold: S-0002 notes on itself a standing decision that governs the file it changes, and its landing prints no governed line for it. The name of the test holds the words notes_on_itself. Seen red by hand: with the condition on the item taken out of governed_lines the test fails, and the condition is put back before the commit. No other case changes. Read only: src/flowgraph/command/land_governed.py. Out of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_land_governed.py -k notes_on_itself | grep -q '1 passed'"
+guard = true
+expected_output = "changed: tests/functional/test_land_governed.py"
+created = 2026-12-16 12:07:19+00:00
+started = 2026-12-16 12:07:37+00:00
+completed = 2026-12-16 12:12:02+00:00
+commit = "a0c71843ca0ad084881afac1cb68a3cc24936fb7"
 
 [[knowledge]]
 kind = "decision"

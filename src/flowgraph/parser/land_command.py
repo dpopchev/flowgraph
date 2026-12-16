@@ -22,7 +22,9 @@ PULL_REQUEST = (
 LANDING = (
     'A landing prints "landed ID at SHA", then "run: WHEN -> THEN" for the criterion to run on '
     "main at that commit: one line per invariant, a case reading "
-    '"run: WHEN with INPUT -> OUTPUT", the expected of a Bug, nothing for a Spike. Then it starts '
+    '"run: WHEN with INPUT -> OUTPUT", the expected of a Bug, nothing for a Spike. Then, for each '
+    'standing decision that governs a file the landing changed, "governed: REF governs PATH, keep '
+    'it or replace it: FIRST SENTENCE". Then it starts '
     "the next work item of the Feature the landed one is under, or prints "
     '"not started: WHY" when that one cannot start. Then it prints what the delivery did: '
     '"pushed main to REMOTE" under delivery.push, "tagged TAG at SHA" under delivery.tag, '

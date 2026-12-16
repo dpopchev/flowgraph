@@ -80,13 +80,15 @@ commit = "45850811fd0211d0d3e5f407b6eed8b09c91750d"
 
 [[tasks]]
 id = "T-1981"
-state = "started"
+state = "completed"
 title = "Keep the lines of a landing whose carry fails after the completion"
 description = "It changes src/flowgraph/command/land_record.py (a try over the one call of carry; status 2, as a failed install has), tests/functional/test_land_record_open.py (new), docs/reference.md and docs/domain-model.md. As the last Task of S-0335 it may also mend what the gate finds in src/flowgraph/command/land.py, src/flowgraph/parser/land_command.py, tests/functional/land_record_setup.py, tests/functional/test_land_record_refused.py, tests/functional/test_land_record_pull.py, tests/functional/test_land_record_developer.py, tests/functional/test_land_help_landing.py, tests/functional/test_record_push_again.py and README.md. Read only: src/flowgraph/command/record_pull_request.py, src/flowgraph/parser/refusals.py, src/flowgraph/development/install.py, src/flowgraph/command/land_install.py, tests/tracker/pushed.py. Out of bounds: the bound of the wait."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_record_open.py"
 expected_output = "src/flowgraph/command/land_record.py: a carry that git, the tracker, a key or a token refuses after the completion keeps every printed line of the landing and ends with exit 2 and the line ERROR -- S-0001 is landed at SHA, its record is not carried -- run fgraph record push; a rerun of the landing is refused as completed already and moves nothing; a record-pull-request not merged within the bound leaves S-0001 completed, is named with the command that takes it up, exit 0"
 created = 2026-12-16 20:42:36+00:00
 started = 2026-12-16 20:53:53+00:00
+completed = 2026-12-16 21:01:48+00:00
+commit = "a6b315945ab1a0ac974ec5b32a156d2f97536ec4"
 
 [[knowledge]]
 kind = "finding"

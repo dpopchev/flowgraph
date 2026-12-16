@@ -202,11 +202,13 @@ claude mcp add fgraph -- fgraph mcp
 
 This needs an Azure DevOps organization, so a test does not run it. `fgraph
 tracker plan` prints the counterpart each item would have in the tracker, and
-calls nothing; `fgraph tracker push` creates them. Both exit 2, naming the key,
-until every key below is set: the tracker, the organization and project, the
-type of each kind of item, the state of each bucket, the area and iteration
-paths, and the file holding your token, which stays out of the record. The
-values are examples; the keys are described in [docs/reference.md](docs/reference.md).
+calls nothing; `fgraph tracker push` creates them.
+The plan needs the tracker name and the type and state of the items the
+record holds. The push needs the organization, the project, the area and
+iteration paths and the file holding your token too, which stays out of the
+record. Each exits 2, naming the first key it lacks; the area and iteration
+may come from tracker.team instead. The values are examples; the keys are
+described in [docs/reference.md](docs/reference.md).
 
 ```bash
 fgraph config set tracker.name azure-devops

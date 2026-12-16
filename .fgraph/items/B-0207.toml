@@ -1,5 +1,5 @@
 id = "B-0207"
-state = "started"
+state = "completed"
 title = "Cut the completes of a started or closed Risk that fgraph refuses for a reason that is not its own from every one to none"
 description = "From S-0327#3: the need of a commit is read before the state of the Risk, and its Tasks are read from the copy of main, which is stale while its worktree holds them."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-16 05:52:37+00:00
 started = 2026-12-16 06:10:44+00:00
+completed = 2026-12-16 06:26:10+00:00
 agent = "sonnet-b0207"
+commit = "fb43ac7c2"
 filed_during = "S-0327"
 
 [criterion]

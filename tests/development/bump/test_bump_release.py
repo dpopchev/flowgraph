@@ -109,11 +109,11 @@ def test_the_files_it_changed_are_committed_alone_with_the_message() -> None:
 
 
 def test_the_commit_is_returned_with_its_version_and_its_sha() -> None:
-    assert Fake().bumped() == Committed("0.2.0", SHA)
+    assert Fake().bumped() == Committed("0.2.0", SHA, SHA)
 
 
 def test_the_commit_is_returned_with_the_short_sha_the_tree_gives() -> None:
-    assert Fake(shorten=lambda sha: sha[:4]).bumped() == Committed("0.2.0", "9f8e")
+    assert Fake(shorten=lambda sha: sha[:4]).bumped() == Committed("0.2.0", "9f8e", SHA)
 
 
 def test_nothing_is_committed_when_the_command_changed_nothing() -> None:

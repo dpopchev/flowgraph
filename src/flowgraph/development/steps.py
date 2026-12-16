@@ -119,6 +119,11 @@ def _counts_nothing(*_: object) -> int:
     return 0
 
 
+def _differs_nowhere(*_: object) -> list[str]:
+    """The `differs_from` of a work tree built without it: the folder is the commit."""
+    return []
+
+
 @dataclass(frozen=True)
 class ReleaseSteps:
     """The steps only a release takes in a work tree, each bound to it.
@@ -145,6 +150,10 @@ class ReleaseSteps:
     """commits_since(tag) -> the number of commits on main since the tag, the head of main
     included when it is not the tag's | raises GitError when git cannot count them, as of a tag
     that is none."""
+    differs_from: Callable[[Path, str], list[str]] = _differs_nowhere
+    """differs_from(folder, commit) -> the paths from the top whose file in the folder, a
+    worktree checked out by checked_out_at, differs from the commit, one added or gone included
+    and one git ignores left out | [] | refuses: a commit git does not know."""
 
 
 # The steps of a release in a work tree built without them: each one refuses.

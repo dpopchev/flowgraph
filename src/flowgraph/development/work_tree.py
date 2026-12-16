@@ -219,6 +219,7 @@ def open_git(directory: Path) -> WorkTree | None:
             make_tag=partial(tag_git.make_tag, top),
             push_tag=partial(tag_git.push_tag, top),
             commits_since=partial(tag_git.commits_since, top),
+            differs_from=partial(tag_git.differs_from, top),
         ),
         touched_path=partial(history_git.touched_path, top),
         renamed=partial(rename_git.renamed_paths, top),

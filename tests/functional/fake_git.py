@@ -631,6 +631,7 @@ class FakeGit:
                 make_tag=self.make_tag,
                 push_tag=self.push_tag,
                 commits_since=lambda tag: self.commits_since(top, tag),
+                differs_from=lambda folder, sha: differs(self.at(sha).tree, read_tree(folder)),
             ),
             touched_path=partial(self.touched_path, top),
             first_parent_subjects=self.subjects,

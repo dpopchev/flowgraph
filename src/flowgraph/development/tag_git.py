@@ -74,3 +74,14 @@ def push_tag(work_tree: Path, branch: str, tag: str) -> str:
     remote, _ = upstream_of(work_tree, branch)
     run_git(work_tree, "push", "--quiet", remote, f"refs/tags/{tag}:refs/tags/{tag}")
     return remote
+
+
+def differs_from(work_tree: Path, folder: Path, commit: str) -> list[str]:
+    """Adapter: the paths from the top whose file in the folder, a worktree of this repository,
+    differs from the commit, a file the folder adds or lacks included and one git ignores left out.
+
+    Stages every file of the folder in its own index. Raises GitError naming the command when git
+    refuses, as of a commit it does not know.
+    """
+    run_git(folder, "add", "--all")
+    return run_git(folder, "diff", "--cached", "--name-only", "--no-renames", commit).splitlines()

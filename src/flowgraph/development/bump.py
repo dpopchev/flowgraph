@@ -7,13 +7,14 @@ its files in place: fgraph reverts nothing.
 """
 
 import json
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Never, assert_never
 
 from flowgraph.development.commit import WorkTree
 from flowgraph.development.gate import RunGate
+from flowgraph.development.steps import CommitAhead
 from flowgraph.record import DELIVERY_BUMP, BumpedBy, Bumping
 from flowgraph.record.layers import NotBumped
 
@@ -37,10 +38,12 @@ class Unchanged:
 
 @dataclass(frozen=True)
 class Committed:
-    """A commit of the bump: the version without its v, and the short sha the tree gives."""
+    """A commit of the bump: the version without its v, the short sha the tree gives and the
+    whole sha."""
 
     version: str
     sha: str
+    commit: str
 
 
 Bumped = Skipped | Unchanged | Committed
@@ -95,7 +98,7 @@ def bump_release(bump: Bumping, work_tree: WorkTree, version: str, run_step: Run
             if not changed:
                 return Unchanged()
             sha = work_tree.commit_files(_paths(changed), bump_message(version))
-            return Committed(version.removeprefix("v"), work_tree.short_sha(sha))
+            return Committed(version.removeprefix("v"), work_tree.short_sha(sha), sha)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -111,3 +114,36 @@ def bump_said(bumped: Bumped) -> str:
             return f"bumped to {version} at {sha}\n"
         case _ as unreachable:
             assert_never(unreachable)
+
+
+def bumped_before(
+    commits: Iterable[CommitAhead],
+    version: str,
+    bump: Bumping,
+    work_tree: WorkTree,
+    run_step: RunGate,
+) -> frozenset[str]:
+    """The whole sha of each commit given that is the bump of that version an earlier run made.
+
+    Such a commit has the subject of the bump, and the command, run with the version in a
+    worktree of its first parent, makes there exactly the files of the commit: one that changes
+    any other file, or whose command fails there, is none. Nothing for no bump.
+    """
+    if not isinstance(bump, BumpedBy):
+        return frozenset()
+    line = bump_command(bump.command, version)
+    subject = bump_message(version)
+    return frozenset(
+        each.sha
+        for each in commits
+        if each.subject == subject and _made_by(each.sha, line, work_tree, run_step)
+    )
+
+
+def _made_by(sha: str, line: str, work_tree: WorkTree, run_step: RunGate) -> bool:
+    """Whether the command line, run in a worktree of the first parent of the commit, makes
+    exactly the files of the commit there; the worktree is removed whatever the command does."""
+    with work_tree.checked_out_at(f"{sha}^") as folder:
+        if run_step(line, folder) != 0:
+            return False
+        return not work_tree.release.differs_from(folder, sha)

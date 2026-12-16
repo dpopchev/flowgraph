@@ -12,7 +12,7 @@ from flowgraph.command.complete import completed_with
 from flowgraph.criterion import Decision, make_commit
 from flowgraph.development import delivery
 from flowgraph.development.commit import WorkTree
-from flowgraph.development.release import release_landing, tags_landing
+from flowgraph.development.release_tag import release_landing, tags_landing
 from flowgraph.development.way import Check, LandError
 from flowgraph.feature import CompletedFeature
 from flowgraph.item.commands import ToBranch

@@ -2176,7 +2176,9 @@ command exits with another status than 0; the files a failed command changed
 stay as they are, for the developer to take back, since fgraph reverts nothing.
 A command that changes no file commits nothing and says so, and the tag is on
 the head of `main`. Under `push = true` `main` is pushed before the tag when the
-bump made a commit, on a line of its own. A key that holds a command is the
+bump made a commit, on a line of its own; under `delivery.main = "pull-request"`
+the bump commit reaches the remote `main` by a record-pull-request in its place
+(below). A key that holds a command is the
 developer's to set: `config_set` of the tools refuses it as it refuses
 `development.gate`.
 
@@ -2207,7 +2209,10 @@ the landed work item, which `fgraph show` lists under Progress, and commits it
 as `fgraph: note the install of S-0001` before the last push of `main`, so that
 push carries it. A release that passes keeps the install once for its tag, in
 `.fgraph/releases/TAG.toml` (`install = "COMMAND"`), commits it as `fgraph: note the
-install of v0.2.0` and, under `push = true`, pushes `main`; it writes no line on
+install of v0.2.0` and, under `push = true`, pushes `main`; under
+`delivery.main = "pull-request"` it pushes nothing and ends with `the note of the
+install of v0.2.0 waits on main for fgraph record push`, since carrying it would
+cost a second record-pull-request for each release. It writes no line on
 the work items it holds, and a failing or unset install writes nothing. A
 landing through a pull request that only publishes its branch runs no install.
 The key holds a command, so it is the developer's to set: `config_set` of the
@@ -2341,6 +2346,72 @@ record-pull-request and prints one `[WARN]` line, exit 0:
 ```sh
 fgraph land S-0001
 # [WARN] not implemented yet: the record-pull-request of a landing under delivery.main = "pull-request" and development.approver = developer -- main is not pushed, run fgraph record push once the developer approves
+```
+
+Under `pull-request` with `delivery.push = true`, a release that tags pushes
+`main` at no step. Once the version is computed it bumps it as above, then
+carries the bump commit and the commits of the record `main` holds beyond its
+remote by one record-pull-request, as `fgraph record push` does, the bump commit
+being the one commit outside the record it takes and counted with them; only
+then is the tag made, on the head of `main`, which is the merge commit of that
+pull request and so a commit the remote `main` holds, and pushed. With
+`delivery.push = false` and no bump it pushes nothing, as before the key. The
+note of a passing install is committed on `main` and waits there for the next
+record-pull-request, `main` not pushed:
+
+```sh
+fgraph release --yes
+# bumped to 0.2.0 at 3becb1b
+# carried 2 commits of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 at 7c2e9f1
+# tagged v0.2.0 at 7c2e9f1
+# pushed v0.2.0 to origin
+# installed: make install passed
+# the note of the install of v0.2.0 waits on main for fgraph record push
+```
+
+Such a release is refused with exit 2 once its plan is made and before anything
+is bumped, tagged or pushed: where no tracker is set, naming `tracker.name`;
+where `delivery.bump` is set and `delivery.push = false`, since `fgraph record
+push` never carries a bump commit, naming `delivery.push`; and where `main`
+holds beyond its remote a commit that changes a file outside the record and is
+no bump of that version an earlier run made, named as `fgraph record push`
+names it. A bump an earlier run made is a commit with the subject of the bump
+whose files the command of `delivery.bump`, run with the version in a worktree
+of its parent, makes exactly: one that changes one more file is refused. A plain
+`fgraph release` prints its plan as before. Under `development.approver =
+developer` it prints one `[WARN]` line, bumps nothing, opens no pull request and
+exits 0, since a record-pull-request is approved and completed by the owner of
+the token:
+
+```sh
+fgraph release --yes
+# fgraph: error: v0.2.0 is not tagged, nothing is bumped: fgraph record push carries the commits of the record alone: 9b1c2d3 docs: write a note changes notes.txt -- nothing is pushed and no record-pull-request is opened
+fgraph release --yes
+# fgraph: error: v0.2.0 is not tagged: delivery.main = "pull-request" carries a bump commit by a record-pull-request alone, and delivery.push is false -- run fgraph config set delivery.push true
+fgraph release --yes
+# [WARN] not implemented yet: a release under delivery.main = "pull-request" and development.approver = developer -- nothing is bumped or tagged
+```
+
+A record-pull-request not merged within the bound of `fgraph record push` leaves
+the version bumped and untagged: the release ends with `the record-pull-request
+URL is open: N commits wait for its merge -- vX.Y.Z is not tagged, run fgraph
+release --version vX.Y.Z again once it is merged`, exit 0. That command run
+again makes no second bump commit -- the bump of the earlier run is told by its
+subject and its files, and the bump changes no file then -- takes up the same
+pull request, or finds it merged, and tags. A carry that git, the tracker, a key
+or a token refuses after the bump keeps the lines said before and exits 2,
+naming that command; a push of the tag refused keeps them too and exits 2,
+saying the tag is made and not pushed:
+
+```sh
+fgraph release --yes
+# bumped to 0.2.0 at 3becb1b
+# the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 is open: 2 commits wait for its merge -- v0.2.0 is not tagged, run fgraph release --version v0.2.0 again once it is merged
+fgraph release --version v0.2.0
+# delivery.bump changed no file
+# carried 2 commits of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 at 7c2e9f1
+# tagged v0.2.0 at 7c2e9f1
+# pushed v0.2.0 to origin
 ```
 
 The delivery tags `main` at a landing when the record says so:

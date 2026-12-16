@@ -30,17 +30,16 @@ the tag, as releases/TAG.toml, committed on main and pushed under the push
 
 `[delivery] push` pushes the tag to the remote main tracks once it is made: a push that fails
 leaves the tag as it is, since a tag is never deleted. When the bump made a commit, main is
-pushed before the tag, so the remote holds the commit the tag names.
+pushed before the tag, so the remote holds the commit the tag names. Under `[delivery] main =
+"pull-request"` the caller gives the tail of the release that carries the bump by a
+record-pull-request in place of that push (tag_release).
 
-A landing tags main too (`release_landing`), before the write that completes its work item: the
-version counts the kinds completed since the last tag and the kind landed, and a tag that holds
-the commit of the landing, as a landing taken up finds, is the tag of it and is not made again.
-It asks no answer of `fgraph verify`.
+A landing tags main too: flowgraph.development.release_tag.
 """
 
+from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
-from typing import assert_never
 
 from flowgraph.development.branch import MAIN
 from flowgraph.development.bump import BumpError, Committed, bump_release, bump_said, no_step
@@ -51,13 +50,13 @@ from flowgraph.development.on_main import check_on_main
 from flowgraph.development.release_install import installed_at_release
 from flowgraph.development.release_since import (
     completed_since,
-    kinds_since,
     not_verified,
     plan,
     release_stories,
     unverified_ids,
     verified_by_release,
 )
+from flowgraph.development.release_tag import RELEASE_TAGS, pushed_tag
 from flowgraph.development.version import (
     Bump,
     Version,
@@ -68,12 +67,7 @@ from flowgraph.development.version import (
     version_text,
 )
 from flowgraph.record import Config
-from flowgraph.record.layers import TagAt
 from flowgraph.store.store import Store
-from flowgraph.work_item import Kind
-
-# The tags a release reads and makes.
-RELEASE_TAGS = "v*"
 
 
 class ReleaseError(Exception):
@@ -109,20 +103,6 @@ def _commits_alone(
     return steps.commits_since(version_text(last)) > 0
 
 
-def _pushed_tag(steps: ReleaseSteps, tag: str, sha: str, config: Config) -> str:
-    """Push the tag of the commit under the push of the delivery; the line that names the remote.
-
-    Nothing is said without the push. Raises GitError saying the tag is made and not pushed.
-    """
-    if not config.delivery.push:
-        return ""
-    try:
-        remote = steps.push_tag(MAIN, tag)
-    except GitError as error:
-        raise GitError(f"{error} -- {tag} is tagged at {sha}, it is not pushed") from error
-    return f"pushed {tag} to {remote}\n"
-
-
 def _bumped(work_tree: WorkTree, tag: str, config: Config, run_step: RunGate) -> str:
     """Run the bump of the delivery and, when it made a commit, push main; the lines it says.
 
@@ -143,6 +123,30 @@ def _bumped(work_tree: WorkTree, tag: str, config: Config, run_step: RunGate) ->
     return f"{said}pushed {MAIN} to {remote}\n"
 
 
+# What makes a release once its tag is computed, given the tag, the lines of the work items it
+# verifies, the work tree, the store, the record, the configuration and the runner of commands;
+# what fgraph says. Raises ReleaseError and GitError, as release_trunk.
+TagRelease = Callable[[str, str, WorkTree, Store, Path, Config, RunGate], Said]
+
+
+def released_by_push(
+    tag: str,
+    verified: str,
+    work_tree: WorkTree,
+    store: Store,
+    record: Path,
+    config: Config,
+    run_step: RunGate,
+) -> Said:
+    """Bump, tag the head of main, push under the delivery and install; what fgraph says."""
+    bumped = _bumped(work_tree, tag, config, run_step)
+    steps = work_tree.release
+    sha = steps.make_tag(tag, f"release {tag}", MAIN)
+    lines = f"{bumped}tagged {tag} at {sha}\n{pushed_tag(steps, tag, sha, config)}{verified}"
+    installed = installed_at_release(tag, work_tree, run_step, store, record, config)
+    return replace(installed, out=lines + installed.out)
+
+
 def release_trunk(
     asked: str | None,
     store: Store,
@@ -153,6 +157,7 @@ def release_trunk(
     bump_asked: Bump | None = None,
     yes: bool = False,
     run_step: RunGate = no_step,
+    tag_release: TagRelease = released_by_push,
 ) -> Said:
     """Tag the head of main with its next version, annotated; what fgraph says of the release.
 
@@ -173,6 +178,7 @@ def release_trunk(
     before it under the push when the bump made one. A bump refused is a ReleaseError, no tag.
     With `delivery.install` set, its command runs last, through run_step, after the tag and its
     push: a failure leaves the tag, with the status 2 and a warning; a pass is kept for the tag.
+    Once the tag is computed, tag_release makes the release, released_by_push unless given.
     """
     work_tree = open_git(record)
     if work_tree is None:
@@ -202,48 +208,5 @@ def release_trunk(
         tag = version_text(next_version(last, bump_asked or bump))
     else:
         tag = version_text(named)
-    bumped = _bumped(work_tree, tag, config, run_step)
-    sha = steps.make_tag(tag, f"release {tag}", MAIN)
-    lines = f"{bumped}tagged {tag} at {sha}\n{_pushed_tag(steps, tag, sha, config)}"
-    lines += verified_by_release(by_release, tag)
-    installed = installed_at_release(tag, work_tree, run_step, store, record, config)
-    return replace(installed, out=lines + installed.out)
-
-
-def tags_landing(tag: TagAt, alone: bool, closes: bool) -> bool:
-    """Whether a landing tags main under that word of `delivery.tag`.
-
-    `alone` says the work item stands alone, under no Feature; `closes` that its completion
-    completes a Feature. A work item under a Feature that it does not close never tags.
-    """
-    match tag:
-        case TagAt.NONE:
-            return False
-        case TagAt.FEATURE_CLOSE:
-            return closes
-        case TagAt.CLOSE:
-            return closes or alone
-        case _ as unreachable:
-            assert_never(unreachable)
-
-
-def release_landing(kind: Kind, sha: str, store: Store, steps: ReleaseSteps, config: Config) -> str:
-    """Tag main for the landing of a work item of that kind at that commit; the lines it says.
-
-    The tag the last v* tag is when it holds the commit, as a landing taken up finds it: none is
-    made. Otherwise the next version is made on main, counting the kinds completed since the last
-    tag and the kind landed, which the record does not list completed yet. Under the push of the
-    delivery the tag is pushed, a tag taken up again. Raises GitError saying main is not tagged
-    when git refuses the tag, and that the tag is made and not pushed when it refuses the push.
-    """
-    last = last_version(steps.find_tags(RELEASE_TAGS))
-    if last is not None and steps.holds_commit(version_text(last), sha):
-        tag, at = version_text(last), sha
-    else:
-        bump = bump_of([*kinds_since(store, last, steps), kind])
-        tag = version_text(next_version(last, bump or Bump.PATCH))
-        try:
-            at = steps.make_tag(tag, f"release {tag}", MAIN)
-        except GitError as error:
-            raise GitError(f"{error} -- {MAIN} is not tagged {tag}") from error
-    return f"tagged {tag} at {at}\n{_pushed_tag(steps, tag, at, config)}"
+    verified = verified_by_release(by_release, tag)
+    return tag_release(tag, verified, work_tree, store, record, config, run_step)

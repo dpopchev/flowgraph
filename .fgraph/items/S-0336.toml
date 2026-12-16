@@ -30,66 +30,87 @@ invariants = [
 
 [[tasks]]
 id = "T-1985"
-state = "backlog"
+state = "completed"
 title = "Move the tag of a landing out of the release module"
 description = "It changes src/flowgraph/development/release.py (249 of 250 lines today; _pushed_tag becomes the public pushed_tag), src/flowgraph/development/release_tag.py (new), src/flowgraph/command/land_checks.py (its import), tests/development/release/test_release_landing.py and tests/development/release/test_tags_landing.py (their imports) and docs/domain-model.md (the two lines that name the module of tags_landing and release_landing). A refactor: no printed text changes, and RELEASE_TAGS stays importable from src/flowgraph/development/release.py. B-0197#2 is kept: the refusal of a version below the last tag stays in release_trunk. Read only: src/flowgraph/across/done_item.py, src/flowgraph/development/release_since.py. Out of bounds: any behavior of a release or a landing; B-0220."
 check = "bash -c 'test \"$(wc -l < src/flowgraph/development/release.py)\" -le 215 && uv run pytest -q -p no:cacheprovider tests/development/release tests/functional/test_release_feature_close.py'"
 expected_output = "src/flowgraph/development/release_tag.py holds RELEASE_TAGS, pushed_tag, tags_landing and release_landing; src/flowgraph/development/release.py holds 215 lines or fewer and behaves as before"
 created = 2026-12-16 21:33:26+00:00
+started = 2026-12-16 21:35:32+00:00
+completed = 2026-12-16 21:39:00+00:00
+commit = "1a657da9c59589eb1d5565babef208cedd4033b7"
 
 [[tasks]]
 id = "T-1986"
-state = "backlog"
+state = "completed"
 title = "Add the git step that lists the files a worktree differs in from a commit"
 description = "It changes src/flowgraph/development/tag_git.py (git add --all, then git diff --cached --name-only --no-renames COMMIT, both in the worktree of the folder), src/flowgraph/development/steps.py (a field of ReleaseSteps whose default finds no difference), src/flowgraph/development/work_tree.py (the binding), tests/functional/fake_git.py (the same step) and tests/development/git/test_differs_from.py (new; on a real repository, its identity from the environment). Read only: src/flowgraph/development/before_git.py, src/flowgraph/development/git_command.py. Out of bounds: the bump and the release."
 check = "uv run pytest -q -p no:cacheprovider tests/development/git/test_differs_from.py"
 expected_output = "src/flowgraph/development/tag_git.py holds differs_from(folder, commit), bound on ReleaseSteps by open_git: the paths from the top whose file differs from that commit, added and removed ones too, ignored ones not, and none when the folder reproduces the commit"
 created = 2026-12-16 21:33:31+00:00
+started = 2026-12-16 21:39:05+00:00
+completed = 2026-12-16 21:40:35+00:00
+commit = "5c4cb541e6ac6a83295f97e03633ffcf0c4e3112"
 
 [[tasks]]
 id = "T-1987"
-state = "backlog"
+state = "completed"
 title = "Tell the bump commit an earlier release made from any other commit"
 description = "It changes src/flowgraph/development/bump.py (bumped_before; Committed carries the whole sha of the bump commit beside the short one), tests/development/bump/test_bumped_before.py (new), tests/development/bump/test_bump_said.py and tests/development/bump/test_bump_release.py (each builds Committed). The temporary worktree is removed whatever the command does. Read only: src/flowgraph/development/steps.py, src/flowgraph/development/commit.py, src/flowgraph/development/gate.py, tests/functional/fake_git.py. Out of bounds: the release that calls it."
 check = "uv run pytest -q -p no:cacheprovider tests/development/bump/test_bumped_before.py"
 expected_output = "src/flowgraph/development/bump.py holds bumped_before: of the commits given, the whole sha of each whose subject is that of the bump of the version and whose files are exactly those delivery.bump makes with that version in a worktree of its first parent; one that changes a file more, or whose command fails there, is not returned"
 created = 2026-12-16 21:33:35+00:00
+started = 2026-12-16 21:40:37+00:00
+completed = 2026-12-16 21:42:38+00:00
+commit = "dc6483734f800656bcf34e99f89b409401d56751"
 
 [[tasks]]
 id = "T-1988"
-state = "backlog"
+state = "completed"
 title = "Carry the bump commit and the record of a release by one record-pull-request before its tag"
 description = "It changes src/flowgraph/command/release_record.py (new), src/flowgraph/development/release.py (the tail of a release that bumps, tags, pushes and installs taken as a parameter, since development imports no module of command; 215 lines or fewer), src/flowgraph/command/record_pull_request.py (carry takes the shas allowed, none by default, and gives them to judged), src/flowgraph/parser/command.py (250 lines or fewer), tests/functional/test_release_record_pull.py (new), docs/reference.md (the release under the key with its example; the sentence that main is pushed before the tag) and docs/domain-model.md (the bullet on delivery.main). In order: the bump commit, the carry with the whole sha of that commit allowed, the tag on the head of main, which is then the merge commit of the record-pull-request, the push of the tag. Kept: S-0334#2, B-0197#2. Read only: src/flowgraph/development/bump.py, src/flowgraph/development/release_tag.py, src/flowgraph/development/release_since.py, src/flowgraph/command/land_record.py, src/flowgraph/tracker/port.py, tests/functional/test_release_bump.py, tests/tracker/pushed.py, tests/functional/fake_git.py, tests/functional/command.py. Out of bounds: the refusals, the open pull request and the note of the install, each a later Task of S-0336; src/flowgraph/command/land.py, src/flowgraph/development/delivery.py."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_release_record_pull.py"
 expected_output = "src/flowgraph/command/release_record.py: on the Given of S-0336 fgraph release --yes prints bumped to X.Y.Z at SHA, carried N commits of the record to main by its record-pull-request URL at MERGE, tagged vX.Y.Z at MERGE and pushed vX.Y.Z to origin, exit 0, one pull request opened, no push of main, the remote main holding the tagged commit; with delivery.main left out a release pushes main as before"
 created = 2026-12-16 21:33:40+00:00
+started = 2026-12-16 21:42:40+00:00
+completed = 2026-12-16 21:46:54+00:00
+commit = "2add752f1b770068f3693b2245b0aa9e6d199dfc"
 
 [[tasks]]
 id = "T-1989"
-state = "backlog"
+state = "completed"
 title = "Refuse a release that no record-pull-request can carry before anything is bumped"
 description = "It changes src/flowgraph/command/release_record.py, tests/functional/test_release_record_refused.py (new), docs/reference.md and docs/domain-model.md. A commit with the subject of the bump that changes one more file is refused too. Each refusal comes after the plan and before the bump, so a plain fgraph release prints its plan as before. The [WARN] is needed since carry approves and completes whatever the approver is; S-0337 replaces it. Read only: src/flowgraph/parser/refusals.py, src/flowgraph/record/config_key.py, src/flowgraph/record/layers.py, src/flowgraph/command/record_push.py, src/flowgraph/development/bump.py. Out of bounds: what S-0337 builds."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_release_record_refused.py"
 expected_output = "src/flowgraph/command/release_record.py: under delivery.main = \"pull-request\" a release that tags is refused with exit 2, nothing bumped, tagged or pushed, for a commit main holds beyond its remote that changes a file outside the record and is no bump an earlier run made, named after vX.Y.Z is not tagged, nothing is bumped; for no tracker, naming tracker.name; and for delivery.bump set with delivery.push = false, naming delivery.push; under development.approver = developer it prints one [WARN] not implemented yet line, bumps nothing and exits 0"
 created = 2026-12-16 21:33:44+00:00
+started = 2026-12-16 21:46:56+00:00
+completed = 2026-12-16 21:49:48+00:00
+commit = "872857fdba05d196c2e8f164b53d453b00be3701"
 
 [[tasks]]
 id = "T-1990"
-state = "backlog"
+state = "completed"
 title = "Leave a release untagged while its record-pull-request is open and tag it on the next run"
 description = "It changes src/flowgraph/command/release_record.py, tests/functional/test_release_record_open.py (new), docs/reference.md and docs/domain-model.md. The try is over the one call of carry and catches GitError, TrackerError, OutsideRecordError, ConfigError and TokenMissingError, as the carry at the end of a landing does. The rerun is tested in both cases: the pull request merged during it, and merged on the host before it. Read only: src/flowgraph/development/bump.py, src/flowgraph/command/record_pull_request.py, src/flowgraph/command/land_record.py, tests/functional/test_release_record_pull.py, tests/functional/test_record_push_open.py. Out of bounds: the bound of the wait; fgraph record push, which refuses the bump commit by name."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_release_record_open.py"
 expected_output = "src/flowgraph/command/release_record.py: past the wait bound it prints the record-pull-request URL is open: N commits wait for its merge -- vX.Y.Z is not tagged, run fgraph release --version vX.Y.Z again once it is merged, exit 0, no tag made; that command run again makes no second bump commit, takes up the same pull request and tags; a carry or a push of the tag refused after the bump keeps the printed lines and exits 2 naming that command"
 created = 2026-12-16 21:33:49+00:00
+started = 2026-12-16 21:49:49+00:00
+completed = 2026-12-16 21:53:25+00:00
+commit = "9182a63ac840126aaea81c03898056187e590f81"
 
 [[tasks]]
 id = "T-1991"
-state = "backlog"
+state = "completed"
 title = "Keep the note of the install of a release on main for the next record-pull-request"
 description = "It changes src/flowgraph/development/release_install.py, tests/functional/test_release_record_install.py (new), docs/reference.md (the sentence on the push of main after the install of a release, and its example) and docs/domain-model.md. Why it waits: carrying it would cost a second record-pull-request for each release. As the last Task of S-0336 it may also mend what the gate finds in src/flowgraph/development/release.py, src/flowgraph/development/release_tag.py, src/flowgraph/command/land_checks.py, tests/development/release/test_release_landing.py, tests/development/release/test_tags_landing.py, src/flowgraph/development/tag_git.py, src/flowgraph/development/steps.py, src/flowgraph/development/work_tree.py, tests/functional/fake_git.py, tests/development/git/test_differs_from.py, src/flowgraph/development/bump.py, tests/development/bump/test_bumped_before.py, tests/development/bump/test_bump_said.py, tests/development/bump/test_bump_release.py, src/flowgraph/command/release_record.py, src/flowgraph/command/record_pull_request.py, src/flowgraph/parser/command.py, tests/functional/test_release_record_pull.py, tests/functional/test_release_record_refused.py and tests/functional/test_release_record_open.py. Read only: src/flowgraph/development/install.py, src/flowgraph/store/release_store.py, src/flowgraph/development/commit.py, src/flowgraph/record/layers.py. Out of bounds: a second record-pull-request for the note."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_release_record_install.py"
 expected_output = "src/flowgraph/development/release_install.py: under delivery.main = \"pull-request\" a release whose install passes commits its note as before, does not push main and ends with the note of the install of vX.Y.Z waits on main for fgraph record push, exit 0; with the key left out it pushes main as before"
 created = 2026-12-16 21:33:56+00:00
+started = 2026-12-16 21:53:26+00:00
+completed = 2026-12-16 22:00:16+00:00
+commit = "cd6c97fd56cf8ce856f5157bc0ead7b2b2c17219"
 
 [[knowledge]]
 kind = "finding"

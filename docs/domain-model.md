@@ -4318,7 +4318,7 @@ development too.
   value of the delivery layer (`TagAt`, `src/flowgraph/record/layers.py`);
   the landing decides from it, from whether the work item stands alone and
   from whether its completion completes a Feature (`tags_landing`,
-  `src/flowgraph/development/release.py`), a pure function of the three.
+  `src/flowgraph/development/release_tag.py`), a pure function of the three.
 - `fgraph complete` of a started Task that holds a check runs it, answering S-0089:
   through the shell, in the worktree of the work item of the Task (the directory
   `fgraph` runs in when the item has none), before anything is written. Its
@@ -4867,7 +4867,7 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   `tag = "close"` so does the landing of a work item that stands alone
   (S-0123). The tag is on the commit of the landing, made after the first
   push of `main` and before the write that completes the work item
-  (`release_landing`, `src/flowgraph/development/release.py`), so the record
+  (`release_landing`, `src/flowgraph/development/release_tag.py`), so the record
   at the tag lists the work item InProgress, the cost of completing after the
   tag. The version counts the kind of the work item landed, which the record
   does not list completed yet, with the kinds completed since the last `v*`
@@ -5065,7 +5065,29 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   the lines of the landing are kept, the error output says `<id> is landed at <sha>,
   its record is not carried -- run fgraph record push` and the status is 2
   (`NOT_CARRIED`), as a failed install ends. A `LeftOpen` past the bound is said by
-  `carried_lines`, exit 0, the work item completed.
+  `carried_lines`, exit 0, the work item completed. A release that tags under it is
+  made by `released_by_pull_request` of `src/flowgraph/command/release_record.py`,
+  which `tags_by` hands to `release_trunk` as its `tag_release` (development imports
+  no module of command): the bump, then one `carry` with the whole sha of the bump
+  commit (`Committed.commit`) allowed, then the tag on the head of main, the merge
+  commit of the record-pull-request, and its push; main is pushed at no step.
+  Before the bump, after the plan, `_check_asked` refuses a record with no tracker
+  and a bump with `delivery.push = false`, and `_allowed` takes the commits ahead
+  that `bumped_before` (`src/flowgraph/development/bump.py`) finds to be the bump of
+  that version by an earlier run, through `differs_from` of `ReleaseSteps` in a
+  worktree of their parent, and refuses by `judged` every other commit outside the
+  record, each a `ReleaseError` (exit 2). Under `development.approver = developer`
+  it answers the one `[WARN] not implemented yet` line `NOT_YET`, since `carry`
+  approves and completes its pull request whatever the approver is (S-0337 builds
+  it). A `LeftOpen` leaves the version bumped and untagged and names `fgraph release
+  --version vX.Y.Z`, exit 0; run again, the bump of the earlier run is allowed, the
+  bump changes no file, and `carry` takes up the same pull request. A carry refused
+  after the bump -- `GitError`, `TrackerError`, `OutsideRecordError`, `ConfigError`
+  or `TokenMissingError`, caught around its one call -- and a push of the tag refused
+  keep the lines said before, with the status 2 (`NOT_CARRIED`). The note of a
+  passing install of the release is committed on main by `installed_at_release`
+  (`src/flowgraph/development/release_install.py`) and not pushed: it ends with
+  `WAITS`, the note waiting on main for the next record-pull-request.
 - `fgraph show` of a completed work item ends its text with `Done` and its JSON
   holds `done` (`null` before the completion): the six steps
   merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off` with its

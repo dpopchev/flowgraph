@@ -1,0 +1,14 @@
+id = "B-0218"
+state = "backlog"
+title = "Cut the merges of the catch-up that fgraph record push counts as commits of the record from one for each to none"
+about = [
+    "record-pull-request",
+]
+created = 2026-12-16 20:30:22+00:00
+filed_during = "S-0334"
+
+[criterion]
+observed = "the first run leaves its record-pull-request open and says 2 commits of the record wait for its merge; the run after it says carried 3 commits of the record to main, though main held the same two commits of the record and one merge made by the catch-up"
+expected = "the run after it says carried 2 commits of the record to main, exit 0: a merge of the catch-up is carried and not counted"
+steps = "A run needs a tracker, so no command alone shows it from an empty repository; with the fakes of tests/functional/fake_git.py and tests/tracker/pushed.py: a record with delivery.main = \"pull-request\", a tracker set and development.approver = agent; two commits of the record on main that its remote lacks; one commit added to main of the remote; a tracker that never merges; fgraph record push; then a tracker that merges; fgraph record push"
+seen_on = "068008c5d"

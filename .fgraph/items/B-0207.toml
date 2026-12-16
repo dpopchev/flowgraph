@@ -53,3 +53,13 @@ noted = 2026-12-16 06:10:32+00:00
 about = [
     "risk",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph complete of a Story or a Bug has the two defects B-0207 mends for a Risk: of one completed or removed, with no --commit, it asks for the commit and does not say the state; of a started one it lists the Tasks from the copy of main, so a Task completed in the worktree is named as one to complete first. Both exit 2 and write nothing. The draft of sonnet-b0207 of 2026-12-16 ran a removed Bug and a started Story and Bug on main at 03b73b6c7 and left them out, as B-0207 is about a Risk. Noted by the coordinator on 2026-12-16."
+noted = 2026-12-16 06:10:37+00:00
+mark = "open"
+about = [
+    "completed",
+    "task",
+]

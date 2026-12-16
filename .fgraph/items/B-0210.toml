@@ -31,9 +31,10 @@ commit = "fdd7c1d1b8a2f87e923bbbd550f33cb55de58cd3"
 
 [[tasks]]
 id = "T-1948"
-state = "backlog"
+state = "started"
 title = "Say in README.md when the tracker plan reads Azure DevOps"
 description = "The clause on tracker.team in the section With Azure DevOps of README.md says that the area and iteration may come from `tracker.team` instead, and that the plan then reads them from Azure DevOps with the token; the words the plan then reads stand on one line. The paragraph is rewrapped so no line breaks early, and the key is written as code. Nothing else changes, and the test of the README stays green. Read only: docs/reference.md, tests/functional/test_readme.py. Out of bounds: every other file."
 check = "grep -q 'the plan then reads' README.md"
 expected_output = "changed: README.md"
 created = 2026-12-16 07:29:18+00:00
+started = 2026-12-16 07:29:31+00:00

@@ -31,7 +31,7 @@ A type exists because the work ends differently, never because of its size.
 | `Bug` | a behavior that fails | the fixed behavior is on `main` |
 | `Spike` | a question to answer | the decision and the yes or no are written, the decision kept as a standing knowledge line |
 | `Upkeep` | work that keeps the behavior and changes the inside | the behavior is proven unchanged on `main` |
-| `Risk` | an event that may happen | with no Task, its decision and its answer, resolved, mitigated, accepted or occurred, are written (S-0319), occurred once a Bug or a Story is filed during it (S-0321); the decision of an accepted Risk alone is a standing knowledge line; with Tasks it is started by its id and lands with the answer mitigated alone, one of its Tasks at least completed (S-0320) |
+| `Risk` | an event that may happen | with no Task, its decision and its answer, resolved, mitigated, accepted or occurred, are written (S-0319), occurred once a Bug or a Story is filed during it (S-0321); the decision of an accepted Risk alone is a standing knowledge line; with Tasks it is started by its id and lands with the answer mitigated alone, one of its Tasks at least completed (S-0320), or is closed with resolved, accepted or occurred, its unfinished Tasks removed (S-0327) |
 
 A `Feature` groups work items toward one bigger outcome. It is not worked on
 directly, so it holds no Task.
@@ -86,7 +86,7 @@ work ends in.
 | `Bug` | exactly one | Observed (what happens), Expected (what we wish to see), Steps (the commands that reproduce it from an empty repository) and Seen on (what it was seen on: a version or a commit sha); a Bug filed before holds the first two alone |
 | `Upkeep` | exactly one | Given / When, where the When already runs, and a Then, one state or as invariants or as cases, says it still holds |
 | `Spike` | exactly one | a hypothesis, as a yes/no question, or a `Comparison`, two options or more compared on one measure or more, answered by one of its options (`Chosen`); `fgraph amend` moves a Spike in Backlog from one to the other |
-| `Risk` | exactly one | a `Hazard`: Trigger (what is observed when it happens), Impact (what it costs then) and, where one is given, Response (what is planned while it is open); once completed an `AnsweredHazard`, the same and its decision and its answer, one of `resolved`, `mitigated`, `accepted` or `occurred`. A completed Risk that held no Task was never started: its `started` is `NEVER_STARTED`, no made-up time, and its file holds no `started` key |
+| `Risk` | exactly one | a `Hazard`: Trigger (what is observed when it happens), Impact (what it costs then) and, where one is given, Response (what is planned while it is open); once completed an `AnsweredHazard`, the same and its decision and its answer, one of `resolved`, `mitigated`, `accepted` or `occurred`. A completed Risk that was never started has `started` `NEVER_STARTED`, no made-up time, and its file holds no `started` key; the Tasks it was closed with from Backlog are removed (S-0327) |
 | `Task` | exactly one | Expected output: an artifact created, or a content change in a named artifact |
 
 One example per kind:

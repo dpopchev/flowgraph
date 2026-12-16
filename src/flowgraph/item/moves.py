@@ -5,7 +5,6 @@ the write says with the message of its commit; each raises the refusal of the mo
 """
 
 from dataclasses import replace
-from datetime import datetime
 from typing import assert_never
 
 from flowgraph import work_item
@@ -17,15 +16,13 @@ from flowgraph.criterion import (
     DecisionError,
     Evidence,
     NoCommit,
-    NoReply,
     make_commit,
-    said,
 )
 from flowgraph.item.commands import MESSAGE, ToBranch, Written
 from flowgraph.item.happened import WorkItemCompleted
 from flowgraph.item.id import parse_item_id
+from flowgraph.item.risk_close import decision_line
 from flowgraph.item.risk_complete import check_answer, decision_mark, risk_evidence
-from flowgraph.knowledge import DECISION, KnowledgeLine, Mark, make_knowledge_line
 from flowgraph.record import DEVELOPMENT_ENABLED, Config, Now
 from flowgraph.risk import RISK
 from flowgraph.store.store import HELD_KINDS, Store
@@ -180,18 +177,6 @@ def _completed(named: str, evidence: Evidence) -> Written:
     return Written(f"completed {named}{at}\n", MESSAGE.format(f"complete {named}"))
 
 
-def _decision_line(decision: Decision, when: datetime, mark: Mark) -> KnowledgeLine:
-    """The decision line of a Spike or a Risk with that mark, its answer in its text, at when.
-
-    Raises EmptyPartError naming the decision when it is blank.
-    """
-    spoken = said("decision", decision.text)
-    text = (
-        spoken if isinstance(decision.answer, NoReply) else f"{spoken} (answer {decision.answer})"
-    )
-    return make_knowledge_line(DECISION, text, when, decision.about, decision.governs, mark)
-
-
 def complete_item(
     item: str,
     sha: str | None,
@@ -224,7 +209,7 @@ def complete_item(
             when = now()
             line = None
             if decision is not None:
-                line = _decision_line(decision, when, decision_mark(held, decision))
+                line = decision_line(decision, when, decision_mark(held, decision))
             done = work_item.completed_work_item(held, when, evidence, decision, line=line)
             store.save_work_item(done)
             written = _completed(text, evidence)

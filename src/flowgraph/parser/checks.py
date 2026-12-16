@@ -24,6 +24,7 @@ from flowgraph.development.on_main import check_complete_on_main, check_start_on
 from flowgraph.development.overlap import check_files_free
 from flowgraph.development.parallel import check_parallel
 from flowgraph.development.remove_started import check_remove_on_main
+from flowgraph.development.risk_branch import check_branch_clean
 from flowgraph.development.spike_task import check_one_task, task_check_given
 from flowgraph.development.task_check import check_task_amended, check_task_checked
 from flowgraph.development.task_lint import check_task_lint
@@ -31,6 +32,7 @@ from flowgraph.development.task_red import check_task_red
 from flowgraph.development.task_run import check_task_run
 from flowgraph.development.task_scope import check_task_in_worktree
 from flowgraph.item.id import is_task_id
+from flowgraph.item.risk_close import risk_closing
 from flowgraph.parser.amend import means_beside
 from flowgraph.record import CONFIG, Config
 from flowgraph.store.store import Store
@@ -83,6 +85,10 @@ def check_command(
     """
     if args.command == "complete":
         check_complete_on_main(args.id, record, open_git)
+        if risk_closing(args.id, args.answer, store):
+            if config.development.enabled:
+                check_branch_clean(args.id, record, open_git)
+            return
         check_commit_held(args.id, args.commit, record, open_git, config)
         check_files_named(args.id, args.commit, store, record, open_git, config)
         check_sha_names_task(args.id, args.commit, store, record, open_git, config)

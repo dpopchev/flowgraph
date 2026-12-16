@@ -34,12 +34,14 @@ from flowgraph.development.commit import OpenGit, Said, commit_written
 from flowgraph.development.commit_task import commit_task
 from flowgraph.development.release import release_trunk
 from flowgraph.development.remove_started import branch_removed
+from flowgraph.development.risk_branch import branch_dropped
 from flowgraph.development.spike_task import spike_task_asked, task_check_given
 from flowgraph.development.sync import sync_branch
 from flowgraph.item.commands import Written, reorder_item, write_task
 from flowgraph.item.hand import hand_item
 from flowgraph.item.moves import complete_item, start_item
 from flowgraph.item.progress import note_progress
+from flowgraph.item.risk_close import close_risk, risk_closing
 from flowgraph.knowledge import DECISION, DEVIATION, FINDING, make_mark
 from flowgraph.parser.added import item_added
 from flowgraph.parser.amend import means_beside
@@ -107,6 +109,9 @@ def _written(
             return amend_named(args.id, parts, args.criterion, store, deviation_given(args, now))
         case "complete" if is_feature_id(args.id):
             return complete_feature_item(args.id, args.commit, store, now)
+        case "complete" if risk_closing(args.id, args.answer, store):
+            decision = decision_given(args, store, cwd, open_git)
+            return close_risk(args.id, args.commit, store, now, decision)
         case "complete":
             decision = decision_given(args, store, cwd, open_git)
             return complete_item(args.id, args.commit, store, now, config, decision)
@@ -192,6 +197,7 @@ def command_said(
     args = start_named(args, partial(top_to_start, store, start_limit(config.development)))
     check_command(args, store, record, open_git, config, cwd, run_check, run_red, run_gate)
     before = before_move(args.command, store, config.tracker, record)
+    closing = args.command == "complete" and risk_closing(args.id, args.answer, store)
     written = _written(args, store, now, config, cwd, open_git)
     if written is not None:
         written = reacted(written, store, now, config)
@@ -202,6 +208,8 @@ def command_said(
             open_git,
             config,
         )
+        if closing and config.development.enabled:
+            said = branch_dropped(args.id, said, record, open_git)
         return followed(before, store, config.tracker, open_tracker, said)
     match args.command:
         case "config" if args.action == "set":

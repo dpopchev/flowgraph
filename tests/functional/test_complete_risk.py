@@ -257,7 +257,9 @@ def test_a_complete_with_no_answer_no_decision_or_another_word_is_refused_and_th
     )
 
 
-def test_a_risk_that_holds_a_task_is_refused_at_complete(tmp_path: Path) -> None:
+def test_a_risk_that_holds_a_task_is_refused_the_answer_mitigated_at_complete(
+    tmp_path: Path,
+) -> None:
     runs(tmp_path, TERM, RISK)
     path = tmp_path / ".fgraph" / "items" / "R-0001.toml"
     held = path.read_text(encoding="utf-8")
@@ -266,7 +268,7 @@ def test_a_risk_that_holds_a_task_is_refused_at_complete(tmp_path: Path) -> None
         'expected_output = "o"\ncreated = 2026-01-01T00:00:00Z\n',
         encoding="utf-8",
     )
-    assert refused(close("accepted"), tmp_path) == (
+    assert refused(close("mitigated"), tmp_path) == (
         2,
         "",
         "fgraph: error: R-0001 holds Tasks: only a Risk with no Task is completed from Backlog",

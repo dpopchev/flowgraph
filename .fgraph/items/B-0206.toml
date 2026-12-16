@@ -21,12 +21,13 @@ seen_on = "5c734f50c"
 
 [[tasks]]
 id = "T-1937"
-state = "backlog"
+state = "started"
 title = "Read the state of a work item before its branch in fgraph land"
 description = "Changes src/flowgraph/command/land_checks.py (check_not_closed reads the work item on main with still_open, which raises CompletedAlreadyError or RemovedAlreadyError), src/flowgraph/command/land.py (calls it right after the check that the work tree is on main, before check_main_tracked and branch_to_land; its docstring names the two refusals), tests/functional/test_land_closed_item.py (new: a Story landed already, a Story removed with its branch gone, a Story removed with its branch kept and a block on it that conflicts with main, and a pull request landed by a second fgraph land whose third says completed already; each exits 2, prints nothing, leaves main where it was), tests/functional/test_complete_risk_state.py (test_a_landing_of_a_removed_risk_given_accepted_is_refused_with_main_where_it_was expects R-0001 is removed already in place of R-0001 has no branch wi/R-0001-* to land) and docs/reference.md (the refusals of a land in the paragraph on fgraph land of a Story name a work item completed or removed already; no doc quotes the old line). The lines of the refusals are those of every other command (completed_already and RemovedAlreadyError); an item in Backlog or blocked is read as before and still says its branch is missing or its state. Failing tests before the edit: tests/functional/test_land_closed_item.py (all four) and tests/functional/test_complete_risk_state.py::test_a_landing_of_a_removed_risk_given_accepted_is_refused_with_main_where_it_was. Read only: src/flowgraph/work_item/moves.py, src/flowgraph/work_item/errors.py, tests/tracker/landing.py, tests/functional/land_setup.py. Out of bounds: src/flowgraph/parser/land_command.py (B-0208), src/flowgraph/parser/checks.py and src/flowgraph/item/ (B-0207)."
 check = "uv run pytest -q tests/functional/test_land_closed_item.py tests/functional/test_complete_risk_state.py && grep -qF \"before its branch is looked for, so a branch gone\" docs/reference.md"
 expected_output = "src/flowgraph/command/land_checks.py holds check_not_closed, which src/flowgraph/command/land.py calls before it looks for the branch, so fgraph land of a work item completed or removed already exits 2, writes nothing and prints `S-0001 is completed already` or `S-0001 is removed already` whether its branch is gone or kept, as tests/functional/test_land_closed_item.py pins"
 created = 2026-12-16 06:04:30+00:00
+started = 2026-12-16 06:05:06+00:00
 
 [[knowledge]]
 kind = "finding"

@@ -23,3 +23,13 @@ description = "It changes src/flowgraph/development/uncommitted_git.py (--no-ren
 check = "uv run pytest -q tests/development/commit/test_branch_files.py"
 expected_output = "src/flowgraph/development/uncommitted_git.py: branch_files lists the old and the new path of a file the branch renamed, so the landing of B-0213 prints governed: S-0001#1 governs src/old.sh, keep it or replace it: and the line of the decision"
 created = 2026-12-16 23:24:38+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The governed line of a renamed file keeps its present words and names the old path alone, as it does for a deleted one; whether it should name the new path too is open, for the developer. Counted by sonnet-b0213 on 2026-12-17 on main at 4a7e10c13: 0 of the last 50 landings renamed or deleted a governed file, and 21 of the 50 print a governed line, so B-0213 adds none to the noise R-0001 is about."
+noted = 2026-12-16 23:24:39+00:00
+mark = "open"
+about = [
+    "landing",
+    "knowledge-line",
+]

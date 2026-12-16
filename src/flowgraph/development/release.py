@@ -9,7 +9,9 @@ release only prints its plan and tags nothing; --yes tags the version computed, 
 refused, and so is a version below the last tag; so is a release with nothing completed since
 the last tag, unless --patch or --version tags the commits on main since it (_commits_alone),
 and one while a Story, a Bug or an Upkeep completed since it holds no answer of
-`fgraph verify`, each one named.
+`fgraph verify`, each one named; a Story whose When opens with the command that tags is let
+through (release_since.release_stories): the release says after the tag that it is verified on
+its run and the command that keeps the answer, and writes none.
 
 A work item is completed since the last tag unless that tag holds it: by the commit it names,
 which the tag holds when it is on that commit or after it, so a work item landed just before the
@@ -47,7 +49,15 @@ from flowgraph.development.gate import RunGate
 from flowgraph.development.git import GitError
 from flowgraph.development.on_main import check_on_main
 from flowgraph.development.release_install import installed_at_release
-from flowgraph.development.release_since import completed_since, kinds_since, plan, unverified_ids
+from flowgraph.development.release_since import (
+    completed_since,
+    kinds_since,
+    not_verified,
+    plan,
+    release_stories,
+    unverified_ids,
+    verified_by_release,
+)
 from flowgraph.development.version import (
     Bump,
     Version,
@@ -97,12 +107,6 @@ def _commits_alone(
     if last is None or (named is None and bump_asked is not Bump.PATCH):
         return False
     return steps.commits_since(version_text(last)) > 0
-
-
-def _not_verified(ids: list[str], last: Version | None) -> str:
-    """What a release says while work items completed since the last tag hold no answer."""
-    since = "" if last is None else f" since {version_text(last)}"
-    return f"{', '.join(ids)} not verified{since}: no release -- run fgraph verify on each first"
 
 
 def _pushed_tag(steps: ReleaseSteps, tag: str, sha: str, config: Config) -> str:
@@ -189,8 +193,9 @@ def release_trunk(
         if not _commits_alone(last, named, bump_asked, steps):
             raise ReleaseError(_nothing_since(last))
         bump = Bump.PATCH
-    if unverified := unverified_ids(since):
-        raise UnverifiedError(_not_verified(unverified, last))
+    by_release = release_stories(since, store)
+    if unverified := unverified_ids(since, by_release):
+        raise UnverifiedError(not_verified(unverified, last))
     if named is None and bump_asked is None and not yes:
         return plan(version_text(next_version(last, bump)), bump, since)
     if named is None:
@@ -200,6 +205,7 @@ def release_trunk(
     bumped = _bumped(work_tree, tag, config, run_step)
     sha = steps.make_tag(tag, f"release {tag}", MAIN)
     lines = f"{bumped}tagged {tag} at {sha}\n{_pushed_tag(steps, tag, sha, config)}"
+    lines += verified_by_release(by_release, tag)
     installed = installed_at_release(tag, work_tree, run_step, store, record, config)
     return replace(installed, out=lines + installed.out)
 

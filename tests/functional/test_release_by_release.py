@@ -32,7 +32,6 @@ LINE = (
     "S-0001 is verified on the run of v0.1.0: keep the answer with "
     "fgraph verify S-0001 --yes TEXT or --no TEXT\n"
 )
-LET_THROUGH = pytest.mark.xfail(strict=True, reason="S-0333")
 
 
 def story(when: str) -> list[str]:
@@ -74,46 +73,38 @@ def let_through(untagged: FakeGit) -> Outcome:
 
 
 class TestAReleaseOfAStoryWhoseWhenIsTheRelease:
-    @LET_THROUGH
     def test_the_tag_is_made_with_exit_zero(self, let_through: Outcome, untagged: FakeGit) -> None:
         assert (let_through.status, tags(untagged)) == (0, ["v0.1.0"])
 
-    @LET_THROUGH
     def test_the_line_of_the_story_is_printed(self, let_through: Outcome) -> None:
         assert LINE in let_through.out
 
-    @LET_THROUGH
     def test_no_answer_is_written(self, let_through: Outcome, untagged: FakeGit) -> None:
         kept = fgraph(["verify", "S-0001", "--yes", "it holds"], untagged.checkout, untagged)
-        assert (let_through.status, kept.status, kept.out) == (0, 0, "verified S-0001 yes\n")
+        assert (let_through.status, kept.status, kept.out) == (0, 0, "verified S-0001\n")
 
 
-@LET_THROUGH
 def test_the_when_with_runs_on_main_after_it_is_let_through(untagged: FakeGit) -> None:
     outcome = released(untagged, with_then("fgraph release --version v0.1.0 runs on main"), "--yes")
     assert (outcome.status, tags(untagged), LINE in outcome.out) == (0, ["v0.1.0"], True)
 
 
-@LET_THROUGH
 def test_the_when_fgraph_release_yes_runs_is_let_through(untagged: FakeGit) -> None:
     outcome = released(untagged, with_then("fgraph release --yes runs"), "--yes")
     assert (outcome.status, tags(untagged), LINE in outcome.out) == (0, ["v0.1.0"], True)
 
 
-@LET_THROUGH
 def test_a_story_in_the_form_of_invariants_is_let_through(untagged: FakeGit) -> None:
     outcome = released(untagged, in_invariants(RELEASE_WHEN), "--yes")
     assert (outcome.status, tags(untagged), LINE in outcome.out) == (0, ["v0.1.0"], True)
 
 
-@LET_THROUGH
 def test_the_plan_is_printed_for_such_a_story_with_no_line(untagged: FakeGit) -> None:
     outcome = released(untagged, with_then(RELEASE_WHEN))
     assert (outcome.status, tags(untagged), "is verified" in outcome.out) == (0, [], False)
 
 
 class TestAReleaseHeldAsBefore:
-    @LET_THROUGH
     def test_another_story_is_named_without_the_story_of_the_release(
         self, untagged: FakeGit
     ) -> None:
@@ -126,7 +117,6 @@ class TestAReleaseHeldAsBefore:
             NOT_VERIFIED.format("S-0002", ""),
         )
 
-    @LET_THROUGH
     def test_a_bug_is_named_without_the_story_of_the_release(self, untagged: FakeGit) -> None:
         land(untagged, with_then(RELEASE_WHEN))
         land(untagged, ADD_BUG)

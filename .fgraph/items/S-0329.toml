@@ -1,5 +1,5 @@
 id = "S-0329"
-state = "started"
+state = "completed"
 title = "Raise the work items for which a developer reads the types they changed, under their term or under none, from none to every one with commits"
 description = "Read from git and the code at the commits of the work item, nothing stored. The types no term covers were added on the word of the developer of 2026-12-16 (reshape): of the last 50 work items that changed src/, about 14 changed types of no term, which a read by term alone never shows (Q-0025). The list is of one work item, not of the repository, which S-0297 was removed for."
 parent = "F-0056"
@@ -11,7 +11,9 @@ about = [
 complexity = "medium"
 created = 2026-12-16 08:22:11+00:00
 started = 2026-12-16 08:55:50+00:00
+completed = 2026-12-16 09:25:07+00:00
 agent = "sonnet-s0329"
+commit = "3e95cacf9"
 
 [criterion]
 given = "a record with the term order, its module src/shop/order.py, and a completed Story S-0001 whose commits added a field to the type Order and a type Parcel in src/shop/shipping.py, which no term covers"

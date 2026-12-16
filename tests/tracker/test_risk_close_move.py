@@ -9,10 +9,8 @@ from tests.tracker.test_risk_moves import PUSH, RISK, TASK, held, mapped, run
 
 pytestmark = pytest.mark.command
 
-RECORD = pytest.mark.xfail(strict=True, reason="S-0327: the close is not written in the record yet")
 
 
-@RECORD
 def test_the_close_of_a_started_risk_with_an_unfinished_task_is_done_in_the_tracker(
     tmp_path: Path,
 ) -> None:

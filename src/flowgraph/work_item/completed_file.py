@@ -1,6 +1,7 @@
 """The held file of a completed work item, and the answer of its closing a file may hold.
 
-A Risk completed from Backlog holds no started time and no Task; any other item holds both.
+A Risk completed from Backlog holds no started time, and the Tasks it was closed with, removed;
+any other item holds a started time and a Task.
 """
 
 from typing import Literal, Self
@@ -9,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, PositiveInt, model_validator
 
 from flowgraph.held import AnyCriterionFile, DoneTask, HeldTime, KnowledgeFile
 from flowgraph.held.criterion_file import AnsweredHazardFile
+from flowgraph.held.task_file import RemovedTaskFile
 from flowgraph.work_item.complexity import Complexity
 from flowgraph.work_item.depends import RelationsFile
 from flowgraph.work_item.progress_file import ProgressTables
@@ -29,7 +31,7 @@ class CompletedItemFile(RelationsFile, ProgressTables, BaseModel):
     """What the file of a completed work item holds: its commit, its Tasks completed or removed.
 
     The answer of its closing is held once it has one; a file written before holds none. A Risk
-    completed from Backlog holds no started time and no Task, and no other item holds neither.
+    completed from Backlog holds no started time, and no other item holds none.
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -55,11 +57,12 @@ class CompletedItemFile(RelationsFile, ProgressTables, BaseModel):
 
     @model_validator(mode="after")
     def _started_with_its_tasks(self) -> Self:
-        """Hold a started time and a Task together, or neither, and neither for a Risk alone."""
+        """Hold a started time with a Task, and none for a Risk alone, whose Tasks are removed."""
         if self.started is not None and not self.tasks:
             raise ValueError("a completed item that was started holds at least one Task")
-        if self.started is None and (
-            self.tasks or not isinstance(self.criterion, AnsweredHazardFile)
-        ):
-            raise ValueError("only a Risk completed from Backlog holds no started time and no Task")
+        kept = all(isinstance(task, RemovedTaskFile) for task in self.tasks)
+        if self.started is None and not (isinstance(self.criterion, AnsweredHazardFile) and kept):
+            raise ValueError(
+                "only a Risk completed from Backlog holds no started time, and its Tasks removed"
+            )
         return self

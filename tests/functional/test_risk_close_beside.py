@@ -13,13 +13,11 @@ from tests.functional.risk_setup import fgraph, plan, task
 
 pytestmark = pytest.mark.functional
 
-RECORD = pytest.mark.xfail(strict=True, reason="S-0327: the close is not written in the record yet")
 CLOSE = ["complete", "R-0001", "--decision", "gone", "--answer", "resolved"]
 STORY = ["add", "story", "Second", "--given", "g", "--when", "w", "--then", "t"]
 SECOND = [*STORY, "--complexity", "low", "--parent", "F-0001"]
 
 
-@RECORD
 def test_the_close_of_a_started_risk_under_a_started_feature_starts_no_other_item(
     tmp_path: Path,
 ) -> None:
@@ -42,7 +40,6 @@ def test_the_close_of_a_started_risk_under_a_started_feature_starts_no_other_ite
     )
 
 
-@RECORD
 def test_a_started_risk_is_closed_with_the_development_off_its_tasks_read_on_main(
     tmp_path: Path,
 ) -> None:

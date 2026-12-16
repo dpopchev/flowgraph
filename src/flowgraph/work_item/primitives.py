@@ -207,8 +207,10 @@ def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> Wor
             return replace(gone, tasks=tuple(task_held(task) for task in held.tasks))
         case CompletedItemFile(started=None):
             commit = evidence_written(held.commit)
-            done = completed_work_item(item, held.completed, commit, decision, settled_as_held)
-            return _verified(done, held)
+            bare = replace(item, tasks=())  # a Risk closed from Backlog holds its Tasks removed
+            done = completed_work_item(bare, held.completed, commit, decision, settled_as_held)
+            kept = replace(done, tasks=tuple(task_held(task) for task in held.tasks))
+            return _verified(kept, held)
         case StartedItemFile() | BlockedItemFile() | CompletedItemFile():
             held_tasks = tuple(task_held(task) for task in held.tasks)
             tasks = make_started_tasks(held_tasks, work_item_id_text(item_id))

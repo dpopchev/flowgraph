@@ -40,6 +40,7 @@ from flowgraph.item.commands import Written, reorder_item, write_task
 from flowgraph.item.hand import hand_item
 from flowgraph.item.moves import complete_item, start_item
 from flowgraph.item.progress import note_progress
+from flowgraph.item.risk_close import close_risk, risk_closing
 from flowgraph.knowledge import DECISION, DEVIATION, FINDING, make_mark
 from flowgraph.parser.added import item_added
 from flowgraph.parser.amend import means_beside
@@ -107,6 +108,9 @@ def _written(
             return amend_named(args.id, parts, args.criterion, store, deviation_given(args, now))
         case "complete" if is_feature_id(args.id):
             return complete_feature_item(args.id, args.commit, store, now)
+        case "complete" if risk_closing(args.id, args.answer, store):
+            decision = decision_given(args, store, cwd, open_git)
+            return close_risk(args.id, args.commit, store, now, decision)
         case "complete":
             decision = decision_given(args, store, cwd, open_git)
             return complete_item(args.id, args.commit, store, now, config, decision)

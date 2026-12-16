@@ -155,3 +155,13 @@ governs = [
 supersedes = [
     "B-0109#4",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "bump-commit -- the commit delivery.bump makes before a release tags, the one commit outside the record a record-pull-request may hold (proposed by lane opus-s0336). Its meaning is asked in Q-0026 with the two words of S-0334. Beside it, from that lane: where the pull request is merged on the host before the release is run again, the tag names the head of the local main and not the merge commit, and the remote main holds it all the same."
+noted = 2026-12-16 22:05:05+00:00
+mark = "open"
+about = [
+    "release",
+    "record-pull-request",
+]

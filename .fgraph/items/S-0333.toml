@@ -49,3 +49,12 @@ about = [
 kind = "finding"
 text = "The loop is real, run by drafter sonnet-s0333 on 2026-12-16 on fgraph 0.62.0 on real git: with a landed Story whose When is fgraph release --version v0.1.0, every form of fgraph release, the plan included, printed S-0001 not verified: no release -- run fgraph verify on each first, exit 2, and made no tag. The sample edit in a clone: 10744 tests passed with its test changes; without them 4 failed and 2 errors, all in tests/development/release/test_release.py. A limit kept: a push that fails after the tag ends the command before the new line is printed."
 noted = 2026-12-16 17:14:53+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Once its release is tagged, a Story let through with no answer of fgraph verify is asked for by nothing: the next release looks only at what is completed since the last tag, fgraph status shows no mark, and fgraph show alone says verified no. Open, for the developer: whether fgraph status marks a completed item that holds no answer, or the next release still names it. From the draft of sonnet-s0333 on 2026-12-16."
+noted = 2026-12-16 17:14:54+00:00
+mark = "open"
+about = [
+    "release",
+]

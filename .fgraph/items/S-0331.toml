@@ -26,13 +26,14 @@ invariants = [
 
 [[tasks]]
 id = "T-1956"
-state = "backlog"
+state = "started"
 title = "Write the functional test of the new gaps since a ref, as a strict xfail"
 description = "End to end on the fake of git. Given: main holds the term ledger with no module and the term widget with its package; a branch adds the package other, named after no term, and commits. One test per fact: exit 1 with other the only finding; ledger not named; a branch with no new gap prints no new gap since main and exits 0, and so does a run on main itself; a ref git does not know is refused with exit 2, the error naming the ref as one git does not know and nothing on the output; a record in no git work tree refused too; the JSON holds the two kinds alone; a part-of term covered at the ref by a type in the module of its whole is no new gap when nothing changed (S-0304); a term whose module the branch removed is a new gap; fgraph shortfall with no since prints and exits as before. Each case red today is a strict xfail with the reason S-0331; a case that passes already, as the last one, carries no mark. Assert more than exit 2 for a refusal, since an unknown option exits 2 today. Read only: tests/functional/fake_git.py, tests/functional/land_setup.py, tests/functional/test_about_item_types.py, tests/functional/test_shortfall_modules.py, src/flowgraph/shortfall/document.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_shortfall_since.py"
 guard = true
 expected_output = "created: tests/functional/test_shortfall_since.py"
 created = 2026-12-16 11:52:00+00:00
+started = 2026-12-16 11:52:33+00:00
 
 [[tasks]]
 id = "T-1957"

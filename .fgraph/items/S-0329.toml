@@ -51,12 +51,13 @@ commit = "17d326b835d40b65de868b3d84b5fb25b298a046"
 
 [[tasks]]
 id = "T-1953"
-state = "backlog"
+state = "started"
 title = "Read the Python sources that several commits changed in one read of git"
 description = "sources_of takes the commits of a work item and answers, per Python path below the source folder, the text before the first of them that touched it and the text after the last, in the order of the history, none where the file is absent on that side; a commit git does not know is left out. It runs three git commands whatever the number of commits: the batch check of the commits, the raw log of their changes against the first parent, and one batch read of the blobs, decoded with errors replaced. It is a field of WorkTree with a default that reads nothing, and the fake of git answers it and records each read. The test runs on real git in a temporary directory: a file added, changed and deleted, two commits on one file, a merge, a sha git does not know, a file that is not UTF-8, and the same count of git commands for one and for five commits. Read only: src/flowgraph/development/changed_git.py, src/flowgraph/development/git_command.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/development/commit/test_types_git.py"
 expected_output = "created: src/flowgraph/development/types_git.py and tests/development/commit/test_types_git.py; changed: src/flowgraph/development/work_tree.py, src/flowgraph/development/no_steps.py and tests/functional/fake_git.py"
 created = 2026-12-16 08:55:39+00:00
+started = 2026-12-16 08:59:49+00:00
 
 [[tasks]]
 id = "T-1954"

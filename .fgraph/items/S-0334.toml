@@ -87,13 +87,15 @@ commit = "cbb1e3a13faa5d876d0eaee5e039cc39c977dce8"
 
 [[tasks]]
 id = "T-1975"
-state = "started"
+state = "completed"
 title = "Refuse a commit outside the record before anything is pushed"
 description = "It changes src/flowgraph/command/record_pull_request.py (the judge, which takes an allowance, so that S-0336 can let the bump commit through), src/flowgraph/command/record_push.py, src/flowgraph/parser/refusals.py (the new error; 250 lines or fewer), tests/functional/test_record_push_outside.py (new), docs/reference.md and docs/domain-model.md. The refusal comes after the fetch and before the catch-up. A merge made by the catch-up changes no file of its own and is carried. The record folder is the record's own path, so one named by git config fgraph.record holds too. Read only: src/flowgraph/development/record_git.py, src/flowgraph/development/steps.py, src/flowgraph/record/location.py. Out of bounds: the bump commit of a release (S-0336)."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_record_push_outside.py"
 expected_output = "src/flowgraph/command/record_pull_request.py judges each commit ahead: one that changes a file outside the record folder is refused, exit 2, with the line fgraph record push carries the commits of the record alone: SHORT SUBJECT changes PATH -- nothing is pushed and no record-pull-request is opened, once per such commit, main not moved and no tracker opened"
 created = 2026-12-16 19:43:28+00:00
 started = 2026-12-16 20:09:15+00:00
+completed = 2026-12-16 20:13:24+00:00
+commit = "fed0545f4aa1c5101f2a821840905a9b892c318d"
 
 [[tasks]]
 id = "T-1976"

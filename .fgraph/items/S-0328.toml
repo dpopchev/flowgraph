@@ -60,6 +60,15 @@ started = 2026-12-16 06:53:58+00:00
 completed = 2026-12-16 06:54:34+00:00
 commit = "04d4267a7fb91c8663e962373c81bb5e5eb6e848"
 
+[[tasks]]
+id = "T-1943"
+state = "backlog"
+title = "Correct the tracker example and the installation of the README"
+description = "Five corrections, each demanded by a test case of tests/functional/test_readme.py seen failing first where a test can show it. (1) The Azure DevOps example of README.md sets every key fgraph tracker plan and fgraph tracker push refuse to run without, tracker.name azure-devops and tracker.token-file among them, in place of two keys, and links to the tracker part of the reference for the rest. (2) Installation starts with the git clone of the repository url of pyproject.toml, so a reader with no checkout can follow it. (3) Claude Code and Azure DevOps are sections of their own under Usage, not parts of the brief; the count of the six tested features leaves them out. (4) The introduction or the first words of Usage name the five kinds of work item, Story, Upkeep, Bug, Spike and Risk, each in a few words, and the Feature that groups them. (5) No test holds a compound assert: test_each_example_not_run_says_what_it_needs becomes two tests. Read only: docs/reference.md, pyproject.toml. Out of bounds: every file of the source."
+check = "uv run pytest tests/functional/test_readme.py"
+expected_output = "changed: README.md and tests/functional/test_readme.py"
+created = 2026-12-16 06:59:38+00:00
+
 [[knowledge]]
 kind = "deviation"
 text = "A third Task, T-1942, is added to the two of the agreed plan: tests/conftest.py lists the test of the README among the tests that may start fgraph as a process. Why: the guard of U-0091#2 fails every test that starts fgraph and is not in PROCESS_TESTS, and T-1941 did not name that file, so its test could not run. Not taken: hiding the word fgraph from the guard in the argv of the test, and amending the started T-1941. Decided by the coordinator on 2026-12-16 from the hand-back of lane sonnet-s0328."

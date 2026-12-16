@@ -1,0 +1,14 @@
+id = "R-0001"
+state = "backlog"
+title = "The warnings of a landing are ignored because there are too many"
+parent = "F-0056"
+about = [
+    "landing",
+    "model",
+]
+created = 2026-12-16 08:22:32+00:00
+
+[criterion]
+trigger = "most landings print a warning of an unsaid change or a governed file"
+impact = "a real gap between the code and the documented domain passes unread, and the landing is longer to read for nothing"
+response = "the bound of 1 in 3 of the Spike Q-0025 is read before the warning is built, and the share of landings that warn is counted again at the close of the Feature"

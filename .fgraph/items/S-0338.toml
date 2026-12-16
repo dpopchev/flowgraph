@@ -23,3 +23,12 @@ invariants = [
     "the lines of the landing are printed before it",
     "a push refused for another reason prints the words of git as before and names no key",
 ]
+
+[[tasks]]
+id = "T-1982"
+state = "backlog"
+title = "Name the case and the key in the refusal of the push of main at its merge"
+description = "It changes src/flowgraph/development/delivery.py (the marker TF402455 read in the words of the GitError, and the line), tests/development/delivery/test_policy_key.py (new) and docs/reference.md (the refusal of a landing, with its example). The line stands alone after the words of git, never at the end of one of them. Shown on a local bare repository whose hook prints TF402455: the words of the remote reach the GitError whole (drafter haiku-s0338, 2026-12-16). fgraph names the key and never sets it (F-0057#2). Read only: src/flowgraph/development/git_command.py, src/flowgraph/command/land_record.py, src/flowgraph/record/config_key.py. Out of bounds: src/flowgraph/command/land.py, a later Task of S-0338; the release; the push of a tag."
+check = "uv run pytest -q -p no:cacheprovider tests/development/delivery/test_policy_key.py"
+expected_output = "src/flowgraph/development/delivery.py: the push of main right after the merge, refused with TF402455, ends its error with one line of its own: REMOTE takes changes of main by pull request alone: set delivery.main = \"pull-request\", development.merge = \"pull-request\" and tracker.name with fgraph config set, then run fgraph land S-0001 again; a push refused for another reason says what it says today"
+created = 2026-12-16 21:14:02+00:00

@@ -5,6 +5,7 @@ description = "Asked by the coordinator of cal-parser on 2026-12-16 (inbox note 
 about = [
     "release",
 ]
+complexity = "medium"
 created = 2026-12-16 13:15:09+00:00
 
 [criterion]

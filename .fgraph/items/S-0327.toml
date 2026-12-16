@@ -64,12 +64,13 @@ commit = "60ebc067aa413e052d6c2e4f75d932a55d174cf0"
 
 [[tasks]]
 id = "T-1935"
-state = "backlog"
+state = "started"
 title = "Document the close of a Risk that holds Tasks in the reference"
 description = "Changes docs/reference.md (the Risk section: replace the sentence that a Risk that holds Tasks is refused the answer, 'R-0001 holds Tasks: only a Risk with no Task is completed from Backlog' stays for mitigated of one in Backlog; tell the close with resolved, accepted or occurred of a started Risk and of one in Backlog that holds Tasks, the Tasks removed with 'R-0001 is closed as ANSWER', the completed ones kept, main written alone, the printed line 'dropped branch BRANCH at SHA: git branch BRANCH SHA makes it again', the refusals beside a change not committed and a branch with no worktree, a close with the development off, the counterpart Done, the tool complete giving resolved and occurred to it and refusing accepted still, and that it starts no work item), docs/domain-model.md (the Risk rows near lines 34 and 89: the Tasks of a Risk completed from Backlog are removed, its started time none), docs/agents.md (the line of mcp__fgraph__complete near line 53). Each doc names the story that adds the close once, as the docs name the story of a behavior in parentheses, which is what the check reads. The last Task of the work item: its commit runs the gate, and a failure in a file of the earlier Tasks is fixed and committed here: src/flowgraph/item/risk_close.py, src/flowgraph/development/risk_branch.py, src/flowgraph/item/moves.py, src/flowgraph/parser/command.py, src/flowgraph/parser/checks.py, src/flowgraph/work_item/completed_file.py, src/flowgraph/work_item/primitives.py, tests/functional/test_risk_close.py, tests/functional/test_risk_close_beside.py, tests/tracker/test_risk_close_move.py, tests/functional/test_complete_risk.py. Read only: src/flowgraph/mcp/moves.py. Out of bounds: every other file."
 check = "grep -q 'S-0327' docs/reference.md && grep -q 'S-0327' docs/domain-model.md && grep -q 'S-0327' docs/agents.md && uv run pytest -q tests/functional/test_risk_close.py"
 expected_output = "docs/reference.md, docs/domain-model.md and docs/agents.md say the close of a Risk that holds Tasks, each naming the story that adds it; their check reads that id in each."
 created = 2026-12-16 04:51:12+00:00
+started = 2026-12-16 04:56:03+00:00
 
 [[knowledge]]
 kind = "decision"

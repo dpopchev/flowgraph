@@ -20,6 +20,11 @@ depends_on = [
     "S-0334",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by sonnet-s0337 on main at 979a01e3b on 2026-12-17, against the fakes of git and of the tracker, never a real host. (1) one pull request from fgraph/record opened, the line that asks for a merge commit, then the record-pull-request .../pullrequest/1 is open: 2 commits of the record wait for its merge -- run fgraph record push again once it is merged, exit 0. (2) no approval, no completion and no wait asked. (3) the second run named the same pull request and opened none. (4) after a merge commit on the origin: nothing to carry: main holds no commit its remote lacks, and main was 0 commits ahead. Beside the criterion: S-0002 landed while the record-pull-request of S-0001 was open, joined it, both completed and main never pushed; a release left open was tagged by fgraph release --version v0.2.0 after the merge, with one bump commit, on a commit the remote main holds; under the approver agent the output is that of 1377740f7."
+on = 2026-12-16 22:37:37+00:00
+
 [criterion]
 given = "a record with delivery.main = \"pull-request\", a tracker set and development.approver = developer, on a main that holds commits of the record its remote lacks, the remote refusing every direct push of main"
 when = "fgraph record push runs"

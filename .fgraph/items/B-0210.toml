@@ -19,9 +19,24 @@ seen_on = "fa99fd523"
 
 [[tasks]]
 id = "T-1946"
-state = "backlog"
+state = "completed"
 title = "Correct what README.md says the tracker plan and the tracker push need"
 description = "The paragraph of the section With Azure DevOps of README.md says what each command needs: The plan needs the tracker name and the type and state of the items the record holds; the push needs the organization, the project, the area and iteration paths and the file holding the token too; each exits 2 naming the first key it lacks. The words The plan needs stand on one line. The sentence that the example needs an Azure DevOps organization and is not run by a test stays, the example block stays as it is, and the test of the README stays green. Read only: docs/reference.md, tests/functional/test_readme.py. Out of bounds: every other file."
 check = "grep -q 'The plan needs' README.md"
 expected_output = "changed: README.md"
 created = 2026-12-16 07:14:55+00:00
+started = 2026-12-16 07:15:41+00:00
+completed = 2026-12-16 07:22:24+00:00
+commit = "fdd7c1d1b8a2f87e923bbbd550f33cb55de58cd3"
+
+[[tasks]]
+id = "T-1948"
+state = "completed"
+title = "Say in README.md when the tracker plan reads Azure DevOps"
+description = "The clause on tracker.team in the section With Azure DevOps of README.md says that the area and iteration may come from `tracker.team` instead, and that the plan then reads them from Azure DevOps with the token; the words the plan then reads stand on one line. The paragraph is rewrapped so no line breaks early, and the key is written as code. Nothing else changes, and the test of the README stays green. Read only: docs/reference.md, tests/functional/test_readme.py. Out of bounds: every other file."
+check = "grep -q 'the plan then reads' README.md"
+expected_output = "changed: README.md"
+created = 2026-12-16 07:29:18+00:00
+started = 2026-12-16 07:29:31+00:00
+completed = 2026-12-16 07:36:29+00:00
+commit = "463e958a91bfbfc1335e7372f9d8ffdd478c50b4"

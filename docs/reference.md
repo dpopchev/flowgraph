@@ -85,6 +85,30 @@ fgraph shortfall            # item-about-no-term (1)
                             #   widget  a part that holds
 ```
 
+`fgraph shortfall --since REF` lists the gaps of the two kinds `term-no-module` and
+`package-no-term` alone that the state now has and REF has not (S-0331), so a team puts it in the
+gate of its repository and a gap already there stops nothing. Now is the disk under `src/` and the
+record as `fgraph shortfall` reads them, uncommitted work included; REF is read from git, its
+Python files under `src/` and its terms, in three git commands however many the files, and
+nothing is stored. A gap is new when its subject is listed now and was not at REF: a package added,
+a term added with no module, a term whose module the work removed; a part-of term covered at REF
+by a type in the module of its whole is no gap (S-0304). It prints the two kinds as `fgraph
+shortfall` does, each with its new gaps, or `no new gap since REF` when there is none, and ends
+with exit 1 for a new gap, as `fgraph scope` ends, 0 with none, and 2 for a refusal: a ref git does
+not know is named as one, and a record in no git work tree is refused. A run on REF itself prints
+`no new gap since REF`. `--format json` prints the two kinds, each with `found` empty or not, and
+the same exit status. It writes nothing and takes no lock. The tool shortfall of `fgraph mcp`
+takes no `since`.
+
+```sh
+fgraph shortfall --since main   # package-no-term (1)
+                                #   other
+                                # exit status 1
+```
+
+A new gap is closed by naming it: a term is added on main and taken with `fgraph sync`, or the
+package takes the name of a term. `make check` runs the command last, as the target `gaps`.
+
 A term is of the process of fgraph when its name is one of the 22 fgraph holds
 (backlog, blocked, bucket, bug, completed, criterion, delivery, development,
 feature, gate, in-progress, knowledge-line, landing, planned, record, removed,

@@ -41,6 +41,15 @@ check = "uv run pytest -q tests/about/test_changed_types.py"
 expected_output = "created: src/flowgraph/about/changed.py and tests/about/test_changed_types.py"
 created = 2026-12-16 08:55:36+00:00
 
+[[tasks]]
+id = "T-1953"
+state = "backlog"
+title = "Read the Python sources that several commits changed in one read of git"
+description = "sources_of takes the commits of a work item and answers, per Python path below the source folder, the text before the first of them that touched it and the text after the last, in the order of the history, none where the file is absent on that side; a commit git does not know is left out. It runs three git commands whatever the number of commits: the batch check of the commits, the raw log of their changes against the first parent, and one batch read of the blobs, decoded with errors replaced. It is a field of WorkTree with a default that reads nothing, and the fake of git answers it and records each read. The test runs on real git in a temporary directory: a file added, changed and deleted, two commits on one file, a merge, a sha git does not know, a file that is not UTF-8, and the same count of git commands for one and for five commits. Read only: src/flowgraph/development/changed_git.py, src/flowgraph/development/git_command.py. Out of bounds: every other file."
+check = "uv run pytest -q tests/development/commit/test_types_git.py"
+expected_output = "created: src/flowgraph/development/types_git.py and tests/development/commit/test_types_git.py; changed: src/flowgraph/development/work_tree.py, src/flowgraph/development/no_steps.py and tests/functional/fake_git.py"
+created = 2026-12-16 08:55:39+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The types a work item changed are the net of its Task commits, per file: the text before its first commit that touched the file against the text after its last, so a type changed and changed back is not listed, and one added then changed is listed as added. A work item with no commit prints no types line and its JSON key is null; one whose commits changed no type prints types  none changed. A file that is not Python is skipped and named on the error stream, as the read of a term does, exit 0. The read takes three git commands whatever the number of commits, since the log names the blobs and does not hold their text; B-0139#2 holds in its aim, never one read per commit. Limit: a change of the same file that a sync brought in between two Tasks is counted as the work item's. Not taken: the union over the commits, which lists what a later Task took back. Decided by the coordinator on 2026-12-16 from the draft of drafter sonnet-s0329 (sample edit in a clone, 10611 passed, 3 failed as named in the Tasks)."

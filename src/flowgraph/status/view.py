@@ -12,6 +12,7 @@ from pathlib import Path
 
 from flowgraph.feature import FeatureRow
 from flowgraph.parent import parse_feature_id
+from flowgraph.risk import is_risk_id
 from flowgraph.status.board import BOARD, board_text
 from flowgraph.status.buckets import (
     BACKLOG_BUCKET,
@@ -167,14 +168,17 @@ def watch_item(
     once. With board the text is the columns of the board on that width, not the list; the
     buckets named do not choose its columns. The time of the head is shown in the zone.
     """
-    rows = status_rows(store, limit)
-    inbox = store.find_inbox()
+    rows = status_rows(store, limit, risks=True)
+    inbox, risks = store.find_inbox(), open_risks(store)
     text = (
-        board_text(rows, tops, width, limit.started_most, inbox)
+        board_text(rows, tops, width, limit.started_most, inbox, risks)
         if board
-        else status_text(rows, tops, buckets, inbox=inbox, started_most=limit.started_most)
+        else status_text(
+            rows, tops, buckets, inbox=inbox, started_most=limit.started_most, risks=risks
+        )
     )
-    return frame_head(record_progress(rows), at, record, zone) + text
+    held = [row for row in rows if not is_risk_id(row.id)]
+    return frame_head(record_progress(held), at, record, zone) + text
 
 
 def status_output(

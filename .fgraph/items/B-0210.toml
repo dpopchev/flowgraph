@@ -1,0 +1,16 @@
+id = "B-0210"
+state = "backlog"
+title = "Cut the keys README.md says fgraph tracker plan stops without, though it runs without them, from six to none"
+about = [
+    "tracker",
+    "configuration",
+]
+complexity = "low"
+created = 2026-12-16 07:09:50+00:00
+filed_during = "S-0328"
+
+[criterion]
+observed = "the section With Azure DevOps of README.md says that fgraph tracker plan and fgraph tracker push both exit 2 until every key of its example is set; fgraph tracker plan exits 0 with tracker.organization, tracker.project, tracker.area, tracker.iteration and tracker.token-file unset, and with the type or state of a kind or bucket the record holds no item of unset"
+expected = "README.md says that the plan needs tracker.name and the type and state of the items the record holds, and that the push needs the organization, the project, the area, the iteration and the token file too"
+steps = "git init -q -b main\nfgraph init\nfgraph add story \"Raise the greetings from none to one\" --given \"a checkout\" --when \"sh hello.sh runs\" --then \"it prints hello\"\nfgraph config set tracker.name azure-devops\nfgraph config set tracker.type-story Issue\nfgraph config set tracker.state-backlog \"To Do\"\nfgraph tracker plan\nThen read the section With Azure DevOps of README.md in a checkout of flowgraph."
+seen_on = "fa99fd523"

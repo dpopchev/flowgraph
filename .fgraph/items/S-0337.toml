@@ -1,5 +1,5 @@
 id = "S-0337"
-state = "backlog"
+state = "started"
 title = "Raise the pull requests of the record left open and named for a developer who approves landings from none to every one"
 description = "Governed by Q-0015#2 (src/flowgraph/command/land_pull.py, src/flowgraph/development/pull_git.py) and B-0173#3 (src/flowgraph/development/pull_git.py), both kept, and by the standing decision of F-0057. It extends to the record what S-0282#1 rules for a work item: the merge of the pull request on the host is the approval of the developer."
 parent = "F-0057"
@@ -12,6 +12,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-16 19:20:10+00:00
+started = 2026-12-16 22:20:33+00:00
+agent = "sonnet-s0337"
 depends_on = [
     "S-0334",
 ]

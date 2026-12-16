@@ -46,3 +46,11 @@ about = [
     "landing",
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks of S-0330 need no new field of WorkTree: branch_files reads the files a branch changed and the fake of git answers it, so S-0330 shares no source file with S-0331 and is worked beside it. The second draft, by sonnet-s0330 on 2026-12-16 on main at 441bf8cf3, made the real edit in a clone: 10660 passed, 2 skipped, none failed. This settles S-0330#2."
+noted = 2026-12-16 11:57:45+00:00
+supersedes = [
+    "S-0330#2",
+]

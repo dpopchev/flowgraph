@@ -5082,9 +5082,9 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   that version by an earlier run, through `differs_from` of `ReleaseSteps` in a
   worktree of their parent, and refuses by `judged` every other commit outside the
   record, each a `ReleaseError` (exit 2). Under `development.approver = developer`
-  it answers the one `[WARN] not implemented yet` line `NOT_YET`, since `carry`
-  approves and completes its pull request whatever the approver is (S-0337 builds
-  it). A `LeftOpen` leaves the version bumped and untagged and names `fgraph release
+  it bumps and calls `carry` as under the agent, which reads `Tracked.approves`
+  itself and answers `LeftOpen` at once with the line of `FOR_THE_DEVELOPER`, so
+  nothing is approved, completed or waited for. A `LeftOpen` leaves the version bumped and untagged and names `fgraph release
   --version vX.Y.Z`, exit 0; run again, the bump of the earlier run is allowed, the
   bump changes no file, and `carry` takes up the same pull request. A carry refused
   after the bump -- `GitError`, `TrackerError`, `OutsideRecordError`, `ConfigError`

@@ -3,11 +3,11 @@ commits of the record reach the remote main by one record-pull-request, and only
 made, on the head of main, which is the merge commit of that pull request, and pushed.
 
 Before anything is bumped: a tracker is set; a bump needs the push of the delivery, since fgraph
-record push never carries it; under the approver developer it warns and makes nothing (S-0337
-builds it), since carry approves its pull request whatever the approver is; and each commit main
-holds beyond its remote is one of the record or a bump of the version an earlier run made
-(bumped_before), so a rerun makes no second bump. A record-pull-request not merged within its
-bound leaves the version bumped and untagged, naming the command that tags it once merged; a
+record push never carries it; and each commit main holds beyond its remote is one of the record
+or a bump of the version an earlier run made (bumped_before), so a rerun makes no second bump.
+A record-pull-request not merged within its bound, or under the approver developer left open at
+once for the merge of the developer, leaves the version bumped and untagged, naming the command
+that tags it once merged; a
 carry or a push of the tag refused after the bump keeps its lines and ends with the status 2.
 """
 
@@ -41,7 +41,7 @@ from flowgraph.development.release_install import installed_at_release
 from flowgraph.development.release_tag import pushed_tag
 from flowgraph.record import Config, ConfigError, Now
 from flowgraph.record.config_key import DELIVERY_MAIN, DELIVERY_PUSH, TRACKER_NAME
-from flowgraph.record.layers import Approver, MainTakes, NotBumped
+from flowgraph.record.layers import MainTakes, NotBumped
 from flowgraph.status.watch import Wait
 from flowgraph.store.store import Store
 from flowgraph.tracker.port import OpenTracker, TrackerError
@@ -50,12 +50,6 @@ from flowgraph.tracker.token import TokenMissingError
 # The status of a release whose carry or push of its tag failed after its bump, as a failed
 # install ends.
 NOT_CARRIED = 2
-
-# What a release says under the approver developer, whose record-pull-request S-0337 builds.
-NOT_YET = (
-    f'[WARN] not implemented yet: a release under {DELIVERY_MAIN} = "pull-request" and'
-    " development.approver = developer -- nothing is bumped or tagged\n"
-)
 
 
 def _again(tag: str) -> str:
@@ -119,8 +113,6 @@ def released_by_pull_request(
     _check_asked(tag, config)
     if not config.delivery.push:
         return released_by_push(tag, verified, work_tree, store, record, config, run_step)
-    if config.development.approver is Approver.DEVELOPER:
-        return Said("", NOT_YET)
     earlier = _allowed(tag, work_tree, record, config, run_step)
     try:
         bumped = bump_release(config.delivery.bump, work_tree, tag, run_step)

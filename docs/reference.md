@@ -2389,17 +2389,26 @@ names it. A bump an earlier run made is a commit with the subject of the bump
 whose files the command of `delivery.bump`, run with the version in a worktree
 of its parent, makes exactly: one that changes one more file is refused. A plain
 `fgraph release` prints its plan as before. Under `development.approver =
-developer` it prints one `[WARN]` line, bumps nothing, opens no pull request and
-exits 0, since a record-pull-request is approved and completed by the owner of
-the token:
+developer` the merge of the pull request on the host is the approval: the
+release bumps, opens the record-pull-request, ends with the line that asks the
+developer to merge it with a merge commit and the one that names the command
+that tags, exit 0, and tags, approves, completes and waits for nothing; the
+command it names, run once the developer merged the pull request, tags:
+
+```sh
+fgraph release --yes
+# bumped to 0.2.0 at 3becb1b
+# merge the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 with a merge commit: a squash or a rebase leaves main holding its commits, which the next record-pull-request carries again
+# the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 is open: 2 commits wait for its merge -- v0.2.0 is not tagged, run fgraph release --version v0.2.0 again once it is merged
+```
+
+The refusals, before anything is bumped:
 
 ```sh
 fgraph release --yes
 # fgraph: error: v0.2.0 is not tagged, nothing is bumped: fgraph record push carries the commits of the record alone: 9b1c2d3 docs: write a note changes notes.txt -- nothing is pushed and no record-pull-request is opened
 fgraph release --yes
 # fgraph: error: v0.2.0 is not tagged: delivery.main = "pull-request" carries a bump commit by a record-pull-request alone, and delivery.push is false -- run fgraph config set delivery.push true
-fgraph release --yes
-# [WARN] not implemented yet: a release under delivery.main = "pull-request" and development.approver = developer -- nothing is bumped or tagged
 ```
 
 A record-pull-request not merged within the bound of `fgraph record push` leaves

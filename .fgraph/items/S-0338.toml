@@ -40,12 +40,13 @@ commit = "89f475c929d6914dddaef1c74eed3c29ce598de9"
 
 [[tasks]]
 id = "T-1983"
-state = "backlog"
+state = "started"
 title = "Keep the lines of a landing whose last push of main the policy refuses"
 description = "It changes src/flowgraph/command/land.py (the last push alone; 250 lines or fewer), src/flowgraph/development/delivery.py (the line of the last push, without the advice to run git push, which the same policy refuses), tests/development/land/test_policy_last_push.py (new), docs/reference.md and docs/domain-model.md. The work item is completed there, so fgraph record push brings its completion once the key is set. A push refused for another reason is raised as today: that it loses the lines is B-0219, not mended here. As the last Task of S-0338 it may also mend what the gate finds in tests/development/delivery/test_policy_key.py. Kept: the standing decision of S-0335 on src/flowgraph/command/land.py. Read only: src/flowgraph/command/land_record.py, src/flowgraph/cli.py, src/flowgraph/parser/refusals.py, tests/development/land/test_land_install.py. Out of bounds: src/flowgraph/command/land_pull.py, src/flowgraph/command/record_pull_request.py, src/flowgraph/command/record_push.py, src/flowgraph/development/release.py, src/flowgraph/development/release_install.py."
 check = "uv run pytest -q -p no:cacheprovider tests/development/land/test_policy_last_push.py"
 expected_output = "src/flowgraph/command/land.py: the last push of main refused with TF402455 keeps the printed lines of the landing on the output and ends on the error output, exit 2, with one line of its own: REMOTE takes changes of main by pull request alone: set delivery.main = \"pull-request\", development.merge = \"pull-request\" and tracker.name with fgraph config set, then run fgraph record push; it says S-0001 is landed and does not tell to run git push"
 created = 2026-12-16 21:14:03+00:00
+started = 2026-12-16 21:16:43+00:00
 
 [[knowledge]]
 kind = "finding"

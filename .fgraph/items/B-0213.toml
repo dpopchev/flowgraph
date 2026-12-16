@@ -19,13 +19,15 @@ seen_on = "0.63.0"
 
 [[tasks]]
 id = "T-1998"
-state = "started"
+state = "completed"
 title = "List a renamed file by both its paths in the files a branch changed"
 description = "It changes src/flowgraph/development/uncommitted_git.py (--no-renames in branch_files, as uncommitted_files has it, and its docstring), src/flowgraph/command/land_governed.py (the docstring of changed_by alone), tests/development/commit/test_branch_files.py (new, on real git in a temporary folder: a rename, a rename that also changes the file, a deletion, a copy, a file main gained since), docs/reference.md (the passage on the governed lines: a renamed file counts by its old and its new path) and docs/domain-model.md (the same there, and the passage on fgraph brief --not-named, which reads the same files and then lists the old path too). Read only: src/flowgraph/development/work_tree.py, src/flowgraph/brief/not_named.py, tests/functional/fake_git.py, tests/brief/test_not_named.py, tests/functional/test_land_governed.py, tests/development/commit/test_uncommitted_files.py. Out of bounds: the words of the governed line; the files of a commit that fgraph complete reads, a Bug of its own; src/flowgraph/command/land.py, src/flowgraph/development/delivery.py."
 check = "uv run pytest -q tests/development/commit/test_branch_files.py"
 expected_output = "src/flowgraph/development/uncommitted_git.py: branch_files lists the old and the new path of a file the branch renamed, so the landing of B-0213 prints governed: S-0001#1 governs src/old.sh, keep it or replace it: and the line of the decision"
 created = 2026-12-16 23:24:38+00:00
 started = 2026-12-16 23:25:04+00:00
+completed = 2026-12-16 23:29:01+00:00
+commit = "9b14ca191d79fe3d389a354bcda1b7646686f282"
 
 [[knowledge]]
 kind = "finding"

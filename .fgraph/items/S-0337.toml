@@ -1,0 +1,27 @@
+id = "S-0337"
+state = "backlog"
+title = "Raise the pull requests of the record left open and named for a developer who approves landings from none to every one"
+description = "Governed by Q-0015#2 (src/flowgraph/command/land_pull.py, src/flowgraph/development/pull_git.py) and B-0173#3 (src/flowgraph/development/pull_git.py), both kept, and by the standing decision of F-0057. It extends to the record what S-0282#1 rules for a work item: the merge of the pull request on the host is the approval of the developer."
+parent = "F-0057"
+realizes = 4
+about = [
+    "record",
+    "delivery",
+    "record-pull-request",
+    "landing",
+]
+complexity = "medium"
+created = 2026-12-16 19:20:10+00:00
+depends_on = [
+    "S-0334",
+]
+
+[criterion]
+given = "a record with delivery.main = \"pull-request\", a tracker set and development.approver = developer, on a main that holds commits of the record its remote lacks, the remote refusing every direct push of main"
+when = "fgraph record push runs"
+invariants = [
+    "it opens one pull request of the record, names it as waiting for the merge of the developer and exits 0",
+    "it neither approves nor completes that pull request and does not wait for it",
+    "a run while it is open opens no second one and names it again",
+    "a run after the developer merged it leaves main holding nothing its remote lacks",
+]

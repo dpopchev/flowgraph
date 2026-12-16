@@ -16,3 +16,15 @@ observed = "Each of the last two commands exits 2 and writes nothing. Of S-0001,
 expected = "Each of the last two commands exits 2 and writes nothing. Of S-0001 it prints: fgraph: error: S-0001 is completed already. Of S-0002: fgraph: error: S-0002 is removed already."
 steps = "With the identity of git given by the environment, in an empty throwaway directory: mkdir repo ; cd repo ; git init -q -b main . ; git commit -q --allow-empty -m init ; fgraph init ; fgraph config set development.enabled true ; fgraph config set development.gate true ; fgraph add story \"A file is there\" --given \"an empty repository\" --when \"ls is run\" --then \"a.txt is listed\" --complexity low ; fgraph add task \"Write the file\" --parent S-0001 --output \"a.txt holds x\" --check \"test -f a.txt\" --description \"Changes a.txt.\" ; fgraph add story \"A second file is there\" --given \"an empty repository\" --when \"ls is run\" --then \"b.txt is listed\" --complexity low ; fgraph add task \"Write the second file\" --parent S-0002 --output \"b.txt holds x\" --check \"test -f b.txt\" --description \"Changes b.txt.\" ; fgraph start S-0001 ; cd ../repo.worktrees/S-0001-a-file-is-there ; fgraph start T-0001 ; echo x > a.txt ; fgraph commit T-0001 --message \"feat: add a file\" ; fgraph complete T-0001 --commit $(git rev-parse HEAD) ; cd ../../repo ; fgraph land S-0001 --message \"feat: add a file\" ; fgraph start S-0002 ; fgraph remove S-0002 --reason \"not needed\" ; fgraph land S-0001 --message \"feat: add a file\" ; fgraph land S-0002 --message \"feat: add a second file\""
 seen_on = "5c734f50c"
+
+[[knowledge]]
+kind = "finding"
+text = "B-0206 holds both cases of a landing that does not say the state of its item: landed already (B-0202#2) and removed already (B-0205#3). Filed on the word of the developer of 2026-12-16 (recommend actions and then release). Noted by the coordinator on 2026-12-16."
+noted = 2026-12-16 05:53:07+00:00
+about = [
+    "landing",
+]
+supersedes = [
+    "B-0202#2",
+    "B-0205#3",
+]

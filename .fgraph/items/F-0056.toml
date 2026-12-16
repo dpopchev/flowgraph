@@ -40,3 +40,8 @@ about = [
     "landing",
     "term",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "F-0056 closes with its criterion 2 not met: S-0332, which realized it, is removed. The criterion stays in its place, since an amend of the criteria would credit S-0330 with that of S-0331 (B-0215). It ends the wait of F-0056#4. Decided by the developer on 2026-12-16 (close), who was told the criterion would be removed; that it stays, not met, is the coordinator's."
+noted = 2026-12-16 18:02:43+00:00

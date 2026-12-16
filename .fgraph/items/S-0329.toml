@@ -15,6 +15,11 @@ completed = 2026-12-16 09:25:07+00:00
 agent = "sonnet-s0329"
 commit = "3e95cacf9"
 
+[verified]
+answer = "yes"
+text = "Run on main on 2026-12-16 by runner sonnet-s0329 after the landing at 3e95cacf9, in a throwaway repository with the term order and four landed Stories, one run each in text and in JSON, each exit 0. S-0001: types (2), under order Order src/shop/order.py changed + total: int, under no term Parcel src/shop/shipping.py added. S-0002: Parcel removed. S-0003, a function added alone: types  none changed, JSON []. S-0004, a file that is not Python: types  none changed, and on the error stream fgraph: warning: src/shop/broken.py is not valid Python: left out of the types of S-0004."
+on = 2026-12-16 09:27:38+00:00
+
 [criterion]
 given = "a record with the term order, its module src/shop/order.py, and a completed Story S-0001 whose commits added a field to the type Order and a type Parcel in src/shop/shipping.py, which no term covers"
 when = "fgraph about S-0001 runs"

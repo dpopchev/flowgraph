@@ -78,13 +78,15 @@ commit = "2add752f1b770068f3693b2245b0aa9e6d199dfc"
 
 [[tasks]]
 id = "T-1989"
-state = "started"
+state = "completed"
 title = "Refuse a release that no record-pull-request can carry before anything is bumped"
 description = "It changes src/flowgraph/command/release_record.py, tests/functional/test_release_record_refused.py (new), docs/reference.md and docs/domain-model.md. A commit with the subject of the bump that changes one more file is refused too. Each refusal comes after the plan and before the bump, so a plain fgraph release prints its plan as before. The [WARN] is needed since carry approves and completes whatever the approver is; S-0337 replaces it. Read only: src/flowgraph/parser/refusals.py, src/flowgraph/record/config_key.py, src/flowgraph/record/layers.py, src/flowgraph/command/record_push.py, src/flowgraph/development/bump.py. Out of bounds: what S-0337 builds."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_release_record_refused.py"
 expected_output = "src/flowgraph/command/release_record.py: under delivery.main = \"pull-request\" a release that tags is refused with exit 2, nothing bumped, tagged or pushed, for a commit main holds beyond its remote that changes a file outside the record and is no bump an earlier run made, named after vX.Y.Z is not tagged, nothing is bumped; for no tracker, naming tracker.name; and for delivery.bump set with delivery.push = false, naming delivery.push; under development.approver = developer it prints one [WARN] not implemented yet line, bumps nothing and exits 0"
 created = 2026-12-16 21:33:44+00:00
 started = 2026-12-16 21:46:56+00:00
+completed = 2026-12-16 21:49:48+00:00
+commit = "872857fdba05d196c2e8f164b53d453b00be3701"
 
 [[tasks]]
 id = "T-1990"

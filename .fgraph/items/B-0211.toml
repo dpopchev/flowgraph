@@ -27,12 +27,13 @@ commit = "2e5231e6b1a9dee77c93f4534d20d258fe00c355"
 
 [[tasks]]
 id = "T-1945"
-state = "backlog"
+state = "started"
 title = "Write in CONTRIBUTING.md since which version flowgraph keeps its own work"
 description = "The first sentence of the section A change lands through a work item of CONTRIBUTING.md says that flowgraph keeps its own work in its record since 0.4.0, the words since 0.4.0 on one line. Nothing else changes. Out of bounds: every other file."
 check = "grep -q 'since 0\\.4\\.0' CONTRIBUTING.md"
 expected_output = "changed: CONTRIBUTING.md"
 created = 2026-12-16 07:14:53+00:00
+started = 2026-12-16 07:22:26+00:00
 
 [[knowledge]]
 kind = "decision"

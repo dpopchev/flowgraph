@@ -39,12 +39,13 @@ commit = "8545941e6697745406ce429dcf5271d2e1e231ca"
 
 [[tasks]]
 id = "T-1971"
-state = "backlog"
+state = "started"
 title = "Add the key delivery.main to the configuration"
 description = "It changes src/flowgraph/record/layers.py (an Enum of the two words push and pull-request; Delivery.main, push by default), src/flowgraph/record/config_file.py (_DeliveryTable.main), src/flowgraph/record/config.py (make_config; 250 lines or fewer), src/flowgraph/record/config_key.py (DELIVERY_MAIN), src/flowgraph/record/config_text.py (its purpose line; without it every write of the settings raises KeyError), src/flowgraph/across/record_setting.py (the key after delivery.install_at), src/flowgraph/mcp/record.py (HeldKey gains it, with its docstring), tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/mcp/record/test_record_tools.py, docs/reference.md (the two listings of config show, the key table, the sentence on config_set), docs/agents.md (the line on config_set) and docs/domain-model.md (the sentence on config_set and the key list). The sample edit failed 4 tests of those three test files and no other. Read only: src/flowgraph/development/delivery.py. Out of bounds: the landing and the release; no command reads the key before the command fgraph record push does."
 check = "bash -c 'uv run fgraph config show | grep -qx \"delivery.main = .push.\"'"
 expected_output = "fgraph config show lists delivery.main = \"push\" on a record that leaves the key out; fgraph config set delivery.main pull-request writes it, and any other word exits 2 naming the key; config_set of fgraph mcp refuses the key as one the developer sets; fgraph init writes it commented out under its purpose line"
 created = 2026-12-16 19:43:22+00:00
+started = 2026-12-16 19:45:01+00:00
 
 [[tasks]]
 id = "T-1972"

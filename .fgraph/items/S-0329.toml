@@ -22,6 +22,16 @@ invariants = [
     "a Python file that cannot be read as Python is skipped and the command exits 0",
 ]
 
+[[tasks]]
+id = "T-1951"
+state = "backlog"
+title = "Write the functional test of the types a work item changed, as a strict xfail"
+description = "Every test is xfail strict with the reason S-0329, through fgraph_on_fake and the commit_all of the fake of git, as the test of an Enum in a model does. It holds the Given of the Story, the When in text and in JSON, and one test per fact of the five invariants: the type Order listed under order as changed with the added field; Parcel listed apart as added with its file, under the types no term covers; a removed type listed as removed; a work item whose commits changed no type printing that none changed; a file that is not Python skipped with exit 0. One more test: a type changed by one Task and changed back by the next is not listed. Read only: tests/functional/test_about_enum.py, tests/functional/fake_git.py, src/flowgraph/about/view.py. Out of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_about_item_types.py"
+guard = true
+expected_output = "created: tests/functional/test_about_item_types.py"
+created = 2026-12-16 08:55:34+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The types a work item changed are the net of its Task commits, per file: the text before its first commit that touched the file against the text after its last, so a type changed and changed back is not listed, and one added then changed is listed as added. A work item with no commit prints no types line and its JSON key is null; one whose commits changed no type prints types  none changed. A file that is not Python is skipped and named on the error stream, as the read of a term does, exit 0. The read takes three git commands whatever the number of commits, since the log names the blobs and does not hold their text; B-0139#2 holds in its aim, never one read per commit. Limit: a change of the same file that a sync brought in between two Tasks is counted as the work item's. Not taken: the union over the commits, which lists what a later Task took back. Decided by the coordinator on 2026-12-16 from the draft of drafter sonnet-s0329 (sample edit in a clone, 10611 passed, 3 failed as named in the Tasks)."

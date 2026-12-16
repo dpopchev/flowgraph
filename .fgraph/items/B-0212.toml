@@ -26,3 +26,17 @@ about = [
     "counterpart",
     "drift",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph tracker push reads a state fgraph itself sent as a drift when a completion reaches the record with no move of fgraph that steps the counterpart: the step after a start writes no state to tracker-last.toml, so the push knows To Do and Done alone and leaves Doing. Shown on the fakes by sonnet-b0212 on 2026-12-17 on main at 08621c3e0, the line that of the Bug, in two ways: the tracker down during the landing, and the record completed with no step run, as hand-made pull requests of the record bring it, which F-0057 says cal-parser made. Falsified: that a landing whose push of main is refused leaves it so, since the rerun of the landing and fgraph complete both step the counterpart; and that a revision the host writes is the cause, since no revision, author or date decides a drift. In place of B-0212#1. Open, not seen there: how the completion of S-0004 reached the local main of cal-parser, and the state its tracker-last.toml held before the push, To Do if this is the cause."
+noted = 2026-12-16 23:04:29+00:00
+mark = "open"
+about = [
+    "tracker",
+    "counterpart",
+    "drift",
+]
+supersedes = [
+    "B-0212#1",
+]

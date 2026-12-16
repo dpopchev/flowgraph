@@ -16,6 +16,11 @@ commit = "5c734f50c"
 filed_during = "S-0320"
 amends = "S-0319"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0327 on 2026-12-16 with the code of main at 5f817ef0e, which holds the landing 5c734f50c, 11 closes in throwaway repositories of real git, each as predicted. (1) resolved: exit 0, one commit on main holding .fgraph/items/R-0001.toml alone, T-0001 completed, T-0002 removed with \"R-0001 is closed as resolved\", nothing of the branch on main. (2) \"dropped branch wi/R-0001-the-cache-goes-stale at 836ed8d: git branch wi/R-0001-the-cache-goes-stale 836ed8d makes it again\"; worktree and branch gone, and the printed command made the branch again at that commit. (3) accepted, and occurred with a Bug filed, the same; occurred with none exit 2. (4) mitigated with a Task unfinished, and resolved beside a changed file and beside an untracked one: exit 2 each, main, the record, the worktree and the branch identical before and after; the refusal of mitigated names --commit and not the Task (S-0327#3). (5) A Risk in Backlog with two Tasks closed with each of the three answers, no dropped line. Not run: a Backlog Risk with a removed Task, which cannot occur, since fgraph remove refuses it (S-0327#2)."
+on = 2026-12-16 05:04:34+00:00
+
 [criterion]
 given = "a record with the development on, and a started Risk that holds a completed Task and an unfinished one, its branch holding a commit main does not"
 when = "fgraph complete R-0001 --answer resolved --decision TEXT is run on main"

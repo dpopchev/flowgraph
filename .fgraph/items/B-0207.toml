@@ -45,3 +45,11 @@ about = [
 supersedes = [
     "S-0327#3",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The Tasks of B-0207 are the draft of sonnet-b0207 of 2026-12-16 on main at 03b73b6c7 (sample edit, 10567 passed), agreed by the coordinator as drafted; the coordinator ran the steps of B-0207 as written on that sample and each of the four commands printed what the Bug expects. Chosen with the draft: a removed and a blocked Risk are refused for their state too, before a commit is asked; mitigated of a started Risk with every Task completed still asks the commit, since fgraph land is its way. Noted by the coordinator on 2026-12-16."
+noted = 2026-12-16 06:10:32+00:00
+about = [
+    "risk",
+]

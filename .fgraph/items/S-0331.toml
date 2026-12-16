@@ -30,3 +30,8 @@ about = [
     "term",
     "gate",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A work item that adds a package named after no term will stop at make check once S-0331 lands, and its lane cannot mend it alone, since a term is added on main and never on a wi/ branch: the coordinator adds the term on main and the lane takes it with fgraph sync, or the package takes the name of a term. The draft of sonnet-s0331 on main at 441bf8cf3: the suite with the option alone added passed, 10653 tests; the real edit and the new target of make check were not sampled."
+noted = 2026-12-16 11:51:59+00:00

@@ -111,3 +111,20 @@ about = [
     "landing",
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A landing prints one governed line for each live standing decision and each path it governs that the landing changed, those noted on the landed work item left out. The path is written as the decision holds it, a folder once; the line stands after the run line and before the line of a Feature completed or of the next start, as governed: S-0001#1 governs hello.sh, keep it or replace it: FIRST SENTENCE. The changed files are read in the worktree of the branch before the merge, the record after it, so that a line the branch superseded is not printed; through a pull request it prints at the run that lands. Why: after the merge the branch holds no difference, and a finding is no rule to keep. Not taken: any settled line whatever its kind; one line for each file under a governed folder. Decided by the coordinator on 2026-12-16; it holds S-0330#1 and S-0330#3, now standing with its files."
+noted = 2026-12-16 17:47:55+00:00
+mark = "standing"
+about = [
+    "landing",
+    "knowledge-line",
+]
+governs = [
+    "src/flowgraph/command/land_governed.py",
+]
+supersedes = [
+    "S-0330#1",
+    "S-0330#3",
+]

@@ -29,4 +29,14 @@ def shortfall_command(commands: Commands) -> argparse.ArgumentParser:
             f"the format it prints: {ShortfallFormat.TEXT}, the default, or {ShortfallFormat.JSON}"
         ),
     )
+    shortfall.add_argument(
+        "--since",
+        default=None,
+        metavar="REF",
+        help=(
+            "list only the gaps of the kinds term-no-module and package-no-term that the state "
+            "now, uncommitted work included, has and REF has not; it exits 1 with one, 0 with "
+            "none and 2 for a ref git does not know"
+        ),
+    )
     return shortfall

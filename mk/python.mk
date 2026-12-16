@@ -31,7 +31,12 @@ PYCACHE_PTH := pycache_prefix.pth
 LINES_IN  := src
 MAX_LINES := 250
 
-CHECKS += lint lines typecheck test
+# The branch the new gaps are counted against: `gaps` names the term with no module and the
+# package named after no term that the tree has and this branch has not. A command line gives
+# another (`make gaps GAPS_REF=develop`).
+GAPS_REF ?= main
+
+CHECKS += lint lines typecheck test gaps
 CLEANS += clean-python
 
 .PHONY: sync
@@ -57,6 +62,15 @@ lines: ## Fail on a module of src/ above MAX_LINES lines, naming it
 	  exit 1; \
 	fi
 	$(call log_done,no module of $(LINES_IN)/ above $(MAX_LINES) lines)
+
+.PHONY: gaps
+gaps: ## Fail on a new gap between the terms and the code since main; warn with no main
+	@if git rev-parse --verify --quiet $(GAPS_REF) >/dev/null; then \
+	  $(RUN) fgraph shortfall --since $(GAPS_REF) || exit $$?; \
+	else \
+	  $(call _log_line,$(YELLOW),WARN,git has no $(GAPS_REF) -- the new gaps are not checked) \
+	fi
+	$(call log_done,new gaps checked against $(GAPS_REF))
 
 .PHONY: format
 format: ## Ruff format and import ordering

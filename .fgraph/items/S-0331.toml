@@ -11,7 +11,7 @@ about = [
 complexity = "medium"
 created = 2026-12-16 08:22:14+00:00
 started = 2026-12-16 11:52:08+00:00
-agent = "sonnet-s0331"
+agent = "opus-s0331"
 
 [criterion]
 given = "a record whose main holds a term with no module, and a branch that adds a package named after no term"
@@ -26,67 +26,100 @@ invariants = [
 
 [[tasks]]
 id = "T-1956"
-state = "backlog"
+state = "completed"
 title = "Write the functional test of the new gaps since a ref, as a strict xfail"
 description = "End to end on the fake of git. Given: main holds the term ledger with no module and the term widget with its package; a branch adds the package other, named after no term, and commits. One test per fact: exit 1 with other the only finding; ledger not named; a branch with no new gap prints no new gap since main and exits 0, and so does a run on main itself; a ref git does not know is refused with exit 2, the error naming the ref as one git does not know and nothing on the output; a record in no git work tree refused too; the JSON holds the two kinds alone; a part-of term covered at the ref by a type in the module of its whole is no new gap when nothing changed (S-0304); a term whose module the branch removed is a new gap; fgraph shortfall with no since prints and exits as before. Each case red today is a strict xfail with the reason S-0331; a case that passes already, as the last one, carries no mark. Assert more than exit 2 for a refusal, since an unknown option exits 2 today. Read only: tests/functional/fake_git.py, tests/functional/land_setup.py, tests/functional/test_about_item_types.py, tests/functional/test_shortfall_modules.py, src/flowgraph/shortfall/document.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_shortfall_since.py"
 guard = true
 expected_output = "created: tests/functional/test_shortfall_since.py"
 created = 2026-12-16 11:52:00+00:00
+started = 2026-12-16 11:52:33+00:00
+completed = 2026-12-16 11:54:37+00:00
+commit = "8bfe5f64c76e980df0467f0c0932278942e5eef0"
 
 [[tasks]]
 id = "T-1957"
-state = "backlog"
+state = "completed"
 title = "Read the files of a ref in a fixed number of git commands"
 description = "A field tree_at of WorkTree, with a default that reads nothing: for a ref and the folder of the record it answers every path under src/ with the text of each Python file, and the text of each term file of the record at that ref; none for a ref git does not know. Three git commands whatever the number of files (B-0139#2): the ref resolved as a commit, one listing of its tree, one batch read, for which the batch reader of src/flowgraph/development/types_git.py becomes public. The fake of git answers it from its own commits and records each read. The test is on real git in a temporary directory: a folder with no Python file, a file that is not UTF-8, a tag as the ref, an unknown ref, a file outside both folders not read, the same count of commands for 1 and for 50 files. Read only: src/flowgraph/development/git_command.py, tests/development/commit/test_types_git.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/development/commit/test_tree_git.py"
 expected_output = "created: src/flowgraph/development/tree_git.py, tests/development/commit/test_tree_git.py; changed: src/flowgraph/development/types_git.py, src/flowgraph/development/work_tree.py, src/flowgraph/development/no_steps.py, tests/functional/fake_git.py"
 created = 2026-12-16 11:52:01+00:00
+started = 2026-12-16 11:54:40+00:00
+completed = 2026-12-16 11:57:36+00:00
+commit = "1a416ff37452b4865cd51dad8e9d7c235dd69270"
 
 [[tasks]]
 id = "T-1958"
-state = "backlog"
+state = "completed"
 title = "Add the modules and the terms read from the texts of files"
 description = "A pure function builds the Modules value from paths and texts by the rules of read_modules, and a term is read from a text where it is read from a file today. The rules of names, packages and types are written once and used by both readers, not copied. The test compares the two readers on the same files; an empty folder is the one difference, since git holds none, and the docstring says so. Both modules stay under 250 lines. Read only: src/flowgraph/shortfall/parts.py, src/flowgraph/development/tree_git.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/shortfall/test_modules_of.py tests/term/test_term_text.py"
 expected_output = "changed: src/flowgraph/shortfall/modules.py, src/flowgraph/term/model.py; created: tests/shortfall/test_modules_of.py, tests/term/test_term_text.py"
 created = 2026-12-16 11:52:02+00:00
+started = 2026-12-16 11:57:38+00:00
+completed = 2026-12-16 11:59:55+00:00
+commit = "be970723495c9c52a845d2f7691d8adac44af0d3"
 
 [[tasks]]
 id = "T-1959"
-state = "backlog"
+state = "completed"
 title = "Add the comparison of the gaps of two states"
 description = "Pure over the terms and the Modules of two states: terms_no_module and packages_no_term run on each, and a gap is new when its subject is in the list now and not in that of the ref. It gives the text, the JSON of the two kinds, the exit status 1 or 0, and the refusal of a ref git does not know or of a record in no git work tree. Tests: a new package, a term added with no module, an old gap, a part-of term covered by the type of its whole, a gap closed, none new, the two states equal. Read only: src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/document.py, src/flowgraph/shortfall/model.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/shortfall/test_since.py"
 expected_output = "created: src/flowgraph/shortfall/since.py, tests/shortfall/test_since.py"
 created = 2026-12-16 11:52:03+00:00
+started = 2026-12-16 11:59:59+00:00
+completed = 2026-12-16 12:02:11+00:00
+commit = "91ce49595de997d58dd0e37beb66d209ccad703f"
 
 [[tasks]]
 id = "T-1960"
-state = "backlog"
+state = "completed"
 title = "Add the option --since to fgraph shortfall"
 description = "The option takes the ref, reads its state through tree_at, the folder of the record taken from the top of the work tree, and prints the new gaps. It ends with exit 1 for a new gap as fgraph scope does, 0 with none, 2 for a refusal; it writes nothing and takes no lock. The xfail marks leave, nothing of the test is weakened, and one test is added: one read of the tree for one run. Read only: src/flowgraph/shortfall/since.py, src/flowgraph/development/tree_git.py, src/flowgraph/mcp/reads.py. Out of bounds: every other file."
 check = "uv run pytest -q --runxfail tests/functional/test_shortfall_since.py"
 expected_output = "changed: src/flowgraph/parser/shortfall.py, src/flowgraph/parser/views.py, src/flowgraph/parser/refusals.py, tests/functional/test_shortfall_since.py"
 created = 2026-12-16 11:52:04+00:00
+started = 2026-12-16 12:06:15+00:00
+completed = 2026-12-16 12:12:10+00:00
+commit = "6a6ecdc9b32512cd30d2e718700abca7c8ff058d"
 
 [[tasks]]
 id = "T-1961"
-state = "backlog"
+state = "completed"
 title = "Write the new gaps since a ref in the reference"
 description = "In the section of fgraph shortfall: the option, the two kinds alone, what prints with none, exit 0, 1 and 2, that now includes uncommitted work, what a run on the ref itself prints, how to put it in the gate of a repository, and how a new gap is closed: a term added on main and taken with fgraph sync, or the package named after a term. The tool of fgraph mcp takes no since. Read only: src/flowgraph/shortfall/since.py. Out of bounds: every other file."
 check = "grep -q 'no new gap since' docs/reference.md && grep -q 'shortfall --since' docs/reference.md"
 expected_output = "changed: docs/reference.md"
 created = 2026-12-16 11:52:05+00:00
+started = 2026-12-16 12:12:12+00:00
+completed = 2026-12-16 12:16:19+00:00
+commit = "5f89fe6baa5f15aacae086d3110763f10dd4a523"
 
 [[tasks]]
 id = "T-1962"
-state = "backlog"
+state = "completed"
 title = "Add the check of the new gaps to make check"
 description = "A target gaps, last of the checks, runs fgraph shortfall --since main through uv run and breaks on a new gap. Where git has no main it warns naming main and exits 0. Seen by hand before the commit: a package named after no term added in the worktree breaks make gaps, and is removed again. A failure of the gate is mended in the files of the earlier Tasks: src/flowgraph/development/tree_git.py, src/flowgraph/development/types_git.py, src/flowgraph/development/work_tree.py, src/flowgraph/development/no_steps.py, src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/since.py, src/flowgraph/term/model.py, src/flowgraph/parser/shortfall.py, src/flowgraph/parser/views.py, src/flowgraph/parser/refusals.py, tests/functional/fake_git.py, tests/functional/test_shortfall_since.py, tests/development/commit/test_tree_git.py, tests/shortfall/test_modules_of.py, tests/shortfall/test_since.py, tests/term/test_term_text.py, docs/reference.md. Read only: mk/aggregates.mk, mk/logging.mk. Out of bounds: every other file."
 check = "make -n check 2>/dev/null | grep -q 'shortfall --since main'"
 expected_output = "changed: mk/python.mk"
 created = 2026-12-16 11:52:06+00:00
+started = 2026-12-16 12:16:20+00:00
+completed = 2026-12-16 12:22:44+00:00
+commit = "6a8ddc16fb978a8a4c402d7a6374ca1243d9cc39"
+
+[[tasks]]
+id = "T-1966"
+state = "completed"
+title = "Read the files of the state now and of the ref by one rule"
+description = "Both states hold every file under src/ that git does not ignore, whatever its language, and only a Python file is read for its types. The ref stays at three git commands, and now takes a fixed number too. The new test runs fgraph shortfall --since main with nothing changed and finds no new gap, exit 0, for: a package that holds no Python file; a term named by the stem of such a file; an empty folder left under a package; a folder git ignores; a part-of term covered by a type in the module of its whole. It also finds, exit 1, a package with no Python file added and not committed, and a term whose one file, not Python, the branch removed. The reads are proven on real git in tests/development/commit/test_tree_git.py, since a fake hides the difference. fgraph shortfall with no since prints as before. The reference says the rule. May change too: src/flowgraph/shortfall/since.py, src/flowgraph/development/work_tree.py, src/flowgraph/development/no_steps.py, src/flowgraph/development/types_git.py, src/flowgraph/term/model.py, src/flowgraph/parser/shortfall.py, src/flowgraph/parser/refusals.py, tests/functional/test_shortfall_since.py, tests/shortfall/test_modules_of.py, tests/shortfall/test_since.py, tests/term/test_term_text.py, mk/python.mk. Read only: src/flowgraph/development/uncommitted_git.py, src/flowgraph/shortfall/disk.py. Out of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_shortfall_since_unchanged.py tests/development/commit/test_tree_git.py"
+expected_output = "created: tests/functional/test_shortfall_since_unchanged.py; changed: src/flowgraph/development/tree_git.py, src/flowgraph/shortfall/modules.py, src/flowgraph/parser/views.py, tests/development/commit/test_tree_git.py, tests/functional/fake_git.py, docs/reference.md"
+created = 2026-12-16 12:23:57+00:00
+started = 2026-12-16 12:25:52+00:00
+completed = 2026-12-16 12:47:02+00:00
+commit = "7bb8bd01bf457783c51791b387069c1cb324acca"
 
 [[knowledge]]
 kind = "decision"
@@ -101,3 +134,33 @@ about = [
 kind = "finding"
 text = "A work item that adds a package named after no term will stop at make check once S-0331 lands, and its lane cannot mend it alone, since a term is added on main and never on a wi/ branch: the coordinator adds the term on main and the lane takes it with fgraph sync, or the package takes the name of a term. The draft of sonnet-s0331 on main at 441bf8cf3: the suite with the option alone added passed, 10653 tests; the real edit and the new target of make check were not sampled."
 noted = 2026-12-16 11:51:59+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The two states fgraph shortfall --since compares are read by one rule: every file under src/ that git does not ignore names its stem and its folders, whatever its language, and the types come from the Python files. So now is the files git tracks or could add, uncommitted work included, and an empty folder or an ignored one names nothing on either side; a run on REF itself with nothing changed finds no new gap in any repository. It narrows what S-0331#1 calls now; fgraph shortfall with no --since reads the disk as before. Why: the first build read Python files alone at REF, and on main itself a package that holds one HTML file was printed as new, exit 1. Not taken: Python files alone on both sides, which hides a package of another language. Decided by the coordinator on 2026-12-16 from its run on the branch at 6a8ddc16f."
+noted = 2026-12-16 12:23:55+00:00
+about = [
+    "term",
+    "gate",
+]
+
+[[knowledge]]
+kind = "finding"
+text = "A record in a subfolder of its work tree has fgraph shortfall, with or without --since, read src/ at the top of the work tree and never the src/ beside the record, so the gaps of that code are never named. Seen by probe by lane opus-s0331 on 2026-12-16; both states agree, so no false new gap comes of it. Open: whether such a repository is meant to be served. For the close of F-0056."
+noted = 2026-12-16 12:49:39+00:00
+mark = "open"
+about = [
+    "term",
+    "repository",
+]
+
+[[knowledge]]
+kind = "finding"
+text = "A file name that is not UTF-8 ended fgraph shortfall --since in a UnicodeDecodeError traceback, since run_git of src/flowgraph/development/git_command.py decodes what git prints as strict UTF-8; mended for the listings of src/flowgraph/development/tree_git.py alone. The other reads of paths through run_git, as uncommitted_files, branch_files, changed_files and renamed, are inferred to fail alike and not run. Open: a Bug once its steps are run. By lane opus-s0331 on 2026-12-16 on fgraph 0.61.0."
+noted = 2026-12-16 12:49:42+00:00
+mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Limits of fgraph shortfall --since, from the hand-back of lane opus-s0331 on 2026-12-16: a bytecode folder that git does not ignore counts as a file it could add, so it names its package now; a link is a name alone, where fgraph shortfall with no --since follows it and reads its types; not run, a part-of term covered only by a type in a file a sparse checkout leaves off the disk may show as a new gap, and a package name that is not UTF-8 may fail to print."
+noted = 2026-12-16 12:49:44+00:00

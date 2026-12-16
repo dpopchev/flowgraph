@@ -14,7 +14,7 @@ from flowgraph.across.term_document import terms_output
 from flowgraph.brief.path_scope import path_scope
 from flowgraph.brief.read import brief_output
 from flowgraph.context import context_output
-from flowgraph.development.commit import OpenGit, Said
+from flowgraph.development.commit import OpenGit, Said, WorkTree
 from flowgraph.goal.read import goal_output
 from flowgraph.graph import graph_text
 from flowgraph.item.id import id_spelled, is_task_id
@@ -23,6 +23,8 @@ from flowgraph.record import Config, branched
 from flowgraph.record.archive import check_archived
 from flowgraph.shortfall import shortfall_output
 from flowgraph.shortfall.disk import docs_on, modules_on, on_disk, tree_root
+from flowgraph.shortfall.modules import listed_modules
+from flowgraph.shortfall.since import NoWorkTreeError, since_output, state_now, state_of
 from flowgraph.status import tops_of
 from flowgraph.status.next import start_limit_of
 from flowgraph.store.store import Store
@@ -39,6 +41,25 @@ def holds_task(text: str, store: Store) -> bool:
     except TaskNotFoundError:
         return False
     return True
+
+
+def since_said(
+    ref: str, format_: str, store: Store, record: Path, work_tree: WorkTree | None
+) -> Said:
+    """Say the gaps of the state now that the state of the ref has not, the status 1 with one.
+
+    Both states are read by one rule (S-0331#3): the state now is the record in the store and the
+    files under src/ git tracks or could add, uncommitted work included, read from the disk; the
+    state of the ref is read from git in one read of its tree. Raises NoWorkTreeError for a record
+    in no git work tree and UnknownRefError for a ref git does not know.
+    """
+    if work_tree is None:
+        raise NoWorkTreeError
+    folder = record.resolve().relative_to(work_tree.path.resolve()).as_posix()
+    now = state_now(store, listed_modules(work_tree.path, work_tree.source_files()))
+    then = state_of(work_tree.tree_at(ref, folder), folder, ref)
+    out, status = since_output(format_, ref, now, then)
+    return Said(out, status=status)
 
 
 def view_said(
@@ -120,6 +141,8 @@ def view_said(
         case "shortfall":
             root = tree_root(record, open_git)
             work_tree = open_git(record)
+            if args.since is not None:
+                return since_said(args.since, args.format, store, record, work_tree)
             renamed = None if work_tree is None else work_tree.renamed
             return Said(
                 shortfall_output(

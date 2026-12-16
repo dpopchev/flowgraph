@@ -43,6 +43,11 @@ def reads_no_sources(commits: Iterable[str]) -> dict[str, tuple[str | None, str 
     return {}
 
 
+def reads_no_tree(ref: str, record: str) -> dict[str, str] | None:
+    """The `tree_at` of a work tree built without it: no ref is known, so nothing is read."""
+    return None
+
+
 def knows_no_changes(since: datetime) -> list[tuple[datetime, list[str]]]:
     """The `changes_since` of a work tree built without it: no commit is read."""
     return []
@@ -59,7 +64,8 @@ def renames_nothing() -> dict[str, str]:
 
 
 def lists_no_change() -> list[str]:
-    """The `uncommitted_files` of a work tree built without it: it lists no file."""
+    """The `uncommitted_files`, `branch_files` or `source_files` of a work tree built without it:
+    it lists no file."""
     return []
 
 

@@ -70,8 +70,8 @@ def _changes(work_tree: Path, shas: list[str]) -> dict[str, list[tuple[str, str,
     return {sha: files for _, sha, files in found}
 
 
-def _blobs(work_tree: Path, names: list[str]) -> dict[str, str]:
-    """The text of each blob, in one `git cat-file --batch`, undecodable bytes replaced."""
+def read_blobs(work_tree: Path, names: list[str]) -> dict[str, str]:
+    """Adapter: the text of each blob, in one `git cat-file --batch`, undecodable bytes replaced."""
     if not names:
         return {}
     done = subprocess.run(
@@ -114,7 +114,7 @@ def sources_of(work_tree: Path, commits: Iterable[str]) -> dict[str, Sides]:
             first = ends.setdefault(path, [before, after])
             first[1] = after
     moved = {path: pair for path, pair in ends.items() if pair[0] != pair[1]}
-    texts = _blobs(
+    texts = read_blobs(
         work_tree,
         sorted({blob for pair in moved.values() for blob in pair if blob != _ABSENT}),
     )

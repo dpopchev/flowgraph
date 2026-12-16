@@ -26,7 +26,7 @@ invariants = [
 
 [[tasks]]
 id = "T-1951"
-state = "started"
+state = "completed"
 title = "Write the functional test of the types a work item changed, as a strict xfail"
 description = "Every test is xfail strict with the reason S-0329, through fgraph_on_fake and the commit_all of the fake of git, as the test of an Enum in a model does. It holds the Given of the Story, the When in text and in JSON, and one test per fact of the five invariants: the type Order listed under order as changed with the added field; Parcel listed apart as added with its file, under the types no term covers; a removed type listed as removed; a work item whose commits changed no type printing that none changed; a file that is not Python skipped with exit 0. One more test: a type changed by one Task and changed back by the next is not listed. Read only: tests/functional/test_about_enum.py, tests/functional/fake_git.py, src/flowgraph/about/view.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_about_item_types.py"
@@ -34,6 +34,8 @@ guard = true
 expected_output = "created: tests/functional/test_about_item_types.py"
 created = 2026-12-16 08:55:34+00:00
 started = 2026-12-16 08:56:17+00:00
+completed = 2026-12-16 08:58:11+00:00
+commit = "4e80c1e40955f426b8d045eaa22ca3df94854c84"
 
 [[tasks]]
 id = "T-1952"

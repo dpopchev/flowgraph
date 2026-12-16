@@ -35,6 +35,15 @@ class Landing:
     work_tree: WorkTree
 
 
+def check_not_closed(item_id: WorkItemId, store: Store) -> None:
+    """Check that main holds the work item open, before its branch is looked for.
+
+    Raises CompletedAlreadyError for one completed and RemovedAlreadyError for one removed, as
+    every other move says them, so a branch left or gone changes nothing of what is said.
+    """
+    work_item.still_open(store.load_work_item(item_id))
+
+
 def branch_to_land(item: str, found: Sequence[str]) -> str:
     """The one branch of the work item among those found; raises LandError for none or several."""
     if not found:

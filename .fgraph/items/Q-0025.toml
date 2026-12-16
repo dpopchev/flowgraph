@@ -12,3 +12,13 @@ created = 2026-12-16 08:22:10+00:00
 
 [criterion]
 hypothesis = "if the unsaid changes to the types of a term are few enough to act on, then at most 1 in 3 of the last 50 completed work items that changed src/ changed the types of a term they were not about"
+
+[[tasks]]
+id = "T-1950"
+state = "backlog"
+title = "Measure the unsaid changes to the types of a term in the last 50 work items"
+description = "Read-only on every tracked file: the one write is the progress note, made in the worktree of the Spike. The script is a probe kept untracked in the scratch folder. It takes the last 50 completed work items whose commits changed the source folder, reads the top-level types of each matched module before and after each commit of their Tasks, with their bases, fields and Enum members, and compares the changed terms with those the work item and its knowledge lines are about. The matching rule of the code is reused, not written again. The note says how many work items had to be skipped and why."
+check = "fgraph show Q-0025 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
+guard = true
+expected_output = "A progress note on Q-0025 that opens with its proposed answer, yes or no, then the proposed decision, the count of the 50 work items that hold an unsaid change, the count with the project terms alone, the terms flagged most, and five flagged work items each read by hand as a real gap or as noise"
+created = 2026-12-16 08:22:33+00:00

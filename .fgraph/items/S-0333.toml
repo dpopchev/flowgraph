@@ -16,6 +16,16 @@ invariants = [
     "any other Story, Bug or Upkeep completed since the last tag and not verified still holds the release back and is named",
 ]
 
+[[tasks]]
+id = "T-1967"
+state = "backlog"
+title = "Write the functional test of the release of a Story whose criterion is the release, as a strict xfail"
+description = "End to end on the fake of git, one test per fact. Let through, with a Story completed and not verified whose When is fgraph release --version v0.1.0: the tag is made, exit 0; the line S-0001 is verified on the run of v0.1.0: keep the answer with fgraph verify S-0001 --yes TEXT or --no TEXT is printed; no answer is written; the same for the When with runs on main after it, for the When fgraph release --yes runs and for a Story in the form of invariants; the plan is printed for such a Story, exit 0, with no such line. Held as before, exit 2 and no tag: another Story and a Bug not verified beside it, named without it; a Story whose When is fgraph release --help runs or the developer runs fgraph release on main; an Upkeep with the When of the release. A case red today is a strict xfail with the reason S-0333; a case that passes already carries no mark. Read only: tests/functional/test_release_verified.py, tests/functional/command.py, tests/functional/fake_git.py. Out of bounds: every other file."
+check = "uv run pytest -q tests/functional/test_release_by_release.py"
+guard = true
+expected_output = "created: tests/functional/test_release_by_release.py"
+created = 2026-12-16 17:14:56+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Left open by the note S-0333 was filed from, for the developer when it is ordered: whether fgraph release finds such a Story by the words fgraph release in its When, or the coordinator names it with a flag, as fgraph release --verifies S-0004; and whether such a Story should use delivery.tag close instead, which tags at the landing and asks no answer of verify. The note proposes a term: release Story -- a Story whose When is fgraph release, so its criterion runs only after a release."

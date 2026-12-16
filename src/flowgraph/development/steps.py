@@ -22,6 +22,16 @@ def _lists_none(*_: object) -> list[str]:
 
 
 @dataclass(frozen=True)
+class CommitAhead:
+    """A commit main holds that its remote lacks: its whole sha, its subject and the files it
+    changes on its own, a merge by those it changes from every parent."""
+
+    sha: str
+    subject: str
+    files: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class LandingSteps:
     """The steps only a landing takes in a work tree, each bound to it and asked on the checkout
     of main.
@@ -83,6 +93,14 @@ class LandingSteps:
     on its remote and merged into it, a fast-forward when it can be one | raises
     GitError("<branch> tracks no branch of a remote to push to") | refuses: the remote cannot be
     reached, or the merge conflicts (aborted); the branch stays where it was."""
+    ahead: Callable[[str], list[CommitAhead]] = _lands_nothing
+    """ahead(branch) -> each CommitAhead the branch holds that the branch it tracks on its
+    remote lacks, newest first, read after a fetch of it | [] | raises GitError("<branch>
+    tracks no branch of a remote to push to") | refuses: the remote cannot be reached."""
+    push_to: Callable[[str, str], str] = _lands_nothing
+    """push_to(branch, target) -> the name of the remote the branch tracks, the branch there
+    as the branch `target`, no local branch made and no upstream set | raises as ahead |
+    refuses: the remote refuses it, or it is no fast-forward there."""
 
 
 # The steps of a landing in a work tree built without them: each one refuses, as no such work

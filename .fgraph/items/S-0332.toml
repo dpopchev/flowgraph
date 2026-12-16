@@ -1,7 +1,7 @@
 id = "S-0332"
 state = "backlog"
 title = "Raise the landings that name a term whose types they changed and that their work item is not about from none to every one"
-description = "Waits for the numbers of the Spike Q-0025, on which the developer decides whether it is built as written."
+description = "Held on the word of the developer of 2026-12-16 (reshape): not started before the developer orders it. Why: of the last 50 work items that changed src/ 4 would warn and 1 of the 4 was read as useful (Q-0025), while about 14 changed types of no term, which this warning does not see and S-0329 lists. Halt before its start: the developer says whether it is built, changed or removed, once the read of S-0329 has been used. If it is built, error classes are left out, 2 of the 3 false alarms."
 parent = "F-0056"
 realizes = 2
 about = [

@@ -1774,7 +1774,7 @@ id, hours), `config_show` (directory) and `config_set` (directory, key, value). 
 `config_show` give the text their commands print, which have no JSON. The two actions of
 `fgraph config` are two tools, the name of a tool being one word, and `fgraph config unset` is not
 served. A release is refused as on the command line -- nothing completed since the last tag, a work
-item with no answer of `fgraph verify`, a version tagged already or below the last tag -- its one line a tool error. No
+item with no answer of `fgraph verify` (a Story whose When opens with the command that tags aside), a version tagged already or below the last tag -- its one line a tool error. No
 tool takes an approval. config_set refuses development.approver, development.gate and delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file and tracker.resolution-text the
 same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a ninth key being one more
 member, and its one line is a tool error. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
@@ -4951,7 +4951,16 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   so a Spike is not asked; a yes and a no both count as an answer. It is read
   from the row of each work item completed since the last tag
   (`WorkItemRow.verified`), every completed one when there is no tag, and a
-  `--version` asked for does not pass it. It is an `UnverifiedError`, a
+  `--version` asked for does not pass it. One Story is left out of it: a Story
+  whose When opens with the command that tags, `fgraph release` alone, with or
+  without `runs`, or with `--yes`, `--patch`, `--minor` or `--version X`,
+  whatever words follow (`RELEASE_WHEN` of `release_since.py`), since a release
+  cannot wait for the answer of the Story it is the criterion of. A When that
+  opens otherwise, a Bug and an Upkeep are asked as before; the flag and the
+  version of the When are not compared with those of the release. The release
+  writes no answer: after the tag it prints for each such Story
+  `S-0001 is verified on the run of v0.1.0: keep the answer with fgraph verify S-0001 --yes TEXT or --no TEXT`,
+  never with the plan, and the answer, yes or no, is kept with `fgraph verify`. It is an `UnverifiedError`, a
   `ReleaseError`, and `release_landing` is not asked: the tag of a landing
   asks for no answer (S-0149). A release of commits alone is tagged by
   `--patch` and `--version` on a commit on main since the tag, the plain call, `--yes`

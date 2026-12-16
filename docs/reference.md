@@ -2100,7 +2100,7 @@ A release with nothing completed since the last tag is refused under the plain c
 `--yes` and `--minor`. `--patch` and `--version` tag it all the same on a commit on main since the tag.
 With no such commit every flag is refused. One while a Story, a Bug or an Upkeep
 completed since the last tag holds no answer of `fgraph verify`, yes or no, is refused
-too, each one named. Each exits 2
+too, each one named, a Story whose criterion is the release aside (below). Each exits 2
 and tags nothing, and so does a release run off the checkout of `main`, as a
 start is:
 
@@ -2116,6 +2116,23 @@ fgraph release --version v0.1.5
 
 fgraph release --yes
 # fgraph: error: S-0003 not verified since v0.2.1: no release -- run fgraph verify on each first
+```
+
+One Story is let through with no answer: a Story whose criterion is the release,
+which a release cannot wait on. Its When opens with `fgraph release` alone, with
+or without `runs`, or with `--yes`, `--patch`, `--minor` or `--version X`,
+whatever words follow, as `fgraph release --version v0.1.0 runs on main`. A When
+that opens otherwise, as `the developer runs fgraph release`, or holds another
+flag, as `--help`, is asked as before, and so are a Bug and an Upkeep. The flag
+and the version of the When are not compared with those of the release, and the
+release writes no answer. After the tag is made, and not with the plan, it
+prints for each such Story that it is verified on the run of the tag, and the
+answer is still yours to keep with `fgraph verify`, yes or no:
+
+```sh
+fgraph release --version v0.1.0
+# tagged v0.1.0 at ff6066e
+# S-0001 is verified on the run of v0.1.0: keep the answer with fgraph verify S-0001 --yes TEXT or --no TEXT
 ```
 
 A Spike closes on its own answer and is not asked; a no is an answer, and the

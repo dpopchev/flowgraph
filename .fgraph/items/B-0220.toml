@@ -1,0 +1,16 @@
+id = "B-0220"
+state = "backlog"
+title = "Cut the tags a landing under delivery.main = \"pull-request\" pushes for a commit the remote main lacks from every one seen to none"
+about = [
+    "landing",
+    "release",
+    "record-pull-request",
+]
+created = 2026-12-16 21:33:23+00:00
+filed_during = "S-0336"
+
+[criterion]
+observed = "with delivery.tag = close and a commit of the record main holds beyond its remote, fgraph land S-0001 prints landed S-0001 at 445bc93 and tagged v0.1.0 at 59812c5, the local merge of the catch-up, and pushes the tag before the record is carried; with the record-pull-request left open it exits 0, the remote holds v0.1.0 and its main does not hold 59812c5"
+expected = "the tag a landing pushes names a commit the remote main holds when the tag is pushed, with the record-pull-request carried or left open"
+steps = "A run needs the pull requests of a tracker, so no command alone shows it from an empty repository; with the fakes of tests/functional/fake_git.py and tests/tracker/pushed.py: the setup of tests/functional/land_record_setup.py with tag = \"close\" under its delivery table; fgraph add story 'Another Story' --given g --when w --then t on main; a tracker that merges the pull request of S-0001 and leaves the record-pull-request active; fgraph land S-0001"
+seen_on = "cf7b139d2"

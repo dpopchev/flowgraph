@@ -26,6 +26,15 @@ guard = true
 expected_output = "created: tests/functional/test_release_by_release.py"
 created = 2026-12-16 17:14:56+00:00
 
+[[tasks]]
+id = "T-1968"
+state = "backlog"
+title = "Release the Story whose criterion is the release without an answer of verify"
+description = "A Story not verified is left out of the refusal when its When opens as the decisions of S-0333 say; every other item is refused and named as before. Its line is printed after a tag is made and pushed, never with the plan, and no answer is written. The release of a version below the last tag is refused first, as before (B-0197#2). The fake of the store in tests/development/release/test_release.py answers the When of a Story, and no case of it is weakened. The xfail marks leave. Both modules stay under 250 lines. Read only: src/flowgraph/store/store.py, tests/functional/command.py, tests/functional/fake_git.py. Out of bounds: every other file."
+check = "uv run pytest -q --runxfail tests/functional/test_release_by_release.py tests/development/release/test_release.py"
+expected_output = "changed: src/flowgraph/development/release_since.py, src/flowgraph/development/release.py, tests/development/release/test_release.py, tests/functional/test_release_by_release.py"
+created = 2026-12-16 17:14:57+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Left open by the note S-0333 was filed from, for the developer when it is ordered: whether fgraph release finds such a Story by the words fgraph release in its When, or the coordinator names it with a flag, as fgraph release --verifies S-0004; and whether such a Story should use delivery.tag close instead, which tags at the landing and asks no answer of verify. The note proposes a term: release Story -- a Story whose When is fgraph release, so its criterion runs only after a release."

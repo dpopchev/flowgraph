@@ -1,0 +1,15 @@
+id = "B-0221"
+state = "backlog"
+title = "Cut the refused pushes of the tag of a release that name no command to run from every one to none"
+about = [
+    "release",
+    "delivery",
+]
+created = 2026-12-16 22:05:00+00:00
+filed_during = "S-0336"
+
+[criterion]
+observed = "fgraph release --yes exits 2 with the words of git and v0.1.0 is tagged at SHA, it is not pushed, and names no command; fgraph release --version v0.1.0 then says v0.1.0 is tagged already, and fgraph release --yes says nothing is completed since v0.1.0, so no run of fgraph pushes the tag"
+expected = "the error ends with the command that pushes it: v0.1.0 is tagged at SHA, it is not pushed -- run git push origin refs/tags/v0.1.0:refs/tags/v0.1.0, exit 2, as the refused last push of main of a landing names its own"
+steps = "git init --bare -b main o.git; git init -b main r; cd r; fgraph init; fgraph config set delivery.push true; fgraph add story 'Say hello' --given g --when w --then t; fgraph add task 'Write hello' --parent S-0001 --output 'hello'; fgraph start S-0001; fgraph start T-0001; fgraph complete T-0001; fgraph complete S-0001; fgraph verify S-0001 --yes 'it prints'; git remote add origin ../o.git; git push -u origin main; printf '#!/bin/sh\\nwhile read a b ref; do case $ref in refs/tags/*) echo refused by the hook >&2; exit 1;; esac; done\\n' > ../o.git/hooks/pre-receive; chmod +x ../o.git/hooks/pre-receive; fgraph release --yes; fgraph release --version v0.1.0; fgraph release --yes"
+seen_on = "0.63.0"

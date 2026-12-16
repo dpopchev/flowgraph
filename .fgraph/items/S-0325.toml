@@ -103,12 +103,13 @@ commit = "ce0073848b33dd08eb6b03bd42155cf28406d0f6"
 
 [[tasks]]
 id = "T-1931"
-state = "backlog"
+state = "started"
 title = "Document the commands that read a Risk"
 description = "Changes docs/reference.md and docs/domain-model.md. The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: src/flowgraph/graph/view.py, src/flowgraph/graph/read.py, src/flowgraph/shortfall/items.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_supersede.py, src/flowgraph/across/relation_depends.py, src/flowgraph/across/knowledge_unreached.py, src/flowgraph/command/place.py, src/flowgraph/brief/read.py, src/flowgraph/brief/document.py, src/flowgraph/about/view.py, src/flowgraph/about/through.py, src/flowgraph/about/several.py, src/flowgraph/about/document.py, src/flowgraph/about/waits.py, src/flowgraph/about/carried.py, src/flowgraph/about/file.py, src/flowgraph/criterion/__init__.py, src/flowgraph/parser/command.py, src/flowgraph/cli.py, src/flowgraph/said_warnings.py, src/flowgraph/status/text.py, src/flowgraph/status/view.py, tests/functional/test_risk_read.py, tests/functional/test_mcp_risk_reads.py, tests/functional/test_watch_risks.py, tests/functional/test_add_risk.py, tests/functional/test_risk_unread.py, tests/functional/test_risk_work.py, tests/functional/test_risks_block.py, tests/functional/test_feature_risks.py, tests/functional/test_about_term.py, tests/functional/test_about_file_refused.py, tests/functional/test_about_item_refused.py, tests/functional/test_brief.py, tests/criterion/test_invariants.py.\nRead only: README.md, docs/agents.md.\nOut of bounds: the paragraph of docs/reference.md on the remove of a Risk."
 check = "! grep -qE 'does not take a Risk yet|does not read a Risk yet|not implemented yet: fgraph' docs/reference.md docs/domain-model.md && grep -qF 'answer a Risk as their commands do (S-0325)' docs/reference.md && uv run pytest -q tests/functional/test_risk_read.py tests/functional/test_mcp_risk_reads.py tests/functional/test_watch_risks.py"
 expected_output = "docs/reference.md and docs/domain-model.md say how each command reads a Risk, the three options that refuse one, and the block in the frame of watch; no line says a Risk is not read yet."
 created = 2026-12-15 23:47:45+00:00
+started = 2026-12-16 00:02:10+00:00
 
 [[knowledge]]
 kind = "finding"

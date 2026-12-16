@@ -23,6 +23,7 @@ from flowgraph.development import (
     rename_git,
     since_git,
     tag_git,
+    types_git,
     uncommitted_git,
 )
 from flowgraph.development.branch import MAIN
@@ -44,6 +45,7 @@ from flowgraph.development.no_steps import (
     lists_no_tracked_change,
     merges_nothing,
     names_no_rule,
+    reads_no_sources,
     renames_nothing,
     touches_no_path,
     tracks_nothing,
@@ -91,6 +93,12 @@ class WorkTree:
     changed_files_of: Callable[[Iterable[str]], dict[str, list[str] | None]] = knows_no_commits
     """changed_files_of(commits) -> each commit given, an empty text left out, with what
     changed_files answers for it, read from git all at once, however many (B-0139)."""
+    sources_of: Callable[[Iterable[str]], dict[str, tuple[str | None, str | None]]] = (
+        reads_no_sources
+    )
+    """sources_of(commits) -> each Python file under src/ the commits changed, with its text before
+    the first commit that touched it and after the last, None where it is absent on that side,
+    in three git commands however many (S-0329); a commit git does not know is left out."""
     changes_since: Callable[[datetime], list[tuple[datetime, list[str]]]] = knows_no_changes
     """changes_since(since) -> the committer time in UTC and the paths from the top of each commit
     of the history of HEAD committed at or after since, a merge by what it brought to its first
@@ -168,6 +176,7 @@ def open_git(directory: Path) -> WorkTree | None:
         ignores=partial(git.ignores, top),
         changed_files=partial(git.changed_files, top),
         changed_files_of=partial(changed_git.changed_files_of, top),
+        sources_of=partial(types_git.sources_of, top),
         changes_since=partial(since_git.changes_since, top),
         uncommitted_files=partial(uncommitted_git.uncommitted_files, top),
         branch_files=partial(uncommitted_git.branch_files, top, MAIN),

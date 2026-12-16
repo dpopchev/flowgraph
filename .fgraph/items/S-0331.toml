@@ -50,6 +50,15 @@ check = "uv run pytest -q tests/shortfall/test_modules_of.py tests/term/test_ter
 expected_output = "changed: src/flowgraph/shortfall/modules.py, src/flowgraph/term/model.py; created: tests/shortfall/test_modules_of.py, tests/term/test_term_text.py"
 created = 2026-12-16 11:52:02+00:00
 
+[[tasks]]
+id = "T-1959"
+state = "backlog"
+title = "Add the comparison of the gaps of two states"
+description = "Pure over the terms and the Modules of two states: terms_no_module and packages_no_term run on each, and a gap is new when its subject is in the list now and not in that of the ref. It gives the text, the JSON of the two kinds, the exit status 1 or 0, and the refusal of a ref git does not know or of a record in no git work tree. Tests: a new package, a term added with no module, an old gap, a part-of term covered by the type of its whole, a gap closed, none new, the two states equal. Read only: src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/document.py, src/flowgraph/shortfall/model.py. Out of bounds: every other file."
+check = "uv run pytest -q tests/shortfall/test_since.py"
+expected_output = "created: src/flowgraph/shortfall/since.py, tests/shortfall/test_since.py"
+created = 2026-12-16 11:52:03+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "fgraph shortfall --since REF prints the gaps of the kinds term-no-module and package-no-term that the state now has and REF has not, and exits 1 with one, 0 with none, 2 for a refusal. Now is the disk under src/ and the record as fgraph shortfall reads them, uncommitted work included; REF is read from git, its files under src/ and its terms, in a fixed number of commands, and nothing is stored. With none it prints: no new gap since REF. A ref git does not know, or a record in no git work tree, is refused and named. The tool shortfall of fgraph mcp takes no since, so the list of tools keeps its size. The target gaps of mk/python.mk runs it last in make check, about 6 s of 5 minutes by the estimate of the draft; where git has no main, as a pipeline on a detached commit, it warns naming main and exits 0. Not taken: a read of HEAD as now, which hides uncommitted work; origin/main tried when main is absent. Decided by the coordinator on 2026-12-16 from the draft of drafter sonnet-s0331."

@@ -51,12 +51,13 @@ commit = "09aa8d0e69376c0dec175234150b8a9e948bac84"
 
 [[tasks]]
 id = "T-1972"
-state = "backlog"
+state = "started"
 title = "Add the git steps that list the commits main holds beyond its remote and push main to a branch of the remote"
 description = "It changes src/flowgraph/development/record_git.py (new), src/flowgraph/development/steps.py (two fields with defaults and the data type of a commit ahead), src/flowgraph/development/work_tree.py, tests/functional/fake_git.py (both steps; it refuses the pushes of the branches a test names and keeps every push asked) and tests/development/git/test_record_git.py (new; on a local bare repository). A commit with one parent is judged against that parent and a merge by the files it changes from every parent (git log -c --name-only), so a merge made by the catch-up lists none. push_to pushes refs/heads/main to refs/heads/TARGET, makes no local branch and sets no upstream; a refused push or one that is no fast-forward is a GitError naming the command. Read only: src/flowgraph/development/pull_git.py, src/flowgraph/development/git.py, src/flowgraph/development/git_command.py. Out of bounds: catch_up, governed by Q-0015#2 and B-0173#3."
 check = "uv run pytest -q -p no:cacheprovider tests/development/git/test_record_git.py"
 expected_output = "src/flowgraph/development/record_git.py, bound on LandingSteps by open_git, holds two steps: ahead fetches the remote main and gives each commit main holds that it lacks, newest first, with its sha, its subject and the files it changes on its own; push_to pushes main to a named branch of that remote"
 created = 2026-12-16 19:43:23+00:00
+started = 2026-12-16 19:50:03+00:00
 
 [[tasks]]
 id = "T-1973"

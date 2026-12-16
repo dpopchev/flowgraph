@@ -14,6 +14,11 @@ agent = "sonnet-b0207"
 commit = "fb43ac7c2"
 filed_during = "S-0327"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0207 on 2026-12-16 with the code of main that holds the landing fb43ac7c2, 2 runs in throwaway repositories of real git, each as predicted. (1) Its steps as written: mitigated without and with --commit each print \"R-0001 has Tasks to complete first: T-0002\", exit 2; resolved closes the Risk, exit 0; resolved again prints \"R-0001 is completed already\", exit 2; main, the status, the branches and the worktrees the same before and after each refused command. (2) A Risk with every Task completed still lands with the answer mitigated, \"landed R-0001 at 5bbfe79\", and a complete after it prints \"R-0001 is completed already\", exit 2."
+on = 2026-12-16 06:27:36+00:00
+
 [criterion]
 observed = "Three of the last four commands exit 2 and write nothing. The first, mitigated with T-0002 unfinished, prints: fgraph: error: R-0001 is completed with --commit: the development is on, development.enabled = true. The second, the same with --commit, prints: fgraph: error: R-0001 has Tasks to complete first: T-0001, T-0002, though T-0001 is completed. The fourth, resolved of the Risk the third closed, prints the line of the first."
 expected = "Three of the last four commands exit 2 and write nothing. The first and the second print: fgraph: error: R-0001 has Tasks to complete first: T-0002. The fourth prints: fgraph: error: R-0001 is completed already."

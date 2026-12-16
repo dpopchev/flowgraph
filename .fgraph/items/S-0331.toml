@@ -99,12 +99,13 @@ commit = "5f89fe6baa5f15aacae086d3110763f10dd4a523"
 
 [[tasks]]
 id = "T-1962"
-state = "backlog"
+state = "started"
 title = "Add the check of the new gaps to make check"
 description = "A target gaps, last of the checks, runs fgraph shortfall --since main through uv run and breaks on a new gap. Where git has no main it warns naming main and exits 0. Seen by hand before the commit: a package named after no term added in the worktree breaks make gaps, and is removed again. A failure of the gate is mended in the files of the earlier Tasks: src/flowgraph/development/tree_git.py, src/flowgraph/development/types_git.py, src/flowgraph/development/work_tree.py, src/flowgraph/development/no_steps.py, src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/since.py, src/flowgraph/term/model.py, src/flowgraph/parser/shortfall.py, src/flowgraph/parser/views.py, src/flowgraph/parser/refusals.py, tests/functional/fake_git.py, tests/functional/test_shortfall_since.py, tests/development/commit/test_tree_git.py, tests/shortfall/test_modules_of.py, tests/shortfall/test_since.py, tests/term/test_term_text.py, docs/reference.md. Read only: mk/aggregates.mk, mk/logging.mk. Out of bounds: every other file."
 check = "make -n check 2>/dev/null | grep -q 'shortfall --since main'"
 expected_output = "changed: mk/python.mk"
 created = 2026-12-16 11:52:06+00:00
+started = 2026-12-16 12:16:20+00:00
 
 [[knowledge]]
 kind = "decision"

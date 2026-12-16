@@ -153,3 +153,9 @@ about = [
     "term",
     "repository",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A file name that is not UTF-8 ended fgraph shortfall --since in a UnicodeDecodeError traceback, since run_git of src/flowgraph/development/git_command.py decodes what git prints as strict UTF-8; mended for the listings of src/flowgraph/development/tree_git.py alone. The other reads of paths through run_git, as uncommitted_files, branch_files, changed_files and renamed, are inferred to fail alike and not run. Open: a Bug once its steps are run. By lane opus-s0331 on 2026-12-16 on fgraph 0.61.0."
+noted = 2026-12-16 12:49:42+00:00
+mark = "open"

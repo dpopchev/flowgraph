@@ -6,6 +6,7 @@ Pure: the rows of the push are given, the steps come back; nothing is sent.
 from collections.abc import Sequence
 
 from flowgraph.record.tracker import Tracker
+from flowgraph.tracker.earlier import sent_since
 from flowgraph.tracker.last import Last
 from flowgraph.tracker.plan import PlanRow, plan_text
 from flowgraph.tracker.port import ExternalName, Step
@@ -28,11 +29,13 @@ def _changed(before: Sequence[PushRow] | None, after: Sequence[PushRow]) -> list
     ]
 
 
-def _accepted(row: PushRow, last: Last) -> tuple[str, ...]:
+def _accepted(row: PushRow, last: Last, tracker: Tracker) -> tuple[str, ...]:
     """The states besides its own a counterpart may hold and still be stepped: the one last
-    written; none when it is not known."""
+    written and those a move can have sent since; none when it is not known."""
     state = last.get(str(row.external_name), {}).get("state")
-    return () if state is None else (state,)
+    if state is None:
+        return ()
+    return (state, *sent_since(state, row.bucket, tracker.states))
 
 
 def steps_of(
@@ -57,7 +60,7 @@ def steps_of(
             tracker.tags.get(row.kind),
             tracker.tag_blocked,
             row.blocked,
-            _accepted(row, last or {}),
+            _accepted(row, last or {}, tracker),
         )
         for row in changed
     ]

@@ -2773,11 +2773,15 @@ a person put on it. So after a move of an item a push sends its state, and a
 second run creates nothing, writes nothing, prints nothing, exits 0 and makes
 no commit; a work item added later is created under the name its Feature holds.
 A failure of the tracker while bringing a counterpart in step ends the push with
-exit 2 as a failed create does. A counterpart whose state in the tracker is neither
-the one its item implies nor the one the push last wrote (a drift, as
-`fgraph tracker drift` lists it, for instance a removal made in the tracker) is left
-as it is: nothing is written to it, its last-written value is kept so it stays a drift
-for `fgraph tracker pull`, and one line on the error output names it, the exit staying 0:
+exit 2 as a failed create does. A push steps a counterpart in one of three states: the
+one its item implies, the one the push last wrote, or one fgraph sent after that and
+before the one the item implies. An item last written To Do and now completed may so
+be in Doing, since `fgraph start` sent Doing. An item last written Done is not
+stepped from Doing: a person moved it back. Any other state is a drift, as
+`fgraph tracker drift` lists it, a removal made in the tracker for instance. The
+counterpart is left as it is: nothing is written to it, its last-written value is
+kept so it stays a drift for `fgraph tracker pull`, and one line on the error output
+names it, the exit staying 0:
 
 ```sh
 fgraph tracker push
@@ -2806,8 +2810,11 @@ fgraph start S-0002
 ```
 
 A move steps a counterpart only while its state in the tracker is the one its item
-implies now, the one the push last wrote or the one it implied before the move; a
-counterpart in any other state, a removal made in the tracker for instance, is left
+implies now, the one the push last wrote, the one it implied before the move, or one
+fgraph sent after the last write and before the one the item implies now. One case
+cannot be told apart from that: a person who moved the item to Doing by hand before
+fgraph wrote that state. A counterpart in any other state, a removal made in the
+tracker for instance, is left
 as it is: nothing is written to it, the move stands, the exit stays 0 and one line
 names it, so `fgraph tracker pull` resolves it:
 

@@ -37,3 +37,11 @@ supersedes = [
     "B-0202#2",
     "B-0205#3",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The Task of B-0206 is the draft of sonnet-b0206 of 2026-12-16 on main at 03b73b6c7 (sample edit, 10566 passed), agreed by the coordinator as drafted. The state on main is read before the branch is looked for, by the function every other command refuses a closed item with. Run with it: a landing interrupted before its complete is written, and the second landing of a merged pull request (fake tracker), still finish, since the item is started on main until then. The conflict of B-0205#3 needs the item blocked in its worktree; without it main said removed already before. With it a landing of an id the record does not hold says so, where it said it has no branch. Noted by the coordinator on 2026-12-16."
+noted = 2026-12-16 06:04:34+00:00
+about = [
+    "landing",
+]

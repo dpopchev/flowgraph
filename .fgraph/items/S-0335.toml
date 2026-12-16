@@ -56,13 +56,15 @@ commit = "7466c7cdd50400ed35686959f2d4fdcd491ecc6a"
 
 [[tasks]]
 id = "T-1979"
-state = "started"
+state = "completed"
 title = "Carry the completion of a landing by a record-pull-request in place of the pushes of main"
 description = "It changes src/flowgraph/command/land.py (neither push of main under the key; the carry as the last step, after the install, under delivery.push, its lines appended; the docstrings; 250 lines or fewer), src/flowgraph/command/land_record.py (the carry through carry and carried_lines), src/flowgraph/parser/land_command.py (the help of the landing names the carried line), tests/functional/test_land_help_landing.py, tests/functional/test_land_record_pull.py (new), docs/reference.md (the paragraph on the delivery and that on delivery.main, with an example of the line), docs/domain-model.md (the bullets on delivery.push and delivery.main) and README.md (the sentence on delivery.main). One record-pull-request holds the completion, the start of the next work item and the note of the install. With delivery.push = false nothing is carried: the record waits for fgraph record push. A test of invariant 3 leaves the count out, which B-0218 mends. Read only: src/flowgraph/command/record_pull_request.py, src/flowgraph/command/land_pull.py, src/flowgraph/command/land_checks.py, src/flowgraph/command/land_install.py, src/flowgraph/development/delivery.py, src/flowgraph/development/commit.py, src/flowgraph/tracker/port.py, tests/functional/land_record_setup.py, tests/functional/land_setup.py, tests/tracker/landing.py, tests/tracker/pushed.py, tests/functional/fake_git.py. Out of bounds: the release with its bump and install note (S-0336); the approver developer, the next Task of S-0335."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_record_pull.py"
 expected_output = "src/flowgraph/command/land_record.py: under delivery.main = \"pull-request\" and delivery.push, fgraph land S-0001 ends with the line carried N commits of the record to main by its record-pull-request URL at SHORT, exit 0, S-0001 completed, no push of main made, and main holds nothing its remote lacks, also where main held a commit of the record the pull request of S-0001 lacks; with delivery.main left out main is pushed as before"
 created = 2026-12-16 20:42:33+00:00
 started = 2026-12-16 20:46:28+00:00
+completed = 2026-12-16 20:50:51+00:00
+commit = "0dc99b8a604db5592dbec34be906ae4b87c9ac0f"
 
 [[tasks]]
 id = "T-1980"

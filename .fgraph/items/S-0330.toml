@@ -31,3 +31,9 @@ about = [
     "landing",
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of S-0330 by haiku-s0330 on 2026-12-16 does not know the tests its real edit breaks: its sample ran git directly in src/flowgraph/command/land.py and failed 364 tests with 39 errors (baseline 10614 passed), since the fakes of the suite answer no subprocess. The read of the changed files has to be a field of WorkTree with a default, as T-1953 of S-0329 adds one, so it changes src/flowgraph/development/work_tree.py, src/flowgraph/development/no_steps.py and tests/functional/fake_git.py, which S-0329 changes too: S-0330 waits for its landing, and its Tasks are drafted again on that main. Pinned outputs of a landing: tests/functional/test_land_run_line.py and tests/functional/test_land_delivered.py. Settled when the Tasks are filed."
+noted = 2026-12-16 08:58:04+00:00
+mark = "open"

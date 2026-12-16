@@ -1,0 +1,24 @@
+id = "S-0334"
+state = "backlog"
+title = "Raise the record commits that one command brings to a main which takes pull requests alone from none to every one"
+description = "Governed by Q-0015#2 (src/flowgraph/command/land_pull.py, src/flowgraph/development/pull_git.py) and B-0173#3 (src/flowgraph/development/pull_git.py), both kept, and by the standing decision of F-0057. It adds the key delivery.main. Facts from the read of opus-f0057 on 2026-12-16: PullRequestAsked.linked is required today and a record-pull-request is linked to no work item; complete_request sets no merge strategy, and a squash or a rebase would leave main holding commits its remote lacks. The wait bound is about 5 minutes and is told apart from the 10 s of B-0172. Held against a fake host alone: a run on a host with such a policy needs a repository the developer names."
+parent = "F-0057"
+realizes = 2
+about = [
+    "record",
+    "delivery",
+    "record-pull-request",
+]
+complexity = "high"
+created = 2026-12-16 19:20:05+00:00
+
+[criterion]
+given = "a record with delivery.main = \"pull-request\", a tracker set and development.approver = agent, on a main that holds three commits of the record its remote lacks, the remote refusing every direct push of main"
+when = "fgraph record push runs"
+invariants = [
+    "one pull request carries the three commits, it is completed with a merge commit, and one line names the count, the pull request and the merge commit, exit 0",
+    "after it main holds nothing its remote lacks, and no direct push of main was made",
+    "with nothing to carry it opens no pull request, says so in one line and exits 0",
+    "a commit of main that the remote lacks and that changes a file outside the record is refused by name, exit 2, with nothing pushed and no pull request opened",
+    "a pull request of the record not merged within the wait bound is named as open, exit 0, and the next run takes up that same pull request and opens no second one",
+]

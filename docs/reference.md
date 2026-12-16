@@ -2237,6 +2237,29 @@ fgraph release --yes
 # installed: make install passed
 ```
 
+`[delivery] main` says how the remote `main` takes the commits of `main`:
+`push`, the default, or `pull-request`, where a policy of the host refuses every
+direct push of `main`. Under `pull-request`, with a tracker set and
+`development.approver = agent`, `fgraph record push`, run on `main`, carries the
+commits `main` holds beyond its remote by one record-pull-request: it catches
+`main` up, pushes it to the branch `fgraph/record` of the remote, opens a pull
+request to `main` linked to no work item, approves it, completes it with a merge
+commit (`noFastForward`, so `main` then holds nothing its remote lacks) and catches
+`main` up again. It prints one line and exits 0; with nothing to carry it opens no
+tracker and says so. Under `push` it is refused with exit 2, naming the key and the
+command that sets it, and so it is with no tracker, naming `tracker.name`, and off
+`main`. Under `development.approver = developer` it prints one `[WARN]` line, that
+it is not implemented yet, and pushes nothing. The key is the developer's to set:
+`config_set` of the tools refuses it.
+
+```sh
+fgraph config set delivery.main pull-request
+fgraph record push
+# carried 3 commits of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 at 5d1e0a2
+fgraph record push
+# nothing to carry: main holds no commit its remote lacks
+```
+
 The delivery tags `main` at a landing when the record says so:
 
 ```toml

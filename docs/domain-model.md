@@ -5015,6 +5015,22 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   that holds its commit alone (`src/flowgraph/across/done_item.py`): `installed no`
   until that release, `yes` after, a progress line noted earlier not read. Any other
   value is refused with exit 2, naming the two words.
+- `[delivery] main` is one word of the enum `MainTakes`
+  (`src/flowgraph/record/layers.py`): `push`, the default, or `pull-request`, a main
+  that takes pull requests alone (F-0057#2). Under it `fgraph record push`
+  (`src/flowgraph/command/record_push.py`, the shell) carries the commits of main its
+  remote lacks by one record-pull-request: the parts are in
+  `src/flowgraph/command/record_pull_request.py` -- `tracked_record` opens the tracker
+  with a pull request linked to no work item, `carry` answers `Carried`,
+  `NothingToCarry` or `LeftOpen` and `carried_lines` says each. The git steps are
+  `ahead` and `push_to` of `LandingSteps` (`src/flowgraph/development/record_git.py`):
+  the commits main holds beyond its remote, newest first, each with the files it
+  changes on its own (a merge from every parent, so the merge of a catch-up lists
+  none), and main pushed to the branch `fgraph/record` of the remote, no local branch
+  made. The completion asks `MergeKind.MERGE_COMMIT` of the tracker port
+  (`noFastForward` in Azure DevOps), since a squash or a rebase would leave main
+  holding commits its remote lacks; a landing asks `REPOSITORY_DEFAULT`, as S-0283
+  decided.
 - `fgraph show` of a completed work item ends its text with `Done` and its JSON
   holds `done` (`null` before the completion): the six steps
   merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off` with its

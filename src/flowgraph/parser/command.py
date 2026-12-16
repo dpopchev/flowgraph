@@ -25,6 +25,7 @@ from flowgraph.command.block import block_named, unblock_named
 from flowgraph.command.note import note_named
 from flowgraph.command.place import place_line
 from flowgraph.command.react import reacted
+from flowgraph.command.record_push import record_push_said
 from flowgraph.command.remove import remove_named
 from flowgraph.command.start import start_feature_item
 from flowgraph.command.tracker_pull import tracker_said
@@ -233,6 +234,8 @@ def command_said(
             return sync_branch(record, open_git, config)
         case "tracker":
             return tracker_said(args, store, config, open_tracker, record, open_git, now)
+        case "record":
+            return record_push_said(record, open_git, config, open_tracker, now, wait)
         case "status":
             limit = start_limit_of(config)
             tops = tops_asked(tops_of(config.status), every=args.all, backlog=args.backlog)

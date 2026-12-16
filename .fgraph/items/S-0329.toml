@@ -32,6 +32,15 @@ guard = true
 expected_output = "created: tests/functional/test_about_item_types.py"
 created = 2026-12-16 08:55:34+00:00
 
+[[tasks]]
+id = "T-1952"
+state = "backlog"
+title = "Add the comparison of the types in two texts of a source file"
+description = "A pure module: changed_types takes, per path, the text before and the text after, each a text or none, with the terms and their part-of map, and answers the types added, changed and removed under each term and under no term, each with its path and its detail, as + total: int, - total: int or + base X, and the paths that are not Python. A path is matched to a term by the rule of Q-0010#3, its stem or any kept folder equal under normal; a part-of term is matched by a type of the module of its whole (S-0304), with matches and wholes_of. The types are read with types_of. The tests hold a field added, a type added, a type removed, an Enum member, a part-of type, a type of no term, a file that is not Python, a file deleted and no change. Read only: src/flowgraph/about/model.py, src/flowgraph/about/modelled.py, src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/parts.py. Out of bounds: every other file."
+check = "uv run pytest -q tests/about/test_changed_types.py"
+expected_output = "created: src/flowgraph/about/changed.py and tests/about/test_changed_types.py"
+created = 2026-12-16 08:55:36+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The types a work item changed are the net of its Task commits, per file: the text before its first commit that touched the file against the text after its last, so a type changed and changed back is not listed, and one added then changed is listed as added. A work item with no commit prints no types line and its JSON key is null; one whose commits changed no type prints types  none changed. A file that is not Python is skipped and named on the error stream, as the read of a term does, exit 0. The read takes three git commands whatever the number of commits, since the log names the blobs and does not hold their text; B-0139#2 holds in its aim, never one read per commit. Limit: a change of the same file that a sync brought in between two Tasks is counted as the work item's. Not taken: the union over the commits, which lists what a later Task took back. Decided by the coordinator on 2026-12-16 from the draft of drafter sonnet-s0329 (sample edit in a clone, 10611 passed, 3 failed as named in the Tasks)."

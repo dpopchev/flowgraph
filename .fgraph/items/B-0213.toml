@@ -1,5 +1,5 @@
 id = "B-0213"
-state = "started"
+state = "completed"
 title = "Cut the landings that rename a governed file and print no governed line for it from every one to none"
 about = [
     "landing",
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-16 18:02:09+00:00
 started = 2026-12-16 23:24:41+00:00
+completed = 2026-12-16 23:35:29+00:00
 agent = "haiku-b0213"
+commit = "a844ba6c5"
 filed_during = "S-0330"
 
 [criterion]

@@ -20,6 +20,11 @@ depends_on = [
     "S-0334",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by opus-s0335 on main at d4bbeb645 on 2026-12-16, against the fakes of git and of the tracker and, for the last invariant, by the CLI on real git with a local bare remote; never a real host. (1) landed S-0001 at ffc95f1, then carried 1 commit of the record to main by its record-pull-request .../pullrequest/2 at 7c31144, exit 0, S-0001 completed and nothing ahead of the remote main. (2) the pushes were the branch and main to fgraph/record, none of main. (3) with a commit of the record the pull request lacked: landed, carried, exit 0, the count one too high by the merge of the catch-up (B-0218). (4) .../pullrequest/2 is open: 1 commit of the record waits for its merge -- run fgraph record push again once it is merged, exit 0, S-0001 completed. (5) with delivery.main left out the output is that of 068008c5d line for line, pushed main to origin. Beside the criterion: under the approver developer one [WARN] line, nothing opened, approved or completed for the record, exit 0; a refused push of fgraph/record keeps every line, exit 2, and the rerun is refused as completed already and moves nothing."
+on = 2026-12-16 21:09:14+00:00
+
 [criterion]
 given = "a record with delivery.main = \"pull-request\", delivery.push = true, development.merge = \"pull-request\", a tracker set and development.approver = agent, the remote refusing every direct push of main, and a started Story S-0001 whose Tasks are completed"
 when = "fgraph land S-0001 runs"

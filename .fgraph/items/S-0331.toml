@@ -51,12 +51,13 @@ commit = "1a416ff37452b4865cd51dad8e9d7c235dd69270"
 
 [[tasks]]
 id = "T-1958"
-state = "backlog"
+state = "started"
 title = "Add the modules and the terms read from the texts of files"
 description = "A pure function builds the Modules value from paths and texts by the rules of read_modules, and a term is read from a text where it is read from a file today. The rules of names, packages and types are written once and used by both readers, not copied. The test compares the two readers on the same files; an empty folder is the one difference, since git holds none, and the docstring says so. Both modules stay under 250 lines. Read only: src/flowgraph/shortfall/parts.py, src/flowgraph/development/tree_git.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/shortfall/test_modules_of.py tests/term/test_term_text.py"
 expected_output = "changed: src/flowgraph/shortfall/modules.py, src/flowgraph/term/model.py; created: tests/shortfall/test_modules_of.py, tests/term/test_term_text.py"
 created = 2026-12-16 11:52:02+00:00
+started = 2026-12-16 11:57:38+00:00
 
 [[tasks]]
 id = "T-1959"

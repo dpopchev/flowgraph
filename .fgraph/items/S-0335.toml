@@ -106,3 +106,18 @@ about = [
 kind = "deviation"
 text = "T-1980 names src/flowgraph/command/land.py too: the landing drops the warning and the status of the carry since T-1979, and the [WARN] line of T-1980 needs them passed through. Its check, its output and the scope of S-0335 are unchanged. Found by lane opus-s0335, amended by the coordinator on 2026-12-16."
 noted = 2026-12-16 20:53:04+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "A landing under delivery.main = \"pull-request\" pushes main at no step: it is checked before anything is merged, and its last step carries the record by one record-pull-request. Why: a merge made on main, or a commit outside the record, can never be carried, so it is refused while nothing has moved; and one carry at the end holds the completion, the start of the next work item and the note of the install together. With it: a carry that fails after the completion leaves the work item landed, keeps every printed line and exits 2 naming fgraph record push, as a failed install does; with delivery.push = false nothing is carried; each caller of carry checks the approver first, since carry approves and completes its pull request as the owner of the token. Not taken: a carry right after the merge, which would cost a second pull request, and a failed carry that exits 0 with a warning. Decided by the coordinator on 2026-12-16 under F-0057#3, from the draft and the lane of opus-s0335."
+noted = 2026-12-16 21:06:19+00:00
+mark = "standing"
+about = [
+    "landing",
+    "record-pull-request",
+    "delivery",
+]
+governs = [
+    "src/flowgraph/command/land_record.py",
+    "src/flowgraph/command/land.py",
+]

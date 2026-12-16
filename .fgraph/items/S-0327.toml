@@ -27,13 +27,14 @@ invariants = [
 
 [[tasks]]
 id = "T-1932"
-state = "backlog"
+state = "started"
 title = "Write the criterion tests of the close of a Risk that holds Tasks"
 description = "Changes tests/functional/test_risk_close.py (new), tests/functional/test_risk_close_beside.py (new) and tests/tracker/test_risk_close_move.py (new). The first covers, on the fake of git, a Risk started with T-0001 completed in its worktree, T-0002 started and T-0003 in Backlog, and a Risk in Backlog that holds two Tasks, each with a Bug filed during it: the close with resolved prints 'completed R-0001' and the line 'dropped branch BRANCH at SHA: git branch BRANCH SHA makes it again' with the short sha of the last commit of the branch; the worktree and the branch are gone; main takes one commit holding .fgraph/items/R-0001.toml alone, its only parent the earlier main; the Task completed stays completed and the started one and the one in Backlog are removed with the reason 'R-0001 is closed as resolved'; the decision is kept with its answer; accepted and occurred close it the same way; occurred with its Bug removed, mitigated while a Task is unfinished, and any answer beside a file not committed in the worktree each exit 2 with main, the record, the worktrees and the branch as they were (these pass on main, the refusal is not new); a Risk in Backlog that holds Tasks closes with the three answers, its Tasks removed and no branch to drop; a blocked Risk is refused as blocked with its branch kept; a Risk whose worktree is gone and whose branch is not is refused naming the branch; a Risk whose worktree and branch are both gone is closed from the copy of main. The second covers the close under a started Feature (S-0002 stays in Backlog, B-0201) and the close with the development off. The third covers the counterpart of the Risk in the fake tracker: Done after the close. The marks: RECORD on each test that needs the close written in the record, BRANCH_DROPPED on each that needs the branch dropped; each later Task takes its own off. That the tool complete of fgraph mcp gives resolved and occurred to this same command is the argv test that exists (tests/mcp/moves/test_complete_accepted.py), no new test. Run the three files once with --runxfail before the commit and see each marked test fail. Read only: tests/functional/risk_setup.py, tests/functional/command.py, tests/functional/fake_git.py, tests/tracker/test_risk_moves.py, tests/tracker/risk_pushed.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_risk_close.py tests/functional/test_risk_close_beside.py tests/tracker/test_risk_close_move.py && grep -q xfail tests/functional/test_risk_close.py"
 guard = true
 expected_output = "tests/functional/test_risk_close.py, tests/functional/test_risk_close_beside.py and tests/tracker/test_risk_close_move.py, three new files, hold the invariants of S-0327 as tests; each that fails on main is marked pytest.mark.xfail(strict=True) with a reason naming S-0327, the marks named RECORD and BRANCH_DROPPED."
 created = 2026-12-16 04:51:07+00:00
+started = 2026-12-16 04:51:34+00:00
 
 [[tasks]]
 id = "T-1933"

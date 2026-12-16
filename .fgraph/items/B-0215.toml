@@ -1,0 +1,15 @@
+id = "B-0215"
+state = "backlog"
+title = "Cut the amends of the criteria of a Feature that credit a completed work item with a criterion it does not realize from every one to none"
+about = [
+    "feature",
+    "criterion",
+]
+created = 2026-12-16 18:02:12+00:00
+filed_during = "S-0332"
+
+[criterion]
+observed = "fgraph amend F-0001 with the criteria A buyer pays, then A buyer sees a receipt, prints amended F-0001, exit 0, and fgraph show F-0001 then says criterion 2, A buyer sees a receipt, met by S-0001, and criterion 1, A buyer pays, not met; S-0001 was completed for A buyer pays, and its own amend is refused, S-0001 is completed already"
+expected = "fgraph show F-0001 never credits S-0001 with another criterion than A buyer pays: the amend is refused with one line that names S-0001 and the criterion it realizes, exit 2, or S-0001 keeps that criterion at its new number"
+steps = "git init -b main; fgraph init; fgraph add feature 'A shop runs' --criterion 'A buyer sees a price' --criterion 'A buyer pays'; fgraph add story 'Pay' --parent F-0001 --realizes 2 --given g --when w --then t; fgraph add story 'Refund' --parent F-0001 --given g --when w --then t; fgraph add task 'Write pay' --parent S-0001 --output 'pay'; fgraph start F-0001; fgraph start T-0001; fgraph complete T-0001; fgraph complete S-0001; fgraph amend F-0001 --criterion 'A buyer pays' --criterion 'A buyer sees a receipt' --deviation 'the price is dropped'; fgraph show F-0001"
+seen_on = "0.63.0"

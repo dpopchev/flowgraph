@@ -45,6 +45,9 @@ def pushed(item: str, sha: str, work_tree: WorkTree) -> None:
         work_tree.landing.push(MAIN)
     except GitError as error:
         landed = f"{item} is landed at {sha}, {MAIN} is not pushed"
+        if policy_refused(error):
+            key = _policy_key(_remote(work_tree))
+            raise GitError(f"{error} -- {landed}\n{key}, then run fgraph record push") from error
         raise GitError(f"{error} -- {landed} -- {_push_by_hand(work_tree)}") from error
 
 
@@ -72,12 +75,22 @@ def _policy_line(item: str, error: GitError, work_tree: WorkTree) -> str:
     """The line of its own a push of main the policy of the remote refused ends with; else empty."""
     if not policy_refused(error):
         return ""
-    remote, _ = work_tree.landing.upstream(MAIN)
+    return f"\n{_policy_key(_remote(work_tree))}, then run fgraph land {item} again"
+
+
+def _policy_key(remote: str) -> str:
+    """The case of a push of main the remote takes by pull request alone, and the keys it is
+    answered by."""
     return (
-        f"\n{remote} takes changes of {MAIN} by pull request alone: set {DELIVERY_MAIN} = "
-        '"pull-request", development.merge = "pull-request" and tracker.name with fgraph config '
-        f"set, then run fgraph land {item} again"
+        f"{remote} takes changes of {MAIN} by pull request alone: set {DELIVERY_MAIN} = "
+        '"pull-request", development.merge = "pull-request" and tracker.name with fgraph config set'
     )
+
+
+def _remote(work_tree: WorkTree) -> str:
+    """The name of the remote main tracks, read from git."""
+    remote, _ = work_tree.landing.upstream(MAIN)
+    return remote
 
 
 def tagged_at_merge(item: str, sha: str, tag: Callable[[], str]) -> str:

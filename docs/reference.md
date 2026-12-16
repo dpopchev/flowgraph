@@ -2066,6 +2066,20 @@ with the push left to you: it exits 2 ending `-- S-0001 is landed at 3e9ae5c,
 main is not pushed -- run git push origin refs/heads/main:refs/heads/main`, the
 command that pushes `main` to the branch it tracks.
 
+When the remote refuses that last push for its policy, the lines of the landing
+stay on the output, the status is 2, and the error ends on a line of its own
+that names the case and the key, then `fgraph record push`, in place of the git
+command -- a pull request carries the record, so the push is not repeated by hand:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# landed S-0001 at 3e9ae5c
+# pushed main to origin
+# installed: make install passed
+# fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: remote: TF402455: Pushes to this branch require a pull request. -- S-0001 is landed at 3e9ae5c, main is not pushed
+# origin takes changes of main by pull request alone: set delivery.main = "pull-request", development.merge = "pull-request" and tracker.name with fgraph config set, then run fgraph record push
+```
+
 It is a step of a landing, so it pushes nothing with the development off,
 where it is held as written and the landing is refused as above.
 

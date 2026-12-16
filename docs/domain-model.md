@@ -4852,7 +4852,12 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   next work item started with its branch. It exits 2 naming the git command
   and its error, then `-- <id> is landed at <sha>, main is not pushed -- run git push
   <remote> refs/heads/main:<ref>`, the remote and ref `main` tracks; the push is
-  left to the developer.
+  left to the developer. A last push the policy of the remote refuses (TF402455)
+  keeps the lines of the landing and exits 2 with `-- <id> is landed at <sha>,
+  main is not pushed` on its line, then a line of its own: the remote takes
+  changes of `main` by pull request alone, the key `delivery.main` set to
+  `pull-request` with `fgraph config set`, then `fgraph record push`; no git
+  command is named there.
 - A landing is taken up when the branch of the work item brings no change to
   `main`, merged by hand or by a landing that stopped after its merge, by
   each way of merging: merge-commit, squash, fast-forward or pull-request.

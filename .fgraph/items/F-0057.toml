@@ -45,3 +45,12 @@ governs = [
 supersedes = [
     "F-0057#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "F-0057 is worked to its close in the order of its plan (S-0334, S-0335, S-0336, S-0337, S-0338), and the Backlog is then worked on in its order (B-0212, B-0213, B-0214, B-0215, B-0216) with no question between two items. Why: the developer wants the flow to go on by itself after the plan is agreed. Not covered by it: a tag, a start of a Risk, a run against a real host, and the standing halts, which stay the developer's. Decided by the developer on 2026-12-16 (continue with the suggested order)."
+noted = 2026-12-16 19:21:54+00:00
+about = [
+    "feature",
+    "backlog",
+]

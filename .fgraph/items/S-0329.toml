@@ -119,3 +119,21 @@ about = [
 kind = "finding"
 text = "The net of the types of a work item orders its commits by committer time, ties by the order of its Tasks, and reads no ancestry: a history whose dates were skewed, by a rebase on another clock for instance, can give the first and the last text of a file in the wrong order. Kept as a limit, since a work item of fgraph is committed forward in one worktree. Seen by lane sonnet-s0329 on 2026-12-16 in src/flowgraph/development/types_git.py."
 noted = 2026-12-16 09:12:56+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The types a work item changed are the net of its Task commits, per file: the text before its first commit that touched the file against the text after its last. A type changed and changed back is not listed, one added then changed is added; with no commit there is no types line and the JSON key is null, with none changed it prints types  none changed; a file that is not Python is skipped and named on the error stream, exit 0. The read takes three git commands whatever the number of commits (B-0139#2). Accepted: a change of the same file a sync brought in between two Tasks counts as the work item's. Why: a reader asks what the work item left, not each step. Not taken: the union over the commits. Decided by the coordinator on 2026-12-16; it holds S-0329#1, now standing with its files."
+noted = 2026-12-16 17:47:53+00:00
+mark = "standing"
+about = [
+    "term",
+    "model",
+]
+governs = [
+    "src/flowgraph/about/changed.py",
+    "src/flowgraph/about/item_types.py",
+    "src/flowgraph/development/types_git.py",
+]
+supersedes = [
+    "S-0329#1",
+]

@@ -32,13 +32,15 @@ commit = "dce60f538eadfa99dd304c94e68368c75a21af1a"
 
 [[tasks]]
 id = "T-1939"
-state = "started"
+state = "completed"
 title = "Document the state refusal of fgraph complete of a Risk"
 description = "Changes docs/reference.md (in the paragraph of the close of a Risk, after the line 'R-0001 has Tasks to complete first: T-0001' of a started Risk: the Tasks of a started Risk are read in its worktree, not in the copy of main, and any fgraph complete of a Risk is refused for its state before a commit is asked, with the development on, as 'R-0001 is completed already', 'R-0001 is removed already' and 'R-0001 is blocked: unblock it first'; the sentence wraps at 100 columns). This is the last Task of the work item: it also names the files its earlier Task changes, src/flowgraph/item/risk_state.py, src/flowgraph/item/moves.py and tests/functional/test_complete_risk_refused.py, so a gate failure in one of them is fixed and committed within it. Read only: docs/domain-model.md."
 check = "bash -c 'grep -q \"of a Risk is refused for the state of the\" docs/reference.md'"
 expected_output = "docs/reference.md says, under the close of a Risk, that fgraph complete of a Risk is refused for its state before a commit is asked, the Tasks of a started one read in its worktree"
 created = 2026-12-16 06:10:29+00:00
 started = 2026-12-16 06:18:30+00:00
+completed = 2026-12-16 06:22:31+00:00
+commit = "af65dd2066786d1a54c3c6f70fa8255f76b02e94"
 
 [[knowledge]]
 kind = "finding"

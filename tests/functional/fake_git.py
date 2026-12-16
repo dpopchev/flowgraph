@@ -25,7 +25,7 @@ from typing import Any, NoReturn
 from flowgraph.development.commit import OpenGit
 from flowgraph.development.git_command import NO_IDENTITY, GitError, MergeConflictError
 from flowgraph.development.ignore_git import IgnoreRule
-from flowgraph.development.steps import LandingSteps, ReleaseSteps
+from flowgraph.development.steps import CommitAhead, LandingSteps, ReleaseSteps
 from flowgraph.development.work_tree import WorkTree
 
 Tree = Mapping[str, bytes]
@@ -127,6 +127,10 @@ class FakeGit:
     locates: list[str] = field(default_factory=list)
     """The name of each ask that locates the record or the work tree: open_git, current_branch,
     ignores, find_branches, find_worktree, find_worktrees; one entry per ask."""
+    refused_pushes: set[str] = field(default_factory=set[str])
+    """The branches of the origin that refuse every push to them, as a policy of the host does."""
+    pushes: list[tuple[str, str]] = field(default_factory=list[tuple[str, str]])
+    """Each push asked, refused or not: the branch pushed and the branch of the origin it is to."""
 
     def __post_init__(self) -> None:
         self.checkout.mkdir(parents=True, exist_ok=True)
@@ -505,10 +509,43 @@ class FakeGit:
 
     def push(self, branch: str, beside: str | None = None) -> str:
         self.upstream(beside or branch)
-        if self.refusing:
+        self.pushes.append((branch, branch))
+        if self.refusing or branch in self.refused_pushes:
             raise GitError(f"git push {ORIGIN} {branch} failed: the remote refused it")
         self.remote().heads[branch] = self.heads[branch]
         return ORIGIN
+
+    def push_to(self, branch: str, target: str) -> str:
+        """Push the branch to the branch target of the origin, a fast-forward alone."""
+        self.upstream(branch)
+        self.pushes.append((branch, target))
+        command = f"git push --quiet {ORIGIN} refs/heads/{branch}:refs/heads/{target} failed"
+        if self.refusing or target in self.refused_pushes:
+            raise GitError(f"{command}: the remote refused it")
+        there = self.remote().heads.get(target)
+        if there is not None and not self.holds(branch, there):
+            raise GitError(f"{command}: the push is no fast-forward")
+        self.remote().heads[target] = self.heads[branch]
+        return ORIGIN
+
+    def ahead(self, branch: str) -> list[CommitAhead]:
+        """Each commit of the branch its branch of the origin lacks, newest first; a merge with
+        the files it changes from every parent."""
+        self.upstream(branch)
+        theirs = self.commits[self.remote().heads[branch]]
+        ours = self.at(branch)
+        lacked = ({ours.sha, *ours.after} - {theirs.sha, *theirs.after}) - {""}
+        found = sorted((self.commits[sha] for sha in lacked), key=lambda each: -len(each.after))
+        return [
+            CommitAhead(each.sha, each.message.splitlines()[0], tuple(self.own_files(each)))
+            for each in found
+        ]
+
+    def own_files(self, commit: Commit) -> list[str]:
+        """The files the commit changes from every parent of it."""
+        trees = [self.commits[parent].tree for parent in commit.parents]
+        names = set(commit.tree).union(*trees)
+        return sorted(n for n in names if all(t.get(n) != commit.tree.get(n) for t in trees))
 
     def catch_up(self, top: Path, branch: str) -> str:
         self.upstream(branch)
@@ -516,6 +553,8 @@ class FakeGit:
         ours = self.head(top)
         if ours.sha == theirs.sha or ours.sha in theirs.after:
             return self.fast_forward(top, branch, theirs.sha)
+        if theirs.sha in ours.after:  # already up to date, as git merge says: no commit made
+            return ours.sha[:7]
         tree = self.merged_tree(ours, theirs, branch)
         write_tree(top, ours.tree, tree)
         return self.commit(top, f"Merge branch '{branch}' of {ORIGIN}", tree, theirs)[:7]
@@ -582,6 +621,8 @@ class FakeGit:
                 behind_main=self.behind_main,
                 remote_url=self.remote_url,
                 catch_up=partial(self.catch_up, top),
+                ahead=self.ahead,
+                push_to=self.push_to,
             ),
             release=ReleaseSteps(
                 find_tags=lambda like: sorted(name for name in self.tags if fnmatch(name, like)),

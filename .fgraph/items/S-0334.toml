@@ -27,66 +27,87 @@ invariants = [
 
 [[tasks]]
 id = "T-1970"
-state = "backlog"
+state = "completed"
 title = "Shorten the configuration module"
 description = "It changes src/flowgraph/record/config.py and src/flowgraph/record/layers.py. The first stands at 250 lines, the limit, and the key delivery.main takes it to 252 (sample edit of drafter opus-s0334). The sentences on the delivery keys in the module docstring of src/flowgraph/record/config.py move to the docstring of Delivery in src/flowgraph/record/layers.py. A refactor: no printed text changes and no doc shows the docstring. Read only: src/flowgraph/record/config_key.py, mk/python.mk. Out of bounds: any key, default or refusal."
 check = "bash -c 'test \"$(wc -l < src/flowgraph/record/config.py)\" -le 246 && uv run pytest -q -p no:cacheprovider tests/record/config'"
 expected_output = "src/flowgraph/record/config.py holds 246 lines or fewer, and the configuration behaves as before"
 created = 2026-12-16 19:43:21+00:00
+started = 2026-12-16 19:44:07+00:00
+completed = 2026-12-16 19:44:45+00:00
+commit = "8545941e6697745406ce429dcf5271d2e1e231ca"
 
 [[tasks]]
 id = "T-1971"
-state = "backlog"
+state = "completed"
 title = "Add the key delivery.main to the configuration"
 description = "It changes src/flowgraph/record/layers.py (an Enum of the two words push and pull-request; Delivery.main, push by default), src/flowgraph/record/config_file.py (_DeliveryTable.main), src/flowgraph/record/config.py (make_config; 250 lines or fewer), src/flowgraph/record/config_key.py (DELIVERY_MAIN), src/flowgraph/record/config_text.py (its purpose line; without it every write of the settings raises KeyError), src/flowgraph/across/record_setting.py (the key after delivery.install_at), src/flowgraph/mcp/record.py (HeldKey gains it, with its docstring), tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/mcp/record/test_record_tools.py, docs/reference.md (the two listings of config show, the key table, the sentence on config_set), docs/agents.md (the line on config_set) and docs/domain-model.md (the sentence on config_set and the key list). The sample edit failed 4 tests of those three test files and no other. Read only: src/flowgraph/development/delivery.py. Out of bounds: the landing and the release; no command reads the key before the command fgraph record push does."
 check = "bash -c 'uv run fgraph config show | grep -qx \"delivery.main = .push.\"'"
 expected_output = "fgraph config show lists delivery.main = \"push\" on a record that leaves the key out; fgraph config set delivery.main pull-request writes it, and any other word exits 2 naming the key; config_set of fgraph mcp refuses the key as one the developer sets; fgraph init writes it commented out under its purpose line"
 created = 2026-12-16 19:43:22+00:00
+started = 2026-12-16 19:45:01+00:00
+completed = 2026-12-16 19:49:13+00:00
+commit = "09aa8d0e69376c0dec175234150b8a9e948bac84"
 
 [[tasks]]
 id = "T-1972"
-state = "backlog"
+state = "completed"
 title = "Add the git steps that list the commits main holds beyond its remote and push main to a branch of the remote"
 description = "It changes src/flowgraph/development/record_git.py (new), src/flowgraph/development/steps.py (two fields with defaults and the data type of a commit ahead), src/flowgraph/development/work_tree.py, tests/functional/fake_git.py (both steps; it refuses the pushes of the branches a test names and keeps every push asked) and tests/development/git/test_record_git.py (new; on a local bare repository). A commit with one parent is judged against that parent and a merge by the files it changes from every parent (git log -c --name-only), so a merge made by the catch-up lists none. push_to pushes refs/heads/main to refs/heads/TARGET, makes no local branch and sets no upstream; a refused push or one that is no fast-forward is a GitError naming the command. Read only: src/flowgraph/development/pull_git.py, src/flowgraph/development/git.py, src/flowgraph/development/git_command.py. Out of bounds: catch_up, governed by Q-0015#2 and B-0173#3."
 check = "uv run pytest -q -p no:cacheprovider tests/development/git/test_record_git.py"
 expected_output = "src/flowgraph/development/record_git.py, bound on LandingSteps by open_git, holds two steps: ahead fetches the remote main and gives each commit main holds that it lacks, newest first, with its sha, its subject and the files it changes on its own; push_to pushes main to a named branch of that remote"
 created = 2026-12-16 19:43:23+00:00
+started = 2026-12-16 19:50:03+00:00
+completed = 2026-12-16 19:54:23+00:00
+commit = "ad2319d38d1186cd26fae0f01f02324449db142d"
 
 [[tasks]]
 id = "T-1973"
-state = "backlog"
+state = "completed"
 title = "Open a pull request linked to no work item and complete it with a merge commit through the tracker port"
 description = "It changes src/flowgraph/tracker/port_pull.py, src/flowgraph/tracker/port.py, src/flowgraph/tracker/azure_pull.py, src/flowgraph/command/land_pull.py (approved takes the kind of merge and the landing passes the default, so the decision of S-0283 is kept), src/flowgraph/command/land_tracked.py (Tracked.linked may be none), tests/tracker/pushed.py (the completion of the fake takes the kind of merge and keeps it), tests/tracker/test_azure_approve.py and tests/tracker/test_azure_record_pull.py (new). Until the fake takes it, tests/functional/test_land_tracker_agent_rerun.py, tests/functional/test_land_tracker_approve.py, tests/functional/test_land_tracker_policy.py and tests/functional/test_land_tracker_settle.py fail too; they are not edited. Every run is against the fakes: nothing is sent to a host and no token is read. Read only: src/flowgraph/tracker/azure_send.py, src/flowgraph/tracker/azure.py, tests/functional/test_land_tracker_agent_rerun.py, tests/functional/test_land_tracker_approve.py, tests/functional/test_land_tracker_policy.py, tests/functional/test_land_tracker_settle.py. Out of bounds: how a landing opens, finds and approves its pull request."
 check = "uv run pytest -q -p no:cacheprovider tests/tracker/test_azure_record_pull.py"
 expected_output = "src/flowgraph/tracker/port_pull.py takes a pull request linked to no work item and a completion that asks for the default of the repository or for a merge commit; src/flowgraph/tracker/azure_pull.py leaves workItemRefs out for the first and sets completionOptions.mergeStrategy to noFastForward for the merge commit; the request of a landing is unchanged"
 created = 2026-12-16 19:43:25+00:00
+started = 2026-12-16 19:54:49+00:00
+completed = 2026-12-16 20:00:08+00:00
+commit = "baecbceb8fbbe795f193a589dce61479309c44e5"
 
 [[tasks]]
 id = "T-1974"
-state = "backlog"
+state = "completed"
 title = "Add the command fgraph record push"
 description = "It changes src/flowgraph/command/record_pull_request.py (new; the parts S-0335, S-0336 and S-0337 call: the tracked record and carry, which answers carried, nothing or open with the lines of each), src/flowgraph/command/record_push.py (new; the shell), src/flowgraph/parser/record.py (new), src/flowgraph/parser/arguments.py, src/flowgraph/parser/command.py, tests/parser/test_help.py, tests/functional/test_record_push.py (new), docs/reference.md, docs/domain-model.md and README.md (one sentence under With Azure DevOps). In order: main caught up, main pushed to the branch fgraph/record of the remote, one pull request to main opened and linked to no work item, approved, completed with a merge commit, main caught up again. Refused with exit 2: delivery.main = push, naming the key and the command that sets it; no tracker, naming tracker.name; a run off main, as fgraph tracker push is refused. Under development.approver = developer it prints one [WARN] line that says it is not implemented yet, pushes nothing and exits 0 (S-0337 builds it). Read only: src/flowgraph/parser/locked.py, src/flowgraph/development/on_main.py, src/flowgraph/development/pull_git.py, src/flowgraph/tracker/push.py, src/flowgraph/tracker/repository.py, src/flowgraph/tracker/token.py, src/flowgraph/development/delivery.py, src/flowgraph/cli.py. Out of bounds: the refusal of a commit outside the record and the wait for an open pull request, each a later Task of S-0334; the landing and the release; a tool of fgraph mcp."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_record_push.py"
 expected_output = "src/flowgraph/command/record_push.py: on a main that holds three commits of the record its remote lacks, the remote refusing every push of main, fgraph record push prints carried 3 commits of the record to main by its record-pull-request URL at SHORT, exit 0, main then holds nothing its remote lacks and no push of main was made; with nothing to carry it prints nothing to carry: main holds no commit its remote lacks, exit 0, and opens no tracker"
 created = 2026-12-16 19:43:27+00:00
+started = 2026-12-16 20:02:09+00:00
+completed = 2026-12-16 20:08:57+00:00
+commit = "cbb1e3a13faa5d876d0eaee5e039cc39c977dce8"
 
 [[tasks]]
 id = "T-1975"
-state = "backlog"
+state = "completed"
 title = "Refuse a commit outside the record before anything is pushed"
 description = "It changes src/flowgraph/command/record_pull_request.py (the judge, which takes an allowance, so that S-0336 can let the bump commit through), src/flowgraph/command/record_push.py, src/flowgraph/parser/refusals.py (the new error; 250 lines or fewer), tests/functional/test_record_push_outside.py (new), docs/reference.md and docs/domain-model.md. The refusal comes after the fetch and before the catch-up. A merge made by the catch-up changes no file of its own and is carried. The record folder is the record's own path, so one named by git config fgraph.record holds too. Read only: src/flowgraph/development/record_git.py, src/flowgraph/development/steps.py, src/flowgraph/record/location.py. Out of bounds: the bump commit of a release (S-0336)."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_record_push_outside.py"
 expected_output = "src/flowgraph/command/record_pull_request.py judges each commit ahead: one that changes a file outside the record folder is refused, exit 2, with the line fgraph record push carries the commits of the record alone: SHORT SUBJECT changes PATH -- nothing is pushed and no record-pull-request is opened, once per such commit, main not moved and no tracker opened"
 created = 2026-12-16 19:43:28+00:00
+started = 2026-12-16 20:09:15+00:00
+completed = 2026-12-16 20:13:24+00:00
+commit = "fed0545f4aa1c5101f2a821840905a9b892c318d"
 
 [[tasks]]
 id = "T-1976"
-state = "backlog"
+state = "completed"
 title = "Take up the open record-pull-request and wait for its merge"
 description = "It changes src/flowgraph/command/record_pull_request.py, src/flowgraph/command/land_pull.py (settled takes the bound, the interval and the reads; the landing passes 10, 1 and 10, as B-0172 decided), tests/functional/test_record_push_open.py (new), docs/reference.md and docs/domain-model.md. A completion a policy refuses is asked again at each read. An abandoned pull request is refused, exit 2, by name. A refused push of the branch exits 2 with the words of git and says that fgraph/record is not pushed and no record-pull-request is opened. As the last Task of S-0334 it may also mend what the gate finds in src/flowgraph/record/config.py, src/flowgraph/record/layers.py, src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config_text.py, src/flowgraph/across/record_setting.py, src/flowgraph/mcp/record.py, src/flowgraph/development/record_git.py, src/flowgraph/development/steps.py, src/flowgraph/development/work_tree.py, src/flowgraph/tracker/port_pull.py, src/flowgraph/tracker/port.py, src/flowgraph/tracker/azure_pull.py, src/flowgraph/command/land_tracked.py, src/flowgraph/command/record_push.py, src/flowgraph/parser/record.py, src/flowgraph/parser/arguments.py, src/flowgraph/parser/command.py, src/flowgraph/parser/refusals.py, tests/functional/fake_git.py, tests/tracker/pushed.py, tests/tracker/test_azure_approve.py, tests/tracker/test_azure_record_pull.py, tests/development/git/test_record_git.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/mcp/record/test_record_tools.py, tests/parser/test_help.py, tests/functional/test_record_push.py, tests/functional/test_record_push_outside.py, docs/agents.md and README.md. Read only: src/flowgraph/status/watch.py, tests/functional/test_land_tracker_settle.py. Out of bounds: the bound of a landing; the landing, the release and the approver developer (S-0335, S-0336, S-0337)."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_record_push_open.py"
 expected_output = "src/flowgraph/command/record_pull_request.py re-reads the pull request every 10 s, bounded by 300 s of the injected clock and by 30 reads; past the bound it prints the record-pull-request URL is open: N commits of the record wait for its merge -- run fgraph record push again once it is merged, exit 0; the next run finds that same pull request, opens no second one, brings the later commits of the record to it and carries all"
 created = 2026-12-16 19:43:30+00:00
+started = 2026-12-16 20:14:14+00:00
+completed = 2026-12-16 20:23:18+00:00
+commit = "b64231d4238319105826e3a2aea4e8b10e60a930"
 
 [[knowledge]]
 kind = "finding"

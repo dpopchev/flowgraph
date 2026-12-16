@@ -1775,8 +1775,8 @@ id, hours), `config_show` (directory) and `config_set` (directory, key, value). 
 `fgraph config` are two tools, the name of a tool being one word, and `fgraph config unset` is not
 served. A release is refused as on the command line -- nothing completed since the last tag, a work
 item with no answer of `fgraph verify` (a Story whose When opens with the command that tags aside), a version tagged already or below the last tag -- its one line a tool error. No
-tool takes an approval. config_set refuses development.approver, development.gate and delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file and tracker.resolution-text the
-same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a ninth key being one more
+tool takes an approval. config_set refuses development.approver, development.gate and delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text and delivery.main the
+same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a tenth key being one more
 member, and its one line is a tool error. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
 
 S-0187 adds the tools terms and relate: `terms` (`directory`) and `relate` (`directory`, `first`,
@@ -4399,7 +4399,7 @@ development too.
   `development.merge`, `development.gate`, `development.driver`,
   `development.mode`, `development.branch_max`, `development.approver`,
   `development.test_paths`, `development.shared_paths`, `development.lint`,
-  `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `delivery.install_at`, `archive.board`, `status.backlog`,
+  `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `delivery.install_at`, `delivery.main`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed`,
   `watch.buckets`, `time.zone`, `tracker.name` and the five `tracker.type-KIND`, the four `tracker.state-BUCKET`, the five `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, `tracker.resolution-text` (by default `ask`), `tracker.team`, each named dotted, its
   table and its key. The record of flowgraph holds
@@ -5015,6 +5015,33 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   that holds its commit alone (`src/flowgraph/across/done_item.py`): `installed no`
   until that release, `yes` after, a progress line noted earlier not read. Any other
   value is refused with exit 2, naming the two words.
+- `[delivery] main` is one word of the enum `MainTakes`
+  (`src/flowgraph/record/layers.py`): `push`, the default, or `pull-request`, a main
+  that takes pull requests alone (F-0057#2). Under it `fgraph record push`
+  (`src/flowgraph/command/record_push.py`, the shell) carries the commits of main its
+  remote lacks by one record-pull-request: the parts are in
+  `src/flowgraph/command/record_pull_request.py` -- `tracked_record` opens the tracker
+  with a pull request linked to no work item, `carry` answers `Carried`,
+  `NothingToCarry` or `LeftOpen` and `carried_lines` says each. The git steps are
+  `ahead` and `push_to` of `LandingSteps` (`src/flowgraph/development/record_git.py`):
+  the commits main holds beyond its remote, newest first, each with the files it
+  changes on its own (a merge from every parent, so the merge of a catch-up lists
+  none), and main pushed to the branch `fgraph/record` of the remote, no local branch
+  made. The completion asks `MergeKind.MERGE_COMMIT` of the tracker port
+  (`noFastForward` in Azure DevOps), since a squash or a rebase would leave main
+  holding commits its remote lacks; a landing asks `REPOSITORY_DEFAULT`, as S-0283
+  decided. `judged` refuses, after the fetch and before the catch-up, each commit
+  ahead that changes a file outside the record folder, the record's own path from the
+  top, raising `OutsideRecordError` (exit 2) with one line per commit; it takes an
+  allowance of shas that pass whatever they change, empty here, for the bump commit
+  of a release (S-0336). The wait for the merge is `settled` of
+  `src/flowgraph/command/land_pull.py`, which takes the bound, the interval and the
+  reads: a landing passes 10, 1 and 10 (B-0172), a record-pull-request 300, 10 and
+  30 (`WAIT_BOUND`, `WAIT_INTERVAL`, `WAIT_READS`), with an ask run before each read
+  again that asks a completion a policy refused once more. Past the bound `carry`
+  answers `LeftOpen`; the next run finds that pull request active, reads it again
+  after the push for its new last source commit, and opens no second one. An
+  abandoned one is refused by its url before the push.
 - `fgraph show` of a completed work item ends its text with `Done` and its JSON
   holds `done` (`null` before the completion): the six steps
   merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off` with its

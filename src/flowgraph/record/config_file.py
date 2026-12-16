@@ -9,7 +9,7 @@ from enum import StrEnum
 from pydantic import BaseModel, ConfigDict, Field
 
 from flowgraph.record.archive import ArchiveTable
-from flowgraph.record.layers import Approver, Driver, InstallAt, Merge, Mode, TagAt
+from flowgraph.record.layers import Approver, Driver, InstallAt, MainTakes, Merge, Mode, TagAt
 from flowgraph.record.limits import LimitsTable
 from flowgraph.record.listing import StatusTable, WatchTable
 from flowgraph.record.time_zone import TimeTable
@@ -67,6 +67,8 @@ class _DeliveryTable(_Table):
     install: str | None = Field(default=None, pattern=r"\S")
     # Not strict, so that the word of the file is read as the moment it names.
     install_at: InstallAt = Field(default=InstallAt.LANDING_AND_RELEASE, strict=False)
+    # Not strict, so that the word of the file is read as the way the remote main takes it.
+    main: MainTakes = Field(default=MainTakes.PUSH, strict=False)
 
 
 class TrackerName(StrEnum):

@@ -20,6 +20,7 @@ from flowgraph.development import (
     git,
     history_git,
     pull_git,
+    record_git,
     rename_git,
     since_git,
     tag_git,
@@ -208,6 +209,8 @@ def open_git(directory: Path) -> WorkTree | None:
             behind_main=partial(behind_main, top),
             catch_up=partial(pull_git.catch_up, top),
             remote_url=partial(pull_git.remote_url, top),
+            ahead=partial(record_git.ahead, top),
+            push_to=partial(record_git.push_to, top),
         ),
         release=ReleaseSteps(
             find_tags=partial(tag_git.tags_like, top),

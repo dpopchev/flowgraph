@@ -78,6 +78,7 @@ def test_show_lists_every_key_at_its_default_on_a_record_without_a_config_file(
         "delivery.bump = none\n"
         "delivery.install = none\n"
         'delivery.install_at = "landing-and-release"\n'
+        'delivery.main = "push"\n'
         "limits.started = none\n"
         "limits.agent = none\n"
         "archive.board = none\n"
@@ -167,6 +168,14 @@ def test_the_push_of_a_landing_set_is_listed_by_show_as_true(project: Path) -> N
     )
 
 
+def test_a_main_that_takes_pull_requests_alone_set_is_written_to_the_delivery_table(
+    project: Path,
+) -> None:
+    fgraph(["config", "set", "delivery.main", "pull-request"], project, record=False, **CONFIGURED)
+    held = tomllib.loads((project / CONFIG).read_text(encoding="utf-8"))
+    assert held == {"delivery": {"main": "pull-request"}}
+
+
 def test_the_push_of_a_landing_unset_is_back_to_false_with_no_delivery_table(
     project: Path,
 ) -> None:
@@ -210,8 +219,13 @@ def test_an_unset_of_no_key_of_the_configuration_exits_with_two_naming_it(projec
             "development.enabled is true while git.commit is false:"
             " the development needs the commits of the record",
         ),
+        (
+            "",
+            ["config", "set", "delivery.main", "merge"],
+            "delivery.main is \"merge\": Input should be 'push' or 'pull-request'",
+        ),
     ],
-    ids=["no-key", "no-count", "no-truth", "development-on-with-the-commits-off"],
+    ids=["no-key", "no-count", "no-truth", "development-on-with-the-commits-off", "no-main-word"],
 )
 def test_a_set_the_configuration_refuses_exits_with_two_naming_the_key(
     project: Path, content: str, argv: list[str], why: str

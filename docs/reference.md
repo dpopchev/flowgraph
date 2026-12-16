@@ -961,7 +961,7 @@ The tool amend takes trigger, impact and response of a Risk as fgraph amend does
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration and config_set sets one key, each called on main.
-config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file and tracker.resolution-text, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
+config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text and delivery.main, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 The tool complete refuses the answer accepted of a Risk (S-0323), the one answer the developer alone gives: it runs nothing and answers the tool error ``refused: the answer accepted is the developer's to give; run `fgraph complete R-0001 --answer accepted --decision TEXT` yourself``, and the developer types that command. It reads the id of the call, so an item that is no Risk keeps the word, since an option of a Spike may be named so. The other answers of a Risk, resolved, mitigated and occurred, the tool gives to the command with the decision.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, or with remove takes that relation back, on main
@@ -2237,6 +2237,51 @@ fgraph release --yes
 # installed: make install passed
 ```
 
+`[delivery] main` says how the remote `main` takes the commits of `main`:
+`push`, the default, or `pull-request`, where a policy of the host refuses every
+direct push of `main`. Under `pull-request`, with a tracker set and
+`development.approver = agent`, `fgraph record push`, run on `main`, carries the
+commits `main` holds beyond its remote by one record-pull-request: it catches
+`main` up, pushes it to the branch `fgraph/record` of the remote, opens a pull
+request to `main` linked to no work item, approves it, completes it with a merge
+commit (`noFastForward`, so `main` then holds nothing its remote lacks) and catches
+`main` up again. It prints one line and exits 0; with nothing to carry it opens no
+tracker and says so. Under `push` it is refused with exit 2, naming the key and the
+command that sets it, and so it is with no tracker, naming `tracker.name`, and off
+`main`. Under `development.approver = developer` it prints one `[WARN]` line, that
+it is not implemented yet, and pushes nothing. The key is the developer's to set:
+`config_set` of the tools refuses it. It carries the commits of the record alone:
+after the fetch, before anything else, a commit `main` holds beyond its remote
+that changes a file outside the record folder (the folder `git config
+fgraph.record` names, where it names one) is refused with exit 2, one line per such
+commit, `main` not moved and no tracker opened. A merge made by the catch-up
+changes no file of its own and is carried.
+
+Once completed, the pull request is read again every 10 s, for at most 30 reads
+and no longer than 300 s, a completion a policy refused asked again before each
+read: a build the policy requires may take that long, and a landing waits 10 s
+alone. Past that bound it prints `the record-pull-request URL is open: N commits
+of the record wait for its merge -- run fgraph record push again once it is
+merged` and exits 0. The next run takes up that same pull request, opens no second
+one, pushes the later commits of the record to `fgraph/record` and carries all. An
+abandoned record-pull-request is refused with exit 2, by its url, before anything
+is pushed: it is reactivated, never replaced. A push of `fgraph/record` the remote
+refuses exits 2 with the words of git and says `fgraph/record is not pushed and no
+record-pull-request is opened`.
+
+```sh
+fgraph record push
+# fgraph: error: fgraph record push carries the commits of the record alone: 9b1c2d3 feat: write the source changes src/app.py -- nothing is pushed and no record-pull-request is opened
+```
+
+```sh
+fgraph config set delivery.main pull-request
+fgraph record push
+# carried 3 commits of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 at 5d1e0a2
+fgraph record push
+# nothing to carry: main holds no commit its remote lacks
+```
+
 The delivery tags `main` at a landing when the record says so:
 
 ```toml
@@ -2362,6 +2407,7 @@ fgraph config show
 # delivery.bump = none
 # delivery.install = none
 # delivery.install_at = "landing-and-release"
+# delivery.main = "push"
 # limits.started = none
 # limits.agent = none
 # archive.board = none
@@ -2814,6 +2860,7 @@ fgraph config show
 # delivery.bump = none
 # delivery.install = none
 # delivery.install_at = "landing-and-release"
+# delivery.main = "push"
 # limits.started = none
 # limits.agent = none
 # archive.board = none
@@ -2873,6 +2920,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `delivery.bump`        | a command line that holds `{version}`                      | `fgraph config set delivery.bump "make bump V={version}"` |
 | `delivery.install`     | a command line                                             | `fgraph config set delivery.install "make install"` |
 | `delivery.install_at`  | `landing-and-release` or `release`                         | `fgraph config set delivery.install_at release`   |
+| `delivery.main`        | `push` or `pull-request`                                   | `fgraph config set delivery.main pull-request`    |
 | `limits.started`       | a whole number of 1 or more                                | `fgraph config set limits.started 2`              |
 | `limits.agent`         | a whole number of 1 or more                                | `fgraph config set limits.agent 1`                |
 | `archive.board`        | the path of the `.board/` of board 1                       | `fgraph config set archive.board .board`          |

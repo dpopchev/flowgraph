@@ -9,6 +9,7 @@ Without a tracker, the branch is published and the command that opens it is name
 (`flowgraph.development.delivery`).
 """
 
+from collections.abc import Callable
 from datetime import timedelta
 from functools import partial
 from typing import assert_never
@@ -28,6 +29,7 @@ from flowgraph.tracker.port import (
     Active,
     Completed,
     ExternalName,
+    MergeKind,
     OpenTracker,
     PolicyRefusedError,
     PullRequest,
@@ -155,14 +157,30 @@ def _published(text: str, branch: str, landing: Landing) -> str:
         raise GitError(f"{error} -- {branch} is not pushed, {text} is not landed") from error
 
 
-def settled(branch: str, tracked: Tracked, now: Now, wait: Wait) -> PullRequest | None:
-    """The pull request read again each SETTLE_INTERVAL of wait until merged; the last read."""
+def _asks_nothing() -> None:
+    """What is asked of the tracker before a read again: nothing, for a landing."""
+
+
+def settled(
+    branch: str,
+    tracked: Tracked,
+    now: Now,
+    wait: Wait,
+    bound: float,
+    interval: float,
+    reads: int,
+    ask: Callable[[], object] = _asks_nothing,
+) -> PullRequest | None:
+    """The pull request read again each interval of wait until merged, at most that many reads
+    and until bound seconds of now have passed; the last read. ask runs before each read again,
+    as the completion a policy refused is asked again."""
     start = now()
     pull = found(branch, tracked)
-    for _ in range(SETTLE_READS - 1):
-        if isinstance(pull, Completed) or now() - start >= timedelta(seconds=SETTLE_BOUND):
+    for _ in range(reads - 1):
+        if isinstance(pull, Completed) or now() - start >= timedelta(seconds=bound):
             break
-        wait(SETTLE_INTERVAL)
+        wait(interval)
+        ask()
         pull = found(branch, tracked)
     return pull
 
@@ -195,20 +213,21 @@ def requested(
         lines = f"pushed {branch} to {remote}\nopened its pull request: {active.url}\n"
     if not tracked.approves:
         return lines + WAITS.format(id=text), None
-    said, done = approved(active, tracked)
+    said, done = approved(active, tracked, MergeKind.REPOSITORY_DEFAULT)
     lines += said
     if not done:
         return lines + WAITS.format(id=text), None
-    pull = settled(branch, tracked, now, wait)
+    pull = settled(branch, tracked, now, wait, SETTLE_BOUND, SETTLE_INTERVAL, SETTLE_READS)
     if isinstance(pull, Completed):
         return lines, pull
     unmerged = f"its completion is not yet merged: the pull request {active.url} is open\n"
     return lines + unmerged + WAITS.format(id=text), pull
 
 
-def approved(active: Active, tracked: Tracked) -> tuple[str, bool]:
-    """Approve the pull request as the owner of the token, then complete it; the lines said and
-    whether both were done.
+def approved(active: Active, tracked: Tracked, kind: MergeKind) -> tuple[str, bool]:
+    """Approve the pull request as the owner of the token, then complete it as the kind of merge
+    asks; the lines said and whether both were done. A landing asks the default of the
+    repository (S-0283).
 
     A refusal of a policy of the repository is said, naming which, and stops there. Raises
     TrackerError when the tracker refuses a call otherwise, its token refused naming its key.
@@ -219,7 +238,7 @@ def approved(active: Active, tracked: Tracked) -> tuple[str, bool]:
     except PolicyRefusedError as refused:
         return REFUSED.format(what="approval", message=refused), False
     try:
-        called(tracked, partial(tracked.port.complete_pull_request, repository, active))
+        called(tracked, partial(tracked.port.complete_pull_request, repository, active, kind))
     except PolicyRefusedError as refused:
         lines = "approved its pull request\n" + REFUSED.format(what="completion", message=refused)
         return lines, False

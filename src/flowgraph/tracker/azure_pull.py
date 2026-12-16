@@ -19,6 +19,7 @@ from flowgraph.tracker.port import (
     Completed,
     CompletePullRequest,
     FindPullRequest,
+    MergeKind,
     OpenPullRequest,
     PolicyRefusedError,
     PullRequest,
@@ -50,14 +51,15 @@ def pull_request_url(repository: Repository, pull_request_id: int) -> str:
 
 
 def open_request(asked: PullRequestAsked) -> AzureRequest:
-    """The POST that opens the pull request asked, linked to its counterpart, never set to
-    complete itself nor to move the work items it links at its merge."""
+    """The POST that opens the pull request asked, linked to its counterpart, or to no work item
+    when it has none, never set to complete itself nor to move the work items it links."""
+    linked = {} if asked.linked is None else {"workItemRefs": [{"id": number(asked.linked)}]}
     document = {
         "sourceRefName": f"{HEADS}{asked.source}",
         "targetRefName": f"{HEADS}{asked.target}",
         "title": asked.title,
         "description": asked.title,
-        "workItemRefs": [{"id": number(asked.linked)}],
+        **linked,
         "completionOptions": {"transitionWorkItems": False},
     }
     return AzureRequest("POST", f"{_pull_requests(asked.repository)}?{API}", (), document)
@@ -87,13 +89,17 @@ def vote_request(repository: Repository, active: Active, user: str) -> AzureRequ
     return AzureRequest("PUT", url, (), {"vote": 10})
 
 
-def complete_request(repository: Repository, active: Active) -> AzureRequest:
-    """The PATCH that completes the pull request at its last source commit, with no merge
-    strategy, so the default of the repository decides, and never moving the work items."""
+def complete_request(repository: Repository, active: Active, kind: MergeKind) -> AzureRequest:
+    """The PATCH that completes the pull request at its last source commit, never moving the
+    work items: with no merge strategy for the default of the repository, so it decides, and
+    with noFastForward, a merge commit, for MERGE_COMMIT."""
+    options: dict[str, object] = {"transitionWorkItems": False}
+    if kind is MergeKind.MERGE_COMMIT:
+        options["mergeStrategy"] = "noFastForward"
     document = {
         "status": "completed",
         "lastMergeSourceCommit": {"commitId": active.source_commit},
-        "completionOptions": {"transitionWorkItems": False},
+        "completionOptions": options,
     }
     return AzureRequest(
         "PATCH", f"{_pull_requests(repository)}/{active.number}?{API}", (), document
@@ -212,8 +218,8 @@ def completed_by(send: Send) -> CompletePullRequest:
     Raises TokenRefusedError and TrackerError as approved_by does.
     """
 
-    def complete_pull_request(repository: Repository, active: Active) -> None:
-        request = complete_request(repository, active)
+    def complete_pull_request(repository: Repository, active: Active, kind: MergeKind) -> None:
+        request = complete_request(repository, active, kind)
         _written(request, send(request))
 
     return complete_pull_request

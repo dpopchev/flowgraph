@@ -4,7 +4,8 @@ Every command prints its own help. A command asked for its help is given without
 arguments, so the arguments are read for the command they name before argparse parses them.
 The commands that read or move an item are built in flowgraph.parser.item_commands; context is
 built in flowgraph.parser.context, goal in flowgraph.parser.goal, scope in
-flowgraph.parser.scope, commit in flowgraph.parser.commit and hand in flowgraph.parser.hand.
+flowgraph.parser.scope, commit in flowgraph.parser.commit, hand in flowgraph.parser.hand and
+record in flowgraph.parser.record.
 """
 
 import argparse
@@ -20,6 +21,7 @@ from flowgraph.parser.context import context_command
 from flowgraph.parser.goal import goal_command
 from flowgraph.parser.hand import hand_command
 from flowgraph.parser.item_commands import item_commands
+from flowgraph.parser.record import record_command
 from flowgraph.parser.scope import scope_command
 from flowgraph.parser.seed import seed_command
 from flowgraph.parser.shortfall import shortfall_command
@@ -110,6 +112,7 @@ def build_command_line() -> CommandLine:
     )
     seed = seed_command(commands)
     tracker, tracker_actions = tracker_command(commands)
+    record, record_actions = record_command(commands)
     mcp = new_command(
         commands, "mcp", "serve the commands of fgraph as tools over stdio, to an agent session"
     )
@@ -132,6 +135,8 @@ def build_command_line() -> CommandLine:
             ("sync",): sync,
             ("tracker",): tracker,
             **{("tracker", name): action for name, action in tracker_actions.items()},
+            ("record",): record,
+            **{("record", name): action for name, action in record_actions.items()},
             ("mcp",): mcp,
             ("seed",): seed,
         },

@@ -29,3 +29,12 @@ description = "CONTRIBUTING.md holds what a contributor needs: the requirements 
 check = "grep -q 'make bench' CONTRIBUTING.md"
 expected_output = "created: CONTRIBUTING.md"
 created = 2026-12-16 06:48:59+00:00
+
+[[tasks]]
+id = "T-1941"
+state = "backlog"
+title = "Rewrite README.md with the usage examples a test runs"
+description = "tests/functional/test_readme.py is written first and seen failing: it runs the sh blocks of the section Usage of README.md in order, in one shell in an empty directory, with the helpers blocks, commands, script, shown and split, and proves that each command exits 0, that each prints the lines written under it, that the sections are Installation, Usage, Documentation, Contributing, License in that order, and that each example it does not run stands under a sentence that says it needs Claude Code or Azure DevOps. Then README.md: the title and its first sentence kept word for word, two or three sentences on who it is for and what it gives; Installation with its requirements and make install, naming no version; Usage, one hello.sh example through six features, each a short heading, one or two sentences, its commands and what they print: plan a Story and its Task, work it and land it, verify it and compute the next release, keep a decision that governs a file, name a term and read its links, read the brief an agent gets; then fgraph mcp in Claude Code and the tracker in Azure DevOps, fenced bash and not run; Documentation, one line per page with its link; Contributing, three commands and the link to the file of the first Task; License. The Status text and its table go: each fact of them is looked for in the docs, and one that is in none is added to docs/reference.md. The held keys are written as the refusal of config_set gives them, read in the code. Plain ASCII. Read only: docs/quickstart.md, docs/agents.md, docs/domain-model.md, tests/functional/page_commands.py, tests/functional/test_quickstart.py, LICENSE, CONTRIBUTING.md. Out of bounds: every file of the source."
+check = "uv run pytest tests/functional/test_readme.py"
+expected_output = "changed: README.md; created: tests/functional/test_readme.py; changed: docs/reference.md where it lacks a fact README.md drops"
+created = 2026-12-16 06:49:09+00:00

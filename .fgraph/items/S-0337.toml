@@ -110,3 +110,13 @@ governs = [
 supersedes = [
     "S-0335#3",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "While a record-pull-request waits for the developer, the commits of the record it holds can reach the remote main first through the pull request of another work item: fgraph sync merges the local main, its record commits included, into the branch of that work item. Seen on the fakes by sonnet-s0337 on 2026-12-17: S-0002 synced after S-0001 landed, its pull request was merged, and the open record-pull-request then held the one commit that completes S-0002. Nothing is lost and the count of the line is right. Open, for the developer at the close of F-0057: whether it matters that the pull request of a work item shows record commits of another one to its reviewer."
+noted = 2026-12-16 22:37:38+00:00
+mark = "open"
+about = [
+    "record-pull-request",
+    "landing",
+]

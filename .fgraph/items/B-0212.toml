@@ -33,13 +33,15 @@ commit = "2ea64a1cbd4811a8aa8f590e9a0943dd0e848303"
 
 [[tasks]]
 id = "T-1997"
-state = "started"
+state = "completed"
 title = "Leave the states fgraph can have sent out of the drifts"
 description = "It changes src/flowgraph/tracker/drift.py, tests/tracker/test_drift_after_arrival.py (new) and docs/domain-model.md (what a drift is). As the last Task of B-0212 it may also mend what the gate finds in src/flowgraph/tracker/earlier.py, src/flowgraph/tracker/step.py, tests/tracker/test_push_after_arrival.py, tests/tracker/test_earlier.py and docs/reference.md. Read only: src/flowgraph/tracker/last.py, tests/tracker/test_drift.py, tests/tracker/test_drift_command.py, tests/tracker/test_drift_blocked.py. Out of bounds: the drift of a title, a description and the blocked tag; fgraph tracker pull; src/flowgraph/command/land.py, src/flowgraph/development/delivery.py."
 check = "uv run pytest -q tests/tracker/test_drift_after_arrival.py"
 expected_output = "src/flowgraph/tracker/drift.py: fgraph tracker drift prints the record and the tracker are in step for that counterpart in Doing, and still lists the state of one a person moved back to Doing after Done was written"
 created = 2026-12-16 23:04:34+00:00
 started = 2026-12-16 23:06:43+00:00
+completed = 2026-12-16 23:10:14+00:00
+commit = "b32b7f48078417d0adfeaea2fd0bdece3e311de5"
 
 [[knowledge]]
 kind = "finding"

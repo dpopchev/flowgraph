@@ -39,13 +39,15 @@ commit = "4e80c1e40955f426b8d045eaa22ca3df94854c84"
 
 [[tasks]]
 id = "T-1952"
-state = "started"
+state = "completed"
 title = "Add the comparison of the types in two texts of a source file"
 description = "A pure module: changed_types takes, per path, the text before and the text after, each a text or none, with the terms and their part-of map, and answers the types added, changed and removed under each term and under no term, each with its path and its detail, as + total: int, - total: int or + base X, and the paths that are not Python. A path is matched to a term by the rule of Q-0010#3, its stem or any kept folder equal under normal; a part-of term is matched by a type of the module of its whole (S-0304), with matches and wholes_of. The types are read with types_of. The tests hold a field added, a type added, a type removed, an Enum member, a part-of type, a type of no term, a file that is not Python, a file deleted and no change. Read only: src/flowgraph/about/model.py, src/flowgraph/about/modelled.py, src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/parts.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/about/test_changed_types.py"
 expected_output = "created: src/flowgraph/about/changed.py and tests/about/test_changed_types.py"
 created = 2026-12-16 08:55:36+00:00
 started = 2026-12-16 08:58:13+00:00
+completed = 2026-12-16 08:59:47+00:00
+commit = "17d326b835d40b65de868b3d84b5fb25b298a046"
 
 [[tasks]]
 id = "T-1953"

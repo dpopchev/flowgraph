@@ -24,8 +24,8 @@ from flowgraph.across.term_reach import terms_reached
 from flowgraph.development.commit import OpenGit
 from flowgraph.item.id import ItemIdError, id_spelled, parse_shown_id
 from flowgraph.relation import waits_through
-from flowgraph.status import rows_by_id
-from flowgraph.store.store import KINDS, Store
+from flowgraph.status.rows import held_rows_by_id
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term import is_term_name
 from flowgraph.work_item import WorkItemId
 
@@ -61,7 +61,7 @@ def through_item(
     if "#" in item:
         return _line_touched(item, store, chosen, zone)
     try:
-        placed = parse_shown_id(item)
+        placed = parse_shown_id(item, HELD_KINDS)
     except ItemIdError as error:
         if _is_term(item, store):
             return _term(item, store, chosen, zone)
@@ -71,12 +71,12 @@ def through_item(
     if not isinstance(placed, WorkItemId):
         raise AboutThroughError(THROUGH_TAKES.format(item=item))
     detail = store.find_work_item_detail(placed)
-    titles = {row.id: row.title for row in rows_by_id(store).values()}
+    titles = {row.id: row.title for row in held_rows_by_id(store).values()}
     waiting = tuple(
         Waiting(each.id, each.bucket, titles[each.id], each.via)
-        for each in waits_through(detail.id, record_standing(store))
+        for each in waits_through(detail.id, record_standing(store, held_rows_by_id))
     )
-    kinds = {kind.prefix: kind.noun.lower() for kind in KINDS}
+    kinds = {kind.prefix: kind.noun.lower() for kind in HELD_KINDS}
     waits = Waits(detail.id, kinds[detail.id.partition("-")[0]], detail.title, waiting)
     return waits_json(waits) if chosen == JSON else waits_text(waits)
 
@@ -96,7 +96,7 @@ def _is_term(text: str, store: Store) -> bool:
 def _term(name: str, store: Store, chosen: str, zone: tzinfo) -> str:
     """The live lines that are not open about the term and the terms above it, as text or JSON."""
     held = {each: store.terms.load_term(each) for each in store.terms.find_term_names()}
-    rules = term_rules(name, settled(collected(store)), held, rows_by_id(store).values())
+    rules = term_rules(name, settled(collected(store)), held, held_rows_by_id(store).values())
     return term_json(rules) if chosen == JSON else term_text(rules, zone)
 
 
@@ -127,7 +127,7 @@ def _line_touched(text: str, store: Store, chosen: str, zone: tzinfo) -> str:
     """What the knowledge line of the ref in the text touched; the ref is read in any spelling."""
     item, mark, place = text.rpartition("#")
     ref = f"{id_spelled(item)}{mark}{place}"
-    touched = line_touched(ref, collected(store), rows_by_id(store).values())
+    touched = line_touched(ref, collected(store), held_rows_by_id(store).values())
     if touched is None:
         raise AboutThroughError(
             f"{text} is no knowledge line of the record: "

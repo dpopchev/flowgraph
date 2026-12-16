@@ -24,7 +24,7 @@ from flowgraph.across.knowledge_settled import settled
 from flowgraph.across.term_reach import terms_reached
 from flowgraph.development.commit import OpenGit
 from flowgraph.item.id import ItemIdError, parse_shown_id
-from flowgraph.store.store import Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term import is_term_name
 
 # The refusal of several ids without --through.
@@ -83,7 +83,7 @@ def _is_path(text: str, directory: Path, store: Store, open_git: OpenGit) -> boo
     ):
         return True
     try:
-        parse_shown_id(text)
+        parse_shown_id(text, HELD_KINDS)
     except ItemIdError:
         return "/" in text
     return False

@@ -16,6 +16,7 @@ from flowgraph.knowledge.model import StandingMark, mark_name
 from flowgraph.parent import feature_id_text, parse_feature_id
 from flowgraph.status import rows_by_id
 from flowgraph.status.buckets import BACKLOG_BUCKET, IN_PROGRESS_BUCKET
+from flowgraph.status.rows import held_rows_by_id
 from flowgraph.store.store import Store
 
 PENDING = (BACKLOG_BUCKET, IN_PROGRESS_BUCKET)
@@ -25,7 +26,11 @@ NONE = "no unreached live standing lines in the record\n"
 
 def pending_items(store: Store) -> frozenset[str]:
     """The ids of the work items and Features in Backlog or in progress, a blocked one too."""
-    pending = {item for item, held in record_standing(store).items() if held.bucket in PENDING}
+    pending = {
+        item
+        for item, held in record_standing(store, held_rows_by_id).items()
+        if held.bucket in PENDING
+    }
     rows = rows_by_id(store).values()
     for text in store.features.find_feature_ids():
         held = store.features.load_feature(parse_feature_id(text))

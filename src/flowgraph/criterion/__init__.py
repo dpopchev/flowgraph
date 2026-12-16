@@ -66,7 +66,6 @@ from flowgraph.criterion.parts import (
 )
 from flowgraph.criterion.run import run_line
 from flowgraph.criterion.settle import settled
-from flowgraph.criterion.warn import not_implemented
 
 __all__ = [
     "ANSWERS_LISTED",
@@ -127,7 +126,6 @@ __all__ = [
     "make_invariants",
     "make_reproduced",
     "make_scenario",
-    "not_implemented",
     "run_line",
     "said",
     "settled",

@@ -27,8 +27,7 @@ from flowgraph.knowledge.model import (
     line_ref,
 )
 from flowgraph.parent import parse_feature_id
-from flowgraph.risk import RISK
-from flowgraph.store.store import HELD_KINDS, KINDS, Store
+from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.work_item import WorkItemDetail, parse_work_item_id
 
 # The kinds a list can be narrowed to, as the record writes them.
@@ -181,13 +180,11 @@ def superseded_by(entries: Iterable[KnowledgeEntry]) -> dict[str, list[str]]:
     return named
 
 
-def collected(store: Store, risks: bool = False) -> list[KnowledgeEntry]:
-    """The entries of the work items, then Features: a completed Risk too, with risks."""
+def collected(store: Store) -> list[KnowledgeEntry]:
+    """The entries of the work items, then Features: those of every Risk too."""
     entries: list[KnowledgeEntry] = []
-    for kind in HELD_KINDS if risks else KINDS:
+    for kind in HELD_KINDS:
         for row in store.find_work_item_rows(kind):
-            if kind == RISK and row.state != "completed":
-                continue
             detail = store.find_work_item_detail(parse_work_item_id(kind, row.id))
             entries += entries_of(detail.id, detail.knowledge)
             entries += decision_entries(detail, row.completed)
@@ -218,7 +215,7 @@ def listed_knowledge(
     marked = chosen_mark(mark)
     term = None if about is None else term_asked(about, store)
     text = sought(search)
-    lines = collected(store, risks=True)
+    lines = collected(store)
     if live:
         lines = live_entries(lines)
     placed = [line for line in lines if kept_side(line.side, side, unplaced)]

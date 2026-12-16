@@ -16,7 +16,7 @@ from flowgraph.brief.model import Brief, FeatureBrief
 from flowgraph.knowledge.model import KnowledgeRow, knowledge_fields, with_refs
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.status.waits import waits_on
-from flowgraph.store.store import KINDS
+from flowgraph.store.store import HELD_KINDS
 from flowgraph.task.model import TaskRow
 from flowgraph.work_item.views import WorkItemDetail, cases_stated, criterion_stated
 
@@ -101,7 +101,7 @@ def _governing(entries: Iterable[KnowledgeEntry]) -> list[Part]:
 def brief_json(brief: Brief) -> str:
     """The brief as a JSON document: the work item whole, then what the brief adds to it."""
     detail = brief.detail
-    kinds = {kind.prefix: kind.noun.lower() for kind in KINDS}
+    kinds = {kind.prefix: kind.noun.lower() for kind in HELD_KINDS}
     document = {
         "id": detail.id,
         "kind": kinds[detail.id.partition("-")[0]],

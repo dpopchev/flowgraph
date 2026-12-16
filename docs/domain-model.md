@@ -515,7 +515,8 @@ of work item. The developer said so on 2026-11-21.
   of a commit, `R-0001  accepted  title`, its flow none as it was never started (S-0319). A
   started Risk is a row of InProgress, counted by `limits.started` and `development.parallel` as
   any started item (S-0320).
-  `fgraph watch` leaves the block out until a later Story reads it.
+  A frame of `fgraph watch` holds the block, whatever `watch.buckets` names, as `fgraph status`
+  prints it (S-0325); a completed Risk is no work item of the progress of its head.
 - `fgraph status` lists the top of each heading, the developer's decision of
   2026-11-21. The tops are those of the configuration, the developer's decision
   of 2026-11-23 on S-0136: `status.backlog`, `status.in-progress`,
@@ -1094,7 +1095,7 @@ its count and each linked item is one line, its id, its bucket and its title.
   `superseded_by`, `amends`, `amended_by` (each a list of `id`, `bucket` and `title`,
   even where one item at most is linked), `terms` (`name` and `meaning`) and `knowledge`
   (`about`, `governs`, `kind`, `mark`, `noted`, `supersedes`, `text`). A Feature holds
-  `id`, `kind` feature, `title`, `work_items`, `terms` and `knowledge`. A term holds
+  `id`, `kind` feature, `title`, `work_items`, `risks`, `terms` and `knowledge`. A term holds
   `name`, `kind` term, `meaning`, `added`, `is_a`, `part_of`, `kinds`, `parts`, `items`
   (`id` and `via`), `knowledge` (the keys of a line of `fgraph knowledge --format
   json`, and `via`), `via` null for what is about the term itself and the term above
@@ -3561,10 +3562,9 @@ and its merge tool.
   `criterion_rules` and `criterion_compared` read a criterion by name in
   `src/flowgraph/criterion/parts.py`. Each
   kind keeps only its kind, its id functions and those names; the kinds are
-  listed once, in `src/flowgraph/store/store.py`: `KINDS`, the four every command
-  reads, and `HELD_KINDS`, those and the Risk, read by the commands taught to read a
-  Risk (S-0317): `start`, `land`, `block`, `unblock`, `hand` and the moves of a Task take
-  it since S-0320.
+  listed once, in `src/flowgraph/store/store.py`: `KINDS`, the four the queue, the rows of
+  status and the three relations that take no Risk read, and `HELD_KINDS`, those and the Risk,
+  read by every other command (S-0317, S-0320, S-0325).
 - An amend rewrites the parts of the criterion the work item has: `--given`,
   `--when` and `--then`, `--observed`, `--expected`, `--steps` and `--seen-on`, or
   `--hypothesis`, or `--option` and `--measure` (S-0276), which state a Spike of yes or

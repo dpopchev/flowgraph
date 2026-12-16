@@ -30,67 +30,88 @@ invariants = [
 
 [[tasks]]
 id = "T-1925"
-state = "backlog"
+state = "completed"
 title = "Write the criterion tests of a Risk read by the commands"
 description = "Changes tests/functional/test_risk_read.py (new): a record with a term, a Feature, a Story, three Risks, a Task, knowledge lines and a Bug filed during a Risk. Run it once with --runxfail before the commit and say how many fail.\nRead only: tests/functional/command.py, src/flowgraph/graph/view.py.\nOut of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_risk_read.py && grep -q xfail tests/functional/test_risk_read.py"
 guard = true
 expected_output = "tests/functional/test_risk_read.py, a new file, holds the five invariants of S-0325 as tests, each marked pytest.mark.xfail(strict=True) with the reason graph, lines, brief or end, by the Task that takes it off."
 created = 2026-12-15 23:47:33+00:00
+started = 2026-12-15 23:48:14+00:00
+completed = 2026-12-15 23:49:03+00:00
+commit = "9c3049af69d2689cc2cc74d59cce69d71e0c6b9f"
 
 [[tasks]]
 id = "T-1926"
-state = "backlog"
+state = "completed"
 title = "Read a Risk in the graph and the shortfall"
 description = "A Risk is a node with its kind, its bucket and its edges; no kind of the shortfall reports an open one for no Task or no complexity. Changes src/flowgraph/graph/view.py, src/flowgraph/graph/read.py, src/flowgraph/shortfall/items.py, src/flowgraph/parser/unread.py, tests/functional/test_risk_read.py (its marks), tests/functional/test_add_risk.py and tests/functional/test_risk_unread.py (the tests that pin the two warnings).\nRead only: src/flowgraph/graph/rules.py, src/flowgraph/shortfall/document.py.\nOut of bounds: every other file."
 check = "! grep -qF 'xfail(strict=True, reason=\"graph\")' tests/functional/test_risk_read.py && uv run pytest -q tests/functional/test_risk_read.py tests/functional/test_add_risk.py tests/functional/test_risk_unread.py tests/graph tests/shortfall"
 expected_output = "src/flowgraph/graph/view.py and src/flowgraph/shortfall/items.py read the Risk as a kind of item, and src/flowgraph/parser/unread.py warns for neither command."
 created = 2026-12-15 23:47:35+00:00
+started = 2026-12-15 23:49:05+00:00
+completed = 2026-12-15 23:51:00+00:00
+commit = "eb40a253c717eb7c30d673fb2137c11b92c6780f"
 
 [[tasks]]
 id = "T-1927"
-state = "backlog"
+state = "completed"
 title = "Read the knowledge lines of a Risk in knowledge, show and place"
 description = "Changes src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_supersede.py, src/flowgraph/graph/read.py, src/flowgraph/command/place.py, src/flowgraph/parser/unread.py, tests/functional/test_risk_read.py (its marks) and tests/functional/test_risk_work.py (the two tests that pin the warning and the refusal).\nRead only: src/flowgraph/across/knowledge_place.py.\nOut of bounds: every other file."
 check = "! grep -qF 'xfail(strict=True, reason=\"lines\")' tests/functional/test_risk_read.py && uv run pytest -q tests/functional/test_risk_read.py tests/functional/test_risk_work.py tests/functional/test_risk_unread.py"
 expected_output = "src/flowgraph/across/knowledge_list.py collects the lines of every Risk, src/flowgraph/command/place.py places one, and src/flowgraph/parser/unread.py says nothing of them."
 created = 2026-12-15 23:47:37+00:00
+started = 2026-12-15 23:51:01+00:00
+completed = 2026-12-15 23:53:08+00:00
+commit = "7fb231122af8e5213e735e29bf2122bbc6953058"
 
 [[tasks]]
 id = "T-1928"
-state = "backlog"
+state = "completed"
 title = "Read a Risk in the brief, the about and the show of what is beside it"
 description = "Changes src/flowgraph/brief/read.py, src/flowgraph/brief/document.py, src/flowgraph/about/view.py, src/flowgraph/about/through.py, src/flowgraph/about/several.py, src/flowgraph/about/document.py, src/flowgraph/about/waits.py, src/flowgraph/about/carried.py, src/flowgraph/about/file.py, src/flowgraph/across/relation_depends.py (bucketed alone), src/flowgraph/across/knowledge_unreached.py, src/flowgraph/parser/unread.py, tests/functional/test_risk_read.py (its marks), tests/functional/test_mcp_risk_reads.py (new: the reads of fgraph mcp answer a Risk as their commands do), tests/functional/test_add_risk.py, tests/functional/test_feature_risks.py, tests/functional/test_risk_unread.py, tests/functional/test_about_term.py, tests/functional/test_about_file_refused.py, tests/functional/test_about_item_refused.py and tests/functional/test_brief.py (the texts that name the kinds, and the warnings that end).\nRead only: src/flowgraph/about/text.py, src/flowgraph/mcp/reads.py.\nOut of bounds: every other file."
 check = "! grep -qF 'xfail(strict=True, reason=\"brief\")' tests/functional/test_risk_read.py && uv run pytest -q tests/functional/test_risk_read.py tests/functional/test_mcp_risk_reads.py tests/functional/test_add_risk.py tests/functional/test_feature_risks.py tests/functional/test_risk_unread.py tests/functional/test_about_term.py tests/functional/test_about_file_refused.py tests/functional/test_about_item_refused.py tests/functional/test_brief.py"
 expected_output = "src/flowgraph/brief/read.py and src/flowgraph/about/view.py take the id of a Risk, and the about of a Feature, a term, a file and an item lists the Risks beside it, as tests/functional/test_risk_read.py and tests/functional/test_mcp_risk_reads.py, a new file, pin."
 created = 2026-12-15 23:47:38+00:00
+started = 2026-12-15 23:53:10+00:00
+completed = 2026-12-15 23:58:26+00:00
+commit = "6a57be3f8be160fcc96436f145cfd60d8359fc48"
 
 [[tasks]]
 id = "T-1929"
-state = "backlog"
+state = "completed"
 title = "End the warnings and the refusals that say a Risk is not read yet"
 description = "The three options of a relation refuse a Risk by their own reading of the id, exit 2. Changes src/flowgraph/parser/unread.py and src/flowgraph/criterion/warn.py (both deleted), src/flowgraph/criterion/__init__.py, src/flowgraph/parser/command.py, src/flowgraph/cli.py, src/flowgraph/said_warnings.py, tests/functional/test_risk_read.py (its marks, and the words on them in its docstring), tests/functional/test_add_risk.py, tests/functional/test_risk_unread.py, tests/functional/test_risks_block.py and tests/criterion/test_invariants.py.\nRead only: src/flowgraph/across/relation_depends.py, whose three readings of the id keep the four kinds on purpose.\nOut of bounds: every other file."
 check = "test ! -e src/flowgraph/parser/unread.py && test ! -e src/flowgraph/criterion/warn.py && ! grep -rqF --include='*.py' 'not implemented yet' src && ! grep -q xfail tests/functional/test_risk_read.py && uv run pytest -q tests/functional/test_risk_read.py tests/functional/test_add_risk.py tests/functional/test_risk_unread.py tests/functional/test_risks_block.py tests/criterion/test_invariants.py"
 expected_output = "src/flowgraph/parser/unread.py and src/flowgraph/criterion/warn.py are gone, no file of src says not implemented yet, and tests/functional/test_risk_read.py holds no xfail."
 created = 2026-12-15 23:47:40+00:00
+started = 2026-12-15 23:58:27+00:00
+completed = 2026-12-16 00:01:08+00:00
+commit = "89f13ceba26f878c6ff9fda343ae18ab3594a4ac"
 
 [[tasks]]
 id = "T-1930"
-state = "backlog"
+state = "completed"
 title = "Add the block of the open Risks to the frame of watch"
 description = "A Task of its own, so it can be dropped alone. The count of work items in the head of a Feature leaves its Risks out. Changes src/flowgraph/status/text.py, src/flowgraph/status/view.py, tests/functional/test_watch_risks.py (new) and tests/functional/test_risks_block.py (the test of watch).\nRead only: src/flowgraph/status/board.py, src/flowgraph/status/watch.py.\nOut of bounds: every other file, the other tests of watch among them."
 check = "uv run pytest -q tests/functional/test_watch_risks.py tests/functional/test_risks_block.py tests/status"
 expected_output = "src/flowgraph/status/text.py and src/flowgraph/status/view.py put the block in each frame as fgraph status prints it, whatever watch.buckets names, as tests/functional/test_watch_risks.py, a new file, pins."
 created = 2026-12-15 23:47:42+00:00
+started = 2026-12-16 00:01:10+00:00
+completed = 2026-12-16 00:02:09+00:00
+commit = "ce0073848b33dd08eb6b03bd42155cf28406d0f6"
 
 [[tasks]]
 id = "T-1931"
-state = "backlog"
+state = "completed"
 title = "Document the commands that read a Risk"
 description = "Changes docs/reference.md and docs/domain-model.md. The last Task: its commit runs the gate make check. Files of the earlier Tasks, changed here only where the gate fails in one: src/flowgraph/graph/view.py, src/flowgraph/graph/read.py, src/flowgraph/shortfall/items.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/across/knowledge_supersede.py, src/flowgraph/across/relation_depends.py, src/flowgraph/across/knowledge_unreached.py, src/flowgraph/command/place.py, src/flowgraph/brief/read.py, src/flowgraph/brief/document.py, src/flowgraph/about/view.py, src/flowgraph/about/through.py, src/flowgraph/about/several.py, src/flowgraph/about/document.py, src/flowgraph/about/waits.py, src/flowgraph/about/carried.py, src/flowgraph/about/file.py, src/flowgraph/criterion/__init__.py, src/flowgraph/parser/command.py, src/flowgraph/cli.py, src/flowgraph/said_warnings.py, src/flowgraph/status/text.py, src/flowgraph/status/view.py, tests/functional/test_risk_read.py, tests/functional/test_mcp_risk_reads.py, tests/functional/test_watch_risks.py, tests/functional/test_add_risk.py, tests/functional/test_risk_unread.py, tests/functional/test_risk_work.py, tests/functional/test_risks_block.py, tests/functional/test_feature_risks.py, tests/functional/test_about_term.py, tests/functional/test_about_file_refused.py, tests/functional/test_about_item_refused.py, tests/functional/test_brief.py, tests/criterion/test_invariants.py.\nRead only: README.md, docs/agents.md.\nOut of bounds: the paragraph of docs/reference.md on the remove of a Risk."
 check = "! grep -qE 'does not take a Risk yet|does not read a Risk yet|not implemented yet: fgraph' docs/reference.md docs/domain-model.md && grep -qF 'answer a Risk as their commands do (S-0325)' docs/reference.md && uv run pytest -q tests/functional/test_risk_read.py tests/functional/test_mcp_risk_reads.py tests/functional/test_watch_risks.py"
 expected_output = "docs/reference.md and docs/domain-model.md say how each command reads a Risk, the three options that refuse one, and the block in the frame of watch; no line says a Risk is not read yet."
 created = 2026-12-15 23:47:45+00:00
+started = 2026-12-16 00:02:10+00:00
+completed = 2026-12-16 00:06:28+00:00
+commit = "34b8544132a9c3b40503b1dbd03082acfd449122"
 
 [[knowledge]]
 kind = "finding"

@@ -230,10 +230,11 @@ def test_status_with_times_all_and_the_board_print_the_block(held: Path) -> None
     assert "R-0003" not in board
 
 
-def test_watch_keeps_its_warning_and_lists_no_risk_in_its_frame(held: Path) -> None:
+def test_watch_lists_the_block_of_the_open_risks_in_its_frame_and_warns_of_none(
+    held: Path,
+) -> None:
     watched = fgraph(("watch", "--count", "1"), held)
-    assert ("R-0001" in watched.out, "R-0003" in watched.out, watched.err) == (
-        False,
-        False,
-        "[WARN] not implemented yet: fgraph watch of a Risk: R-0001, R-0002, R-0003 are left out\n",
+    assert ("".join(watched.out.splitlines(keepends=True)[2:]).startswith(BLOCK), watched.err) == (
+        True,
+        "",
     )

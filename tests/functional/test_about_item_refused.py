@@ -44,7 +44,7 @@ def test_about_of_a_text_that_is_no_id_is_refused_in_its_own_words(
 ) -> None:
     assert refusal("about", text, tmp_path) == (
         2,
-        [f"fgraph: error: {text!r} is no Story, Upkeep, Bug, Spike or Feature id"],
+        [f"fgraph: error: {text!r} is no Story, Upkeep, Bug, Spike, Risk or Feature id"],
     )
 
 

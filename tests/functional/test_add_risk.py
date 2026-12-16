@@ -21,9 +21,6 @@ UNDER = ("--parent", "F-0001", "--about", "lane")
 STORY = ("add", "story", "A story", "--given", "a", "--when", "b", "--then", "c", "--about", "lane")
 TERM = ("add", "term", "lane", "--means", "a path of work")
 FEATURE = ("add", "feature", "A feature", "--criterion", "it holds")
-LEFT_OUT = "[WARN] not implemented yet: fgraph {} of a Risk: R-0001 is left out\n"
-NOTHING = "[WARN] not implemented yet: fgraph {} of a Risk: nothing is done with R-0001\n"
-REFUSED = "fgraph: error: fgraph {} does not take a Risk yet: nothing is done with R-0001"
 
 
 @pytest.fixture
@@ -36,13 +33,6 @@ def held(tmp_path: Path) -> Path:
 def last_error(outcome: Outcome) -> tuple[int, str]:
     """The exit status of a run and the last line of its error output."""
     return outcome.status, outcome.err.splitlines()[-1]
-
-
-def named(argv: Sequence[str]) -> str:
-    """The command of the arguments as a message names it: an add with its kind, and the option
-    of a relation that names the Risk."""
-    command = " ".join(argv[:2]) if argv[0] == "add" else argv[0]
-    return f"{command} {argv[-2]}" if argv[-2] in ("--depends-on", "--filed-during") else command
 
 
 def test_a_risk_is_added_under_the_first_id_of_its_kind(tmp_path: Path) -> None:
@@ -125,15 +115,6 @@ def test_a_relation_is_refused_as_that_of_a_story(
     )
 
 
-@pytest.mark.parametrize("command", ["graph", "shortfall"])
-def test_a_listing_prints_what_it_printed_before_the_risk_then_warns(
-    command: str, tmp_path: Path
-) -> None:
-    before = runs(tmp_path, TERM, FEATURE, STORY, (command,))
-    listed = runs(tmp_path, (*RISK, *UNDER), (command,))
-    assert listed == Outcome(0, before.out, before.err + LEFT_OUT.format(command))
-
-
 def test_the_json_of_a_listing_stays_a_document(held: Path) -> None:
     listed = fgraph(("status", "--format", "json"), held)
     backlog = json.loads(listed.out)["buckets"][0]
@@ -146,27 +127,11 @@ def test_the_json_of_a_listing_stays_a_document(held: Path) -> None:
     [("about", "R-0001"), ("brief", "R-0001"), ("brief", "R-0001", "--format", "json")],
     ids=["about", "brief", "brief-json"],
 )
-def test_a_command_that_only_reads_given_the_risk_warns_alone(
+def test_a_command_that_only_reads_prints_the_risk_it_is_given(
     argv: Sequence[str], held: Path
 ) -> None:
-    assert fgraph(argv, held) == Outcome(0, "", NOTHING.format(argv[0]))
-
-
-@pytest.mark.parametrize(
-    "argv",
-    [(*STORY, "--depends-on", "R-0001")],
-    ids=lambda argv: f"{named(argv)} {argv[-2]}".replace(" ", "-"),
-)
-def test_a_command_that_would_change_the_risk_or_name_it_is_refused_and_writes_nothing(
-    argv: Sequence[str], held: Path
-) -> None:
-    before = files_of(held / ".fgraph")
-    refused = fgraph(argv, held)
-    assert (last_error(refused), refused.out, files_of(held / ".fgraph")) == (
-        (2, REFUSED.format(named(argv))),
-        "",
-        before,
-    )
+    read = fgraph(argv, held)
+    assert (read.status, "R-0001" in read.out, read.err) == (0, True, "")
 
 
 @pytest.mark.parametrize(

@@ -54,8 +54,7 @@ def status_text(
     if inbox:
         lines.append(f"Inbox ({len(inbox)})\n")
         lines.extend(f"  {name}\n" for name in inbox)
-    if buckets is None:
-        lines.append(risks_text(risks))
+    lines.append(risks_text(risks))
     for bucket, states in BUCKETS:
         if buckets is not None and bucket not in buckets:
             continue

@@ -20,7 +20,7 @@ from flowgraph.about.links import (
 from flowgraph.about.modelled import ModelFile
 from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.knowledge.model import KnowledgeRow, knowledge_fields, with_refs
-from flowgraph.store.store import KINDS
+from flowgraph.store.store import HELD_KINDS
 
 # The two formats of about; the first is the default.
 TEXT = "text"
@@ -62,7 +62,7 @@ def entry_part(entry: KnowledgeEntry) -> Part:
 
 def _item(links: ItemLinks) -> Part:
     """A work item or a Feature: its id, kind and title, each relation by its key."""
-    kinds = {kind.prefix: kind.noun.lower() for kind in KINDS}
+    kinds = {kind.prefix: kind.noun.lower() for kind in HELD_KINDS}
     prefix = links.id.partition("-")[0]
     return {
         "id": links.id,

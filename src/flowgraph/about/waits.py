@@ -20,8 +20,8 @@ class Waiting:
 
 @dataclass(frozen=True)
 class Waits:
-    """The work item asked about, its kind as about names it (story, upkeep, bug, spike), and
-    what it waits for, nearest first."""
+    """The work item asked about, its kind as about names it (story, upkeep, bug, spike or risk),
+    and what it waits for, nearest first."""
 
     id: str
     kind: str

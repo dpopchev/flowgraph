@@ -1,5 +1,5 @@
 id = "F-0056"
-state = "backlog"
+state = "started"
 title = "Raise the landings that say which terms and decisions their code changes touch from none to every one"
 description = "Asked by the developer on 2026-12-16: better parity between the domain model as it is programmed and as the record documents it, the decisions of the development included. It keeps F-0050#2 (a fact is written once, every other read is derived), Q-0010#3 (a term matches a module by name) and Q-0019#2 (the model is read from the code). Left out: a stored copy of the model, the types of a language other than Python, and a judgement whether a meaning still holds, which fgraph shows and a person or an agent decides. Agreed by the developer on 2026-12-16 (go)."
 about = [
@@ -9,6 +9,7 @@ about = [
     "knowledge-line",
 ]
 created = 2026-12-16 08:21:52+00:00
+started = 2026-12-16 08:22:44+00:00
 criteria = [
     "A developer sees, for a work item, which types of which terms its commits added, changed or removed",
     "A developer sees at a landing each term whose types the work item changed and that the work item is not about",

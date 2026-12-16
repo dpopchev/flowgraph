@@ -1,5 +1,5 @@
 id = "Q-0025"
-state = "backlog"
+state = "started"
 title = "Settled: whether the unsaid changes to the types of a term are few enough to act on at a landing"
 description = "A change is unsaid when the commits of a completed work item add, remove or change a top-level type of the module a term is matched to (Q-0010#3), its bases, fields or Enum members, and neither the work item nor a knowledge line noted on it is about that term. Why first: S-0297 was removed because its list held 447 lines, so the number is read before anything prints it. The progress note gives the count out of 50, the same count with only the project terms, with the terms of the process left out, and five flagged items read by hand, each said to be a real gap or noise.\nfalsified by: more than 1 in 3 of the 50 hold an unsaid change.\nbudget: one read-only script over git and the record, one run.\nHalt at the landing: the developer reads the numbers and decides."
 parent = "F-0056"
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-16 08:22:10+00:00
+started = 2026-12-16 08:22:44+00:00
+agent = "sonnet-q0025"
 
 [criterion]
 hypothesis = "if the unsaid changes to the types of a term are few enough to act on, then at most 1 in 3 of the last 50 completed work items that changed src/ changed the types of a term they were not about"

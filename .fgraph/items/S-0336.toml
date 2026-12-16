@@ -42,12 +42,13 @@ commit = "1a657da9c59589eb1d5565babef208cedd4033b7"
 
 [[tasks]]
 id = "T-1986"
-state = "backlog"
+state = "started"
 title = "Add the git step that lists the files a worktree differs in from a commit"
 description = "It changes src/flowgraph/development/tag_git.py (git add --all, then git diff --cached --name-only --no-renames COMMIT, both in the worktree of the folder), src/flowgraph/development/steps.py (a field of ReleaseSteps whose default finds no difference), src/flowgraph/development/work_tree.py (the binding), tests/functional/fake_git.py (the same step) and tests/development/git/test_differs_from.py (new; on a real repository, its identity from the environment). Read only: src/flowgraph/development/before_git.py, src/flowgraph/development/git_command.py. Out of bounds: the bump and the release."
 check = "uv run pytest -q -p no:cacheprovider tests/development/git/test_differs_from.py"
 expected_output = "src/flowgraph/development/tag_git.py holds differs_from(folder, commit), bound on ReleaseSteps by open_git: the paths from the top whose file differs from that commit, added and removed ones too, ignored ones not, and none when the folder reproduces the commit"
 created = 2026-12-16 21:33:31+00:00
+started = 2026-12-16 21:39:05+00:00
 
 [[tasks]]
 id = "T-1987"

@@ -1,5 +1,5 @@
 id = "B-0208"
-state = "started"
+state = "completed"
 title = "Cut the conditions of the installed line that the help of fgraph land leaves out from one to none"
 description = "From B-0200#1. Two test files pin the help."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-16 05:52:40+00:00
 started = 2026-12-16 05:58:53+00:00
+completed = 2026-12-16 06:09:29+00:00
 agent = "haiku-b0208"
+commit = "fc8637130"
 filed_during = "B-0200"
 
 [criterion]

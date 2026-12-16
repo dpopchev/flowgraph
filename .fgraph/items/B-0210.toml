@@ -1,6 +1,6 @@
 id = "B-0210"
 state = "backlog"
-title = "Cut the keys README.md says fgraph tracker plan stops without, though it runs without them, from six to none"
+title = "Cut the keys README.md says fgraph tracker plan stops without, though it runs without them, from five to none"
 about = [
     "tracker",
     "configuration",

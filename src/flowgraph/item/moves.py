@@ -23,6 +23,7 @@ from flowgraph.item.happened import WorkItemCompleted
 from flowgraph.item.id import parse_item_id
 from flowgraph.item.risk_close import decision_line
 from flowgraph.item.risk_complete import check_answer, decision_mark, risk_evidence
+from flowgraph.item.risk_state import check_risk_state
 from flowgraph.record import DEVELOPMENT_ENABLED, Config, Now
 from flowgraph.risk import RISK
 from flowgraph.store.store import HELD_KINDS, Store
@@ -195,12 +196,15 @@ def complete_item(
     Raises ItemIdError when the text is no id, CommitError when the sha is no commit,
     CommitNeededError when the development needs one, DecisionError when a Spike or a Risk has
     no decision or no answer, a Risk is mitigated with no item it depends on completed, or
-    another item is given a decision, or the refusal of the complete; nothing is saved.
+    another item is given a decision, or the refusal of the complete; nothing is saved. A Risk is
+    refused for its own state (completed, removed, blocked, Tasks open in its worktree) first.
     """
     match parse_item_id(item, HELD_KINDS):
         case WorkItemId() as item_id:
             text = work_item_id_text(item_id)
             held = store.load_work_item(item_id)
+            if item_id.kind == RISK:
+                check_risk_state(held, store)
             if item_id.kind == RISK and not held.tasks:
                 evidence = risk_evidence(text, sha)
             else:

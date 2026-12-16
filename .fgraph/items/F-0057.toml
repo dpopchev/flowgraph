@@ -17,3 +17,14 @@ criteria = [
     "A developer who approves landings finds the pull request of the record left open and named",
     "A developer whose push of main the remote refuses for its policy reads in one line what the case is and which key answers it",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Left open by the note F-0057 was filed from, for the developer when it is ordered: whether a completion may name the pull request or the head of the branch, so that it rides in the pull request of the work item and a landing needs none of the record; whether the case is told by a key the developer sets or found by fgraph in the refusal TF402455; and whether the build policy should leave out .fgraph/, which is the developer's and not of fgraph. Cost given by the note: one or two pull requests of the record for each work item, two pipeline runs each. The note proposes two terms: protected main -- a main whose remote takes changes by pull request alone; record pull request -- a pull request whose commits are the writes of the record by fgraph alone."
+noted = 2026-12-16 13:15:30+00:00
+mark = "open"
+about = [
+    "record",
+    "pull-request",
+    "delivery",
+]

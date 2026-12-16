@@ -47,3 +47,12 @@ started = 2026-12-16 06:50:02+00:00
 since = 2026-12-16 06:52:57+00:00
 reason = "tests/conftest.py is not named by the brief, and its guard (PROCESS_TESTS) fails any test that starts fgraph as a process, so tests/functional/test_readme.py errors in setup. It needs the entry \"tests/functional/test_readme.py\" in PROCESS_TESTS (tests/conftest.py), as test_quickstart.py has, and perhaps a case in tests/test_conftest_process.py. README.md, the test and CONTRIBUTING.md are written uncommitted in the worktree; the 24 commands of Usage were run by a probe and each exits 0 and prints its lines."
 waiting_on = "coordinator"
+
+[[tasks]]
+id = "T-1942"
+state = "backlog"
+title = "List the test of the README among the tests that may start fgraph as a process"
+description = "The tuple PROCESS_TESTS of tests/conftest.py gains the entry of the test that runs the usage of the README, beside the entry of the quickstart, and the comment above it, which names the pages of the docs, names the README too. Nothing else of the guard changes. Read only: tests/test_conftest_process.py. Out of bounds: every other file."
+check = "grep -q '\"tests/functional/test_readme.py\"' tests/conftest.py"
+expected_output = "changed: tests/conftest.py"
+created = 2026-12-16 06:53:39+00:00

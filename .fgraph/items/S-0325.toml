@@ -19,6 +19,11 @@ depends_on = [
     "S-0317",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0325 on 2026-12-16 with the code of main at the landing 4d51a5a56, 4 runs in throwaway repositories, all as predicted. fgraph brief prints the trigger, the impact and the response of a Risk; about, graph and knowledge give the Risk with its links; shortfall reports no open Risk for no Task or no complexity, only one about no term; no output held \"not implemented yet\"; the refusals of --depends-on, --amends and --superseded-by exit 2 and write nothing; fgraph watch holds \"Risks (1)\", with watch.buckets set to one bucket too. Not reached: goal, tracker plan and scope stopped earlier for a setting or an argument, and add spike --depends-on of a Risk was not run."
+on = 2026-12-16 05:50:15+00:00
+
 [criterion]
 given = "a record with a Risk that is about a term and holds a knowledge line"
 when = "fgraph brief R-0001, fgraph about of its term, fgraph graph, fgraph shortfall and fgraph knowledge are run"

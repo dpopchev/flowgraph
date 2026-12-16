@@ -1238,7 +1238,8 @@ naming both, exit 2.
 
 With no Task started (B-0059), between two Tasks or once all are completed, `--not-named` lists
 the files changed on the branch since it left main (`branch_files`, the merge base with main),
-committed or not, that no Task of the work item names, over the texts of every Task.
+committed or not, that no Task of the work item names, over the texts of every Task. A file the
+branch renamed is listed by both its paths (B-0213).
 
 `fgraph brief ID --not-named` prints the files changed in the worktree of the work item and not
 committed that the brief of its started Task does not name, one per line by path, or a JSON list
@@ -4750,7 +4751,9 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   (S-0151). After the `run:` lines it prints one line
   `governed: <ref> governs <path>, keep it or replace it: <first sentence>` for each live
   standing decision and each path it governs that the landing changed, those noted on the landed
-  work item left out, read by `flowgraph.command.land_governed` (S-0330). These are the steps of
+  work item left out, read by `flowgraph.command.land_governed` (S-0330); a file the branch
+  renamed counts by both its paths, so a decision on the old one is named too (B-0213). These are
+  the steps of
   a landing by `merge-commit`. The landing of the last work item
   of a started Feature completes the Feature in that commit of the record,
   by any way of merging (above). The landing of any other starts the next

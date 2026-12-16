@@ -20,7 +20,7 @@ def changed_by(branch: str, work_tree: WorkTree, open_git: OpenGit) -> list[str]
     """The files the commits of the branch changed since it left main, as paths from the top.
 
     Read in the worktree the branch is checked out in, through its own branch_files; empty when
-    the branch is checked out in none. A file renamed on the branch is listed by its new path.
+    the branch is checked out in none. A file it renamed is listed by both paths (B-0213).
     """
     folder: Path | None = work_tree.find_worktree(branch)
     branch_tree = None if folder is None else open_git(folder)

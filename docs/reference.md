@@ -4011,8 +4011,9 @@ After the `run:` lines a landing prints one line,
 `governed: <ref> governs <path>, keep it or replace it: <first sentence>`, for each
 standing decision and each path it governs that the branch changed, the path as the decision
 holds it, a folder once; the decisions noted on the landed work item and those a line
-supersedes are left out. Keep the decision or replace it with a new one; the landing is made
-either way.
+supersedes are left out. A file the branch renamed counts by its old path and by its new one,
+so a decision that governs the old path is named too. Keep the decision or replace it with a
+new one; the landing is made either way.
 
 It merges the branch `wi/S-0001-*` into `main` as one merge commit under
 that message, completes the Story at that commit, commits the record as

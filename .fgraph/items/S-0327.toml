@@ -22,3 +22,15 @@ invariants = [
     "the answer mitigated is refused while a Task is unfinished, and any answer is refused while the worktree holds an uncommitted change; each exits 2 with the record, main, the worktree and the branch as they were",
     "a Risk in Backlog that holds Tasks, a removed one too, closes with the same three answers, with no branch to drop",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A Risk that holds unfinished Tasks is closed by fgraph complete with the answer resolved, accepted or occurred, which drops its unfinished Tasks and its unmerged branch, nothing merged. Why: the answer that is true when the event occurs or the cause goes away had no way into the record. Not taken: to document fgraph remove, which keeps a reason and no answer, or the merge by hand, which runs no gate. Decided by the developer on 2026-12-16 (yes, add the close story). Chosen by the coordinator with it: the close prints the sha of the last commit of the dropped branch, and is refused while the worktree holds an uncommitted change. Settles F-0055#10."
+noted = 2026-12-16 04:34:50+00:00
+about = [
+    "risk",
+    "answer",
+]
+supersedes = [
+    "F-0055#10",
+]

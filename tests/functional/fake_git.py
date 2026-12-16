@@ -118,6 +118,8 @@ class FakeGit:
     """The commits each read of the files of commits asked for, one entry per git command."""
     source_reads: list[tuple[str, ...]] = field(default_factory=list[tuple[str, ...]])
     """The commits each read of the Python sources of commits asked for, one entry per read."""
+    tree_reads: list[str] = field(default_factory=list[str])
+    """The ref each read of the tree of a ref asked for, one entry per read."""
     dates: dict[str, datetime] = field(default_factory=dict)
     """The time of each commit a test dated, by its sha; a commit not dated has none."""
     since_reads: list[datetime] = field(default_factory=list)
@@ -337,6 +339,22 @@ class FakeGit:
                     held[1] = self.text(commit.tree, name)
         return {name: (was, now) for name, (was, now) in ends.items() if was != now}
 
+    def tree_at(self, ref: str, record: str) -> dict[str, str] | None:
+        """The text of each Python file under src/ and of each term file of the record at the ref;
+        None for a ref the repository does not know."""
+        self.tree_reads.append(ref)
+        try:
+            tree = self.at(ref).tree
+        except GitError:
+            return None
+        terms = f"{record}/terms/"
+        return {
+            name: held.decode(errors="replace")
+            for name, held in sorted(tree.items())
+            if (name.startswith("src/") and name.endswith(".py"))
+            or (name.startswith(terms) and name.endswith(".toml"))
+        }
+
     @staticmethod
     def text(tree: Tree, name: str) -> str | None:
         """The text of a file of the tree, undecodable bytes replaced; None for no such file."""
@@ -529,6 +547,7 @@ class FakeGit:
             changed_files=self.changed_files,
             changed_files_of=self.changed_files_of,
             sources_of=self.sources_of,
+            tree_at=self.tree_at,
             changes_since=partial(self.changes_since, top),
             uncommitted_files=lambda: self.uncommitted(top),
             branch_files=lambda: differs(

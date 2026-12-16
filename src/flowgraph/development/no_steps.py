@@ -43,6 +43,11 @@ def reads_no_sources(commits: Iterable[str]) -> dict[str, tuple[str | None, str 
     return {}
 
 
+def reads_no_tree(ref: str, record: str) -> dict[str, str] | None:
+    """The `tree_at` of a work tree built without it: no ref is known, so nothing is read."""
+    return None
+
+
 def knows_no_changes(since: datetime) -> list[tuple[datetime, list[str]]]:
     """The `changes_since` of a work tree built without it: no commit is read."""
     return []

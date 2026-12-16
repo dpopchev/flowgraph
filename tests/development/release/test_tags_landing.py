@@ -2,7 +2,7 @@
 
 import pytest
 
-from flowgraph.development.release import tags_landing
+from flowgraph.development.release_tag import tags_landing
 from flowgraph.record.layers import TagAt
 
 pytestmark = pytest.mark.model

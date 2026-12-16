@@ -11,7 +11,7 @@ import pytest
 from flowgraph.bug import BUG
 from flowgraph.development import GitError
 from flowgraph.development.commit import ReleaseSteps, WorkTree
-from flowgraph.development.release import release_landing
+from flowgraph.development.release_tag import release_landing
 from flowgraph.record import Config, make_config
 from flowgraph.spike import SPIKE
 from flowgraph.store.store import Store

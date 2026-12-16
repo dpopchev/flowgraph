@@ -4318,7 +4318,7 @@ development too.
   value of the delivery layer (`TagAt`, `src/flowgraph/record/layers.py`);
   the landing decides from it, from whether the work item stands alone and
   from whether its completion completes a Feature (`tags_landing`,
-  `src/flowgraph/development/release.py`), a pure function of the three.
+  `src/flowgraph/development/release_tag.py`), a pure function of the three.
 - `fgraph complete` of a started Task that holds a check runs it, answering S-0089:
   through the shell, in the worktree of the work item of the Task (the directory
   `fgraph` runs in when the item has none), before anything is written. Its
@@ -4867,7 +4867,7 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   `tag = "close"` so does the landing of a work item that stands alone
   (S-0123). The tag is on the commit of the landing, made after the first
   push of `main` and before the write that completes the work item
-  (`release_landing`, `src/flowgraph/development/release.py`), so the record
+  (`release_landing`, `src/flowgraph/development/release_tag.py`), so the record
   at the tag lists the work item InProgress, the cost of completing after the
   tag. The version counts the kind of the work item landed, which the record
   does not list completed yet, with the kinds completed since the last `v*`

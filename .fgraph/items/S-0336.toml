@@ -123,3 +123,18 @@ about = [
     "release",
     "record-pull-request",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A release under delivery.main = \"pull-request\" carries its bump commit and the record by one record-pull-request first and tags after it, on the head of main, so the tag names a commit the remote main holds. Why: a tag pushed first would name a commit the remote main may never take, and a pushed tag is never moved. With it: a commit outside the record passes only when its subject is that of the bump and delivery.bump, run again in a worktree of its parent, makes exactly its files; a release left open tags nothing and names the command to run again, which makes no second bump; every refusal that can be told before the bump is made before it. Not taken: the bump commit as the one tagged, its sha kept in the record, and letting through whatever the branch fgraph/record holds. Decided by the coordinator on 2026-12-17 under F-0057#3, from the draft and the lane of opus-s0336."
+noted = 2026-12-16 22:05:02+00:00
+mark = "standing"
+about = [
+    "release",
+    "record-pull-request",
+    "delivery",
+]
+governs = [
+    "src/flowgraph/command/release_record.py",
+    "src/flowgraph/development/bump.py",
+]

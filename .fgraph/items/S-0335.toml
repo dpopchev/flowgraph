@@ -1,5 +1,5 @@
 id = "S-0335"
-state = "backlog"
+state = "started"
 title = "Raise the landings on a main which takes pull requests alone that end with their completion on the remote main from none to every one"
 description = "Governed by Q-0015#2 (src/flowgraph/command/land_pull.py, src/flowgraph/development/pull_git.py) and B-0173#3 (src/flowgraph/development/pull_git.py), both kept, and by the standing decision of F-0057. Today such a landing completes and then fails its last push, exit 2, its printed lines lost, or ends on every run at \"merged and not completed\" when main holds a record commit the pull request lacks (read of opus-f0057, 2026-12-16)."
 parent = "F-0057"
@@ -12,6 +12,8 @@ about = [
 ]
 complexity = "high"
 created = 2026-12-16 19:20:07+00:00
+started = 2026-12-16 20:42:39+00:00
+agent = "opus-s0335"
 depends_on = [
     "S-0334",
 ]

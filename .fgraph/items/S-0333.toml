@@ -12,6 +12,11 @@ completed = 2026-12-16 17:35:32+00:00
 agent = "sonnet-s0333"
 commit = "9924352e9"
 
+[verified]
+answer = "yes"
+text = "Run on main on 2026-12-16 by runner sonnet-s0333 after the landing at 9924352e9, on real git in four throwaway repositories with a bare origin, S-0001 landed and not verified with the When fgraph release --version v0.1.0. 1: the plan printed next v0.1.0, exit 0; the release printed tagged v0.1.0, pushed v0.1.0 to origin and S-0001 is verified on the run of v0.1.0: keep the answer with fgraph verify S-0001 --yes TEXT or --no TEXT, exit 0; it wrote no answer, and fgraph verify then kept one. 2: beside a Story, a Bug and an Upkeep whose When is the release, each not verified, the release was refused with exit 2, named S-0002, B-0001 and U-0001 alone and made no tag; once that one was verified it tagged."
+on = 2026-12-16 17:41:04+00:00
+
 [criterion]
 given = "a record whose one completed work item not verified is a Story whose When is fgraph release"
 when = "fgraph release --version v0.1.0 runs"

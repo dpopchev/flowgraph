@@ -14,6 +14,10 @@ from flowgraph.development.commit import WorkTree
 from flowgraph.development.git import GitError
 from flowgraph.development.way import LandError
 from flowgraph.record import DELIVERY_PUSH
+from flowgraph.record.config_key import DELIVERY_MAIN
+
+# The marker in the words of the remote when its policy refuses a push of main (Azure DevOps).
+POLICY_MARKER = "TF402455"
 
 
 def check_main_tracked(item: str, work_tree: WorkTree) -> None:
@@ -48,13 +52,32 @@ def pushed_at_merge(item: str, sha: str, work_tree: WorkTree) -> str:
     """Push main once the merge is made; the line that names the remote it is pushed to.
 
     Raises GitError saying main is not pushed, the work item merged and not completed, and that
-    `fgraph land` run again takes it up, when git refuses it.
+    `fgraph land` run again takes it up, when git refuses it; a policy refusal ends on a line of
+    its own that names the case and the key.
     """
     try:
         remote = work_tree.landing.push(MAIN)
     except GitError as error:
-        raise GitError(f"{error} -- {MAIN} is not pushed -- {_merged(item, sha)}") from error
+        line = _policy_line(item, error, work_tree)
+        raise GitError(f"{error} -- {MAIN} is not pushed -- {_merged(item, sha)}{line}") from error
     return f"pushed {MAIN} to {remote}\n"
+
+
+def policy_refused(error: GitError) -> bool:
+    """Whether git refused a push for a policy of the remote, by the marker in its words."""
+    return POLICY_MARKER in str(error)
+
+
+def _policy_line(item: str, error: GitError, work_tree: WorkTree) -> str:
+    """The line of its own a push of main the policy of the remote refused ends with; else empty."""
+    if not policy_refused(error):
+        return ""
+    remote, _ = work_tree.landing.upstream(MAIN)
+    return (
+        f"\n{remote} takes changes of {MAIN} by pull request alone: set {DELIVERY_MAIN} = "
+        '"pull-request", development.merge = "pull-request" and tracker.name with fgraph config '
+        f"set, then run fgraph land {item} again"
+    )
 
 
 def tagged_at_merge(item: str, sha: str, tag: Callable[[], str]) -> str:

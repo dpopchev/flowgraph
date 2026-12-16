@@ -2050,6 +2050,17 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 # fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: fatal: Could not read from remote repository. -- main is not pushed -- S-0001 is merged at 3e9ae5c and not completed -- run fgraph land S-0001 again
 ```
 
+A push of `main` that the remote refuses for its policy -- the remote takes
+changes of `main` by pull request alone -- ends on a line of its own that names
+the case and the key that answers it. The Story stays merged and not completed,
+as above, and the rerun goes on once the key is set:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: remote: TF402455: Pushes to this branch require a pull request. -- main is not pushed -- S-0001 is merged at 3e9ae5c and not completed -- run fgraph land S-0001 again
+# origin takes changes of main by pull request alone: set delivery.main = "pull-request", development.merge = "pull-request" and tracker.name with fgraph config set, then run fgraph land S-0001 again
+```
+
 The last push, once the Story is completed, refused leaves the landing whole,
 with the push left to you: it exits 2 ending `-- S-0001 is landed at 3e9ae5c,
 main is not pushed -- run git push origin refs/heads/main:refs/heads/main`, the

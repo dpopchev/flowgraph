@@ -13,7 +13,6 @@ from tests.functional.risk_setup import BRANCH, begin, fgraph, plan, task, workt
 
 pytestmark = pytest.mark.functional
 
-BRANCH_DROPPED = pytest.mark.xfail(strict=True, reason="S-0327: the branch is not dropped yet")
 BUG = ["add", "bug", "A bug", "--observed", "o", "--expected", "e", "--steps", "s"]
 FILED = [*BUG, "--seen-on", "0.60.0", "--filed-during", "R-0001"]
 CLOSE = ["complete", "R-0001", "--decision", "gone"]
@@ -56,7 +55,6 @@ def shown(checkout: Path, repo: FakeGit) -> str:
     return fgraph(["show", "R-0001"], checkout, repo).out
 
 
-@BRANCH_DROPPED
 def test_the_close_of_a_started_risk_prints_its_branch_with_the_sha_of_its_last_commit(
     started: Path, repo: FakeGit
 ) -> None:
@@ -66,7 +64,6 @@ def test_the_close_of_a_started_risk_prints_its_branch_with_the_sha_of_its_last_
     assert (closed.status, closed.out) == (0, f"completed R-0001\n{dropped}")
 
 
-@BRANCH_DROPPED
 def test_the_close_of_a_started_risk_drops_its_worktree_and_its_branch(
     started: Path, repo: FakeGit
 ) -> None:
@@ -116,7 +113,6 @@ def test_the_answers_accepted_and_occurred_close_a_started_risk_the_same_way(
     assert (closed.status, f"answer       {answer}" in shown(started, repo)) == (0, True)
 
 
-@BRANCH_DROPPED
 @pytest.mark.parametrize("answer", ["accepted", "occurred"])
 def test_the_answers_accepted_and_occurred_drop_the_branch_of_a_started_risk_too(
     answer: str, started: Path, repo: FakeGit

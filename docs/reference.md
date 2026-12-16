@@ -4270,7 +4270,10 @@ The counterpart of the Risk in the tracker is Done after it. The tool complete o
 gives `resolved` and `occurred` to this command and still refuses `accepted`. The answer
 `mitigated` is refused of a Risk that holds Tasks as before, exit 2 and nothing written:
 `R-0001 holds Tasks: only a Risk with no Task is completed from Backlog` in Backlog,
-`R-0001 has Tasks to complete first: T-0001` started. `fgraph status
+`R-0001 has Tasks to complete first: T-0001` started, the Tasks of a started Risk read in its
+worktree, not in the copy of main. Any `fgraph complete` of a Risk is refused for the state of the
+Risk before a commit is asked, with the development on: `R-0001 is completed already`,
+`R-0001 is removed already` and `R-0001 is blocked: unblock it first`. `fgraph status
 --format json` lists the Risk in the bucket `completed` with its `answer`, `kind` `risk` and
 `commit` and `flow` null; the board lists it as `R-0001  accepted  title`. `fgraph show R-0001`
 prints `answer` beside its trigger and impact and no Done block, its JSON holding `done` null: a

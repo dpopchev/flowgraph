@@ -40,13 +40,15 @@ commit = "5a179647dd853872a2484a27b248d8d5e6d8b606"
 
 [[tasks]]
 id = "T-1964"
-state = "started"
+state = "completed"
 title = "Print the standing decisions that govern the files a landing changed"
 description = "The changed files are read through branch_files in the worktree of the branch, before the merge and before the catch-up of a pull request; the decisions are read from the merged record, kind decision and mark standing alone, those of the landed work item left out. With no changed file the record is not read. The help of fgraph land, the domain model where it gives the order of the lines of a landing, and the reference where it shows a landing say the new line. The xfail marks leave and nothing of the test is weakened. Read only: src/flowgraph/development/work_tree.py, src/flowgraph/across/knowledge_governed.py, src/flowgraph/across/knowledge_list.py, src/flowgraph/context/sentence.py, tests/functional/fake_git.py, tests/functional/test_land_run_line.py, tests/functional/test_land_delivered.py, tests/functional/test_land_help_landing.py. Out of bounds: every other file."
 check = "uv run pytest -q --runxfail tests/functional/test_land_governed.py"
 expected_output = "created: src/flowgraph/command/land_governed.py; changed: src/flowgraph/command/land.py, src/flowgraph/parser/land_command.py, tests/functional/test_land_governed.py, docs/domain-model.md, docs/reference.md"
 created = 2026-12-16 11:57:50+00:00
 started = 2026-12-16 11:59:31+00:00
+completed = 2026-12-16 12:06:31+00:00
+commit = "1d4ab8ce7de1cd151f63e6bc3f27b4595fd92776"
 
 [[knowledge]]
 kind = "decision"

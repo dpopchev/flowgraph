@@ -79,13 +79,15 @@ commit = "6a57be3f8be160fcc96436f145cfd60d8359fc48"
 
 [[tasks]]
 id = "T-1929"
-state = "started"
+state = "completed"
 title = "End the warnings and the refusals that say a Risk is not read yet"
 description = "The three options of a relation refuse a Risk by their own reading of the id, exit 2. Changes src/flowgraph/parser/unread.py and src/flowgraph/criterion/warn.py (both deleted), src/flowgraph/criterion/__init__.py, src/flowgraph/parser/command.py, src/flowgraph/cli.py, src/flowgraph/said_warnings.py, tests/functional/test_risk_read.py (its marks, and the words on them in its docstring), tests/functional/test_add_risk.py, tests/functional/test_risk_unread.py, tests/functional/test_risks_block.py and tests/criterion/test_invariants.py.\nRead only: src/flowgraph/across/relation_depends.py, whose three readings of the id keep the four kinds on purpose.\nOut of bounds: every other file."
 check = "test ! -e src/flowgraph/parser/unread.py && test ! -e src/flowgraph/criterion/warn.py && ! grep -rqF --include='*.py' 'not implemented yet' src && ! grep -q xfail tests/functional/test_risk_read.py && uv run pytest -q tests/functional/test_risk_read.py tests/functional/test_add_risk.py tests/functional/test_risk_unread.py tests/functional/test_risks_block.py tests/criterion/test_invariants.py"
 expected_output = "src/flowgraph/parser/unread.py and src/flowgraph/criterion/warn.py are gone, no file of src says not implemented yet, and tests/functional/test_risk_read.py holds no xfail."
 created = 2026-12-15 23:47:40+00:00
 started = 2026-12-15 23:58:27+00:00
+completed = 2026-12-16 00:01:08+00:00
+commit = "89f13ceba26f878c6ff9fda343ae18ab3594a4ac"
 
 [[tasks]]
 id = "T-1930"

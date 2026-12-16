@@ -39,12 +39,13 @@ commit = "8bfe5f64c76e980df0467f0c0932278942e5eef0"
 
 [[tasks]]
 id = "T-1957"
-state = "backlog"
+state = "started"
 title = "Read the files of a ref in a fixed number of git commands"
 description = "A field tree_at of WorkTree, with a default that reads nothing: for a ref and the folder of the record it answers every path under src/ with the text of each Python file, and the text of each term file of the record at that ref; none for a ref git does not know. Three git commands whatever the number of files (B-0139#2): the ref resolved as a commit, one listing of its tree, one batch read, for which the batch reader of src/flowgraph/development/types_git.py becomes public. The fake of git answers it from its own commits and records each read. The test is on real git in a temporary directory: a folder with no Python file, a file that is not UTF-8, a tag as the ref, an unknown ref, a file outside both folders not read, the same count of commands for 1 and for 50 files. Read only: src/flowgraph/development/git_command.py, tests/development/commit/test_types_git.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/development/commit/test_tree_git.py"
 expected_output = "created: src/flowgraph/development/tree_git.py, tests/development/commit/test_tree_git.py; changed: src/flowgraph/development/types_git.py, src/flowgraph/development/work_tree.py, src/flowgraph/development/no_steps.py, tests/functional/fake_git.py"
 created = 2026-12-16 11:52:01+00:00
+started = 2026-12-16 11:54:40+00:00
 
 [[tasks]]
 id = "T-1958"

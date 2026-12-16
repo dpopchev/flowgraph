@@ -15,3 +15,14 @@ observed = "after the landing of S-0004 of cal-parser through its pull request, 
 expected = "fgraph tracker push moves the counterpart of S-0004 to Done and prints no drift"
 steps = "No commands from an empty repository show it yet: it needs a project of Azure DevOps whose main takes pull requests alone. In words: with tracker.name set and development.merge pull-request, land a work item until its pull request is completed by fgraph and the work item is completed, then run fgraph tracker push. To be written against the fake of the tracker before it is worked."
 seen_on = "0.61.0"
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph tracker push leaves a counterpart that fgraph itself moved to Doing as a drift once its work item is completed and the step of the completion never reached the tracker: the step after a start writes no state to tracker-last.toml, so the push knows To Do and Done alone. Shown on the fakes by sonnet-b0212 on 2026-12-17 on main at 08621c3e0, with the tracker down during the landing. No revision, author or date decides a drift, so a revision the host writes at the completion of a pull request is not the cause. Open: whether cal-parser met it this way; its landing had its push of main refused, and a landing that ends in that error never steps the counterpart (src/flowgraph/parser/command.py, read, not run yet)."
+noted = 2026-12-16 22:48:27+00:00
+mark = "open"
+about = [
+    "tracker",
+    "counterpart",
+    "drift",
+]

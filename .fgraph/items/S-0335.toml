@@ -36,3 +36,12 @@ check = "uv run pytest -q -p no:cacheprovider tests/functional/test_record_push_
 guard = true
 expected_output = "tests/functional/test_record_push_again.py: after a first record-pull-request merged, two more commits of the record are carried by a second one, which the line names, both from the branch fgraph/record, and main then holds nothing its remote lacks"
 created = 2026-12-16 20:42:31+00:00
+
+[[tasks]]
+id = "T-1978"
+state = "backlog"
+title = "Refuse a landing that no record-pull-request can carry before anything is merged"
+description = "It changes src/flowgraph/command/land_record.py (new), src/flowgraph/command/land.py (the checks called before the merge; 250 lines or fewer), tests/functional/land_record_setup.py (new; the setup the tests of S-0335 share), tests/functional/test_land_record_refused.py (new), docs/reference.md (the refusals beside the paragraph on delivery.main) and docs/domain-model.md (the bullet on delivery.main). The lines: S-0001 cannot land: delivery.main = \"pull-request\" brings the record alone to main by a pull request, and development.merge = \"MERGE\" merges on main -- run fgraph config set development.merge pull-request; S-0001 cannot land: delivery.main = \"pull-request\" carries the record by a record-pull-request in the tracker, and no tracker is set -- set tracker.name with fgraph config set; S-0001 cannot land, nothing is merged: and the line of judged. Why: today such a merge is made, its push refused, and every run ends there again. Read only: src/flowgraph/command/record_pull_request.py, src/flowgraph/development/delivery.py, src/flowgraph/development/way.py, src/flowgraph/record/layers.py, src/flowgraph/record/config_key.py, src/flowgraph/parser/refusals.py, tests/functional/land_setup.py, tests/tracker/landing.py, tests/tracker/pushed.py, tests/functional/fake_git.py, src/flowgraph/command/land_pull.py, src/flowgraph/development/pull_git.py. Out of bounds: the carry, a later Task of S-0335; the files Q-0015#2 and B-0173#3 govern."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_record_refused.py"
+expected_output = "src/flowgraph/command/land_record.py holds the checks fgraph land runs before the merge under delivery.main = \"pull-request\": another merge than pull-request is refused naming development.merge and the command that sets it, a record with no tracker naming tracker.name, and under delivery.push a commit of main outside the record naming that commit, each with exit 2, nothing merged and nothing pushed"
+created = 2026-12-16 20:42:32+00:00

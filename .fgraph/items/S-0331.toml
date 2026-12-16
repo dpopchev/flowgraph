@@ -87,13 +87,15 @@ commit = "6a6ecdc9b32512cd30d2e718700abca7c8ff058d"
 
 [[tasks]]
 id = "T-1961"
-state = "started"
+state = "completed"
 title = "Write the new gaps since a ref in the reference"
 description = "In the section of fgraph shortfall: the option, the two kinds alone, what prints with none, exit 0, 1 and 2, that now includes uncommitted work, what a run on the ref itself prints, how to put it in the gate of a repository, and how a new gap is closed: a term added on main and taken with fgraph sync, or the package named after a term. The tool of fgraph mcp takes no since. Read only: src/flowgraph/shortfall/since.py. Out of bounds: every other file."
 check = "grep -q 'no new gap since' docs/reference.md && grep -q 'shortfall --since' docs/reference.md"
 expected_output = "changed: docs/reference.md"
 created = 2026-12-16 11:52:05+00:00
 started = 2026-12-16 12:12:12+00:00
+completed = 2026-12-16 12:16:19+00:00
+commit = "5f89fe6baa5f15aacae086d3110763f10dd4a523"
 
 [[tasks]]
 id = "T-1962"

@@ -74,12 +74,12 @@ latest five versions are kept.
 
 ## A change lands through a work item
 
-flowgraph keeps its own work in `.fgraph/`, with the development turned on
-since 0.4.0: run `uv run fgraph status` in the checkout to see what is next. A change is a work
-item of that record: it is started, which makes its branch in a worktree of its
-own, worked in Tasks, each with a check, and landed on `main` with
-`fgraph land`. The model of the record -- its item types, states and rules --
-is [docs/domain-model.md](docs/domain-model.md).
+flowgraph keeps its own work in `.fgraph/` since 0.4.0, with the development
+turned on: run `uv run fgraph status` in the checkout to see what is next. A
+change is a work item of that record: it is started, which makes its branch
+in a worktree of its own, worked in Tasks, each with a check, and landed on
+`main` with `fgraph land`. The model of the record -- its item types, states
+and rules -- is [docs/domain-model.md](docs/domain-model.md).
 
 ## Layout
 

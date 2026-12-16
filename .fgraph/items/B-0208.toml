@@ -20,12 +20,15 @@ seen_on = "5c734f50c"
 
 [[tasks]]
 id = "T-1936"
-state = "backlog"
+state = "completed"
 title = "Add the release line to the help of land"
 description = "Changes src/flowgraph/parser/land_command.py and tests/functional/test_land_help_landing.py. The last sentence of LANDING in src/flowgraph/parser/land_command.py ends with \"installed: CMD passed\" under delivery.install, and no installed line under delivery.install_at = release. The phrase \"no installed line under delivery.install_at = release\" joins PHRASES in tests/functional/test_land_help_landing.py. Read only: docs/reference.md (its install_at paragraph, which the help agrees with). Out of bounds: every other file under src and tests, and every file under docs and README.md. No test fails under the sample edit."
 check = "uv run fgraph land --help | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"no installed line under delivery.install_at = release\""
 expected_output = "the help of fgraph land, written in src/flowgraph/parser/land_command.py, says that a landing under delivery.install_at = release prints no installed line"
 created = 2026-12-16 05:58:41+00:00
+started = 2026-12-16 05:59:12+00:00
+completed = 2026-12-16 06:05:03+00:00
+commit = "93efc6e9337b4ab85827218911fa77d806ef72e7"
 
 [[knowledge]]
 kind = "finding"

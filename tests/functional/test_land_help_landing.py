@@ -18,6 +18,7 @@ PHRASES = [
     "pushed main to REMOTE",
     "tagged TAG at SHA",
     "installed: CMD passed",
+    "no installed line under delivery.install_at = release",
 ]
 
 

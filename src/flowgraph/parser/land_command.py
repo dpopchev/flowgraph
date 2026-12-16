@@ -26,7 +26,8 @@ LANDING = (
     "the next work item of the Feature the landed one is under, or prints "
     '"not started: WHY" when that one cannot start. Then it prints what the delivery did: '
     '"pushed main to REMOTE" under delivery.push, "tagged TAG at SHA" under delivery.tag, '
-    '"installed: CMD passed" under delivery.install.'
+    '"installed: CMD passed" under delivery.install, and no installed line under '
+    "delivery.install_at = release."
 )
 
 

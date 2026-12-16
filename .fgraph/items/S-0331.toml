@@ -143,3 +143,13 @@ about = [
     "term",
     "gate",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A record in a subfolder of its work tree has fgraph shortfall, with or without --since, read src/ at the top of the work tree and never the src/ beside the record, so the gaps of that code are never named. Seen by probe by lane opus-s0331 on 2026-12-16; both states agree, so no false new gap comes of it. Open: whether such a repository is meant to be served. For the close of F-0056."
+noted = 2026-12-16 12:49:39+00:00
+mark = "open"
+about = [
+    "term",
+    "repository",
+]

@@ -1,5 +1,5 @@
 id = "B-0206"
-state = "started"
+state = "completed"
 title = "Cut the landings of an item landed or removed already that fgraph land refuses for its missing branch from every one to none"
 description = "From B-0202#2 and B-0205#3: the landing looks for the branch before it reads the state of the item on main, for every kind, and a branch kept for a commit of its own can print a conflict that advises fgraph sync, which leads nowhere for a removed item."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-16 05:52:35+00:00
 started = 2026-12-16 06:04:38+00:00
+completed = 2026-12-16 06:18:01+00:00
 agent = "sonnet-b0206"
+commit = "72392a56f"
 filed_during = "B-0205"
 
 [criterion]

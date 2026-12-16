@@ -72,3 +72,13 @@ description = "It changes src/flowgraph/command/land_record.py (a try over the o
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_record_open.py"
 expected_output = "src/flowgraph/command/land_record.py: a carry that git, the tracker, a key or a token refuses after the completion keeps every printed line of the landing and ends with exit 2 and the line ERROR -- S-0001 is landed at SHA, its record is not carried -- run fgraph record push; a rerun of the landing is refused as completed already and moves nothing; a record-pull-request not merged within the bound leaves S-0001 completed, is named with the command that takes it up, exit 0"
 created = 2026-12-16 20:42:36+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Chosen by the coordinator from the draft of S-0335 (opus-s0335 on main at a0802a24e, make check 10819 passed under its sample edit), for the developer to review at the close of F-0057: (1) under delivery.main = \"pull-request\" a landing with another merge than pull-request, or with no tracker, is refused before anything is merged, also with delivery.push = false; (2) with delivery.push = false a landing carries nothing and the record waits for fgraph record push; (3) a landing waits up to the 5 minutes of F-0057#2 for its record-pull-request and holds the lock of the record meanwhile; (4) a carry that fails after the completion exits 2 with every line of the landing kept, as a failed install does. Not run against a host. Left for S-0336: B-0109#4 on the note of the install of a release, and whether a policy that refuses pushes of main lets a tag through."
+noted = 2026-12-16 20:42:37+00:00
+mark = "open"
+about = [
+    "landing",
+    "record-pull-request",
+]

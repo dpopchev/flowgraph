@@ -68,6 +68,15 @@ check = "uv run pytest -q --runxfail tests/functional/test_shortfall_since.py"
 expected_output = "changed: src/flowgraph/parser/shortfall.py, src/flowgraph/parser/views.py, src/flowgraph/parser/refusals.py, tests/functional/test_shortfall_since.py"
 created = 2026-12-16 11:52:04+00:00
 
+[[tasks]]
+id = "T-1961"
+state = "backlog"
+title = "Write the new gaps since a ref in the reference"
+description = "In the section of fgraph shortfall: the option, the two kinds alone, what prints with none, exit 0, 1 and 2, that now includes uncommitted work, what a run on the ref itself prints, how to put it in the gate of a repository, and how a new gap is closed: a term added on main and taken with fgraph sync, or the package named after a term. The tool of fgraph mcp takes no since. Read only: src/flowgraph/shortfall/since.py. Out of bounds: every other file."
+check = "grep -q 'no new gap since' docs/reference.md && grep -q 'shortfall --since' docs/reference.md"
+expected_output = "changed: docs/reference.md"
+created = 2026-12-16 11:52:05+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "fgraph shortfall --since REF prints the gaps of the kinds term-no-module and package-no-term that the state now has and REF has not, and exits 1 with one, 0 with none, 2 for a refusal. Now is the disk under src/ and the record as fgraph shortfall reads them, uncommitted work included; REF is read from git, its files under src/ and its terms, in a fixed number of commands, and nothing is stored. With none it prints: no new gap since REF. A ref git does not know, or a record in no git work tree, is refused and named. The tool shortfall of fgraph mcp takes no since, so the list of tools keeps its size. The target gaps of mk/python.mk runs it last in make check, about 6 s of 5 minutes by the estimate of the draft; where git has no main, as a pipeline on a detached commit, it warns naming main and exits 0. Not taken: a read of HEAD as now, which hides uncommitted work; origin/main tried when main is absent. Decided by the coordinator on 2026-12-16 from the draft of drafter sonnet-s0331."

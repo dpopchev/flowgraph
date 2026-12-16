@@ -1,5 +1,5 @@
 id = "S-0331"
-state = "backlog"
+state = "started"
 title = "Raise the new gaps between the terms and the code that stop a check from none to every one"
 description = "The gaps are those of the kinds term-no-module and package-no-term. A team puts the command in the gate of its repository; flowgraph puts it in make check."
 parent = "F-0056"
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-16 08:22:14+00:00
+started = 2026-12-16 11:52:08+00:00
+agent = "sonnet-s0331"
 
 [criterion]
 given = "a record whose main holds a term with no module, and a branch that adds a package named after no term"

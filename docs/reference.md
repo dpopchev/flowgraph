@@ -2385,6 +2385,28 @@ fgraph release --yes
 # [WARN] not implemented yet: a release under delivery.main = "pull-request" and development.approver = developer -- nothing is bumped or tagged
 ```
 
+A record-pull-request not merged within the bound of `fgraph record push` leaves
+the version bumped and untagged: the release ends with `the record-pull-request
+URL is open: N commits wait for its merge -- vX.Y.Z is not tagged, run fgraph
+release --version vX.Y.Z again once it is merged`, exit 0. That command run
+again makes no second bump commit -- the bump of the earlier run is told by its
+subject and its files, and the bump changes no file then -- takes up the same
+pull request, or finds it merged, and tags. A carry that git, the tracker, a key
+or a token refuses after the bump keeps the lines said before and exits 2,
+naming that command; a push of the tag refused keeps them too and exits 2,
+saying the tag is made and not pushed:
+
+```sh
+fgraph release --yes
+# bumped to 0.2.0 at 3becb1b
+# the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 is open: 2 commits wait for its merge -- v0.2.0 is not tagged, run fgraph release --version v0.2.0 again once it is merged
+fgraph release --version v0.2.0
+# delivery.bump changed no file
+# carried 2 commits of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 at 7c2e9f1
+# tagged v0.2.0 at 7c2e9f1
+# pushed v0.2.0 to origin
+```
+
 The delivery tags `main` at a landing when the record says so:
 
 ```toml

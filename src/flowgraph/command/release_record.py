@@ -6,7 +6,9 @@ Before anything is bumped: a tracker is set; a bump needs the push of the delive
 record push never carries it; under the approver developer it warns and makes nothing (S-0337
 builds it), since carry approves its pull request whatever the approver is; and each commit main
 holds beyond its remote is one of the record or a bump of the version an earlier run made
-(bumped_before).
+(bumped_before), so a rerun makes no second bump. A record-pull-request not merged within its
+bound leaves the version bumped and untagged, naming the command that tags it once merged; a
+carry or a push of the tag refused after the bump keeps its lines and ends with the status 2.
 """
 
 from dataclasses import replace
@@ -33,21 +35,32 @@ from flowgraph.development.bump import (
 )
 from flowgraph.development.commit import Said, WorkTree
 from flowgraph.development.gate import RunGate
+from flowgraph.development.git_command import GitError
 from flowgraph.development.release import ReleaseError, TagRelease, released_by_push
 from flowgraph.development.release_install import installed_at_release
 from flowgraph.development.release_tag import pushed_tag
-from flowgraph.record import Config, Now
+from flowgraph.record import Config, ConfigError, Now
 from flowgraph.record.config_key import DELIVERY_MAIN, DELIVERY_PUSH, TRACKER_NAME
 from flowgraph.record.layers import Approver, MainTakes, NotBumped
 from flowgraph.status.watch import Wait
 from flowgraph.store.store import Store
-from flowgraph.tracker.port import OpenTracker
+from flowgraph.tracker.port import OpenTracker, TrackerError
+from flowgraph.tracker.token import TokenMissingError
+
+# The status of a release whose carry or push of its tag failed after its bump, as a failed
+# install ends.
+NOT_CARRIED = 2
 
 # What a release says under the approver developer, whose record-pull-request S-0337 builds.
 NOT_YET = (
     f'[WARN] not implemented yet: a release under {DELIVERY_MAIN} = "pull-request" and'
     " development.approver = developer -- nothing is bumped or tagged\n"
 )
+
+
+def _again(tag: str) -> str:
+    """The command that takes the release of that tag up again."""
+    return f"fgraph release --version {tag}"
 
 
 def _check_asked(tag: str, config: Config) -> None:
@@ -100,7 +113,8 @@ def released_by_pull_request(
 
     With the push off and no bump it is released_by_push, which pushes nothing. Raises
     ReleaseError for a refusal before the bump, as _check_asked and _allowed, or a bump refused,
-    and what carry raises.
+    and GitError when git refuses the tag; a carry or a push of the tag refused is said on the
+    error output with the status 2, the lines said before kept.
     """
     _check_asked(tag, config)
     if not config.delivery.push:
@@ -114,10 +128,19 @@ def released_by_pull_request(
         raise ReleaseError(str(error)) from error
     said = bump_said(bumped)
     allowed = earlier | ({bumped.commit} if isinstance(bumped, Committed) else frozenset())
-    done = carry(work_tree, record, config, open_tracker, now, wait, allowed)
+    held = (work_tree, record, config, open_tracker, now, wait)
+    try:
+        done = carry(*held, allowed)
+    except (GitError, TrackerError, OutsideRecordError, ConfigError, TokenMissingError) as error:
+        left = f"{tag} is not tagged -- run {_again(tag)} again"
+        return Said(said, f"fgraph: error: {error} -- {left}\n", NOT_CARRIED)
     match done:
-        case LeftOpen():
-            return Said(said + carried_lines(done))
+        case LeftOpen(count, url, policy):
+            waits = f"{count} commit{'' if count == 1 else 's'} wait{'s' if count == 1 else ''}"
+            return Said(
+                f"{said}{policy}the record-pull-request {url} is open: {waits} for its merge --"
+                f" {tag} is not tagged, run {_again(tag)} again once it is merged\n"
+            )
         case Carried():
             said += carried_lines(done)
         case NothingToCarry():
@@ -126,7 +149,11 @@ def released_by_pull_request(
             assert_never(unreachable)
     steps = work_tree.release
     sha = steps.make_tag(tag, f"release {tag}", MAIN)
-    lines = f"{said}tagged {tag} at {sha}\n{pushed_tag(steps, tag, sha, config)}{verified}"
+    said += f"tagged {tag} at {sha}\n"
+    try:
+        lines = f"{said}{pushed_tag(steps, tag, sha, config)}{verified}"
+    except GitError as error:
+        return Said(said, f"fgraph: error: {error}\n", NOT_CARRIED)
     installed = installed_at_release(tag, work_tree, run_step, store, record, config)
     return replace(installed, out=lines + installed.out)
 

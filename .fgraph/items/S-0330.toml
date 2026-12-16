@@ -17,6 +17,11 @@ depends_on = [
     "S-0329",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main on 2026-12-16 by runner sonnet-s0330 after the landing at fc9c91a20, one throwaway repository for each landing of S-0002, each exit 0 and each made as a merge commit. 1: governed: S-0001#1 governs hello.sh, keep it or replace it: hello.sh prints one line. -- right after the run line, the second sentence of the decision left out. 2: with S-0002#1 superseding S-0001#1, noted in the worktree of S-0002, no governed line; the record of that repository, read by the coordinator, holds these two lines alone. 3: a landing that changed other.sh alone, no governed line. 4: the landing was made in each run. Also a standing decision S-0002 noted on itself: not printed. Not run: a landing through a pull request."
+on = 2026-12-16 12:22:41+00:00
+
 [criterion]
 given = "a started Story S-0002 whose commits changed hello.sh, which the standing decision S-0001#1 governs"
 when = "fgraph land S-0002 runs"

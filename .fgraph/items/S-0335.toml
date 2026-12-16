@@ -31,7 +31,7 @@ invariants = [
 
 [[tasks]]
 id = "T-1977"
-state = "started"
+state = "completed"
 title = "Add the test of a second record-pull-request after a first one merged"
 description = "It changes tests/functional/test_record_push_again.py (new), which imports the helpers of the test module it extends. A guard: main does it already (criterion run of S-0334, 2026-12-16) and no test holds it. Read only: tests/functional/test_record_push.py, tests/functional/fake_git.py, tests/tracker/pushed.py, src/flowgraph/command/record_pull_request.py. Out of bounds: the landing; B-0218."
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_record_push_again.py"
@@ -39,6 +39,8 @@ guard = true
 expected_output = "tests/functional/test_record_push_again.py: after a first record-pull-request merged, two more commits of the record are carried by a second one, which the line names, both from the branch fgraph/record, and main then holds nothing its remote lacks"
 created = 2026-12-16 20:42:31+00:00
 started = 2026-12-16 20:43:21+00:00
+completed = 2026-12-16 20:43:54+00:00
+commit = "7e8edc8e71a169ca4dd387e6968f373e264df307"
 
 [[tasks]]
 id = "T-1978"

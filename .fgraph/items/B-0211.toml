@@ -1,10 +1,12 @@
 id = "B-0211"
-state = "started"
+state = "completed"
 title = "Cut the facts of the old README.md that no page holds from two to none"
 complexity = "low"
 created = 2026-12-16 07:11:15+00:00
 started = 2026-12-16 07:15:00+00:00
+completed = 2026-12-16 07:43:09+00:00
 agent = "haiku-b0211"
+commit = "161b6554d"
 amends = "S-0328"
 
 [criterion]

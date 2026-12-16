@@ -7,13 +7,13 @@ about = [
     "delivery",
     "pull-request",
     "landing",
+    "record-pull-request",
 ]
 created = 2026-12-16 13:15:11+00:00
 criteria = [
     "A team whose main refuses every direct push lands a work item with fgraph land, exit 0, and the remote main holds its completion through one pull request of the record",
     "A developer brings the moves made since, as a verify, a tracker push or a filing, to the remote main with one command and one pull request, never one for each move",
     "A developer who releases tags a commit the remote main holds, the record brought there first",
-    "A developer who starts a work item pushes nothing to main: the commit of the start goes with the branch of the work item",
     "A developer who approves landings finds the pull request of the record left open and named",
     "A developer whose push of main the remote refuses for its policy reads in one line what the case is and which key answers it",
 ]

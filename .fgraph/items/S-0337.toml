@@ -43,3 +43,12 @@ description = "It changes src/flowgraph/command/land_record.py (NOT_YET and its 
 check = "uv run pytest -q -p no:cacheprovider tests/functional/test_land_record_left_open.py"
 expected_output = "src/flowgraph/command/land_record.py: under development.approver = developer the landing run again after the merge of the pull request of S-0001 completes S-0001, opens one record-pull-request and ends with its two lines, exit 0, with no push of main and nothing approved, completed or waited for"
 created = 2026-12-16 22:20:27+00:00
+
+[[tasks]]
+id = "T-1995"
+state = "backlog"
+title = "Leave the record-pull-request of a release open for the developer who approves landings"
+description = "It changes src/flowgraph/command/release_record.py (NOT_YET and its branch removed, the docstring), tests/functional/test_release_record_developer.py (new), tests/functional/test_release_record_refused.py (the class on the approver developer removed), docs/reference.md (the example of the warning) and docs/domain-model.md. As the last Task of S-0337 it may also mend what the gate finds in src/flowgraph/command/record_pull_request.py, src/flowgraph/command/record_push.py, src/flowgraph/command/land_record.py, tests/functional/test_record_push_developer.py, tests/functional/test_record_push.py and tests/functional/test_land_record_left_open.py. Kept: S-0336#4, a release tags after its record-pull-request is merged. Read only: src/flowgraph/development/bump.py, src/flowgraph/development/release.py, tests/functional/test_release_record_open.py, tests/functional/test_release_record_pull.py. Out of bounds: the commit the tag names; fgraph release is run in tests alone."
+check = "uv run pytest -q -p no:cacheprovider tests/functional/test_release_record_developer.py"
+expected_output = "src/flowgraph/command/release_record.py: under development.approver = developer fgraph release --yes bumps, opens one record-pull-request and ends with the line for the developer and vX.Y.Z is not tagged, run fgraph release --version vX.Y.Z again once it is merged, exit 0, nothing tagged, approved, completed or waited for; that command run after the merge tags a commit the remote main holds and makes no second bump"
+created = 2026-12-16 22:20:29+00:00

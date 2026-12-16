@@ -80,3 +80,13 @@ about = [
     "risk",
     "answer",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Two refusals of fgraph complete of a started Risk mislead and are left by S-0327: mitigated with a Task unfinished says the Risk is completed with --commit, and with --commit it lists the Tasks to complete first from the copy of main, so a Task completed in the worktree is named too; a second close, after git refused to drop the branch of a Risk already closed, says the same of --commit and not that the Risk is completed. Both exit 2 and write nothing. From the draft of sonnet-s0327 on 2026-12-16. Noted by the coordinator on 2026-12-16."
+noted = 2026-12-16 04:51:15+00:00
+mark = "open"
+about = [
+    "risk",
+    "answer",
+]

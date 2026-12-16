@@ -1,0 +1,14 @@
+id = "Q-0026"
+state = "backlog"
+title = "Settled: whether main-takes and merge-kind are terms of the record"
+description = "The two words come from the terms line of lane opus-s0334 (S-0334).\nfalsified by: a use of either word with another meaning, or no text a user reads that needs it, the key delivery.main and the term record-pull-request saying it already.\nbudget: one read of the files of S-0334 and of the docs."
+about = [
+    "delivery",
+    "pull-request",
+]
+complexity = "low"
+created = 2026-12-16 20:28:00+00:00
+filed_during = "S-0334"
+
+[criterion]
+hypothesis = "if main-takes means how the remote main takes the commits of main, by a push or by pull requests alone, and merge-kind means how a completion merges a pull request, by the default of the repository or with a merge commit, then S-0334, its files and the docs use each word with that one meaning, and a reader needs it beside the terms delivery, pull-request and record-pull-request"

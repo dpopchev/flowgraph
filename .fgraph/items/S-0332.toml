@@ -1,5 +1,5 @@
 id = "S-0332"
-state = "backlog"
+state = "removed"
 title = "Raise the landings that name a term whose types they changed and that their work item is not about from none to every one"
 description = "Held on the word of the developer of 2026-12-16 (reshape): not started before the developer orders it. Why: of the last 50 work items that changed src/ 4 would warn and 1 of the 4 was read as useful (Q-0025), while about 14 changed types of no term, which this warning does not see and S-0329 lists. Halt before its start: the developer says whether it is built, changed or removed, once the read of S-0329 has been used. If it is built, error classes are left out, 2 of the 3 false alarms."
 parent = "F-0056"
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-16 08:22:30+00:00
+removed = 2026-12-16 18:02:42+00:00
+reason = "A warning of a landing for a changed term its work item is not about is not worth its noise: of the last 50 work items that changed src/ it would warn on 4 and 1 of the 4 was a real gap (Q-0025), and fgraph about of a work item shows the same on request since v0.62.0 (S-0329). Not taken: building it with the error classes left out, and holding it for 20 landings, which nothing counts. Filed again when a changed term is met that nobody noticed at its landing. Removed on the word of the developer of 2026-12-16 (close)."
 depends_on = [
     "Q-0025",
     "S-0329",
@@ -23,4 +25,13 @@ invariants = [
     "the landing is made and exits 0 with the warning printed",
     "a work item that is about order, or holds a knowledge line about it, prints no such line",
     "a landing that changed no type of a term prints no such line",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "A warning of a landing for a changed term its work item is not about is not worth its noise: of the last 50 work items that changed src/ it would warn on 4 and 1 of the 4 was a real gap (Q-0025), and fgraph about of a work item shows the same on request since v0.62.0 (S-0329). Not taken: building it with the error classes left out, and holding it for 20 landings, which nothing counts. Filed again when a changed term is met that nobody noticed at its landing. Removed on the word of the developer of 2026-12-16 (close)."
+noted = 2026-12-16 18:02:42+00:00
+about = [
+    "landing",
+    "model",
 ]

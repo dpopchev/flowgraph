@@ -1,5 +1,5 @@
 id = "S-0330"
-state = "backlog"
+state = "started"
 title = "Raise the landings that name the standing decisions governing the files they changed from none to every one"
 parent = "F-0056"
 realizes = 3
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-16 08:22:13+00:00
+started = 2026-12-16 11:57:52+00:00
+agent = "sonnet-s0330"
 depends_on = [
     "S-0329",
 ]

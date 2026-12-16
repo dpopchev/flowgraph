@@ -20,6 +20,15 @@ check = "grep -q '^Status: alpha; commands and file formats may still change' RE
 expected_output = "changed: README.md"
 created = 2026-12-16 07:14:52+00:00
 
+[[tasks]]
+id = "T-1945"
+state = "backlog"
+title = "Write in CONTRIBUTING.md since which version flowgraph keeps its own work"
+description = "The first sentence of the section A change lands through a work item of CONTRIBUTING.md says that flowgraph keeps its own work in its record since 0.4.0, the words since 0.4.0 on one line. Nothing else changes. Out of bounds: every other file."
+check = "grep -q 'since 0\\.4\\.0' CONTRIBUTING.md"
+expected_output = "changed: CONTRIBUTING.md"
+created = 2026-12-16 07:14:53+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "README.md says the status of the project in one line under its introduction: Status: alpha; commands and file formats may still change. Why: the old README said Early, pyproject.toml labels the project Alpha, and a reader needs to know how far to trust it. Not taken: leaving the status out of README.md. Decided by the developer on 2026-12-16 (alpha)."

@@ -105,3 +105,8 @@ about = [
     "model",
     "term",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The net of the types of a work item orders its commits by committer time, ties by the order of its Tasks, and reads no ancestry: a history whose dates were skewed, by a rebase on another clock for instance, can give the first and the last text of a file in the wrong order. Kept as a limit, since a work item of fgraph is committed forward in one worktree. Seen by lane sonnet-s0329 on 2026-12-16 in src/flowgraph/development/types_git.py."
+noted = 2026-12-16 09:12:56+00:00

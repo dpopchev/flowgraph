@@ -111,13 +111,15 @@ commit = "6a8ddc16fb978a8a4c402d7a6374ca1243d9cc39"
 
 [[tasks]]
 id = "T-1966"
-state = "started"
+state = "completed"
 title = "Read the files of the state now and of the ref by one rule"
 description = "Both states hold every file under src/ that git does not ignore, whatever its language, and only a Python file is read for its types. The ref stays at three git commands, and now takes a fixed number too. The new test runs fgraph shortfall --since main with nothing changed and finds no new gap, exit 0, for: a package that holds no Python file; a term named by the stem of such a file; an empty folder left under a package; a folder git ignores; a part-of term covered by a type in the module of its whole. It also finds, exit 1, a package with no Python file added and not committed, and a term whose one file, not Python, the branch removed. The reads are proven on real git in tests/development/commit/test_tree_git.py, since a fake hides the difference. fgraph shortfall with no since prints as before. The reference says the rule. May change too: src/flowgraph/shortfall/since.py, src/flowgraph/development/work_tree.py, src/flowgraph/development/no_steps.py, src/flowgraph/development/types_git.py, src/flowgraph/term/model.py, src/flowgraph/parser/shortfall.py, src/flowgraph/parser/refusals.py, tests/functional/test_shortfall_since.py, tests/shortfall/test_modules_of.py, tests/shortfall/test_since.py, tests/term/test_term_text.py, mk/python.mk. Read only: src/flowgraph/development/uncommitted_git.py, src/flowgraph/shortfall/disk.py. Out of bounds: every other file."
 check = "uv run pytest -q tests/functional/test_shortfall_since_unchanged.py tests/development/commit/test_tree_git.py"
 expected_output = "created: tests/functional/test_shortfall_since_unchanged.py; changed: src/flowgraph/development/tree_git.py, src/flowgraph/shortfall/modules.py, src/flowgraph/parser/views.py, tests/development/commit/test_tree_git.py, tests/functional/fake_git.py, docs/reference.md"
 created = 2026-12-16 12:23:57+00:00
 started = 2026-12-16 12:25:52+00:00
+completed = 2026-12-16 12:47:02+00:00
+commit = "7bb8bd01bf457783c51791b387069c1cb324acca"
 
 [[knowledge]]
 kind = "decision"

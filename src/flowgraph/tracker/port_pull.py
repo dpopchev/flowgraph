@@ -6,6 +6,7 @@ Data and aliases alone, imported back by flowgraph.tracker.port, which keeps the
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from enum import Enum
 
 from flowgraph.work_item.external_name import ExternalName
 
@@ -24,13 +25,22 @@ class Repository:
 class PullRequestAsked:
     """What a pull request is opened with: the repository, the branch it merges and the branch
     it merges into, each by its name, its title, and the external name of the counterpart it is
-    linked to."""
+    linked to, none for a record-pull-request, which is linked to no work item."""
 
     repository: Repository
     source: str
     target: str
     title: str
-    linked: ExternalName
+    linked: ExternalName | None
+
+
+class MergeKind(Enum):
+    """How a completion merges a pull request: as the repository defaults to, the way of a
+    landing (S-0283), or always with a merge commit, the way of a record-pull-request, since a
+    squash or a rebase would leave main holding commits its remote lacks."""
+
+    REPOSITORY_DEFAULT = "repository-default"
+    MERGE_COMMIT = "merge-commit"
 
 
 @dataclass(frozen=True)
@@ -69,9 +79,9 @@ class Abandoned:
 # TrackerError when it refuses or fails otherwise.
 ApprovePullRequest = Callable[[Repository, Active], None]
 
-# Complete the pull request, merging it with the strategy the repository defaults to, and never
-# moving the work items it links. Raises as ApprovePullRequest does, for the completion.
-CompletePullRequest = Callable[[Repository, Active], None]
+# Complete the pull request, merging it as the kind asks, and never moving the work items it
+# links. Raises as ApprovePullRequest does, for the completion.
+CompletePullRequest = Callable[[Repository, Active, MergeKind], None]
 
 # A pull request of a branch as the tracker holds it, by its state.
 PullRequest = Active | Completed | Abandoned

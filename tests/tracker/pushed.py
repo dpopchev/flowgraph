@@ -16,6 +16,7 @@ from flowgraph.tracker.port import (
     Completed,
     Counterpart,
     ExternalName,
+    MergeKind,
     Port,
     PullRequest,
     PullRequestAsked,
@@ -74,6 +75,8 @@ class FakeTracker:
     """The state of each pull request asked, in the same order; a test may set one."""
     approved: list[Active] = field(default_factory=list)
     completed: list[Active] = field(default_factory=list)
+    kinds: list[MergeKind] = field(default_factory=list[MergeKind])
+    """The kind of merge each completion asked, in the order of completed."""
     calls: list[str] = field(default_factory=list)
     """The approvals, completions, reads and writes of text asked, in order, as "approve",
     "complete", "read" and "write_text"."""
@@ -145,11 +148,15 @@ class FakeTracker:
         self.calls.append("approve")
         self.approved.append(active)
 
-    def complete_pull_request(self, repository: Repository, active: Active) -> None:
-        """Keep the pull request completed; with a merge hook, it is merged on the origin."""
+    def complete_pull_request(
+        self, repository: Repository, active: Active, kind: MergeKind
+    ) -> None:
+        """Keep the pull request completed and the kind of merge asked; with a merge hook, it is
+        merged on the origin."""
         self._raise("complete")
         self.calls.append("complete")
         self.completed.append(active)
+        self.kinds.append(kind)
         if self.merges is not None:
             asked = self.asked[active.number - 1]
             self.pulls[active.number - 1] = Completed(active.url, self.merges(asked))

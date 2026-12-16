@@ -28,6 +28,7 @@ from flowgraph.tracker.port import (
     Active,
     Completed,
     ExternalName,
+    MergeKind,
     OpenTracker,
     PolicyRefusedError,
     PullRequest,
@@ -195,7 +196,7 @@ def requested(
         lines = f"pushed {branch} to {remote}\nopened its pull request: {active.url}\n"
     if not tracked.approves:
         return lines + WAITS.format(id=text), None
-    said, done = approved(active, tracked)
+    said, done = approved(active, tracked, MergeKind.REPOSITORY_DEFAULT)
     lines += said
     if not done:
         return lines + WAITS.format(id=text), None
@@ -206,9 +207,10 @@ def requested(
     return lines + unmerged + WAITS.format(id=text), pull
 
 
-def approved(active: Active, tracked: Tracked) -> tuple[str, bool]:
-    """Approve the pull request as the owner of the token, then complete it; the lines said and
-    whether both were done.
+def approved(active: Active, tracked: Tracked, kind: MergeKind) -> tuple[str, bool]:
+    """Approve the pull request as the owner of the token, then complete it as the kind of merge
+    asks; the lines said and whether both were done. A landing asks the default of the
+    repository (S-0283).
 
     A refusal of a policy of the repository is said, naming which, and stops there. Raises
     TrackerError when the tracker refuses a call otherwise, its token refused naming its key.
@@ -219,7 +221,7 @@ def approved(active: Active, tracked: Tracked) -> tuple[str, bool]:
     except PolicyRefusedError as refused:
         return REFUSED.format(what="approval", message=refused), False
     try:
-        called(tracked, partial(tracked.port.complete_pull_request, repository, active))
+        called(tracked, partial(tracked.port.complete_pull_request, repository, active, kind))
     except PolicyRefusedError as refused:
         lines = "approved its pull request\n" + REFUSED.format(what="completion", message=refused)
         return lines, False

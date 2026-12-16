@@ -11,6 +11,7 @@ from flowgraph.tracker.azure_pull import approved_by, completed_by
 from flowgraph.tracker.azure_send import open_azure
 from flowgraph.tracker.port import (
     Active,
+    MergeKind,
     PolicyRefusedError,
     Repository,
     TokenRefusedError,
@@ -55,7 +56,7 @@ def approved(*answers: Answer) -> FakeSend:
 def completed(answer: Answer) -> FakeSend:
     """Complete the pull request through a fake send giving the answer."""
     send = FakeSend([answer])
-    completed_by(send)(REPOSITORY, ACTIVE)
+    completed_by(send)(REPOSITORY, ACTIVE, MergeKind.REPOSITORY_DEFAULT)
     return send
 
 

@@ -16,6 +16,7 @@ from flowgraph.tracker.port_pull import (
     Completed,
     CompletePullRequest,
     FindPullRequest,
+    MergeKind,
     OpenPullRequest,
     PullRequest,
     PullRequestAsked,
@@ -35,6 +36,7 @@ __all__ = [
     "CreateCounterpart",
     "ExternalName",
     "FindPullRequest",
+    "MergeKind",
     "OpenPullRequest",
     "OpenTracker",
     "PolicyRefusedError",
@@ -142,7 +144,7 @@ def _approves_none(repository: Repository, active: Active) -> None:
     raise TrackerError(f"the tracker approves no pull request of {repository.name}")
 
 
-def _completes_none(repository: Repository, active: Active) -> None:
+def _completes_none(repository: Repository, active: Active, kind: MergeKind) -> None:
     """The completion of a pull request in a tracker that completes none: a refusal (exit 2)."""
     raise TrackerError(f"the tracker completes no pull request of {repository.name}")
 

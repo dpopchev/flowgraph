@@ -13,13 +13,13 @@ from flowgraph.tracker.push import token_refused
 class Tracked:
     """A landing through a pull request in the tracker: the tracker table, its port opened, the
     repository of the remote main tracks, and the title of the pull request and the external
-    name of the counterpart it is linked to."""
+    name of the counterpart it is linked to, none for a record-pull-request."""
 
     tracker: Tracker
     port: Port
     repository: Repository
     title: str
-    linked: ExternalName
+    linked: ExternalName | None
     approves: bool = False
     """Whether the landing approves and completes its pull request, under approver agent."""
 

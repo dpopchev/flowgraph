@@ -14,3 +14,12 @@ invariants = [
     "it tags v0.1.0 and says that the Story is verified on the run of this release",
     "any other Story, Bug or Upkeep completed since the last tag and not verified still holds the release back and is named",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Left open by the note S-0333 was filed from, for the developer when it is ordered: whether fgraph release finds such a Story by the words fgraph release in its When, or the coordinator names it with a flag, as fgraph release --verifies S-0004; and whether such a Story should use delivery.tag close instead, which tags at the landing and asks no answer of verify. The note proposes a term: release Story -- a Story whose When is fgraph release, so its criterion runs only after a release."
+noted = 2026-12-16 13:15:29+00:00
+mark = "open"
+about = [
+    "release",
+]

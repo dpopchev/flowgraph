@@ -5084,7 +5084,10 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   bump changes no file, and `carry` takes up the same pull request. A carry refused
   after the bump -- `GitError`, `TrackerError`, `OutsideRecordError`, `ConfigError`
   or `TokenMissingError`, caught around its one call -- and a push of the tag refused
-  keep the lines said before, with the status 2 (`NOT_CARRIED`).
+  keep the lines said before, with the status 2 (`NOT_CARRIED`). The note of a
+  passing install of the release is committed on main by `installed_at_release`
+  (`src/flowgraph/development/release_install.py`) and not pushed: it ends with
+  `WAITS`, the note waiting on main for the next record-pull-request.
 - `fgraph show` of a completed work item ends its text with `Done` and its JSON
   holds `done` (`null` before the completion): the six steps
   merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off` with its

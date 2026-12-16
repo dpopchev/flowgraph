@@ -2209,7 +2209,10 @@ the landed work item, which `fgraph show` lists under Progress, and commits it
 as `fgraph: note the install of S-0001` before the last push of `main`, so that
 push carries it. A release that passes keeps the install once for its tag, in
 `.fgraph/releases/TAG.toml` (`install = "COMMAND"`), commits it as `fgraph: note the
-install of v0.2.0` and, under `push = true`, pushes `main`; it writes no line on
+install of v0.2.0` and, under `push = true`, pushes `main`; under
+`delivery.main = "pull-request"` it pushes nothing and ends with `the note of the
+install of v0.2.0 waits on main for fgraph record push`, since carrying it would
+cost a second record-pull-request for each release. It writes no line on
 the work items it holds, and a failing or unset install writes nothing. A
 landing through a pull request that only publishes its branch runs no install.
 The key holds a command, so it is the developer's to set: `config_set` of the
@@ -2352,7 +2355,9 @@ remote by one record-pull-request, as `fgraph record push` does, the bump commit
 being the one commit outside the record it takes and counted with them; only
 then is the tag made, on the head of `main`, which is the merge commit of that
 pull request and so a commit the remote `main` holds, and pushed. With
-`delivery.push = false` and no bump it pushes nothing, as before the key.
+`delivery.push = false` and no bump it pushes nothing, as before the key. The
+note of a passing install is committed on `main` and waits there for the next
+record-pull-request, `main` not pushed:
 
 ```sh
 fgraph release --yes
@@ -2360,6 +2365,8 @@ fgraph release --yes
 # carried 2 commits of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 at 7c2e9f1
 # tagged v0.2.0 at 7c2e9f1
 # pushed v0.2.0 to origin
+# installed: make install passed
+# the note of the install of v0.2.0 waits on main for fgraph record push
 ```
 
 Such a release is refused with exit 2 once its plan is made and before anything

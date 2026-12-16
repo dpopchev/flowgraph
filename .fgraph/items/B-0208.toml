@@ -36,3 +36,11 @@ about = [
 supersedes = [
     "B-0200#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The Task of B-0208 is the draft of haiku-b0208 of 2026-12-16 on main at 03b73b6c7 (sample edit, 10567 passed), agreed by the coordinator as drafted. The help says only what a landing prints, no installed line under delivery.install_at = release, and not that the release runs the install, which docs/reference.md tells. No doc quotes the help. Noted by the coordinator on 2026-12-16."
+noted = 2026-12-16 05:58:46+00:00
+about = [
+    "landing",
+]

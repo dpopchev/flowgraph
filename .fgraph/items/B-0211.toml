@@ -37,6 +37,15 @@ started = 2026-12-16 07:22:26+00:00
 completed = 2026-12-16 07:29:28+00:00
 commit = "a8554ec99b3c3a015cf62903b4b1fceeb1d8447f"
 
+[[tasks]]
+id = "T-1949"
+state = "backlog"
+title = "Correct what CONTRIBUTING.md says began at 0.4.0"
+description = "In CONTRIBUTING.md the sentence reads: flowgraph keeps its own work in `.fgraph/` since 0.4.0, with the development turned on: run `uv run fgraph status` in the checkout to see what is next. It is the record that began at 0.4.0, not the development. The paragraph is wrapped at 80 columns. In README.md the status line ends with a full stop. Nothing else changes, and the test of the README stays green. Read only: tests/functional/test_readme.py. Out of bounds: every other file."
+check = "grep -q 'since 0\\.4\\.0, with the development' CONTRIBUTING.md"
+expected_output = "changed: CONTRIBUTING.md and README.md"
+created = 2026-12-16 07:29:54+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "README.md says the status of the project in one line under its introduction: Status: alpha; commands and file formats may still change. Why: the old README said Early, pyproject.toml labels the project Alpha, and a reader needs to know how far to trust it. Not taken: leaving the status out of README.md. Decided by the developer on 2026-12-16 (alpha)."

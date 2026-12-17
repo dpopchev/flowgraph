@@ -1,5 +1,5 @@
 id = "S-0341"
-state = "started"
+state = "completed"
 title = "Raise the releases that push a main ahead of its remote before they tag it from those with a bump alone to every one under delivery.push"
 description = "The release tags the head of main and pushes the tag alone, so the remote can hold a tag for a commit its main lacks: shown on real git with a hook that refuses main, exit 0 with main 8 commits behind (B-0220#1). A release with a bump pushes main first already; this does the same for every release. Adjacent scope left out: delivery.main = \"pull-request\", and the tag a landing makes (B-0220)."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-17 05:54:21+00:00
 started = 2026-12-17 07:34:44+00:00
+completed = 2026-12-17 08:00:20+00:00
 agent = "sonnet-s0341"
+commit = "21918663e"
 filed_during = "B-0220"
 
 [criterion]

@@ -25,11 +25,13 @@ from flowgraph.feature import (
     make_feature,
     noted_feature,
 )
+from flowgraph.feature.realizes import check_realized_kept
 from flowgraph.item.amend import amend_task_item
 from flowgraph.item.commands import MESSAGE, Written, amend_item
 from flowgraph.item.id import is_task_id, parse_amended_id
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.parent import feature_id_text, parse_feature_id
+from flowgraph.status import rows_under
 from flowgraph.store.store import Store
 from flowgraph.task import completed_already
 from flowgraph.work_item import (
@@ -160,5 +162,10 @@ def amend_named(
     named = feature_id_text(feature_id)
     amendment = _of_feature(named, parts, criteria)
     was = store.features.load_feature(feature_id)
-    store.features.save_feature(amended_feature(was, amendment, deviation))
+    amended = amended_feature(was, amendment, deviation)
+    if amended.criteria != was.criteria:
+        check_realized_kept(
+            feature_id, was.criteria, amended.criteria, rows_under(feature_id, store).values()
+        )
+    store.features.save_feature(amended)
     return Written(f"amended {named}\n", MESSAGE.format(f"amend {named}"))

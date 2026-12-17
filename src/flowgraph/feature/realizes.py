@@ -1,9 +1,10 @@
 """The criterion of a Feature a work item realizes: the text at its place, read from the Feature."""
 
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from typing import assert_never
 
 from flowgraph.feature.model import LoadFeature
+from flowgraph.feature.views import COMPLETED
 from flowgraph.parent import (
     CriterionPlace,
     FeatureId,
@@ -15,6 +16,7 @@ from flowgraph.parent import (
     feature_id_text,
     parse_feature_id,
 )
+from flowgraph.work_item import WorkItemRow
 
 
 def criterion_at(criteria: Sequence[str], number: int) -> str:
@@ -59,3 +61,24 @@ def check_realized(load_feature: LoadFeature, parent: Parent, realizes: Realizes
                     assert_never(unreachable)
         case _ as unreachable:
             assert_never(unreachable)
+
+
+def check_realized_kept(
+    feature: FeatureId, was: Sequence[str], now: Sequence[str], rows: Iterable[WorkItemRow]
+) -> None:
+    """Check that an amend of the criteria leaves each criterion a completed work item realizes as
+    it was at its place.
+
+    A removed work item and one not completed are no concern of it. Raises RealizesError, naming
+    the first work item by its id, the Feature and the place and text it realizes, when the text
+    at that place is not the same.
+    """
+    named = feature_id_text(feature)
+    for row in sorted(rows, key=lambda held: held.id):
+        if row.state == COMPLETED and row.realizes is not None:
+            text = criterion_at(was, row.realizes)
+            if text != criterion_at(now, row.realizes):
+                raise RealizesError(
+                    f"{named} cannot change its criteria: {row.id} is completed for criterion "
+                    f"{row.realizes}, {text} -- keep that text at place {row.realizes}"
+                )

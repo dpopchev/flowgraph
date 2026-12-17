@@ -4777,7 +4777,16 @@ title, its description, its criteria and its terms. A work item started already
 is not amended. `fgraph amend F-0001 --criterion` rewrites the list and leaves
 the number a work item names as written: it then names the criterion now at
 that place, and `fgraph show` says `none of the criteria of F-0001` for a number
-past the end.
+past the end. An amend that would put another text at the place a completed work
+item realizes is refused, exit 2, with nothing written, one line naming the work
+item, its place and its text:
+
+```sh
+fgraph amend F-0001 --criterion "A buyer sees a price" --criterion "A buyer sees a receipt"
+# fgraph: error: F-0001 cannot change its criteria: S-0001 is completed for criterion 2, A buyer pays -- keep that text at place 2
+```
+
+A work item in Backlog or started is not asked, nor is a removed one.
 
 Once a work item under a Feature names a criterion of it, `fgraph show` of the
 Feature numbers its criteria and lists them as met k of n, each with the work

@@ -52,7 +52,7 @@ def store(saved: list[FeatureState] | None = None, feature: FeatureState = FEATU
         return feature
 
     return Store(
-        find_work_item_rows=never,
+        find_work_item_rows=lambda _: [],
         load_work_item=never,
         find_work_item_detail=never,
         find_task_ids=never,

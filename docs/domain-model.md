@@ -786,7 +786,11 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   it. The criteria given replace the list and no work item is written: a work
   item keeps the number it names and so names the criterion now at that
   place, and a number past the end names none of the criteria, which `fgraph
-  show` of the work item says.
+  show` of the work item says. A completed work item is the exception: an
+  amend that would put another text at the place it realizes is refused with
+  `RealizesError` (`check_realized_kept`, `src/flowgraph/feature/realizes.py`),
+  so a criterion a completed work item realizes is neither reworded, moved nor
+  removed, and a work item in Backlog or started, or a removed one, is not asked.
 - It is no move of the Feature: its state stays, and so do its id, its
   created time, its work items and its place in the queue, which the amend
   never writes. It is one write of the file of the Feature, committed as

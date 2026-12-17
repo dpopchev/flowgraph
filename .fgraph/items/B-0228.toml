@@ -1,0 +1,16 @@
+id = "B-0228"
+state = "backlog"
+title = "Cut the edges of fgraph graph that end on a criterion its Feature no longer holds from every one to none"
+about = [
+    "graph",
+    "criterion",
+]
+complexity = "low"
+created = 2026-12-17 09:58:22+00:00
+filed_during = "S-0343"
+
+[criterion]
+observed = "fgraph graph prints the edge realizes from S-0002 to F-0001:2 and no node with the id F-0001:2, exit 0; fgraph show S-0002 prints realizes 2 none of the criteria of F-0001"
+expected = "each end of every edge fgraph graph prints is a node of the same document, exit 0: no edge realizes is printed for a work item whose criterion its Feature no longer holds"
+steps = "git init -q -b main; git commit -q --allow-empty -m start; fgraph init; fgraph add feature \"A user greets\" --criterion \"A user sees a greeting\" --criterion \"A user sees a farewell\"; fgraph add story \"Say hello\" --parent F-0001 --realizes 1 --given g --when w --then t; fgraph add story \"Say bye\" --parent F-0001 --realizes 2 --given g --when w --then t; fgraph remove S-0002 --reason \"not needed\"; fgraph amend F-0001 --criterion \"A user sees a greeting\"; fgraph graph"
+seen_on = "0.65.0"

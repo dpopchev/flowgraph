@@ -62,3 +62,18 @@ about = [
 kind = "deviation"
 text = "T-2018 replaces T-1992 of S-0338, started and blocked on its own check: the check forbids the one wrong sentence, development.merge = pull-request makes no commit to word, in place of the words makes no commit to word anywhere in docs/reference.md, which a true line on the fast-forward merge holds. The corrected check exits 0 on the new passage and 1 on the committed one; title, expected output and work are unchanged. The check was written wrong by the coordinator. Decided by the developer on 2026-12-17 (yes, replace T-1992 and land S-0338)."
 noted = 2026-12-17 05:52:30+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The choices the coordinator made in the drafts of S-0334, S-0335 and S-0336 stand as built. For the push of the record: it holds the lock of the record through its wait of up to 5 minutes, an abandoned record-pull-request is refused by name and never replaced, and fgraph mcp has no tool for it. For a landing under delivery.main = \"pull-request\": another merge than pull-request, or no tracker, is refused before anything is merged; with delivery.push = false the record waits for fgraph record push; a carry that fails after the completion exits 2 with the lines kept. For a release there: the tag names the merge commit of the record-pull-request, delivery.bump is repeatable, a bump with delivery.push = false is refused, the note of the install waits for the next record-pull-request, and a landing and fgraph record push are refused while that of the release is open. What no run on a host has shown is kept as an open line of F-0057. Decided by the developer on 2026-12-17 at the close of F-0057 (go with suggestions)."
+noted = 2026-12-17 06:39:22+00:00
+about = [
+    "record-pull-request",
+    "landing",
+    "release",
+]
+supersedes = [
+    "S-0334#1",
+    "S-0335#1",
+    "S-0336#1",
+]

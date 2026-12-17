@@ -69,3 +69,9 @@ noted = 2026-12-17 17:29:03+00:00
 kind = "finding"
 text = "The guide to the vocabulary and the business model still tells three things more than once (runner of U-0132, 2026-12-17): term, category, workflow and relation are defined in the list of its problem and again in steps 2 and 3; the drink handed over by no actor is told at lines 20, 23, 174 and 198; the warning for fgraph before 0.66.0 stands at lines 47, 55-58 and 69. Its drafter weighs them with the others."
 noted = 2026-12-17 18:08:06+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Each reading of a guide by a new runner finds a few more words used before they are said: the runner of U-0133 on 2026-12-17 found branch and checkout unsaid in plan-and-deliver.md, and quickstart only linked in in-sync-with-the-code.md. Not filed: each pass adds a gloss and the next reader names other words, so the guides would gain brackets with no end. Filed as a work item if a reader is seen stuck on one of them, or if the developer wants one shared list of words that every guide links."
+noted = 2026-12-17 19:12:59+00:00
+mark = "open"

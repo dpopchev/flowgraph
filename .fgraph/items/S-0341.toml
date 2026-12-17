@@ -20,3 +20,11 @@ invariants = [
     "where the remote main holds the head of main already it releases as today, with no line on main",
     "with delivery.push = false it pushes nothing and tags as today",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "v0.65.0 is released once B-0220 and S-0341 have landed, by the coordinator from the checkout of main. It holds what has landed since v0.64.0 by then. Why: the two close the cases where a tag is pushed for a commit the remote main lacks. Not covered: a release before both have landed, and another version. Decided by the developer on 2026-12-17 (release v0.65 once b220 and s341 land)."
+noted = 2026-12-17 06:47:00+00:00
+about = [
+    "release",
+]

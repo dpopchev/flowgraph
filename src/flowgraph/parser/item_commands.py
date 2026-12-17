@@ -4,13 +4,13 @@ import argparse
 
 from flowgraph.about import document as about_document
 from flowgraph.development.version import Bump
-from flowgraph.graph import JSON
 from flowgraph.parser.amend import amend_command
 from flowgraph.parser.base import Commands, WholeWordsFormatter, new_command
 from flowgraph.parser.board import add_board
 from flowgraph.parser.brief import brief_command
 from flowgraph.parser.decision_options import add_decision
 from flowgraph.parser.flow import flow_command
+from flowgraph.parser.graph import graph_command
 from flowgraph.parser.knowledge import knowledge_command, note_command, place_command
 from flowgraph.parser.land_command import land_command
 from flowgraph.parser.start import start_command
@@ -139,13 +139,7 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
     )
     knowledge = knowledge_command(commands)
     terms = terms_command(commands)
-    graph = new_command(commands, "graph", "print the nodes and typed edges of the record")
-    graph.add_argument(
-        "--format",
-        default=JSON,
-        metavar="FORMAT",
-        help=f"the format it prints: {JSON}, the default",
-    )
+    graph = graph_command(commands)
     relate = new_command(
         commands,
         "relate",

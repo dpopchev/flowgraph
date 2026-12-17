@@ -98,7 +98,7 @@ def view_said(
         case "terms":
             return Said(terms_output(args.format, store, args.names))
         case "graph":
-            return Said(graph_text(args.format, store))
+            return Said(graph_text(args.format, store, args.side))
         case "about":
             if len(args.id) > 1:
                 if not args.through:

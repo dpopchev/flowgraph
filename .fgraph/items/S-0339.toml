@@ -37,3 +37,12 @@ description = "It changes src/flowgraph/development/approval.py (the check, besi
 check = "uv run pytest -q tests/functional/test_release_approver.py"
 expected_output = "src/flowgraph/development/approval.py: with delivery.approver = developer, fgraph release with --yes, --patch, --minor or --version and no --approved exits 2 with one line that names the key and the flag, before any tag, commit, push, bump or install; with --approved it releases as today; with the key at agent or not set it releases as today, the flag changing nothing; a plain fgraph release prints its plan"
 created = 2026-12-17 06:05:20+00:00
+
+[[tasks]]
+id = "T-2021"
+state = "backlog"
+title = "Document the approval of a release"
+description = "It changes docs/reference.md (the section on fgraph release and the one on a release by a pull request of the record), docs/domain-model.md (the items on the release and on the tools of fgraph mcp) and docs/agents.md (the line of the tool release). Each printed line is one a test or a run of the fakes printed. A failure of the gate in a file of the two Tasks before it is mended here: src/flowgraph/record/layers.py, src/flowgraph/record/config_file.py, src/flowgraph/record/config.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config_text.py, src/flowgraph/record/config_refusal.py, src/flowgraph/across/record_setting.py, src/flowgraph/mcp/record.py, src/flowgraph/development/approval.py, src/flowgraph/parser/checks.py, src/flowgraph/parser/item_commands.py, src/flowgraph/command/release_record.py, src/flowgraph/development/release_since.py, src/flowgraph/development/release.py, tests/record/config/test_config_delivery_approver.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/mcp/record/test_record_tools.py, tests/functional/test_release_approver.py, tests/functional/test_command_help.py. Out of bounds: every other file."
+check = "grep -q \"release --yes --approved\" docs/reference.md"
+expected_output = "docs/reference.md: the section on fgraph release shows fgraph release --yes --approved under delivery.approver = developer, the line a release without the flag is refused with, that the plan is never held, that no tool takes the flag, and that an fgraph older than the key refuses the whole configuration, so the key is set once every machine runs one that knows it"
+created = 2026-12-17 06:05:26+00:00

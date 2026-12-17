@@ -49,13 +49,14 @@ commit = "0d045de51c956f69187a85fbf5e0b311a6c3b304"
 
 [[tasks]]
 id = "T-2036"
-state = "backlog"
+state = "started"
 title = "Cover the knowledge lines in the graph of one side"
 description = "Changes tests/functional/test_graph_side_lines.py (new), on a small record with a Story about a term of the project, a line placed on the project, a line placed on the process, a line with no side, and a file that the line of the project governs. In the graph of the project: the line of the project is a node and is in the list of the lines, the two others are in neither, the file is kept and marked outside. In the graph of the process: the line of the process and the line with no side are nodes and in the list, the line of the project is in the list no more and is a node only where an edge reaches it, marked outside. With no side asked all three are there with no mark. To mend at the gate: src/flowgraph/graph/side.py, src/flowgraph/graph/view.py. Read only: tests/functional/test_graph_one_side.py, tests/functional/command.py."
 check = "bash -c 'uv run pytest -q tests/functional/test_graph_side_lines.py'"
 guard = true
 expected_output = "created: tests/functional/test_graph_side_lines.py, where a line of each side, a line with none and a file one of them governs are read in the graph of both sides"
 created = 2026-12-17 09:35:19+00:00
+started = 2026-12-17 09:35:43+00:00
 
 [[knowledge]]
 kind = "finding"

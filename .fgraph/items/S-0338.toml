@@ -19,6 +19,11 @@ depends_on = [
     "S-0335",
 ]
 
+[verified]
+answer = "yes"
+text = "4 runs on main at 0e4a78470 on real git with a local bare remote whose hook refuses main, each exit 2. Refused with TF402455 at the merge (2 runs): the words of git, then one line, origin takes changes of main by pull request alone: set delivery.main = \"pull-request\", development.merge = \"pull-request\" and tracker.name with fgraph config set, then run fgraph land S-0001 again. Refused at the last push alone: landed S-0001 at bc0a9d0, run: hello runs -> hello is said and pushed main to origin on the output, then the same line on the error output ending run fgraph record push. Refused with refused: out of hours: the words of git and no key. At the merge the output is empty, since nothing is landed yet. Not run against a real host."
+on = 2026-12-17 06:02:40+00:00
+
 [criterion]
 given = "a record with delivery.push = true and delivery.main not set, a remote that refuses a direct push of main with TF402455, and a started Story S-0001 whose Tasks are completed"
 when = "fgraph land S-0001 runs"

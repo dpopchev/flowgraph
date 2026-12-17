@@ -16,6 +16,11 @@ depends_on = [
 ]
 filed_during = "S-0338"
 
+[verified]
+answer = "yes"
+text = "3 runs on main at 41eaa4805 on real git with a local bare remote whose hook refuses the second push. Run 1, the steps of the Bug: landed S-0001 at 7088fb8, run: bash hello.sh runs -> it prints and pushed main to origin on the output, the refusal on the error output ending S-0001 is landed at 7088fb8, main is not pushed -- run git push origin refs/heads/main:refs/heads/main, exit 2. Run 2, delivery.install = false: the failed install, then the refusal last, exit 2, the lines kept. Run 3: the printed git push, run with the hook gone, exit 0, the remote main equal to the local one."
+on = 2026-12-17 06:49:22+00:00
+
 [criterion]
 observed = "fgraph land S-0001 exits 2 with nothing on the output and, after the words of git, the error S-0001 is landed at SHA, main is not pushed -- run git push origin refs/heads/main:refs/heads/main; S-0001 is completed, a rerun says S-0001 is completed already, and the lines landed S-0001 at SHA and run: are printed by neither"
 expected = "it prints landed S-0001 at SHA and run: bash hello.sh runs -> it prints on the output, then the same error on the error output, exit 2"

@@ -2052,25 +2052,44 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 
 A push of `main` that the remote refuses for its policy -- the remote takes
 changes of `main` by pull request alone -- ends on a line of its own that names
-the case and the key that answers it. The Story stays merged and not completed,
-as above. The key does not let the rerun of a landing that merges on `main`
-itself go on: that merge is already on the local `main`, and the rerun under
-the key is refused, as a case run on a throwaway repository with a local bare
-remote printed:
-
-```sh
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# fgraph: error: S-0001 cannot land with --message: development.merge = pull-request makes no commit to word
-```
-
-The developer brings that merge to the remote by a pull request of your own;
-the rerun goes on from the merge of that pull request.
+the case and the keys that answer it. The Story stays merged and not completed,
+as above:
 
 ```sh
 fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 # fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: remote: TF402455: Pushes to this branch require a pull request. -- main is not pushed -- S-0001 is merged at 3e9ae5c and not completed -- run fgraph land S-0001 again
 # origin takes changes of main by pull request alone: set delivery.main = "pull-request", development.merge = "pull-request" and tracker.name with fgraph config set, then run fgraph land S-0001 again
 ```
+
+What to run next depends on how `development.merge` merged the Story.
+
+Where it is `pull-request`, `main` holds commits of the record alone. Set the
+three keys, then run `fgraph land S-0001` again: it takes the landing up where
+it stopped.
+
+Where it merged on `main` itself, as above, the merge is on the local `main`
+and changes files outside the record. The record cannot carry it, so the rerun
+under the keys is refused, nothing merged and nothing pushed:
+
+```sh
+fgraph land S-0001
+# fgraph: error: S-0001 cannot land, nothing is merged: fgraph record push carries the commits of the record alone: 9233263 feat: do the work of the Task changes work.txt -- nothing is pushed and no record-pull-request is opened
+```
+
+Bring that merge to the remote by a pull request of your own. Once it is
+merged, run `fgraph land S-0001` again. It completes the Story and carries the
+record to `main` by a record-pull-request:
+
+```sh
+fgraph land S-0001
+# landed S-0001 at 2541b05
+# run: an action -> another
+# carried 1 commit of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/1 at 57099a8
+```
+
+If the Story has no counterpart in the tracker, the rerun stops before the
+carry: it exits 2 with `S-0001 cannot land through a pull request: it has no
+counterpart in the tracker -- run fgraph tracker push first`.
 
 The last push, once the Story is completed, refused leaves the landing whole,
 with the push left to you: it exits 2 ending `-- S-0001 is landed at 3e9ae5c,

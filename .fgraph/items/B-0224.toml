@@ -42,3 +42,12 @@ description = "It changes docs/reference.md, docs/agents.md and docs/domain-mode
 check = "bash -c 'for page in reference agents domain-model; do grep -q \"while a write runs\" docs/$page.md || exit 1; done'"
 expected_output = "docs/reference.md, docs/agents.md and docs/domain-model.md: the passage on the calls of fgraph mcp says that writes run one after the other, and that a read is answered while a write runs once that write is 2 seconds old"
 created = 2026-12-17 02:16:01+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "A read of fgraph mcp sent behind a write longer than 2 seconds shows the record before that write ends, and no line says so; a read behind a shorter one waits for it, so a move and the read sent with it stay in order. The bound is the coordinator's, in place of the draft, where a read overtook every write. Open for the developer: the 2 seconds, and whether a write that waits behind another should say what it waits for. Not shown: Claude Code as the client, a cancelled call, and that no read ever meets a file half written; 137 reads beside two landings met none. From the draft of sonnet-b0224 on 2026-12-17."
+noted = 2026-12-17 02:16:03+00:00
+mark = "open"
+about = [
+    "mcp-server",
+]

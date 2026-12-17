@@ -8,11 +8,14 @@ and a write takes the lock of its record as the command line does, the server ho
 import importlib
 import importlib.metadata
 import io
+import json
 import os
 import re
 import sys
+import threading
+import time
 from collections.abc import Callable, Iterable, Sequence
-from contextlib import redirect_stderr, redirect_stdout
+from concurrent.futures import Future, ThreadPoolExecutor, wait
 from functools import partial
 from pathlib import Path
 from typing import Any, Protocol, TextIO
@@ -24,6 +27,7 @@ from flowgraph.mcp.planning import PLANNING_TOOLS
 from flowgraph.mcp.protocol import InstalledVersion, RunCommand, replied
 from flowgraph.mcp.reads import READ_TOOLS
 from flowgraph.mcp.record import RECORD_TOOLS
+from flowgraph.mcp.streams import taking
 from flowgraph.mcp.terms import TERM_TOOLS
 from flowgraph.mcp.tools import Command, Ran, Tool
 
@@ -42,6 +46,8 @@ SERVED = (
     *RECORD_TOOLS,
     *TERM_TOOLS,
 )
+# Seconds a read waits for the writes sent before it, counted from when each was read (B-0224).
+READ_WAITS = 2.0
 NOT_A_DIRECTORY = (
     "fgraph: error: {directory} is not a directory: a call runs fgraph in the directory it names"
 )
@@ -66,7 +72,7 @@ def called(fgraph: Fgraph, command: Command) -> Ran:
     out: list[str] = []
     err = io.StringIO()
     shown = io.StringIO()
-    with redirect_stderr(err), redirect_stdout(shown):
+    with taking(shown, err):
         try:
             status = fgraph(
                 command.argv, command.directory, write=out.append, write_error=err.write
@@ -76,6 +82,19 @@ def called(fgraph: Fgraph, command: Command) -> Ran:
     return Ran(status, "".join(out), err.getvalue(), shown.getvalue())
 
 
+def tool_called(line: str) -> str | None:
+    """The name of the tool a line calls, or None for any other line."""
+    try:
+        message = json.loads(line)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(message, dict) or message.get("method") != "tools/call":
+        return None
+    params = message.get("params")
+    name = params.get("name") if isinstance(params, dict) else None
+    return name if isinstance(name, str) else None
+
+
 def serve_lines(
     lines: Iterable[str],
     write: Write,
@@ -83,14 +102,51 @@ def serve_lines(
     run_command: RunCommand,
     version: str,
     installed: InstalledVersion,
+    *,
+    read_waits: float | None = None,
+    clock: Callable[[], float] = time.monotonic,
 ) -> int:
-    """Write the reply of each line read; 0 once the lines end."""
-    for line in lines:
-        if not line.strip():
-            continue
+    """Write the reply of each line read; 0 once the lines end and every call is answered.
+
+    With no read_waits, one line after the other, each answered before the next is read. Given
+    read_waits, a call of a tool that is no read runs on a thread of its own, one at a time in the
+    order read, so the line after it is read at once. A call of a read waits for the writes sent
+    before it until the write it waits for is read_waits seconds old, counted from when that write
+    was read, and is then answered before it: a read behind a quick move sees the move, one behind
+    a gate is answered within read_waits seconds (B-0224).
+    """
+    replying = threading.Lock()
+    writes = {tool.name for tool in tools} - {tool.name for tool in READ_TOOLS}
+
+    def answer(line: str) -> None:
         reply = replied(line, tools, run_command, version, installed)
         if reply is not None:
-            write(reply + "\n")
+            with replying:
+                write(reply + "\n")
+
+    if read_waits is None:
+        for line in lines:
+            if line.strip():
+                answer(line)
+        return 0
+    sent: list[tuple[float, Future[None]]] = []
+    with ThreadPoolExecutor(max_workers=1) as writing:
+        for line in lines:
+            if not line.strip():
+                continue
+            name = tool_called(line)
+            if name in writes:
+                sent.append((clock(), writing.submit(answer, line)))
+                continue
+            if name is not None:
+                sent = [each for each in sent if not each[1].done() or each[1].exception()]
+                for sent_at, pending in sent:
+                    left = sent_at + read_waits - clock()
+                    if not wait([pending], timeout=max(left, 0.0)).done:
+                        break
+            answer(line)
+    for _, each in sent:
+        each.result()
     return 0
 
 
@@ -144,4 +200,5 @@ def serve_stdio(fgraph: Fgraph) -> int:
         partial(called, fgraph),
         running,
         partial(installed_version, running),
+        read_waits=READ_WAITS,
     )

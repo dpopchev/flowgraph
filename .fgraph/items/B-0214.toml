@@ -18,13 +18,15 @@ seen_on = "0.63.0"
 
 [[tasks]]
 id = "T-1999"
-state = "started"
+state = "completed"
 title = "Read the output of git with each byte that is no UTF-8 kept"
 description = "It changes src/flowgraph/development/git_command.py (errors=\"surrogateescape\" in run_git, as os.fsdecode reads a name, and its docstring) and tests/development/commit/test_non_utf8_names.py (new, on real git in a temporary folder: the uncommitted files, the files of a commit and of a branch, git add of the name, a conflict on it in fgraph sync that leaves no merge held, and the subject of a commit that is no UTF-8). It prints nothing new, so no page shows it. Read only: src/flowgraph/development/tree_git.py, src/flowgraph/development/uncommitted_git.py, src/flowgraph/development/changed_git.py, src/flowgraph/development/sync_git.py, src/flowgraph/development/before_git.py, tests/development/commit/test_branch_files.py. Out of bounds: how a name is printed, the next Task; the five direct runs of git that read its error output alone; the octal quoting of git, a Bug of its own; src/flowgraph/development/git.py and src/flowgraph/development/changed_git.py, which B-0222 changes."
 check = "uv run pytest -q tests/development/commit/test_non_utf8_names.py"
 expected_output = "src/flowgraph/development/git_command.py: run_git keeps a byte that is no UTF-8 as a lone surrogate, so the files of a work tree, of a commit and of a branch are listed with such a name among them, git add of that name reaches the same file, and a merge that conflicts on it is taken back and named"
 created = 2026-12-17 00:09:53+00:00
 started = 2026-12-17 00:10:46+00:00
+completed = 2026-12-17 00:12:31+00:00
+commit = "49835321fac9ae03c9c3552b34420db0b09ced4a"
 
 [[tasks]]
 id = "T-2000"

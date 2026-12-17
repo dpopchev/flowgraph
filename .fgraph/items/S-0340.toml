@@ -1,5 +1,5 @@
 id = "S-0340"
-state = "backlog"
+state = "started"
 title = "Cut the terms fgraph shortfall --since names as new gaps though a ref with no src/ held them already from every one to none"
 description = "A repository that writes its vocabulary first and runs the check in its gate is stopped at its first code, since every term counts as new there (B-0216#1). Each term is still meant to reach src/ in the end: the plain run keeps naming what lacks. It changes gaps() of src/flowgraph/shortfall/since.py."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-17 05:54:14+00:00
+started = 2026-12-17 06:56:05+00:00
+agent = "haiku-s0340"
 filed_during = "B-0216"
 
 [criterion]

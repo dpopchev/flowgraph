@@ -29,12 +29,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2059"
-state = "backlog"
+state = "completed"
 title = "Write the guide to planning and delivering work and link its pillar to it"
 description = "Changes docs/guides/plan-and-deliver.md (new), tests/functional/test_plan_guide.py (new, the text alone, no process) and README.md (the line of the pillar plan and deliver leads to the guide, and one line in the list of Documentation, nothing else). The page as the sample holds it, but for When not to use it: fgraph does keep the dates of its moves, so the line says it holds no hours worked and no deadlines, and the line on where git cannot make a branch is left out. A test on each: the five kinds in a table above the first command, each with its use and an example; the Feature with a Story and an Upkeep, the second blocked and unblocked before it lands; the refused start and the refused commit, each with its status (exit 2), and the same commit passing after the fix; the last command shows both criteria met; only the ids the record of the reader makes; the links to the headings of the commands; the pillar and the list of README.md lead to the guide. Read only: docs/guides/vocabulary-and-business-model.md, docs/quickstart.md, docs/reference.md, tests/functional/test_guides.py, tests/functional/page_commands.py, tests/functional/page_links.py, tests/functional/test_readme.py. Out of bounds: src/, tests/conftest.py."
 check = "bash -c 'uv run pytest -q tests/functional/test_plan_guide.py tests/functional/test_guides.py tests/functional/test_page_links.py'"
 expected_output = "created: docs/guides/plan-and-deliver.md, from an empty directory to a Feature completed by a Story and an Upkeep, each landed and verified"
 created = 2026-12-17 15:37:08+00:00
+started = 2026-12-17 15:57:44+00:00
+completed = 2026-12-17 16:21:24+00:00
+commit = "509caa42ed0f"
 
 [[knowledge]]
 kind = "finding"

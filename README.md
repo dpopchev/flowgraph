@@ -30,7 +30,7 @@ other targets are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 fgraph does six things. Each line says what you can do and links to where it is shown.
 
-- [Plan and deliver](#plan-a-story-and-its-task): plan a Story in Tasks with a check each, work it on a branch of its own, land it and verify it.
+- [Plan and deliver](docs/guides/plan-and-deliver.md): plan a Feature in work items and Tasks with a check each, work them on a branch of their own, land them and verify them.
 - [Knowledge and decisions](#keep-a-decision-that-governs-a-file): keep a finding or a decision on a work item and see it again with each file it governs.
 - [Vocabulary and business model](docs/guides/vocabulary-and-business-model.md): name the words of a business, write a workflow with who does each step, and read it back in order.
 - [In sync with the code](docs/guides/in-sync-with-the-code.md): list the words of the record that no module is named after, and the packages that no word names.
@@ -251,6 +251,7 @@ fgraph tracker push
 
 ## Documentation
 
+- [docs/guides/plan-and-deliver.md](docs/guides/plan-and-deliver.md): plan a Feature of two work items, work them, land them and verify them, from an empty directory to the Feature completed.
 - [docs/guides/vocabulary-and-business-model.md](docs/guides/vocabulary-and-business-model.md): name the words of a business and write a workflow, from an empty directory to a workflow read in order.
 - [docs/guides/in-sync-with-the-code.md](docs/guides/in-sync-with-the-code.md): list the words the code lacks and the packages no word names, from a gap to no gap left.
 - [docs/quickstart.md](docs/quickstart.md): from an empty directory to a work item landed and verified.

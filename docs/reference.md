@@ -22,6 +22,26 @@ Each command of fgraph has a heading of its own, with its name in it, and a part
   - [fgraph status](#fgraph-status)
   - [fgraph watch](#fgraph-watch)
   - [fgraph flow](#fgraph-flow)
+- [Knowledge and decisions](#knowledge-and-decisions)
+  - [fgraph note](#fgraph-note)
+  - [fgraph place](#fgraph-place)
+  - [fgraph verify](#fgraph-verify)
+  - [fgraph knowledge](#fgraph-knowledge)
+  - [fgraph show](#fgraph-show)
+  - [fgraph about](#fgraph-about)
+- [Vocabulary and business model](#vocabulary-and-business-model)
+  - [fgraph terms](#fgraph-terms)
+  - [fgraph relate](#fgraph-relate)
+  - [fgraph graph](#fgraph-graph)
+- [In sync with the code](#in-sync-with-the-code)
+  - [fgraph shortfall](#fgraph-shortfall)
+- [Working with AI agents](#working-with-ai-agents)
+  - [fgraph brief](#fgraph-brief)
+  - [fgraph hand](#fgraph-hand)
+  - [fgraph scope](#fgraph-scope)
+  - [fgraph goal](#fgraph-goal)
+  - [fgraph context](#fgraph-context)
+  - [fgraph mcp](#fgraph-mcp)
 
 ## Plan and deliver
 
@@ -3667,314 +3687,414 @@ fgraph flow --about shipment --weeks 3 --format json
 # }
 ```
 
-## Terms, links, briefs and the tools of an agent
+## Knowledge and decisions
 
-A term is a node of the record with no flow, kept by its name:
+### fgraph note
 
-```sh
-fgraph add term gate --means "a check every deliverable passes before it lands"
-fgraph terms                # for a record holding gate and one term of the project, lane:
-                            # project (1)
-                            #   lane  one work item in its own worktree
-                            # process (1)
-                            #   gate  a check every deliverable passes before it lands
-fgraph show gate            # the term with its meaning and the day it was added
-fgraph show S-0001#1        # the knowledge line of that ref, whole, with what supersedes it
-```
-
-`fgraph terms --format json` prints the same terms as one JSON list ordered by name, each with
-name, means, is_a, part_of and side. is_a and part_of hold the terms it is a kind of and part of,
-[] for none. side is "project" or "process": "process" for the 22 names the process of fgraph
-holds and for a term put there with `fgraph amend TERM --side process`, "project" for every other
-term. A record with no term prints [].
-A term that has a category has one more key, category, "workflow", "activity", "actor" or
-"relation"; a term with none has no such key. A term a declared relation starts from has one more
-key, relations, a list of `{"from": "order", "relation": "paid-by", "to": "customer"}` in the order
-of its file; a term that starts none has no such key, the term it ends on included.
-
-`fgraph terms --format mermaid` draws the same terms as a Mermaid flowchart. For the three terms
-invoice, credit-note (a kind of invoice) and invoice-line (part of invoice) it prints:
-
-```mermaid
-flowchart TD
-  t_credit_note["credit-note"]
-  t_invoice["invoice"]
-  t_invoice_line["invoice-line"]
-  t_credit_note -->|is-a| t_invoice
-  t_invoice_line -->|part-of| t_invoice
-```
-
-Each term is one node, its id the prefix `t_` and its name with each `-` written `_`, its label the
-name in quotes. Each relation is one edge labelled `is-a` or `part-of`. The node lines come by name;
-the edge lines by source, then kind (`is-a` before `part-of`), then target. The names given narrow
-the diagram as they narrow the list, a workflow named alone excepted: it is drawn with its
-activities and each term they are done-by, as `fgraph about` lists them (S-0346), while its text and
-JSON stay narrowed to it. An edge to a term not drawn is left out. A record with no
-term prints `flowchart TD` alone. The output is checked by its lines; no Mermaid renderer is run.
-The node of a term that has a category ends in `:::` and the category, as `t_customer["customer"]:::actor`;
-no style is declared for the class. A declared relation is one edge labelled by its name, as
-`t_order -->|paid-by| t_customer`, after the edges of is-a and part-of, by source, name and target;
-none is drawn to a term not drawn.
-
-A term that has a category prints it in brackets after its meaning, `  customer  the one who buys  (actor)`
-in the text, and a term with none prints as before. `fgraph terms --category actor` lists the terms of
-that category alone, in the same groups, order and formats, beside the names given too, and prints
-`no terms of the category actor in the record` when none has it (`[]` in JSON, `flowchart TD` alone in
-Mermaid), exit 0; a word that is none of `workflow`, `activity`, `actor` and `relation` is refused by
-argparse, exit 2, naming them. `fgraph show` and `fgraph about` of a term print the category on a line
-of its own after the meaning, and the JSON of `fgraph show` and that of `fgraph about` hold the key
-category, each only where the term has one.
-
-`fgraph terms NAME...` lists only the terms named, in the same groups, order and JSON shape as the
-whole list; a name given twice is listed once, and a name that is no term is refused as `fgraph
-show` refuses it, with nothing on stdout.
-
-`fgraph shortfall` lists where the record falls short of its vocabulary, one heading a kind, as
-`item-about-no-term (2)`; the first kind lists the Features, the work items and the Risks about no term, never a
-Task, under their bucket (`backlog`, `in-progress`, `completed`; a removed item is left out), each
-as its id and its title. The second kind, `term-nothing-is-about`, lists each project term that no
-Feature, work item or Risk (a removed one included) and no knowledge line is about, by name, with its
-meaning and no bucket; a term of the process is left out. A kind that found nothing prints its
-heading with the count 0. The third kind, `standing-line-no-file-no-term`, lists each live
-standing line that governs no file and is about no term, whatever the bucket of its item, by its
-ref (`S-0001#2`) and its text, with no bucket (S-0245). The fourth kind,
-`standing-line-path-gone`, lists each live standing line, whatever the bucket of its item, whose governed path is gone, and beside a path git moved, read from the history, prints `moved to` and the new path;
-a path is gone when no file or folder of that name is there, a trailing `/` ignored, from the top of the git work tree of the record; one finding per path, by its ref and the path, with no bucket (S-0246). The fifth kind, `doc-no-standing-line`, lists each doc that no live standing line
-governs, the docs being `README.md` and every `docs/**/*.md`, by its path and its first heading,
-with no bucket (S-0267). The sixth kind, `term-no-module`, lists each project term with no category that no module
-is named after, by name with its meaning and no bucket, and the seventh, `package-no-term`, each
-package named after no term of the project or of the process, by name; the modules are read from the disk under `src/`
-(each folder directly under a folder of `src/` is a package; every file stem and folder name at
-any depth, but those starting with `_` or `.`, is a name), and a term and a name match when they
-are equal after lowercase, a hyphen read as an underscore and one trailing `s` dropped; a record
-with no `src/` lists nothing under the two kinds (S-0271). When no name was read there (no `src/`,
-an empty one, one that is a file, or one holding only names that start with `_` or `.`), the text
-ends with the line `nothing was read under src/: term-no-module and package-no-term list nothing`
-and the exit status is as before (B-0216). A part-of term is not listed under
-`term-no-module` when a module named after one of its part-of ancestors, nearest first to any
-depth, defines a type named after it (S-0304): a type and a term match when they are equal after
-lowercase, `-` and `_` removed and one trailing `s` dropped, so `OrderLine`, `order-line` and
-`order_lines` agree. A folder is read whole, every file below it counting, and a module that is not
-valid Python is skipped; the line of a part still listed is unchanged and does not say where it
-looked. It writes nothing and takes no lock (S-0230, S-0244). `--format json`
-prints the same findings as one JSON document, `{"kinds": [{"kind": "item-about-no-term",
-"found": [{"bucket": ..., "subject": ID, "title": ...}]}, {"kind": "term-nothing-is-about",
-"found": [{"bucket": null, "subject": NAME, "title": MEANING}]}]}`, keys sorted, every kind present
-even with `found` empty, and a key `src_read` that is `false` when no name was read under `src/`,
-`true` else; another format is refused, exit 2, naming the word and the formats `text`
-and `json`.
+A work item keeps what the work learned as lines of knowledge. `fgraph note`
+appends a finding, a decision or a deviation to a work item in any state, Completed and Removed included,
+as one write and one commit of the record; `fgraph show` lists the lines after
+the Tasks, each with its kind, the date it was noted and its text, and no
+heading when there is none. A note takes `--mark standing` or `--mark open`, the
+mark of the line, listed after its text; another word is refused. A note takes
+exactly one of `--finding`, `--decision`, `--deviation` and `--progress`, with
+its text:
 
 ```sh
-fgraph shortfall            # item-about-no-term (1)
-                            #   backlog (1)
-                            #     S-0003  the title of an item about no term
-                            # term-nothing-is-about (1)
-                            #   widget  a part that holds
+fgraph note S-0001 --finding "the file holds the lines in the order noted"
+# noted S-0001
+
+fgraph note S-0001 --decision "keep one store"
+# noted S-0001
+
+fgraph note S-0001 --deviation "the second Task was dropped"
+# noted S-0001
+
+fgraph show S-0001
+# ...
+# Tasks (1)
+#   T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
+#     expected output  changed: src/flowgraph/cli.py gains the show command
+# Knowledge (3)
+#   finding  2026-11-22 UTC  the file holds the lines in the order noted
+#   decision  2026-11-22 UTC  keep one store
+#   deviation  2026-11-22 UTC  the second Task was dropped
 ```
 
-`fgraph shortfall --since REF` lists the gaps of the two kinds `term-no-module` and
-`package-no-term` alone that the state now has and REF has not (S-0331), so a team puts it in the
-gate of its repository and a gap already there stops nothing. The two states are read by one rule
-(S-0331#3): every file under `src/` that git does not ignore names its stem and its folders,
-whatever its language, and only a Python file is read for its types. Now is the record as `fgraph
-shortfall` reads it and the files under `src/` git tracks or could add, read from the disk,
-uncommitted work included, in one git command; REF is its files under `src/` and its terms, read
-from git in three git commands however many the files, and nothing is stored. An empty folder or
-one git ignores, as a folder left with a bytecode cache alone, names nothing on either side; a link
-or a submodule is a name alone; a file a sparse checkout leaves off the disk is still a file now.
-So a run on REF with nothing changed finds no new gap. `fgraph shortfall` with no `--since` reads
-every path under `src/` on the disk as before. A gap is new when its subject is listed now and was not at REF: a package added,
-a term added with no module, a term whose module the work removed; a part-of term covered at REF
-by a type in the module of its whole is no gap (S-0304). A REF with no name under `src/` holds
-each of its project terms as a gap already (S-0340): the first package a branch adds names only
-itself, and a term the branch adds with no module is the new gap. The plain `fgraph shortfall`
-still names each such term, as the gap it is until a module is named after it. It prints the two
-kinds as `fgraph shortfall` does, each with its new gaps, or `no new gap since REF` when there is none, and ends
-with exit 1 for a new gap, as `fgraph scope` ends, 0 with none, and 2 for a refusal: a ref git does
-not know is named as one, and a record in no git work tree is refused. A run on REF itself prints
-`no new gap since REF`. `--format json` prints the two kinds, each with `found` empty or not, and
-the same exit status. It writes nothing and takes no lock. The tool shortfall of `fgraph mcp`
-takes no `since`.
+A Feature keeps knowledge lines as a work item does, in any state, and
+`fgraph show` lists them after its work items:
 
 ```sh
-fgraph shortfall --since main   # package-no-term (1)
-                                #   other
-                                # exit status 1
+fgraph note F-0001 --decision "the budget is agreed"
+# noted F-0001
+
+fgraph show F-0001
+# ...
+# Work items (2)
+#   S-0001  Add the show command to src/flowgraph/cli.py  completed
+#   S-0002  Add the note command to src/flowgraph/cli.py  backlog
+# Knowledge (1)
+#   decision  2026-11-22 UTC  the budget is agreed
 ```
 
-A new gap is closed by naming it: a term is added on main and taken with `fgraph sync`, or the
-package takes the name of a term. `make check` runs the command last, as the target `gaps`.
-
-A term is of the process of fgraph when its name is one of the 22 fgraph holds
-(backlog, blocked, bucket, bug, completed, criterion, delivery, development,
-feature, gate, in-progress, knowledge-line, landing, planned, record, removed,
-spike, story, task, term, upkeep, work-item), of the project otherwise; nothing
-in its file says which.
-
-Two terms are related by one of the two kinds fgraph keeps, `is-a` or `part-of`, with `fgraph
-relate`; each side shows the relation:
+A work item also keeps progress lines, where the work stands: a hand-off, a
+structure note, the red line of a Task. `fgraph note ID --progress TEXT` keeps
+one on a work item in any state, or on a Task of it, kept on its work item and
+naming the Task, as one write and one commit. A progress line is no knowledge:
+`fgraph knowledge` never lists it, and it takes no `--about`, no `--governs`,
+no `--mark`, no `--side` and no `--supersedes`, each refused naming the option, as
+`a progress line takes no --mark: it is no knowledge line`,
+`a progress line takes no --side: it is no knowledge line` and
+`a progress line takes no --supersedes: it is no knowledge line`; a Feature takes
+none. `fgraph show` lists the lines of a Task under it, and
+those of the work item under `Progress (n)` after the knowledge lines:
 
 ```sh
-fgraph add term lane --means "one work item in its own worktree"
-fgraph relate gate part-of lane
-fgraph show gate            # gate, with the line: part of  lane
-fgraph show lane            # lane, with the line: parts  gate
+fgraph note S-0001 --progress "the parser is read; next the show"
+# noted S-0001
+
+fgraph note T-0001 --progress "red: 1 failed"
+# noted T-0001 of S-0001
+
+fgraph show S-0001
+# ...
+# Tasks (1)
+#   T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
+#     bucket           in-progress
+#     expected output  changed: src/flowgraph/cli.py gains the show command
+#     progress         2026-11-22 UTC  red: 1 failed
+# Progress (1)
+#   2026-11-22 UTC  the parser is read; next the show
 ```
 
-`fgraph relate gate is-a check` shows `is a  check` under `gate` and `kinds  gate`
-under `check`. Like `fgraph add term`, it is written on `main` alone.
-
-A relation is taken back with `fgraph relate gate is-a check --remove`: it prints `unrelated gate
-is-a check`, `show` lists it no more and both terms stand. It is refused, exit 2 and nothing
-written, when `gate` holds no such relation (`gate is not is-a check`), and on a `wi/` branch.
-
-A developer declares a relation of their own as a term of the category relation, with its meaning,
-then relates two terms by it with the same command (S-0345):
+A line of knowledge may be marked when it is noted: `--mark open` for a line not
+settled yet, `--mark standing` for one that holds until a later line
+supersedes it.
+`fgraph show` and `fgraph knowledge` list the mark right after the text:
 
 ```sh
-fgraph add term paid-by --means "the one who pays for it"
-fgraph amend paid-by --category relation
-fgraph relate order paid-by customer      # related order paid-by customer
-fgraph about order                        # order, with the line: relation  order paid-by customer
-fgraph about customer                     # customer, with the same line
-fgraph terms                              # under order:     order paid-by customer
+fgraph note S-0001 --finding "is the queue one file too" --mark open
+# noted S-0001
+
+fgraph note S-0001 --decision "keep one file per item" --mark standing
+# noted S-0001
+
+fgraph show S-0001
+# ...
+# Knowledge (2)
+#   finding  2026-11-22 UTC  is the queue one file too  (open)
+#   decision  2026-11-22 UTC  keep one file per item  (standing)
 ```
 
-The relation is kept in the file of `order` alone, under a table `[relations]` as `paid-by =
-["customer"]`; a term with none has no such table, so its file is as it was. The commit of the
-relate is `fgraph: relate order in the record` and that of a `--remove` `fgraph: unrelate order in
-the record`, each changing that one file. `fgraph about` and `fgraph show` of each of the three
-terms, `order`, `customer` and `paid-by`, print it on a line of its own, `relation  order paid-by
-customer`, after the parts and before the day added, those it starts first; their JSON holds the key
-relations, a list of `{"from": "order", "relation": "paid-by", "to": "customer"}`, only where the
-term has one. A relation of a term to itself is printed once. `fgraph terms` prints it under the
-term it starts from, `    order paid-by customer`, its JSON holds the key relations on that term
-alone, and its Mermaid form draws it as `t_order -->|paid-by| t_customer`. `fgraph graph` holds it
-as an edge of the kind `relation` with one more key, `relation`, its name: `{"kind": "relation",
-"from": "order", "to": "customer", "relation": "paid-by"}`, so a relation named as a kind of edge,
-`about` or `under`, is never read as that kind; `--side` keeps it as any edge with one end on the
-side.
-
-Either term may be of the project or of the process, with a category or none. Unlike is-a and
-part-of, a declared relation may close a cycle and may relate a term to itself, as an activity
-tried again follows itself, and `fgraph about TERM --through` never walks it: the lines about
-`customer` are not reached from `order`. It is taken back with `--remove`, which prints `unrelated
-order paid-by customer`, leaves the file of `order` as it was before the relate and leaves the
-three terms. It is refused, exit 2 and nothing written: `'owns' is no kind of relation: is-a,
-part-of or a term of the category relation, declared with fgraph add term owns --means TEXT, then
-fgraph amend owns --category relation` for a word that is no term; `'paid' is no term of the
-category relation: declare it with fgraph amend paid --category relation` for a term of another
-category or none; `order paid-by customer is held already`; `order is not paid-by customer` for a
-`--remove` of one not held; and on a `wi/` branch, `order is not related here: the branch
-wi/S-0001-the-title writes S-0001 alone`. A rename of any of the three terms carries it; the removal
-of any of them, and `--category` taking the category relation from `paid-by` (none or another
-word), is refused while it stands, naming it: `customer cannot be removed: order paid-by customer
-stands, taken back with fgraph relate order paid-by customer --remove` and `paid-by keeps the
-category relation: order paid-by customer stands, ...`. `is-a` and `part-of` cannot take the
-category relation: `is-a cannot take the category relation: fgraph keeps is-a itself`, and a term
-of the category relation is refused the name `is-a` or `part-of` by `fgraph amend paid-by --name
-is-a` with the same words, whether a relation by it stands or none, nothing written. A file
-edited by hand that relates a term to no term, or by a word that is no term, is refused at every
-read, as `PATH: relation names nobody, which is not in the record`; a loop is read. A record read
-by an fgraph older than this one is refused whole, as `PATH holds no term:
-relations is no key of the file`, once a term of it holds a declared relation: restart each
-`fgraph mcp` and `fgraph watch` of that repository on the new version before the first relation is
-written.
-
-A workflow is read as its activities in order, each with who does it (S-0346). From an empty
-record, the workflow order-to-cash, its activities place-order, pay-order and ship-order, and the
-actors customer and warehouse are recorded by these commands, in the order they are typed:
+A line of knowledge may also be placed on a side when it is noted, `--side
+project` for the domain of what the repository builds and `--side process` for
+the way it is built. `fgraph show`, `fgraph about`, `fgraph brief` and
+`fgraph knowledge` end the line with `(side project)` or `(side process)` right
+after its mark, and with nothing for a line noted with no side, which stays
+unplaced and is never guessed. The JSON of each holds the key `side`, the word
+or null. Another word exits 2 naming `project` and `process`, and a progress
+line takes no `--side`:
 
 ```sh
-fgraph add term order-to-cash --means "the steps from an order to its shipping"
-fgraph add term place-order --means "the customer places an order"
-fgraph add term pay-order --means "the customer pays the order"
-fgraph add term ship-order --means "the warehouse ships the order"
-fgraph add term customer --means "the one who buys"
-fgraph add term warehouse --means "the one who ships"
-fgraph add term followed-by --means "the activity done next"
-fgraph add term done-by --means "who does the activity"
-fgraph amend order-to-cash --category workflow
-fgraph amend place-order --category activity
-fgraph amend pay-order --category activity
-fgraph amend ship-order --category activity
-fgraph amend customer --category actor
-fgraph amend warehouse --category actor
-fgraph amend followed-by --category relation
-fgraph amend done-by --category relation
-fgraph relate place-order part-of order-to-cash
-fgraph relate pay-order part-of order-to-cash
-fgraph relate ship-order part-of order-to-cash
-fgraph relate place-order followed-by pay-order
-fgraph relate pay-order followed-by ship-order
-fgraph relate place-order done-by customer
-fgraph relate pay-order done-by customer
-fgraph relate ship-order done-by warehouse
-fgraph about order-to-cash
-# order-to-cash
-#   means  the steps from an order to its shipping
-#   category  workflow
-#   parts  pay-order, place-order, ship-order
-#   added  2026-12-17 UTC
-#   activities (3)
-#     1  place-order  by customer  then pay-order
-#     2  pay-order  by customer  then ship-order
-#     3  ship-order  by warehouse
+fgraph note S-0001 --finding TEXT --side project
+# noted S-0001
+
+fgraph knowledge
+# 2026-11-22 UTC  finding  S-0001#3  TEXT  (side project)
+
+fgraph note S-0001 --finding TEXT --side nothing
+# fgraph note: error: argument --side: invalid choice: 'nothing' (choose from 'project', 'process')
+
+fgraph note S-0001 --progress TEXT --side project
+# fgraph: error: a progress line takes no --side: it is no knowledge line
 ```
 
-`fgraph about` of a term of the category workflow lists its activities under `activities (N)`,
-after the day added, each on a line of its own: its place, its name, `by` and who does it, then
-`then` and the activities it leads to that are listed after it, then `back to` and those it leads
-to that are listed before it or itself. An activity belongs to a workflow by part-of: its
-activities are the terms of the category activity that are part of it, so an activity part of two
-workflows is listed in each, and a term part of it that is no activity, a workflow in it included,
-is not listed. Two names are read, as written: their order is that of the declared relation
-`followed-by` between two of them, and who does one is each term it is `done-by`, several in the
-order they were related. A relation of any other name, as `cancels` or `approved-by`, is neither a
-step nor an actor; one of another name meant as either is renamed to be read, as `fgraph amend next
---name followed-by`, which carries every relation by it.
+A line is never amended or removed, but for its side, set once by fgraph place. The id of a Task with a kind of knowledge,
+an id the record does not hold, a blank text and a note with none or more than one of the four exit 2 and write nothing. With the development on, a
+started work item is noted in its worktree, as its Tasks are written, and every
+other one, a Feature too, on `main`; the branch of a work item writes that work
+item alone, so a Feature is not noted there.
+A later line supersedes an earlier one with `--supersedes REF`, once per line
+it supersedes, by the ref `fgraph knowledge` lists, of the same item or of any
+other. The later line keeps the refs and the earlier one is left as written;
+`fgraph show` ends the superseded line with the refs of the lines that
+supersede it, as `(superseded by S-0001#2)`. A ref that names no line exits 2 and writes nothing, with
+`--supersedes names S-0001#9, which is no knowledge line of the record: fgraph
+knowledge lists each line with its ref`:
 
-Each activity comes after every activity that leads to it. Where that leaves a choice, between
-several starts, between two that follow one, or where a loop leaves none whose leaders are all
-listed, the activity whose term was added first goes first, then by name; where a loop leaves none
-free, the next is taken from the activities on a loop that a listed one leads to, else from those
-on a loop. So a workflow whose pay-order leads back to place-order is listed from place-order,
-added first, as `2  pay-order  by customer  then ship-order  back to place-order`, and an activity
-renamed keeps its place, since a rename keeps the time its term was added. Each activity is listed
-once: one followed by itself goes `back to` itself. An activity with no actor reads `by no actor`,
-and one joined to no other by `followed-by` comes last, in the same order; a step to a term of no
-activity of the workflow is left out. A workflow with no activity prints no such line, and a term of
-any other category or none prints as before.
+```sh
+fgraph note S-0001 --decision "keep one file per item" --supersedes S-0001#2
+# noted S-0001
 
-The JSON of `fgraph about` of a workflow holds the key activities, a list in that order of
-`{"name": "place-order", "actors": ["customer"], "then": ["pay-order"], "back_to": []}`, `[]` for
-a workflow with none; a term of no workflow has no such key. The tool about of `fgraph mcp` answers
-that JSON, with no argument of its own.
-
-The diagram of a workflow is `fgraph terms order-to-cash --format mermaid`, the workflow named
-alone, which draws it with its activities and the terms each is done-by, each relation between two
-of them an edge, a step back included:
-
-```mermaid
-flowchart TD
-  t_customer["customer"]:::actor
-  t_order_to_cash["order-to-cash"]:::workflow
-  t_pay_order["pay-order"]:::activity
-  t_place_order["place-order"]:::activity
-  t_ship_order["ship-order"]:::activity
-  t_warehouse["warehouse"]:::actor
-  t_pay_order -->|part-of| t_order_to_cash
-  t_place_order -->|part-of| t_order_to_cash
-  t_ship_order -->|part-of| t_order_to_cash
-  t_pay_order -->|done-by| t_customer
-  t_pay_order -->|followed-by| t_ship_order
-  t_place_order -->|done-by| t_customer
-  t_place_order -->|followed-by| t_pay_order
-  t_ship_order -->|done-by| t_warehouse
+fgraph show S-0001
+# ...
+#   decision  2026-11-22 UTC  keep one store  (superseded by S-0001#4)
 ```
 
-Any other term named alone, several names and a name given with `--category` narrow the diagram
-as before; `--category` keeps of a workflow drawn its terms of that category alone.
+A line of knowledge names the files it governs, with `--governs PATH` once per
+file, on `fgraph note`. The path is kept as written from the top of the git work
+tree, or as given outside one, and is not checked against the disk: a governed
+file may be renamed or not yet written; `fgraph shortfall` lists a live standing line whose
+governed path is gone (S-0246). `fgraph about` of the path lists the live
+lines that are not open and govern it first, under `Governed by`, newest first, each with its kind, its
+date, its ref, its text and its mark, then the items whose commits touched it.
+`fgraph knowledge` and `fgraph show` list such a line as any other, and each line ends with the files it governs, as `(governs src/gate.py)`.
+A path that no file on the disk and no id or term answers to is read as a path
+when a line governs it, so a file not yet written is answered. Outside a git work
+tree the lines that govern it are listed alone:
+
+A line that governs a folder governs every file under it: `--governs src/pkg` and
+`--governs src/pkg/` act alike, and `fgraph about src/pkg/module.py`, `fgraph about
+src/pkg/sub/deep.py`, `fgraph about src/pkg/module.py --through` and `fgraph brief` of a work
+item whose Task names a path under the folder list the line, `--through` with the terms
+it is about; `src/pkgx/other.py` is not under `src/pkg`. The line is kept for a folder that the disk does not hold
+as it is for a file, and governs the paths under it. The commit's judgement
+(`fgraph complete`) reads the words of a Task and never a `--governs`:
+
+```sh
+fgraph note S-0001 --decision "the package holds no state" --governs src/pkg
+fgraph about src/pkg/module.py
+# Governed by
+#   decision  2026-11-22 UTC  S-0001#1  the package holds no state  (standing)
+```
+
+```sh
+fgraph note S-0001 --decision "the gate holds no state" --governs src/gate.py
+fgraph about src/gate.py
+# Governed by
+#   decision  2026-11-22 UTC  S-0001#1  the gate holds no state
+# S-0002  4f2a9c1  Hold the landing
+#   T-0004  91be07d  Add the gate to the landing
+
+fgraph knowledge --search "holds no state"
+# 2026-11-22 UTC  decision  S-0001#1  the gate holds no state  (governs src/gate.py)
+```
+
+`fgraph note` keeps a finding, a decision or a deviation on a Risk as on a Story, and `fgraph
+show` prints the line under Knowledge (S-0326). A progress line, `fgraph note R-0001 --progress TEXT`,
+is kept on a Risk as on a Story (S-0320). `fgraph knowledge` lists the lines of every Risk, open, completed or removed, as it lists those of a
+work item, its decision among them (S-0319, S-0325), with each filter of the command; `fgraph show
+R-0001#1` prints a line of a Risk, and `fgraph place R-0001#1 --side project` sets its side.
+
+### fgraph place
+
+A line noted with no side is placed later with `fgraph place REF --side project` or
+`fgraph place REF --side process`, REF a ref `fgraph knowledge` lists, in any spelling
+of its id. The key `side` is written once into the table of that line, and its text, its
+ref, its kind, its mark and every other line stay as noted: the one exception to a line
+never being amended. It places a line of a Feature, of a work item in any state and one
+a later line supersedes, and prints `placed S-0001#2 on process`; its commit reads
+`fgraph: place S-0001#2 in the record`. Three refusals exit 2 and write nothing: a line
+that holds a side, `S-0001#2 holds the side process already: a side is set once`; a ref
+the record lacks, `S-0001#9 is no knowledge line of the record: fgraph knowledge lists
+each line with its ref`; and another word than project or process, by the choices of the
+option. fgraph mcp has no tool for it:
+
+```sh
+fgraph place S-0001#2 --side process
+# placed S-0001#2 on process
+
+fgraph knowledge --side process
+# 2026-11-22 UTC  finding  S-0001#2  keep one store  (side process)
+```
+
+### fgraph verify
+
+A completed Story, Bug or Upkeep is closed on a question: does its criterion
+hold on `main`? The run of the criterion is the agent's; `fgraph verify` keeps
+the answer yes with what the run printed and the day, as one write and one
+commit of the record, `fgraph: verify S-0001 in the record`. It is a fact of the
+work item, not a knowledge line, and `fgraph show` lists it after the commit.
+It takes a work item that is completed and holds no answer yet: one that is
+not completed, a Spike, a Feature, a Task, a blank text, a second answer (a no
+after a yes too) and a call with neither or both of `--yes` and `--no` exit 2
+and write nothing.
+
+```sh
+fgraph verify S-0001 --yes "make check: all checks passed"
+# verified S-0001
+
+fgraph show S-0001
+# S-0001  Add the show command to src/flowgraph/cli.py
+#   bucket       completed
+#   commit       def5678
+#   verified     yes  2026-11-22 UTC  make check: all checks passed
+# ...
+```
+
+A no moves nothing backwards: the work item stays Completed, keeps the answer
+no, and the same write adds a Bug in Backlog that amends it, under the next Bug
+id. The Bug observes what the run printed and expects the Then of a Story or an
+Upkeep, or the expected of a Bug; its title is built from that of the work
+item. Under a Feature that is not completed the Bug joins it, else it stands
+alone. Both files are one commit, `fgraph: verify S-0001 no and add B-0001 in
+the record`, and a failure in between writes neither.
+
+```sh
+fgraph verify S-0001 --no "status listed no reason"
+# verified S-0001 no
+# added B-0001 amending S-0001
+
+fgraph show B-0001
+# B-0001  No at the verify of S-0001: Add the show command to src/flowgraph/cli.py
+#   bucket       backlog
+#   amends       S-0001
+#   observed     status listed no reason
+#   expected     the item is shown
+# Tasks (0)
+
+fgraph show S-0001
+# S-0001  Add the show command to src/flowgraph/cli.py
+#   bucket       completed
+#   amended by   B-0001
+#   commit       def5678
+#   verified     no  2026-11-22 UTC  status listed no reason
+# ...
+```
+
+A no on a Story stated in invariants (`--invariant`) keeps the answer no and
+files a Bug that amends the Story: its observed is the text, its expected the
+invariants one per line in their order, its steps the When, seen on the commit the Story landed at.
+It prints the Bug after the answer and exits 0:
+
+```sh
+fgraph verify S-0002 --no "status listed no reason"
+# verified S-0002 no
+# added B-0002 amending S-0002
+```
+
+A no on a Story stated in cases (`--case`) files a Bug that amends the Story the
+same way: its expected is each case as `input => output`, one a line, and the
+verify exits 0.
+
+### fgraph knowledge
+
+`fgraph knowledge` lists the lines of every work item and every Feature of the
+record, the last noted first, each with its date, its kind, the ref of the line
+and its text: the id of its item, `#` and its place among the lines of that
+item, counted from 1 in the order noted, as `S-0001#2`. `--kind` narrows the list to `finding`, `decision` or `deviation`;
+another word exits 2 naming the three. `fgraph knowledge --live` lists the live
+lines alone, those no later line supersedes, a line with no mark among them; it is
+the list to read at the start of a session, and `fgraph context` is the command a
+hook runs. `fgraph knowledge --search TEXT` narrows
+the list to the lines whose text holds the text, whatever the case of either,
+as a part of a word too. `--kind`, `--about` and `--search` narrow the same
+list, a line being listed when it meets each one given. Only the text of the
+line is searched, as it is listed (the decision of a Spike with its answer),
+not the title or the id of its item, its kind or the terms it is about. With
+no such line it prints one line and exits 0; a blank text exits 2. The decision
+of a completed Spike is kept as a standing knowledge line of its own, with a ref
+`Q-0001#N`, noted at the time the Spike was completed, and is listed under it. A Spike
+completed before this keeps no ref: its decision is listed among the decisions at that time,
+under the id of the Spike, and stays kept on the Spike.
+A record with no line prints one line saying so.
+
+`fgraph knowledge --mark standing` and `--mark open` list the lines of that mark alone, in
+text or JSON, the one option as `fgraph note --mark`; another word exits 2 naming the two
+marks. It narrows with `--kind`, `--about`, `--search`, `--live` and `--unreached`, a line
+being listed when it meets each one given, and the supersede is read over every line before
+it narrows: `--live --mark standing` lists the live standing lines. With no such line it
+prints one line naming the mark and exits 0, as `no live standing knowledge lines in the
+record`; `--unreached --mark open` lists none, its lines being standing.
+
+```sh
+fgraph knowledge --live --mark standing
+# 2026-11-24 UTC  decision  S-0001#2  keep one file per item  (standing)
+```
+
+`fgraph knowledge --side project` lists the lines noted on the side of the project alone and
+`--side process` those of the other side, in text or JSON, the one option as `fgraph note --side`;
+a line placed on no side is in neither list, never guessed, and another word exits 2 naming
+`project` and `process`. It narrows with `--kind`, `--about`, `--search`, `--live` and `--mark`,
+the supersede being read over every line before it narrows. With no such line it prints one
+line naming the side and exits 0, as `no project knowledge lines in the record`; `--unreached`
+ignores it.
+
+```sh
+fgraph knowledge --side project
+# 2026-11-22 UTC  finding  S-0001#3  TEXT  (side project)
+
+fgraph knowledge --side process
+# no process knowledge lines in the record
+```
+
+`fgraph knowledge --unplaced` lists the lines placed on no side alone, in text or JSON, with
+`"side": null` in each JSON line, the lines `fgraph place` has yet to place; it narrows as
+`--side` does, and with `--side` beside it the command exits 2 with the line `--unplaced is
+listed alone: not with --side, which lists one side`, listing nothing. With no such line it
+prints `no unplaced knowledge lines in the record` and exits 0; `--unreached` ignores it.
+
+```sh
+fgraph knowledge --unplaced
+# 2026-11-24 UTC  finding  S-0001#3  the line has no side
+```
+
+`fgraph knowledge --unreached` lists the live standing lines of completed or removed work
+items and Features that govern no file and are about no term, the lines no query of
+`fgraph about` reaches, in the format of `--live`. A decision about a pending item is
+reached through its item (`fgraph show`, `fgraph brief`) and ends when the item lands,
+so a line whose item is still in Backlog or in progress is left out; a Feature is pending
+by its own bucket. `fgraph shortfall` lists the same kind of line for every bucket, as
+`standing-line-no-file-no-term` (S-0245). `--kind` and `--search` narrow it. With no such line it prints one line
+and exits 0. To hold the list at zero, note a line again whole, with `--governs` or
+`--about` and `--supersedes REF`, since a line is never amended, but for its side, set once
+by fgraph place. `fgraph context` lists
+them among its standing lines, as any live standing line:
+
+```sh
+fgraph knowledge --unreached
+# 2026-11-24 UTC  decision  U-0035#3  the review found no rule  (standing)
+
+fgraph knowledge --unreached
+# no unreached live standing lines in the record
+```
+
+The other examples of the list:
+
+```sh
+fgraph knowledge
+# 2026-11-24 UTC  deviation  S-0001#3  the second Task was dropped
+# 2026-11-23 UTC  decision  Q-0001  one file per work item (answer yes)
+# 2026-11-22 UTC  decision  F-0001#1  the budget is agreed
+# 2026-11-22 UTC  decision  S-0001#2  keep one store
+# 2026-11-22 UTC  finding  S-0001#1  the file holds the lines in the order noted
+
+fgraph knowledge --kind decision
+# 2026-11-23 UTC  decision  Q-0001  one file per work item (answer yes)
+# 2026-11-22 UTC  decision  F-0001#1  the budget is agreed
+# 2026-11-22 UTC  decision  S-0001#2  keep one store
+
+fgraph knowledge --kind finding
+# 2026-11-22 UTC  finding  S-0001#1  the file holds the lines in the order noted
+
+fgraph knowledge --live
+# after: fgraph note S-0001 --decision "keep one file per item" --supersedes S-0001#2
+# 2026-11-24 UTC  decision  S-0001#4  keep one file per item
+# 2026-11-24 UTC  deviation  S-0001#3  the second Task was dropped
+# 2026-11-23 UTC  decision  Q-0001  one file per work item (answer yes)
+# 2026-11-22 UTC  decision  F-0001#1  the budget is agreed
+# 2026-11-22 UTC  finding  S-0001#1  the file holds the lines in the order noted
+
+fgraph knowledge --search STORE
+# 2026-11-22 UTC  decision  S-0001#2  keep one store
+
+fgraph knowledge --search budget --kind finding
+# no finding lines holding 'budget' in the record
+```
+
+`fgraph knowledge --format json` prints the same lines as one JSON document another tool reads, each with its ref, its kind, its time, its item, its text, its mark, its terms, the files it governs and the refs it supersedes, keys sorted and null for nothing, the same bytes on two runs; the filters narrow it as they narrow the text; text stays the default; another word is refused naming both, exit 2:
+
+```sh
+fgraph knowledge --kind decision --format json
+# {
+#   "lines": [
+#     {
+#       "about": [], ...
+fgraph knowledge --format xml
+# fgraph: error: --format 'xml' is not text or json, the two formats of knowledge
+```
+
+### fgraph show
 
 The steps of done of a completed work item end the text of `fgraph show` under
 `Done`, and its JSON holds them under `done`, `null` until the work item is
@@ -4014,6 +4134,44 @@ the name or `null`:
 ```sh
 fgraph show S-0001          # the line: external name AB#7
 ```
+
+`fgraph show` of a work item, a Feature or a term takes `--format json` too, and prints
+what its text lists as one JSON document, keys sorted and `null` for nothing, the same
+bytes on two runs; `text` stays the default; another word is refused naming both, exit 2.
+A ref of a knowledge line, as `S-0001#1` (any spelling of its id), takes `--format json` too:
+the keys of a line of `fgraph knowledge --format json` with `superseded_by`, the refs that
+supersede it. `fgraph about REF` without `--through` is not changed and still exits 2.
+Every key is listed in `docs/domain-model.md`, section Show as JSON:
+
+```sh
+fgraph show S-0001 --format json
+# {
+#   "about": [
+#   ...
+fgraph show S-0001 --format xml
+# fgraph: error: --format 'xml' is not text or json, the two formats of show
+```
+
+Once a work item under a Feature names a criterion of it, `fgraph show` of the
+Feature numbers its criteria and lists them as met k of n, each with the work
+items that realize it. A criterion is met when one of them is completed; a
+removed one is not listed. A Feature none of whose work items names a criterion
+is listed as before, `Criteria (2)` and its criteria alone, since the link is
+optional. With S-0001, completed, realizing the first criterion:
+
+```sh
+fgraph show F-0001
+# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   bucket       in-progress
+# Criteria (2), met 1 of 2
+#   1  met      a developer sees every work item of the project by bucket  S-0001
+#   2  not met  a developer adds every kind of work  S-0002
+# Work items (2)
+#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  completed
+#   S-0002  Raise the kinds of work item fgraph adds from 1 to 2  backlog
+```
+
+### fgraph about
 
 `fgraph about` lists every link of an item in one view, each relation under a
 heading with its count and each linked item on a line of its id, its bucket and
@@ -4215,45 +4373,6 @@ fgraph about src/gate.py
 # S-0001  c03d5e8  Run the gate
 ```
 
-A line of knowledge names the files it governs, with `--governs PATH` once per
-file, on `fgraph note`. The path is kept as written from the top of the git work
-tree, or as given outside one, and is not checked against the disk: a governed
-file may be renamed or not yet written; `fgraph shortfall` lists a live standing line whose
-governed path is gone (S-0246). `fgraph about` of the path lists the live
-lines that are not open and govern it first, under `Governed by`, newest first, each with its kind, its
-date, its ref, its text and its mark, then the items whose commits touched it.
-`fgraph knowledge` and `fgraph show` list such a line as any other, and each line ends with the files it governs, as `(governs src/gate.py)`.
-A path that no file on the disk and no id or term answers to is read as a path
-when a line governs it, so a file not yet written is answered. Outside a git work
-tree the lines that govern it are listed alone:
-
-A line that governs a folder governs every file under it: `--governs src/pkg` and
-`--governs src/pkg/` act alike, and `fgraph about src/pkg/module.py`, `fgraph about
-src/pkg/sub/deep.py`, `fgraph about src/pkg/module.py --through` and `fgraph brief` of a work
-item whose Task names a path under the folder list the line, `--through` with the terms
-it is about; `src/pkgx/other.py` is not under `src/pkg`. The line is kept for a folder that the disk does not hold
-as it is for a file, and governs the paths under it. The commit's judgement
-(`fgraph complete`) reads the words of a Task and never a `--governs`:
-
-```sh
-fgraph note S-0001 --decision "the package holds no state" --governs src/pkg
-fgraph about src/pkg/module.py
-# Governed by
-#   decision  2026-11-22 UTC  S-0001#1  the package holds no state  (standing)
-```
-
-```sh
-fgraph note S-0001 --decision "the gate holds no state" --governs src/gate.py
-fgraph about src/gate.py
-# Governed by
-#   decision  2026-11-22 UTC  S-0001#1  the gate holds no state
-# S-0002  4f2a9c1  Hold the landing
-#   T-0004  91be07d  Add the gate to the landing
-
-fgraph knowledge --search "holds no state"
-# 2026-11-22 UTC  decision  S-0001#1  the gate holds no state  (governs src/gate.py)
-```
-
 `fgraph about` of a work item or a Feature lists each of its knowledge lines that a later
 line supersedes with `(superseded by REF)` at its end, and `superseded_by`, a list of refs
 (`[]` for a live line), in its JSON line.
@@ -4374,107 +4493,244 @@ fgraph about src/gate.py lane src/new.py --through
 #   src/new.py
 ```
 
-`fgraph brief` prints the whole brief of a work item, a Risk too (S-0325), in any state, the input a
-coordinator hands an agent: the text of `fgraph show`, then the branch and the
-worktree git holds for it under `Worktree`, its Feature with its knowledge, the
-lines of the record that govern a path one of its Tasks names under `Governed by`,
-and the terms it, its Feature or a line under `Governed by` is about under
-`Terms`. A section with nothing in it is left out. A Task names a path in its
-title, its output or its description by the rule the complete of a Task reads, below.
-Under `Governed by` a line a later line supersedes is left out;
-`fgraph about` of a file lists every one. A line of the Feature or of the work item that a
-later line supersedes is listed, ending with `(superseded by REF)` as `fgraph show` lists it,
-and holds `superseded_by`, a list of refs, in the JSON. A started work item is told under
-`Superseded since its start` each such line superseded since it started, with the refs of both. `--format json` prints the same as one
-JSON document, keys sorted and `null` for nothing, the same bytes on two runs. A
-Feature id, a Task id and an id the record does not hold are refused, exit 2:
+A workflow is read as its activities in order, each with who does it (S-0346). From an empty
+record, the workflow order-to-cash, its activities place-order, pay-order and ship-order, and the
+actors customer and warehouse are recorded by these commands, in the order they are typed:
 
 ```sh
-fgraph brief S-0002
-# S-0002  Hold the landing
-#   ...
-# Worktree
-#   branch       wi/S-0002-hold-the-landing
-#   path         /work/project.worktrees/S-0002-hold-the-landing
-# Feature
-#   F-0001  in-progress  Land work safely
-# Governed by
-#   decision  2026-11-22 UTC  S-0001#1  the gate holds no state
-# Superseded since its start
-#   S-0001#1 superseded by S-0003#1 on 2026-11-23 UTC
-# Terms (1)
-#   gate  a check every deliverable passes before it lands
-fgraph brief S-0002 --format json
+fgraph add term order-to-cash --means "the steps from an order to its shipping"
+fgraph add term place-order --means "the customer places an order"
+fgraph add term pay-order --means "the customer pays the order"
+fgraph add term ship-order --means "the warehouse ships the order"
+fgraph add term customer --means "the one who buys"
+fgraph add term warehouse --means "the one who ships"
+fgraph add term followed-by --means "the activity done next"
+fgraph add term done-by --means "who does the activity"
+fgraph amend order-to-cash --category workflow
+fgraph amend place-order --category activity
+fgraph amend pay-order --category activity
+fgraph amend ship-order --category activity
+fgraph amend customer --category actor
+fgraph amend warehouse --category actor
+fgraph amend followed-by --category relation
+fgraph amend done-by --category relation
+fgraph relate place-order part-of order-to-cash
+fgraph relate pay-order part-of order-to-cash
+fgraph relate ship-order part-of order-to-cash
+fgraph relate place-order followed-by pay-order
+fgraph relate pay-order followed-by ship-order
+fgraph relate place-order done-by customer
+fgraph relate pay-order done-by customer
+fgraph relate ship-order done-by warehouse
+fgraph about order-to-cash
+# order-to-cash
+#   means  the steps from an order to its shipping
+#   category  workflow
+#   parts  pay-order, place-order, ship-order
+#   added  2026-12-17 UTC
+#   activities (3)
+#     1  place-order  by customer  then pay-order
+#     2  pay-order  by customer  then ship-order
+#     3  ship-order  by warehouse
 ```
 
-`fgraph show` of a work item, a Feature or a term takes `--format json` too, and prints
-what its text lists as one JSON document, keys sorted and `null` for nothing, the same
-bytes on two runs; `text` stays the default; another word is refused naming both, exit 2.
-A ref of a knowledge line, as `S-0001#1` (any spelling of its id), takes `--format json` too:
-the keys of a line of `fgraph knowledge --format json` with `superseded_by`, the refs that
-supersede it. `fgraph about REF` without `--through` is not changed and still exits 2.
-Every key is listed in `docs/domain-model.md`, section Show as JSON:
+`fgraph about` of a term of the category workflow lists its activities under `activities (N)`,
+after the day added, each on a line of its own: its place, its name, `by` and who does it, then
+`then` and the activities it leads to that are listed after it, then `back to` and those it leads
+to that are listed before it or itself. An activity belongs to a workflow by part-of: its
+activities are the terms of the category activity that are part of it, so an activity part of two
+workflows is listed in each, and a term part of it that is no activity, a workflow in it included,
+is not listed. Two names are read, as written: their order is that of the declared relation
+`followed-by` between two of them, and who does one is each term it is `done-by`, several in the
+order they were related. A relation of any other name, as `cancels` or `approved-by`, is neither a
+step nor an actor; one of another name meant as either is renamed to be read, as `fgraph amend next
+--name followed-by`, which carries every relation by it.
+
+Each activity comes after every activity that leads to it. Where that leaves a choice, between
+several starts, between two that follow one, or where a loop leaves none whose leaders are all
+listed, the activity whose term was added first goes first, then by name; where a loop leaves none
+free, the next is taken from the activities on a loop that a listed one leads to, else from those
+on a loop. So a workflow whose pay-order leads back to place-order is listed from place-order,
+added first, as `2  pay-order  by customer  then ship-order  back to place-order`, and an activity
+renamed keeps its place, since a rename keeps the time its term was added. Each activity is listed
+once: one followed by itself goes `back to` itself. An activity with no actor reads `by no actor`,
+and one joined to no other by `followed-by` comes last, in the same order; a step to a term of no
+activity of the workflow is left out. A workflow with no activity prints no such line, and a term of
+any other category or none prints as before.
+
+The JSON of `fgraph about` of a workflow holds the key activities, a list in that order of
+`{"name": "place-order", "actors": ["customer"], "then": ["pay-order"], "back_to": []}`, `[]` for
+a workflow with none; a term of no workflow has no such key. The tool about of `fgraph mcp` answers
+that JSON, with no argument of its own.
+
+## Vocabulary and business model
+
+### fgraph terms
+
+A term is a node of the record with no flow, kept by its name:
 
 ```sh
-fgraph show S-0001 --format json
-# {
-#   "about": [
-#   ...
-fgraph show S-0001 --format xml
-# fgraph: error: --format 'xml' is not text or json, the two formats of show
+fgraph add term gate --means "a check every deliverable passes before it lands"
+fgraph terms                # for a record holding gate and one term of the project, lane:
+                            # project (1)
+                            #   lane  one work item in its own worktree
+                            # process (1)
+                            #   gate  a check every deliverable passes before it lands
+fgraph show gate            # the term with its meaning and the day it was added
+fgraph show S-0001#1        # the knowledge line of that ref, whole, with what supersedes it
 ```
 
-Before it commits the work of a Task, an agent asks which files it changed that the brief
-of the started Task does not name: `fgraph brief S-0002 --not-named` prints, in place of
-the brief, each file changed and not committed in the worktree of the work item -- a tracked
-file changed, staged or not, and a new file git does not ignore -- that the title, the
-expected output and the description of its started Task do not name, by the rule `fgraph
-complete` holds the commit of the Task to; nothing when every file is named. The files of
-the record are never listed. `--format json` prints them as a JSON list. Run on main or in
-the worktree it reads the worktree. Its error output says each file changed and not committed in
-the checkout of main, on its line as `checkout of main: <path>`, whether the brief names it or
-not, never a path git ignores nor a file of the record, under `--format json` too (B-0051); an
-empty output still says every file of the worktree is named. It writes nothing. With no Task
-started, between two Tasks
-or once all are completed, it lists instead the files changed on the branch since it left main,
-committed or not, that no Task of the work item names. A work item with no worktree and no
-started Task, and a record outside a git work tree, are refused, exit 2:
+`fgraph terms --format json` prints the same terms as one JSON list ordered by name, each with
+name, means, is_a, part_of and side. is_a and part_of hold the terms it is a kind of and part of,
+[] for none. side is "project" or "process": "process" for the 22 names the process of fgraph
+holds and for a term put there with `fgraph amend TERM --side process`, "project" for every other
+term. A record with no term prints [].
+A term that has a category has one more key, category, "workflow", "activity", "actor" or
+"relation"; a term with none has no such key. A term a declared relation starts from has one more
+key, relations, a list of `{"from": "order", "relation": "paid-by", "to": "customer"}` in the order
+of its file; a term that starts none has no such key, the term it ends on included.
+
+`fgraph terms --format mermaid` draws the same terms as a Mermaid flowchart. For the three terms
+invoice, credit-note (a kind of invoice) and invoice-line (part of invoice) it prints:
+
+```mermaid
+flowchart TD
+  t_credit_note["credit-note"]
+  t_invoice["invoice"]
+  t_invoice_line["invoice-line"]
+  t_credit_note -->|is-a| t_invoice
+  t_invoice_line -->|part-of| t_invoice
+```
+
+Each term is one node, its id the prefix `t_` and its name with each `-` written `_`, its label the
+name in quotes. Each relation is one edge labelled `is-a` or `part-of`. The node lines come by name;
+the edge lines by source, then kind (`is-a` before `part-of`), then target. The names given narrow
+the diagram as they narrow the list, a workflow named alone excepted: it is drawn with its
+activities and each term they are done-by, as `fgraph about` lists them (S-0346), while its text and
+JSON stay narrowed to it. An edge to a term not drawn is left out. A record with no
+term prints `flowchart TD` alone. The output is checked by its lines; no Mermaid renderer is run.
+The node of a term that has a category ends in `:::` and the category, as `t_customer["customer"]:::actor`;
+no style is declared for the class. A declared relation is one edge labelled by its name, as
+`t_order -->|paid-by| t_customer`, after the edges of is-a and part-of, by source, name and target;
+none is drawn to a term not drawn.
+
+A term that has a category prints it in brackets after its meaning, `  customer  the one who buys  (actor)`
+in the text, and a term with none prints as before. `fgraph terms --category actor` lists the terms of
+that category alone, in the same groups, order and formats, beside the names given too, and prints
+`no terms of the category actor in the record` when none has it (`[]` in JSON, `flowchart TD` alone in
+Mermaid), exit 0; a word that is none of `workflow`, `activity`, `actor` and `relation` is refused by
+argparse, exit 2, naming them. `fgraph show` and `fgraph about` of a term print the category on a line
+of its own after the meaning, and the JSON of `fgraph show` and that of `fgraph about` hold the key
+category, each only where the term has one.
+
+`fgraph terms NAME...` lists only the terms named, in the same groups, order and JSON shape as the
+whole list; a name given twice is listed once, and a name that is no term is refused as `fgraph
+show` refuses it, with nothing on stdout.
+
+A term is of the process of fgraph when its name is one of the 22 fgraph holds
+(backlog, blocked, bucket, bug, completed, criterion, delivery, development,
+feature, gate, in-progress, knowledge-line, landing, planned, record, removed,
+spike, story, task, term, upkeep, work-item), of the project otherwise; nothing
+in its file says which.
+
+The diagram of a workflow is `fgraph terms order-to-cash --format mermaid`, the workflow named
+alone, which draws it with its activities and the terms each is done-by, each relation between two
+of them an edge, a step back included:
+
+```mermaid
+flowchart TD
+  t_customer["customer"]:::actor
+  t_order_to_cash["order-to-cash"]:::workflow
+  t_pay_order["pay-order"]:::activity
+  t_place_order["place-order"]:::activity
+  t_ship_order["ship-order"]:::activity
+  t_warehouse["warehouse"]:::actor
+  t_pay_order -->|part-of| t_order_to_cash
+  t_place_order -->|part-of| t_order_to_cash
+  t_ship_order -->|part-of| t_order_to_cash
+  t_pay_order -->|done-by| t_customer
+  t_pay_order -->|followed-by| t_ship_order
+  t_place_order -->|done-by| t_customer
+  t_place_order -->|followed-by| t_pay_order
+  t_ship_order -->|done-by| t_warehouse
+```
+
+Any other term named alone, several names and a name given with `--category` narrow the diagram
+as before; `--category` keeps of a workflow drawn its terms of that category alone.
+
+### fgraph relate
+
+Two terms are related by one of the two kinds fgraph keeps, `is-a` or `part-of`, with `fgraph
+relate`; each side shows the relation:
 
 ```sh
-fgraph brief S-0002 --not-named
-# docs/notes.md
-# (error output) checkout of main: other.txt
+fgraph add term lane --means "one work item in its own worktree"
+fgraph relate gate part-of lane
+fgraph show gate            # gate, with the line: part of  lane
+fgraph show lane            # lane, with the line: parts  gate
 ```
 
-A PreToolUse hook asks before a write whether the brief allows it: `fgraph scope PATH` exits 0
-when the brief of the started Task names the path or git ignores it, 1 with one line on the error
-output when it does not, and 2 on a refusal. The tree of the path decides the work item, wherever
-fgraph runs; under the trunk the checkout is answered by the started Task. It writes nothing.
+`fgraph relate gate is-a check` shows `is a  check` under `gate` and `kinds  gate`
+under `check`. Like `fgraph add term`, it is written on `main` alone.
+
+A relation is taken back with `fgraph relate gate is-a check --remove`: it prints `unrelated gate
+is-a check`, `show` lists it no more and both terms stand. It is refused, exit 2 and nothing
+written, when `gate` holds no such relation (`gate is not is-a check`), and on a `wi/` branch.
+
+A developer declares a relation of their own as a term of the category relation, with its meaning,
+then relates two terms by it with the same command (S-0345):
 
 ```sh
-fgraph scope src/named.py
-# exit 0, nothing said
-fgraph scope other.txt
-# fgraph: other.txt is out of the brief: T-0001 of S-0001 does not name it
-# exit 1
+fgraph add term paid-by --means "the one who pays for it"
+fgraph amend paid-by --category relation
+fgraph relate order paid-by customer      # related order paid-by customer
+fgraph about order                        # order, with the line: relation  order paid-by customer
+fgraph about customer                     # customer, with the same line
+fgraph terms                              # under order:     order paid-by customer
 ```
 
-`fgraph goal F-0001` prints one `/goal` line for a developer to paste into Claude
-Code, naming the work items of the Feature in Backlog in the order they start. It
-reads the record and writes nothing, and fgraph never sets the goal itself. The ids,
-`development.parallel` and the hours come from the record and the option; the rest
-is fixed text. `--hours N` bounds the goal, 8 by default. It is refused, exit 2, for
-a record whose `development.enabled` is off or whose `development.driver` is not
-`agent`, for a Feature with no work item in Backlog, for a Feature whose first work item in
-Backlog has no Task or whose work item in Backlog has no complexity (a Feature needs Tasks on its
-first work item alone, and complexity on every one), refused in the words of the start of the
-Feature (the Task line is `F-0001 cannot start: S-0001 has no Task to start with`), and for hours that are
-not a whole number of 1 or more:
+The relation is kept in the file of `order` alone, under a table `[relations]` as `paid-by =
+["customer"]`; a term with none has no such table, so its file is as it was. The commit of the
+relate is `fgraph: relate order in the record` and that of a `--remove` `fgraph: unrelate order in
+the record`, each changing that one file. `fgraph about` and `fgraph show` of each of the three
+terms, `order`, `customer` and `paid-by`, print it on a line of its own, `relation  order paid-by
+customer`, after the parts and before the day added, those it starts first; their JSON holds the key
+relations, a list of `{"from": "order", "relation": "paid-by", "to": "customer"}`, only where the
+term has one. A relation of a term to itself is printed once. `fgraph terms` prints it under the
+term it starts from, `    order paid-by customer`, its JSON holds the key relations on that term
+alone, and its Mermaid form draws it as `t_order -->|paid-by| t_customer`. `fgraph graph` holds it
+as an edge of the kind `relation` with one more key, `relation`, its name: `{"kind": "relation",
+"from": "order", "to": "customer", "relation": "paid-by"}`, so a relation named as a kind of edge,
+`about` or `under`, is never read as that kind; `--side` keeps it as any edge with one end on the
+side.
 
-```sh
-fgraph goal F-0001 --hours 4
-# /goal Develop F-0001 until fgraph show F-0001 lists S-0001, S-0002 and S-0003 completed, or stop after 4 hours. This session is the coordinator: it hands each whole work item to one subagent, at most 3 at once as development.parallel says. The goal is met as well when this session prints [HALT] <id>: <the decision needed> on a change to a criterion, a Task or the scope of a work item, or a removal, that the developer has not agreed.
-```
+Either term may be of the project or of the process, with a category or none. Unlike is-a and
+part-of, a declared relation may close a cycle and may relate a term to itself, as an activity
+tried again follows itself, and `fgraph about TERM --through` never walks it: the lines about
+`customer` are not reached from `order`. It is taken back with `--remove`, which prints `unrelated
+order paid-by customer`, leaves the file of `order` as it was before the relate and leaves the
+three terms. It is refused, exit 2 and nothing written: `'owns' is no kind of relation: is-a,
+part-of or a term of the category relation, declared with fgraph add term owns --means TEXT, then
+fgraph amend owns --category relation` for a word that is no term; `'paid' is no term of the
+category relation: declare it with fgraph amend paid --category relation` for a term of another
+category or none; `order paid-by customer is held already`; `order is not paid-by customer` for a
+`--remove` of one not held; and on a `wi/` branch, `order is not related here: the branch
+wi/S-0001-the-title writes S-0001 alone`. A rename of any of the three terms carries it; the removal
+of any of them, and `--category` taking the category relation from `paid-by` (none or another
+word), is refused while it stands, naming it: `customer cannot be removed: order paid-by customer
+stands, taken back with fgraph relate order paid-by customer --remove` and `paid-by keeps the
+category relation: order paid-by customer stands, ...`. `is-a` and `part-of` cannot take the
+category relation: `is-a cannot take the category relation: fgraph keeps is-a itself`, and a term
+of the category relation is refused the name `is-a` or `part-of` by `fgraph amend paid-by --name
+is-a` with the same words, whether a relation by it stands or none, nothing written. A file
+edited by hand that relates a term to no term, or by a word that is no term, is refused at every
+read, as `PATH: relation names nobody, which is not in the record`; a loop is read. A record read
+by an fgraph older than this one is refused whole, as `PATH holds no term:
+relations is no key of the file`, once a term of it holds a declared relation: restart each
+`fgraph mcp` and `fgraph watch` of that repository on the new version before the first relation is
+written.
+
+### fgraph graph
 
 `fgraph graph` exports the whole record as one JSON document another tool reads:
 every node with its kind -- feature, criterion, story, upkeep, bug, spike, risk, task, term, line or file --
@@ -4601,6 +4857,244 @@ fgraph graph | jq -r '. as $g | $g.edges[] | select(.kind == "governs") | .to as
 # S-0001
 ```
 
+## In sync with the code
+
+### fgraph shortfall
+
+`fgraph shortfall` lists where the record falls short of its vocabulary, one heading a kind, as
+`item-about-no-term (2)`; the first kind lists the Features, the work items and the Risks about no term, never a
+Task, under their bucket (`backlog`, `in-progress`, `completed`; a removed item is left out), each
+as its id and its title. The second kind, `term-nothing-is-about`, lists each project term that no
+Feature, work item or Risk (a removed one included) and no knowledge line is about, by name, with its
+meaning and no bucket; a term of the process is left out. A kind that found nothing prints its
+heading with the count 0. The third kind, `standing-line-no-file-no-term`, lists each live
+standing line that governs no file and is about no term, whatever the bucket of its item, by its
+ref (`S-0001#2`) and its text, with no bucket (S-0245). The fourth kind,
+`standing-line-path-gone`, lists each live standing line, whatever the bucket of its item, whose governed path is gone, and beside a path git moved, read from the history, prints `moved to` and the new path;
+a path is gone when no file or folder of that name is there, a trailing `/` ignored, from the top of the git work tree of the record; one finding per path, by its ref and the path, with no bucket (S-0246). The fifth kind, `doc-no-standing-line`, lists each doc that no live standing line
+governs, the docs being `README.md` and every `docs/**/*.md`, by its path and its first heading,
+with no bucket (S-0267). The sixth kind, `term-no-module`, lists each project term with no category that no module
+is named after, by name with its meaning and no bucket, and the seventh, `package-no-term`, each
+package named after no term of the project or of the process, by name; the modules are read from the disk under `src/`
+(each folder directly under a folder of `src/` is a package; every file stem and folder name at
+any depth, but those starting with `_` or `.`, is a name), and a term and a name match when they
+are equal after lowercase, a hyphen read as an underscore and one trailing `s` dropped; a record
+with no `src/` lists nothing under the two kinds (S-0271). When no name was read there (no `src/`,
+an empty one, one that is a file, or one holding only names that start with `_` or `.`), the text
+ends with the line `nothing was read under src/: term-no-module and package-no-term list nothing`
+and the exit status is as before (B-0216). A part-of term is not listed under
+`term-no-module` when a module named after one of its part-of ancestors, nearest first to any
+depth, defines a type named after it (S-0304): a type and a term match when they are equal after
+lowercase, `-` and `_` removed and one trailing `s` dropped, so `OrderLine`, `order-line` and
+`order_lines` agree. A folder is read whole, every file below it counting, and a module that is not
+valid Python is skipped; the line of a part still listed is unchanged and does not say where it
+looked. It writes nothing and takes no lock (S-0230, S-0244). `--format json`
+prints the same findings as one JSON document, `{"kinds": [{"kind": "item-about-no-term",
+"found": [{"bucket": ..., "subject": ID, "title": ...}]}, {"kind": "term-nothing-is-about",
+"found": [{"bucket": null, "subject": NAME, "title": MEANING}]}]}`, keys sorted, every kind present
+even with `found` empty, and a key `src_read` that is `false` when no name was read under `src/`,
+`true` else; another format is refused, exit 2, naming the word and the formats `text`
+and `json`.
+
+```sh
+fgraph shortfall            # item-about-no-term (1)
+                            #   backlog (1)
+                            #     S-0003  the title of an item about no term
+                            # term-nothing-is-about (1)
+                            #   widget  a part that holds
+```
+
+`fgraph shortfall --since REF` lists the gaps of the two kinds `term-no-module` and
+`package-no-term` alone that the state now has and REF has not (S-0331), so a team puts it in the
+gate of its repository and a gap already there stops nothing. The two states are read by one rule
+(S-0331#3): every file under `src/` that git does not ignore names its stem and its folders,
+whatever its language, and only a Python file is read for its types. Now is the record as `fgraph
+shortfall` reads it and the files under `src/` git tracks or could add, read from the disk,
+uncommitted work included, in one git command; REF is its files under `src/` and its terms, read
+from git in three git commands however many the files, and nothing is stored. An empty folder or
+one git ignores, as a folder left with a bytecode cache alone, names nothing on either side; a link
+or a submodule is a name alone; a file a sparse checkout leaves off the disk is still a file now.
+So a run on REF with nothing changed finds no new gap. `fgraph shortfall` with no `--since` reads
+every path under `src/` on the disk as before. A gap is new when its subject is listed now and was not at REF: a package added,
+a term added with no module, a term whose module the work removed; a part-of term covered at REF
+by a type in the module of its whole is no gap (S-0304). A REF with no name under `src/` holds
+each of its project terms as a gap already (S-0340): the first package a branch adds names only
+itself, and a term the branch adds with no module is the new gap. The plain `fgraph shortfall`
+still names each such term, as the gap it is until a module is named after it. It prints the two
+kinds as `fgraph shortfall` does, each with its new gaps, or `no new gap since REF` when there is none, and ends
+with exit 1 for a new gap, as `fgraph scope` ends, 0 with none, and 2 for a refusal: a ref git does
+not know is named as one, and a record in no git work tree is refused. A run on REF itself prints
+`no new gap since REF`. `--format json` prints the two kinds, each with `found` empty or not, and
+the same exit status. It writes nothing and takes no lock. The tool shortfall of `fgraph mcp`
+takes no `since`.
+
+```sh
+fgraph shortfall --since main   # package-no-term (1)
+                                #   other
+                                # exit status 1
+```
+
+A new gap is closed by naming it: a term is added on main and taken with `fgraph sync`, or the
+package takes the name of a term. `make check` runs the command last, as the target `gaps`.
+
+## Working with AI agents
+
+### fgraph brief
+
+`fgraph brief` prints the whole brief of a work item, a Risk too (S-0325), in any state, the input a
+coordinator hands an agent: the text of `fgraph show`, then the branch and the
+worktree git holds for it under `Worktree`, its Feature with its knowledge, the
+lines of the record that govern a path one of its Tasks names under `Governed by`,
+and the terms it, its Feature or a line under `Governed by` is about under
+`Terms`. A section with nothing in it is left out. A Task names a path in its
+title, its output or its description by the rule the complete of a Task reads, under fgraph complete.
+Under `Governed by` a line a later line supersedes is left out;
+`fgraph about` of a file lists every one. A line of the Feature or of the work item that a
+later line supersedes is listed, ending with `(superseded by REF)` as `fgraph show` lists it,
+and holds `superseded_by`, a list of refs, in the JSON. A started work item is told under
+`Superseded since its start` each such line superseded since it started, with the refs of both. `--format json` prints the same as one
+JSON document, keys sorted and `null` for nothing, the same bytes on two runs. A
+Feature id, a Task id and an id the record does not hold are refused, exit 2:
+
+```sh
+fgraph brief S-0002
+# S-0002  Hold the landing
+#   ...
+# Worktree
+#   branch       wi/S-0002-hold-the-landing
+#   path         /work/project.worktrees/S-0002-hold-the-landing
+# Feature
+#   F-0001  in-progress  Land work safely
+# Governed by
+#   decision  2026-11-22 UTC  S-0001#1  the gate holds no state
+# Superseded since its start
+#   S-0001#1 superseded by S-0003#1 on 2026-11-23 UTC
+# Terms (1)
+#   gate  a check every deliverable passes before it lands
+fgraph brief S-0002 --format json
+```
+
+Before it commits the work of a Task, an agent asks which files it changed that the brief
+of the started Task does not name: `fgraph brief S-0002 --not-named` prints, in place of
+the brief, each file changed and not committed in the worktree of the work item -- a tracked
+file changed, staged or not, and a new file git does not ignore -- that the title, the
+expected output and the description of its started Task do not name, by the rule `fgraph
+complete` holds the commit of the Task to; nothing when every file is named. The files of
+the record are never listed. `--format json` prints them as a JSON list. Run on main or in
+the worktree it reads the worktree. Its error output says each file changed and not committed in
+the checkout of main, on its line as `checkout of main: <path>`, whether the brief names it or
+not, never a path git ignores nor a file of the record, under `--format json` too (B-0051); an
+empty output still says every file of the worktree is named. It writes nothing. With no Task
+started, between two Tasks
+or once all are completed, it lists instead the files changed on the branch since it left main,
+committed or not, that no Task of the work item names. A work item with no worktree and no
+started Task, and a record outside a git work tree, are refused, exit 2:
+
+```sh
+fgraph brief S-0002 --not-named
+# docs/notes.md
+# (error output) checkout of main: other.txt
+```
+
+### fgraph hand
+
+A started work item is handed to another agent, or to one when it holds none,
+with `fgraph hand ID --agent NAME`, the name required. It says `handed S-0001
+to opus-b2` and commits `fgraph: hand S-0001 to opus-b2 in the record`; the agent
+is replaced and the file keeps no history of the ones before it. With the
+development on it is written where the Tasks of the work item are: in its
+worktree, or from main with `--dir` on the `.fgraph` of that worktree. On main
+without it, the refusal of main names the worktree. It exits 2 and writes
+nothing for a work item in Backlog, completed or removed, for a Task or a
+Feature, for a name that is no agent and with the development off:
+
+```sh
+fgraph hand S-0001 --agent opus-b2    # in the worktree of S-0001
+# handed S-0001 to opus-b2
+fgraph --dir /src/project.worktrees/S-0001-raise-the-stories-fgraph/.fgraph hand S-0001 --agent opus-b2
+# handed S-0001 to opus-b2
+fgraph hand S-0001 --agent opus-b2    # on main
+# fgraph: error: S-0001 is started: its Tasks are written in its worktree, /src/project.worktrees/S-0001-raise-the-stories-fgraph
+```
+
+### fgraph scope
+
+A PreToolUse hook asks before a write whether the brief allows it: `fgraph scope PATH` exits 0
+when the brief of the started Task names the path or git ignores it, 1 with one line on the error
+output when it does not, and 2 on a refusal. The tree of the path decides the work item, wherever
+fgraph runs; under the trunk the checkout is answered by the started Task. It writes nothing.
+
+```sh
+fgraph scope src/named.py
+# exit 0, nothing said
+fgraph scope other.txt
+# fgraph: other.txt is out of the brief: T-0001 of S-0001 does not name it
+# exit 1
+```
+
+### fgraph goal
+
+`fgraph goal F-0001` prints one `/goal` line for a developer to paste into Claude
+Code, naming the work items of the Feature in Backlog in the order they start. It
+reads the record and writes nothing, and fgraph never sets the goal itself. The ids,
+`development.parallel` and the hours come from the record and the option; the rest
+is fixed text. `--hours N` bounds the goal, 8 by default. It is refused, exit 2, for
+a record whose `development.enabled` is off or whose `development.driver` is not
+`agent`, for a Feature with no work item in Backlog, for a Feature whose first work item in
+Backlog has no Task or whose work item in Backlog has no complexity (a Feature needs Tasks on its
+first work item alone, and complexity on every one), refused in the words of the start of the
+Feature (the Task line is `F-0001 cannot start: S-0001 has no Task to start with`), and for hours that are
+not a whole number of 1 or more:
+
+```sh
+fgraph goal F-0001 --hours 4
+# /goal Develop F-0001 until fgraph show F-0001 lists S-0001, S-0002 and S-0003 completed, or stop after 4 hours. This session is the coordinator: it hands each whole work item to one subagent, at most 3 at once as development.parallel says. The goal is met as well when this session prints [HALT] <id>: <the decision needed> on a change to a criterion, a Task or the scope of a work item, or a removal, that the developer has not agreed.
+```
+
+### fgraph context
+
+`fgraph context` is the one command a SessionStart hook runs, and the tool context of fgraph mcp
+gives the same text, taking directory alone, to a session that runs no such hook (S-0239). It prints what `fgraph
+status` prints, the notes of local/inbox above the Backlog among them (S-0204), then the
+term names of the record: `project:` names the terms of the project and `process:` those
+of the process, each name sorted, with no meaning (`fgraph about TERM` reads it). Then the
+live standing lines, newest first, each on its line as its ref, the files it governs or
+`no file`, the terms it is about or `no term`, and the first sentence of its text on
+one line (S-0261): it ends at a full stop followed by whitespace and a capital letter, or
+at the end of the text, and is cut to 200 characters, its three dots included; no
+summary is stored beside a line. At most half of what the budget has left. Then the
+open questions of the record, the live lines marked open, newest first, each on its line
+and cut to 150 characters, as many as fit. The open questions take all that is left. A
+section that leaves lines out ends in its own closing line: `... N more terms: fgraph
+terms` for names, `... N more standing lines: fgraph knowledge --live --mark standing`
+for standing lines, and `... N more: fgraph knowledge --live` for the live lines it did
+not print, the open questions left out and the live lines neither open nor standing. A
+status longer than the budget keeps every bucket header and the item lines that fit, whole and
+in order, and ends in `... N more status lines: fgraph status`. The
+whole is at most `--budget` characters, 10000 where none is given. A budget that is no
+whole number of 1 or more, or under the headers of the status and the closing lines, is
+refused in one line and exits 2. It writes nothing and takes no lock.
+
+```sh
+fgraph context
+# Backlog (1)
+#   S-0001  []  a title
+# In Progress (0)
+# Completed (0)
+# project: agent
+# process: backlog
+# S-0001#1  src/a.py  agent  keep one file per item
+# 2026-11-30 UTC  finding  S-0001#2  is the queue one file too  (open)
+
+fgraph context --budget 0
+# fgraph: error: the budget is '0': give a whole number of 1 or more
+
+fgraph context --budget 10
+# fgraph: error: the budget of 10 characters is under the 198 the status and its closing line take: give --budget 198 or more
+```
+
+### fgraph mcp
+
 An agent session reads the record with no shell through `fgraph mcp`, a stdio
 server of the Model Context Protocol: the session starts it, lists its tools
 and calls them; each call is a run of fgraph in the directory it names,
@@ -4669,6 +5163,8 @@ claude mcp add fgraph -- fgraph mcp
 # a complete whose check fails is given back as a tool error:
 # fgraph: error: T-0002 cannot complete: its check "exit 3" exited with status 3
 ```
+
+## Terms, links, briefs and the tools of an agent
 
 ## Commands
 
@@ -5963,423 +6459,6 @@ unset writes the file whole from its keys, so a comment written in it is not
 kept. A `config.toml` fgraph refuses is refused by `fgraph config` too, as by
 every command, and is mended in the file.
 
-A started work item is handed to another agent, or to one when it holds none,
-with `fgraph hand ID --agent NAME`, the name required. It says `handed S-0001
-to opus-b2` and commits `fgraph: hand S-0001 to opus-b2 in the record`; the agent
-is replaced and the file keeps no history of the ones before it. With the
-development on it is written where the Tasks of the work item are: in its
-worktree, or from main with `--dir` on the `.fgraph` of that worktree. On main
-without it, the refusal of main names the worktree. It exits 2 and writes
-nothing for a work item in Backlog, completed or removed, for a Task or a
-Feature, for a name that is no agent and with the development off:
-
-```sh
-fgraph hand S-0001 --agent opus-b2    # in the worktree of S-0001
-# handed S-0001 to opus-b2
-fgraph --dir /src/project.worktrees/S-0001-raise-the-stories-fgraph/.fgraph hand S-0001 --agent opus-b2
-# handed S-0001 to opus-b2
-fgraph hand S-0001 --agent opus-b2    # on main
-# fgraph: error: S-0001 is started: its Tasks are written in its worktree, /src/project.worktrees/S-0001-raise-the-stories-fgraph
-```
-
-A work item keeps what the work learned as lines of knowledge. `fgraph note`
-appends a finding, a decision or a deviation to a work item in any state, Completed and Removed included,
-as one write and one commit of the record; `fgraph show` lists the lines after
-the Tasks, each with its kind, the date it was noted and its text, and no
-heading when there is none. A note takes `--mark standing` or `--mark open`, the
-mark of the line, listed after its text; another word is refused. A note takes
-exactly one of `--finding`, `--decision`, `--deviation` and `--progress`, with
-its text:
-
-```sh
-fgraph note S-0001 --finding "the file holds the lines in the order noted"
-# noted S-0001
-
-fgraph note S-0001 --decision "keep one store"
-# noted S-0001
-
-fgraph note S-0001 --deviation "the second Task was dropped"
-# noted S-0001
-
-fgraph show S-0001
-# ...
-# Tasks (1)
-#   T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
-#     expected output  changed: src/flowgraph/cli.py gains the show command
-# Knowledge (3)
-#   finding  2026-11-22 UTC  the file holds the lines in the order noted
-#   decision  2026-11-22 UTC  keep one store
-#   deviation  2026-11-22 UTC  the second Task was dropped
-```
-
-A Feature keeps knowledge lines as a work item does, in any state, and
-`fgraph show` lists them after its work items:
-
-```sh
-fgraph note F-0001 --decision "the budget is agreed"
-# noted F-0001
-
-fgraph show F-0001
-# ...
-# Work items (2)
-#   S-0001  Add the show command to src/flowgraph/cli.py  completed
-#   S-0002  Add the note command to src/flowgraph/cli.py  backlog
-# Knowledge (1)
-#   decision  2026-11-22 UTC  the budget is agreed
-```
-
-A work item also keeps progress lines, where the work stands: a hand-off, a
-structure note, the red line of a Task. `fgraph note ID --progress TEXT` keeps
-one on a work item in any state, or on a Task of it, kept on its work item and
-naming the Task, as one write and one commit. A progress line is no knowledge:
-`fgraph knowledge` never lists it, and it takes no `--about`, no `--governs`,
-no `--mark`, no `--side` and no `--supersedes`, each refused naming the option, as
-`a progress line takes no --mark: it is no knowledge line`,
-`a progress line takes no --side: it is no knowledge line` and
-`a progress line takes no --supersedes: it is no knowledge line`; a Feature takes
-none. `fgraph show` lists the lines of a Task under it, and
-those of the work item under `Progress (n)` after the knowledge lines:
-
-```sh
-fgraph note S-0001 --progress "the parser is read; next the show"
-# noted S-0001
-
-fgraph note T-0001 --progress "red: 1 failed"
-# noted T-0001 of S-0001
-
-fgraph show S-0001
-# ...
-# Tasks (1)
-#   T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
-#     bucket           in-progress
-#     expected output  changed: src/flowgraph/cli.py gains the show command
-#     progress         2026-11-22 UTC  red: 1 failed
-# Progress (1)
-#   2026-11-22 UTC  the parser is read; next the show
-```
-
-A line of knowledge may be marked when it is noted: `--mark open` for a line not
-settled yet, `--mark standing` for one that holds until a later line
-supersedes it.
-`fgraph show` and `fgraph knowledge` list the mark right after the text:
-
-```sh
-fgraph note S-0001 --finding "is the queue one file too" --mark open
-# noted S-0001
-
-fgraph note S-0001 --decision "keep one file per item" --mark standing
-# noted S-0001
-
-fgraph show S-0001
-# ...
-# Knowledge (2)
-#   finding  2026-11-22 UTC  is the queue one file too  (open)
-#   decision  2026-11-22 UTC  keep one file per item  (standing)
-```
-
-A line of knowledge may also be placed on a side when it is noted, `--side
-project` for the domain of what the repository builds and `--side process` for
-the way it is built. `fgraph show`, `fgraph about`, `fgraph brief` and
-`fgraph knowledge` end the line with `(side project)` or `(side process)` right
-after its mark, and with nothing for a line noted with no side, which stays
-unplaced and is never guessed. The JSON of each holds the key `side`, the word
-or null. Another word exits 2 naming `project` and `process`, and a progress
-line takes no `--side`:
-
-```sh
-fgraph note S-0001 --finding TEXT --side project
-# noted S-0001
-
-fgraph knowledge
-# 2026-11-22 UTC  finding  S-0001#3  TEXT  (side project)
-
-fgraph note S-0001 --finding TEXT --side nothing
-# fgraph note: error: argument --side: invalid choice: 'nothing' (choose from 'project', 'process')
-
-fgraph note S-0001 --progress TEXT --side project
-# fgraph: error: a progress line takes no --side: it is no knowledge line
-```
-
-`fgraph knowledge` lists the lines of every work item and every Feature of the
-record, the last noted first, each with its date, its kind, the ref of the line
-and its text: the id of its item, `#` and its place among the lines of that
-item, counted from 1 in the order noted, as `S-0001#2`. `--kind` narrows the list to `finding`, `decision` or `deviation`;
-another word exits 2 naming the three. `fgraph knowledge --live` lists the live
-lines alone, those no later line supersedes, a line with no mark among them; it is
-the list to read at the start of a session, and `fgraph context` is the command a
-hook runs. `fgraph knowledge --search TEXT` narrows
-the list to the lines whose text holds the text, whatever the case of either,
-as a part of a word too. `--kind`, `--about` and `--search` narrow the same
-list, a line being listed when it meets each one given. Only the text of the
-line is searched, as it is listed (the decision of a Spike with its answer),
-not the title or the id of its item, its kind or the terms it is about. With
-no such line it prints one line and exits 0; a blank text exits 2. The decision
-of a completed Spike is kept as a standing knowledge line of its own, with a ref
-`Q-0001#N`, noted at the time the Spike was completed, and is listed under it. A Spike
-completed before this keeps no ref: its decision is listed among the decisions at that time,
-under the id of the Spike, and stays kept on the Spike.
-A record with no line prints one line saying so.
-
-`fgraph knowledge --mark standing` and `--mark open` list the lines of that mark alone, in
-text or JSON, the one option as `fgraph note --mark`; another word exits 2 naming the two
-marks. It narrows with `--kind`, `--about`, `--search`, `--live` and `--unreached`, a line
-being listed when it meets each one given, and the supersede is read over every line before
-it narrows: `--live --mark standing` lists the live standing lines. With no such line it
-prints one line naming the mark and exits 0, as `no live standing knowledge lines in the
-record`; `--unreached --mark open` lists none, its lines being standing.
-
-```sh
-fgraph knowledge --live --mark standing
-# 2026-11-24 UTC  decision  S-0001#2  keep one file per item  (standing)
-```
-
-`fgraph knowledge --side project` lists the lines noted on the side of the project alone and
-`--side process` those of the other side, in text or JSON, the one option as `fgraph note --side`;
-a line placed on no side is in neither list, never guessed, and another word exits 2 naming
-`project` and `process`. It narrows with `--kind`, `--about`, `--search`, `--live` and `--mark`,
-the supersede being read over every line before it narrows. With no such line it prints one
-line naming the side and exits 0, as `no project knowledge lines in the record`; `--unreached`
-ignores it.
-
-```sh
-fgraph knowledge --side project
-# 2026-11-22 UTC  finding  S-0001#3  TEXT  (side project)
-
-fgraph knowledge --side process
-# no process knowledge lines in the record
-```
-
-`fgraph knowledge --unplaced` lists the lines placed on no side alone, in text or JSON, with
-`"side": null` in each JSON line, the lines `fgraph place` has yet to place; it narrows as
-`--side` does, and with `--side` beside it the command exits 2 with the line `--unplaced is
-listed alone: not with --side, which lists one side`, listing nothing. With no such line it
-prints `no unplaced knowledge lines in the record` and exits 0; `--unreached` ignores it.
-
-```sh
-fgraph knowledge --unplaced
-# 2026-11-24 UTC  finding  S-0001#3  the line has no side
-```
-
-`fgraph knowledge --unreached` lists the live standing lines of completed or removed work
-items and Features that govern no file and are about no term, the lines no query of
-`fgraph about` reaches, in the format of `--live`. A decision about a pending item is
-reached through its item (`fgraph show`, `fgraph brief`) and ends when the item lands,
-so a line whose item is still in Backlog or in progress is left out; a Feature is pending
-by its own bucket. `fgraph shortfall` lists the same kind of line for every bucket, as
-`standing-line-no-file-no-term` (S-0245). `--kind` and `--search` narrow it. With no such line it prints one line
-and exits 0. To hold the list at zero, note a line again whole, with `--governs` or
-`--about` and `--supersedes REF`, since a line is never amended, but for its side, set once
-by fgraph place. `fgraph context` lists
-them among its standing lines, as any live standing line:
-
-```sh
-fgraph knowledge --unreached
-# 2026-11-24 UTC  decision  U-0035#3  the review found no rule  (standing)
-
-fgraph knowledge --unreached
-# no unreached live standing lines in the record
-```
-
-The other examples of the list:
-
-```sh
-fgraph knowledge
-# 2026-11-24 UTC  deviation  S-0001#3  the second Task was dropped
-# 2026-11-23 UTC  decision  Q-0001  one file per work item (answer yes)
-# 2026-11-22 UTC  decision  F-0001#1  the budget is agreed
-# 2026-11-22 UTC  decision  S-0001#2  keep one store
-# 2026-11-22 UTC  finding  S-0001#1  the file holds the lines in the order noted
-
-fgraph knowledge --kind decision
-# 2026-11-23 UTC  decision  Q-0001  one file per work item (answer yes)
-# 2026-11-22 UTC  decision  F-0001#1  the budget is agreed
-# 2026-11-22 UTC  decision  S-0001#2  keep one store
-
-fgraph knowledge --kind finding
-# 2026-11-22 UTC  finding  S-0001#1  the file holds the lines in the order noted
-
-fgraph knowledge --live
-# after: fgraph note S-0001 --decision "keep one file per item" --supersedes S-0001#2
-# 2026-11-24 UTC  decision  S-0001#4  keep one file per item
-# 2026-11-24 UTC  deviation  S-0001#3  the second Task was dropped
-# 2026-11-23 UTC  decision  Q-0001  one file per work item (answer yes)
-# 2026-11-22 UTC  decision  F-0001#1  the budget is agreed
-# 2026-11-22 UTC  finding  S-0001#1  the file holds the lines in the order noted
-
-fgraph knowledge --search STORE
-# 2026-11-22 UTC  decision  S-0001#2  keep one store
-
-fgraph knowledge --search budget --kind finding
-# no finding lines holding 'budget' in the record
-```
-
-`fgraph context` is the one command a SessionStart hook runs, and the tool context of fgraph mcp
-gives the same text, taking directory alone, to a session that runs no such hook (S-0239). It prints what `fgraph
-status` prints, the notes of local/inbox above the Backlog among them (S-0204), then the
-term names of the record: `project:` names the terms of the project and `process:` those
-of the process, each name sorted, with no meaning (`fgraph about TERM` reads it). Then the
-live standing lines, newest first, each on its line as its ref, the files it governs or
-`no file`, the terms it is about or `no term`, and the first sentence of its text on
-one line (S-0261): it ends at a full stop followed by whitespace and a capital letter, or
-at the end of the text, and is cut to 200 characters, its three dots included; no
-summary is stored beside a line. At most half of what the budget has left. Then the
-open questions of the record, the live lines marked open, newest first, each on its line
-and cut to 150 characters, as many as fit. The open questions take all that is left. A
-section that leaves lines out ends in its own closing line: `... N more terms: fgraph
-terms` for names, `... N more standing lines: fgraph knowledge --live --mark standing`
-for standing lines, and `... N more: fgraph knowledge --live` for the live lines it did
-not print, the open questions left out and the live lines neither open nor standing. A
-status longer than the budget keeps every bucket header and the item lines that fit, whole and
-in order, and ends in `... N more status lines: fgraph status`. The
-whole is at most `--budget` characters, 10000 where none is given. A budget that is no
-whole number of 1 or more, or under the headers of the status and the closing lines, is
-refused in one line and exits 2. It writes nothing and takes no lock.
-
-```sh
-fgraph context
-# Backlog (1)
-#   S-0001  []  a title
-# In Progress (0)
-# Completed (0)
-# project: agent
-# process: backlog
-# S-0001#1  src/a.py  agent  keep one file per item
-# 2026-11-30 UTC  finding  S-0001#2  is the queue one file too  (open)
-
-fgraph context --budget 0
-# fgraph: error: the budget is '0': give a whole number of 1 or more
-
-fgraph context --budget 10
-# fgraph: error: the budget of 10 characters is under the 198 the status and its closing line take: give --budget 198 or more
-```
-
-`fgraph knowledge --format json` prints the same lines as one JSON document another tool reads, each with its ref, its kind, its time, its item, its text, its mark, its terms, the files it governs and the refs it supersedes, keys sorted and null for nothing, the same bytes on two runs; the filters narrow it as they narrow the text; text stays the default; another word is refused naming both, exit 2:
-
-```sh
-fgraph knowledge --kind decision --format json
-# {
-#   "lines": [
-#     {
-#       "about": [], ...
-fgraph knowledge --format xml
-# fgraph: error: --format 'xml' is not text or json, the two formats of knowledge
-```
-
-A line is never amended or removed, but for its side, set once by fgraph place. The id of a Task with a kind of knowledge,
-an id the record does not hold, a blank text and a note with none or more than one of the four exit 2 and write nothing. With the development on, a
-started work item is noted in its worktree, as its Tasks are written, and every
-other one, a Feature too, on `main`; the branch of a work item writes that work
-item alone, so a Feature is not noted there.
-A later line supersedes an earlier one with `--supersedes REF`, once per line
-it supersedes, by the ref `fgraph knowledge` lists, of the same item or of any
-other. The later line keeps the refs and the earlier one is left as written;
-`fgraph show` ends the superseded line with the refs of the lines that
-supersede it, as `(superseded by S-0001#2)`. A ref that names no line exits 2 and writes nothing, with
-`--supersedes names S-0001#9, which is no knowledge line of the record: fgraph
-knowledge lists each line with its ref`:
-
-```sh
-fgraph note S-0001 --decision "keep one file per item" --supersedes S-0001#2
-# noted S-0001
-
-fgraph show S-0001
-# ...
-#   decision  2026-11-22 UTC  keep one store  (superseded by S-0001#4)
-```
-
-A line noted with no side is placed later with `fgraph place REF --side project` or
-`fgraph place REF --side process`, REF a ref `fgraph knowledge` lists, in any spelling
-of its id. The key `side` is written once into the table of that line, and its text, its
-ref, its kind, its mark and every other line stay as noted: the one exception to a line
-never being amended. It places a line of a Feature, of a work item in any state and one
-a later line supersedes, and prints `placed S-0001#2 on process`; its commit reads
-`fgraph: place S-0001#2 in the record`. Three refusals exit 2 and write nothing: a line
-that holds a side, `S-0001#2 holds the side process already: a side is set once`; a ref
-the record lacks, `S-0001#9 is no knowledge line of the record: fgraph knowledge lists
-each line with its ref`; and another word than project or process, by the choices of the
-option. fgraph mcp has no tool for it:
-
-```sh
-fgraph place S-0001#2 --side process
-# placed S-0001#2 on process
-
-fgraph knowledge --side process
-# 2026-11-22 UTC  finding  S-0001#2  keep one store  (side process)
-```
-
-A completed Story, Bug or Upkeep is closed on a question: does its criterion
-hold on `main`? The run of the criterion is the agent's; `fgraph verify` keeps
-the answer yes with what the run printed and the day, as one write and one
-commit of the record, `fgraph: verify S-0001 in the record`. It is a fact of the
-work item, not a knowledge line, and `fgraph show` lists it after the commit.
-It takes a work item that is completed and holds no answer yet: one that is
-not completed, a Spike, a Feature, a Task, a blank text, a second answer (a no
-after a yes too) and a call with neither or both of `--yes` and `--no` exit 2
-and write nothing.
-
-```sh
-fgraph verify S-0001 --yes "make check: all checks passed"
-# verified S-0001
-
-fgraph show S-0001
-# S-0001  Add the show command to src/flowgraph/cli.py
-#   bucket       completed
-#   commit       def5678
-#   verified     yes  2026-11-22 UTC  make check: all checks passed
-# ...
-```
-
-A no moves nothing backwards: the work item stays Completed, keeps the answer
-no, and the same write adds a Bug in Backlog that amends it, under the next Bug
-id. The Bug observes what the run printed and expects the Then of a Story or an
-Upkeep, or the expected of a Bug; its title is built from that of the work
-item. Under a Feature that is not completed the Bug joins it, else it stands
-alone. Both files are one commit, `fgraph: verify S-0001 no and add B-0001 in
-the record`, and a failure in between writes neither.
-
-```sh
-fgraph verify S-0001 --no "status listed no reason"
-# verified S-0001 no
-# added B-0001 amending S-0001
-
-fgraph show B-0001
-# B-0001  No at the verify of S-0001: Add the show command to src/flowgraph/cli.py
-#   bucket       backlog
-#   amends       S-0001
-#   observed     status listed no reason
-#   expected     the item is shown
-# Tasks (0)
-
-fgraph show S-0001
-# S-0001  Add the show command to src/flowgraph/cli.py
-#   bucket       completed
-#   amended by   B-0001
-#   commit       def5678
-#   verified     no  2026-11-22 UTC  status listed no reason
-# ...
-```
-
-A no on a Story stated in invariants (`--invariant`) keeps the answer no and
-files a Bug that amends the Story: its observed is the text, its expected the
-invariants one per line in their order, its steps the When, seen on the commit the Story landed at.
-It prints the Bug after the answer and exits 0:
-
-```sh
-fgraph verify S-0002 --no "status listed no reason"
-# verified S-0002 no
-# added B-0002 amending S-0002
-```
-
-A no on a Story stated in cases (`--case`) files a Bug that amends the Story the
-same way: its expected is each case as `input => output`, one a line, and the
-verify exits 0.
-
-`fgraph note` keeps a finding, a decision or a deviation on a Risk as on a Story, and `fgraph
-show` prints the line under Knowledge (S-0326). A progress line, `fgraph note R-0001 --progress TEXT`,
-is kept on a Risk as on a Story (S-0320). `fgraph knowledge` lists the lines of every Risk, open, completed or removed, as it lists those of a
-work item, its decision among them (S-0319, S-0325), with each filter of the command; `fgraph show
-R-0001#1` prints a line of a Risk, and `fgraph place R-0001#1 --side project` sets its side.
-
 A Risk has a counterpart in the tracker as a Story has (S-0324): `fgraph tracker plan` and `fgraph
 tracker push` take it with the type `tracker.type-risk` names and the tag `tracker.tag-risk`
 names, both none until set, so a record with a tracker and a Risk sets the type before the plan
@@ -6396,25 +6475,6 @@ blocked tag as those of a work item; a new counterpart of the type of the Risk i
 `fgraph add` line, since `fgraph add risk` takes no external name. A Risk with a counterpart
 lands through a pull request as a Story does, and one with none is refused, `R-0001 cannot land
 through a pull request: it has no counterpart in the tracker -- run fgraph tracker push first`.
-
-Once a work item under a Feature names a criterion of it, `fgraph show` of the
-Feature numbers its criteria and lists them as met k of n, each with the work
-items that realize it. A criterion is met when one of them is completed; a
-removed one is not listed. A Feature none of whose work items names a criterion
-is listed as before, `Criteria (2)` and its criteria alone, since the link is
-optional. With S-0001, completed, realizing the first criterion:
-
-```sh
-fgraph show F-0001
-# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#   bucket       in-progress
-# Criteria (2), met 1 of 2
-#   1  met      a developer sees every work item of the project by bucket  S-0001
-#   2  not met  a developer adds every kind of work  S-0002
-# Work items (2)
-#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  completed
-#   S-0002  Raise the kinds of work item fgraph adds from 1 to 2  backlog
-```
 
 When the record is inside a git work tree, `fgraph` commits every write of
 it, unless `[git] commit = false` of its `config.toml` turns the commits off:

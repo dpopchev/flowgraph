@@ -2406,8 +2406,8 @@ record` and `N commits of the record wait` count the commits that change a file.
 
 Once completed, the pull request is read again every 10 s, for at most 30 reads
 and no longer than 300 s, a completion a policy refused asked again before each
-read: a build the policy requires may take that long, and a landing waits 10 s
-alone. Past that bound it prints `the record-pull-request URL is open: N commits
+read: a build the policy requires may take that long, which a landing under a
+required build waits for the same way (`fgraph land`, below). Past that bound it prints `the record-pull-request URL is open: N commits
 of the record wait for its merge -- run fgraph record push again once it is
 merged` and exits 0. The next run takes up that same pull request, opens no second
 one, pushes the later commits of the record to `fgraph/record` and carries all. An
@@ -4374,8 +4374,20 @@ fgraph land S-0001
 ```
 
 Where a policy of the repository refuses the vote or the completion (a status
-400, 403 or 409), the landing says which, leaves the pull request open and
-waits for the merge as above, exit 0 with the work item in progress. A
+400, 403 or 409), the landing says which, leaves the pull request open, exit 0
+with the work item in progress, and says what it waits for. A required build
+that is queued or running, or not listed yet, is waited for as `fgraph record
+push` waits: the completion is asked again and the pull request read every 10 s
+for at most 30 reads and 300 s, and the landing completes the pull request and
+lands in the same run, printing `completed its pull request` once its own ask
+took the completion; past the bound it prints `ID is not completed: the build
+the repository requires of its pull request has not succeeded yet -- run
+fgraph land ID again once it has succeeded`. A build that failed, a review the
+repository requires and any other policy are said at once, with no wait, each
+ending on the condition after which `fgraph land ID` completes the pull request;
+a build that fails during the wait ends it at once. A run cut short in the wait
+is taken up by the next one, which opens no second pull request. Under approver
+developer nothing changes. A
 completion the tracker queues merges a few seconds later, so after a completion
 the landing re-reads the pull request each second until it is merged, for at
 most 10 s and 10 reads, and lands at the merge commit; a completion not yet

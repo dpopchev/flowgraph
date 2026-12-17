@@ -5,7 +5,7 @@ Data and aliases alone, imported back by flowgraph.tracker.port, which keeps the
 """
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 
 from flowgraph.work_item.external_name import ExternalName
@@ -43,14 +43,27 @@ class MergeKind(Enum):
     MERGE_COMMIT = "merge-commit"
 
 
+class Policy(Enum):
+    """What a policy of the repository waits for when it refuses a completion: a required build
+    queued or running (BUILD_PENDING, which comes true by itself), a required build failed, a
+    review a person gives, or a policy the tracker did not tell apart (OTHER)."""
+
+    BUILD_PENDING = "build-pending"
+    BUILD_FAILED = "build-failed"
+    REVIEW = "review"
+    OTHER = "other"
+
+
 @dataclass(frozen=True)
 class Active:
-    """A pull request open in the tracker, waiting for its merge: its url, its number there and
-    the full sha of the last commit of its source branch the tracker holds."""
+    """A pull request open in the tracker, waiting for its merge: its url, its number there, the
+    full sha of the last commit of its source branch the tracker holds, and the id of its project
+    as the tracker keeps it, empty when the answer gave none (not compared)."""
 
     url: str
     number: int
     source_commit: str
+    project_id: str = field(default="", compare=False)
 
 
 # Open the pull request asked, never set to complete itself nor to move the counterpart at its

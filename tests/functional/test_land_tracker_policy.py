@@ -19,6 +19,10 @@ from tests.tracker.pushed import FakeTracker
 pytestmark = pytest.mark.functional
 
 WAIT = OPENED.splitlines(keepends=True)[-1]
+HELD = (
+    "S-0001 is not completed: a policy of the repository holds its pull request"
+    " -- run fgraph land S-0001 again once the policy is met\n"
+)
 HEAD = f"pushed {BRANCH} to origin\nopened its pull request: {URL}\n"
 
 
@@ -39,7 +43,7 @@ def test_a_refused_vote_is_said_and_no_completion_is_tried(tmp_path: Path, repo:
     tracker = FakeTracker(refuses={"approve": PolicyRefusedError("author may not vote")})
     outcome, _ = land(tmp_path, repo, tracker)
     said = f"{HEAD}its approval was refused by a policy of the repository: author may not vote\n"
-    assert (outcome, tracker.calls) == (Outcome(0, said + WAIT, ""), [])
+    assert (outcome, tracker.calls) == (Outcome(0, said + HELD, ""), [])
 
 
 def test_a_refused_completion_is_said_after_the_approval(tmp_path: Path, repo: FakeGit) -> None:
@@ -49,7 +53,7 @@ def test_a_refused_completion_is_said_after_the_approval(tmp_path: Path, repo: F
         f"{HEAD}approved its pull request\n"
         "its completion was refused by a policy of the repository: needs a build\n"
     )
-    assert outcome == Outcome(0, said + WAIT, "")
+    assert outcome == Outcome(0, said + HELD, "")
 
 
 def test_a_completion_not_yet_merged_is_said_and_waited_on(tmp_path: Path, repo: FakeGit) -> None:

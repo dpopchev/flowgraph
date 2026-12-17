@@ -11,7 +11,14 @@ from functools import partial
 from pathlib import Path
 from typing import assert_never
 
-from flowgraph.command.land_pull import approved, found, settled
+from flowgraph.command.land_settle import (
+    WAIT_BOUND,
+    WAIT_INTERVAL,
+    WAIT_READS,
+    approved,
+    found,
+    settled,
+)
 from flowgraph.command.land_tracked import Tracked, called
 from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import WorkTree
@@ -41,12 +48,6 @@ RECORD_BRANCH = "fgraph/record"
 
 # The title of a record-pull-request.
 TITLE = "fgraph: the commits of the record"
-
-# The wait for its merge: a read every WAIT_INTERVAL seconds, at most WAIT_READS reads, for no
-# longer than WAIT_BOUND seconds; about 5 minutes (F-0057#2), apart from the 10 s of a landing.
-WAIT_BOUND = 300
-WAIT_INTERVAL = 10
-WAIT_READS = 30
 
 # What a carry says of the record-pull-request left to the developer, who approves landings.
 FOR_THE_DEVELOPER = (
@@ -192,8 +193,12 @@ def carry(
     active = held if isinstance(held, Active) else _opened(tracked)
     if not tracked.approves:  # the merge of the developer is the approval: nothing is waited for
         return LeftOpen(written(commits), active.url, FOR_THE_DEVELOPER.format(url=active.url))
-    said, done = approved(active, tracked, MergeKind.MERGE_COMMIT)
-    again = partial(approved, active, tracked, MergeKind.MERGE_COMMIT)
+    said, done, _ = approved(active, tracked, MergeKind.MERGE_COMMIT)
+
+    def again() -> bool:
+        approved(active, tracked, MergeKind.MERGE_COMMIT)
+        return True
+
     asked = (RECORD_BRANCH, tracked, now, wait, WAIT_BOUND, WAIT_INTERVAL, WAIT_READS)
     pull = settled(*asked) if done else settled(*asked, again)
     if isinstance(pull, Completed):

@@ -5096,10 +5096,16 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   top, raising `OutsideRecordError` (exit 2) with one line per commit; it takes an
   allowance of shas that pass whatever they change, empty here, for the bump commit
   of a release (S-0336). The wait for the merge is `settled` of
-  `src/flowgraph/command/land_pull.py`, which takes the bound, the interval and the
+  `src/flowgraph/command/land_settle.py`, which takes the bound, the interval and the
   reads: a landing passes 10, 1 and 10 (B-0172), a record-pull-request 300, 10 and
-  30 (`WAIT_BOUND`, `WAIT_INTERVAL`, `WAIT_READS`), with an ask run before each read
-  again that asks a completion a policy refused once more. Past the bound `carry`
+  30 (`WAIT_BOUND`, `WAIT_INTERVAL`, `WAIT_READS`), with an ask, answering whether to
+  go on, run before each read again that asks a completion a policy refused once more.
+  A landing under approver agent whose completion a policy refuses reads what the
+  policy waits for (`Policy`, from `src/flowgraph/tracker/azure_policy.py`): a
+  required build queued, running or not listed yet is waited for with the same 300,
+  10 and 30 (`held_build`) and the landing completes in the same run (B-0227#1); a
+  build failed, a review and any other policy are said at once with no wait. Past
+  the bound `carry`
   answers `LeftOpen`; the next run finds that pull request active, reads it again
   after the push for its new last source commit, and opens no second one. Under
   `development.approver = developer` (`Tracked.approves` false) `carry` approves,

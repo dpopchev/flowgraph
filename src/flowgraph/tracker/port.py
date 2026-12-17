@@ -18,6 +18,7 @@ from flowgraph.tracker.port_pull import (
     FindPullRequest,
     MergeKind,
     OpenPullRequest,
+    Policy,
     PullRequest,
     PullRequestAsked,
     Repository,
@@ -39,6 +40,7 @@ __all__ = [
     "MergeKind",
     "OpenPullRequest",
     "OpenTracker",
+    "Policy",
     "PolicyRefusedError",
     "Port",
     "PullRequest",
@@ -98,7 +100,11 @@ class TokenRefusedError(TrackerError):
 
 class PolicyRefusedError(TrackerError):
     """An approval or a completion a policy of the repository refuses; its message is the one
-    the tracker gave, never the token."""
+    the tracker gave, never the token, and its policy what it waits for (OTHER when not told)."""
+
+    def __init__(self, message: str, policy: Policy = Policy.OTHER) -> None:
+        super().__init__(message)
+        self.policy = policy
 
 
 # Create the counterpart in its state, under its parent when it names one, and return the

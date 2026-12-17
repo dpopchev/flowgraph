@@ -1,0 +1,19 @@
+id = "S-0349"
+state = "backlog"
+title = "A reader finds each command under a heading of its own in the reference"
+parent = "F-0059"
+realizes = 2
+about = [
+    "record",
+]
+complexity = "medium"
+created = 2026-12-17 14:33:35+00:00
+
+[criterion]
+given = "docs/reference.md with its passages on the commands under two headings"
+when = "a reader looks for a command in docs/reference.md"
+invariants = [
+    "each command fgraph --help lists has one heading with its name, and a list at the top links to each",
+    "a test refuses a command with no heading, and a link of README.md, docs/reference.md or a guide that leads to no file or no heading",
+    "each example and each rule the reference held before is in it still, moved and not rewritten",
+]

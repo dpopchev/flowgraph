@@ -69,6 +69,8 @@ class _DeliveryTable(_Table):
     install_at: InstallAt = Field(default=InstallAt.LANDING_AND_RELEASE, strict=False)
     # Not strict, so that the word of the file is read as the way the remote main takes it.
     main: MainTakes = Field(default=MainTakes.PUSH, strict=False)
+    # Not strict, so that the word of the file is read as the approver it names.
+    approver: Approver = Field(default=Approver.AGENT, strict=False)
 
 
 class TrackerName(StrEnum):

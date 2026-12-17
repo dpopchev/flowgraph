@@ -66,6 +66,7 @@ from flowgraph.record.time_zone import TimeZone, make_time_zone
 from flowgraph.record.tracker import Tracker, make_tracker
 
 # The dotted names of the keys, offered here as the importers name them; defined in config_key.
+DELIVERY_APPROVER = config_key.DELIVERY_APPROVER
 DELIVERY_BUMP = config_key.DELIVERY_BUMP
 DELIVERY_INSTALL = config_key.DELIVERY_INSTALL
 DELIVERY_INSTALL_AT = config_key.DELIVERY_INSTALL_AT
@@ -175,6 +176,7 @@ def make_config(text: str) -> Config:
         install=NOT_INSTALLED if install is None else InstalledBy(install),
         install_at=held.delivery.install_at,
         main=held.delivery.main,
+        approver=held.delivery.approver,
     )
     git = Git(commit=held.git.commit)
     return Config(

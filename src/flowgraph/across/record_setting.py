@@ -20,6 +20,7 @@ from flowgraph.item.commands import Written
 from flowgraph.record.archive import ARCHIVE_BOARD
 from flowgraph.record.config import (
     CONFIG,
+    DELIVERY_APPROVER,
     DELIVERY_BUMP,
     DELIVERY_INSTALL,
     DELIVERY_INSTALL_AT,
@@ -120,6 +121,7 @@ KEYS = (
     Key(DELIVERY_INSTALL, Takes.TEXT, lambda config: install(config.delivery.install)),
     Key(DELIVERY_INSTALL_AT, Takes.TEXT, lambda config: config.delivery.install_at.value),
     Key(DELIVERY_MAIN, Takes.TEXT, lambda config: config.delivery.main.value),
+    Key(DELIVERY_APPROVER, Takes.TEXT, lambda config: config.delivery.approver.value),
     Key(LIMITS_STARTED, Takes.COUNT, lambda config: most(config.limits.started)),
     Key(LIMITS_AGENT, Takes.COUNT, lambda config: most(config.limits.agent)),
     Key(ARCHIVE_BOARD, Takes.TEXT, lambda config: board(config.archive)),

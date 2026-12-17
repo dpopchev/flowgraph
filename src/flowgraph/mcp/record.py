@@ -14,6 +14,7 @@ from pydantic import Field
 
 from flowgraph.mcp.tools import Tool, ToolArguments, ToolArgumentsError
 from flowgraph.record.config import (
+    DELIVERY_APPROVER,
     DELIVERY_BUMP,
     DELIVERY_INSTALL,
     DELIVERY_MAIN,
@@ -33,8 +34,9 @@ class HeldKey(StrEnum):
     seventh the file the token of the tracker is read from, so no session points the push at a
     file of its choosing, the eighth how a pull resolves an edited text, since under record fgraph
     overwrites a text other people wrote in the team's tracker, the ninth how the commits of main
-    reach the remote main, since the developer knows whether its host takes a push of main; a
-    tenth key is one more member.
+    reach the remote main, since the developer knows whether its host takes a push of main, the
+    tenth who approves a release, which an agent that set it to agent would undo; an eleventh key is
+    one more member.
     """
 
     APPROVER = DEVELOPMENT_APPROVER
@@ -46,6 +48,7 @@ class HeldKey(StrEnum):
     TOKEN_FILE = TRACKER_TOKEN_FILE
     RESOLUTION_TEXT = TRACKER_RESOLUTION_TEXT
     MAIN = DELIVERY_MAIN
+    RELEASE_APPROVER = DELIVERY_APPROVER
 
 
 HELD = "refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself"

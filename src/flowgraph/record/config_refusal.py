@@ -46,6 +46,7 @@ _WORDS = {
     "delivery.tag": _one_of(TagAt),
     "delivery.install_at": _one_of(InstallAt),
     "development.approver": _one_of(Approver),
+    "delivery.approver": _one_of(Approver),
     "tracker.name": _one_of(TrackerName),
     "tracker.resolution-text": _one_of(Resolution),
 }

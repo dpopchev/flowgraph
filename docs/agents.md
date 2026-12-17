@@ -71,7 +71,7 @@ Each tool runs the command of its name and gives back what it prints; the order 
 - `mcp__fgraph__release`: print the next version of main with why; with yes, patch, minor (`--minor`) or version it tags
 - `mcp__fgraph__goal`: print the /goal line of a Feature
 - `mcp__fgraph__config_show`: list every key of the configuration
-- `mcp__fgraph__config_set`: set one key of the configuration; it refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text and delivery.main, the developer's to set
+- `mcp__fgraph__config_set`: set one key of the configuration; it refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, the developer's to set
 - `mcp__fgraph__terms`: list the terms of the record as one JSON list with their relations
 - `mcp__fgraph__relate`: relate a term to another, is-a or part-of, or with remove take that relation back
 

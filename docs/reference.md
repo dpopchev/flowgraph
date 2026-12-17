@@ -968,7 +968,7 @@ The tool amend takes trigger, impact and response of a Risk as fgraph amend does
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration and config_set sets one key, each called on main.
-config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text and delivery.main, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
+config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 The tool complete refuses the answer accepted of a Risk (S-0323), the one answer the developer alone gives: it runs nothing and answers the tool error ``refused: the answer accepted is the developer's to give; run `fgraph complete R-0001 --answer accepted --decision TEXT` yourself``, and the developer types that command. It reads the id of the call, so an item that is no Risk keeps the word, since an option of a Spike may be named so. The other answers of a Risk, resolved, mitigated and occurred, the tool gives to the command with the decision.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, or with remove takes that relation back, on main
@@ -2650,6 +2650,7 @@ fgraph config show
 # delivery.install = none
 # delivery.install_at = "landing-and-release"
 # delivery.main = "push"
+# delivery.approver = "agent"
 # limits.started = none
 # limits.agent = none
 # archive.board = none
@@ -3110,6 +3111,7 @@ fgraph config show
 # delivery.install = none
 # delivery.install_at = "landing-and-release"
 # delivery.main = "push"
+# delivery.approver = "agent"
 # limits.started = none
 # limits.agent = none
 # archive.board = none
@@ -3170,6 +3172,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `delivery.install`     | a command line                                             | `fgraph config set delivery.install "make install"` |
 | `delivery.install_at`  | `landing-and-release` or `release`                         | `fgraph config set delivery.install_at release`   |
 | `delivery.main`        | `push` or `pull-request`                                   | `fgraph config set delivery.main pull-request`    |
+| `delivery.approver`    | `agent` or `developer`                                     | `fgraph config set delivery.approver developer`   |
 | `limits.started`       | a whole number of 1 or more                                | `fgraph config set limits.started 2`              |
 | `limits.agent`         | a whole number of 1 or more                                | `fgraph config set limits.agent 1`                |
 | `archive.board`        | the path of the `.board/` of board 1                       | `fgraph config set archive.board .board`          |

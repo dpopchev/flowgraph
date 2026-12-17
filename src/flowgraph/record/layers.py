@@ -245,3 +245,5 @@ class Delivery:
     install_at: InstallAt = field(default=InstallAt.LANDING_AND_RELEASE, kw_only=True)
     # How the remote main takes the commits of main; keyword-only, a push by default.
     main: MainTakes = field(default=MainTakes.PUSH, kw_only=True)
+    # Who approves a release; keyword-only, the agent by default.
+    approver: Approver = field(default=Approver.AGENT, kw_only=True)

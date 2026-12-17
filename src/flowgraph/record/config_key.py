@@ -108,5 +108,8 @@ DELIVERY_INSTALL = "delivery.install"
 # The key of the moment the install runs: at each landing and release, or at a release alone.
 DELIVERY_INSTALL_AT = "delivery.install_at"
 
+# The key that names who approves a release, as a refusal names it.
+DELIVERY_APPROVER = "delivery.approver"
+
 # The key of how the remote main takes the commits of main: a push, or a pull request alone.
 DELIVERY_MAIN = "delivery.main"

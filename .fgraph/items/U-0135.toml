@@ -26,3 +26,9 @@ description = "Changes pyproject.toml (pytest-rerunfailures in the dev group, by
 check = "bash -c 'uv run pytest -q tests/test_flaky_rerun.py'"
 expected_output = "created: tests/test_flaky_rerun.py, its cases pass; the two named tests carry @pytest.mark.flaky(reruns=1); pytest-rerunfailures is in the dev group of pyproject.toml"
 created = 2026-12-17 19:34:06+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The rerun is chosen as pytest-rerunfailures with @pytest.mark.flaky(reruns=1) on the two tests, by drafter haiku-u0135 on 2026-12-17: one dev dependency and two decorators, against a hook of some 20 to 30 lines in tests/conftest.py with tests of its own. Its check shows the rerun by pytester and not a failure under load, which could not be produced; S-0351#1 and #2 stay open."
+noted = 2026-12-17 19:34:07+00:00
+mark = "open"

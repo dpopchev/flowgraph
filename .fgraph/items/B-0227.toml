@@ -14,3 +14,12 @@ observed = "fgraph land B-0002 on a host whose main has a blocking build policy 
 expected = "no line waits for a merge that nothing makes: one run of fgraph land completes the pull request once its required build has succeeded, or the line says to run fgraph land again once the build has succeeded"
 steps = "It needs a host with a blocking build policy, so no command alone shows it from an empty repository. On the fakes of tests/functional/fake_git.py and tests/tracker/pushed.py: development.merge = \"pull-request\" and delivery.main = \"pull-request\", a tracker that refuses the completion of the pull request of the work item for a build until some 25 s have passed, a work item whose Tasks are completed; fgraph land S-0001"
 seen_on = "0.64.0"
+
+[[knowledge]]
+kind = "decision"
+text = "A landing through a pull request waits for the required build and completes the pull request in the same run, within the bound fgraph record push has, about 5 minutes; past it the line says to run fgraph land again once the build has succeeded. Why: nothing merges the pull request otherwise, and a second run passes the whole gate again. Not taken: rewording the line alone, and the auto-complete of the host. Decided by the developer on 2026-12-17 (yes)."
+noted = 2026-12-17 08:16:31+00:00
+about = [
+    "landing",
+    "pull-request",
+]

@@ -1,5 +1,5 @@
 id = "S-0351"
-state = "started"
+state = "completed"
 title = "A newcomer follows the guide to findings and decisions"
 parent = "F-0059"
 realizes = 4
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-17 14:34:13+00:00
 started = 2026-12-17 15:56:47+00:00
+completed = 2026-12-17 16:54:45+00:00
 agent = "sonnet-s0351"
+commit = "605d35f5a"
 depends_on = [
     "S-0348",
     "S-0349",

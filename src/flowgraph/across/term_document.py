@@ -5,7 +5,7 @@ empty list, the keys sorted, an indent of two and a newline.
 """
 
 import json
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from enum import StrEnum
 
 from flowgraph.across.term_item import TermShown, terms_held, terms_text
@@ -13,6 +13,7 @@ from flowgraph.across.term_mermaid import terms_mermaid
 from flowgraph.knowledge import knowledge_fields
 from flowgraph.store.store import Store
 from flowgraph.term.category import Category
+from flowgraph.term.declared import Triple
 from flowgraph.term.process import term_of
 
 
@@ -45,8 +46,14 @@ def term_json(shown: TermShown) -> str:
         "part_of": list(shown.part_of),
         "parts": list(shown.parts),
         **({} if shown.category is None else {"category": shown.category.value}),
+        **({"relations": relations_json(shown.relations)} if shown.relations else {}),
     }
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
+
+
+def relations_json(triples: Iterable[Triple]) -> list[dict[str, str]]:
+    """Declared relations as JSON: the term each starts from, its name and the term it ends on."""
+    return [{"from": start, "relation": name, "to": end} for start, name, end in triples]
 
 
 def terms_json(store: Store, names: Sequence[str] = (), category: Category | None = None) -> str:

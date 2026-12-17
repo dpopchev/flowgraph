@@ -18,6 +18,7 @@ from flowgraph.record import Now
 from flowgraph.relation import Standing, closes_cycle
 from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term.category import Category
+from flowgraph.term.declared import Triple, naming
 from flowgraph.term.model import KINDS, Term, TermError, make_term, named_by, relate, unrelate
 from flowgraph.term.process import TermOf, term_of
 from flowgraph.work_item import parse_work_item_id
@@ -85,10 +86,14 @@ class TermShown:
     items: tuple[str, ...] = ()
     knowledge: tuple[KnowledgeEntry, ...] = ()
     category: Category | None = None
+    relations: tuple[Triple, ...] = ()
 
 
 def _head_of(name: str, store: Store) -> TermShown:
-    """The term of that name with its relations, and no item and no knowledge line yet."""
+    """The term of that name with its relations, and no item and no knowledge line yet.
+
+    Its relations a user declared are each one that names it, at either end or as its name.
+    """
     term = store.terms.load_term(name)
     others = [store.terms.load_term(each) for each in sorted(store.terms.find_term_names())]
     return TermShown(
@@ -100,6 +105,7 @@ def _head_of(name: str, store: Store) -> TermShown:
         tuple(each.name for each in others if name in each.is_a),
         tuple(each.name for each in others if name in each.part_of),
         category=term.category,
+        relations=tuple(naming(name, {each.name: each for each in others})),
     )
 
 
@@ -124,6 +130,7 @@ def _head_text(shown: TermShown, zone: tzinfo = UTC) -> str:
         ("parts", ", ".join(shown.parts)),
     ]
     lines = "".join(f"  {label}  {named}\n" for label, named in relations if named)
+    lines += "".join(f"  relation  {' '.join(each)}\n" for each in shown.relations)
     added = zoned_day(shown.added, zone)
     kept = "" if shown.category is None else f"  category  {shown.category.value}\n"
     return f"{shown.name}\n  means  {shown.meaning}\n{kept}{lines}  added  {added}\n"

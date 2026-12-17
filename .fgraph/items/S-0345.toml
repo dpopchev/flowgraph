@@ -69,3 +69,14 @@ description = "Changes src/flowgraph/mcp/terms.py (the words of the tools relate
 check = "bash -c 'uv run pytest -q tests/functional/test_mcp_declared_relation.py tests/mcp/tools/test_listed_size.py && grep -qF \"fgraph relate order paid-by customer\" docs/reference.md && grep -qF \"relations is no key of the file\" docs/reference.md && grep -qF \"S-0345\" docs/domain-model.md'"
 expected_output = "changed: src/flowgraph/mcp/terms.py, where the tools relate and terms name the declared relation, as docs/reference.md does for the commands"
 created = 2026-12-17 11:16:19+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Choices made by the coordinator where S-0345 says nothing, for the review of the developer. A relation is printed whole, order paid-by customer, from each of its three terms, so no word for the reverse is made up. Either end may be any term, of the process too. A relation of a term to itself and a loop are written, since a workflow may loop. An edge in fgraph graph has the kind relation and its name under a key of its own, so a relation may be named about or under with no mix-up. The category of a relation in use is not taken away, and nothing is dropped in silence. Once a record holds a declared relation, an fgraph with no such key refuses the record whole, as it does for a category. Not done: the node of a term in fgraph graph holds no category, and a file edited by hand whose relation is a term of another category is read and not refused. From the draft of opus-s0345 on 2026-12-17, tried whole: 11425 tests passed."
+noted = 2026-12-17 11:16:21+00:00
+mark = "open"
+about = [
+    "relation",
+    "term",
+    "graph",
+]

@@ -22,7 +22,7 @@ invariants = [
 
 [[tasks]]
 id = "T-2058"
-state = "started"
+state = "completed"
 title = "Read a refusal written in a guide in the test of the guides"
 description = "Changes tests/functional/test_guides.py and tests/functional/test_guide_refusals.py (new). In a guide the line `# (exit 2)`, any status from 1 to 255, stands last under a command that is refused; a reader's shell does not print it, and a guide that uses it says so once. The lines of the error output are read with those of the standard output, in the order they were printed. A test on each, on short pages written in the test whose commands are plain shell and start no fgraph, so that the new file joins no list of tests/conftest.py: a refused command with its line passes, the same command exiting 0 fails, one exiting 3 fails, a line of the error output that the page does not print so fails, a command with no such line fails on exit 2, and the message of a failure names the status the page says. Read only: tests/functional/page_commands.py, tests/functional/test_quickstart.py, tests/conftest.py, docs/guides/vocabulary-and-business-model.md. Out of bounds: src/, the docs."
 check = "bash -c 'uv run pytest -q tests/functional/test_guide_refusals.py'"
@@ -30,3 +30,5 @@ guard = true
 expected_output = "changed: tests/functional/test_guides.py, where a command whose last line in the guide is (exit 2) passes on that status alone and the error output is compared with the lines of the guide"
 created = 2026-12-17 15:18:19+00:00
 started = 2026-12-17 15:19:20+00:00
+completed = 2026-12-17 15:37:47+00:00
+commit = "e42893b7aa892d9532ea892e415662e3c48f8974"

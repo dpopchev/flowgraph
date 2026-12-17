@@ -2485,6 +2485,15 @@ fgraph land S-0001
 # v0.1.0 is not tagged: main holds commits its remote lacks -- run fgraph release --version v0.1.0
 ```
 
+The work item is completed by the time the tag is made, so a refusal of it is
+never one of a work item to land again: the lines of the landing stay on the
+output, the refusal ends the error output and the status is 2. A push of the tag
+that git refuses keeps `tagged v0.1.0 at 5d1e0a2` among the lines and ends with
+the command that pushes it, `git push origin refs/tags/v0.1.0:refs/tags/v0.1.0`;
+a tag that git refuses to make ends with `main is not tagged v0.1.0 -- run fgraph
+release --version v0.1.0`, with `--approved` at its end where `delivery.approver
+= "developer"`.
+
 A record-pull-request not merged within the bound of `fgraph record push` leaves
 the work item completed: the landing ends with the line that names that pull
 request and `fgraph record push`, exit 0, and the next `fgraph record push` takes

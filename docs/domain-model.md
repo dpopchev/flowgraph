@@ -4924,6 +4924,11 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   record-pull-request left open or the carry refused nothing is tagged and one
   line, `<version> is not tagged: main holds commits its remote lacks -- run
   fgraph release --version <version>`, names the command that makes the tag.
+  The work item is completed by then, so a tag or its push that git refuses is
+  answered, never raised, and never says the work item is not completed: a push
+  keeps the `tagged` line and ends the error output with the `git push` that
+  brings the tag (B-0221#2), a tag refused names `fgraph release --version`, with
+  `--approved` where `delivery.approver` is the developer; the status is 2.
 - A squash is not made by `git merge --squash`: that takes a change staged
   in the checkout into the commit and drops it with the squash. The merge of
   its own refuses such a checkout, and committed with one parent it holds

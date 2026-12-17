@@ -15,7 +15,13 @@ from flowgraph.development.approval import release_held
 from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import Said, WorkTree
 from flowgraph.development.git_command import GitError
-from flowgraph.development.release_tag import landing_version, release_landing, tags_landing
+from flowgraph.development.release_tag import (
+    landing_version,
+    made_landing_tag,
+    pushed_or_refused,
+    release_landing,
+    tags_landing,
+)
 from flowgraph.development.way import Check, LandError
 from flowgraph.feature import CompletedFeature
 from flowgraph.item.commands import ToBranch
@@ -95,9 +101,9 @@ def tag_asked(
 
 
 def tag_made(item_id: WorkItemId, sha: str, landing: Landing, config: Config) -> str:
-    """Tag main for the landing of the work item at that commit and push the tag under the push
-    of the delivery; the lines it says. Raises GitError, saying the work item is merged and not
-    completed when it is called before the write that completes."""
+    """Tag main at the merge, for the landing of the work item at that commit, and push the tag
+    under the push of the delivery; the lines it says. Raises GitError, saying the work item is
+    merged and not completed, since the write that completes comes after it and a rerun resumes."""
     tag = partial(release_landing, item_id.kind, sha, landing.store, landing.work_tree.release)
     return delivery.tagged_at_merge(work_item_id_text(item_id), sha, partial(tag, config))
 
@@ -116,21 +122,24 @@ def tagged_after_carry(
 
     With the remote main lacking commits of main, as a record-pull-request left open or a carry
     refused leaves it, nothing is tagged: one line says the tag and the release that makes it.
-    A tag or its push git refuses is said on the error output with the status 2, the work item
-    landed.
+    The work item is completed by then, so a refusal is answered and never raised: a tag git
+    refuses to make names fgraph release, a push of it git refuses ends with the git push that
+    brings it and keeps the line of the tag made; the error output ends there, with the status 2.
     """
-    text = work_item_id_text(item_id)
+    steps = landing.work_tree.release
     if not after_carry:
         return Said("")
+    tag = landing_version(item_id.kind, landing.store, steps)
+    release = f"run fgraph release --version {tag}{' --approved' if release_held(config) else ''}"
     if not on_remote:
-        tag = landing_version(item_id.kind, landing.store, landing.work_tree.release)
         held = f"{tag} is not tagged: {MAIN} holds commits its remote lacks"
-        approved = " --approved" if release_held(config) else ""
-        return Said(f"{held} -- run fgraph release --version {tag}{approved}\n")
+        return Said(f"{held} -- {release}\n")
     try:
-        return Said(tag_made(item_id, sha, landing, config))
+        tag, at = made_landing_tag(item_id.kind, sha, landing.store, steps)
     except GitError as error:
-        return Said("", f"fgraph: error: {error} -- {text} is landed at {sha}\n", NOT_TAGGED)
+        return Said("", f"fgraph: error: {error} -- {release}\n", NOT_TAGGED)
+    pushed, refusal = pushed_or_refused(steps, tag, at, config)
+    return Said(f"tagged {tag} at {at}\n{pushed}", refusal, NOT_TAGGED if refusal else 0)
 
 
 def check_lands(completes: Check, passes: Check) -> None:

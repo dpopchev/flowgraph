@@ -12,6 +12,7 @@ from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import ReleaseSteps
 from flowgraph.development.git import GitError
 from flowgraph.development.release_since import kinds_since
+from flowgraph.development.tag_git import TagPushError
 from flowgraph.development.version import Bump, bump_of, last_version, next_version, version_text
 from flowgraph.record import Config
 from flowgraph.record.layers import TagAt
@@ -25,14 +26,18 @@ RELEASE_TAGS = "v*"
 def pushed_tag(steps: ReleaseSteps, tag: str, sha: str, config: Config) -> str:
     """Push the tag of the commit under the push of the delivery; the line that names the remote.
 
-    Nothing is said without the push. Raises GitError saying the tag is made and not pushed.
+    Nothing is said without the push. Raises GitError saying the tag is made and not pushed, and
+    the command that pushes it when git refused the push of a remote it knows.
     """
     if not config.delivery.push:
         return ""
     try:
         remote = steps.push_tag(MAIN, tag)
     except GitError as error:
-        raise GitError(f"{error} -- {tag} is tagged at {sha}, it is not pushed") from error
+        by_hand = ""
+        if isinstance(error, TagPushError):
+            by_hand = f" -- run git push {error.remote} refs/tags/{tag}:refs/tags/{tag}"
+        raise GitError(f"{error} -- {tag} is tagged at {sha}, it is not pushed{by_hand}") from error
     return f"pushed {tag} to {remote}\n"
 
 

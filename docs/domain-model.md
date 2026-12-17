@@ -4903,7 +4903,8 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   `delivery.bump` holds. A tag git
   refuses, or its push, leaves the work item started and merged, as a first
   push does, and exits 2 naming the git command, then `-- main is not tagged
-  <version>` or `-- <version> is tagged at <sha>, it is not pushed`, then `--
+  <version>` or `-- <version> is tagged at <sha>, it is not pushed -- run git push <remote>
+  refs/tags/<version>:refs/tags/<version>`, then `--
   <id> is merged at <sha> and not completed -- run fgraph land <id> again`; a
   push of `main` git refuses makes no tag. With the development off a Feature
   closed by `fgraph complete` of its last work item is not tagged, inside a
@@ -4995,7 +4996,8 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
 - With `[delivery] push = true` the tag is pushed to the remote `main`
   tracks, once it is made, and the release says `pushed <version> to
   <remote>`. A push git refuses leaves the tag made and exits 2 naming the
-  git command, then `-- <version> is tagged at <sha>, it is not pushed`. The
+  git command, then `-- <version> is tagged at <sha>, it is not pushed -- run git
+  push <remote> refs/tags/<version>:refs/tags/<version>`. The
   tags are read, made and pushed by steps of the git adapter
   (`src/flowgraph/development/tag_git.py`), bound by `open_git`.
 - A version a project keeps in a file of its own, as `pyproject.toml`, is not

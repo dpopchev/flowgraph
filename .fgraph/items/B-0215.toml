@@ -13,6 +13,11 @@ agent = "haiku-b0215"
 commit = "95cc3f1d9"
 filed_during = "S-0332"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-b0215 on main at 95cc3f1d9 on 2026-12-17, by the CLI in throwaway repositories. The steps of the Bug: F-0001 cannot change its criteria: S-0001 is completed for criterion 2, A buyer pays -- keep that text at place 2, exit 2, git status and the last commit the same before and after, and fgraph show F-0001 still says 2 met A buyer pays S-0001. The same steps at 5a0971bcc, before the fix, printed amended F-0001 and credited S-0001 with A buyer sees a receipt. Beside the steps: a criterion added at the end and criterion 1, realized by no completed work item, reworded are both amended; the amend is taken while S-0001 is started; the tool amend of fgraph mcp refuses with the same line."
+on = 2026-12-17 01:05:29+00:00
+
 [criterion]
 observed = "fgraph amend F-0001 with the criteria A buyer pays, then A buyer sees a receipt, prints amended F-0001, exit 0, and fgraph show F-0001 then says criterion 2, A buyer sees a receipt, met by S-0001, and criterion 1, A buyer pays, not met; S-0001 was completed for A buyer pays, and its own amend is refused, S-0001 is completed already"
 expected = "fgraph show F-0001 never credits S-0001 with another criterion than A buyer pays: the amend is refused with one line that names S-0001 and the criterion it realizes, exit 2, or S-0001 keeps that criterion at its new number"

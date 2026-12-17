@@ -13,3 +13,12 @@ observed = "fgraph brief S-0001 --not-named, fgraph commit T-0001 and fgraph com
 expected = "each reads the file name as the disk spells it and ends as for any other file the Task does not name: the brief lists it, the commit and the complete say it in one line, with no traceback"
 steps = "git init -b main; fgraph init; fgraph config set development.enabled true; mkdir src; echo a > src/a.txt; git add -A; git commit -m 'chore: start'; fgraph add story 'Say hello' --given g --when w --then t; fgraph add task 'Write hello' --parent S-0001 --output 'created: src/hello.sh' --check 'test -f src/hello.sh'; fgraph start S-0001; then in its worktree: fgraph start T-0001; echo hi > src/hello.sh; printf x > \"$(printf 'src/caf\\351.txt')\"; fgraph brief S-0001 --not-named; fgraph commit T-0001 --message 'feat: hello'; git add -A; git commit -m 'feat: hello (S-0001, T-0001)'; fgraph complete T-0001 --commit HEAD_SHA"
 seen_on = "0.63.0"
+
+[[tasks]]
+id = "T-1999"
+state = "backlog"
+title = "Read the output of git with each byte that is no UTF-8 kept"
+description = "It changes src/flowgraph/development/git_command.py (errors=\"surrogateescape\" in run_git, as os.fsdecode reads a name, and its docstring) and tests/development/commit/test_non_utf8_names.py (new, on real git in a temporary folder: the uncommitted files, the files of a commit and of a branch, git add of the name, a conflict on it in fgraph sync that leaves no merge held, and the subject of a commit that is no UTF-8). It prints nothing new, so no page shows it. Read only: src/flowgraph/development/tree_git.py, src/flowgraph/development/uncommitted_git.py, src/flowgraph/development/changed_git.py, src/flowgraph/development/sync_git.py, src/flowgraph/development/before_git.py, tests/development/commit/test_branch_files.py. Out of bounds: how a name is printed, the next Task; the five direct runs of git that read its error output alone; the octal quoting of git, a Bug of its own; src/flowgraph/development/git.py and src/flowgraph/development/changed_git.py, which B-0222 changes."
+check = "uv run pytest -q tests/development/commit/test_non_utf8_names.py"
+expected_output = "src/flowgraph/development/git_command.py: run_git keeps a byte that is no UTF-8 as a lone surrogate, so the files of a work tree, of a commit and of a branch are listed with such a name among them, git add of that name reaches the same file, and a merge that conflicts on it is taken back and named"
+created = 2026-12-17 00:09:53+00:00

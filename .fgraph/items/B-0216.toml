@@ -32,3 +32,13 @@ about = [
     "term",
     "gate",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph shortfall --since stays silent of a src/ with nothing to read: B-0216 mends the plain run alone, and the line there waits for the answer of the developer to B-0216#1. The cost of each answer, from sonnet-b0216 on 2026-12-17 on main at 44ef166cc: counting the terms of a ref with no src/ as gaps already there changes gaps() of src/flowgraph/shortfall/since.py and an exit status from 1 to 0, a Story of its own, and the first package of the branch is still named as new; leaving it costs no code, and a repository that writes its vocabulary first is stopped at its first code. Seen beside it: the plain run reads a src/ that git ignores and --since does not, as docs/reference.md says."
+noted = 2026-12-17 00:58:04+00:00
+mark = "open"
+about = [
+    "term",
+    "gate",
+]

@@ -12,6 +12,11 @@ agent = "sonnet-b0214"
 commit = "5a0971bcc"
 filed_during = "S-0331"
 
+[verified]
+answer = "yes"
+text = "Run by sonnet-b0214 on main at 5a0971bcc on 2026-12-17, by the CLI on real git in throwaway repositories. The steps of the Bug: fgraph brief S-0001 --not-named prints src/caf\\udce9.txt, exit 0, with --format json [\"src/caf\\udce9.txt\"]; fgraph commit says T-0001 cannot commit: its brief does not name src/caf\\udce9.txt, and fgraph complete says the commit changed what its brief does not name: src/caf\\udce9.txt, each exit 2, no traceback. At 36abd175a, before the fix, each of them ended in a UnicodeDecodeError, exit 1. Beside the steps: a Task that names the folder src/sub/ commits, completes and lands such a file, and main holds the byte 0xe9; fgraph sync on a conflict exits 2 with no merge held, the name still in the octal quoting of git (B-0223); a commit whose subject is no UTF-8 completes; a name in UTF-8 with an accent prints as it is, under LC_ALL=C.UTF-8 and LC_ALL=C."
+on = 2026-12-17 00:34:31+00:00
+
 [criterion]
 observed = "fgraph brief S-0001 --not-named, fgraph commit T-0001 and fgraph complete T-0001 each end in a traceback, UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9, exit 1"
 expected = "each reads the file name as the disk spells it and ends as for any other file the Task does not name: the brief lists it, the commit and the complete say it in one line, with no traceback"

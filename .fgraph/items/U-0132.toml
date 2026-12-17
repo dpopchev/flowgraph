@@ -1,5 +1,5 @@
 id = "U-0132"
-state = "started"
+state = "completed"
 title = "Cut the sentences of the business model guide a first reader read twice from five to none"
 description = "Found by the runner of S-0348 on 2026-12-17, who read both in some 6 minutes. Step 10 of the guide holds three of the five: it explains the side of a term by the 22 words of the process, which a newcomer does not need there."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-17 15:18:08+00:00
 started = 2026-12-17 17:40:36+00:00
+completed = 2026-12-17 18:05:46+00:00
 agent = "haiku-u0132"
+commit = "2272d27d1"
 depends_on = [
     "S-0349",
 ]

@@ -12,7 +12,7 @@ about = [
 complexity = "low"
 created = 2026-12-16 19:20:12+00:00
 started = 2026-12-16 21:14:06+00:00
-agent = "haiku-s0338"
+agent = "sonnet-s0338"
 depends_on = [
     "S-0335",
 ]
@@ -28,21 +28,62 @@ invariants = [
 
 [[tasks]]
 id = "T-1982"
-state = "backlog"
+state = "completed"
 title = "Name the case and the key in the refusal of the push of main at its merge"
 description = "It changes src/flowgraph/development/delivery.py (the marker TF402455 read in the words of the GitError, and the line), tests/development/delivery/test_policy_key.py (new) and docs/reference.md (the refusal of a landing, with its example). The line stands alone after the words of git, never at the end of one of them. Shown on a local bare repository whose hook prints TF402455: the words of the remote reach the GitError whole (drafter haiku-s0338, 2026-12-16). fgraph names the key and never sets it (F-0057#2). Read only: src/flowgraph/development/git_command.py, src/flowgraph/command/land_record.py, src/flowgraph/record/config_key.py. Out of bounds: src/flowgraph/command/land.py, a later Task of S-0338; the release; the push of a tag."
 check = "uv run pytest -q -p no:cacheprovider tests/development/delivery/test_policy_key.py"
 expected_output = "src/flowgraph/development/delivery.py: the push of main right after the merge, refused with TF402455, ends its error with one line of its own: REMOTE takes changes of main by pull request alone: set delivery.main = \"pull-request\", development.merge = \"pull-request\" and tracker.name with fgraph config set, then run fgraph land S-0001 again; a push refused for another reason says what it says today"
 created = 2026-12-16 21:14:02+00:00
+started = 2026-12-16 21:14:31+00:00
+completed = 2026-12-16 21:15:58+00:00
+commit = "89f475c929d6914dddaef1c74eed3c29ce598de9"
 
 [[tasks]]
 id = "T-1983"
-state = "backlog"
+state = "completed"
 title = "Keep the lines of a landing whose last push of main the policy refuses"
 description = "It changes src/flowgraph/command/land.py (the last push alone; 250 lines or fewer), src/flowgraph/development/delivery.py (the line of the last push, without the advice to run git push, which the same policy refuses), tests/development/land/test_policy_last_push.py (new), docs/reference.md and docs/domain-model.md. The work item is completed there, so fgraph record push brings its completion once the key is set. A push refused for another reason is raised as today: that it loses the lines is B-0219, not mended here. As the last Task of S-0338 it may also mend what the gate finds in tests/development/delivery/test_policy_key.py. Kept: the standing decision of S-0335 on src/flowgraph/command/land.py. Read only: src/flowgraph/command/land_record.py, src/flowgraph/cli.py, src/flowgraph/parser/refusals.py, tests/development/land/test_land_install.py. Out of bounds: src/flowgraph/command/land_pull.py, src/flowgraph/command/record_pull_request.py, src/flowgraph/command/record_push.py, src/flowgraph/development/release.py, src/flowgraph/development/release_install.py."
 check = "uv run pytest -q -p no:cacheprovider tests/development/land/test_policy_last_push.py"
 expected_output = "src/flowgraph/command/land.py: the last push of main refused with TF402455 keeps the printed lines of the landing on the output and ends on the error output, exit 2, with one line of its own: REMOTE takes changes of main by pull request alone: set delivery.main = \"pull-request\", development.merge = \"pull-request\" and tracker.name with fgraph config set, then run fgraph record push; it says S-0001 is landed and does not tell to run git push"
 created = 2026-12-16 21:14:03+00:00
+started = 2026-12-16 21:16:43+00:00
+completed = 2026-12-16 21:27:13+00:00
+commit = "f1ae0d6c8212f6e09f5a171eff40f7732f17bf05"
+
+[[tasks]]
+id = "T-1984"
+state = "completed"
+title = "Correct what docs/reference.md says of the rerun after a policy refusal at the merge"
+description = "It changes docs/reference.md. Why: the text of T-1982 says the rerun goes on once the key is set, under an example that merges on main with --message; there the merge is on the local main already, changes files outside the record, and the rerun under the key is refused (S-0338#1, read in the code). The case is run first, by the CLI on a throwaway repository with a local bare remote whose hook refuses main with TF402455: the landing refused, the three keys set with a made-up tracker that is never reached, the landing run again; the docs then say what it printed, in one or two sentences, and that the developer brings that merge to the remote by a pull request of your own, the words the check reads. Nothing is sent to a host and no token file but a made-up one is read. Read only: src/flowgraph/command/land_record.py, src/flowgraph/command/land.py, src/flowgraph/development/delivery.py. Out of bounds: the line fgraph prints; every other file."
+check = "grep -q 'by a pull request of your own' docs/reference.md"
+expected_output = "docs/reference.md says, beside the example of the push refused at the merge, that the rerun goes on under development.merge = pull-request, and what the rerun prints where the merge was made on main itself, with the words: by a pull request of your own"
+created = 2026-12-16 21:28:17+00:00
+started = 2026-12-16 21:28:31+00:00
+completed = 2026-12-16 21:38:53+00:00
+commit = "a179c2ceb35c1b62cb6e51c0f6e0cba7955cc8cf"
+
+[[tasks]]
+id = "T-1992"
+state = "removed"
+title = "Rewrite the passage of docs/reference.md on a push of main refused by a policy at the merge"
+description = "It changes docs/reference.md. It replaces the text of T-1984, which shows the refusal of --message in place of that of the merge, parts the example from its sentence and claims a rerun that was not run. Run by the coordinator on real git on 2026-12-16 with a remote that holds main: the push refused at the merge; with the keys set, fgraph land S-0001 exits 2 with S-0001 cannot land, nothing is merged: fgraph record push carries the commits of the record alone: 123646c feat: say hello (S-0001, T-0001) changes hello.sh -- nothing is pushed and no record-pull-request is opened; once main was brought to the remote by a pull request of the developer, the rerun exits 2 with S-0001 cannot land through a pull request: it has no counterpart in the tracker -- run fgraph tracker push first. What the landing prints once it has its counterpart is run on the fakes before the docs say it; where it does not complete, the docs say where it stops. Read only: src/flowgraph/command/land_record.py, src/flowgraph/command/land.py, src/flowgraph/command/land_pull.py, tests/functional/land_record_setup.py, tests/functional/fake_git.py, tests/tracker/pushed.py. Out of bounds: the text on the last push; the line fgraph prints; every other file."
+check = "bash -c 'grep -q \"cannot land, nothing is merged: fgraph record push carries the commits of the record alone\" docs/reference.md && ! grep -q \"makes no commit to word\" docs/reference.md'"
+expected_output = "docs/reference.md: the example of the refused push stands right after the sentence that introduces it, then the two cases of the rerun, under development.merge = pull-request and where the merge was made on main, the second with the line nothing is merged: fgraph record push carries the commits of the record alone, and what the developer does then, each as a run printed it"
+created = 2026-12-16 21:40:08+00:00
+removed = 2026-12-17 05:52:28+00:00
+reason = "T-2018 stands in its place with the same title, expected output and work: the check of T-1992 forbade the words makes no commit to word anywhere in docs/reference.md, and a true line on the fast-forward merge holds them, so it could not pass; the check of a started Task is not amended. Not taken: rewording the true line to fit the check. Removed on the word of the developer of 2026-12-17 (yes, replace T-1992)."
+
+[[tasks]]
+id = "T-2018"
+state = "completed"
+title = "Rewrite the passage of docs/reference.md on a push of main refused by a policy at the merge"
+description = "It changes docs/reference.md. It stands in place of T-1992, whose check forbade true words of another passage. It replaces the text of T-1984, which shows the refusal of --message in place of that of the merge, parts the example from its sentence and claims a rerun that was not run. Run by the coordinator on real git on 2026-12-16 with a remote that holds main: the push refused at the merge; with the keys set, fgraph land S-0001 exits 2 with S-0001 cannot land, nothing is merged: fgraph record push carries the commits of the record alone: 123646c feat: say hello (S-0001, T-0001) changes hello.sh -- nothing is pushed and no record-pull-request is opened; once main was brought to the remote by a pull request of the developer, the rerun exits 2 with S-0001 cannot land through a pull request: it has no counterpart in the tracker -- run fgraph tracker push first. What the landing prints once it has its counterpart is run on the fakes before the docs say it; where it does not complete, the docs say where it stops. Read only: src/flowgraph/command/land_record.py, src/flowgraph/command/land.py, src/flowgraph/command/land_pull.py, tests/functional/land_record_setup.py, tests/functional/fake_git.py, tests/tracker/pushed.py. Out of bounds: the text on the last push; the line fgraph prints; every other file."
+check = "bash -c 'grep -q \"cannot land, nothing is merged: fgraph record push carries the commits of the record alone\" docs/reference.md && ! grep -q \"development.merge = pull-request makes no commit to word\" docs/reference.md'"
+expected_output = "docs/reference.md: the example of the refused push stands right after the sentence that introduces it, then the two cases of the rerun, under development.merge = pull-request and where the merge was made on main, the second with the line nothing is merged: fgraph record push carries the commits of the record alone, and what the developer does then, each as a run printed it"
+created = 2026-12-17 05:52:15+00:00
+started = 2026-12-17 05:52:37+00:00
+completed = 2026-12-17 05:55:57+00:00
+commit = "1ec3e48d372069294a9e50175d99ab1f5b2892a2"
 
 [[knowledge]]
 kind = "finding"

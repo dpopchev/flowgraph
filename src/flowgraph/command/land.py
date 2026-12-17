@@ -222,9 +222,15 @@ def land_item(
     if written.branch is not None:
         said += branch_started(written.branch, work_tree)
     installed = installed_at_end(text, work_tree, run_gate, store, now, record, config)
-    if pushes:
-        delivery.pushed(text, sha, work_tree)
     out = opened + said + at_merge + installed.out
+    if pushes:
+        try:
+            delivery.pushed(text, sha, work_tree)
+        except GitError as error:
+            if not delivery.policy_refused(error):
+                raise
+            warning = f"{installed.warning}fgraph: error: {error}\n"
+            return replace(installed, out=out, warning=warning, status=max(installed.status, 2))
     if carrier is None or not config.delivery.push:
         return replace(installed, out=out)
     held = (record, config, carrier, now, wait)

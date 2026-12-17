@@ -33,3 +33,12 @@ description = "It changes src/flowgraph/mcp/stdio.py (the streams of a call thro
 check = "uv run pytest -q tests/mcp/stdio/test_concurrent_calls.py"
 expected_output = "src/flowgraph/mcp/stdio.py: the calls of a tool that writes run one after the other, in the order read, on one thread of their own; a read sent after a write waits for it until the write is 2 seconds old and is then answered before it, so a read behind a quick move still sees that move; serve_lines given no such bound answers one line at a time, as today"
 created = 2026-12-17 02:16:00+00:00
+
+[[tasks]]
+id = "T-2013"
+state = "backlog"
+title = "Say in the docs when fgraph mcp answers a read before a write"
+description = "It changes docs/reference.md, docs/agents.md and docs/domain-model.md, the passage on the calls of fgraph mcp alone. A failure of the gate in src/flowgraph/mcp/streams.py, tests/mcp/stdio/test_streams.py, src/flowgraph/mcp/stdio.py or tests/mcp/stdio/test_concurrent_calls.py is mended here. Read only: src/flowgraph/mcp/reads.py, src/flowgraph/parser/locked.py. Out of bounds: every other passage of the docs, src/flowgraph/command/land.py, src/flowgraph/development/delivery.py."
+check = "bash -c 'for page in reference agents domain-model; do grep -q \"while a write runs\" docs/$page.md || exit 1; done'"
+expected_output = "docs/reference.md, docs/agents.md and docs/domain-model.md: the passage on the calls of fgraph mcp says that writes run one after the other, and that a read is answered while a write runs once that write is 2 seconds old"
+created = 2026-12-17 02:16:01+00:00

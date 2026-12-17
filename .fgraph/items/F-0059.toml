@@ -20,3 +20,16 @@ criteria = [
     "A newcomer follows the guide to working with AI agents, from a work item handed over to its result checked",
     "A newcomer follows the guide to teams and releases, from the configuration to a version tagged, with what needs a host told apart",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The choices of the six guides and of the new order of the reference are settled as they landed: each was confirmed by the run of its criterion on main (S-0348 to S-0354, 2026-12-17), and the words a first reader met unsaid went to U-0132, U-0133 and U-0134. Settled on the word of the developer at the close of F-0059, 2026-12-17."
+noted = 2026-12-17 19:18:17+00:00
+supersedes = [
+    "S-0348#1",
+    "S-0349#1",
+    "S-0350#1",
+    "S-0352#1",
+    "S-0353#1",
+    "S-0354#1",
+]

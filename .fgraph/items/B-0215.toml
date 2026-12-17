@@ -19,12 +19,13 @@ seen_on = "0.63.0"
 
 [[tasks]]
 id = "T-2003"
-state = "backlog"
+state = "started"
 title = "Refuse the amend of the criteria of a Feature that changes one a completed work item realizes"
 description = "It changes src/flowgraph/feature/realizes.py (the pure check_realized_kept, which raises RealizesError for the first completed work item, by id, whose criterion has another text at its place), src/flowgraph/command/amend.py (it is asked before the save, when the criteria differ), tests/feature/test_feature_realized_kept.py (new: one removed at the start, in the middle and at the end, one added at the front and at the end, two swapped, one reworded, the same list, and a work item in Backlog, started and removed), tests/functional/test_amend_feature_realized.py (new: the steps of B-0215, the record left as it was), tests/command/test_feature_amend.py (its fake store refused any read of the work items, which the amend now makes; nothing else of it), docs/reference.md (the passage on fgraph amend F-0001 --criterion, with the line) and docs/domain-model.md (the amend of a Feature). Read only: src/flowgraph/feature/views.py, src/flowgraph/status/rows.py, src/flowgraph/parent/realizes.py, src/flowgraph/parser/refusals.py. Out of bounds: the number a work item keeps and its file; an amend of --realizes; src/flowgraph/command/land.py, src/flowgraph/development/delivery.py."
 check = "uv run pytest -q tests/functional/test_amend_feature_realized.py tests/feature/test_feature_realized_kept.py"
 expected_output = "src/flowgraph/feature/realizes.py: the amend of B-0215 exits 2 with F-0001 cannot change its criteria: S-0001 is completed for criterion 2, A buyer pays -- keep that text at place 2, and writes nothing; an amend that adds a criterion at the end, or changes one that no completed work item realizes, is taken as before"
 created = 2026-12-17 00:43:01+00:00
+started = 2026-12-17 00:43:50+00:00
 
 [[knowledge]]
 kind = "finding"

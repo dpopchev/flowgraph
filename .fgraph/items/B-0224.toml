@@ -1,0 +1,16 @@
+id = "B-0224"
+state = "backlog"
+title = "Cut the reads of the record through fgraph mcp that wait for the gate of another call from every one to none"
+description = "Met on 2026-12-17: the addition of a term by the coordinator waited more than 2 minutes for the gate of a commit of another agent of the same session, since a session and its subagents share one server. Read in the code: serve_lines of src/flowgraph/mcp/stdio.py answers each line before it reads the next. Open: whether a write waits too, and for what, since two writes at once on main are not shown to be safe; the Bug asks for the reads alone."
+about = [
+    "mcp-server",
+    "gate",
+]
+created = 2026-12-17 01:17:10+00:00
+filed_during = "Q-0026"
+
+[criterion]
+observed = "fgraph mcp answers one call at a time: a call of the tool status sent right after a call of the tool land is answered only once the landing and its gate of 15 seconds end, both after 15.2 seconds; fgraph status by the command line takes 0.9 seconds on the same record. No line says what the call waits for."
+expected = "the call of the tool status is answered while the gate of the landing still runs, before the answer of land, with the record as fgraph status prints it at that moment; land prints what it prints today"
+steps = "git init -b main .\nfgraph init\nfgraph config set development.enabled true\nfgraph config set development.gate 'sleep 15'\ngit commit --allow-empty -m 'chore: start'\nfgraph add upkeep 'Keep it' --given a --when b --then c --complexity low\nfgraph add task 'Write a file' --parent U-0001 --output 'a.txt holds a' --check 'test -s a.txt' --description 'It changes a.txt.'\nfgraph start U-0001\nin the worktree fgraph start prints: fgraph start T-0001; echo a > a.txt; fgraph commit T-0001 --message 'chore: write a.txt'; fgraph complete T-0001 --commit $(git rev-parse HEAD)\nin the checkout: run fgraph mcp; send initialize and notifications/initialized, then in one go tools/call land with id U-0001 and message 'chore: land (U-0001)' and tools/call status; note the seconds at which each reply arrives\ntime fgraph status"
+seen_on = "0.63.0"

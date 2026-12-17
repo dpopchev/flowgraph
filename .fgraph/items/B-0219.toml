@@ -26,3 +26,12 @@ description = "It changes src/flowgraph/command/land.py (the raise of a refusal 
 check = "uv run pytest -q tests/functional/test_land_last_push_lines.py tests/command/test_land.py tests/command/test_land_tag.py tests/development/land/test_policy_last_push.py"
 expected_output = "src/flowgraph/command/land.py: a last push of main that git refuses for any reason leaves the lines of the landing on the output (landed, run, pushed, installed) and ends on the error output with the words of git and the line of today, S-0001 is landed at SHA, main is not pushed -- run git push REMOTE refs/heads/main:REF, exit 2"
 created = 2026-12-17 01:59:08+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Three other refusals after the merge lose the lines of a landing too, by the code of land.py and not by a run: the commit of the completion, the removal of the worktree or the branch, and the commit of the install note. B-0219 mends the last push alone. A tag whose push is refused at the merge loses the line pushed main to origin, shown on real git, and its rerun resumes there. Whether each should keep its lines is open. From the draft of sonnet-b0220 on 2026-12-17."
+noted = 2026-12-17 01:59:12+00:00
+mark = "open"
+about = [
+    "landing",
+]

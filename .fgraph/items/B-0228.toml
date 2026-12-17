@@ -1,5 +1,5 @@
 id = "B-0228"
-state = "started"
+state = "completed"
 title = "Cut the edges of fgraph graph that end on a criterion its Feature no longer holds from every one to none"
 about = [
     "graph",
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-17 09:58:22+00:00
 started = 2026-12-17 10:09:13+00:00
+completed = 2026-12-17 10:28:19+00:00
 agent = "haiku-b0228"
+commit = "17394e6e4"
 filed_during = "S-0343"
 
 [criterion]

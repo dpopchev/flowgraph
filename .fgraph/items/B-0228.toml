@@ -13,6 +13,11 @@ agent = "haiku-b0228"
 commit = "17394e6e4"
 filed_during = "S-0343"
 
+[verified]
+answer = "yes"
+text = "4 runs on main at 17394e6e4. The steps of the Bug, and the same with the Story left in Backlog: exit 0, no edge realizes from S-0002, every end of every edge a node of the document. The record of this repository, read alone: 9361 edges of the whole, 1423 with --side project and 9230 with --side process, no end that is no node in any. The steps on the code of v0.65.0: the edge realizes from S-0002 to F-0001:2 and no such node, so the run shows the defect."
+on = 2026-12-17 10:30:57+00:00
+
 [criterion]
 observed = "fgraph graph prints the edge realizes from S-0002 to F-0001:2 and no node with the id F-0001:2, exit 0; fgraph show S-0002 prints realizes 2 none of the criteria of F-0001"
 expected = "each end of every edge fgraph graph prints is a node of the same document, exit 0: no edge realizes is printed for a work item whose criterion its Feature no longer holds"

@@ -23,18 +23,36 @@ invariants = [
 
 [[tasks]]
 id = "T-2066"
-state = "backlog"
+state = "completed"
 title = "Add the words of what each command is for to the list Find a command"
 description = "Changes docs/reference.md, the list Find a command line by line in the form \"- [fgraph X](#fgraph-x) -- words ([part](#...), ...)\", the parts after the words, and tests/functional/test_reference_headings.py, a new test with one case per command of the list (36), refusing a line with no \" -- \" or fewer than three words after it. A tried sample is /tmp/claude-1000/s/986183282182/scratchpad/S-0355.patch (drafter sonnet-s0355, 2026-12-17, main at 49eac20b3); the lines of fgraph note, fgraph shortfall and fgraph about name --supersedes, --since and a workflow. No heading, anchor or fenced block changes. Read only: tests/functional/page_links.py, tests/functional/test_readme.py, tests/functional/test_page_links.py. Out of bounds: README.md, docs/guides."
 check = "bash -c 'uv run pytest -q tests/functional/test_reference_headings.py -k says_in_words'"
 expected_output = "changed: docs/reference.md, each top-level line of the list Find a command holds -- and three or more words of what its command is for after its link; tests/functional/test_reference_headings.py holds test_the_list_says_in_words_what_a_command_is_for"
 created = 2026-12-17 18:34:48+00:00
+started = 2026-12-17 18:35:39+00:00
+completed = 2026-12-17 18:41:37+00:00
+commit = "6a8efe58317957131ab9da68da27d75135c1468c"
 
 [[tasks]]
 id = "T-2067"
-state = "backlog"
+state = "completed"
 title = "Open each section of a command with a sentence that names it"
 description = "Changes docs/reference.md and tests/functional/test_reference_headings.py. The test has one case per heading of a command or a part (52), each section's first sentence beginning with the command in backticks. The sample /tmp/claude-1000/s/986183282182/scratchpad/S-0355.patch covers the twelve of the description of S-0355 (add, add term, show, status, terms, land merge, land gate, land push, land tag, tracker plan, record push, config show); the drafter found 31 of the 52 failing that rule on main, so this Task also writes a sentence for the other sections that fail it (add story, amend task, remove, reorder, start, block, unblock, complete, land pull-request, note, verify, scope, config and the rest), as invariant 2 says each section. The new sentence goes before the old first sentence, which stays whole, so no rule and no example is lost; no heading, anchor or fenced block changes. To mend at the gate: docs/reference.md and tests/functional/test_reference_headings.py, as the first Task. Read only: tests/functional/page_links.py, tests/functional/test_readme.py. Out of bounds: README.md, docs/guides."
 check = "bash -c 'uv run pytest -q tests/functional/test_reference_headings.py -k \"names_its_command or says_in_words\"'"
 expected_output = "changed: docs/reference.md, every section under a heading fgraph X opens with a sentence that begins with its command in backticks and says what it does; tests/functional/test_reference_headings.py holds test_a_section_opens_with_a_sentence_that_names_its_command, one case per heading"
 created = 2026-12-17 18:34:51+00:00
+started = 2026-12-17 18:41:42+00:00
+completed = 2026-12-17 19:07:33+00:00
+commit = "2d54c7afaa52fd0a7ea60a9b977848029f03f81e"
+
+[[tasks]]
+id = "T-2074"
+state = "completed"
+title = "Correct the opening sentences and list lines that say less than their command takes"
+description = "Changes docs/reference.md and tests/functional/test_reference_headings.py. A review on 2026-12-17 found 18 of the 78 texts T-2066 and T-2067 wrote false or misleading; the corrections and their evidence are in /tmp/claude-1000/s/986183282182/scratchpad/S-0355-corrections.md. The new test has one case per corrected sentence, each with a phrase the true sentence holds (amend --deviation, remove a Task, block a work item, land pull-request approves, land tag feature-close, relate a term of the category relation, and so on), failing on the branch as it is. Each sentence is checked against fgraph X --help before it is written. No heading, anchor or fenced block changes. Read only: src/flowgraph/command. Out of bounds: README.md, docs/guides."
+check = "bash -c 'uv run pytest -q tests/functional/test_reference_headings.py -k \"names_what_its_command_takes or names_its_command or says_in_words\"'"
+expected_output = "changed: docs/reference.md, the opening sentences of amend, remove, start, block, unblock, add spike, relate, land, land merge, land pull-request and land tag and the list lines of amend, remove, start, block, unblock, relate and about say what each command takes; tests/functional/test_reference_headings.py holds test_an_opening_sentence_names_what_its_command_takes"
+created = 2026-12-17 19:13:40+00:00
+started = 2026-12-17 19:14:15+00:00
+completed = 2026-12-17 19:27:34+00:00
+commit = "18797d38ef34c33b6b1717fc6f1f94ccd314225d"

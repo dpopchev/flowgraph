@@ -8,48 +8,48 @@ the model of the record is docs/domain-model.md.
 Each command of fgraph has a heading of its own, with its name in it, and a part of it a lower heading. The lists below link to each, in the pillars of fgraph and what belongs to none.
 
 - [Plan and deliver](#plan-and-deliver)
-  - [fgraph add](#fgraph-add) ([story](#fgraph-add-story), [upkeep](#fgraph-add-upkeep), [bug](#fgraph-add-bug), [spike](#fgraph-add-spike), [risk](#fgraph-add-risk), [feature](#fgraph-add-feature), [task](#fgraph-add-task), [term](#fgraph-add-term))
-  - [fgraph amend](#fgraph-amend) ([feature](#fgraph-amend-feature), [task](#fgraph-amend-task), [term](#fgraph-amend-term))
-  - [fgraph remove](#fgraph-remove)
-  - [fgraph reorder](#fgraph-reorder)
-  - [fgraph start](#fgraph-start)
-  - [fgraph block](#fgraph-block)
-  - [fgraph unblock](#fgraph-unblock)
-  - [fgraph complete](#fgraph-complete)
-  - [fgraph land](#fgraph-land) ([merge](#fgraph-land-merge), [gate](#fgraph-land-gate), [push](#fgraph-land-push), [pull-request](#fgraph-land-pull-request), [tag](#fgraph-land-tag))
-  - [fgraph sync](#fgraph-sync)
-  - [fgraph commit](#fgraph-commit)
-  - [fgraph status](#fgraph-status)
-  - [fgraph watch](#fgraph-watch)
-  - [fgraph flow](#fgraph-flow)
+  - [fgraph add](#fgraph-add) -- file a work item, a Feature, a Task or a term ([story](#fgraph-add-story), [upkeep](#fgraph-add-upkeep), [bug](#fgraph-add-bug), [spike](#fgraph-add-spike), [risk](#fgraph-add-risk), [feature](#fgraph-add-feature), [task](#fgraph-add-task), [term](#fgraph-add-term))
+  - [fgraph amend](#fgraph-amend) -- rewrite a work item, a Feature, a Task or a term; a started one with --deviation ([feature](#fgraph-amend-feature), [task](#fgraph-amend-task), [term](#fgraph-amend-term))
+  - [fgraph remove](#fgraph-remove) -- take a work item, a Task, a Feature or a term out of the record, with the reason
+  - [fgraph reorder](#fgraph-reorder) -- order the Backlog: put one item right before another
+  - [fgraph start](#fgraph-start) -- start a work item, a Feature or a Task
+  - [fgraph block](#fgraph-block) -- block a started work item, Task or Feature, with the reason and who it waits on
+  - [fgraph unblock](#fgraph-unblock) -- put a blocked work item, Task or Feature back to work
+  - [fgraph complete](#fgraph-complete) -- complete a Task with its commit, or a work item
+  - [fgraph land](#fgraph-land) -- land a work item on main, and set how it merges, the gate it passes, the push and the tag ([merge](#fgraph-land-merge), [gate](#fgraph-land-gate), [push](#fgraph-land-push), [pull-request](#fgraph-land-pull-request), [tag](#fgraph-land-tag))
+  - [fgraph sync](#fgraph-sync) -- merge main into the branch of a work item when main moved
+  - [fgraph commit](#fgraph-commit) -- commit the work of a Task in its worktree
+  - [fgraph status](#fgraph-status) -- list the work by bucket: Backlog, InProgress, Completed and Removed
+  - [fgraph watch](#fgraph-watch) -- follow the record live as the work moves
+  - [fgraph flow](#fgraph-flow) -- print the work items completed per week and their cycle time
 - [Knowledge and decisions](#knowledge-and-decisions)
-  - [fgraph note](#fgraph-note)
-  - [fgraph place](#fgraph-place)
-  - [fgraph verify](#fgraph-verify)
-  - [fgraph knowledge](#fgraph-knowledge)
-  - [fgraph show](#fgraph-show)
-  - [fgraph about](#fgraph-about)
+  - [fgraph note](#fgraph-note) -- note a finding, a decision or a deviation on an item; replace a decision with --supersedes
+  - [fgraph place](#fgraph-place) -- place a line of knowledge on the side of the project or the process
+  - [fgraph verify](#fgraph-verify) -- record the answer to the criterion of a completed work item
+  - [fgraph knowledge](#fgraph-knowledge) -- list the lines of knowledge of the record, by term or kind
+  - [fgraph show](#fgraph-show) -- show one item, a line or a term whole
+  - [fgraph about](#fgraph-about) -- list every link of an item, a Feature, a term or a file, or read a workflow over its terms
 - [Vocabulary and business model](#vocabulary-and-business-model)
-  - [fgraph terms](#fgraph-terms)
-  - [fgraph relate](#fgraph-relate)
-  - [fgraph graph](#fgraph-graph)
+  - [fgraph terms](#fgraph-terms) -- list the terms of the vocabulary and their meanings
+  - [fgraph relate](#fgraph-relate) -- relate two terms as is-a, part-of or a relation term
+  - [fgraph graph](#fgraph-graph) -- export the whole record as one JSON document
 - [In sync with the code](#in-sync-with-the-code)
-  - [fgraph shortfall](#fgraph-shortfall)
+  - [fgraph shortfall](#fgraph-shortfall) -- list where the record falls short of its vocabulary, or the gaps of a branch with --since
 - [Working with AI agents](#working-with-ai-agents)
-  - [fgraph brief](#fgraph-brief)
-  - [fgraph hand](#fgraph-hand)
-  - [fgraph scope](#fgraph-scope)
-  - [fgraph goal](#fgraph-goal)
-  - [fgraph context](#fgraph-context)
-  - [fgraph mcp](#fgraph-mcp)
+  - [fgraph brief](#fgraph-brief) -- print the whole brief of a work item for an agent
+  - [fgraph hand](#fgraph-hand) -- hand a started work item over to another agent
+  - [fgraph scope](#fgraph-scope) -- ask whether the brief of the started Task allows a write to a path
+  - [fgraph goal](#fgraph-goal) -- print the /goal line that starts the work items of a Feature
+  - [fgraph context](#fgraph-context) -- print the status, terms and standing lines a session starts from
+  - [fgraph mcp](#fgraph-mcp) -- serve the record to an agent session as tools
 - [Teams and releases](#teams-and-releases)
-  - [fgraph release](#fgraph-release)
-  - [fgraph tracker](#fgraph-tracker) ([plan](#fgraph-tracker-plan), [push](#fgraph-tracker-push), [drift](#fgraph-tracker-drift), [pull](#fgraph-tracker-pull))
-  - [fgraph record](#fgraph-record) ([push](#fgraph-record-push))
+  - [fgraph release](#fgraph-release) -- tag main with the next minor or patch version
+  - [fgraph tracker](#fgraph-tracker) -- keep the items in step with a tracker: plan, push to it, drift and pull ([plan](#fgraph-tracker-plan), [push](#fgraph-tracker-push), [drift](#fgraph-tracker-drift), [pull](#fgraph-tracker-pull))
+  - [fgraph record](#fgraph-record) -- carry the commits of the record to the remote of main ([push](#fgraph-record-push))
 - [Setting up](#setting-up)
-  - [fgraph init](#fgraph-init)
-  - [fgraph config](#fgraph-config) ([show](#fgraph-config-show), [set](#fgraph-config-set), [unset](#fgraph-config-unset))
-  - [fgraph seed](#fgraph-seed)
+  - [fgraph init](#fgraph-init) -- make the record in a repository
+  - [fgraph config](#fgraph-config) -- show the configuration of the record, set a key and undo a setting with unset ([show](#fgraph-config-show), [set](#fgraph-config-set), [unset](#fgraph-config-unset))
+  - [fgraph seed](#fgraph-seed) -- build a throwaway record for a session that needs one
 - [Every command](#every-command)
   - [The record a command reads](#the-record-a-command-reads)
   - [An id in any case](#an-id-in-any-case)
@@ -61,7 +61,7 @@ Each command of fgraph has a heading of its own, with its name in it, and a part
 
 ### fgraph add
 
-`fgraph add --help` lists the kinds it adds, and each kind prints its own:
+`fgraph add` files a work item, a Feature, a Task or a term in the record. `fgraph add --help` lists the kinds it adds, and each kind prints its own:
 `fgraph add story --help`.
 
 An add of a Story, an Upkeep, a Bug, a Spike, a Risk or a Feature given no `--about` still
@@ -245,7 +245,7 @@ fgraph add bug "A defect found" --filed-during S-0001 ...
 
 #### fgraph add story
 
-Add a Story with its
+`fgraph add story` files a Story, the work whose end is a behavior the user runs and did not have, with its Given, When and Then. Add a Story with its
 title and its one Given / When / Then, then list the record by bucket. The
 title names the outcome: a directional verb, the target metric or behavior,
 and the quantified shift or target state (`docs/domain-model.md`, Titles):
@@ -360,7 +360,7 @@ fgraph show S-0002
 
 #### fgraph add upkeep
 
-An Upkeep is work that keeps a behavior and changes the inside, such as a
+`fgraph add upkeep` files an Upkeep, the work that keeps a behavior and changes its inside, with its Given, When and Then. An Upkeep is work that keeps a behavior and changes the inside, such as a
 split of a module. Its criterion is a Given / When whose When already runs,
 and its Then, one state or as invariants or as cases, says it still holds. Its id
 counts on its own, `U-0001`:
@@ -404,7 +404,7 @@ An Upkeep is kept as `items/U-0001.toml`, its Tasks inside it.
 
 #### fgraph add bug
 
-A Bug is a behavior that fails. Its criterion is what is observed and what is
+`fgraph add bug` files a Bug, a behavior that fails, with what was observed, what was expected and how it is reproduced. A Bug is a behavior that fails. Its criterion is what is observed and what is
 expected instead, the commands that reproduce it from an empty repository and what it was seen on, and its id
 counts on its own, `B-0001`. `--steps` is free text, never blank. `--seen-on` takes a version
 (0.58.0, v0.58.0 or fgraph 0.58.0) or a commit sha of 7 to 40 hex digits; any other text is
@@ -458,7 +458,7 @@ neither.
 
 #### fgraph add spike
 
-A Spike is a question to answer. Its criterion is a hypothesis, a yes/no
+`fgraph add spike` files a Spike, a question to answer, with a hypothesis answered yes or no, or with options compared on measures. A Spike is a question to answer. Its criterion is a hypothesis, a yes/no
 question, and it is completed with the decision that answers it and the yes
 or no of the hypothesis. Its id counts on its own, `Q-0001`, Q for question:
 
@@ -570,7 +570,7 @@ read as a Spike nor renamed.
 
 #### fgraph add risk
 
-A Risk is an event that may happen. Its title names the event, and its criterion is what is
+`fgraph add risk` files a Risk, an event that may happen, with its trigger and its impact. A Risk is an event that may happen. Its title names the event, and its criterion is what is
 observed when it happens, what it costs then and, where one is given, what is planned for it
 while it is open. Its id counts on its own, `R-0001`:
 
@@ -663,7 +663,7 @@ a Feature: `fgraph about` and `fgraph goal` of the Feature still warn of its Ris
 
 #### fgraph add feature
 
-A Feature groups work items toward one bigger outcome. It states one or more
+`fgraph add feature` files a Feature, a bigger outcome that groups work items, with its criteria. A Feature groups work items toward one bigger outcome. It states one or more
 criteria, what the user experiences, and holds no Task. A work item is added
 under it with `--parent`; without one it stands alone:
 
@@ -782,7 +782,7 @@ is part of the Backlog and just holds its work items, so no heading
 
 #### fgraph add task
 
-Write the Tasks of a Story, then show it with them. A Task title is
+`fgraph add task` files a Task under a work item, with its title, its expected output and its check. Write the Tasks of a Story, then show it with them. A Task title is
 an action verb and its work object, with no arrow or target state; `--output`
 says what is there once the Task is completed, the result written once:
 
@@ -873,7 +873,7 @@ fgraph complete T-0001 --commit 8c1d2e4
 
 #### fgraph add term
 
-A term is never named as an id, in any case: `fgraph add term` refuses it, and a term
+`fgraph add term` adds a term of the vocabulary, with its meaning, to the record. A term is never named as an id, in any case: `fgraph add term` refuses it, and a term
 added before under such a name keeps its file.
 
 ```sh
@@ -883,7 +883,7 @@ fgraph add term f15 --means "a meaning"
 
 ### fgraph amend
 
-A work item still in Backlog is rewritten with `fgraph amend`: its title, its
+`fgraph amend` rewrites a work item, a Feature or a Task, each part by its own option, in Backlog as it is and once started with `--deviation`, and a term in place. A work item still in Backlog is rewritten with `fgraph amend`: its title, its
 description and each part of its criterion, each by its own option. A part
 without its option stays as it was, and so do its Tasks and its place in the
 queue:
@@ -1213,7 +1213,7 @@ alone` on the branch of a work item.
 
 ### fgraph remove
 
-A work item filed by mistake or superseded is removed from the Backlog with
+`fgraph remove` takes a work item, a Feature, a Task or a term out of the record, with the reason, whether in Backlog or started, and deletes nothing. A work item filed by mistake or superseded is removed from the Backlog with
 the reason. Nothing is deleted: it is kept with its Tasks, apart from the
 flow, and `fgraph status` lists it under Removed:
 
@@ -1464,7 +1464,7 @@ checkout on main and the branch of the worktree, as `R-0001 is removed on main, 
 
 ### fgraph reorder
 
-The Backlog is a queue: `fgraph status` lists it in the order the work is to
+`fgraph reorder` orders the Backlog by putting one item right before another. The Backlog is a queue: `fgraph status` lists it in the order the work is to
 be pulled. A work item joins the end of the queue when it is added, whatever
 its kind, and so does a Feature; `fgraph reorder` puts one right before
 another:
@@ -1578,7 +1578,7 @@ were added, then the work items under a Feature as they were added.
 
 ### fgraph start
 
-Start a Story once it has a Task, then start its Tasks one by one. `fgraph
+`fgraph start` starts a work item, a Feature (through its first work item) or a Task, and with no id the first item of the Backlog that can start. Start a Story once it has a Task, then start its Tasks one by one. `fgraph
 start` takes a Story id or a Task id, or none, and then the first `fgraph status`
 marks; with the development on, the start of a Story names its branch:
 
@@ -1946,7 +1946,7 @@ work item only when none of it is started.
 
 ### fgraph block
 
-A started Task that cannot go on is blocked, with the reason and who or what
+`fgraph block` blocks a started work item, Task or Feature, with the reason and who or what it waits on. A started Task that cannot go on is blocked, with the reason and who or what
 it waits on. It stays in InProgress and `fgraph show` lists it as blocked:
 
 ```sh
@@ -2130,7 +2130,7 @@ it first`.
 
 ### fgraph unblock
 
-A blocked Task or Feature is unblocked once it can go on. It is started again, with the started time it
+`fgraph unblock` puts a blocked work item, Task or Feature back to work. A blocked Task or Feature is unblocked once it can go on. It is started again, with the started time it
 had, and can be completed or blocked once more:
 
 ```sh
@@ -2164,7 +2164,7 @@ stands: the line after it says `not started:` and why, as after a completion
 
 ### fgraph complete
 
-Complete each Task with the commit that holds its work, then the Story with
+`fgraph complete` completes a Task with the commit that holds its work, or a work item once its Tasks are completed. Complete each Task with the commit that holds its work, then the Story with
 the commit on `main` that holds it. `--commit` is a sha of 7 to 40 hex digits;
 with the development on `fgraph` looks it up in git, and with it off it is kept
 as given. With the development on that commit holds only files the Task names:
@@ -2453,7 +2453,7 @@ fgraph complete F-0001 --commit 677f9b0
 
 ### fgraph land
 
-In a git repository whose record has the development on, `fgraph land` does
+`fgraph land` lands a work item on `main` in one step, and merges the branch, or with a pull request waits for the host to, gates it, and pushes and tags when the record says so. In a git repository whose record has the development on, `fgraph land` does
 the landing in one step, run in the checkout of `main` once every Task of the
 Story is completed on its branch. The message of the merge commit is yours:
 
@@ -2508,7 +2508,7 @@ merge is held: a Feature the record does not hold refuses the landing before
 
 #### fgraph land merge
 
-The development says how a landing merges when the record names a way:
+`fgraph land merge` sets how a landing merges the branch of a work item into `main`, by merge-commit, squash, fast-forward or pull-request. The development says how a landing merges when the record names a way:
 
 ```toml
 [development]
@@ -2608,7 +2608,7 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 
 #### fgraph land gate
 
-The development gates a landing when the record names a command:
+`fgraph land gate` runs the command the record names on a work item before it lands, and stops the landing when it fails. The development gates a landing when the record names a command:
 
 ```toml
 [development]
@@ -2677,7 +2677,7 @@ back.
 
 #### fgraph land push
 
-The delivery pushes a landing to the remote of `main` when the record says so:
+`fgraph land push` pushes `main` to its remote after a landing. The delivery pushes a landing to the remote of `main` when the record says so:
 
 ```toml
 [development]
@@ -2800,7 +2800,7 @@ where it is held as written and the landing is refused as above.
 
 #### fgraph land pull-request
 
-With `merge = "pull-request"` the landing is left to a pull request on the
+`fgraph land pull-request` leaves the landing to a pull request on the host of the remote, so fgraph merges nothing into `main` itself, and under `approver = "agent"` with a tracker it approves and completes that pull request. With `merge = "pull-request"` the landing is left to a pull request on the
 host of the remote. The first run checks the merge as any way does -- the
 Tasks completed, the gate -- drops it, pushes the branch to the remote `main`
 tracks and names the command that opens its pull request: nothing is merged,
@@ -3040,7 +3040,7 @@ fgraph land S-0001
 
 #### fgraph land tag
 
-The delivery tags `main` at a landing when the record says so:
+`fgraph land tag` tags `main` at the landing that completes a Feature (`feature-close`), and with `close` also at one that completes a work item standing alone, and tags nothing by default (`none`). The delivery tags `main` at a landing when the record says so:
 
 ```toml
 [delivery]
@@ -3127,7 +3127,7 @@ release --version v0.1.0`, with `--approved` at its end where `delivery.approver
 
 ### fgraph sync
 
-When `main` moved since the start -- another work item landed first --
+`fgraph sync` merges `main` into the branch of a started work item. When `main` moved since the start -- another work item landed first --
 `fgraph sync`, run in the worktree of the started work item, merges the local
 branch `main` into its branch by one merge commit, never a rebase and with no
 fetch:
@@ -3163,7 +3163,7 @@ untracked file is left alone).
 
 ### fgraph commit
 
-`fgraph commit T-0001 --message TEXT` commits the work of a Task: every file changed and not committed in
+`fgraph commit` commits the work of a Task in its worktree, with the ids of the work item and the Task in the message. `fgraph commit T-0001 --message TEXT` commits the work of a Task: every file changed and not committed in
 the work tree of the started Task, in one commit whose message is the text given with the ids of
 the work item and the Task at its end. A message that already ends in those ids, in either spelling, has them stripped first, so they are cited once, and the error output then says one line for it (B-0117). It commits a named file removed with `git rm` and both
 paths of a named `git mv`, so the brief names both paths of a rename (B-0062). It says the sha, which `fgraph complete` takes, and does
@@ -3200,7 +3200,7 @@ fgraph commit T-0001 --message 'fix: name the gate'
 
 ### fgraph status
 
-The buckets past the Backlog list the last one in on top: InProgress the work
+`fgraph status` lists the work of the record by bucket. The buckets past the Backlog list the last one in on top: InProgress the work
 item started last, Completed the one completed last. Work items started or
 completed at one time are listed by kind and number. A Feature is placed
 among them by its work items: under InProgress by the one started last, under
@@ -3705,7 +3705,7 @@ fgraph flow --about shipment --weeks 3 --format json
 
 ### fgraph note
 
-A work item keeps what the work learned as lines of knowledge. `fgraph note`
+`fgraph note` adds a finding, a decision or a deviation to a work item, or a progress note to a Task. A work item keeps what the work learned as lines of knowledge. `fgraph note`
 appends a finding, a decision or a deviation to a work item in any state, Completed and Removed included,
 as one write and one commit of the record; `fgraph show` lists the lines after
 the Tasks, each with its kind, the date it was noted and its text, and no
@@ -3892,7 +3892,7 @@ R-0001#1` prints a line of a Risk, and `fgraph place R-0001#1 --side project` se
 
 ### fgraph place
 
-A line noted with no side is placed later with `fgraph place REF --side project` or
+`fgraph place` places a line of knowledge on the side of the project or the side of the process. A line noted with no side is placed later with `fgraph place REF --side project` or
 `fgraph place REF --side process`, REF a ref `fgraph knowledge` lists, in any spelling
 of its id. The key `side` is written once into the table of that line, and its text, its
 ref, its kind, its mark and every other line stay as noted: the one exception to a line
@@ -3914,7 +3914,7 @@ fgraph knowledge --side process
 
 ### fgraph verify
 
-A completed Story, Bug or Upkeep is closed on a question: does its criterion
+`fgraph verify` records the answer to the criterion of a completed work item, run on `main`. A completed Story, Bug or Upkeep is closed on a question: does its criterion
 hold on `main`? The run of the criterion is the agent's; `fgraph verify` keeps
 the answer yes with what the run printed and the day, as one write and one
 commit of the record, `fgraph: verify S-0001 in the record`. It is a fact of the
@@ -4110,7 +4110,7 @@ fgraph knowledge --format xml
 
 ### fgraph show
 
-The steps of done of a completed work item end the text of `fgraph show` under
+`fgraph show` prints one item, one line of knowledge or one term whole. The steps of done of a completed work item end the text of `fgraph show` under
 `Done`, and its JSON holds them under `done`, `null` until the work item is
 completed: the six steps
 merged, tests, record, tagged, pushed, installed, each `yes`, `no` or `off`. Merged is `yes` with the commit when `main` holds it; tests is `off` with no
@@ -4581,7 +4581,7 @@ that JSON, with no argument of its own.
 
 ### fgraph terms
 
-A term is a node of the record with no flow, kept by its name:
+`fgraph terms` lists the terms of the vocabulary with their meanings. A term is a node of the record with no flow, kept by its name:
 
 ```sh
 fgraph add term gate --means "a check every deliverable passes before it lands"
@@ -4674,7 +4674,7 @@ as before; `--category` keeps of a workflow drawn its terms of that category alo
 
 ### fgraph relate
 
-Two terms are related by one of the two kinds fgraph keeps, `is-a` or `part-of`, with `fgraph
+`fgraph relate` relates two terms as `is-a`, `part-of` or a term of the category relation, and takes a relation back with `--remove`. Two terms are related by one of the two kinds fgraph keeps, `is-a` or `part-of`, with `fgraph
 relate`; each side shows the relation:
 
 ```sh
@@ -5012,7 +5012,7 @@ fgraph brief S-0002 --not-named
 
 ### fgraph hand
 
-A started work item is handed to another agent, or to one when it holds none,
+`fgraph hand` hands a started work item over to another agent, by name. A started work item is handed to another agent, or to one when it holds none,
 with `fgraph hand ID --agent NAME`, the name required. It says `handed S-0001
 to opus-b2` and commits `fgraph: hand S-0001 to opus-b2 in the record`; the agent
 is replaced and the file keeps no history of the ones before it. With the
@@ -5033,7 +5033,7 @@ fgraph hand S-0001 --agent opus-b2    # on main
 
 ### fgraph scope
 
-A PreToolUse hook asks before a write whether the brief allows it: `fgraph scope PATH` exits 0
+`fgraph scope` tells whether the brief of the started Task allows a write to a path. A PreToolUse hook asks before a write whether the brief allows it: `fgraph scope PATH` exits 0
 when the brief of the started Task names the path or git ignores it, 1 with one line on the error
 output when it does not, and 2 on a refusal. The tree of the path decides the work item, wherever
 fgraph runs; under the trunk the checkout is answered by the started Task. It writes nothing.
@@ -5048,7 +5048,7 @@ fgraph scope other.txt
 
 ### fgraph goal
 
-`fgraph goal F-0001` prints one `/goal` line for a developer to paste into Claude
+`fgraph goal` prints the `/goal` line that starts the work items of a Feature. `fgraph goal F-0001` prints one `/goal` line for a developer to paste into Claude
 Code, naming the work items of the Feature in Backlog in the order they start. It
 reads the record and writes nothing, and fgraph never sets the goal itself. The ids,
 `development.parallel` and the hours come from the record and the option; the rest
@@ -5109,7 +5109,7 @@ fgraph context --budget 10
 
 ### fgraph mcp
 
-An agent session reads the record with no shell through `fgraph mcp`, a stdio
+`fgraph mcp` serves the record to an agent session as tools, over stdio. An agent session reads the record with no shell through `fgraph mcp`, a stdio
 server of the Model Context Protocol: the session starts it, lists its tools
 and calls them; each call is a run of fgraph in the directory it names,
 the checkout of main or the worktree of a work item, and is given what the command
@@ -5507,7 +5507,7 @@ fgraph release --yes --approved
 
 #### fgraph tracker plan
 
-`tracker.name` names the tracker the record mirrors its items in, `azure-devops`
+`fgraph tracker plan` prints, for each item, what its counterpart in the tracker would take. `tracker.name` names the tracker the record mirrors its items in, `azure-devops`
 alone; left out it is none, and no tracker is set. `fgraph tracker plan` prints,
 one line per Feature and work item and per Risk, its id and what its counterpart in the tracker
 would take, and makes no call to the tracker and reads no token unless
@@ -5883,7 +5883,7 @@ people wrote in the team's tracker.
 
 #### fgraph record push
 
-`[delivery] main` says how the remote `main` takes the commits of `main`:
+`fgraph record push` carries the commits of the record on `main` to the remote. `[delivery] main` says how the remote `main` takes the commits of `main`:
 `push`, the default, or `pull-request`, where a policy of the host refuses every
 direct push of `main`. Under `pull-request`, with a tracker set and
 `development.approver = agent`, `fgraph record push`, run on `main`, carries the
@@ -5984,7 +5984,7 @@ record does not hold (B-0061).
 
 ### fgraph config
 
-A record is layered by its configuration, the file `.fgraph/config.toml`, a
+`fgraph config` shows the configuration of the record, sets a key and takes a setting back with unset. A record is layered by its configuration, the file `.fgraph/config.toml`, a
 table per layer: the developer's request of 2026-11-21. fgraph keeps the
 items and their lifecycle always. The development beside the source code --
 the branch and the worktree of a start, the scoping of a branch, the landing
@@ -6098,7 +6098,7 @@ fgraph land S-0001
 
 #### fgraph config show
 
-The configuration is shown and set through `fgraph config`, so
+`fgraph config show` lists every key of the configuration with its value. The configuration is shown and set through `fgraph config`, so
 `.fgraph/config.toml` is no longer written by hand. `fgraph config show` lists
 every key of the configuration, dotted, with its value as the file writes it,
 one a line. A key the file lacks is listed at its default, so a record without
@@ -6192,7 +6192,7 @@ exits 2 naming `time.zone`. Times stay stored in UTC.
 
 #### fgraph config set
 
-`fgraph config set KEY VALUE` writes that one key into the file and keeps the
+`fgraph config set` writes one key of the configuration into the file of the record. `fgraph config set KEY VALUE` writes that one key into the file and keeps the
 others; a record without the file gains it:
 
 ```sh
@@ -6359,7 +6359,7 @@ fgraph config set development.parallel 2
 
 #### fgraph config unset
 
-`fgraph config unset KEY` takes a key back to its default: it removes the key
+`fgraph config unset` takes a key of the configuration back to its default. `fgraph config unset KEY` takes a key back to its default: it removes the key
 from the file, and a table left with no key with it. A key with no default,
 `development.parallel` or `development.gate`, is then `none` again. It is
 committed as a set is, under `fgraph: unset development.gate in the record`,
@@ -6380,7 +6380,7 @@ every command, and is mended in the file.
 
 ### fgraph seed
 
-`fgraph seed DIR` builds a throwaway record for a session that needs one, in one command:
+`fgraph seed` builds a throwaway record, with the state its options name, for a session that needs one. `fgraph seed DIR` builds a throwaway record for a session that needs one, in one command:
 a git repository on `main` at DIR, made with `fgraph init`, and the state its options name.
 DIR must not exist or be empty, and its parent must exist; otherwise it exits 2 and writes
 nothing. Each step is a run of fgraph itself with DIR as its working directory, and it prints one

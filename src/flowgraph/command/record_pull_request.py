@@ -114,6 +114,12 @@ def judged(
         raise OutsideRecordError("\n".join(lines))
 
 
+def written(commits: Sequence[CommitAhead]) -> int:
+    """How many of the commits change a file: a commit that changes none, as the merge of a
+    catch-up does, is carried and not counted. judged reads every commit."""
+    return sum(1 for each in commits if each.files)
+
+
 def tracked_record(config: Config, work_tree: WorkTree, open_tracker: OpenTracker) -> Tracked:
     """The tracker a record-pull-request is opened in, linked to no work item.
 
@@ -185,14 +191,14 @@ def carry(
         held = found(RECORD_BRANCH, tracked)
     active = held if isinstance(held, Active) else _opened(tracked)
     if not tracked.approves:  # the merge of the developer is the approval: nothing is waited for
-        return LeftOpen(len(commits), active.url, FOR_THE_DEVELOPER.format(url=active.url))
+        return LeftOpen(written(commits), active.url, FOR_THE_DEVELOPER.format(url=active.url))
     said, done = approved(active, tracked, MergeKind.MERGE_COMMIT)
     again = partial(approved, active, tracked, MergeKind.MERGE_COMMIT)
     asked = (RECORD_BRANCH, tracked, now, wait, WAIT_BOUND, WAIT_INTERVAL, WAIT_READS)
     pull = settled(*asked) if done else settled(*asked, again)
     if isinstance(pull, Completed):
-        return Carried(len(commits), pull.url, _caught_up(pull, work_tree))
-    return LeftOpen(len(commits), active.url, "" if done else said)
+        return Carried(written(commits), pull.url, _caught_up(pull, work_tree))
+    return LeftOpen(written(commits), active.url, "" if done else said)
 
 
 def _pushed(work_tree: WorkTree) -> None:

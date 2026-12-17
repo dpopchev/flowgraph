@@ -79,7 +79,7 @@ def test_a_record_commit_the_pull_request_lacks_is_carried_beside_the_completion
     outcome = fgraph(LAND, checkout, repo, tracker)
     last = outcome.out.splitlines()[-1]
     by = f"by its record-pull-request {PULLS}/2 at {repo.remote().heads['main'][:7]}"
-    # The count is left out: a merge of the catch-up is counted today, and B-0218 cuts that.
+    # The count is left out: a merge of the catch-up changes no file, so B-0218 does not count it.
     assert (outcome.status, last.startswith("carried "), last.endswith(by), repo.ahead("main")) == (
         0,
         True,

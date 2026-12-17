@@ -136,7 +136,7 @@ def test_a_merge_made_by_the_catch_up_is_carried(
     repo.catch_up(checkout, "main")
     outcome = run(RECORD_PUSH, checkout, repo, tracker)
     merge = repo.remote().heads["main"][:7]
-    line = f"carried 2 commits of the record to main by its record-pull-request {URL} at {merge}\n"
+    line = f"carried 1 commit of the record to main by its record-pull-request {URL} at {merge}\n"
     assert outcome == Outcome(0, line, "")
 
 

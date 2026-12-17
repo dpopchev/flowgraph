@@ -2281,8 +2281,9 @@ commit of the record is carried by a new pull request. The key is the developer'
 after the fetch, before anything else, a commit `main` holds beyond its remote
 that changes a file outside the record folder (the folder `git config
 fgraph.record` names, where it names one) is refused with exit 2, one line per such
-commit, `main` not moved and no tracker opened. A merge made by the catch-up
-changes no file of its own and is carried.
+commit, `main` not moved and no tracker opened. A commit that changes no file, as the
+merge made by the catch-up does, is carried and not counted: `carried N commits of the
+record` and `N commits of the record wait` count the commits that change a file.
 
 Once completed, the pull request is read again every 10 s, for at most 30 reads
 and no longer than 300 s, a completion a policy refused asked again before each

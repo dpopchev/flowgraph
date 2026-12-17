@@ -19,6 +19,11 @@ depends_on = [
     "S-0349",
 ]
 
+[verified]
+answer = "yes"
+text = "Runs on main at 9a83b2005. The 40 commands of docs/guides/teams-and-releases.md typed in order from an empty folder, git remote -v showing ../remote.git alone before each push, tag, landing and clone: each exits 0 and prints the lines the page shows. The bare remote holds v0.1.0 alone; the second clone reads S-0001 tagged v0.1.0 and pushed; the release after the Upkeep names v0.1.1 and tags nothing. The three blocks fenced bash are each marked by the sentence above them and were not run; my-org is the only organization, no host address, the token kept out of the record; the line on other hosts holds by src/flowgraph/command/land_pull.py. Read in some 13 to 15 minutes; pull request, branch, Bug and cycle time are used and not said: kept for U-0133."
+on = 2026-12-17 17:18:52+00:00
+
 [criterion]
 given = "an empty directory, git, and fgraph on the path"
 when = "a newcomer follows the link of the pillar teams and releases in README.md and types the commands of the guide in order in one shell"

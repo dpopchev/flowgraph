@@ -1,8 +1,9 @@
 """The Mermaid flowchart of the terms of fgraph terms --format mermaid (S-0296).
 
 One node per term, its id the prefix t_ and the name with each - written _, its label the name in
-quotes; one edge per relation whose two ends are drawn, is-a before part-of. The lines are checked
-by their text, no renderer being run.
+quotes; one edge per relation whose two ends are drawn, is-a before part-of, then the relations a
+user declared, each labelled by its name. The lines are checked by their text, no renderer being
+run.
 """
 
 from collections.abc import Sequence
@@ -38,6 +39,9 @@ def terms_mermaid(store: Store, names: Sequence[str] = (), category: Category | 
         for kind, targets in (("is-a", term.is_a), ("part-of", term.part_of))
         for target in targets
         if target in drawn
+    )
+    edges += sorted(
+        (term.name, by, to) for term in terms for by, to in term.relations if to in drawn
     )
     lines += [
         f"  {node_id(source)} -->|{kind}| {node_id(target)}" for source, kind, target in edges

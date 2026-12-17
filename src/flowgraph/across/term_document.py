@@ -61,7 +61,8 @@ def terms_json(store: Store, names: Sequence[str] = (), category: Category | Non
 
     The names alone, when given; every term of the record for none. The side is that of the term.
     A term with a category has the key category, and one with none has no such key; with a
-    category given, the terms of it alone.
+    category given, the terms of it alone. A term that starts a relation a user declared has the
+    key relations, and one that starts none has no such key.
     """
     terms = terms_held(store, names, category)
     document = [
@@ -72,6 +73,11 @@ def terms_json(store: Store, names: Sequence[str] = (), category: Category | Non
             "part_of": list(term.part_of),
             "side": term_of(term.name, term.side).value,
             **({} if term.category is None else {"category": term.category.value}),
+            **(
+                {"relations": relations_json((term.name, *pair) for pair in term.relations)}
+                if term.relations
+                else {}
+            ),
         }
         for term in terms
     ]

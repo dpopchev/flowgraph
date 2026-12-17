@@ -170,9 +170,13 @@ def terms_held(
 
 
 def _line(term: Term) -> str:
-    """One line of fgraph terms: the name, the meaning, then the category in brackets when set."""
+    """One line of fgraph terms: the name, the meaning, then the category in brackets when set.
+
+    Under it a line for each relation a user declared that the term starts.
+    """
     kept = "" if term.category is None else f"  ({term.category.value})"
-    return f"  {term.name}  {term.meaning}{kept}\n"
+    held = "".join(f"    {term.name} {by} {to}\n" for by, to in term.relations)
+    return f"  {term.name}  {term.meaning}{kept}\n{held}"
 
 
 def terms_text(store: Store, names: Sequence[str] = (), category: Category | None = None) -> str:

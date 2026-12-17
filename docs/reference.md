@@ -8,48 +8,48 @@ the model of the record is docs/domain-model.md.
 Each command of fgraph has a heading of its own, with its name in it, and a part of it a lower heading. The lists below link to each, in the pillars of fgraph and what belongs to none.
 
 - [Plan and deliver](#plan-and-deliver)
-  - [fgraph add](#fgraph-add) ([story](#fgraph-add-story), [upkeep](#fgraph-add-upkeep), [bug](#fgraph-add-bug), [spike](#fgraph-add-spike), [risk](#fgraph-add-risk), [feature](#fgraph-add-feature), [task](#fgraph-add-task), [term](#fgraph-add-term))
-  - [fgraph amend](#fgraph-amend) ([feature](#fgraph-amend-feature), [task](#fgraph-amend-task), [term](#fgraph-amend-term))
-  - [fgraph remove](#fgraph-remove)
-  - [fgraph reorder](#fgraph-reorder)
-  - [fgraph start](#fgraph-start)
-  - [fgraph block](#fgraph-block)
-  - [fgraph unblock](#fgraph-unblock)
-  - [fgraph complete](#fgraph-complete)
-  - [fgraph land](#fgraph-land) ([merge](#fgraph-land-merge), [gate](#fgraph-land-gate), [push](#fgraph-land-push), [pull-request](#fgraph-land-pull-request), [tag](#fgraph-land-tag))
-  - [fgraph sync](#fgraph-sync)
-  - [fgraph commit](#fgraph-commit)
-  - [fgraph status](#fgraph-status)
-  - [fgraph watch](#fgraph-watch)
-  - [fgraph flow](#fgraph-flow)
+  - [fgraph add](#fgraph-add) -- file a work item, a Feature, a Task or a term ([story](#fgraph-add-story), [upkeep](#fgraph-add-upkeep), [bug](#fgraph-add-bug), [spike](#fgraph-add-spike), [risk](#fgraph-add-risk), [feature](#fgraph-add-feature), [task](#fgraph-add-task), [term](#fgraph-add-term))
+  - [fgraph amend](#fgraph-amend) -- rewrite an item or a term still in Backlog ([feature](#fgraph-amend-feature), [task](#fgraph-amend-task), [term](#fgraph-amend-term))
+  - [fgraph remove](#fgraph-remove) -- take a work item filed by mistake out of the Backlog, with the reason
+  - [fgraph reorder](#fgraph-reorder) -- order the Backlog: put one item right before another
+  - [fgraph start](#fgraph-start) -- start a work item or one of its Tasks
+  - [fgraph block](#fgraph-block) -- block a started Task, with the reason and who it waits on
+  - [fgraph unblock](#fgraph-unblock) -- put a blocked Task or Feature back to work
+  - [fgraph complete](#fgraph-complete) -- complete a Task with its commit, or a work item
+  - [fgraph land](#fgraph-land) -- land a work item on main, and set how it merges, the gate it passes, the push and the tag ([merge](#fgraph-land-merge), [gate](#fgraph-land-gate), [push](#fgraph-land-push), [pull-request](#fgraph-land-pull-request), [tag](#fgraph-land-tag))
+  - [fgraph sync](#fgraph-sync) -- merge main into the branch of a work item when main moved
+  - [fgraph commit](#fgraph-commit) -- commit the work of a Task in its worktree
+  - [fgraph status](#fgraph-status) -- list the work by bucket: Backlog, InProgress, Completed and Removed
+  - [fgraph watch](#fgraph-watch) -- follow the record live as the work moves
+  - [fgraph flow](#fgraph-flow) -- print the work items completed per week and their cycle time
 - [Knowledge and decisions](#knowledge-and-decisions)
-  - [fgraph note](#fgraph-note)
-  - [fgraph place](#fgraph-place)
-  - [fgraph verify](#fgraph-verify)
-  - [fgraph knowledge](#fgraph-knowledge)
-  - [fgraph show](#fgraph-show)
-  - [fgraph about](#fgraph-about)
+  - [fgraph note](#fgraph-note) -- note a finding, a decision or a deviation on an item; replace a decision with --supersedes
+  - [fgraph place](#fgraph-place) -- place a line of knowledge on the side of the project or the process
+  - [fgraph verify](#fgraph-verify) -- record the answer to the criterion of a completed work item
+  - [fgraph knowledge](#fgraph-knowledge) -- list the lines of knowledge of the record, by term or kind
+  - [fgraph show](#fgraph-show) -- show one item, a line or a term whole
+  - [fgraph about](#fgraph-about) -- list every link of an item, or read a workflow over its terms
 - [Vocabulary and business model](#vocabulary-and-business-model)
-  - [fgraph terms](#fgraph-terms)
-  - [fgraph relate](#fgraph-relate)
-  - [fgraph graph](#fgraph-graph)
+  - [fgraph terms](#fgraph-terms) -- list the terms of the vocabulary and their meanings
+  - [fgraph relate](#fgraph-relate) -- relate two terms as is-a or part-of
+  - [fgraph graph](#fgraph-graph) -- export the whole record as one JSON document
 - [In sync with the code](#in-sync-with-the-code)
-  - [fgraph shortfall](#fgraph-shortfall)
+  - [fgraph shortfall](#fgraph-shortfall) -- list where the record falls short of its vocabulary, or the gaps of a branch with --since
 - [Working with AI agents](#working-with-ai-agents)
-  - [fgraph brief](#fgraph-brief)
-  - [fgraph hand](#fgraph-hand)
-  - [fgraph scope](#fgraph-scope)
-  - [fgraph goal](#fgraph-goal)
-  - [fgraph context](#fgraph-context)
-  - [fgraph mcp](#fgraph-mcp)
+  - [fgraph brief](#fgraph-brief) -- print the whole brief of a work item for an agent
+  - [fgraph hand](#fgraph-hand) -- hand a started work item over to another agent
+  - [fgraph scope](#fgraph-scope) -- ask whether the brief of the started Task allows a write to a path
+  - [fgraph goal](#fgraph-goal) -- print the /goal line that starts the work items of a Feature
+  - [fgraph context](#fgraph-context) -- print the status, terms and standing lines a session starts from
+  - [fgraph mcp](#fgraph-mcp) -- serve the record to an agent session as tools
 - [Teams and releases](#teams-and-releases)
-  - [fgraph release](#fgraph-release)
-  - [fgraph tracker](#fgraph-tracker) ([plan](#fgraph-tracker-plan), [push](#fgraph-tracker-push), [drift](#fgraph-tracker-drift), [pull](#fgraph-tracker-pull))
-  - [fgraph record](#fgraph-record) ([push](#fgraph-record-push))
+  - [fgraph release](#fgraph-release) -- tag main with the next minor or patch version
+  - [fgraph tracker](#fgraph-tracker) -- keep the items in step with a tracker: plan, push to it, drift and pull ([plan](#fgraph-tracker-plan), [push](#fgraph-tracker-push), [drift](#fgraph-tracker-drift), [pull](#fgraph-tracker-pull))
+  - [fgraph record](#fgraph-record) -- carry the commits of the record to the remote of main ([push](#fgraph-record-push))
 - [Setting up](#setting-up)
-  - [fgraph init](#fgraph-init)
-  - [fgraph config](#fgraph-config) ([show](#fgraph-config-show), [set](#fgraph-config-set), [unset](#fgraph-config-unset))
-  - [fgraph seed](#fgraph-seed)
+  - [fgraph init](#fgraph-init) -- make the record in a repository
+  - [fgraph config](#fgraph-config) -- show the configuration of the record, set a key and undo a setting with unset ([show](#fgraph-config-show), [set](#fgraph-config-set), [unset](#fgraph-config-unset))
+  - [fgraph seed](#fgraph-seed) -- build a throwaway record for a session that needs one
 - [Every command](#every-command)
   - [The record a command reads](#the-record-a-command-reads)
   - [An id in any case](#an-id-in-any-case)

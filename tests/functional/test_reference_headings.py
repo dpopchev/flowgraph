@@ -5,6 +5,7 @@ the parts of add, config, tracker and record, each stands under the heading `fgr
 list Find a command at the top of the page links to it.
 """
 
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -19,6 +20,9 @@ pytestmark = pytest.mark.functional
 REFERENCE = Path(__file__).parents[2] / "docs" / "reference.md"
 LIST = "Find a command"
 WITH_PARTS = ("add", "config", "tracker", "record")
+BULLET = re.compile(r"^ *- \[(fgraph [^\]]+)\]\(#[^)]*\)(.*)$")
+PARTS = re.compile(r" \((\[[^\]]+\]\(#[^)]*\)(, )?)+\)")
+WORDS_AFTER_NAME = re.compile(r"^ -- \S+( \S+){2,}")
 
 
 def command_headings() -> list[str]:
@@ -51,3 +55,18 @@ def test_the_list_at_the_top_links_to_a_command(heading: str) -> None:
 def test_no_two_headings_of_the_reference_share_an_anchor() -> None:
     counted = Counter(slug(heading) for heading in headings(reference()))
     assert [anchor for anchor, count in counted.items() if count > 1] == []
+
+
+def list_lines() -> dict[str, str]:
+    """What follows its link on the line of each command of the list Find a command, parts cut."""
+    found: dict[str, str] = {}
+    for line in section(reference(), LIST).splitlines():
+        match = BULLET.match(line)
+        if match is not None:
+            found[match.group(1)] = PARTS.sub("", match.group(2))
+    return found
+
+
+@pytest.mark.parametrize("heading", [h for h in command_headings() if len(h.split()) == 2])
+def test_the_list_says_in_words_what_a_command_is_for(heading: str) -> None:
+    assert WORDS_AFTER_NAME.match(list_lines()[heading]) is not None

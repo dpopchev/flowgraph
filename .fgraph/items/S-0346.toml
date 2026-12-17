@@ -60,3 +60,15 @@ description = "Changes docs/reference.md (every command that records the workflo
 check = "bash -c 'uv run pytest -q tests/functional/test_mcp_workflow.py && grep -qF \"activities (3)\" docs/reference.md && grep -qF \"S-0346\" docs/domain-model.md'"
 expected_output = "changed: docs/reference.md, which shows how a workflow is recorded and read, with its list and its diagram"
 created = 2026-12-17 12:28:09+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Choices made by the coordinator where S-0346 says nothing, for the review of the developer. The order is read from the relation named followed-by and who does an activity from done-by, two names fixed in the code; a user whose relations have other names renames them. Not taken: reading any relation between two activities as the order, since one named cancels would turn the workflow into a loop in silence, and a mark on the relation, one more key and one more option, which can be added later with these two names as its default. An activity belongs to a workflow by part-of, which the Given does not say. Where the steps leave a choice, and where a loop has no start, the activity added first goes first, over the order by name of the draft, which listed pay-order before place-order once the one led back to the other. The diagram draws every relation between its terms, part-of and cancels too. fgraph show of a workflow lists no activities. A start named by the user for a loop is left out. From the draft of opus-s0346 on 2026-12-17, tried whole with the order by name: 11530 tests passed."
+noted = 2026-12-17 12:28:10+00:00
+mark = "open"
+about = [
+    "workflow",
+    "activity",
+    "actor",
+    "relation",
+]

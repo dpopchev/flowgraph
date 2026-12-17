@@ -1,0 +1,26 @@
+id = "S-0345"
+state = "backlog"
+title = "A developer relates two terms by a relation of their own"
+parent = "F-0058"
+realizes = 3
+about = [
+    "term",
+    "relation",
+    "graph",
+]
+complexity = "high"
+created = 2026-12-17 08:36:41+00:00
+depends_on = [
+    "S-0344",
+]
+
+[criterion]
+given = "a record with the terms order and customer, and the term paid-by of the category relation, with its meaning"
+when = "fgraph relate order paid-by customer is run"
+invariants = [
+    "fgraph about order prints the relation paid-by customer, and fgraph about customer prints that order is paid-by it",
+    "fgraph terms and fgraph graph hold the relation, in each of their formats",
+    "a word that is no term of the category relation is refused with exit 2, and the line names how to declare it",
+    "fgraph about order --through reads no line of customer across it",
+    "the relation is taken back with --remove, follows a rename of any of the three terms, and holds back the removal of each of them",
+]

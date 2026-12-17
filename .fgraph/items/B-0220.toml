@@ -18,6 +18,11 @@ depends_on = [
 ]
 filed_during = "S-0336"
 
+[verified]
+answer = "yes"
+text = "4 runs on the fakes, with a script of the run and not the tests of the item. On main at 33ba113e7, both pull requests merged: carried 2 commits of the record ... at ae23e0a, tagged v0.1.0 at ae23e0a, pushed v0.1.0 to origin, exit 0, and the remote main holds that commit. The record-pull-request left open: no tag here or on the remote, last line v0.1.0 is not tagged: main holds commits its remote lacks -- run fgraph release --version v0.1.0, exit 0; with delivery.approver = developer it ends --approved. The same on 898df0233, before the mend: v0.1.0 pushed at 59812c5, which the remote main lacks. Not run against a real host."
+on = 2026-12-17 07:50:36+00:00
+
 [criterion]
 observed = "with delivery.tag = close and a commit of the record main holds beyond its remote, fgraph land S-0001 prints landed S-0001 at 445bc93 and tagged v0.1.0 at 59812c5, the local merge of the catch-up, and pushes the tag before the record is carried; with the record-pull-request left open it exits 0, the remote holds v0.1.0 and its main does not hold 59812c5"
 expected = "the tag a landing pushes names a commit the remote main holds when the tag is pushed, with the record-pull-request carried or left open"

@@ -50,3 +50,16 @@ about = [
     "term",
     "drift",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A ref with no name read under src/ holds each of its project terms as a gap already there, so fgraph shortfall --since names only what was added after it. Why: a repository that writes its vocabulary first was stopped by its gate at its first code; the plain run keeps naming each term no module is named after. Beside S-0331#7, which still holds for a ref with a src/. Not taken: no gap read at such a ref, as before. Decided by the developer on 2026-12-17 (B-0216#4), built by S-0340."
+noted = 2026-12-17 07:26:40+00:00
+mark = "standing"
+about = [
+    "term",
+    "drift",
+]
+governs = [
+    "src/flowgraph/shortfall/since.py",
+]

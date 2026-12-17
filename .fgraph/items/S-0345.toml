@@ -77,13 +77,15 @@ commit = "dad9e779d18d9004999272924a3111243740f165"
 
 [[tasks]]
 id = "T-2046"
-state = "started"
+state = "completed"
 title = "Give the declared relation to the tools of fgraph mcp and to the reference"
 description = "Changes src/flowgraph/mcp/terms.py (the words of the tools relate and terms, their arguments unchanged), tests/functional/test_mcp_declared_relation.py (new: relate, terms, about and show through the server), tests/mcp/tools/test_listed_size.py (the ceiling raised by the size measured, with its line in the list above it, B-0154), tests/functional/test_terms_by_category.py (the four tests that tests/functional/test_about_category.py holds as well are removed: the key category in the JSON of fgraph about, none for a term with none, the meaning amended, the term related), docs/reference.md (the declared relation with each output and each refusal, the kind relation among the edges of the graph, the keys of the JSON of fgraph terms, that an older fgraph refuses a record that holds one, and that the JSON of fgraph about holds the category as that of fgraph show does), docs/domain-model.md and docs/agents.md. To mend at the gate: src/flowgraph/term/declared.py, src/flowgraph/term/model.py, src/flowgraph/across/term_declared.py, src/flowgraph/across/term_item.py, src/flowgraph/across/term_document.py, src/flowgraph/across/term_mermaid.py, src/flowgraph/across/term_rename.py, src/flowgraph/across/term_remove.py, src/flowgraph/across/term_amend.py, src/flowgraph/about/links.py, src/flowgraph/about/view.py, src/flowgraph/about/document.py, src/flowgraph/graph/declared.py, src/flowgraph/graph/view.py, src/flowgraph/graph/read.py, src/flowgraph/parser/item_commands.py, tests/term/test_declared_file.py, tests/functional/test_declared_relation.py, tests/functional/test_declared_relation_read.py, tests/functional/test_declared_relation_listed.py, tests/functional/test_declared_relation_held.py, tests/across/test_term_item.py, tests/functional/test_relate_terms.py, tests/functional/test_mcp_risk.py. Read only: tests/mcp/terms/test_term_tools.py, tests/functional/test_about_category.py, src/flowgraph/mcp/reads.py. Out of bounds: the tool amend."
 check = "bash -c 'uv run pytest -q tests/functional/test_mcp_declared_relation.py tests/mcp/tools/test_listed_size.py && grep -qF \"fgraph relate order paid-by customer\" docs/reference.md && grep -qF \"relations is no key of the file\" docs/reference.md && grep -qF \"S-0345\" docs/domain-model.md'"
 expected_output = "changed: src/flowgraph/mcp/terms.py, where the tools relate and terms name the declared relation, as docs/reference.md does for the commands"
 created = 2026-12-17 11:16:19+00:00
 started = 2026-12-17 11:45:37+00:00
+completed = 2026-12-17 11:58:15+00:00
+commit = "6c304f664bd762cac7b32417693a18063435ad0c"
 
 [[knowledge]]
 kind = "finding"

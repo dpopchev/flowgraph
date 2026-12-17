@@ -1,5 +1,5 @@
 id = "U-0131"
-state = "backlog"
+state = "started"
 title = "Cut the refusals a guide cannot show as the reader sees them from every one to none"
 description = "The guides of S-0350, S-0352 and S-0353 each show a refusal, and the test of the guides takes exit 0 alone and reads the standard output alone."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-17 15:18:06+00:00
+started = 2026-12-17 15:18:21+00:00
+agent = "haiku-u0131"
 filed_during = "S-0348"
 
 [criterion]

@@ -19,13 +19,15 @@ seen_on = "0.64.0"
 
 [[tasks]]
 id = "T-2025"
-state = "started"
+state = "completed"
 title = "Exclude the dotted keys of the configuration from the words that name a file"
 description = "Changes src/flowgraph/record/config_file.py (dotted_keys, the dotted name of every key read from the fields of ConfigFile by key or alias, so a new key needs no second edit), src/flowgraph/work_item/paths.py (names_path answers no for a word that is one of them, its docstring), tests/record/config/test_config_dotted_keys.py (new), tests/work_item/test_names_path.py (a case per key with and without a table alias), tests/work_item/test_overlap_files.py (two work items that name the same key share no file, and two that name the same key and the same source file share that file alone) and docs/domain-model.md (the bullet on a start refused for a file two work items name: a dotted key of the configuration is no file). Read only: src/flowgraph/work_item/overlap.py, src/flowgraph/development/named_sha.py, tests/across/test_every_key_listed.py. Out of bounds: src/flowgraph/parser/unguarded.py, and any other dotted word, as a version, a host or a module."
 check = "bash -c 'uv run pytest -q tests/record/config/test_config_dotted_keys.py tests/work_item/test_names_path.py tests/work_item/test_overlap_files.py'"
 expected_output = "changed: src/flowgraph/work_item/paths.py, names_path reads a dotted key of the configuration as no path"
 created = 2026-12-17 08:21:52+00:00
 started = 2026-12-17 08:22:35+00:00
+completed = 2026-12-17 08:38:32+00:00
+commit = "c2809a76036c1634d8017431a93160fb98481592"
 
 [[knowledge]]
 kind = "finding"

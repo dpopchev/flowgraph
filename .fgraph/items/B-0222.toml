@@ -1,5 +1,5 @@
 id = "B-0222"
-state = "started"
+state = "completed"
 title = "Cut the commits that rename a file the brief does not name and that fgraph complete accepts from every one to none"
 about = [
     "task",
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-16 23:24:35+00:00
 started = 2026-12-17 00:10:05+00:00
+completed = 2026-12-17 00:28:04+00:00
 agent = "haiku-b0222"
+commit = "36abd175a"
 filed_during = "B-0213"
 
 [criterion]

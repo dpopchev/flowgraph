@@ -7,6 +7,7 @@ sorted and the text ends with a newline, so two runs on one record print the sam
 """
 
 import json
+from collections.abc import Sequence
 from typing import Any, assert_never
 
 from flowgraph.about.changed import Changed
@@ -23,6 +24,7 @@ from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.across.term_document import relations_json
 from flowgraph.knowledge.model import KnowledgeRow, knowledge_fields, with_refs
 from flowgraph.store.store import HELD_KINDS
+from flowgraph.term.workflow import Activity
 
 # The two formats of about; the first is the default.
 TEXT = "text"
@@ -116,7 +118,21 @@ def _term(links: TermLinks) -> Part:
         "model": [_modelled(each) for each in links.model],
         **({} if links.category is None else {"category": links.category.value}),
         **({"relations": relations_json(links.relations)} if links.relations else {}),
+        **({} if links.activities is None else {"activities": _activities(links.activities)}),
     }
+
+
+def _activities(held: Sequence[Activity]) -> list[Part]:
+    """The activities of a workflow in order: each its name, its actors, then and back_to."""
+    return [
+        {
+            "name": each.name,
+            "actors": list(each.actors),
+            "then": list(each.then),
+            "back_to": list(each.back_to),
+        }
+        for each in held
+    ]
 
 
 def _modelled(each: ModelFile) -> Part:

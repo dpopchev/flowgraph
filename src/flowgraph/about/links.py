@@ -13,6 +13,7 @@ from flowgraph.brief.model import TermLine
 from flowgraph.knowledge import KnowledgeRow
 from flowgraph.term.category import Category
 from flowgraph.term.declared import Triple
+from flowgraph.term.workflow import Activity
 
 
 @dataclass(frozen=True)
@@ -85,6 +86,7 @@ class TermLinks:
     """A term with its head and what is about it and about every term above it.
 
     `relations` are the relations a user declared that name it, never walked to the term above.
+    `activities` are those of a workflow in order, and None for a term of no workflow.
     """
 
     name: str
@@ -101,6 +103,7 @@ class TermLinks:
     unread: list[str] = field(default_factory=list[str])
     category: Category | None = None
     relations: list[Triple] = field(default_factory=list[Triple])
+    activities: list[Activity] | None = None
 
 
 @dataclass(frozen=True)

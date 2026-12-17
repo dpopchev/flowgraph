@@ -13,6 +13,11 @@ completed = 2026-12-17 09:47:08+00:00
 agent = "sonnet-b0227"
 commit = "576423ba8"
 
+[verified]
+answer = "yes"
+text = "5 runs on the fakes of main at 576423ba8 with a script of the run. The build passes after 25 s: one run of fgraph land prints completed its pull request and landed S-0001, exit 0, 30 s waited. It never passes: 290 s waited, then run fgraph land S-0001 again once it has succeeded; the second run lands and opens no second pull request. A failed build and a required review: said at once, no wait. The first run on the code of v0.65.0: run fgraph land S-0001 again once it is merged, nothing landed, so the run shows the defect. Evaluations in the shape of the public documentation answer queued and running as a build to come, rejected as failed, a list with nothing unmet as a build to come. Not run against a real host (B-0227#2)."
+on = 2026-12-17 09:53:02+00:00
+
 [criterion]
 observed = "fgraph land B-0002 on a host whose main has a blocking build policy prints opened its pull request: URL, approved its pull request, its completion was refused by a policy of the repository: cal-parser build policy must succeed to update main. and B-0002 is not completed: it waits for the merge of its pull request -- run fgraph land B-0002 again once it is merged, exit 0 after 33 s; the build passes in 22 s and nothing merges the pull request, which stays open until fgraph land is run again; that second run passes the gate once more, completes the pull request and lands, 133 s"
 expected = "no line waits for a merge that nothing makes: one run of fgraph land completes the pull request once its required build has succeeded, or the line says to run fgraph land again once the build has succeeded"

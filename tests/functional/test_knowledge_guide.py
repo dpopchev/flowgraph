@@ -175,3 +175,20 @@ def test_the_features_of_the_readme_link_the_pillar_to_its_guide() -> None:
 def test_the_documentation_of_the_readme_lists_the_guide() -> None:
     lines = section(README.read_text(encoding="utf-8"), "Documentation")
     assert [line for line in lines if line.startswith(DOCUMENTED)] != []
+
+
+# each word of the page, and the sentence that says it where the word first stands
+FIRST = {
+    r"\bAI agent\b": "an AI agent (a program that works on code for a person)",
+    r"\bsupersedes\b": "supersedes it, that is, replaces it",
+    r"\blive\b": "a line is live while no later line supersedes it",
+}
+
+
+@pytest.mark.parametrize("word", FIRST)
+def test_each_word_is_said_where_it_first_stands(word: str) -> None:
+    text = " ".join(page().split())
+    first = re.search(word, text)
+    said = FIRST[word]
+    assert first is not None and said in text
+    assert text.index(said) <= first.start() < text.index(said) + len(said)

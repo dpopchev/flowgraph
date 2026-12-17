@@ -8,8 +8,9 @@ order. A test runs the commands as written.
 ## The problem
 
 A reason for a choice lives in a chat or in someone's head. The choice goes into the code, and the
-reason stays behind. A month later someone, or an AI agent, reads the code, finds the choice odd and
-takes it out, because nothing beside the file says why it is there.
+reason stays behind. A month later someone, or an AI agent (a program that works on code for a
+person), reads the code, finds the choice odd and takes it out, because nothing beside the file says
+why it is there.
 
 A use case: a bakery takes cake orders on a small program. In a chat, the baker decides that the
 order form refuses a same-day order, since the oven is full by noon. The rule goes into one file, and
@@ -58,7 +59,8 @@ A knowledge line has one of three kinds:
 
 A line has one of two marks, or none:
 
-- standing: the line holds until a later line supersedes it, as a decision that governs a file;
+- standing: the line holds until a later line supersedes it, that is, replaces it while both
+  stay in the record, as a decision that governs a file;
 - open: the line is a question not settled yet, as "is the oven free on a Sunday".
 
 A line with no mark is a plain note. Each line is noted on a work item, so it stays with the work it
@@ -161,7 +163,8 @@ fgraph brief S-0002
 The plan of the second work item had the Saturday orders in it. The baker leaves them for a later
 work item, which departs from the plan, so it is noted as a deviation, with no mark. The rule itself
 changes: the oven is free after noon the day before, so one day ahead is enough. The new decision
-names the first one with `--supersedes`, so the record keeps both and the first is live no more.
+names the first one with `--supersedes`, so the record keeps both: a line is live while no later
+line supersedes it, and the first is live no more.
 
 ```sh
 fgraph note S-0002 --deviation "the Saturday orders, planned for this work item, are left for a later one"

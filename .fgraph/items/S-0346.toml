@@ -29,13 +29,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2048"
-state = "started"
+state = "completed"
 title = "Order the activities of a workflow"
 description = "Changes src/flowgraph/term/workflow.py (new, pure, no store) and tests/term/test_workflow.py (new). The activities of a workflow are the terms of the category activity that are part-of it. Their order is that of the declared relation followed-by between two of them, and who does one is each term it is done-by; no other relation is read as either. An activity comes after every one that leads to it. Where that leaves a choice, between several starts, between two that follow one, or where a loop leaves none free, the one whose term was added first goes first, then by name, so a loop from pay-order back to place-order is listed from place-order, which was added first; an activity joined to no other comes last, in the same order. The function takes the names in the order they were added and the steps as plain data. A test on each: one start, the steps given in any order, several starts, one followed by two, a loop with no start whose first activity by name is not the first added, a loop back to the start, an activity followed by itself, a loop entered from outside it, two loops, one joined to none, no step at all, a step out of the workflow, two terms added at one time. Each activity is listed once. Tests too that a term of no category, an actor and a workflow that are part of the workflow are no activity of it, that an activity of two workflows is in each, that cancels and approved-by are read as neither, and that a step back is told from a step on. Read only: src/flowgraph/term/model.py, src/flowgraph/term/category.py, src/flowgraph/term/declared.py. Out of bounds: src/flowgraph/about/term.py."
 check = "bash -c 'uv run pytest -q tests/term/test_workflow.py'"
 expected_output = "created: src/flowgraph/term/workflow.py, the activities of a workflow in order, each with who does it, a pure read of its terms"
 created = 2026-12-17 12:28:05+00:00
 started = 2026-12-17 12:29:27+00:00
+completed = 2026-12-17 12:32:22+00:00
+commit = "15272c14890d4a40b9d8a9a43ea21116413df8f4"
 
 [[tasks]]
 id = "T-2049"

@@ -24,6 +24,15 @@ check = "bash -c 'uv run pytest -q tests/tracker/test_azure_policy.py'"
 expected_output = "created: src/flowgraph/tracker/azure_policy.py, which reads the evaluations of the policies of a pull request after a refused completion and answers a build to come, a build failed, a review or another policy"
 created = 2026-12-17 08:47:54+00:00
 
+[[tasks]]
+id = "T-2027"
+state = "backlog"
+title = "Move the approval and the wait of a pull request to a module both commands read"
+description = "Changes src/flowgraph/command/land_settle.py (new), src/flowgraph/command/land_pull.py and src/flowgraph/command/record_pull_request.py, which import from it and keep no second copy. Nothing that is printed changes and no test is changed: fgraph record push waits on every refusal as it does today. What is asked before a read again answers whether to go on, typed as a bool and not as any object."
+check = "bash -c 'uv run python -c \"from flowgraph.command.land_settle import approved, settled\" && uv run pytest -q tests/functional/test_record_push_open.py tests/functional/test_land_tracker_settle.py'"
+expected_output = "created: src/flowgraph/command/land_settle.py, which holds the approval, the read again until merged and the bounds of the two waits"
+created = 2026-12-17 08:47:57+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "A landing through a pull request waits for the required build and completes the pull request in the same run, within the bound fgraph record push has, about 5 minutes; past it the line says to run fgraph land again once the build has succeeded. Why: nothing merges the pull request otherwise, and a second run passes the whole gate again. Not taken: rewording the line alone, and the auto-complete of the host. Decided by the developer on 2026-12-17 (yes)."

@@ -14,3 +14,12 @@ observed = "fgraph brief S-0001 --not-named lists src/old.sh, and after the comm
 expected = "fgraph complete exits 2 with T-0001 cannot complete: the commit SHA changed what its brief does not name: src/old.sh, and the Task stays started, as for a file deleted"
 steps = "git init -b main r; cd r; mkdir src; seq 1 20 > src/old.sh; git add -A; git commit -m 'chore: start'; fgraph init; fgraph config set development.enabled true; fgraph add story 'Say hello' --given g --when w --then t; fgraph add task 'Write new' --parent S-0001 --output 'src/new.sh holds it' --check 'test -f src/new.sh'; fgraph start S-0001; cd ../r.worktrees/S-0001-say-hello; fgraph start T-0001; git mv src/old.sh src/new.sh; fgraph brief S-0001 --not-named; git commit -m 'feat: new (S-0001, T-0001)'; fgraph complete T-0001 --commit $(git rev-parse HEAD)"
 seen_on = "0.63.0"
+
+[[tasks]]
+id = "T-2001"
+state = "backlog"
+title = "List a renamed file by both its paths in the files of a commit"
+description = "It changes src/flowgraph/development/git.py (--no-renames in changed_files, and its docstring), tests/development/named_files/test_complete_renamed_file.py (new), docs/reference.md (the passage on the files a commit changed: a renamed file counts by its old and its new path) and docs/domain-model.md (the same; and the passage on fgraph brief --not-named that still says a staged rename is listed by its new path, while both are listed since B-0062). Read only: src/flowgraph/development/named_files.py, src/flowgraph/development/named_sha.py, src/flowgraph/development/task_lint.py, src/flowgraph/development/commit_held.py, src/flowgraph/development/uncommitted_git.py, tests/parser/seed_run.py, tests/development/commit/test_changed_files.py. Out of bounds: src/flowgraph/development/since_git.py; src/flowgraph/development/git_command.py and src/flowgraph/entry.py, which B-0214 changes; src/flowgraph/command/land.py, src/flowgraph/development/delivery.py."
+check = "uv run pytest -q tests/development/named_files/test_complete_renamed_file.py"
+expected_output = "src/flowgraph/development/git.py: fgraph complete T-0001 --commit SHA of a commit that renames src/old.sh, which the brief does not name, exits 2 with T-0001 cannot complete: the commit SHA changed what its brief does not name: src/old.sh, and the Task stays started; a brief that names both paths completes"
+created = 2026-12-17 00:09:58+00:00

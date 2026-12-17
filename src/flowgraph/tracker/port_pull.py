@@ -74,10 +74,12 @@ OpenPullRequest = Callable[[PullRequestAsked], Active]
 
 @dataclass(frozen=True)
 class Completed:
-    """A pull request the tracker merged: its url, and the full sha of its merge commit."""
+    """A pull request the tracker merged: its url, the full sha of its merge commit, and the full
+    sha of the last commit of its source branch, empty when the answer gave none (not compared)."""
 
     url: str
     merge_commit: str
+    source_commit: str = field(default="", compare=False)
 
 
 @dataclass(frozen=True)

@@ -157,7 +157,9 @@ def _state_of(
     commit = merge.get("commitId") if isinstance(merge, dict) else None
     if status != "completed" or not isinstance(commit, str):
         raise TrackerError(f"{request.method} {request.url} answered {url} as {status}")
-    return Completed(url, commit)
+    source = held.get("lastMergeSourceCommit")
+    head = source.get("commitId") if isinstance(source, dict) else None
+    return Completed(url, commit, head if isinstance(head, str) else "")
 
 
 def opened_by(send: Send) -> OpenPullRequest:

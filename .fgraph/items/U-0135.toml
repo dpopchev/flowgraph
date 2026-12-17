@@ -13,6 +13,11 @@ agent = "haiku-u0135"
 commit = "92985a053"
 filed_during = "S-0351"
 
+[verified]
+answer = "yes"
+text = "Runs in a plain clone at 92985a053. test_a_branch_without_a_worktree_has_none made to fail on its first call only: RERUN then PASSED, 1 passed, 1 rerun. Made to fail every time: 1 failed, 1 rerun, exit 1. The unmarked test_no_report_without_the_option made to fail once: 1 failed with no rerun, exit 1. make check with 4 workers and no edit: 12013 passed, all checks passed, no rerun in the output."
+on = 2026-12-17 20:12:41+00:00
+
 [criterion]
 given = "tests/development/git/test_landing_git.py::test_a_branch_without_a_worktree_has_none and tests/test_conftest.py::test_report_counts_setup_and_teardown, each seen failing once in a gate run beside other gates (S-0351#1, S-0351#2) and passing alone"
 when = "make check runs"

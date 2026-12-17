@@ -19,13 +19,15 @@ STORY = ["add", "story", "the story", *CRITERION, "--about", "gate"]
 GONE = "src/gone.py"
 GATE = "src/gate.py"
 HEADINGS = "item-about-no-term (0)\nterm-nothing-is-about (0)\nstanding-line-no-file-no-term (0)\n"
+NO_SRC = "nothing was read under src/: term-no-module and package-no-term list nothing\n"
 EMPTY = (
     f"{HEADINGS}standing-line-path-gone (0)\ndoc-no-standing-line (0)\n"
     "term-no-module (0)\npackage-no-term (0)\n"
 )
+EMPTY_NO_SRC = EMPTY + NO_SRC
 LISTED = (
     f"{HEADINGS}standing-line-path-gone (1)\n  S-0001#1  {GONE}\ndoc-no-standing-line (0)\n"
-    "term-no-module (0)\npackage-no-term (0)\n"
+    "term-no-module (0)\npackage-no-term (0)\n" + NO_SRC
 )
 
 
@@ -69,7 +71,7 @@ def test_a_folder_that_exists_named_with_a_trailing_slash_is_not_listed(tmp_path
     record(tmp_path)
     (tmp_path / "docs").mkdir()
     fgraph(standing("docs/"), tmp_path)
-    assert fgraph(["shortfall"], tmp_path).out == EMPTY
+    assert fgraph(["shortfall"], tmp_path).out == EMPTY_NO_SRC
 
 
 def test_a_path_named_twice_in_one_line_is_listed_once(tmp_path: Path) -> None:
@@ -104,7 +106,7 @@ def test_an_open_line_is_not_listed(tmp_path: Path) -> None:
         ],
         tmp_path,
     )
-    assert fgraph(["shortfall"], tmp_path).out == EMPTY
+    assert fgraph(["shortfall"], tmp_path).out == EMPTY_NO_SRC
 
 
 def test_a_line_of_a_removed_item_is_listed_whatever_its_bucket(tmp_path: Path) -> None:

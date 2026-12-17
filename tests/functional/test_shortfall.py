@@ -13,6 +13,7 @@ pytestmark = pytest.mark.functional
 
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 TERM = ["add", "term", "gate", "--means", "a check before a landing"]
+NO_SRC = "nothing was read under src/: term-no-module and package-no-term list nothing\n"
 
 
 def story(title: str, *extra: str) -> list[str]:
@@ -49,7 +50,7 @@ class TestARecordWithItemsAboutNoTermInSeveralBuckets:
             "standing-line-no-file-no-term (0)\n"
             "standing-line-path-gone (0)\n"
             "doc-no-standing-line (0)\n"
-            "term-no-module (0)\npackage-no-term (0)\n",
+            "term-no-module (0)\npackage-no-term (0)\n" + NO_SRC,
         )
 
     def test_shortfall_writes_nothing(self, record: Path) -> None:
@@ -67,5 +68,5 @@ class TestARecordWithNoItemAboutNoTerm:
             "item-about-no-term (0)\nterm-nothing-is-about (0)\nstanding-line-no-file-no-term (0)\n"
             "standing-line-path-gone (0)\n"
             "doc-no-standing-line (0)\n"
-            "term-no-module (0)\npackage-no-term (0)\n"
+            "term-no-module (0)\npackage-no-term (0)\n" + NO_SRC
         )

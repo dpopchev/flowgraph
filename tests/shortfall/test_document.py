@@ -64,7 +64,8 @@ def test_the_json_holds_every_kind_of_the_registry_with_its_findings(
             {"kind": "doc-no-standing-line", "found": []},
             {"kind": "term-no-module", "found": []},
             {"kind": "package-no-term", "found": []},
-        ]
+        ],
+        "src_read": False,
     }
 
 
@@ -92,6 +93,7 @@ def test_the_text_lists_a_kind_found_nothing_with_the_count_0(
         "item-about-no-term (0)\nterm-nothing-is-about (0)\nstanding-line-no-file-no-term (0)\n"
         "standing-line-path-gone (0)\ndoc-no-standing-line (0)\nterm-no-module (0)\n"
         "package-no-term (0)\n"
+        "nothing was read under src/: term-no-module and package-no-term list nothing\n"
     )
 
 

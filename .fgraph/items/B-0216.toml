@@ -18,12 +18,15 @@ seen_on = "0.63.0"
 
 [[tasks]]
 id = "T-2004"
-state = "backlog"
+state = "completed"
 title = "Print that nothing was read under src/ in fgraph shortfall"
 description = "It changes src/flowgraph/shortfall/document.py (asked of the names of the modules read, so a missing, an empty and a file src/ say it alike), tests/functional/test_shortfall_no_src.py (new: no src/, an empty one, a src that is a file, one that holds only names starting with _ or ., one module read, and the JSON of both), docs/reference.md (the passage on fgraph shortfall: the line, the field, when each is given), and these tests, which run on a record with no src/ and pin its whole output: tests/functional/test_shortfall.py, tests/functional/test_shortfall_lines.py, tests/functional/test_shortfall_modules.py, tests/functional/test_shortfall_moved.py, tests/functional/test_shortfall_paths_gone.py, tests/functional/test_shortfall_terms.py, tests/functional/test_shortfall_docs.py, tests/functional/test_shortfall_json.py, tests/shortfall/test_document.py; each is changed by the new line or field alone. Read only: src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/model.py, src/flowgraph/shortfall/since.py, src/flowgraph/mcp/reads.py, tests/functional/command.py, tests/mcp/reads/test_shortfall_tool.py, mk/python.mk. Out of bounds: fgraph shortfall --since, its text, its JSON and its exit status, which B-0216#1 leaves to the developer; a src/ that git ignores; src/flowgraph/command/land.py, src/flowgraph/development/delivery.py, src/flowgraph/feature/realizes.py, src/flowgraph/command/amend.py."
 check = "uv run pytest -q tests/functional/test_shortfall_no_src.py"
 expected_output = "src/flowgraph/shortfall/document.py: with no name read under src/, fgraph shortfall ends with the line nothing was read under src/: term-no-module and package-no-term list nothing, exit 0 as before, and --format json holds src_read false; with one name read it prints as before, and src_read is true"
 created = 2026-12-17 00:58:02+00:00
+started = 2026-12-17 00:58:33+00:00
+completed = 2026-12-17 01:16:03+00:00
+commit = "77a622e4a7728d085d42ae42ca4665804fd3a1ec"
 
 [[knowledge]]
 kind = "finding"

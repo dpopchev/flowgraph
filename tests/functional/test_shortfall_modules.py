@@ -51,4 +51,7 @@ def test_the_text_prints_both_headings_after_the_doc_kind(tmp_path: Path) -> Non
 
 def test_a_record_with_no_src_lists_nothing_under_the_two_kinds(tmp_path: Path) -> None:
     fgraph(["add", "term", "ledger", "--means", "a book of entries"], tmp_path)
-    assert fgraph(["shortfall"], tmp_path).out.endswith("term-no-module (0)\npackage-no-term (0)\n")
+    assert fgraph(["shortfall"], tmp_path).out.endswith(
+        "term-no-module (0)\npackage-no-term (0)\n"
+        "nothing was read under src/: term-no-module and package-no-term list nothing\n"
+    )

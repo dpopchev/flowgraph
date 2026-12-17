@@ -20,6 +20,7 @@ TERM_HEADING = "term-nothing-is-about"
 LAST_KIND = (
     "standing-line-no-file-no-term (0)\nstanding-line-path-gone (0)\ndoc-no-standing-line (0)\n"
     "term-no-module (0)\npackage-no-term (0)\n"
+    "nothing was read under src/: term-no-module and package-no-term list nothing\n"
 )
 
 

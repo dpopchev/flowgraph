@@ -42,7 +42,9 @@ from flowgraph.status import rows_under
 from flowgraph.status.rows import held_rows_by_id
 from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term import TermNotFoundError, is_term_name
+from flowgraph.term.category import Category
 from flowgraph.term.declared import naming
+from flowgraph.term.workflow import activities
 from flowgraph.work_item import WorkItemDetail, WorkItemId
 
 
@@ -171,6 +173,7 @@ def _term_links(
         unread,
         term.category,
         naming(name, held),
+        activities(name, held) if term.category is Category.WORKFLOW else None,
     )
 
 

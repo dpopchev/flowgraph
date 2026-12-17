@@ -67,11 +67,26 @@ def term_about_text(links: TermLinks, zone: tzinfo = UTC) -> str:
         f"    {_entry_text(line.entry, zone)}{_via(line.via)}\n" for line in links.knowledge
     ]
     return (
-        (f"  items  {', '.join(items)}\n" if items else "")
+        _activities(links)
+        + (f"  items  {', '.join(items)}\n" if items else "")
         + ("  knowledge\n" if knowledge else "")
         + "".join(knowledge)
         + _carried(links)
         + _modelled(links)
+    )
+
+
+def _activities(links: TermLinks) -> str:
+    """The activities of a workflow, `activities (N)`, each in its place with who does it, the
+    activities after it and those it goes back to; empty for none."""
+    if not links.activities:
+        return ""
+    return f"  activities ({len(links.activities)})\n" + "".join(
+        f"    {place}  {each.name}  by {', '.join(each.actors) or 'no actor'}"
+        + (f"  then {', '.join(each.then)}" if each.then else "")
+        + (f"  back to {', '.join(each.back_to)}" if each.back_to else "")
+        + "\n"
+        for place, each in enumerate(links.activities, 1)
     )
 
 

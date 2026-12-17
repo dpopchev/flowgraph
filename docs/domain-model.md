@@ -1477,6 +1477,15 @@ a term of the process (S-0216).
   kind `relation`, its name under the key `relation` (`src/flowgraph/graph/declared.py`). A rename
   of any of the three terms carries it; the removal of any of them, and the category relation
   taken from its term, are refused while it stands, naming it.
+- A workflow is read as its activities in order (S-0346), in `src/flowgraph/term/workflow.py`, a
+  pure read of the terms that stores nothing: its activities are the terms of the category
+  activity part of it, their order the declared relation `followed-by` between two of them, each
+  after those that lead to it, and who does one each term it is `done-by`; the two names are fixed
+  there, and no other relation is read as either. Where the steps leave a choice, and where a loop
+  leaves none free, the activity whose term was added first goes first, then by name, so a rename
+  keeps the place. `fgraph about` of a workflow lists them under `activities (N)` and its JSON
+  under the key activities, and `fgraph terms WORKFLOW --format mermaid` draws a workflow named
+  alone with them and their actors.
 - A work item, a Feature and a line of knowledge name the terms they are about,
   each by its name. The item or the line stores them, as `about`, a list of names
   in the order given, each once, in its file: at the top of the file of the item

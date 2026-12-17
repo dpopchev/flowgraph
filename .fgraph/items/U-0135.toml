@@ -1,0 +1,19 @@
+id = "U-0135"
+state = "backlog"
+title = "Cut the gates that fail on one failure under load of the two flaky tests from every one to none"
+description = "On the word of the developer at the close of F-0059, 2026-12-17: mark the flaky tests for now; the finding S-0351#2 stays open until the cause is shown. pytest has no rerun plugin in this repository yet; adding one as a dev dependency is the drafter's to weigh against a marker of its own in tests/conftest.py."
+about = [
+    "gate",
+]
+complexity = "low"
+created = 2026-12-17 19:18:24+00:00
+filed_during = "S-0351"
+
+[criterion]
+given = "tests/development/git/test_landing_git.py::test_a_branch_without_a_worktree_has_none and tests/test_conftest.py::test_report_counts_setup_and_teardown, each seen failing once in a gate run beside other gates (S-0351#1, S-0351#2) and passing alone"
+when = "make check runs"
+invariants = [
+    "each of the two tests is marked flaky, and one failure of it is run again once before the gate counts it",
+    "a test that fails twice still fails the gate, and no other test is run again",
+    "make check passes as before",
+]

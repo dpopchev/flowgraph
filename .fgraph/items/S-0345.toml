@@ -24,3 +24,12 @@ invariants = [
     "fgraph about order --through reads no line of customer across it",
     "the relation is taken back with --remove, follows a rename of any of the three terms, and holds back the removal of each of them",
 ]
+
+[[tasks]]
+id = "T-2042"
+state = "backlog"
+title = "Relate two terms by a declared relation"
+description = "Changes src/flowgraph/term/declared.py (new, pure), src/flowgraph/term/model.py (the relations of a term, none by default, read from the table relations of its file and written only when set), src/flowgraph/across/term_declared.py (new), src/flowgraph/across/term_item.py (a word that is neither is-a nor part-of is a declared relation), src/flowgraph/parser/item_commands.py (the help of relate), tests/term/test_declared_file.py (new), tests/functional/test_declared_relation.py (new), tests/across/test_term_item.py and tests/functional/test_relate_terms.py (the refusal of a word outside the set names how to declare one). The word is a term of the category relation; a word that is no term, and a term of another category or none, are refused with exit 2, the line naming the commands that declare it. Either end is any term, of the project or of the process, with a category or none, a test on each. A relation of a term to itself and a loop are written. One held already, and a --remove of one not held, are refused. --remove leaves the file as it was before the relate. The branch of a work item refuses it. A term with none keeps its file byte for byte; is-a and part-of keep their rule on loops. The commit of a relate and of a --remove changes the one file and its message is tested. Read only: src/flowgraph/term/category.py, src/flowgraph/development/scope.py, src/flowgraph/parser/command.py, tests/functional/command.py, tests/functional/fake_git.py. Out of bounds: src/flowgraph/across/term_reach.py, the tools of fgraph mcp."
+check = "bash -c 'uv run pytest -q tests/functional/test_declared_relation.py tests/term/test_declared_file.py'"
+expected_output = "created: src/flowgraph/term/declared.py, the relations a user declared that a term holds under the table relations of its file, which fgraph relate writes and takes back with --remove"
+created = 2026-12-17 11:16:11+00:00

@@ -1,0 +1,19 @@
+id = "U-0131"
+state = "backlog"
+title = "Cut the refusals a guide cannot show as the reader sees them from every one to none"
+description = "The guides of S-0350, S-0352 and S-0353 each show a refusal, and the test of the guides takes exit 0 alone and reads the standard output alone."
+about = [
+    "record",
+]
+complexity = "low"
+created = 2026-12-17 15:18:06+00:00
+filed_during = "S-0348"
+
+[criterion]
+given = "a guide of docs/guides/ with a command that fgraph refuses"
+when = "tests/functional/test_guides.py runs the guide"
+invariants = [
+    "a command followed by the line (exit 2) as the last of its lines passes when it exits 2 and fails when it exits 0 or another status",
+    "the lines of a refusal, which go to the error output, are compared like the others",
+    "a command with no such line passes on exit 0 alone, so the guide that exists passes unchanged",
+]

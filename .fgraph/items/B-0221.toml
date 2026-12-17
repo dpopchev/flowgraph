@@ -13,6 +13,11 @@ agent = "haiku-b0221"
 commit = "5bc2b3d6a"
 filed_during = "S-0336"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-b0221 on main at 5bc2b3d6a on 2026-12-17, by the CLI in throwaway repositories with a local bare remote. The steps of the Bug: v0.1.0 is tagged at 2829b9d, it is not pushed -- run git push origin refs/tags/v0.1.0:refs/tags/v0.1.0, exit 2; at 6ea2e48e6, before the fix, the line ended at it is not pushed. That command, run once the hook was gone, brought the tag to the remote. With the remote named upstream the command names upstream. A landing with delivery.tag = close whose tag is refused names the command, then S-0001 is merged at 1e47493 and not completed -- run fgraph land S-0001 again, exit 2, and the second landing pushed the tag and completed S-0001."
+on = 2026-12-17 03:11:21+00:00
+
 [criterion]
 observed = "fgraph release --yes exits 2 with the words of git and v0.1.0 is tagged at SHA, it is not pushed, and names no command; fgraph release --version v0.1.0 then says v0.1.0 is tagged already, and fgraph release --yes says nothing is completed since v0.1.0, so no run of fgraph pushes the tag"
 expected = "the error ends with the command that pushes it: v0.1.0 is tagged at SHA, it is not pushed -- run git push origin refs/tags/v0.1.0:refs/tags/v0.1.0, exit 2, as the refused last push of main of a landing names its own"

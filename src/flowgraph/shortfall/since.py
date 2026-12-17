@@ -63,20 +63,24 @@ def state_of(tree: Mapping[str, str] | None, record: str, ref: str) -> State:
     return State(terms, modules_of(tree))
 
 
+def _project(state: State) -> list[tuple[str, str]]:
+    """The project terms of the state as (name, meaning); the terms of the process are left out."""
+    return [
+        (term.name, term.meaning)
+        for term in state.terms
+        if term_of(term.name, term.side) is TermOf.PROJECT
+    ]
+
+
 def gaps(state: State) -> dict[Kind, list[Finding]]:
     """The gaps of the two kinds the state has, as fgraph shortfall reads them.
 
     With no module known the terms with no module are none, as the read of the disk has it.
     """
-    project = [
-        (term.name, term.meaning)
-        for term in state.terms
-        if term_of(term.name, term.side) is TermOf.PROJECT
-    ]
     part_of = {term.name: term.part_of for term in state.terms}
     names = [term.name for term in state.terms]
     return {
-        Kind.TERM_NO_MODULE: terms_no_module(project, state.modules, part_of)
+        Kind.TERM_NO_MODULE: terms_no_module(_project(state), state.modules, part_of)
         if state.modules.names
         else [],
         Kind.PACKAGE_NO_TERM: packages_no_term(names, state.modules),
@@ -84,8 +88,14 @@ def gaps(state: State) -> dict[Kind, list[Finding]]:
 
 
 def new_gaps(now: State, then: State) -> dict[Kind, list[Finding]]:
-    """The gaps of the state now whose subject the state of the ref does not have, by kind."""
+    """The gaps of the state now whose subject the state of the ref does not have, by kind.
+
+    A ref with no name under src/ holds each of its project terms as a gap already (S-0340,
+    B-0216#4): none of them has a module there, so only a term the state now adds is a new gap.
+    """
     held = gaps(then)
+    if not then.modules.names:
+        held[Kind.TERM_NO_MODULE] = terms_no_module(_project(then), then.modules)
     return {
         kind: [each for each in found if each.subject not in {old.subject for old in held[kind]}]
         for kind, found in gaps(now).items()

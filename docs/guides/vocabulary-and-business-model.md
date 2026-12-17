@@ -65,8 +65,9 @@ hands it over. A drink that tastes wrong is made again. By the end, fgraph reads
 ### Step 1: make the record
 
 Nothing is written before there is a record. A record lives in a git repository, so git comes
-first. Then look at the number `fgraph --version` prints. It must be 0.66.0 or later: if it is
-lower, the warning above applies to you, so upgrade fgraph before you go on.
+first, and the command below names its first branch `main`. Then look at the number
+`fgraph --version` prints. It must be 0.66.0 or later: if it is lower, the warning above applies
+to you, so upgrade fgraph before you go on.
 
 ```sh
 git init -q -b main
@@ -165,14 +166,13 @@ fgraph relate hand-over part-of coffee-order
 
 ### Step 5: put the steps in order and say who does them
 
-The order of the steps and the actor of each are your own relations. You declared two of them in
-step 3, as terms of the category relation. Now you use them. Two names are read as written:
-`followed-by` gives the order and `done-by` gives the actor. A relation of any other name is kept,
-and read as neither.
+The order of the steps and the actor of each are your own relations, declared in step 3 as terms of
+the category relation. Only two names are read: `followed-by` gives the order and `done-by` gives
+the actor. A relation of any other name is kept, and read as neither.
 
 The loop is the point of this step. After `check-drink` the drink goes to `hand-over`, or back to
-`make-drink` when it tastes wrong. A relation may close a loop, so fgraph takes both. Nobody is
-told yet who hands the drink over.
+`make-drink` when it tastes wrong, and fgraph keeps both. Nobody is told yet who hands the drink
+over.
 
 ```sh
 fgraph relate order-drink followed-by make-drink
@@ -290,14 +290,12 @@ fgraph terms coffee-order --format mermaid
 ### Step 10: read the graph of the project
 
 A tool or an agent reads the whole record as one JSON document, the graph: its nodes and the edges
-between them. A term is of one of two sides. The project side holds the words of what you build,
-as these. The process side holds the words of how the work is done with fgraph, as `gate` and
-`landing`. fgraph holds 22 such words itself. A term you add is of the project side, with one
-exception: a term that is named as one of those 22 words, `gate` among them, is put on the
-process side, and `fgraph add term` warns you of it. You may also move a term to the process side
-by hand. `--side project` keeps the terms of the project, each edge that
-touches one, and the far end of that edge. Your Story is no term, so its node says
-`"outside": true`: it is shown only because it touches a term.
+between them. Each term is of the project side, the words of what you build, or of the process side,
+the words of how the work is done with fgraph, as `gate` and `landing`. A term named as a process
+word, `gate` among them, is put on the process side, and `fgraph add term` warns you of it. You may
+also move a term to the process side by hand. `--side project` keeps the terms of the project and
+each edge that touches one. The far end of such an edge is kept too, so your Story shows as
+`"outside": true`: it is no term.
 
 The document is long, so these two commands print its first and last lines:
 

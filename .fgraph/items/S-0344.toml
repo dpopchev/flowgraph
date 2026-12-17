@@ -1,5 +1,5 @@
 id = "S-0344"
-state = "started"
+state = "completed"
 title = "A developer gives a term its category"
 parent = "F-0058"
 realizes = 2
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-17 08:36:24+00:00
 started = 2026-12-17 09:52:34+00:00
+completed = 2026-12-17 10:51:17+00:00
 agent = "sonnet-s0344"
+commit = "fc826ee76"
 
 [criterion]
 given = "a record with the term customer, which no module of the code is named after"

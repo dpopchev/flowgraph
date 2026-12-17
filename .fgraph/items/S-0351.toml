@@ -1,0 +1,25 @@
+id = "S-0351"
+state = "backlog"
+title = "A newcomer follows the guide to findings and decisions"
+parent = "F-0059"
+realizes = 4
+about = [
+    "knowledge-line",
+    "mark",
+]
+complexity = "low"
+created = 2026-12-17 14:34:13+00:00
+depends_on = [
+    "S-0348",
+    "S-0349",
+]
+
+[criterion]
+given = "an empty directory, git, and fgraph on the path"
+when = "a newcomer follows the link of the pillar knowledge and decisions in README.md and types the commands of the guide in order in one shell"
+invariants = [
+    "the guide says the problem it solves, when to use it and when not, before its first command",
+    "each command exits as the guide says and prints the lines written under it, and a test runs them as written",
+    "a standing decision that governs a file is read again from that file and from the brief of a work item that changes it",
+    "a later decision supersedes it, and the first is listed as live no more",
+]

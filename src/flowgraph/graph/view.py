@@ -184,15 +184,19 @@ def _edges_in_order(edges: Iterable[Edge]) -> list[dict[str, str]]:
 
 
 def nodes_and_edges(store: Store) -> tuple[list[Node], list[Edge]]:
-    """Every node and every edge of the record, in no order: the plain data the views read."""
+    """Every node and every edge of the record, in no order: the plain data the views read.
+
+    An edge realizes is left out where its criterion is no node, the Feature holding none there.
+    """
     parts = [
         _feature_parts(store, rows_by_id(store)),
         _item_parts(store, held_rows_by_id(store)),
         _term_parts(store),
     ]
-    return [node for part in parts for node in part[0]], [
-        edge for part in parts for edge in part[1]
-    ]
+    nodes = [node for part in parts for node in part[0]]
+    held = {str(node["id"]) for node in nodes}
+    edges = [edge for part in parts for edge in part[1]]
+    return nodes, [edge for edge in edges if edge[0] != "realizes" or edge[2] in held]
 
 
 def graph_text(format_: str, store: Store, side: str | None = None) -> str:

@@ -1,0 +1,21 @@
+id = "S-0341"
+state = "backlog"
+title = "Raise the releases that push a main ahead of its remote before they tag it from those with a bump alone to every one under delivery.push"
+description = "The release tags the head of main and pushes the tag alone, so the remote can hold a tag for a commit its main lacks: shown on real git with a hook that refuses main, exit 0 with main 8 commits behind (B-0220#1). A release with a bump pushes main first already; this does the same for every release. Adjacent scope left out: delivery.main = \"pull-request\", and the tag a landing makes (B-0220)."
+about = [
+    "release",
+    "delivery",
+]
+complexity = "medium"
+created = 2026-12-17 05:54:21+00:00
+filed_during = "B-0220"
+
+[criterion]
+given = "a repository with delivery.push = true, delivery.main not set, no delivery.bump, a completed work item that no tag holds, and a local main with commits its remote main lacks"
+when = "fgraph release --yes is run"
+invariants = [
+    "it pushes main, says so on a line of its own, then makes the tag and pushes it, exit 0, and the remote main holds the tagged commit",
+    "where the remote refuses that push it exits 2 saying main is not pushed and the tag is not made, with the command to run, and no tag is made and no install runs",
+    "where the remote main holds the head of main already it releases as today, with no line on main",
+    "with delivery.push = false it pushes nothing and tags as today",
+]

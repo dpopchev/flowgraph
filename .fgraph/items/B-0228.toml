@@ -23,3 +23,13 @@ description = "Changes src/flowgraph/graph/view.py (the edge is left out where t
 check = "bash -c 'uv run pytest -q tests/functional/test_graph_criterion_gone.py'"
 expected_output = "changed: src/flowgraph/graph/view.py, where a work item has an edge realizes only to a criterion that is a node of the same graph"
 created = 2026-12-17 10:09:02+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph amend takes a criterion away from a Feature while a work item in Backlog or started still realizes it, with exit 0 and no line that says so; it refuses only where that work item is completed (runs of the drafter haiku-b0228 on 0.65.0, 2026-12-17). The work item then reads none of the criteria of its Feature. Open for the developer: a refusal, a warning that names the work items left without a criterion, or as it is. Left out of B-0228, which mends what the graph prints."
+noted = 2026-12-17 10:09:06+00:00
+mark = "open"
+about = [
+    "criterion",
+    "feature",
+]

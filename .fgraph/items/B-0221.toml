@@ -5,6 +5,7 @@ about = [
     "release",
     "delivery",
 ]
+complexity = "low"
 created = 2026-12-16 22:05:00+00:00
 filed_during = "S-0336"
 

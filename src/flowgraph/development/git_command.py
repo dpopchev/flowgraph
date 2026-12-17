@@ -39,6 +39,9 @@ def has_identity(work_tree: Path) -> bool:
 def run_git(work_tree: Path, *args: str, stdin: str = "") -> str:
     """Adapter: the output of the git command run in the work tree, stripped.
 
+    A byte that is no UTF-8 is kept as a lone surrogate, as os.fsdecode reads a file name, and
+    handed back to git as the same byte (B-0214).
+
     Raises GitError naming the command and its error output when it exits non-zero. A commit or a
     tag that git refuses for no identity raises GitError with the one line NO_IDENTITY instead.
     `stdin` is what git reads on its standard input.
@@ -50,6 +53,7 @@ def run_git(work_tree: Path, *args: str, stdin: str = "") -> str:
             check=True,
             capture_output=True,
             text=True,
+            errors="surrogateescape",
             input=stdin,
         )
     except subprocess.CalledProcessError as error:

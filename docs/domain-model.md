@@ -5049,7 +5049,9 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   `ahead` and `push_to` of `LandingSteps` (`src/flowgraph/development/record_git.py`):
   the commits main holds beyond its remote, newest first, each with the files it
   changes on its own (a merge from every parent, so the merge of a catch-up lists
-  none), and main pushed to the branch `fgraph/record` of the remote, no local branch
+  none; `written` counts the commits that list a file, so a commit that changes none
+  is carried and not counted, while `judged` still reads every one), and main pushed
+  to the branch `fgraph/record` of the remote, no local branch
   made. The completion asks `MergeKind.MERGE_COMMIT` of the tracker port
   (`noFastForward` in Azure DevOps), since a squash or a rebase would leave main
   holding commits its remote lacks; a landing asks `REPOSITORY_DEFAULT`, as S-0283

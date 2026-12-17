@@ -18,12 +18,15 @@ seen_on = "068008c5d"
 
 [[tasks]]
 id = "T-2007"
-state = "backlog"
+state = "completed"
 title = "Cut the commits that change no file from the count a carry of the record says"
 description = "It changes src/flowgraph/command/record_pull_request.py (one function that counts the commits with a file, asked at the three places of carry that count), tests/command/test_record_written.py (new: a merge with no file, a merge that changes a file, a commit of one parent whose subject reads as a merge, nothing but a merge), tests/functional/test_record_push_caught_up.py (new: the two runs of the Bug, the approver developer, and main holding nothing but the merge beyond its remote, which is carried as 0 commits), tests/functional/test_record_push_outside.py (the count alone of test_a_merge_made_by_the_catch_up_is_carried, from 2 to 1, which pins the defect), tests/functional/test_land_record_pull.py (the comment alone that says B-0218 cuts the count), docs/reference.md and docs/domain-model.md (the passages on the merge of the catch-up). Read only: src/flowgraph/development/record_git.py, src/flowgraph/development/steps.py, src/flowgraph/command/record_push.py, src/flowgraph/command/land_record.py, src/flowgraph/command/release_record.py, tests/functional/fake_git.py, tests/functional/test_record_push.py, tests/functional/test_record_push_open.py, tests/functional/test_release_record_pull.py, tests/tracker/pushed.py. Out of bounds: a field for a merge on CommitAhead and any change of the log git is asked for; the bump commit of a release, which changes a file and stays counted; src/flowgraph/command/land.py, src/flowgraph/development/delivery.py."
 check = "uv run pytest -q tests/command/test_record_written.py tests/functional/test_record_push_caught_up.py tests/functional/test_record_push_outside.py"
 expected_output = "src/flowgraph/command/record_pull_request.py: carry counts the commits ahead that change a file, so the merge of a catch-up is carried and not counted, in carried N commits of the record and in N commits of the record wait for its merge alike, by fgraph record push, a landing and a release; judged still reads every commit"
 created = 2026-12-17 01:31:30+00:00
+started = 2026-12-17 01:33:37+00:00
+completed = 2026-12-17 01:44:51+00:00
+commit = "9a171291be7f910363fb05222a26f83284529e99"
 
 [[knowledge]]
 kind = "finding"

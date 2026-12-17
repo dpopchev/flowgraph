@@ -4,8 +4,9 @@ A term is the name of a thing the project talks about and what it means. Its nam
 lowercase words of letters and digits joined by `-`, never one that reads as the id of an item.
 It is in no bucket and no queue, since nothing is done to it: it is added, and removed when
 nothing names it.
-A term is related to others by a closed set of kinds, `is-a` and `part-of`; a relation is kept in
-the file of the term that names it, the first, and the other side is read from the record.
+A term is related to others by a closed set of kinds, `is-a` and `part-of`, or by a relation a user
+declared (flowgraph.term.declared); a relation is kept in the file of the term that names it, the
+first, and the other side is read from the record.
 """
 
 import re
@@ -64,7 +65,8 @@ class Term:
 
     `is_a` names the terms it is a kind of and `part_of` those it is part of, each once, in order.
     `side` is the side its file says; term_of gives the side it is read on. `category` is the sort
-    of thing of the business it names, None when its file says none.
+    of thing of the business it names, None when its file says none. `relations` pairs each
+    relation a user declared with the term it relates this one to, none by default.
     """
 
     name: str
@@ -74,6 +76,7 @@ class Term:
     part_of: tuple[str, ...] = ()
     side: TermOf = TermOf.PROJECT
     category: Category | None = None
+    relations: tuple[tuple[str, str], ...] = ()
 
 
 def make_term(name: str, meaning: str, added: datetime) -> Term:
@@ -142,6 +145,7 @@ class _TermFile(BaseModel):
     part_of: list[str] = []
     side: TermOf = TermOf.PROJECT
     category: Category | None = None
+    relations: dict[str, list[str]] = {}
 
 
 def term_file(record: Path, name: str) -> Path:
@@ -164,6 +168,7 @@ def parse_term(text: str, source: object, parse: Parse = tomllib.loads) -> Term:
             part_of=tuple(held.part_of),
             side=held.side,
             category=held.category,
+            relations=tuple((each, to) for each, ends in held.relations.items() for to in ends),
         )
     except ValidationError as error:
         raise TermFileError(f"{source} holds no term: {file_refusal(error)}") from error
@@ -221,6 +226,9 @@ def write_term(record: Path, term: Term) -> None:
         primitives["side"] = term.side.value
     if term.category is not None:
         primitives["category"] = term.category.value
+    if term.relations:
+        held = term.relations
+        primitives["relations"] = {by: [to for of, to in held if of == by] for by, _ in held}
     write_checked(
         path,
         primitives,

@@ -143,14 +143,18 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
     relate = new_command(
         commands,
         "relate",
-        "relate a term to another: is-a or part-of",
+        "relate a term to another: is-a, part-of or a relation declared as a term",
         "A relation is written on main alone. A call on the branch of a work item, wi/ID-slug, is "
         "refused: the relation is added from the checkout of main.",
     )
     relate.formatter_class = WholeWordsFormatter
-    relate.add_argument("first", metavar="TERM", help="the term that is a kind or a part")
-    relate.add_argument("kind", metavar="KIND", help=f"the kind of relation: {' or '.join(KINDS)}")
-    relate.add_argument("second", metavar="TERM", help="the term it is a kind of or part of")
+    relate.add_argument("first", metavar="TERM", help="the term the relation starts from")
+    relate.add_argument(
+        "kind",
+        metavar="KIND",
+        help=f"the kind of relation: {', '.join(KINDS)} or a term of the category relation",
+    )
+    relate.add_argument("second", metavar="TERM", help="the term the relation ends on")
     relate.add_argument(
         "--remove", action="store_true", help="take the relation back; both terms stand"
     )

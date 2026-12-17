@@ -8,6 +8,7 @@ from dataclasses import dataclass, replace
 from datetime import UTC, datetime, tzinfo
 
 from flowgraph.across.knowledge_list import KnowledgeEntry, collected, newest_first
+from flowgraph.across.term_declared import relate_declared
 from flowgraph.feature import feature_detail
 from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.id import id_spelled
@@ -17,7 +18,7 @@ from flowgraph.record import Now
 from flowgraph.relation import Standing, closes_cycle
 from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term.category import Category
-from flowgraph.term.model import Term, TermError, make_term, named_by, relate, unrelate
+from flowgraph.term.model import KINDS, Term, TermError, make_term, named_by, relate, unrelate
 from flowgraph.term.process import TermOf, term_of
 from flowgraph.work_item import parse_work_item_id
 
@@ -50,8 +51,11 @@ def relate_term_item(
 
     Raises TermNotFoundError for a term the record holds none of, TermError for a kind outside
     the set, a term related to itself, a relation kept already, a relation to take back that is
-    not held and a relation that would close a cycle of its kind; nothing is saved then.
+    not held and a relation that would close a cycle of its kind; nothing is saved then. Any other
+    word is a declared relation (`relate_declared`).
     """
+    if kind not in KINDS:
+        return relate_declared(first, kind, second, store, remove)
     term = store.terms.load_term(first)
     store.terms.load_term(second)
     if remove:

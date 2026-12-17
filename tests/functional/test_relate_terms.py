@@ -44,7 +44,12 @@ def terms(tmp_path: Path) -> Path:
 @pytest.mark.parametrize(
     ("argv", "said"),
     [
-        (["relate", "gate", "owns", "lane"], "'owns' is no kind of relation: is-a or part-of"),
+        (
+            ["relate", "gate", "owns", "lane"],
+            "'owns' is no kind of relation: is-a, part-of or a term of the category relation, "
+            "declared with fgraph add term owns --means TEXT, then fgraph amend owns "
+            "--category relation",
+        ),
         (["relate", "gate", "part-of", "none"], "no term 'none' in the record"),
         (["relate", "gate", "part-of", "gate"], "gate cannot be part-of itself"),
     ],

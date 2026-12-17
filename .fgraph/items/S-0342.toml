@@ -70,3 +70,17 @@ about = [
     "landing",
     "pull-request",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A landing through a pull request deletes from the remote the branch of its own work item alone, and only where nothing on it is lost: the branch is at the source commit of the merged pull request, or main holds the commit it is at; any other branch, and one that is in doubt, stays with one line that says why. The deletion is a push with a lease on the commit that was read, so a branch that moves meanwhile is refused by git, and no outcome of it changes the exit status of the landing, since the work item is completed by then. Not taken: deleting by the name alone, as a commit pushed after the merge would be lost, and a sweep of the branches earlier landings left. Asked for by the developer on 2026-12-17 (yes to the cleanup of landed branches), the conditions by the coordinator."
+noted = 2026-12-17 10:42:56+00:00
+mark = "standing"
+about = [
+    "landing",
+    "pull-request",
+]
+governs = [
+    "src/flowgraph/command/land_remote.py",
+    "src/flowgraph/development/pull_git.py",
+]

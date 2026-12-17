@@ -29,12 +29,13 @@ invariants = [
 
 [[tasks]]
 id = "T-2062"
-state = "backlog"
+state = "started"
 title = "Write the guide to working with AI agents and link its pillar to it"
 description = "Changes docs/guides/working-with-ai-agents.md (new), tests/functional/test_agent_guide.py (new, the text alone, no process) and README.md (the line of the pillar working with AI agents leads to the guide, and one line in the list of Documentation, nothing else). The page as the sample holds it, and one thing more: what happens when the agent runs git commit itself and not fgraph commit. Run it in a throwaway record first, with a file the brief does not name and with a check that fails, through fgraph complete and fgraph land, and write what fgraph catches there and what it does not, in two or three sentences where the reader meets the refusals or under When not to use it. A test on each: the blocks that need an agent session, each marked by the sentence above it; fgraph runs no agent and calls no model; the agent named at the start and by fgraph hand; context, brief and scope before the work; the two refused commits with their status; what git commit alone does; the landing, the run and the verify by the person; a link to docs/agents.md and no copy of its list; only the ids the record of the reader makes; the pillar and the list of README.md lead to the guide. Read only: docs/guides/vocabulary-and-business-model.md, docs/agents.md, docs/reference.md, tests/functional/test_guides.py, tests/functional/page_commands.py, tests/functional/page_links.py, tests/functional/test_readme.py, tests/functional/test_agents.py. Out of bounds: src/, tests/conftest.py."
 check = "bash -c 'uv run pytest -q tests/functional/test_agent_guide.py tests/functional/test_guides.py tests/functional/test_page_links.py'"
 expected_output = "created: docs/guides/working-with-ai-agents.md, from a work item handed to an agent to its result checked"
 created = 2026-12-17 15:56:26+00:00
+started = 2026-12-17 16:33:37+00:00
 
 [[knowledge]]
 kind = "finding"

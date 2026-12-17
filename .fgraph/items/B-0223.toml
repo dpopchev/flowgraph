@@ -1,5 +1,5 @@
 id = "B-0223"
-state = "backlog"
+state = "started"
 title = "Cut the conflicts of fgraph sync that name a file with an accent in the octal quoting of git from every one to none"
 about = [
     "worktree",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-17 00:09:50+00:00
+started = 2026-12-17 02:16:04+00:00
+agent = "haiku-b0223"
 filed_during = "B-0214"
 
 [criterion]

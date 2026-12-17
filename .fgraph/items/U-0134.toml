@@ -21,12 +21,13 @@ invariants = [
 
 [[tasks]]
 id = "T-2070"
-state = "backlog"
+state = "started"
 title = "Say the words of the knowledge guide where it first uses them"
 description = "Changes docs/guides/knowledge-and-decisions.md and tests/functional/test_knowledge_guide.py (a test parametrized over AI agent, supersedes, live; live matched as a whole word, since lives stands in the problem). A tried sample is the knowledge part of /tmp/claude-1000/s/986183282182/scratchpad/U-0133.patch. Prose only: no line inside an sh fence changes. Out of bounds: README.md, docs/reference.md, the guides of U-0133."
 check = "bash -c 'uv run pytest -q tests/functional/test_knowledge_guide.py -k test_each_word_is_said_where_it_first_stands'"
 expected_output = "changed: docs/guides/knowledge-and-decisions.md says AI agent, supersedes and live where each first stands; tests/functional/test_knowledge_guide.py holds test_each_word_is_said_where_it_first_stands"
 created = 2026-12-17 18:38:02+00:00
+started = 2026-12-17 19:10:14+00:00
 
 [[tasks]]
 id = "T-2071"

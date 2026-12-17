@@ -53,12 +53,13 @@ commit = "f2f9569919110b509afda79e80e733c1e7f5615b"
 
 [[tasks]]
 id = "T-2050"
-state = "backlog"
+state = "started"
 title = "Draw a workflow named alone in the Mermaid form of fgraph terms"
 description = "Changes src/flowgraph/across/term_mermaid.py (one name alone that is a workflow is widened to its activities and the terms each is done-by before it is drawn), tests/functional/test_workflow_diagram.py (new) and docs/reference.md (the sentence on the names that narrow the diagram). A test on each: the whole diagram of the Given, the workflow named twice, several names narrowed as before, an activity named alone and a term of no category drawn alone, the category actor asked for beside the workflow, a loop, an activity joined to none and with no actor, a term of another workflow not drawn, and the followed-by edges of the diagram equal to the steps of the JSON of fgraph about, so the list and the diagram hold the same order. The text and the JSON of fgraph terms with a workflow named alone stay narrowed to it, a test on each. Read only: src/flowgraph/term/workflow.py, src/flowgraph/across/term_item.py, tests/functional/test_workflow_read.py."
 check = "bash -c 'uv run pytest -q tests/functional/test_workflow_diagram.py && grep -qF \"a workflow named alone excepted\" docs/reference.md'"
 expected_output = "changed: src/flowgraph/across/term_mermaid.py, where a workflow named alone is drawn with its activities and who does each"
 created = 2026-12-17 12:28:07+00:00
+started = 2026-12-17 12:40:35+00:00
 
 [[tasks]]
 id = "T-2051"

@@ -92,3 +92,18 @@ about = [
     "pull-request",
     "tracker",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A landing through a pull request waits for what comes by itself and for nothing a person must do: a required build queued, running or not listed yet is waited for within the 300 s of fgraph record push, the completion asked again every 10 s, while a failed build, a review and any other policy are said at once, each with a condition that comes true. Why: nothing merges the pull request otherwise, and a wait of 5 minutes for a reviewer is wasted. A refusal with no unmet policy listed counts as a build to come, since the build may pass between the two calls. Not taken: the auto-complete of the host, and a wait on every refusal. Decided by the developer on 2026-12-17 (B-0227#1), the cases by the coordinator."
+noted = 2026-12-17 09:53:07+00:00
+mark = "standing"
+about = [
+    "landing",
+    "pull-request",
+    "tracker",
+]
+governs = [
+    "src/flowgraph/command/land_settle.py",
+    "src/flowgraph/tracker/azure_policy.py",
+]

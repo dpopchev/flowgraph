@@ -22,3 +22,13 @@ description = "It changes src/flowgraph/command/record_pull_request.py (one func
 check = "uv run pytest -q tests/command/test_record_written.py tests/functional/test_record_push_caught_up.py tests/functional/test_record_push_outside.py"
 expected_output = "src/flowgraph/command/record_pull_request.py: carry counts the commits ahead that change a file, so the merge of a catch-up is carried and not counted, in carried N commits of the record and in N commits of the record wait for its merge alike, by fgraph record push, a landing and a release; judged still reads every commit"
 created = 2026-12-17 01:31:30+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "With nothing but the merge of a catch-up beyond its remote, fgraph record push opens a pull request for it and says carried 0 commits of the record: the merge is a commit the remote main lacks, and a release tags no such commit (S-0336#2). Whether that line should say the merge in words, or the push be left until a write of the record joins it, is open. From the draft of sonnet-b0218 on 2026-12-17, run on the fakes; its sample marked each merge by its parents, and the coordinator took the simpler rule that a commit with no file is not counted."
+noted = 2026-12-17 01:31:31+00:00
+mark = "open"
+about = [
+    "record-pull-request",
+    "catch-up",
+]

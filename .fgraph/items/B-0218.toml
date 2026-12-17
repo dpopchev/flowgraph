@@ -4,6 +4,7 @@ title = "Cut the merges of the catch-up that fgraph record push counts as commit
 about = [
     "record-pull-request",
 ]
+complexity = "low"
 created = 2026-12-16 20:30:22+00:00
 filed_during = "S-0334"
 

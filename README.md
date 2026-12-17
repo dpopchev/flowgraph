@@ -34,7 +34,7 @@ fgraph does six things. Each line says what you can do and links to where it is 
 - [Knowledge and decisions](#keep-a-decision-that-governs-a-file): keep a finding or a decision on a work item and see it again with each file it governs.
 - [Vocabulary and business model](docs/guides/vocabulary-and-business-model.md): name the words of a business, write a workflow with who does each step, and read it back in order.
 - [In sync with the code](docs/guides/in-sync-with-the-code.md): list the words of the record that no module is named after, and the packages that no word names.
-- [Working with AI agents](docs/agents.md): hand a work item to an agent as a brief, and give it fgraph as tools.
+- [Working with AI agents](docs/guides/working-with-ai-agents.md): hand a work item to an agent as a brief, and give it fgraph as tools.
 - [Teams and releases](#verify-it-and-compute-the-next-release): compute the next version of `main` from the work completed, and tag it.
 
 ## Usage
@@ -254,6 +254,7 @@ fgraph tracker push
 - [docs/guides/plan-and-deliver.md](docs/guides/plan-and-deliver.md): plan a Feature of two work items, work them, land them and verify them, from an empty directory to the Feature completed.
 - [docs/guides/vocabulary-and-business-model.md](docs/guides/vocabulary-and-business-model.md): name the words of a business and write a workflow, from an empty directory to a workflow read in order.
 - [docs/guides/in-sync-with-the-code.md](docs/guides/in-sync-with-the-code.md): list the words the code lacks and the packages no word names, from a gap to no gap left.
+- [docs/guides/working-with-ai-agents.md](docs/guides/working-with-ai-agents.md): hand a work item to an agent and check what it did, from a brief read to a landing verified.
 - [docs/quickstart.md](docs/quickstart.md): from an empty directory to a work item landed and verified.
 - [docs/agents.md](docs/agents.md): give `fgraph mcp` to an agent session and the tools it serves.
 - [docs/reference.md](docs/reference.md): every command of fgraph, with its examples.

@@ -2111,13 +2111,22 @@ carry: it exits 2 with `S-0001 cannot land through a pull request: it has no
 counterpart in the tracker -- run fgraph tracker push first`.
 
 The last push, once the Story is completed, refused leaves the landing whole,
-with the push left to you: it exits 2 ending `-- S-0001 is landed at 3e9ae5c,
-main is not pushed -- run git push origin refs/heads/main:refs/heads/main`, the
-command that pushes `main` to the branch it tracks.
+with the push left to you: the lines of the landing stay on the output, and it
+exits 2 with the error ending `-- S-0001 is landed at 3e9ae5c, main is not
+pushed -- run git push origin refs/heads/main:refs/heads/main`, the command
+that pushes `main` to the branch it tracks:
 
-When the remote refuses that last push for its policy, the lines of the landing
-stay on the output, the status is 2, and the error ends on a line of its own
-that names the case and the key, then `fgraph record push`, in place of the git
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# landed S-0001 at 3e9ae5c
+# run: an action -> another
+# pushed main to origin
+# fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: fatal: Could not read from remote repository. -- S-0001 is landed at 3e9ae5c, main is not pushed -- run git push origin refs/heads/main:refs/heads/main
+```
+
+When the remote refuses that last push for its policy, the status is 2 as well,
+and the error ends on a line of its own that names the case and the key, then
+`fgraph record push`, in place of the git
 command -- a pull request carries the record, so the push is not repeated by hand:
 
 ```sh

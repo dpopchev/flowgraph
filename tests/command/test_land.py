@@ -773,20 +773,22 @@ def test_a_first_push_git_refuses_saves_nothing() -> None:
 
 
 def test_a_second_push_git_refuses_says_the_work_item_is_landed_and_main_is_not_pushed() -> None:
-    with pytest.raises(
-        GitError,
-        match=(
-            r"^git failed: refused -- S-0001 is landed at 3e9ae5c, main is not pushed"
-            r" -- run git push origin refs/heads/main:refs/heads/main$"
-        ),
-    ):
-        land(READY, refusing_the_second_push([]), config=PUSHED)
+    said = land(READY, refusing_the_second_push([]), config=PUSHED)
+    assert (said.status, said.warning) == (
+        2,
+        "fgraph: error: git failed: refused -- S-0001 is landed at 3e9ae5c, main is not pushed"
+        " -- run git push origin refs/heads/main:refs/heads/main\n",
+    )
+
+
+def test_a_second_push_git_refuses_keeps_the_lines_of_the_landing() -> None:
+    said = land(READY, refusing_the_second_push([]), config=PUSHED)
+    assert said.out.startswith("landed S-0001 at 3e9ae5c\nrun: b -> c\n")
 
 
 def test_a_second_push_git_refuses_leaves_the_landing_whole() -> None:
     steps: list[object] = []
-    with pytest.raises(GitError):
-        land(READY, refusing_the_second_push(steps), config=PUSHED)
+    land(READY, refusing_the_second_push(steps), config=PUSHED)
     assert steps == [
         ("merge", BRANCH),
         ("commit merge", MESSAGE),
@@ -800,8 +802,7 @@ def test_a_second_push_git_refuses_leaves_the_landing_whole() -> None:
 
 def test_a_second_push_git_refuses_leaves_the_work_item_completed_at_the_merge_commit() -> None:
     saved: list[WorkItemState] = []
-    with pytest.raises(GitError):
-        land(READY, refusing_the_second_push([]), saved, PUSHED)
+    land(READY, refusing_the_second_push([]), saved, PUSHED)
     assert [item.commit for item in saved if isinstance(item, CompletedWorkItem)] == [
         make_commit("3e9ae5c")
     ]

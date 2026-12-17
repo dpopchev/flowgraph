@@ -17,17 +17,17 @@ item is checked to complete: a gate that fails drops the merge, so main is where
 (`flowgraph.command.land_install`), before the last push of main, so that push carries the
 progress line a pass leaves on the work item. A failing install undoes nothing.
 
-`[delivery] push` pushes main to the branch it tracks twice: right after the merge, before
-anything of the record is written, and again as the last step of the landing, to carry the write
-that completes the work item. A first push that fails leaves the work item started and merged,
-and `fgraph land` run again takes it up; a last push that fails leaves the landing as it is,
-since history is never undone. A main that tracks no branch of a remote is refused before the
-merge, with nothing merged. `[delivery] tag` at feature-close tags main between the two, after
-the first push and before anything of the record is written, when the landing completes a
-Feature, and at close a work item that stands alone too: the tag of the landing
-(`flowgraph.development.release`), on the commit of the merge,
-pushed under `[delivery] push`. A tag or its push that fails leaves the work item started and
-merged, as the first push does, and `fgraph land` run again takes it up.
+`[delivery] push` pushes main to the branch it tracks twice: right after the merge, before anything
+of the record is written, and again as the last step of the landing, to carry the write that
+completes the work item. A first push that fails leaves the work item started and merged, and
+`fgraph land` run again takes it up; a last push that fails leaves the landing as it is, its lines
+kept and the status 2, since history is never undone. A main that tracks no branch of a remote is
+refused before the merge, with nothing merged. `[delivery] tag` at feature-close tags main between
+the two, after the first push and before anything of the record is written, when the landing
+completes a Feature, and at close a work item that stands alone too: the tag of the landing
+(`flowgraph.development.release`), on the commit of the merge, pushed under `[delivery] push`. A tag
+or its push that fails leaves the work item started and merged, as the first push does, and `fgraph
+land` run again takes it up.
 
 `[delivery] main = "pull-request"` is checked before anything is merged
 (`flowgraph.command.land_record`): another merge than a pull request, a record with no tracker
@@ -124,22 +124,22 @@ def land_item(
     merge, before anything of the record is written: a push git refuses leaves the work item
     started and merged, and says so; `fgraph land` run again takes it up at the commit main is on.
     Main is pushed again as the last step, to carry the write that completes the work item: that
-    push refused leaves the landing whole and says main is not pushed. With the tag of the
-    delivery at feature-close, a landing that completes a Feature tags main, and at close one
-    of a work item that stands alone does too, between the two pushes, before anything of the
-    record is written, the tag pushed under the push of the delivery: a tag or its push refused
-    leaves the work item started and merged, as the first push does, and says so; a push of
-    main refused makes no tag. After the line of the landing it says the run line of the
-    criterion, the When and the Then or the expected of a Bug, and nothing for a Spike. Through a
-    pull request, while main lacks the branch, the merge held is checked and dropped, the branch
-    is pushed to the remote main tracks and the pull request to open is named, with nothing
-    merged, written or removed; with the tracker set and open_tracker given, the pull request is
-    opened in it (`flowgraph.command.land_pull`), and a pull request open there, read before any
-    merge, is said with nothing merged or pushed; one merged there catches main up with the
-    remote it tracks (the remote main merged into it, a fast-forward when it can be one, a
-    conflict exiting 2 naming the git command) and completes the work item at the short sha of
-    its merge commit, checked to complete and with no gate run, refused when main does not hold
-    it. Run once main holds the branch, it lands as one taken up.
+    push refused leaves the landing whole, keeps its lines and says main is not pushed, exit 2. With
+    the tag of the delivery at feature-close, a landing that completes a Feature tags main, and at
+    close one of a work item that stands alone does too, between the two pushes, before anything of
+    the record is written, the tag pushed under the push of the delivery: a tag or its push refused
+    leaves the work item started and merged, as the first push does, and says so; a push of main
+    refused makes no tag. After the line of the landing it says the run line of the criterion, the
+    When and the Then or the expected of a Bug, and nothing for a Spike. Through a pull request,
+    while main lacks the branch, the merge held is checked and dropped, the branch is pushed to the
+    remote main tracks and the pull request to open is named, with nothing merged, written or
+    removed; with the tracker set and open_tracker given, the pull request is opened in it
+    (`flowgraph.command.land_pull`), and a pull request open there, read before any merge, is said
+    with nothing merged or pushed; one merged there catches main up with the remote it tracks (the
+    remote main merged into it, a fast-forward when it can be one, a conflict exiting 2 naming the
+    git command) and completes the work item at the short sha of its merge commit, checked to
+    complete and with no gate run, refused when main does not hold it. Run once main holds the
+    branch, it lands as one taken up.
     The install of the delivery, when it names one, is run through run_gate before the last push of
     main, once the work item is completed and its worktree removed: its line ends the output, a
     failure leaves the landing whole with the status 2 and a warning. Under the delivery main
@@ -227,8 +227,6 @@ def land_item(
         try:
             delivery.pushed(text, sha, work_tree)
         except GitError as error:
-            if not delivery.policy_refused(error):
-                raise
             warning = f"{installed.warning}fgraph: error: {error}\n"
             return replace(installed, out=out, warning=warning, status=max(installed.status, 2))
     if carrier is None or not config.delivery.push:

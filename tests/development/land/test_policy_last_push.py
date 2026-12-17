@@ -164,7 +164,10 @@ def test_a_policy_refusal_of_the_last_push_does_not_tell_to_run_git_push() -> No
     assert HAND not in land(POLICY).warning
 
 
-def test_another_refusal_of_the_last_push_raises_as_before() -> None:
-    with pytest.raises(GitError) as raised:
-        land(OTHER)
-    assert str(raised.value) == f"{OTHER} -- {IS_LANDED} -- {HAND}"
+def test_another_refusal_of_the_last_push_keeps_the_lines_and_names_no_key() -> None:
+    said = land(OTHER)
+    assert (said.out, said.status, said.warning) == (
+        f"{LANDED}{INSTALLED}",
+        2,
+        f"fgraph: error: {OTHER} -- {IS_LANDED} -- {HAND}\n",
+    )

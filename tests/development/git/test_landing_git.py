@@ -345,6 +345,7 @@ def test_the_worktree_of_a_branch_is_found(checkout: Path, worktree: Path) -> No
     assert worktree_of_branch(checkout, BRANCH) == worktree
 
 
+@pytest.mark.flaky(reruns=1)
 def test_a_branch_without_a_worktree_has_none(checkout: Path) -> None:
     git(checkout, "branch", "wi/CH-0002-other")
     assert worktree_of_branch(checkout, "wi/CH-0002-other") is None

@@ -19,6 +19,11 @@ depends_on = [
     "S-0349",
 ]
 
+[verified]
+answer = "yes"
+text = "Runs on main at f88573d40. The 25 commands of docs/guides/in-sync-with-the-code.md typed in order in an empty folder: each exits as the page says, fgraph shortfall --since main with 1, and prints its lines; invoice listed, then no more after its module, its model with three fields; the problem, its use and non-use above the first command. By runs of its own: a module no term names is not listed; with the gate the guide sets, the commit of a last Task that adds a package no term names is refused, and its landing too, main left where it was."
+on = 2026-12-17 16:44:22+00:00
+
 [criterion]
 given = "an empty directory, git, and fgraph on the path"
 when = "a newcomer follows the link of the pillar in sync with the code in README.md and types the commands of the guide in order in one shell"

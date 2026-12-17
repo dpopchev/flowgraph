@@ -77,3 +77,11 @@ governs = [
     "src/flowgraph/mcp/stdio.py",
     "src/flowgraph/mcp/streams.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Two edges of the thread of the writes, left as they are: a line read after a read that waits, a ping included, is read up to 2 seconds later, since the reads share the thread that reads the lines; and a reply that cannot be written, the client gone, ends the server once its lines end and not at once. Neither loses a write. Seen by sonnet-b0224 on 2026-12-17."
+noted = 2026-12-17 02:39:24+00:00
+about = [
+    "mcp-server",
+]

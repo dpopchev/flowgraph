@@ -19,6 +19,11 @@ depends_on = [
     "S-0345",
 ]
 
+[verified]
+answer = "yes"
+text = "6 runs on main, the source of 358449b49. The 24 commands of docs/reference.md, typed as written from an empty record, exit 0 each; fgraph about order-to-cash then lists place-order, pay-order and ship-order by customer, customer and warehouse, as text and JSON. The followed-by and done-by edges of fgraph terms order-to-cash --format mermaid equal the steps and actors of that JSON by a script, on the Given, with odd activities and on each loop. An activity with no actor and one joined to no other are listed. pay-order followed by itself, by place-order, and ship-order by place-order: exit 0, each activity once, place-order first, its place kept through a rename. The whole Feature: fgraph graph --side project holds the workflow, its activities, actors and relations, and marks the Story and the decision of the process that touch it as outside; no node of a term says its category. On the record of this repository, read alone, seven outputs are byte for byte those of d8e174a17."
+on = 2026-12-17 12:59:55+00:00
+
 [criterion]
 given = "a record with the workflow order-to-cash, its activities place-order, pay-order and ship-order joined by followed-by, the first two related by done-by to the actor customer and the last to the actor warehouse"
 when = "fgraph about order-to-cash is run"

@@ -44,3 +44,20 @@ noted = 2026-12-17 09:05:03+00:00
 about = [
     "feature",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The choices the coordinator made in the four work items of F-0058 stand as built: the order of a workflow is read from followed-by and who does an activity from done-by alone, a loop starts at the activity added first, a term or a relation in use is not removed nor its category taken, a category is for a term of the project alone and given by an amend, a relation is printed whole from each of its terms, and the graph of one side keeps the work that touches it, marked outside, though on this record that is most of what it prints. What stays true beside them: once one term of a record has a category or a declared relation, every fgraph older than the release that brings it refuses the whole record, so each fgraph mcp and fgraph watch is restarted on the new version before the first one is written. Not left as it is: the node of a term in fgraph graph says no category, which becomes a Story of its own. Decided by the developer on 2026-12-17 (go with the recommendations) at the close of F-0058."
+noted = 2026-12-17 14:25:29+00:00
+about = [
+    "workflow",
+    "relation",
+    "category",
+    "graph",
+]
+supersedes = [
+    "S-0343#1",
+    "S-0344#1",
+    "S-0345#1",
+    "S-0346#1",
+]

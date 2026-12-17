@@ -1,0 +1,22 @@
+id = "S-0343"
+state = "backlog"
+title = "A developer reads the graph of one side alone"
+parent = "F-0058"
+realizes = 1
+about = [
+    "graph",
+    "side",
+]
+complexity = "medium"
+created = 2026-12-17 08:36:14+00:00
+
+[criterion]
+given = "a record with the term order of the side project, the term landing of the side process, and a Story about order"
+when = "fgraph graph --side project is run"
+invariants = [
+    "it prints the terms of the side project with the edges between them, and no term of the side process",
+    "the edge from the Story to order is kept, and the Story is a node marked as outside the side",
+    "with --side process it prints the work items, their Tasks, the terms of the process and the knowledge lines with no side, and order is the node marked as outside",
+    "with no --side it prints what it printed before",
+    "a side that is neither project nor process is refused with exit 2, and the line names the two",
+]

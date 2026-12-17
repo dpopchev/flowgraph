@@ -14,6 +14,11 @@ agent = "sonnet-b0224"
 commit = "6ea2e48e6"
 filed_during = "Q-0026"
 
+[verified]
+answer = "yes"
+text = "Run by sonnet-b0224 on main at 6ea2e48e6 on 2026-12-17, with fgraph mcp on streams of its own in throwaway repositories. The steps of the Bug: status sent with a landing whose gate takes 15 seconds is answered at 2.0 seconds, U-0001 started as fgraph status prints it then, and land at 15.1 seconds with landed U-0001 and its run line; at 541c6b2ba, before the fix, status came at 15.2 seconds, after land. Beside the steps: ten times an upkeep and a status in one go, each status holding the upkeep added with it; a landing, an upkeep and three reads in one go, the reads at 2.0 to 2.1 seconds and the two writes in their order; 55 reads beside a landing whose gate fails, each whole and none holding the text of the gate; stdin closed during a landing, which still landed and replied."
+on = 2026-12-17 02:45:56+00:00
+
 [criterion]
 observed = "fgraph mcp answers one call at a time: a call of the tool status sent right after a call of the tool land is answered only once the landing and its gate of 15 seconds end, both after 15.2 seconds; fgraph status by the command line takes 0.9 seconds on the same record. No line says what the call waits for."
 expected = "the call of the tool status is answered while the gate of the landing still runs, before the answer of land, with the record as fgraph status prints it at that moment; land prints what it prints today"

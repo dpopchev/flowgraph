@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "S-0348"
 
+[verified]
+answer = "yes"
+text = "Runs on main at 95891a7a7. Read by a first reader: none of the five sentences of S-0348 reads twice; the 22 words are gone, the sides, --side project, the loop and the two names are each said once. record, Story, criterion and main are each said where they first stand, main now above its first command; Task and tag as a noun are not used. The 43 commands typed in order in an empty folder each exit 0 and print the lines under them. Other repeats seen, none of the five (the four words of the list said again in steps 2 and 3, the gap of the drink told three times, the version warning three times), kept for U-0133."
+on = 2026-12-17 18:08:04+00:00
+
 [criterion]
 given = "docs/guides/vocabulary-and-business-model.md and the section Features of README.md"
 when = "a person who has never seen fgraph reads the two, top to bottom"

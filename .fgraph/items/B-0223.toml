@@ -19,13 +19,15 @@ seen_on = "0.63.0"
 
 [[tasks]]
 id = "T-2010"
-state = "started"
+state = "completed"
 title = "Read the file names of git as the disk spells them"
 description = "It changes src/flowgraph/development/git_command.py, tests/development/git/test_accented_names.py (new, on real git in a folder of the test with its identity from the environment: the conflict of a sync, the uncommitted change it refuses, the conflict of a landing with no merge left in the checkout, a record in an accented folder, an accented test file taken before the first commit) and tests/development/commit/test_non_utf8_names.py (the docstring and the assertion of test_a_merge_that_conflicts_on_the_name_answers_it alone, which pin the quoted form). Read only: src/flowgraph/development/sync_git.py, src/flowgraph/development/git.py, src/flowgraph/development/before_git.py, src/flowgraph/development/sync.py. Out of bounds: src/flowgraph/development/ignore_git.py, a name with a tab, a newline, a quote or a backslash, which git quotes even then, src/flowgraph/command/land.py, src/flowgraph/development/delivery.py."
 check = "uv run pytest -q tests/development/git/test_accented_names.py tests/development/commit/test_non_utf8_names.py"
 expected_output = "src/flowgraph/development/git_command.py: run_git runs git with core.quotePath=false, so the file of a conflict, of an uncommitted change, of a merge taken back and of a test taken from a commit is named as the disk spells it, and a name handed back to git reaches the same file; the words of a refused git command are as today"
 created = 2026-12-17 02:15:55+00:00
 started = 2026-12-17 02:16:39+00:00
+completed = 2026-12-17 02:20:41+00:00
+commit = "eb6ea5a09bf9deb42c086a1eeb9ee4a5bf888a4a"
 
 [[knowledge]]
 kind = "finding"

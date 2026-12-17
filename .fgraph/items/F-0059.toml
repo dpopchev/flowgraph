@@ -1,0 +1,19 @@
+id = "F-0059"
+state = "backlog"
+title = "A newcomer finds each feature of fgraph by its pillar, with an example to run"
+description = "README.md walks one Story through but lists no features, docs/reference.md holds 6442 lines under two headings, and the newest features are found nowhere else (read on 2026-12-17). The six pillars: plan and deliver, knowledge and decisions, vocabulary and business model, in sync with the code, working with AI agents, teams and releases. Each guide says the problem it solves, when to use it and when not, and one worked example whose commands a test runs as written. Left out: docs/domain-model.md, which is for whoever changes fgraph, a site built from the docs, and any change of what a command does. Agreed by the developer on 2026-12-17 (go ahead), with the README section and the business model guide first."
+about = [
+    "record",
+    "term",
+    "workflow",
+]
+created = 2026-12-17 14:33:24+00:00
+criteria = [
+    "A newcomer reads in README.md the six pillars of fgraph, each in one line with a link, and follows the guide to the vocabulary and the business model from an empty directory to a workflow read in order",
+    "A reader finds each command of fgraph under a heading of its own in the reference, and a guide links straight to it",
+    "A newcomer follows the guide to the record kept in sync with the code, from a word the code lacks to no gap left",
+    "A newcomer follows the guide to findings and decisions, from a decision made to the line that governs a file read again",
+    "A newcomer follows the guide to planning and delivering work, from a Feature with two work items to both landed and verified",
+    "A newcomer follows the guide to working with AI agents, from a work item handed over to its result checked",
+    "A newcomer follows the guide to teams and releases, from the configuration to a version tagged, with what needs a host told apart",
+]

@@ -31,13 +31,15 @@ commit = "1fd26975dc23f233aef1b695ae5a269cee105170"
 
 [[tasks]]
 id = "T-2027"
-state = "started"
+state = "completed"
 title = "Move the approval and the wait of a pull request to a module both commands read"
 description = "Changes src/flowgraph/command/land_settle.py (new), src/flowgraph/command/land_pull.py and src/flowgraph/command/record_pull_request.py, which import from it and keep no second copy. Nothing that is printed changes and no test is changed: fgraph record push waits on every refusal as it does today. What is asked before a read again answers whether to go on, typed as a bool and not as any object."
 check = "bash -c 'uv run python -c \"from flowgraph.command.land_settle import approved, settled\" && uv run pytest -q tests/functional/test_record_push_open.py tests/functional/test_land_tracker_settle.py'"
 expected_output = "created: src/flowgraph/command/land_settle.py, which holds the approval, the read again until merged and the bounds of the two waits"
 created = 2026-12-17 08:47:57+00:00
 started = 2026-12-17 08:53:23+00:00
+completed = 2026-12-17 09:11:45+00:00
+commit = "b3b40b0cfe8f98509bf6cb03438c9f7deebc2a9b"
 
 [[tasks]]
 id = "T-2028"

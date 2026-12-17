@@ -23,3 +23,13 @@ description = "It changes src/flowgraph/feature/realizes.py (the pure check_real
 check = "uv run pytest -q tests/functional/test_amend_feature_realized.py tests/feature/test_feature_realized_kept.py"
 expected_output = "src/flowgraph/feature/realizes.py: the amend of B-0215 exits 2 with F-0001 cannot change its criteria: S-0001 is completed for criterion 2, A buyer pays -- keep that text at place 2, and writes nothing; an amend that adds a criterion at the end, or changes one that no completed work item realizes, is taken as before"
 created = 2026-12-17 00:43:01+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Once a completed work item realizes a criterion, its text can neither be reworded nor moved, a corrected typo included, and a criterion before it cannot be taken out: fgraph cannot tell a reword from another criterion put in its place. Chosen by the coordinator on 2026-12-17 from the draft of sonnet-b0215 as the smallest that makes the expected of B-0215 true, two source files and no record rewritten. Not taken: carrying the numbers along by the text, which writes files of completed work items, and an id in place of the number, which changes 180 item files of this record and every reader of them. Open, for the developer: whether a criterion that is dropped, as criterion 2 of F-0056, or one with a typo, needs a way of its own."
+noted = 2026-12-17 00:43:03+00:00
+mark = "open"
+about = [
+    "criterion",
+    "feature",
+]

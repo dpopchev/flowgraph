@@ -28,3 +28,13 @@ description = "It changes src/flowgraph/shortfall/since.py (new_gaps alone; the 
 check = "uv run pytest -q tests/functional/test_shortfall_since_no_src.py tests/shortfall/test_since.py"
 expected_output = "src/flowgraph/shortfall/since.py: a ref with no name read under src/ holds each of its project terms as a gap already there, so fgraph shortfall --since REF names only the terms and the packages added since, exit 1 with one and exit 0 with none"
 created = 2026-12-17 06:55:59+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "A branch that removes the whole src/ is told of no new gap by fgraph shortfall --since main, exit 0, though each term that had a module has lost it: run by haiku-s0340 on 2026-12-17 on fgraph 0.64.0 with a main that holds src/app/widget and the term widgets. S-0340 leaves it, as the rule it builds is on a ref with no src/ and not on a state with none. Open for the developer: whether it should name them. Chosen beside it by the coordinator: no src/ means that no name is read under it, so an empty src/ counts as none, as in B-0216. A term reaches a wi/ branch only as a file copied by hand, since fgraph add term is refused there, so invariant 2 is run so."
+noted = 2026-12-17 06:56:01+00:00
+mark = "open"
+about = [
+    "term",
+    "drift",
+]

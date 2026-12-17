@@ -2454,8 +2454,8 @@ again makes no second bump commit -- the bump of the earlier run is told by its
 subject and its files, and the bump changes no file then -- takes up the same
 pull request, or finds it merged, and tags. A carry that git, the tracker, a key
 or a token refuses after the bump keeps the lines said before and exits 2,
-naming that command; a push of the tag refused keeps them too and exits 2,
-saying the tag is made and not pushed:
+naming that command; a push of the tag refused keeps them too, runs the install
+as after a push taken and exits 2, saying the tag is made and not pushed:
 
 ```sh
 fgraph release --yes

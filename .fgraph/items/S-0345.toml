@@ -41,13 +41,15 @@ commit = "2b0ca4776ac56380fc99167ce8d696433d1b917e"
 
 [[tasks]]
 id = "T-2043"
-state = "started"
+state = "completed"
 title = "Print a declared relation from each of its terms"
 description = "Changes src/flowgraph/across/term_item.py (the head of a term prints each declared relation that names it, at either end or as the relation, whole as order paid-by customer, its own first), src/flowgraph/across/term_document.py (the JSON of fgraph show), src/flowgraph/about/links.py, src/flowgraph/about/view.py, src/flowgraph/about/document.py and tests/functional/test_declared_relation_read.py (new). A test on each output: the text and the JSON of fgraph about of the three terms, the text and the JSON of fgraph show, one relation of a term to itself printed once, fgraph about of two terms at once, nothing left after --remove. fgraph about order --through reads no decision about customer, shown with a decision that is about customer and that the same command does reach by is-a, since the Given of the Story alone could not fail here; the items of customer are none of order. A term with none prints its text and its JSON as before, with no key relations. Read only: src/flowgraph/term/declared.py, src/flowgraph/about/term.py, src/flowgraph/about/said.py, src/flowgraph/about/text.py. Out of bounds: src/flowgraph/across/term_reach.py, what fgraph brief prints."
 check = "bash -c 'uv run pytest -q tests/functional/test_declared_relation_read.py'"
 expected_output = "changed: src/flowgraph/about/document.py, where the JSON of fgraph about holds each declared relation that names the term, as its text and fgraph show print it"
 created = 2026-12-17 11:16:13+00:00
 started = 2026-12-17 11:24:54+00:00
+completed = 2026-12-17 11:31:49+00:00
+commit = "a20cb88c39df8ec3d02a938069a22ee7c15acb34"
 
 [[tasks]]
 id = "T-2044"

@@ -37,13 +37,15 @@ commit = "45916f5743f1a031a9c00686e83bd07d8b4d03ba"
 
 [[tasks]]
 id = "T-2030"
-state = "started"
+state = "completed"
 title = "Write the graph of one side into the reference"
 description = "Changes docs/reference.md (the passage on fgraph graph: the two sides, the mark, the name of the side in the document, the edge with both ends outside dropped, a line with no side in the process, an example read with jq, the refusal of another word with exit 2) and docs/domain-model.md (the section on the graph: the same facts in short, with the side of each kind of node). To mend at the gate: src/flowgraph/graph/side.py, src/flowgraph/graph/view.py, src/flowgraph/parser/graph.py, src/flowgraph/parser/item_commands.py, src/flowgraph/parser/views.py, tests/functional/test_graph_one_side.py, tests/graph/test_graph_cut_to_side.py."
 check = "bash -c 'grep -qF \"a node outside the side holds\" docs/reference.md && grep -qF \"a node outside the side holds\" docs/domain-model.md'"
 expected_output = "changed: docs/reference.md, where the passage on fgraph graph says what the side keeps, marks and drops"
 created = 2026-12-17 09:18:57+00:00
 started = 2026-12-17 09:26:02+00:00
+completed = 2026-12-17 09:33:44+00:00
+commit = "0d045de51c956f69187a85fbf5e0b311a6c3b304"
 
 [[knowledge]]
 kind = "finding"

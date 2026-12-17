@@ -1,3 +1,6 @@
 name = "category"
 meaning = "The sort of thing of the business that a term names, one of a closed set: a workflow, an activity, an actor or a relation"
 added = 2026-12-17 08:34:52.646189+00:00
+part_of = [
+    "term",
+]

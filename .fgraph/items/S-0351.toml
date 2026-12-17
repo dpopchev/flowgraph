@@ -39,3 +39,9 @@ created = 2026-12-17 15:56:24+00:00
 started = 2026-12-17 15:59:22+00:00
 completed = 2026-12-17 16:24:15+00:00
 commit = "a034ddf5d534fb68f9716c2265923f72a1e68ede"
+
+[[knowledge]]
+kind = "finding"
+text = "The gate of the first landing of S-0351 failed on an error in the setup of tests/development/git/test_landing_git.py::test_a_branch_without_a_worktree_has_none (11797 passed, 1 error, 342 s), a test S-0351 does not touch; it passed alone on main in 0.6 s and the second landing passed whole. Read as the load of two other gates running at the same time, not shown: the text of the error was not kept. Filed again as a Bug if it errs a second time."
+noted = 2026-12-17 16:55:40+00:00
+mark = "open"

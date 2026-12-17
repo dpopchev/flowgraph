@@ -13,6 +13,11 @@ agent = "haiku-u0134"
 commit = "efeb4942d"
 filed_during = "U-0133"
 
+[verified]
+answer = "yes"
+text = "Runs on main at efeb4942d. Each of the 14 words is said where it first stands: AI agent (11), supersedes (62) and live (166) in knowledge-and-decisions.md; branch (30), pull request (49), checkout (78), Bug (153) and cycle time (217) in teams-and-releases.md; fgraph complete and fgraph land (61), main (62) and Feature (302) in working-with-ai-agents.md, which says open Task no more; workflow (29) and relation (55) in vocabulary-and-business-model.md. The sh commands of the four pages typed in order in empty folders, pushes and tags against a local bare folder alone: each exits as its page says and prints the lines under it."
+on = 2026-12-17 19:59:08+00:00
+
 [criterion]
 given = "docs/guides/knowledge-and-decisions.md, teams-and-releases.md, working-with-ai-agents.md and vocabulary-and-business-model.md on main"
 when = "a person who has never seen fgraph reads each from README.md, top to bottom"

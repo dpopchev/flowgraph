@@ -1,5 +1,5 @@
 id = "B-0214"
-state = "started"
+state = "completed"
 title = "Cut the fgraph commands that end in a traceback on a file name that is not UTF-8 from three seen to none"
 about = [
     "development",
@@ -7,7 +7,9 @@ about = [
 complexity = "medium"
 created = 2026-12-16 18:02:10+00:00
 started = 2026-12-17 00:10:02+00:00
+completed = 2026-12-17 00:31:23+00:00
 agent = "sonnet-b0214"
+commit = "5a0971bcc"
 filed_during = "S-0331"
 
 [criterion]

@@ -89,3 +89,13 @@ governs = [
     "src/flowgraph/command/land_remote.py",
     "src/flowgraph/development/pull_git.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A squash merge of the whole branch lands with no tracker once main is pulled, and its branch stays on the remote with the line left, it holds a commit main lacks, since no source commit is known (run 7 of the criterion, 2026-12-17). This corrects the verification of S-0342, which says that such a landing does not complete: its run 5 squashed one file and left the files of the record out, so the branch still brought a change to main. Where main was not pushed after the work item was added, the pull of such a squash conflicts, add/add in the file of that work item, as both sides add it, one started and one completed (run 6); main is not pushed by a filing or a start, so this is met in real use. B-0173#1 says that such a merge is clean since both sides hold the same record files, which holds only for an item the remote had before. Open for the developer: a push of the record before the pull request is opened, a merge of the record files by fgraph, or as it is, a host that takes squash merges alone being a limit accepted in F-0057#6."
+noted = 2026-12-17 10:53:46+00:00
+mark = "open"
+about = [
+    "landing",
+    "pull-request",
+]

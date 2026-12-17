@@ -1,0 +1,16 @@
+id = "B-0226"
+state = "backlog"
+title = "Cut the starts refused for a key of the configuration two Tasks name from every one to none"
+about = [
+    "task",
+    "configuration",
+]
+complexity = "low"
+created = 2026-12-17 07:34:36+00:00
+filed_during = "S-0341"
+
+[criterion]
+observed = "fgraph start S-0002 exits 2 with S-0002 cannot start: its Tasks name delivery.push, which the Tasks of S-0001, started, name too: land S-0001 first, though the two Tasks share no file"
+expected = "it prints started S-0002 and its branch line, exit 0; two Tasks that both name a file, as hello.sh, are refused as today"
+steps = "git init -b main r; cd r; fgraph init; fgraph config set development.enabled true; echo a > a.txt; git add -A; git commit -m 'chore: start'; fgraph add story 'Say hello' --given g --when w --then t; fgraph add story 'Say bye' --given g --when w --then t; fgraph add task 'Write hello' --parent S-0001 --output 'created: hello.sh' --check 'test -f hello.sh' --description 'It changes hello.sh. It reads delivery.push.'; fgraph add task 'Write bye' --parent S-0002 --output 'created: bye.sh' --check 'test -f bye.sh' --description 'It changes bye.sh. It reads delivery.push.'; fgraph start S-0001; fgraph start S-0002"
+seen_on = "0.64.0"

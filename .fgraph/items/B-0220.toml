@@ -50,3 +50,12 @@ about = [
 supersedes = [
     "B-0220#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The line B-0220 is to print names fgraph release --version and not fgraph verify, which that release asks for first; kept from B-0220#1, whose other question the developer answered on 2026-12-17. Whether the line should name both is looked at when B-0220 is built."
+noted = 2026-12-17 05:54:47+00:00
+mark = "open"
+about = [
+    "release",
+]

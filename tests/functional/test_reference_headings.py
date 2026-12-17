@@ -1,0 +1,53 @@
+"""The criterion of S-0349: each command of fgraph has a heading of its own in docs/reference.md.
+
+The commands are read from the parser, not from a list: every command `fgraph --help` lists, and
+the parts of add, config, tracker and record, each stands under the heading `fgraph NAME`, and the
+list Find a command at the top of the page links to it.
+"""
+
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+from flowgraph.parser import build_command_line
+from tests.functional.page_links import headings, links, slug
+from tests.functional.test_readme import section
+
+pytestmark = pytest.mark.functional
+
+REFERENCE = Path(__file__).parents[2] / "docs" / "reference.md"
+LIST = "Find a command"
+WITH_PARTS = ("add", "config", "tracker", "record")
+
+
+def command_headings() -> list[str]:
+    """The heading of each command the parser holds, and of each part of those with parts."""
+    paths = build_command_line().commands
+    found = [path for path in paths if len(path) == 1]
+    found += [path for path in paths if len(path) == 2 and path[0] in WITH_PARTS]
+    return ["fgraph " + " ".join(path) for path in sorted(found)]
+
+
+def reference() -> str:
+    """The text of docs/reference.md."""
+    return REFERENCE.read_text(encoding="utf-8")
+
+
+def test_the_parser_holds_commands_to_look_for() -> None:
+    assert len(command_headings()) >= 20
+
+
+@pytest.mark.parametrize("heading", command_headings())
+def test_a_command_has_one_heading_with_its_name(heading: str) -> None:
+    assert headings(reference()).count(heading) == 1
+
+
+@pytest.mark.parametrize("heading", command_headings())
+def test_the_list_at_the_top_links_to_a_command(heading: str) -> None:
+    assert f"#{slug(heading)}" in links(section(reference(), LIST))
+
+
+def test_no_two_headings_of_the_reference_share_an_anchor() -> None:
+    counted = Counter(slug(heading) for heading in headings(reference()))
+    assert [anchor for anchor, count in counted.items() if count > 1] == []

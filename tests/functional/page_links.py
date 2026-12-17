@@ -1,4 +1,4 @@
-"""The links of a page of the docs, read so a test finds one that leads nowhere (S-0348)."""
+"""The links of a page of the docs, read so a test finds one that leads nowhere (S-0348, S-0349)."""
 
 import re
 from pathlib import Path
@@ -26,10 +26,26 @@ def slug(heading: str) -> str:
     return kept.replace(" ", "-")
 
 
-def anchors(text: str) -> list[str]:
-    """The anchor of each heading of the text outside a fence."""
+def headings(text: str) -> list[str]:
+    """The text of each heading of the text outside a fence, in order."""
     found = [HEADING.match(line) for line in outside_fences(text)]
-    return [slug(m.group(1)) for m in found if m is not None]
+    return [m.group(1) for m in found if m is not None]
+
+
+def anchors(text: str) -> list[str]:
+    """The anchor of each heading of the text outside a fence.
+
+    A host numbers the anchor of a heading that stands again: `-1` after the second, `-2` after
+    the third, so a link to the second leads to `name-1`.
+    """
+    seen: dict[str, int] = {}
+    found: list[str] = []
+    for heading in headings(text):
+        base = slug(heading)
+        count = seen.get(base, 0)
+        found.append(base if count == 0 else f"{base}-{count}")
+        seen[base] = count + 1
+    return found
 
 
 def links(text: str) -> list[str]:
@@ -52,3 +68,9 @@ def leads_nowhere(page: Path, text: str) -> list[str]:
         if not path.is_file() or (anchor and anchor not in anchors(path.read_text("utf-8"))):
             dead.append(target)
     return dead
+
+
+def dead_links(page: Path) -> list[str]:
+    """The links of the page that lead nowhere, each as the page, a colon and the link."""
+    text = page.read_text("utf-8")
+    return [f"{page}: {target}" for target in leads_nowhere(page, text)]

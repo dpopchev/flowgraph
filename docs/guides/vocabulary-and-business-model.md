@@ -333,9 +333,13 @@ fgraph graph --side project | tail -9
 
 ## Read next
 
-- [Terms, links, briefs and the tools of an agent](../reference.md#terms-links-briefs-and-the-tools-of-an-agent):
-  every option of the commands used here, the refusals of a declared relation, how a loop is read,
-  and `--side`.
+- The commands used here, each under a heading of its own in the reference with every option:
+  [fgraph add term](../reference.md#fgraph-add-term),
+  [fgraph amend term](../reference.md#fgraph-amend-term),
+  [fgraph relate](../reference.md#fgraph-relate), [fgraph terms](../reference.md#fgraph-terms),
+  [fgraph about](../reference.md#fgraph-about) and [fgraph graph](../reference.md#fgraph-graph).
+  The refusals of a declared relation are under fgraph relate, how a loop is read under fgraph
+  about, and `--side` under fgraph amend term.
 - [Quickstart](../quickstart.md): from a work item to its landing and its verified answer.
 - [Agents](../agents.md): give the record to an AI agent as tools.
 - [The features of fgraph](../../README.md#features): the other five pillars, each with a link.

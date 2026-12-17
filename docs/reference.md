@@ -42,6 +42,20 @@ Each command of fgraph has a heading of its own, with its name in it, and a part
   - [fgraph goal](#fgraph-goal)
   - [fgraph context](#fgraph-context)
   - [fgraph mcp](#fgraph-mcp)
+- [Teams and releases](#teams-and-releases)
+  - [fgraph release](#fgraph-release)
+  - [fgraph tracker](#fgraph-tracker) ([plan](#fgraph-tracker-plan), [push](#fgraph-tracker-push), [drift](#fgraph-tracker-drift), [pull](#fgraph-tracker-pull))
+  - [fgraph record](#fgraph-record) ([push](#fgraph-record-push))
+- [Setting up](#setting-up)
+  - [fgraph init](#fgraph-init)
+  - [fgraph config](#fgraph-config) ([show](#fgraph-config-show), [set](#fgraph-config-set), [unset](#fgraph-config-unset))
+  - [fgraph seed](#fgraph-seed)
+- [Every command](#every-command)
+  - [The record a command reads](#the-record-a-command-reads)
+  - [An id in any case](#an-id-in-any-case)
+  - [Help and version](#help-and-version)
+  - [A record fgraph refuses](#a-record-fgraph-refuses)
+  - [What a write of the record commits](#what-a-write-of-the-record-commits)
 
 ## Plan and deliver
 
@@ -5164,233 +5178,9 @@ claude mcp add fgraph -- fgraph mcp
 # fgraph: error: T-0002 cannot complete: its check "exit 3" exited with status 3
 ```
 
-## Terms, links, briefs and the tools of an agent
+## Teams and releases
 
-## Commands
-
-`fgraph` looks for the record in this order: `--dir PATH`, taken without a
-search; then the folder the key `fgraph.record` of the git configuration of the
-clone names, a path relative to the root of the repository, read whatever
-directory of the work tree `fgraph` runs in; then `.fgraph/`, then `fgraph/`,
-in the directory it runs in. When none is there, it exits 2 and says to run
-`fgraph init` or to pass the path. A `--dir` that names a directory that
-holds no record, no `config.toml` and no `items/` in it, exits 2 naming it, and
-nothing is read or written; `fgraph init` is the one command given a directory
-that holds none. The developer sets the key and `fgraph` only
-reads it: it lives in `.git/config`, which git does not track, so each clone
-names its own. A key that names a folder that is no directory exits 2 and falls
-back to nothing:
-
-```sh
-fgraph                      # uses ./.fgraph/, else ./fgraph/
-fgraph --dir path/to/record # uses the directory given, without a search; it must hold the record itself, else it holds no record and is refused
-git config fgraph.record .dpopchev  # said once per clone
-fgraph status               # reads <root>/.dpopchev, from any directory of the clone
-# fgraph: error: git config fgraph.record names /path/to/project/.dpopchev, which is no directory -- run fgraph init, or name another with git config fgraph.record PATH
-```
-
-A command reads an id in any case, with its dash and its leading zeros left
-out: `fgraph show f15`, `f-15`, `F15` and `f-0015` each show F-0015. What
-`fgraph` prints is always the canonical form.
-
-```sh
-fgraph show f15             # shows F-0015, as fgraph show F-0015 does
-```
-
-`fgraph --help` prints the menu of the commands, and every command prints its
-own help, its usage and its options, with `--help` or `-h`. Neither needs a
-record:
-
-```sh
-fgraph start --help
-# usage: fgraph start [-h] [--slug TEXT] [--agent NAME] [ID]
-#
-# positional arguments:
-#   ID            the id of the work item, of the Task or of the Feature; left
-#                 out, the first line of the Backlog that can start
-#
-# options:
-#   -h, --help    show the help of this command and exit
-#   --slug TEXT   the words of a work item's branch after its id, instead of its
-#                 title's first four; of a Feature, those of its first work
-#                 item; read with the development on
-#   --agent NAME  the agent a work item is handed to, one word of at most 32
-#                 letters, digits and . _ : / -; of a Feature, its first work
-#                 item; read with the development on
-```
-
-`fgraph --version` prints the version of the installed fgraph on one line, and
-exits 0; it needs no record either. It is the version of the wheel, the one
-`pyproject.toml` holds, which `fgraph release` bumps only where `delivery.bump` is set (see below):
-
-```sh
-fgraph --version
-# fgraph 0.21.0
-```
-
-`fgraph init` makes the record: with `--dir PATH`, the record at the path, the same
-path every later command is given; else with the key `fgraph.record` set, the
-folder the key names; else `.fgraph/` in the directory it runs in. A path given
-makes the record at the path, as every other command reads `--dir`: it is refused
-when the path is a directory already (`--dir PATH is a directory already: fgraph
-init makes the record at the path --dir names, so name one that is not there`),
-and when its parent is no directory (`--dir names PATH, but PARENT is no
-directory`). It prints the record it made. It writes a `config.toml` that holds every key of the
-configuration, each default commented out under a line saying what it is for, and in a
-git work tree it commits that file as `fgraph: make the record`. `fgraph config set` and
-`fgraph config unset` write the same file: a key that is set is uncommented
-with its value and every other stays as it was, though a comment of your own in the file
-is not kept. A directory that holds `.fgraph/` or `fgraph/` is
-refused, exit 2, naming it, and nothing is written, so a record is left as it is. It is the one command that runs
-with no record:
-
-```sh
-fgraph init
-# record: /path/to/project/.fgraph
-
-fgraph --dir path/to/record init
-# record: path/to/record
-```
-
-`fgraph seed DIR` builds a throwaway record for a session that needs one, in one command:
-a git repository on `main` at DIR, made with `fgraph init`, and the state its options name.
-DIR must not exist or be empty, and its parent must exist; otherwise it exits 2 and writes
-nothing. Each step is a run of fgraph itself with DIR as its working directory, and it prints one
-line per step, then the path of DIR. A step that fails ends the build with exit 2 naming it, and
-DIR stays as far as it got. Nothing is written outside DIR, and no git config is set: git commits
-under `GIT_AUTHOR_*` and `GIT_COMMITTER_*` of the environment when they are set, else under
-`fgraph seed <seed@fgraph.invalid>`, set for that run alone.
-
-- `--development on|off`: the value `development.enabled` has in the record at the end, `on` by
-  default.
-- `--landed N`: the Stories `S-0001` to `S-000N`, each with one Task, built in trunk mode: the
-  Story and its Task added and started, the file `seed-k.txt` written and committed with
-  `fgraph commit`, the Task and the Story completed at that commit, and the Story verified yes.
-  At the end `development.mode` is back at its default and `development.enabled` is as
-  `--development` names; none by default.
-- `--finding ID=TEXT`, once per finding: an open finding on the landed Story ID, noted after the
-  landings. The first `=` splits, so TEXT may hold one. An ID that is not one of the landed
-  Stories exits 2 and writes nothing.
-
-```sh
-fgraph seed /path/to/throwaway --development off
-# git init --initial-branch main
-# fgraph init
-# fgraph config set development.enabled false
-# /path/to/throwaway
-```
-
-A repository that holds a `.board/` of board 1 keeps it whole as an archive: it
-runs `fgraph init` beside it, points the record at it, and asks for an id of the
-old board, which `fgraph show` answers by naming the archive and the item file
-that holds it:
-
-```sh
-fgraph init
-fgraph config set archive.board .board
-# set archive.board = ".board"
-
-fgraph show W-123
-# fgraph: error: W-123 is in the archive of board 1 at /path/to/project/.board -- read its file: /path/to/project/.board/items/W-123.md
-```
-
-The open work is filed by hand with `fgraph add`; fgraph reads and writes no
-file of the old board, and `fgraph show` alone answers an E-, W- or T- id so.
-`fgraph show T-nnnn` prints a Task the record holds -- its work item, title,
-expected output, check and state -- and names the archive only for an id the
-record does not hold (B-0061).
-
-A record whose file was edited by hand or merged to name what is not there is
-refused when it is read, by every command, with exit 2 and nothing written: a
-parent, a dependency, a filed during, a superseded by, an amends or a term
-that the record does not hold, an amends of a work item that is not completed, and a cycle
-of dependencies or of one kind between terms, or of
-knowledge lines that supersede one another. So is a file whose time holds no offset, a day alone as
-`created = 2026-10-11`, and a file of `items/` whose id is not its name, as `S-0003.toml` copied by
-hand from `S-0001.toml`. So is a started, blocked or completed file that holds no
-Task, its `[[tasks]]` cut: every command refuses it, with exit 2 and nothing written.
-
-```sh
-fgraph status
-# fgraph: error: /src/project/.fgraph/items/B-0001.toml: amends names S-0001, which is not completed
-# fgraph: error: /src/project/.fgraph/items/S-0002.toml: depends on names S-0099, which is not in the record
-# fgraph: error: /src/project/.fgraph/items/S-0001.toml: supersedes closes a cycle: S-0001#1 -> S-0001#2 -> S-0001#1
-# fgraph: error: /src/project/.fgraph/items/S-0002.toml holds no Story: created = 2026-10-11 is a time with no offset: write it with one, as 2026-01-01 09:00:00+00:00
-# fgraph: error: /src/project/.fgraph/items/S-0003.toml holds no Story: its id is S-0001, not S-0003
-# fgraph: error: /src/project/.fgraph/items/S-0004.toml holds no Story: tasks is missing, which the state started takes
-```
-
-A file that holds a key or a state fgraph does not keep is refused in one line that
-names the file and the key or the state, never the lines of the validator:
-
-```sh
-fgraph status
-# fgraph: error: /src/project/.fgraph/items/S-0001.toml holds no Story: token is no key of the state backlog
-# fgraph: error: /src/project/.fgraph/items/S-0001.toml holds no Story: started is missing, which the state blocked takes
-```
-
-A write whose file reads back different is refused the same way, the file as it was:
-
-```sh
-# fgraph: error: /src/project/.fgraph/items/S-0001.toml: the Story written reads back different
-```
-
-A title holding a byte that is no UTF-8 is refused the same way: one line naming
-the file and the text, exit 2, and the item file is not written, nor any `.tmp`
-file beside it:
-
-```sh
-# fgraph: error: /src/project/.fgraph/items/S-0003.toml: 'a t\udcfftle' cannot be written as UTF-8
-```
-
-A file name that is no UTF-8, as an old archive leaves it, is read as the disk spells it and
-printed with each such byte as `\udcXX`, on stdout, on stderr and in `--format json` alike,
-never in a traceback. `fgraph brief S-0001 --not-named` lists it, and `fgraph commit` and
-`fgraph complete` refuse it as a file the brief does not name, since no text of a Task holds
-such a name; a directory word of two segments or more, `src/sub/`, names the files under it.
-`fgraph shortfall` prints the package of such a folder the same way. The list of the brief:
-
-```sh
-# src/caf\udce9.txt
-```
-
-A record is layered by its configuration, the file `.fgraph/config.toml`, a
-table per layer: the developer's request of 2026-11-21. fgraph keeps the
-items and their lifecycle always. The development beside the source code --
-the branch and the worktree of a start, the scoping of a branch, the landing
--- is a layer the record turns on:
-
-```toml
-[development]
-enabled = true
-```
-
-A record without the file, or without the key, has the development off. A
-start of a Story is then a write as any other: committed on `main`, with no
-branch, no worktree and no warning. Its Tasks are written on `main`, it is
-completed with `fgraph complete`, and `fgraph land` exits 2 naming the set
-that turns the development on:
-
-```sh
-fgraph start S-0001
-# started S-0001
-
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# fgraph: error: S-0001 cannot land: the development is off -- run fgraph config set development.enabled true
-```
-
-The commit is the evidence of the development, so with the development off
-`fgraph complete` takes none, of a Task as of a Story, as shown further down
-with the complete.
-
-With `enabled = true` the start, the scoping and the landing are as the rest
-of this page shows them: wherever it names a branch, a worktree or a landing,
-the record has the development on. The start of a Story is held to `main`
-either way, and it alone: no other write is, the reading decided when S-0039
-was ordered. The file is no longer written by hand: `fgraph config set
-development.enabled true` writes the key, as shown further down with `fgraph
-config`, and the record of flowgraph itself holds it. Each key below is shown
-as the file holds it once it is set.
+### fgraph release
 
 `fgraph release` tags the trunk: with `--yes`, `--patch`, `--minor` or
 `--version` it makes an annotated `v*` tag on the head of `main`, in the
@@ -5626,57 +5416,6 @@ fgraph release --yes
 # installed: make install passed
 ```
 
-`[delivery] main` says how the remote `main` takes the commits of `main`:
-`push`, the default, or `pull-request`, where a policy of the host refuses every
-direct push of `main`. Under `pull-request`, with a tracker set and
-`development.approver = agent`, `fgraph record push`, run on `main`, carries the
-commits `main` holds beyond its remote by one record-pull-request: it catches
-`main` up, pushes it to the branch `fgraph/record` of the remote, opens a pull
-request to `main` linked to no work item, approves it, completes it with a merge
-commit (`noFastForward`, so `main` then holds nothing its remote lacks) and catches
-`main` up again. It prints one line and exits 0; with nothing to carry it opens no
-tracker and says so. Under `push` it is refused with exit 2, naming the key and the
-command that sets it, and so it is with no tracker, naming `tracker.name`, and off
-`main`. Under `development.approver = developer` the merge of the pull request on the
-host is the approval: it pushes `main` to `fgraph/record`, opens the pull request or
-takes up the open one (the push brings the later commits to it), approves, completes
-and waits for nothing, prints one line that asks the developer to merge it with a merge
-commit and one that names it as open, and exits 0; run again once it is merged it says
-nothing is left to carry, and where the host deleted the branch at the merge a later
-commit of the record is carried by a new pull request. The key is the developer's to set:
-`config_set` of the tools refuses it. It carries the commits of the record alone:
-after the fetch, before anything else, a commit `main` holds beyond its remote
-that changes a file outside the record folder (the folder `git config
-fgraph.record` names, where it names one) is refused with exit 2, one line per such
-commit, `main` not moved and no tracker opened. A commit that changes no file, as the
-merge made by the catch-up does, is carried and not counted: `carried N commits of the
-record` and `N commits of the record wait` count the commits that change a file.
-
-Once completed, the pull request is read again every 10 s, for at most 30 reads
-and no longer than 300 s, a completion a policy refused asked again before each
-read: a build the policy requires may take that long, which a landing under a
-required build waits for the same way (`fgraph land`, below). Past that bound it prints `the record-pull-request URL is open: N commits
-of the record wait for its merge -- run fgraph record push again once it is
-merged` and exits 0. The next run takes up that same pull request, opens no second
-one, pushes the later commits of the record to `fgraph/record` and carries all. An
-abandoned record-pull-request is refused with exit 2, by its url, before anything
-is pushed: it is reactivated, never replaced. A push of `fgraph/record` the remote
-refuses exits 2 with the words of git and says `fgraph/record is not pushed and no
-record-pull-request is opened`.
-
-```sh
-fgraph record push
-# fgraph: error: fgraph record push carries the commits of the record alone: 9b1c2d3 feat: write the source changes src/app.py -- nothing is pushed and no record-pull-request is opened
-```
-
-```sh
-fgraph config set delivery.main pull-request
-fgraph record push
-# carried 3 commits of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 at 5d1e0a2
-fgraph record push
-# nothing to carry: main holds no commit its remote lacks
-```
-
 Under `pull-request` with `delivery.push = true`, a release that tags pushes
 `main` at no step. Once the version is computed it bumps it as above, then
 carries the bump commit and the commits of the record `main` holds beyond its
@@ -5762,152 +5501,11 @@ fgraph release --yes --approved
 # the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 is open: 2 commits wait for its merge -- v0.2.0 is not tagged, run fgraph release --version v0.2.0 --approved again once it is merged
 ```
 
-The commits of the record are a layer the record turns off:
+### fgraph tracker
 
-```toml
-[git]
-commit = false
-```
+`fgraph tracker` keeps the items of the record in step with their counterparts in a tracker: it plans them, pushes them, lists what changed there and pulls it.
 
-A record without the file, or without the key, has them on: inside a git work
-tree that does not ignore the record, fgraph commits every write of it, as
-shown further down. With `commit = false` no write of the record is
-committed: `add`, `amend`, `remove`, `reorder`, `start`, `block`, `unblock`,
-`complete` and `config set` leave their files changed in the work tree, with
-no commit and no warning, as the write of a record git ignores. Committing
-them is then yours:
-
-```sh
-fgraph add story "Raise the Stories fgraph lists under Backlog from 0 to 1" \
-  --given "a record with no items" --when "a Story is added" \
-  --then "fgraph status lists it under Backlog"
-# added S-0001
-
-git status --short --untracked-files=all
-# ?? .fgraph/items/S-0001.toml
-```
-
-The layers build on each other: the branch of a Story carries its record, so
-the development needs the commits. A `config.toml` that sets `[development]
-enabled = true` with `[git] commit = false` exits 2 naming both keys, whatever
-the command:
-
-```sh
-fgraph status
-# fgraph: error: /src/project/.fgraph/config.toml: development.enabled is true while git.commit is false: the development needs the commits of the record
-```
-
-So a landing with the commits off names both sets it takes, in their order:
-
-```sh
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# fgraph: error: S-0001 cannot land: the development is off -- run fgraph config set git.commit true, then fgraph config set development.enabled true
-```
-
-A `config.toml` fgraph refuses -- a table or a key the configuration does not
-have, a value of another type than the key takes, a `parallel` below 1, a
-`merge` that is none of its four words, an empty `gate`, a text that is no
-TOML -- exits 2 naming the file and the key, whatever the command:
-
-```sh
-fgraph status
-# fgraph: error: /src/project/.fgraph/config.toml: development.enable is no key of the configuration
-
-fgraph status
-# fgraph: error: /src/project/.fgraph/config.toml: development.parallel is 0: it takes a whole number of 1 or more
-```
-
-The configuration is shown and set through `fgraph config`, so
-`.fgraph/config.toml` is no longer written by hand. `fgraph config show` lists
-every key of the configuration, dotted, with its value as the file writes it,
-one a line. A key the file lacks is listed at its default, so a record without
-the file lists the defaults:
-
-```sh
-fgraph config show
-# git.commit = true
-# development.enabled = false
-# development.parallel = none
-# development.merge = "merge-commit"
-# development.gate = none
-# development.driver = "developer"
-# development.mode = "branch"
-# development.branch_max = none
-# development.approver = "agent"
-# development.test_paths = "tests/"
-# development.shared_paths = "README.md, docs/"
-# development.lint = none
-# delivery.push = false
-# delivery.tag = "none"
-# delivery.bump = none
-# delivery.install = none
-# delivery.install_at = "landing-and-release"
-# delivery.main = "push"
-# delivery.approver = "agent"
-# limits.started = none
-# limits.agent = none
-# archive.board = none
-# status.backlog = 1
-# status.in-progress = "all"
-# status.completed = 5
-# status.removed = 5
-# watch.buckets = "backlog, in-progress, completed, removed"
-# time.zone = none
-# tracker.name = none
-# tracker.type-feature = none
-# tracker.type-story = none
-# tracker.type-bug = none
-# tracker.type-spike = none
-# tracker.type-upkeep = none
-# tracker.type-risk = none
-# tracker.state-backlog = none
-# tracker.state-in-progress = none
-# tracker.state-completed = none
-# tracker.state-removed = none
-# tracker.tag-feature = none
-# tracker.tag-story = none
-# tracker.tag-bug = none
-# tracker.tag-spike = none
-# tracker.tag-upkeep = none
-# tracker.tag-risk = none
-# tracker.tag-blocked = "blocked"
-# tracker.tag-new = "fgraph"
-# tracker.area = none
-# tracker.iteration = none
-# tracker.organization = none
-# tracker.project = none
-# tracker.token-file = none
-# tracker.resolution-text = "ask"
-# tracker.team = none
-```
-
-`none` is how a key that holds no value is listed: `parallel` without a
-limit, `gate` without a command. It is no value of the file, so a gate named
-`"none"`, listed in its quotes, is not mistaken for it.
-
-`development.driver` names who drives the development: `developer`, the default,
-or `agent`. It is held as written with the development off, and a record that
-leaves it out works as before: no command asks for a complexity, an agent or a
-goal. Set to `agent` with the development on, it asks a complexity of every work
-item to start: `fgraph start S-0002` of one in Backlog that holds a Task and no
-complexity exits 2 with `S-0002 has no complexity to start with: set it with
-fgraph amend S-0002 --complexity low, medium or high`, and `fgraph status`
-marks no such work item.
-
-The four keys of `[status]` say how many lines `fgraph status` and `fgraph watch`
-list under each bucket, the first ones, `all` for every one; left out they are 1,
-`all`, 5 and 5, the frame of F-0017. A flag wins over a key for that run: `--all`
-lists every line of every bucket and `--backlog` the whole Backlog.
-`fgraph status --format json` lists every item whatever they say.
-`watch.buckets` names the buckets a frame of `fgraph watch` shows, `backlog`,
-`in-progress`, `completed` and `removed`, in the order of the flow whatever the
-order written; left out it names the four, and `fgraph status` lists every
-bucket whatever it says. It names no Risk: the block of the open Risks is in every frame.
-
-`time.zone` names the zone every time `fgraph` prints in text is shown in, an
-IANA name as `Europe/Sofia`; left out it is none, and every time is in UTC.
-`fgraph config set time.zone Europe/Sofia` sets it, and a name that is no zone
-exits 2 naming `time.zone`. Times stay stored in UTC.
+#### fgraph tracker plan
 
 `tracker.name` names the tracker the record mirrors its items in, `azure-devops`
 alone; left out it is none, and no tracker is set. `fgraph tracker plan` prints,
@@ -5999,6 +5597,25 @@ record of 0.60.0 whose push warned and left its Risk out. An unset `tracker.tag-
 refused: the counterpart has no tag. An fgraph of 0.60.0 or older does not know the two keys and
 refuses every command on a record whose configuration holds either, so a team that shares the
 record updates fgraph before one of them sets a key.
+
+A Risk has a counterpart in the tracker as a Story has (S-0324): `fgraph tracker plan` and `fgraph
+tracker push` take it with the type `tracker.type-risk` names and the tag `tracker.tag-risk`
+names, both none until set, so a record with a tracker and a Risk sets the type before the plan
+or the push is accepted, and an unset tag prints `-`. The counterpart holds the title and the
+description of the Risk, as that of a Story; its trigger, impact and response are not sent. Its
+parent is the counterpart of the Feature the Risk is under, and no link is made of what it
+depends on or of an item filed during it. The push names the Risk in its file, and a second push
+writes nothing. Its state is the one the mapping gives its bucket: Backlog, started (Doing) and
+blocked (the blocked tag), completed with any of the four answers, and removed, which `fgraph
+start`, `block`, `unblock`, `land`, `complete` and `remove` step as for a Story; a Risk
+completed with no commit, never started, is created or stepped to the completed state all the
+same. `fgraph tracker drift` and `fgraph tracker pull` read its title, description, state and
+blocked tag as those of a work item; a new counterpart of the type of the Risk is listed with no
+`fgraph add` line, since `fgraph add risk` takes no external name. A Risk with a counterpart
+lands through a pull request as a Story does, and one with none is refused, `R-0001 cannot land
+through a pull request: it has no counterpart in the tracker -- run fgraph tracker push first`.
+
+#### fgraph tracker push
 
 `fgraph tracker push` creates the counterpart of each Feature and work item in
 the tracker, with the type, state, tags, area and iteration the plan prints, the
@@ -6110,6 +5727,8 @@ fgraph block S-0001 --reason stuck --waiting-on me
 
 A record with no `tracker.name` makes no call.
 
+#### fgraph tracker drift
+
 `fgraph tracker drift` prints what was changed in the tracker since the record
 last wrote it, one tab-separated line per drift: the id of the item, its
 external name, the field (`title`, `description` or `state`), its value in the
@@ -6150,6 +5769,8 @@ unset, and an area neither `tracker.area` nor the team gives, with no line print
 `tracker.token-file` unset, or naming a file missing or empty, exits 2 naming
 the key and the path. A token the tracker refuses exits 2 naming the key and
 the path too; no item file changes and no commit is made. It takes the lock of the record; the plan does not.
+
+#### fgraph tracker pull
 
 `fgraph tracker pull` resolves each title and description edited in the
 tracker, the drifts `fgraph tracker drift` lists of those two fields, by
@@ -6256,6 +5877,206 @@ a token refused or a tracker not reached exits 2, with no item file changed.
 `fgraph mcp` refuses it, since under `record` fgraph overwrites a text other
 people wrote in the team's tracker.
 
+### fgraph record
+
+`fgraph record` holds one command, `fgraph record push`, which carries the commits of the record to the remote `main`.
+
+#### fgraph record push
+
+`[delivery] main` says how the remote `main` takes the commits of `main`:
+`push`, the default, or `pull-request`, where a policy of the host refuses every
+direct push of `main`. Under `pull-request`, with a tracker set and
+`development.approver = agent`, `fgraph record push`, run on `main`, carries the
+commits `main` holds beyond its remote by one record-pull-request: it catches
+`main` up, pushes it to the branch `fgraph/record` of the remote, opens a pull
+request to `main` linked to no work item, approves it, completes it with a merge
+commit (`noFastForward`, so `main` then holds nothing its remote lacks) and catches
+`main` up again. It prints one line and exits 0; with nothing to carry it opens no
+tracker and says so. Under `push` it is refused with exit 2, naming the key and the
+command that sets it, and so it is with no tracker, naming `tracker.name`, and off
+`main`. Under `development.approver = developer` the merge of the pull request on the
+host is the approval: it pushes `main` to `fgraph/record`, opens the pull request or
+takes up the open one (the push brings the later commits to it), approves, completes
+and waits for nothing, prints one line that asks the developer to merge it with a merge
+commit and one that names it as open, and exits 0; run again once it is merged it says
+nothing is left to carry, and where the host deleted the branch at the merge a later
+commit of the record is carried by a new pull request. The key is the developer's to set:
+`config_set` of the tools refuses it. It carries the commits of the record alone:
+after the fetch, before anything else, a commit `main` holds beyond its remote
+that changes a file outside the record folder (the folder `git config
+fgraph.record` names, where it names one) is refused with exit 2, one line per such
+commit, `main` not moved and no tracker opened. A commit that changes no file, as the
+merge made by the catch-up does, is carried and not counted: `carried N commits of the
+record` and `N commits of the record wait` count the commits that change a file.
+
+Once completed, the pull request is read again every 10 s, for at most 30 reads
+and no longer than 300 s, a completion a policy refused asked again before each
+read: a build the policy requires may take that long, which a landing under a
+required build waits for the same way (`fgraph land`, under fgraph land pull-request). Past that bound it prints `the record-pull-request URL is open: N commits
+of the record wait for its merge -- run fgraph record push again once it is
+merged` and exits 0. The next run takes up that same pull request, opens no second
+one, pushes the later commits of the record to `fgraph/record` and carries all. An
+abandoned record-pull-request is refused with exit 2, by its url, before anything
+is pushed: it is reactivated, never replaced. A push of `fgraph/record` the remote
+refuses exits 2 with the words of git and says `fgraph/record is not pushed and no
+record-pull-request is opened`.
+
+```sh
+fgraph record push
+# fgraph: error: fgraph record push carries the commits of the record alone: 9b1c2d3 feat: write the source changes src/app.py -- nothing is pushed and no record-pull-request is opened
+```
+
+```sh
+fgraph config set delivery.main pull-request
+fgraph record push
+# carried 3 commits of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 at 5d1e0a2
+fgraph record push
+# nothing to carry: main holds no commit its remote lacks
+```
+
+## Setting up
+
+### fgraph init
+
+`fgraph init` makes the record: with `--dir PATH`, the record at the path, the same
+path every later command is given; else with the key `fgraph.record` set, the
+folder the key names; else `.fgraph/` in the directory it runs in. A path given
+makes the record at the path, as every other command reads `--dir`: it is refused
+when the path is a directory already (`--dir PATH is a directory already: fgraph
+init makes the record at the path --dir names, so name one that is not there`),
+and when its parent is no directory (`--dir names PATH, but PARENT is no
+directory`). It prints the record it made. It writes a `config.toml` that holds every key of the
+configuration, each default commented out under a line saying what it is for, and in a
+git work tree it commits that file as `fgraph: make the record`. `fgraph config set` and
+`fgraph config unset` write the same file: a key that is set is uncommented
+with its value and every other stays as it was, though a comment of your own in the file
+is not kept. A directory that holds `.fgraph/` or `fgraph/` is
+refused, exit 2, naming it, and nothing is written, so a record is left as it is. It is the one command that runs
+with no record:
+
+```sh
+fgraph init
+# record: /path/to/project/.fgraph
+
+fgraph --dir path/to/record init
+# record: path/to/record
+```
+
+A repository that holds a `.board/` of board 1 keeps it whole as an archive: it
+runs `fgraph init` beside it, points the record at it, and asks for an id of the
+old board, which `fgraph show` answers by naming the archive and the item file
+that holds it:
+
+```sh
+fgraph init
+fgraph config set archive.board .board
+# set archive.board = ".board"
+
+fgraph show W-123
+# fgraph: error: W-123 is in the archive of board 1 at /path/to/project/.board -- read its file: /path/to/project/.board/items/W-123.md
+```
+
+The open work is filed by hand with `fgraph add`; fgraph reads and writes no
+file of the old board, and `fgraph show` alone answers an E-, W- or T- id so.
+`fgraph show T-nnnn` prints a Task the record holds -- its work item, title,
+expected output, check and state -- and names the archive only for an id the
+record does not hold (B-0061).
+
+### fgraph config
+
+A record is layered by its configuration, the file `.fgraph/config.toml`, a
+table per layer: the developer's request of 2026-11-21. fgraph keeps the
+items and their lifecycle always. The development beside the source code --
+the branch and the worktree of a start, the scoping of a branch, the landing
+-- is a layer the record turns on:
+
+```toml
+[development]
+enabled = true
+```
+
+A record without the file, or without the key, has the development off. A
+start of a Story is then a write as any other: committed on `main`, with no
+branch, no worktree and no warning. Its Tasks are written on `main`, it is
+completed with `fgraph complete`, and `fgraph land` exits 2 naming the set
+that turns the development on:
+
+```sh
+fgraph start S-0001
+# started S-0001
+
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# fgraph: error: S-0001 cannot land: the development is off -- run fgraph config set development.enabled true
+```
+
+The commit is the evidence of the development, so with the development off
+`fgraph complete` takes none, of a Task as of a Story, as shown
+under fgraph complete.
+
+With `enabled = true` the start, the scoping and the landing are as the rest
+of this page shows them: wherever it names a branch, a worktree or a landing,
+the record has the development on. The start of a Story is held to `main`
+either way, and it alone: no other write is, the reading decided when S-0039
+was ordered. The file is no longer written by hand: `fgraph config set
+development.enabled true` writes the key, as shown further down with `fgraph
+config`, and the record of flowgraph itself holds it. Each key below is shown
+as the file holds it once it is set.
+
+The commits of the record are a layer the record turns off:
+
+```toml
+[git]
+commit = false
+```
+
+A record without the file, or without the key, has them on: inside a git work
+tree that does not ignore the record, fgraph commits every write of it, as
+shown under What a write of the record commits. With `commit = false` no write of the record is
+committed: `add`, `amend`, `remove`, `reorder`, `start`, `block`, `unblock`,
+`complete` and `config set` leave their files changed in the work tree, with
+no commit and no warning, as the write of a record git ignores. Committing
+them is then yours:
+
+```sh
+fgraph add story "Raise the Stories fgraph lists under Backlog from 0 to 1" \
+  --given "a record with no items" --when "a Story is added" \
+  --then "fgraph status lists it under Backlog"
+# added S-0001
+
+git status --short --untracked-files=all
+# ?? .fgraph/items/S-0001.toml
+```
+
+The layers build on each other: the branch of a Story carries its record, so
+the development needs the commits. A `config.toml` that sets `[development]
+enabled = true` with `[git] commit = false` exits 2 naming both keys, whatever
+the command:
+
+```sh
+fgraph status
+# fgraph: error: /src/project/.fgraph/config.toml: development.enabled is true while git.commit is false: the development needs the commits of the record
+```
+
+So a landing with the commits off names both sets it takes, in their order:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# fgraph: error: S-0001 cannot land: the development is off -- run fgraph config set git.commit true, then fgraph config set development.enabled true
+```
+
+A `config.toml` fgraph refuses -- a table or a key the configuration does not
+have, a value of another type than the key takes, a `parallel` below 1, a
+`merge` that is none of its four words, an empty `gate`, a text that is no
+TOML -- exits 2 naming the file and the key, whatever the command:
+
+```sh
+fgraph status
+# fgraph: error: /src/project/.fgraph/config.toml: development.enable is no key of the configuration
+
+fgraph status
+# fgraph: error: /src/project/.fgraph/config.toml: development.parallel is 0: it takes a whole number of 1 or more
+```
+
 `development.mode` is where a work item is developed: `branch`, the default, or
 `trunk`, for a repository whose work tree is the live artifact. On the trunk a
 start is committed on `main` and makes no branch and no worktree, one work item
@@ -6274,6 +6095,102 @@ fgraph complete S-0001 --commit 3e9ae5c
 fgraph land S-0001
 # fgraph: error: S-0001 cannot land: development.mode = trunk makes no branch to land -- complete it with fgraph complete S-0001 --commit SHA
 ```
+
+#### fgraph config show
+
+The configuration is shown and set through `fgraph config`, so
+`.fgraph/config.toml` is no longer written by hand. `fgraph config show` lists
+every key of the configuration, dotted, with its value as the file writes it,
+one a line. A key the file lacks is listed at its default, so a record without
+the file lists the defaults:
+
+```sh
+fgraph config show
+# git.commit = true
+# development.enabled = false
+# development.parallel = none
+# development.merge = "merge-commit"
+# development.gate = none
+# development.driver = "developer"
+# development.mode = "branch"
+# development.branch_max = none
+# development.approver = "agent"
+# development.test_paths = "tests/"
+# development.shared_paths = "README.md, docs/"
+# development.lint = none
+# delivery.push = false
+# delivery.tag = "none"
+# delivery.bump = none
+# delivery.install = none
+# delivery.install_at = "landing-and-release"
+# delivery.main = "push"
+# delivery.approver = "agent"
+# limits.started = none
+# limits.agent = none
+# archive.board = none
+# status.backlog = 1
+# status.in-progress = "all"
+# status.completed = 5
+# status.removed = 5
+# watch.buckets = "backlog, in-progress, completed, removed"
+# time.zone = none
+# tracker.name = none
+# tracker.type-feature = none
+# tracker.type-story = none
+# tracker.type-bug = none
+# tracker.type-spike = none
+# tracker.type-upkeep = none
+# tracker.type-risk = none
+# tracker.state-backlog = none
+# tracker.state-in-progress = none
+# tracker.state-completed = none
+# tracker.state-removed = none
+# tracker.tag-feature = none
+# tracker.tag-story = none
+# tracker.tag-bug = none
+# tracker.tag-spike = none
+# tracker.tag-upkeep = none
+# tracker.tag-risk = none
+# tracker.tag-blocked = "blocked"
+# tracker.tag-new = "fgraph"
+# tracker.area = none
+# tracker.iteration = none
+# tracker.organization = none
+# tracker.project = none
+# tracker.token-file = none
+# tracker.resolution-text = "ask"
+# tracker.team = none
+```
+
+`none` is how a key that holds no value is listed: `parallel` without a
+limit, `gate` without a command. It is no value of the file, so a gate named
+`"none"`, listed in its quotes, is not mistaken for it.
+
+`development.driver` names who drives the development: `developer`, the default,
+or `agent`. It is held as written with the development off, and a record that
+leaves it out works as before: no command asks for a complexity, an agent or a
+goal. Set to `agent` with the development on, it asks a complexity of every work
+item to start: `fgraph start S-0002` of one in Backlog that holds a Task and no
+complexity exits 2 with `S-0002 has no complexity to start with: set it with
+fgraph amend S-0002 --complexity low, medium or high`, and `fgraph status`
+marks no such work item.
+
+The four keys of `[status]` say how many lines `fgraph status` and `fgraph watch`
+list under each bucket, the first ones, `all` for every one; left out they are 1,
+`all`, 5 and 5, the frame of F-0017. A flag wins over a key for that run: `--all`
+lists every line of every bucket and `--backlog` the whole Backlog.
+`fgraph status --format json` lists every item whatever they say.
+`watch.buckets` names the buckets a frame of `fgraph watch` shows, `backlog`,
+`in-progress`, `completed` and `removed`, in the order of the flow whatever the
+order written; left out it names the four, and `fgraph status` lists every
+bucket whatever it says. It names no Risk: the block of the open Risks is in every frame.
+
+`time.zone` names the zone every time `fgraph` prints in text is shown in, an
+IANA name as `Europe/Sofia`; left out it is none, and every time is in UTC.
+`fgraph config set time.zone Europe/Sofia` sets it, and a name that is no zone
+exits 2 naming `time.zone`. Times stay stored in UTC.
+
+#### fgraph config set
 
 `fgraph config set KEY VALUE` writes that one key into the file and keeps the
 others; a record without the file gains it:
@@ -6421,17 +6338,6 @@ fgraph config set git.commit false
 # fgraph: error: development.enabled is true while git.commit is false: the development needs the commits of the record
 ```
 
-`fgraph config unset KEY` takes a key back to its default: it removes the key
-from the file, and a table left with no key with it. A key with no default,
-`development.parallel` or `development.gate`, is then `none` again. It is
-committed as a set is, under `fgraph: unset development.gate in the record`,
-and a key the configuration does not have exits 2 naming it:
-
-```sh
-fgraph config unset development.gate
-# unset development.gate = none
-```
-
 A set is a write of the record as any other. In a git repository fgraph
 commits the file alone, under `fgraph: set development.enabled in the record`,
 and a set commits the config file alone whenever the file
@@ -6451,6 +6357,19 @@ fgraph config set development.parallel 2
 # fgraph: error: the configuration is not set here: the branch wi/S-0001-raise-the-stories-fgraph writes S-0001 alone
 ```
 
+#### fgraph config unset
+
+`fgraph config unset KEY` takes a key back to its default: it removes the key
+from the file, and a table left with no key with it. A key with no default,
+`development.parallel` or `development.gate`, is then `none` again. It is
+committed as a set is, under `fgraph: unset development.gate in the record`,
+and a key the configuration does not have exits 2 naming it:
+
+```sh
+fgraph config unset development.gate
+# unset development.gate = none
+```
+
 A key is taken back to its default by `fgraph config unset KEY`, which leaves
 it out of the file, or by setting that default, `fgraph config set
 development.merge merge-commit`, which writes it there. `parallel` and `gate`
@@ -6459,22 +6378,161 @@ unset writes the file whole from its keys, so a comment written in it is not
 kept. A `config.toml` fgraph refuses is refused by `fgraph config` too, as by
 every command, and is mended in the file.
 
-A Risk has a counterpart in the tracker as a Story has (S-0324): `fgraph tracker plan` and `fgraph
-tracker push` take it with the type `tracker.type-risk` names and the tag `tracker.tag-risk`
-names, both none until set, so a record with a tracker and a Risk sets the type before the plan
-or the push is accepted, and an unset tag prints `-`. The counterpart holds the title and the
-description of the Risk, as that of a Story; its trigger, impact and response are not sent. Its
-parent is the counterpart of the Feature the Risk is under, and no link is made of what it
-depends on or of an item filed during it. The push names the Risk in its file, and a second push
-writes nothing. Its state is the one the mapping gives its bucket: Backlog, started (Doing) and
-blocked (the blocked tag), completed with any of the four answers, and removed, which `fgraph
-start`, `block`, `unblock`, `land`, `complete` and `remove` step as for a Story; a Risk
-completed with no commit, never started, is created or stepped to the completed state all the
-same. `fgraph tracker drift` and `fgraph tracker pull` read its title, description, state and
-blocked tag as those of a work item; a new counterpart of the type of the Risk is listed with no
-`fgraph add` line, since `fgraph add risk` takes no external name. A Risk with a counterpart
-lands through a pull request as a Story does, and one with none is refused, `R-0001 cannot land
-through a pull request: it has no counterpart in the tracker -- run fgraph tracker push first`.
+### fgraph seed
+
+`fgraph seed DIR` builds a throwaway record for a session that needs one, in one command:
+a git repository on `main` at DIR, made with `fgraph init`, and the state its options name.
+DIR must not exist or be empty, and its parent must exist; otherwise it exits 2 and writes
+nothing. Each step is a run of fgraph itself with DIR as its working directory, and it prints one
+line per step, then the path of DIR. A step that fails ends the build with exit 2 naming it, and
+DIR stays as far as it got. Nothing is written outside DIR, and no git config is set: git commits
+under `GIT_AUTHOR_*` and `GIT_COMMITTER_*` of the environment when they are set, else under
+`fgraph seed <seed@fgraph.invalid>`, set for that run alone.
+
+- `--development on|off`: the value `development.enabled` has in the record at the end, `on` by
+  default.
+- `--landed N`: the Stories `S-0001` to `S-000N`, each with one Task, built in trunk mode: the
+  Story and its Task added and started, the file `seed-k.txt` written and committed with
+  `fgraph commit`, the Task and the Story completed at that commit, and the Story verified yes.
+  At the end `development.mode` is back at its default and `development.enabled` is as
+  `--development` names; none by default.
+- `--finding ID=TEXT`, once per finding: an open finding on the landed Story ID, noted after the
+  landings. The first `=` splits, so TEXT may hold one. An ID that is not one of the landed
+  Stories exits 2 and writes nothing.
+
+```sh
+fgraph seed /path/to/throwaway --development off
+# git init --initial-branch main
+# fgraph init
+# fgraph config set development.enabled false
+# /path/to/throwaway
+```
+
+## Every command
+
+### The record a command reads
+
+`fgraph` looks for the record in this order: `--dir PATH`, taken without a
+search; then the folder the key `fgraph.record` of the git configuration of the
+clone names, a path relative to the root of the repository, read whatever
+directory of the work tree `fgraph` runs in; then `.fgraph/`, then `fgraph/`,
+in the directory it runs in. When none is there, it exits 2 and says to run
+`fgraph init` or to pass the path. A `--dir` that names a directory that
+holds no record, no `config.toml` and no `items/` in it, exits 2 naming it, and
+nothing is read or written; `fgraph init` is the one command given a directory
+that holds none. The developer sets the key and `fgraph` only
+reads it: it lives in `.git/config`, which git does not track, so each clone
+names its own. A key that names a folder that is no directory exits 2 and falls
+back to nothing:
+
+```sh
+fgraph                      # uses ./.fgraph/, else ./fgraph/
+fgraph --dir path/to/record # uses the directory given, without a search; it must hold the record itself, else it holds no record and is refused
+git config fgraph.record .dpopchev  # said once per clone
+fgraph status               # reads <root>/.dpopchev, from any directory of the clone
+# fgraph: error: git config fgraph.record names /path/to/project/.dpopchev, which is no directory -- run fgraph init, or name another with git config fgraph.record PATH
+```
+
+### An id in any case
+
+A command reads an id in any case, with its dash and its leading zeros left
+out: `fgraph show f15`, `f-15`, `F15` and `f-0015` each show F-0015. What
+`fgraph` prints is always the canonical form.
+
+```sh
+fgraph show f15             # shows F-0015, as fgraph show F-0015 does
+```
+
+### Help and version
+
+`fgraph --help` prints the menu of the commands, and every command prints its
+own help, its usage and its options, with `--help` or `-h`. Neither needs a
+record:
+
+```sh
+fgraph start --help
+# usage: fgraph start [-h] [--slug TEXT] [--agent NAME] [ID]
+#
+# positional arguments:
+#   ID            the id of the work item, of the Task or of the Feature; left
+#                 out, the first line of the Backlog that can start
+#
+# options:
+#   -h, --help    show the help of this command and exit
+#   --slug TEXT   the words of a work item's branch after its id, instead of its
+#                 title's first four; of a Feature, those of its first work
+#                 item; read with the development on
+#   --agent NAME  the agent a work item is handed to, one word of at most 32
+#                 letters, digits and . _ : / -; of a Feature, its first work
+#                 item; read with the development on
+```
+
+`fgraph --version` prints the version of the installed fgraph on one line, and
+exits 0; it needs no record either. It is the version of the wheel, the one
+`pyproject.toml` holds, which `fgraph release` bumps only where `delivery.bump` is set (see fgraph release):
+
+```sh
+fgraph --version
+# fgraph 0.21.0
+```
+
+### A record fgraph refuses
+
+A record whose file was edited by hand or merged to name what is not there is
+refused when it is read, by every command, with exit 2 and nothing written: a
+parent, a dependency, a filed during, a superseded by, an amends or a term
+that the record does not hold, an amends of a work item that is not completed, and a cycle
+of dependencies or of one kind between terms, or of
+knowledge lines that supersede one another. So is a file whose time holds no offset, a day alone as
+`created = 2026-10-11`, and a file of `items/` whose id is not its name, as `S-0003.toml` copied by
+hand from `S-0001.toml`. So is a started, blocked or completed file that holds no
+Task, its `[[tasks]]` cut: every command refuses it, with exit 2 and nothing written.
+
+```sh
+fgraph status
+# fgraph: error: /src/project/.fgraph/items/B-0001.toml: amends names S-0001, which is not completed
+# fgraph: error: /src/project/.fgraph/items/S-0002.toml: depends on names S-0099, which is not in the record
+# fgraph: error: /src/project/.fgraph/items/S-0001.toml: supersedes closes a cycle: S-0001#1 -> S-0001#2 -> S-0001#1
+# fgraph: error: /src/project/.fgraph/items/S-0002.toml holds no Story: created = 2026-10-11 is a time with no offset: write it with one, as 2026-01-01 09:00:00+00:00
+# fgraph: error: /src/project/.fgraph/items/S-0003.toml holds no Story: its id is S-0001, not S-0003
+# fgraph: error: /src/project/.fgraph/items/S-0004.toml holds no Story: tasks is missing, which the state started takes
+```
+
+A file that holds a key or a state fgraph does not keep is refused in one line that
+names the file and the key or the state, never the lines of the validator:
+
+```sh
+fgraph status
+# fgraph: error: /src/project/.fgraph/items/S-0001.toml holds no Story: token is no key of the state backlog
+# fgraph: error: /src/project/.fgraph/items/S-0001.toml holds no Story: started is missing, which the state blocked takes
+```
+
+A write whose file reads back different is refused the same way, the file as it was:
+
+```sh
+# fgraph: error: /src/project/.fgraph/items/S-0001.toml: the Story written reads back different
+```
+
+A title holding a byte that is no UTF-8 is refused the same way: one line naming
+the file and the text, exit 2, and the item file is not written, nor any `.tmp`
+file beside it:
+
+```sh
+# fgraph: error: /src/project/.fgraph/items/S-0003.toml: 'a t\udcfftle' cannot be written as UTF-8
+```
+
+A file name that is no UTF-8, as an old archive leaves it, is read as the disk spells it and
+printed with each such byte as `\udcXX`, on stdout, on stderr and in `--format json` alike,
+never in a traceback. `fgraph brief S-0001 --not-named` lists it, and `fgraph commit` and
+`fgraph complete` refuse it as a file the brief does not name, since no text of a Task holds
+such a name; a directory word of two segments or more, `src/sub/`, names the files under it.
+`fgraph shortfall` prints the package of such a folder the same way. The list of the brief:
+
+```sh
+# src/caf\udce9.txt
+```
+
+### What a write of the record commits
 
 When the record is inside a git work tree, `fgraph` commits every write of
 it, unless `[git] commit = false` of its `config.toml` turns the commits off:

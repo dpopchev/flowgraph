@@ -33,7 +33,7 @@ fgraph does six things. Each line says what you can do and links to where it is 
 - [Plan and deliver](#plan-a-story-and-its-task): plan a Story in Tasks with a check each, work it on a branch of its own, land it and verify it.
 - [Knowledge and decisions](#keep-a-decision-that-governs-a-file): keep a finding or a decision on a work item and see it again with each file it governs.
 - [Vocabulary and business model](docs/guides/vocabulary-and-business-model.md): name the words of a business, write a workflow with who does each step, and read it back in order.
-- [In sync with the code](docs/reference.md#terms-links-briefs-and-the-tools-of-an-agent): list the words of the record that no module is named after, and the modules that no word names.
+- [In sync with the code](docs/reference.md#fgraph-shortfall): list the words of the record that no module is named after, and the modules that no word names.
 - [Working with AI agents](docs/agents.md): hand a work item to an agent as a brief, and give it fgraph as tools.
 - [Teams and releases](#verify-it-and-compute-the-next-release): compute the next version of `main` from the work completed, and tag it.
 

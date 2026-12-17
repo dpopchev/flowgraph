@@ -1,0 +1,14 @@
+id = "R-0004"
+state = "backlog"
+title = "The tools of fgraph mcp have no room for the words of the new arguments"
+parent = "F-0058"
+about = [
+    "mcp-server",
+    "context",
+]
+created = 2026-12-17 08:36:47+00:00
+
+[criterion]
+trigger = "a Story of the Feature adds an argument to a tool and the listed size of the tools passes its ceiling of 19885 characters, some 24 above what it is today"
+impact = "the Story cannot land with its tools, so an agent has the new moves on the command line alone"
+response = "the draft of each Story measures the listed size, and words of other tools are shortened first, in a work item of its own where that is more than a line or two"

@@ -1,5 +1,5 @@
 id = "S-0352"
-state = "backlog"
+state = "started"
 title = "A newcomer follows the guide to planning and delivering work"
 parent = "F-0059"
 realizes = 5
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-17 14:34:15+00:00
+started = 2026-12-17 15:56:44+00:00
+agent = "sonnet-s0352"
 depends_on = [
     "S-0348",
     "S-0349",

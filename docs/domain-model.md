@@ -1532,7 +1532,10 @@ three lists.
   backlog, in-progress for a started and a blocked one -- `state` tells them apart --
   completed, and removed for every Task of a removed work item, whose `state` is the one
   it kept. The node of a work item and of a Feature has the four keys alone; a term node and a line node hold a side,
-  project or process, after their bucket, `null` for a line placed on no side (S-0310).
+  project or process, after their bucket, `null` for a line placed on no side (S-0310). A term
+  node that has a category holds the key `category` after its side: `workflow`, `activity`,
+  `actor` or `relation`, as `fgraph terms` writes it. A term with none, and every other node,
+  holds no such key.
   Every line with a ref is a node of kind line, its `id` the ref of `fgraph knowledge` and
   its title the text; its `bucket` is `null` when live and `superseded` when a later line
   supersedes it. Each file a live line governs is a node of kind file, its `id` and title

@@ -15,6 +15,11 @@ agent = "sonnet-s0339"
 commit = "898df0233"
 filed_during = "B-0225"
 
+[verified]
+answer = "yes"
+text = "3 runs on main at 898df0233 on real git with a local bare remote, a bump and an install. With delivery.approver = developer, --yes, --minor, --patch and --version v0.1.0 each exit 2 with the line fgraph release cannot tag: delivery.approver = developer, a release waits for the developer -- the developer runs it again with --approved on the command line, which no tool takes; refs, remote, VERSION and ../installed unchanged by each. The plan there exits 0 and ends each with --approved, and --yes --approved bumped, pushed main, tagged and pushed v0.1.0 and ran the install, exit 0. With the key not set, --yes released the same way with no flag."
+on = 2026-12-17 07:22:30+00:00
+
 [criterion]
 given = "a repository with a completed work item that no tag holds, a remote, delivery.push = true, a delivery.bump and a delivery.install"
 when = "fgraph release --yes is run"

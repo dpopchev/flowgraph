@@ -1,5 +1,5 @@
 id = "S-0343"
-state = "started"
+state = "completed"
 title = "A developer reads the graph of one side alone"
 parent = "F-0058"
 realizes = 1
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-17 08:36:14+00:00
 started = 2026-12-17 09:19:05+00:00
+completed = 2026-12-17 09:52:33+00:00
 agent = "sonnet-s0343"
+commit = "ed74e8254"
 
 [criterion]
 given = "a record with the term order of the side project, the term landing of the side process, and a Story about order"

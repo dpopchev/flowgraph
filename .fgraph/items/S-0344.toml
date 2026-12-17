@@ -1,5 +1,5 @@
 id = "S-0344"
-state = "backlog"
+state = "started"
 title = "A developer gives a term its category"
 parent = "F-0058"
 realizes = 2
@@ -9,6 +9,7 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-17 08:36:24+00:00
+started = 2026-12-17 09:52:34+00:00
 
 [criterion]
 given = "a record with the term customer, which no module of the code is named after"

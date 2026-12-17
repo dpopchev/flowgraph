@@ -1,0 +1,15 @@
+id = "B-0225"
+state = "backlog"
+title = "Cut the releases whose tag push is refused and whose delivery.install never runs from every one to none"
+about = [
+    "release",
+    "delivery",
+]
+created = 2026-12-17 02:48:32+00:00
+filed_during = "B-0221"
+
+[criterion]
+observed = "fgraph release --yes with delivery.install set and the push of the tag refused exits 2 with v0.1.0 is tagged at SHA, it is not pushed; the command of delivery.install is not run and no line says so; once the tag is pushed by hand, fgraph release --yes says nothing is completed since v0.1.0 and fgraph release --version v0.1.0 says v0.1.0 is tagged already, exit 2 both, so no run of fgraph installs the release"
+expected = "the release whose tag push is refused says whether delivery.install ran: it runs as after a push that is taken, or one line names the command to run, with the refusal of the push and exit 2 as today"
+steps = "git init --bare -b main o.git; git init -b main r; cd r; git remote add origin ../o.git\nfgraph init; fgraph config set development.enabled true; fgraph config set delivery.push true; fgraph config set delivery.install 'touch ../installed'\ngit commit --allow-empty -m 'chore: start'; git push -u origin main\nfgraph add story 'Say hello' --given a --when b --then c --complexity low; fgraph add task 'Write a file' --parent S-0001 --output 'a.txt holds a' --check 'test -s a.txt' --description 'It changes a.txt.'; fgraph start S-0001\nin the worktree fgraph start prints: fgraph start T-0001; echo a > a.txt; fgraph commit T-0001 --message 'feat: a'; fgraph complete T-0001 --commit $(git rev-parse HEAD)\nin the checkout: fgraph land S-0001 --message 'feat: hello (S-0001)'; fgraph verify S-0001 --yes ok; rm ../installed\nprintf '#!/bin/sh\\nwhile read o n r; do case $r in refs/tags/*) echo \"refused by the hook\" >&2; exit 1;; esac; done\\n' > ../o.git/hooks/pre-receive; chmod +x ../o.git/hooks/pre-receive\nfgraph release --yes; ls ../installed\nrm ../o.git/hooks/pre-receive; git push origin refs/tags/v0.1.0; fgraph release --yes; fgraph release --version v0.1.0; ls ../installed"
+seen_on = "6ea2e48e6"

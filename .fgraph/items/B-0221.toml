@@ -31,13 +31,14 @@ commit = "6a779a7b22ce8252e9d55c23896ef4b9d942f271"
 
 [[tasks]]
 id = "T-2015"
-state = "backlog"
+state = "started"
 title = "Run the command the error names in the test of a refused push of a tag"
 description = "It changes tests/development/git/test_tag_push_by_hand.py alone, the output of T-2014: its second test types the command itself, so it passes whatever the error names. Read only: src/flowgraph/development/release_tag.py, src/flowgraph/development/tag_git.py. Out of bounds: every file under src/ and the docs."
 check = "uv run pytest -q tests/development/git/test_tag_push_by_hand.py"
 guard = true
 expected_output = "tests/development/git/test_tag_push_by_hand.py: the test on the command takes it from the error that pushed_tag raises and runs it once the hook is gone, and one case pushes to a remote whose name is not origin"
 created = 2026-12-17 02:58:09+00:00
+started = 2026-12-17 02:58:40+00:00
 
 [[knowledge]]
 kind = "finding"

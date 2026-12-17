@@ -29,3 +29,12 @@ description = "Changes src/flowgraph/term/category.py (new: an Enum of workflow,
 check = "bash -c 'uv run pytest -q tests/functional/test_term_category.py tests/term/test_category_file.py'"
 expected_output = "created: src/flowgraph/term/category.py, the closed set of the four categories, which fgraph amend writes to the file of a term and takes back"
 created = 2026-12-17 09:32:21+00:00
+
+[[tasks]]
+id = "T-2033"
+state = "backlog"
+title = "Print the category of a term and list the terms of one"
+description = "Changes src/flowgraph/across/term_item.py, src/flowgraph/across/term_document.py, src/flowgraph/across/term_mermaid.py, src/flowgraph/parser/terms.py, src/flowgraph/parser/views.py and tests/functional/test_terms_by_category.py (new). fgraph terms prints the category in round brackets after the meaning, as a key category in its JSON and as a class of the node in its Mermaid form, each only where a term has one; with --category it lists the terms of that category alone in each format, beside names too, and says so where there is none, exit 0. fgraph show and fgraph about of a term print it on a line of its own, and their JSON holds the key, only where it has one. A listing with no term of any category prints what it printed before, shown by a test that compares the whole text of each format."
+check = "bash -c 'uv run pytest -q tests/functional/test_terms_by_category.py'"
+expected_output = "changed: src/flowgraph/across/term_item.py, where the listing of the terms prints the category of each that has one and is cut to one category when it is asked for"
+created = 2026-12-17 09:32:29+00:00

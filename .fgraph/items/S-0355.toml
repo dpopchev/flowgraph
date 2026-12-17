@@ -1,5 +1,5 @@
 id = "S-0355"
-state = "started"
+state = "completed"
 title = "Raise the things a reader finds at once in the reference from 7 of 10 to 10 of 10"
 description = "Found by the runner of S-0349 on 2026-12-17: the sections of fgraph add, add term, show, status, terms, land merge, land gate, land push, land tag, tracker plan, record push and config show open with a setting, a rule or a definition, and the list names commands alone."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "medium"
 created = 2026-12-17 16:01:02+00:00
 started = 2026-12-17 18:35:04+00:00
+completed = 2026-12-17 19:34:00+00:00
 agent = "sonnet-s0355"
+commit = "0ab315cc2"
 filed_during = "S-0349"
 
 [criterion]

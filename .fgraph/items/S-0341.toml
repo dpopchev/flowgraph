@@ -14,6 +14,11 @@ agent = "sonnet-s0341"
 commit = "21918663e"
 filed_during = "B-0220"
 
+[verified]
+answer = "yes"
+text = "8 runs on main at 21918663e on real git with local bare remotes, no network. Main ahead: pushed main to origin, tagged v0.1.0 at 0a3630e, pushed v0.1.0 to origin, exit 0, the commit on the remote main. Main held by the remote: no line on main. Main refused, with a bump and without: exit 2, main is not pushed, v0.1.0 is not made, no tag, no install; the printed git push and release, run as printed, then made the release, with one bump commit in all. TF402455: the line names delivery.main = \"pull-request\" and no git push. delivery.push = false: tagged here, nothing pushed. A fetch that fails: exit 2, no tag. No upstream with a bump: exit 2, no bump commit, no tag."
+on = 2026-12-17 08:05:25+00:00
+
 [criterion]
 given = "a repository with delivery.push = true, delivery.main not set, no delivery.bump, a completed work item that no tag holds, and a local main with commits its remote main lacks"
 when = "fgraph release --yes is run"

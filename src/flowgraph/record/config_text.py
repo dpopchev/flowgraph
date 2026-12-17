@@ -34,6 +34,7 @@ PURPOSE: Mapping[str, str] = {
     "delivery.install": f"The command line a landing and a release end by running{_UNSET}.",
     "delivery.install_at": "When the install runs: landing-and-release, or release alone.",
     "delivery.main": "How the remote main takes main: push, or pull-request (fgraph record push).",
+    "delivery.approver": "Who approves a release: agent, or developer (fgraph release --approved).",
     "delivery.tag": "Tag main with its version at feature-close, close, or never (none).",
     "limits.started": f"The most work items started{_UNSET}.",
     "limits.agent": f"The most work items an agent holds{_UNSET}.",

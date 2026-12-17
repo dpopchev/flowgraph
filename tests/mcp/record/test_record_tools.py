@@ -1,12 +1,14 @@
 """The record tools of fgraph mcp: the argv each call runs, and the arguments refused."""
 
 import re
+from pathlib import Path
 from typing import Any
 
 import pytest
 
 from flowgraph.mcp.record import RECORD_TOOLS, HeldKey
 from flowgraph.mcp.tools import Tool, ToolArgumentsError, command_of
+from tests.functional.test_release_approver import HELD, last_line, ready, run
 
 pytestmark = pytest.mark.view
 
@@ -80,6 +82,7 @@ def test_a_config_set_runs_config_set_of_the_key_and_value() -> None:
         "tracker.token-file",
         "tracker.resolution-text",
         "delivery.main",
+        "delivery.approver",
     ],
 )
 def test_a_config_set_of_a_held_key_is_refused(key: str) -> None:
@@ -109,7 +112,9 @@ def test_a_config_set_of_development_parallel_runs_config_set() -> None:
     ]
 
 
-def test_the_held_keys_are_six_of_development_and_delivery_two_of_the_tracker_then_main() -> None:
+def test_the_held_keys_are_those_of_development_delivery_and_tracker_then_main_then_approver() -> (
+    None
+):
     assert [key.value for key in HeldKey] == [
         "development.approver",
         "development.gate",
@@ -120,6 +125,7 @@ def test_the_held_keys_are_six_of_development_and_delivery_two_of_the_tracker_th
         "tracker.token-file",
         "tracker.resolution-text",
         "delivery.main",
+        "delivery.approver",
     ]
 
 
@@ -127,6 +133,13 @@ def test_a_config_set_with_no_value_is_refused() -> None:
     message = "^the arguments of config_set are refused: value: Field required$"
     with pytest.raises(ToolArgumentsError, match=message):
         argv("config_set", key="status.backlog")
+
+
+def test_a_release_that_tags_under_the_developer_is_a_tool_error_naming_the_command_line(
+    tmp_path: Path,
+) -> None:
+    repo = ready(tmp_path, 'approver = "developer"\n')
+    assert last_line(run(repo, *argv("release", yes=True))[0]) == HELD
 
 
 def test_a_release_given_the_approval_is_refused() -> None:

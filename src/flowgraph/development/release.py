@@ -40,6 +40,7 @@ A landing tags main too: flowgraph.development.release_tag.
 from collections.abc import Callable
 from pathlib import Path
 
+from flowgraph.development.approval import release_held
 from flowgraph.development.branch import MAIN
 from flowgraph.development.bump import BumpError, Committed, bump_release, bump_said, no_step
 from flowgraph.development.commit import OpenGit, ReleaseSteps, Said, WorkTree
@@ -215,7 +216,7 @@ def release_trunk(
     if unverified := unverified_ids(since, by_release):
         raise UnverifiedError(not_verified(unverified, last))
     if named is None and bump_asked is None and not yes:
-        return plan(version_text(next_version(last, bump)), bump, since)
+        return plan(version_text(next_version(last, bump)), bump, since, release_held(config))
     if named is None:
         tag = version_text(next_version(last, bump_asked or bump))
     else:

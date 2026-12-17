@@ -9,7 +9,7 @@ from typing import assert_never
 
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.record import Config
-from flowgraph.record.config import DEVELOPMENT_APPROVER
+from flowgraph.record.config import DELIVERY_APPROVER, DEVELOPMENT_APPROVER
 from flowgraph.record.layers import Approver, Merge, branched
 from flowgraph.store.store import HELD_KINDS
 from flowgraph.work_item import WorkItemIdError, work_item_id_text
@@ -54,3 +54,29 @@ def check_approved(item: str, approved: bool, config: Config) -> None:
     except WorkItemIdError:
         return
     raise ApprovalError(HELD.format(id=work_item_id_text(item_id)))
+
+
+# The refusal of a release held for the developer; no tool takes the flag.
+HELD_RELEASE = (
+    "fgraph release cannot tag: "
+    + DELIVERY_APPROVER
+    + " = developer, a release waits for the developer"
+    " -- the developer runs it again with --approved on the command line, which no tool takes"
+)
+
+
+def release_held(config: Config) -> bool:
+    """Whether a release that tags waits for --approved under that configuration."""
+    return config.delivery.approver is Approver.DEVELOPER
+
+
+def check_release_approved(approved: bool, tags: bool, config: Config) -> None:
+    """Return when a release may go on; raise ApprovalError when it tags and waits.
+
+    A plan, which tags nothing, is never held. Nothing is read from the record or from git: it is
+    decided before the bump, the tag, the push and the install, by every way that tags.
+    """
+    if approved or not tags:
+        return
+    if release_held(config):
+        raise ApprovalError(HELD_RELEASE)

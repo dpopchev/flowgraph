@@ -968,7 +968,7 @@ The tool amend takes trigger, impact and response of a Risk as fgraph amend does
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration and config_set sets one key, each called on main.
-config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text and delivery.main, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
+config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 The tool complete refuses the answer accepted of a Risk (S-0323), the one answer the developer alone gives: it runs nothing and answers the tool error ``refused: the answer accepted is the developer's to give; run `fgraph complete R-0001 --answer accepted --decision TEXT` yourself``, and the developer types that command. It reads the id of the call, so an item that is no Risk keeps the word, since an option of a Spike may be named so. The other answers of a Risk, resolved, mitigated and occurred, the tool gives to the command with the decision.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, or with remove takes that relation back, on main
@@ -2178,6 +2178,34 @@ version it printed, `--patch` or `--minor` the next of that bump instead, and
 `--version` names the version in place of the next one, as `--version v1.0.0`
 for a major; the four exclude each other.
 
+Where `delivery.approver = "developer"` (`agent` by default, and the key not
+set is `agent`), a release that tags waits for the word of the developer:
+`--yes`, `--patch`, `--minor` or `--version`, with no `--approved` on the
+command line, exits 2 with one line that names the key and the flag, before
+anything is made, changed, run or asked -- no tag, no commit, no push, no bump,
+no install, no pull request -- whatever else the release would refuse. With
+`--approved` it releases as above. The plain `fgraph release` is never held: its
+plan prints, and names `--approved` with the flags that tag. The key is the
+developer's to set, since no tool takes the flag, and a landing, its tag at the
+close of a Feature and its install are those of `development.approver` and stay
+as they are. An fgraph older than the key refuses the whole configuration that
+holds it, so the key is set once every machine runs one that knows it:
+
+```sh
+fgraph config set delivery.approver developer
+fgraph release
+# next v0.2.0 (minor: S-0002 is a Story); tag with --yes, --patch, --minor or --version, each with --approved
+
+fgraph release --yes
+# fgraph: error: fgraph release cannot tag: delivery.approver = developer, a release waits for the developer -- the developer runs it again with --approved on the command line, which no tool takes
+
+fgraph release --yes --approved
+# tagged v0.2.0 at 3becb1b
+```
+
+A throwaway repository does not set the key, so a command written for it holds
+no `--approved` and is refused in a checkout that sets it.
+
 A tag is never moved or deleted: a version that is tagged already is refused.
 A version below the last tag is refused, exit 2, naming the version and the last tag.
 A release with nothing completed since the last tag is refused under the plain call,
@@ -2487,7 +2515,9 @@ no bump of that version an earlier run made, named as `fgraph record push`
 names it. A bump an earlier run made is a commit with the subject of the bump
 whose files the command of `delivery.bump`, run with the version in a worktree
 of its parent, makes exactly: one that changes one more file is refused. A plain
-`fgraph release` prints its plan as before. Under `development.approver =
+`fgraph release` prints its plan as before; under `delivery.approver =
+developer` the command it names to run again holds `--approved` (below).
+Under `development.approver =
 developer` the merge of the pull request on the host is the approval: the
 release bumps, opens the record-pull-request, ends with the line that asks the
 developer to merge it with a merge commit and the one that names the command
@@ -2530,6 +2560,14 @@ fgraph release --version v0.2.0
 # carried 2 commits of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 at 7c2e9f1
 # tagged v0.2.0 at 7c2e9f1
 # pushed v0.2.0 to origin
+```
+
+Under `delivery.approver = "developer"` the release is run with `--approved`,
+and the command it names to run again holds it, since it is refused without it:
+
+```sh
+fgraph release --yes --approved
+# the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 is open: 2 commits wait for its merge -- v0.2.0 is not tagged, run fgraph release --version v0.2.0 --approved again once it is merged
 ```
 
 The delivery tags `main` at a landing when the record says so:
@@ -2659,6 +2697,7 @@ fgraph config show
 # delivery.install = none
 # delivery.install_at = "landing-and-release"
 # delivery.main = "push"
+# delivery.approver = "agent"
 # limits.started = none
 # limits.agent = none
 # archive.board = none
@@ -3119,6 +3158,7 @@ fgraph config show
 # delivery.install = none
 # delivery.install_at = "landing-and-release"
 # delivery.main = "push"
+# delivery.approver = "agent"
 # limits.started = none
 # limits.agent = none
 # archive.board = none
@@ -3179,6 +3219,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `delivery.install`     | a command line                                             | `fgraph config set delivery.install "make install"` |
 | `delivery.install_at`  | `landing-and-release` or `release`                         | `fgraph config set delivery.install_at release`   |
 | `delivery.main`        | `push` or `pull-request`                                   | `fgraph config set delivery.main pull-request`    |
+| `delivery.approver`    | `agent` or `developer`                                     | `fgraph config set delivery.approver developer`   |
 | `limits.started`       | a whole number of 1 or more                                | `fgraph config set limits.started 2`              |
 | `limits.agent`         | a whole number of 1 or more                                | `fgraph config set limits.agent 1`                |
 | `archive.board`        | the path of the `.board/` of board 1                       | `fgraph config set archive.board .board`          |

@@ -131,6 +131,12 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
     for bump in Bump:
         flag, nxt = f"--{bump.value}", f"tag the next {bump.value} version"
         tags.add_argument(flag, dest="bump", action="store_const", const=bump, help=nxt)
+    release.add_argument(
+        "--approved",
+        action="store_true",
+        help="the developer approved the release, given on the command line alone: needed to tag "
+        "under delivery.approver = developer",
+    )
     knowledge = knowledge_command(commands)
     terms = terms_command(commands)
     graph = new_command(commands, "graph", "print the nodes and typed edges of the record")

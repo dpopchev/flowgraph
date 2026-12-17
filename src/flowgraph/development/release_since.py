@@ -117,7 +117,10 @@ def kinds_said(since: list[tuple[Kind, WorkItemRow]], bump: Bump) -> str:
     return "; ".join(groups)
 
 
-def plan(tag: str, bump: Bump, since: list[tuple[Kind, WorkItemRow]]) -> Said:
-    """What a release with no flag that tags says: the version, why, and the flags that tag it."""
+def plan(tag: str, bump: Bump, since: list[tuple[Kind, WorkItemRow]], held: bool = False) -> Said:
+    """What a release with no flag that tags says: the version, why, and the flags that tag it,
+    each with --approved where the developer approves a release (held), since it is refused
+    without it."""
     why = f"{bump.value}: {kinds_said(since, bump)}"
-    return Said(f"next {tag} ({why}); tag with {FLAGS}\n")
+    approved = ", each with --approved" if held else ""
+    return Said(f"next {tag} ({why}); tag with {FLAGS}{approved}\n")

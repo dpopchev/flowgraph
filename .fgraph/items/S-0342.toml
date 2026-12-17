@@ -14,6 +14,11 @@ agent = "sonnet-s0342"
 commit = "ac8a3bfa2"
 filed_during = "B-0227"
 
+[verified]
+answer = "yes"
+text = "5 runs on main at ac8a3bfa2, real git with a local bare remote and no network, through a pull request with no tracker, since a tracker needs a host. A merge commit: exit 0, deleted wi/S-0001-a-thing-works from origin, and wi/S-0002-other and fgraph/record still there. One more commit pushed after the merge: left, it holds a commit main lacks, the branch at that commit. Deleted by the host: exit 0, no line and no error. Refused by a pre-receive hook: exit 0, S-0001 completed, one warning, and the push it names deleted the branch once the hook was gone. A squash merge with no tracker: the landing does not complete, so the deletion is not reached and the branch stays. Not run: the Given with a tracker, whose source commit after a squash is shown by the tests on the fakes alone (41 pass)."
+on = 2026-12-17 10:51:44+00:00
+
 [criterion]
 given = "development.merge = \"pull-request\" with the tracker set, the branch wi/S-0001-say-hello pushed to the remote by its landing, and its pull request merged"
 when = "fgraph land S-0001 completes the work item"

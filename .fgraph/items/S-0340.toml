@@ -24,13 +24,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2022"
-state = "started"
+state = "completed"
 title = "Count the terms of a ref with no src/ as gaps already there in fgraph shortfall --since"
 description = "It changes src/flowgraph/shortfall/since.py (new_gaps alone; the state of now is read as today), tests/shortfall/test_since.py (the cases of a ref with no src/), tests/functional/test_shortfall_since_no_src.py (new, on the output and the exit status of the command: an older term not named and exit 0, a term added since named and exit 1, a package no term names named and exit 1 with no older term beside it, the plain run still naming the older term, the JSON form) and docs/reference.md (the passage on --since). Read only: tests/functional/test_shortfall_since.py, src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/model.py, src/flowgraph/term/process.py, src/flowgraph/parser/shortfall.py. Out of bounds: the plain fgraph shortfall, a src/ removed now, src/flowgraph/shortfall/document.py."
 check = "uv run pytest -q tests/functional/test_shortfall_since_no_src.py tests/shortfall/test_since.py"
 expected_output = "src/flowgraph/shortfall/since.py: a ref with no name read under src/ holds each of its project terms as a gap already there, so fgraph shortfall --since REF names only the terms and the packages added since, exit 1 with one and exit 0 with none"
 created = 2026-12-17 06:55:59+00:00
 started = 2026-12-17 06:58:03+00:00
+completed = 2026-12-17 07:12:09+00:00
+commit = "491a20c25b7d838715e8d2370d86abd76716f008"
 
 [[knowledge]]
 kind = "finding"

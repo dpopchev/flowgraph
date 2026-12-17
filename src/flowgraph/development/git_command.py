@@ -48,7 +48,7 @@ def run_git(work_tree: Path, *args: str, stdin: str = "") -> str:
     """
     try:
         done = subprocess.run(
-            ["git", *args],
+            ["git", "-c", "core.quotePath=false", *args],
             cwd=work_tree,
             check=True,
             capture_output=True,

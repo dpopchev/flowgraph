@@ -98,9 +98,8 @@ def test_the_files_of_a_branch_hold_the_name(tree: WorkTree) -> None:
 
 
 def test_a_merge_that_conflicts_on_the_name_answers_it(tree: WorkTree) -> None:
-    """The name is git's own, in the octal form it quotes, which is a Bug of its own."""
     conflicted(tree)
-    assert tree.merge_branch("main", "merge main") == ['"src/caf\\351.txt"']
+    assert tree.merge_branch("main", "merge main") == [NAME]
 
 
 def test_a_merge_that_conflicts_on_the_name_is_taken_back(tree: WorkTree) -> None:

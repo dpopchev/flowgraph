@@ -13,6 +13,11 @@ agent = "haiku-u0133"
 commit = "6952a7979"
 filed_during = "S-0352"
 
+[verified]
+answer = "yes"
+text = "Runs on main at 6952a7979. Read from README.md: in in-sync-with-the-code.md fields (line 20), dataclass (99), model (112), work item (171) and the development turned on (172), in plan-and-deliver.md criteria (25) and verify (159), each said where it first stands. The sh commands of both pages typed in order in empty folders: each exits as the page says, shortfall --since main with 1, the refused start and commit with 2, and prints the lines under it."
+on = 2026-12-17 19:12:56+00:00
+
 [criterion]
 given = "docs/guides/in-sync-with-the-code.md and docs/guides/plan-and-deliver.md on main"
 when = "a person who has never seen fgraph reads each from README.md, top to bottom"

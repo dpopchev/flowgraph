@@ -1,5 +1,5 @@
 id = "R-0004"
-state = "backlog"
+state = "completed"
 title = "The tools of fgraph mcp have no room for the words of the new arguments"
 parent = "F-0058"
 about = [
@@ -7,16 +7,27 @@ about = [
     "context",
 ]
 created = 2026-12-17 08:36:47+00:00
+completed = 2026-12-17 14:25:33+00:00
 
 [criterion]
 trigger = "a Story of the Feature adds an argument to a tool and the listed size of the tools passes its ceiling of 19885 characters, some 24 above what it is today"
 impact = "the Story cannot land with its tools, so an agent has the new moves on the command line alone"
 response = "the draft of each Story measures the listed size, and words of other tools are shortened first, in a work item of its own where that is more than a line or two"
+decision = "Resolved: the size of the listed tools held back no Story of F-0058, since the ceiling is a pin that a work item raises by the size it measures when it adds to a tool what its command takes (B-0154#2); it went from 19885 to 20061 with the category and to 20130 with the declared relation, and the workflow needed no words. Not taken: words of other tools shortened first, the response the Risk was filed with. Decided by the developer on 2026-12-17 at the close of F-0058."
+answer = "resolved"
 
 [[knowledge]]
 kind = "finding"
 text = "The size of the listed tools holds back no Story of F-0058: the ceiling is a pin that a work item raises by the size it measures when it adds to a tool what its command takes (B-0154#2, decided by the developer on 2026-12-11), and it was raised so some fifteen times. The Risk was filed by the coordinator on 2026-12-17 without that line read; its response, to shorten words first, is not followed, and no Upkeep is filed for it. Measured by the drafter sonnet-s0344: 19855 of 19885 today, and 157 characters for the category in the tools amend and terms. The Risk is shown to the developer at the close of F-0058 with the answer resolved proposed."
 noted = 2026-12-17 09:32:15+00:00
+about = [
+    "mcp-server",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "Resolved: the size of the listed tools held back no Story of F-0058, since the ceiling is a pin that a work item raises by the size it measures when it adds to a tool what its command takes (B-0154#2); it went from 19885 to 20061 with the category and to 20130 with the declared relation, and the workflow needed no words. Not taken: words of other tools shortened first, the response the Risk was filed with. Decided by the developer on 2026-12-17 at the close of F-0058. (answer resolved)"
+noted = 2026-12-17 14:25:33+00:00
 about = [
     "mcp-server",
 ]

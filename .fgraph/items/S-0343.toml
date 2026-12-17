@@ -14,6 +14,11 @@ completed = 2026-12-17 09:52:33+00:00
 agent = "sonnet-s0343"
 commit = "ed74e8254"
 
+[verified]
+answer = "yes"
+text = "5 runs on main at ed74e8254, on a throwaway record and on this one, read alone. --side project: the terms of the project with the is-a edge between them, no landing, the edge from the Story to order kept and the Story marked outside, a Story about landing absent. --side process: both Stories, landing, the finding with no side, order marked outside. No --side: the same bytes as v0.65.0 on both records (2106 and 4256265). --side code: exit 2, choose from 'project', 'process'. On this record 203 nodes are of the project and 4523 of the process, together all 4726, none twice, and no edge kept has both ends outside. One edge of the whole graph has an end that is no node, with no --side and on v0.65.0 too: not of this Story."
+on = 2026-12-17 09:57:54+00:00
+
 [criterion]
 given = "a record with the term order of the side project, the term landing of the side process, and a Story about order"
 when = "fgraph graph --side project is run"

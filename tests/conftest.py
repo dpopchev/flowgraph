@@ -157,6 +157,7 @@ PROCESS_TESTS = (
     "tests/functional/test_smoke_process.py",
     "tests/functional/test_quickstart.py",
     "tests/functional/test_readme.py",
+    "tests/functional/test_guides.py",
     "tests/functional/test_agents.py",
     "tests/functional/test_starts_at_one_time.py::TestTwoStartsAtOneTimeAsProcesses",
     "tests/status/watch/test_pipe.py",

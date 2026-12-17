@@ -38,3 +38,15 @@ about = [
     "release",
     "delivery",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A release with delivery.push = true and delivery.main not set pushes main first and tags only once that push is taken, whether or not delivery.bump made a commit; S-0341 builds it. Why: it tagged the head of main and pushed the tag alone, so the remote could hold a tag for a commit its main lacks, shown on real git by sonnet-s0220 on 2026-12-17 (B-0220#1). Not taken: tagging nothing and naming delivery.main, and leaving it as it is. Decided by the developer on 2026-12-17."
+noted = 2026-12-17 05:54:45+00:00
+about = [
+    "release",
+    "delivery",
+]
+supersedes = [
+    "B-0220#1",
+]

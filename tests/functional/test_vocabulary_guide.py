@@ -73,3 +73,21 @@ def test_the_guide_names_no_id_of_a_work_item_but_the_one_its_record_makes() -> 
 
 def test_the_guide_says_a_term_named_gate_is_of_the_process_side() -> None:
     assert "`gate`" in page() and "process side" in page()
+
+
+REPEATED = [
+    "A term is of one of two sides",
+    "A term you add is of the project side",
+    "fgraph holds 22 such words",
+    "A relation may close a loop",
+    "Two names are read as written",
+    "shown only because it touches a term",
+]
+
+
+def test_the_guide_repeats_none_of_the_five_sentences_read_twice() -> None:
+    assert [phrase for phrase in REPEATED if phrase in page()] == []
+
+
+def test_main_is_named_above_the_first_command_that_holds_it() -> None:
+    assert "`main`" in above()

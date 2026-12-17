@@ -1,5 +1,5 @@
 id = "S-0339"
-state = "backlog"
+state = "started"
 title = "Raise the releases refused without the word of the developer, where the configuration asks for it, from none to every one"
 description = "A lane that tests a release in a throwaway repository can end up in the checkout of main when its set-up breaks, and fgraph release --yes then tags, pushes and installs the real repository: v0.64.0 went out so on 2026-12-17 (B-0225#2). A throwaway repository does not set the key, so a command written for one never holds the flag and is refused in the checkout. It follows fgraph land --approved under development.approver = developer. Adjacent scope left out: a landing, and a push by git itself."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-17 05:41:22+00:00
+started = 2026-12-17 06:05:37+00:00
+agent = "sonnet-s0339"
 filed_during = "B-0225"
 
 [criterion]

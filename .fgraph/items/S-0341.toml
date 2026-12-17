@@ -16,6 +16,7 @@ when = "fgraph release --yes is run"
 invariants = [
     "it pushes main, says so on a line of its own, then makes the tag and pushes it, exit 0, and the remote main holds the tagged commit",
     "where the remote refuses that push it exits 2 saying main is not pushed and the tag is not made, with the command to run, and no tag is made and no install runs",
+    "where the remote refuses that push since it takes changes of main by pull request alone (TF402455), one line more says so and names the key delivery.main = \"pull-request\", as at a landing",
     "where the remote main holds the head of main already it releases as today, with no line on main",
     "with delivery.push = false it pushes nothing and tags as today",
 ]

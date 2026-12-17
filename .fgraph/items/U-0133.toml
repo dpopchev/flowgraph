@@ -1,0 +1,28 @@
+id = "U-0133"
+state = "backlog"
+title = "Cut the words the guides use before they say them from six to none"
+description = "Found by the runner of S-0350 and S-0352 on 2026-12-17, who read each page twice. Done with U-0132, which mends the guide to the vocabulary and the business model, as one pass over the guides once F-0059 lands its last."
+about = [
+    "record",
+]
+complexity = "low"
+created = 2026-12-17 16:44:32+00:00
+filed_during = "S-0352"
+
+[criterion]
+given = "docs/guides/in-sync-with-the-code.md and docs/guides/plan-and-deliver.md on main"
+when = "a person who has never seen fgraph reads each from README.md, top to bottom"
+invariants = [
+    "each word is said where it first stands or not used: in in-sync-with-the-code.md the line model of fgraph about, dataclass and fields, work item and the development turned on; in plan-and-deliver.md criteria and verify",
+    "the commands of both guides and what they print are as before, and their tests pass",
+]
+
+[[knowledge]]
+kind = "finding"
+text = "The guide to findings and decisions has three more words a first reader met before they were said (runner of S-0351, 2026-12-17): supersedes, used before step 7 says it; live, used before step 9 says --live; AI agent, never said. Its drafter weighs them with the six of the criterion."
+noted = 2026-12-17 16:58:11+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The guide to teams and releases uses words a first reader met unsaid (runner of S-0354, 2026-12-17): pull request, branch, Bug and cycle time; checkout is said after its first use. Its drafter weighs them with the others."
+noted = 2026-12-17 17:18:54+00:00

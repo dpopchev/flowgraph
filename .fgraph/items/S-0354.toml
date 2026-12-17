@@ -1,5 +1,5 @@
 id = "S-0354"
-state = "started"
+state = "completed"
 title = "A newcomer follows the guide to teams and releases"
 parent = "F-0059"
 realizes = 7
@@ -11,10 +11,18 @@ about = [
 complexity = "medium"
 created = 2026-12-17 14:34:20+00:00
 started = 2026-12-17 16:32:34+00:00
+completed = 2026-12-17 17:16:28+00:00
+agent = "sonnet-s0354"
+commit = "9a83b2005"
 depends_on = [
     "S-0348",
     "S-0349",
 ]
+
+[verified]
+answer = "yes"
+text = "Runs on main at 9a83b2005. The 40 commands of docs/guides/teams-and-releases.md typed in order from an empty folder, git remote -v showing ../remote.git alone before each push, tag, landing and clone: each exits 0 and prints the lines the page shows. The bare remote holds v0.1.0 alone; the second clone reads S-0001 tagged v0.1.0 and pushed; the release after the Upkeep names v0.1.1 and tags nothing. The three blocks fenced bash are each marked by the sentence above them and were not run; my-org is the only organization, no host address, the token kept out of the record; the line on other hosts holds by src/flowgraph/command/land_pull.py. Read in some 13 to 15 minutes; pull request, branch, Bug and cycle time are used and not said: kept for U-0133."
+on = 2026-12-17 17:18:52+00:00
 
 [criterion]
 given = "an empty directory, git, and fgraph on the path"
@@ -28,12 +36,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2063"
-state = "backlog"
+state = "completed"
 title = "Write the guide to teams and releases and link its pillar to it"
 description = "Changes docs/guides/teams-and-releases.md (new), tests/functional/test_release_guide.py (new, the text alone, no process) and README.md (the line of the pillar teams and releases leads to the guide and names the team, and one line in the list of Documentation, nothing else). The page as the sample holds it, but for When not to use it: the versions, the tags, the pushes and the record a clone reads work with any git host; the pull request fgraph opens and the cards of a tracker are of Azure DevOps alone; say it so, so that a reader on another host is not turned away. A test on each: the first command makes and enters a new folder; every remote of a block that is run is a local path; no tracker, record push or pull-request command in a block that is run; each block fenced bash is marked by the sentence above it; the minor of a Story, the patch of an Upkeep, the tag on the remote and the second clone that reads it; no organization but my-org; the line on other hosts; only the ids the record of the reader makes; the pillar and the list of README.md lead to the guide. Read only: docs/guides/vocabulary-and-business-model.md, docs/reference.md, tests/functional/test_guides.py, tests/functional/page_commands.py, tests/functional/page_links.py, tests/functional/test_readme.py. Out of bounds: src/, tests/conftest.py."
 check = "bash -c 'uv run pytest -q tests/functional/test_release_guide.py tests/functional/test_guides.py tests/functional/test_page_links.py'"
 expected_output = "created: docs/guides/teams-and-releases.md, from the configuration to a version tagged on a remote and read by a second clone, with what needs a host told apart"
 created = 2026-12-17 16:16:57+00:00
+started = 2026-12-17 16:33:49+00:00
+completed = 2026-12-17 17:04:25+00:00
+commit = "96b344a96"
 
 [[knowledge]]
 kind = "finding"

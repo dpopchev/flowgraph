@@ -13,6 +13,11 @@ agent = "sonnet-s0355"
 commit = "0ab315cc2"
 filed_during = "S-0349"
 
+[verified]
+answer = "yes"
+text = "Runs on main at 0ab315cc2. By the list alone 10 of 10 lookups found, each by one list line: note names --supersedes, shortfall --since, about a workflow. Ten opening sentences, amend, remove, block and land pull-request among them, checked against fgraph X --help: none contradicted; the gate of land is not in the help and stands by its own section. With the words of the reorder line dropped in a copy, test_the_list_says_in_words_what_a_command_is_for fails (1 failed, 209 passed). Of the 6644 lines of the page before, 6 are not found whole after: the list lines of add, amend, land, tracker, record and config, each rewritten with its words between the link and the links of its parts, every link kept; no rule and no example is gone."
+on = 2026-12-17 19:37:17+00:00
+
 [criterion]
 given = "docs/reference.md with a heading for each command and the list Find a command"
 when = "a reader looks up by the list alone how to replace a decision, block a Task, set the gate, undo a setting, tag a patch, list the gaps of a branch, hand an item over, order the Backlog, read a workflow and push to a tracker"

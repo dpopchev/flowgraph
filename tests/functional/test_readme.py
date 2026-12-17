@@ -5,6 +5,7 @@ a temporary directory. A block fenced bash needs Claude Code or Azure DevOps and
 sentence above it says so.
 """
 
+import re
 import shutil
 import subprocess
 import sys
@@ -21,8 +22,17 @@ from tests.functional.test_quickstart import environment
 pytestmark = pytest.mark.functional
 
 README = Path(__file__).parents[2] / "README.md"
-SECTIONS = ["Installation", "Usage", "Documentation", "Contributing", "License"]
+SECTIONS = ["Installation", "Features", "Usage", "Documentation", "Contributing", "License"]
 NEEDS = ("Claude Code", "Azure DevOps")
+PILLARS = [
+    "Plan and deliver",
+    "Knowledge and decisions",
+    "Vocabulary and business model",
+    "In sync with the code",
+    "Working with AI agents",
+    "Teams and releases",
+]
+PILLAR = re.compile(r"^- \[([^\]]+)\]\(([^)\s]+)\): (\S.*)$")
 FENCE = "```"
 REPOSITORY = tomllib.loads((README.parent / "pyproject.toml").read_text())["project"]["urls"][
     "Repository"
@@ -214,3 +224,34 @@ def test_the_usage_holds_two_examples_not_run(ran: Ran) -> None:
 
 def test_the_readme_is_plain_ascii(ran: Ran) -> None:
     assert ran.text.isascii()
+
+
+def pillars(text: str) -> list[tuple[str, str]]:
+    """The label and the line of each pillar of the section Features, one line each."""
+    lines = [line for line in section(text, "Features").splitlines() if line.startswith("- ")]
+    found = [PILLAR.match(line) for line in lines]
+    return [(m.group(1), m.group(0)) for m in found if m is not None]
+
+
+def test_the_features_stand_before_the_usage(ran: Ran) -> None:
+    assert headings(ran.text).index("Features") + 1 == headings(ran.text).index("Usage")
+
+
+def test_the_features_name_the_six_pillars_in_order(ran: Ran) -> None:
+    assert [label for label, _ in pillars(ran.text)] == PILLARS
+
+
+def test_each_pillar_is_one_bullet_of_one_line_with_a_link(ran: Ran) -> None:
+    bullets = [line for line in section(ran.text, "Features").splitlines() if line.startswith("- ")]
+    assert len(bullets) == len(pillars(ran.text))
+
+
+def test_the_vocabulary_pillar_links_to_its_guide(ran: Ran) -> None:
+    assert "(docs/guides/vocabulary-and-business-model.md)" in dict(pillars(ran.text))[PILLARS[2]]
+
+
+def test_the_status_line_stays_under_the_introduction(ran: Ran) -> None:
+    assert (
+        "\nStatus: alpha; commands and file formats may still change.\n\n## Installation"
+        in ran.text
+    )

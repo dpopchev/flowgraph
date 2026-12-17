@@ -1,0 +1,22 @@
+id = "S-0342"
+state = "backlog"
+title = "Cut the branches of landed work items left on the remote from every one to none"
+description = "fgraph removes the local branch and the worktree of a landed work item and leaves the branch it pushed on the remote: 25 had to be deleted by hand in cal-parser on 2026-12-16. Decided by the developer on 2026-12-17 (yes). Adjacent scope left out: the branches left by landings before this one, and fgraph/record, which each carry takes up again."
+about = [
+    "landing",
+    "pull-request",
+]
+complexity = "medium"
+created = 2026-12-17 08:16:35+00:00
+filed_during = "B-0227"
+
+[criterion]
+given = "development.merge = \"pull-request\" with the tracker set, the branch wi/S-0001-say-hello pushed to the remote by its landing, and its pull request merged"
+when = "fgraph land S-0001 completes the work item"
+invariants = [
+    "the remote holds no branch wi/S-0001-say-hello, and one line of the landing says so",
+    "a branch on the remote that holds a commit its main lacks is left there, and one line says so",
+    "a branch the host deleted at the merge is no error",
+    "a deletion the remote refuses leaves the landing whole with its exit status, and one line names the git push that deletes the branch",
+    "the branch fgraph/record stays, and no branch of another work item is touched",
+]

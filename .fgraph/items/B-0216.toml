@@ -5,6 +5,7 @@ description = "Asked by the coordinator of ~/.claude on 2026-12-16 on the word o
 about = [
     "term",
 ]
+complexity = "medium"
 created = 2026-12-16 18:03:14+00:00
 
 [criterion]

@@ -14,6 +14,11 @@ agent = "haiku-s0340"
 commit = "175dccb81"
 filed_during = "B-0216"
 
+[verified]
+answer = "yes"
+text = "4 runs on main at 175dccb81 in a throwaway repository, main with the terms audit and widgets and no src/, each as text and as JSON. The first package, widget: no new gap since main, exit 0. With the term ghost added: ghost alone under term-no-module, exit 1. With the package other added: other alone under package-no-term, no term, exit 1. The plain fgraph shortfall: audit under term-no-module, exit 0."
+on = 2026-12-17 07:26:34+00:00
+
 [criterion]
 given = "a repository whose main holds two terms and no src/, and a branch that adds the first package under src/, named after one of them"
 when = "fgraph shortfall --since main is run on the branch"

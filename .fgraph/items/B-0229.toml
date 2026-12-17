@@ -13,3 +13,12 @@ observed = "the last command exits 0 and prints under Governed by the line S-000
 expected = "the sentence of docs/reference.md says what the command prints: fgraph about of a file leaves out a line a later line supersedes, as the brief does, and fgraph knowledge lists every one"
 steps = "git init -q -b main; fgraph init; fgraph add story \"A thing\" --given g --when w --then t; fgraph note S-0001 --decision \"first rule\" --governs f.py --mark standing; fgraph note S-0001 --decision \"second rule\" --supersedes S-0001#1 --governs f.py --mark standing; fgraph about f.py"
 seen_on = "0.66.0"
+
+[[tasks]]
+id = "T-2065"
+state = "backlog"
+title = "Reword the Governed by sentence of fgraph brief in the reference"
+description = "Changes docs/reference.md, the sentence under Governed by in the section fgraph brief, and adds tests/functional/test_brief_governed_sentence.py. A tried sample is /tmp/claude-1000/s/986183282182/scratchpad/B-0229.patch (drafter haiku-b0229, 2026-12-17): the sentence becomes \"Under `Governed by` a line a later line supersedes is left out, as `fgraph about` of a file leaves it out; `fgraph knowledge` lists every one.\" The drafter ran the steps on fgraph 0.66.0: fgraph about f.py lists S-0001#2 alone, fgraph knowledge lists both, and fgraph brief, with a Task naming f.py, lists S-0001#2 alone under Governed by; the code is right and no file of src/ changes. Read only: src/flowgraph. Out of bounds: README.md, docs/guides."
+check = "bash -c 'uv run pytest -q tests/functional/test_brief_governed_sentence.py tests/functional/test_page_links.py'"
+expected_output = "changed: docs/reference.md says under fgraph brief that fgraph about of a file leaves a superseded line out as the brief does, and that fgraph knowledge lists every one; created: tests/functional/test_brief_governed_sentence.py reads it"
+created = 2026-12-17 18:06:05+00:00

@@ -97,7 +97,12 @@ class World:
             find_branches=never,
             find_worktree=never,
             find_worktrees=never,
-            landing=replace(NO_LANDING, push=self.push_main),
+            landing=replace(
+                NO_LANDING,
+                push=self.push_main,
+                upstream=lambda _: ("origin", "refs/heads/main"),
+                ahead=lambda _: [],
+            ),
             release=ReleaseSteps(
                 find_tags=lambda _: ["v0.1.0"],
                 holds_commit=lambda *_: False,

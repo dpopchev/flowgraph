@@ -2305,7 +2305,13 @@ command exits with another status than 0; the files a failed command changed
 stay as they are, for the developer to take back, since fgraph reverts nothing.
 A command that changes no file commits nothing and says so, and the tag is on
 the head of `main`. Under `push = true` `main` is pushed before the tag when the
-bump made a commit, on a line of its own; under `delivery.main = "pull-request"`
+bump made a commit, or when, after a fetch, it holds commits the remote `main`
+lacks, on a line of its own (nothing is said where the remote holds it); a push
+git refuses makes no tag, exits 2 and ends on `main is not pushed, v0.2.0 is not
+made -- run git push origin refs/heads/main:refs/heads/main, then run fgraph
+release --version v0.2.0` (the line that names `delivery.main` for TF402455
+instead, and `--approved` where the developer approves); a `main` that tracks no
+remote is refused before the bump; under `delivery.main = "pull-request"`
 the bump commit reaches the remote `main` by a record-pull-request in its place
 (below). A key that holds a command is the
 developer's to set: `config_set` of the tools refuses it as it refuses

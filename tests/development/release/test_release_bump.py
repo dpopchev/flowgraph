@@ -104,7 +104,12 @@ class World:
             find_worktree=never,
             find_worktrees=never,
             uncommitted_files=self.listed,
-            landing=replace(NO_LANDING, push=self.push_main),
+            landing=replace(
+                NO_LANDING,
+                push=self.push_main,
+                upstream=lambda _: ("origin", "refs/heads/main"),
+                ahead=lambda _: [],
+            ),
             release=ReleaseSteps(
                 find_tags=lambda _: ["v0.1.0"],
                 holds_commit=lambda *_: False,
@@ -196,8 +201,8 @@ def test_a_push_of_main_git_refuses_makes_no_tag() -> None:
 
     tree = world.tree()
     tree = replace(tree, landing=replace(tree.landing, push=refuse))
-    with pytest.raises(GitError, match="main is not pushed"):
-        release_trunk(
-            None, store(), RECORD, lambda _: tree, BUMPED_PUSHED, yes=True, run_step=world.run
-        )
+    said = release_trunk(
+        None, store(), RECORD, lambda _: tree, BUMPED_PUSHED, yes=True, run_step=world.run
+    )
+    assert "main is not pushed, v0.2.0 is not made" in said.warning
     assert "tag" not in world.kinds()

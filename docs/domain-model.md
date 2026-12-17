@@ -5036,7 +5036,9 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   place as X.Y.Z without the `v` (`src/flowgraph/development/bump.py`), commits
   the files it changed alone under `chore(release): bump the version to X.Y.Z`,
   says `bumped to X.Y.Z at <sha>`, and tags that commit; under `push = true`
-  `main` is pushed before the tag when the bump made a commit. The tree is
+  `main` is pushed before the tag when the bump made a commit, or, after a fetch
+  of the remote `main`, when it holds commits that remote lacks; a refusal makes
+  no tag and names the command to run, then `fgraph release --version <tag>`. The tree is
   read clean before the command: a dirty one, or a command that exits with
   another status than 0, is refused with exit 2, no tag made, and a failed
   command leaves its files in place, since `fgraph` reverts nothing. A command

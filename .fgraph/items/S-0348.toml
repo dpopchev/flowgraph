@@ -16,6 +16,11 @@ completed = 2026-12-17 15:14:56+00:00
 agent = "sonnet-s0348"
 commit = "25e27f05f"
 
+[verified]
+answer = "yes"
+text = "4 runs on main at 25e27f05f. README.md holds Features between Installation and Usage, six pillars of one line each, and each link leads to a file or a heading that exists; that of in sync with the code leads to the top of a long section, until S-0349. The guide typed in one shell in an empty directory, not by its test: 43 commands, each exit 0, each with the lines written under it; the problem, when to use it, when not and the warning stand above the first command. The last commands: the workflow in order with its loop and each actor, the diagram drawn by a Mermaid renderer with no error, the graph of the project side JSON that parses. The warning is true: the code of v0.65.0 refuses the record of the guide, exit 2, naming hand-over.toml and the key category. Read by a first reader in some 6 minutes."
+on = 2026-12-17 15:18:02+00:00
+
 [criterion]
 given = "an empty directory, git, and fgraph on the path"
 when = "a newcomer opens README.md, follows the link of the pillar vocabulary and business model, and types the commands of the guide in order in one shell"

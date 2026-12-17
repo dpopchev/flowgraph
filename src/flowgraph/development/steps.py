@@ -101,6 +101,15 @@ class LandingSteps:
     """push_to(branch, target) -> the name of the remote the branch tracks, the branch there
     as the branch `target`, no local branch made and no upstream set | raises as ahead |
     refuses: the remote refuses it, or it is no fast-forward there."""
+    remote_tip: Callable[[str, str], str | None] = _lands_nothing
+    """remote_tip(branch, beside) -> the full sha the branch is at on the remote `beside` tracks,
+    read from the remote itself | None: the remote holds no such branch | raises as upstream, of
+    `beside` | refuses: the remote cannot be reached."""
+    delete_remote: Callable[[str, str, str], str] = _lands_nothing
+    """delete_remote(branch, beside, tip) -> the name of the remote `beside` tracks, the branch
+    gone from it, deleted only where it is still at `tip` | raises as upstream, of `beside` |
+    refuses: the branch is gone or moved since (git says stale info), or the remote refuses the
+    deletion, as a policy of the host does."""
 
 
 # The steps of a landing in a work tree built without them: each one refuses, as no such work

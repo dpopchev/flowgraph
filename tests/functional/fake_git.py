@@ -515,6 +515,22 @@ class FakeGit:
         self.remote().heads[branch] = self.heads[branch]
         return ORIGIN
 
+    def remote_tip(self, branch: str, beside: str) -> str | None:
+        self.upstream(beside)
+        return self.remote().heads.get(branch)
+
+    def delete_remote(self, branch: str, beside: str, tip: str) -> str:
+        """Delete the branch of the origin where it is at tip: stale info when it is gone or moved
+        and the refusal of a policy when the origin refuses pushes to it."""
+        self.upstream(beside)
+        command = f"git push --quiet --force-with-lease=refs/heads/{branch}:{tip} {ORIGIN}"
+        if self.remote().heads.get(branch) != tip:
+            raise GitError(f"{command} failed: ! [rejected] (stale info)")
+        if self.refusing or branch in self.refused_pushes:
+            raise GitError(f"{command} failed: ! [remote rejected] (TF402455)")
+        del self.remote().heads[branch]
+        return ORIGIN
+
     def push_to(self, branch: str, target: str) -> str:
         """Push the branch to the branch target of the origin, a fast-forward alone."""
         self.upstream(branch)
@@ -618,6 +634,8 @@ class FakeGit:
                 push=self.push,
                 upstream=self.upstream,
                 publish=self.push,
+                remote_tip=self.remote_tip,
+                delete_remote=self.delete_remote,
                 behind_main=self.behind_main,
                 remote_url=self.remote_url,
                 catch_up=partial(self.catch_up, top),

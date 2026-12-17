@@ -20,6 +20,32 @@ def push_beside(work_tree: Path, branch: str, beside: str) -> str:
     return remote
 
 
+def remote_tip(work_tree: Path, branch: str, beside: str) -> str | None:
+    """Adapter: the full sha the branch is at on the remote the other branch tracks, None when
+    the remote holds none.
+
+    Reads the remote with `git ls-remote`, so no fetch is made and no ref is written. Raises
+    GitError when the other branch tracks none, and naming the command when git cannot reach it.
+    """
+    remote, _ = upstream_of(work_tree, beside)
+    listed = run_git(work_tree, "ls-remote", remote, f"refs/heads/{branch}")
+    return listed.split()[0] if listed else None
+
+
+def delete_remote(work_tree: Path, branch: str, beside: str, tip: str) -> str:
+    """Adapter: delete the branch from the remote the other branch tracks, where it is at tip.
+
+    One push, `--force-with-lease=refs/heads/BRANCH:TIP` of the empty source, so a branch gone or
+    moved since the read is refused by git (stale info) and none is deleted by mistake. Returns
+    the name of the remote. Sets no upstream and writes no ref. Raises GitError when the other
+    branch tracks none, and naming the command when git refuses the push.
+    """
+    remote, _ = upstream_of(work_tree, beside)
+    ref = f"refs/heads/{branch}"
+    run_git(work_tree, "push", "--quiet", f"--force-with-lease={ref}:{tip}", remote, f":{ref}")
+    return remote
+
+
 def catch_up(work_tree: Path, branch: str) -> str:
     """Adapter: fetch the branch the branch tracks, then merge it into the branch.
 

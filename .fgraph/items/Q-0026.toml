@@ -18,10 +18,17 @@ hypothesis = "if main-takes means how the remote main takes the commits of main,
 
 [[tasks]]
 id = "T-2005"
-state = "backlog"
+state = "completed"
 title = "Note the proposed answer on the three words main-takes, merge-kind and bump-commit"
 description = "Read every use of the three words, and of the same ideas under other words, in the code, the tests, the docs and the record, and compare each with the meaning the hypothesis gives. Say for each word whether a reader of the docs or of what a command prints meets it, and whether the present terms delivery, pull-request, record-pull-request and release say it already. Out of bounds: adding a term, and any change of a file outside the record."
 check = "fgraph show Q-0026 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
 guard = true
 expected_output = "a progress note on Q-0026 with the proposed answer, yes or no, the proposed decision for each of the three words with its meaning and relation where it is a term, and the uses read that show it"
 created = 2026-12-17 01:03:06+00:00
+started = 2026-12-17 01:06:06+00:00
+completed = 2026-12-17 01:06:35+00:00
+commit = "6e8c3f7a95df7a9032f2f1d0a2ad92272dc65542"
+
+[[progress]]
+text = "Proposed answer: no -- the three words come out differently, so the hypothesis fails as a whole; bump-commit is the one term (part-of release), main-takes and merge-kind are none. main-takes: a verb phrase, not a noun, and the key delivery.main = pull-request already says it (docs/reference.md delivery.main row; enum MainTakes at src/flowgraph/record/layers.py:209). merge-kind: a code identifier (MergeKind, src/flowgraph/tracker/port_pull.py:37; the hyphenated word occurs in no src, tests or docs file, only in the record); the sense is said in printed lines by plain words (\"with a merge commit\", record_pull_request.py:53), and development.merge already spends merge-commit on another thing (docs/reference.md:1948). bump-commit: printed by fgraph release (src/flowgraph/command/release_record.py:71) and used in docs/reference.md:2192, 2375, 2423 and in standing decision S-0336#2; no existing term or key says it (the delivery.bump row says only a command line that holds {version}; release says the tag on the head of main). Term bump-commit: \"The commit a release makes of the files its delivery.bump command changed, before it tags.\" Relation: part-of release. Not taken: bump as a term (declined by B-0160#2), a new key, a line in the docs. Proposal only: no term is added; the developer decides."
+noted = 2026-12-17 01:06:18+00:00

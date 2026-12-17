@@ -26,10 +26,12 @@ invariants = [
 
 [[tasks]]
 id = "T-2064"
-state = "started"
+state = "completed"
 title = "Cut the repeated sentences of the business model guide"
 description = "Changes /home/dimitar/projects/flowgraph docs/guides/vocabulary-and-business-model.md and tests/functional/test_vocabulary_guide.py. A tried sample is /tmp/claude-1000/s/986183282182/scratchpad/U-0132.patch (drafter haiku-u0132, 2026-12-17, applies to main at 222696c3c): Step 1 says that git init names its first branch main; Step 5 says \"Only two names are read:\" and drops \"A relation may close a loop, so fgraph takes both\"; Step 10 states the two sides of a term once, drops the 22 words, and merges the sentence on --side project with the one on the Story. Two tests: test_the_guide_repeats_none_of_the_five_sentences_read_twice and test_main_is_named_above_the_first_command_that_holds_it. No line inside an sh fence changes, so every command and what it prints stays; gate and process side stay, since a test reads them. Then read the page top to bottom as a first reader and mend in the prose any sentence still read twice. Read only: tests/functional/test_guides.py, docs/reference.md. Out of bounds: README.md, every other guide."
 check = "bash -c 'uv run pytest -q tests/functional/test_vocabulary_guide.py tests/functional/test_guides.py -k \"repeats_none or main_is_named or vocabulary\"'"
 expected_output = "changed: docs/guides/vocabulary-and-business-model.md, none of the five sentences read twice left and main said above its first command; tests/functional/test_vocabulary_guide.py holds two tests that read it"
 created = 2026-12-17 17:40:32+00:00
 started = 2026-12-17 17:40:59+00:00
+completed = 2026-12-17 17:54:02+00:00
+commit = "68095d6689acbeda5ed757c526c67b51f7d7a089"

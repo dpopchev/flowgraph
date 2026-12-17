@@ -46,3 +46,13 @@ description = "It changes docs/reference.md (the section on fgraph release and t
 check = "grep -q \"release --yes --approved\" docs/reference.md"
 expected_output = "docs/reference.md: the section on fgraph release shows fgraph release --yes --approved under delivery.approver = developer, the line a release without the flag is refused with, that the plan is never held, that no tool takes the flag, and that an fgraph older than the key refuses the whole configuration, so the key is set once every machine runs one that knows it"
 created = 2026-12-17 06:05:26+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The safeguard of S-0339 holds in this repository only once a release that knows delivery.approver is installed and the developer sets the key: fgraph 0.64.0 refuses a whole configuration that holds it, delivery.approver is no key of the configuration, exit 2, run by the coordinator in a throwaway repository on 2026-12-17. Chosen by the coordinator from the draft of sonnet-s0339 (suite 11044 passed under its sample): a key of its own, since development.approver = developer would hold every landing here too; the tool config_set refuses the key; --approved with the key not set changes nothing, as at a landing; the rerun and the plan fgraph prints name --approved under the key, which the draft left out. Open for the developer: when to set it, with fgraph config set delivery.approver developer."
+noted = 2026-12-17 06:05:31+00:00
+mark = "open"
+about = [
+    "release",
+    "configuration",
+]

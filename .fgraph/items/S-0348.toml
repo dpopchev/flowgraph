@@ -1,5 +1,5 @@
 id = "S-0348"
-state = "backlog"
+state = "started"
 title = "A newcomer reads the pillars in README.md and follows the business model guide"
 parent = "F-0059"
 realizes = 1
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-17 14:33:33+00:00
+started = 2026-12-17 14:55:34+00:00
+agent = "sonnet-s0348"
 
 [criterion]
 given = "an empty directory, git, and fgraph on the path"

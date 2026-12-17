@@ -1,5 +1,5 @@
 id = "Q-0026"
-state = "started"
+state = "completed"
 title = "Settled: whether main-takes, merge-kind and bump-commit are terms of the record"
 description = "The first two words come from the terms line of lane opus-s0334 (S-0334), the third from that of lane opus-s0336 (S-0336).\nfalsified by: a use of one of the words with another meaning, or no text a user reads that needs it, the key delivery.main and the term record-pull-request saying it already.\nbudget: one read of the files of S-0334 and S-0336 and of the docs."
 about = [
@@ -10,11 +10,15 @@ about = [
 complexity = "low"
 created = 2026-12-16 20:28:00+00:00
 started = 2026-12-17 01:03:09+00:00
+completed = 2026-12-17 01:12:44+00:00
 agent = "haiku-q0026"
+commit = "b1ab46bab"
 filed_during = "S-0334"
 
 [criterion]
 hypothesis = "if main-takes means how the remote main takes the commits of main, by a push or by pull requests alone, merge-kind means how a completion merges a pull request, by the default of the repository or with a merge commit, and bump-commit means the commit delivery.bump makes before a release tags, then S-0334, S-0336, their files and the docs use each word with that one meaning, and a reader needs it beside the terms delivery, pull-request, record-pull-request and release"
+decision = "bump-commit is a term, part-of release: the commit a release makes of the files its delivery.bump command changed, before it tags; main-takes and merge-kind are no terms. Why: fgraph release prints bump commit and docs/reference.md uses it, while no term or key says it; main-takes is the key delivery.main and its value pull-request, and merge-kind is a name of the code that no text a user reads holds, where the lines say with a merge commit. Not taken: bump as a term, declined by B-0160#2, and a term for each of the three. Decided by the coordinator on 2026-12-17 under F-0057#3, from the note of haiku-q0026."
+answer = "no"
 
 [[tasks]]
 id = "T-2005"
@@ -28,6 +32,16 @@ created = 2026-12-17 01:03:06+00:00
 started = 2026-12-17 01:06:06+00:00
 completed = 2026-12-17 01:06:35+00:00
 commit = "6e8c3f7a95df7a9032f2f1d0a2ad92272dc65542"
+
+[[knowledge]]
+kind = "decision"
+text = "bump-commit is a term, part-of release: the commit a release makes of the files its delivery.bump command changed, before it tags; main-takes and merge-kind are no terms. Why: fgraph release prints bump commit and docs/reference.md uses it, while no term or key says it; main-takes is the key delivery.main and its value pull-request, and merge-kind is a name of the code that no text a user reads holds, where the lines say with a merge commit. Not taken: bump as a term, declined by B-0160#2, and a term for each of the three. Decided by the coordinator on 2026-12-17 under F-0057#3, from the note of haiku-q0026. (answer no)"
+noted = 2026-12-17 01:12:44+00:00
+mark = "standing"
+about = [
+    "release",
+    "record-pull-request",
+]
 
 [[progress]]
 text = "Proposed answer: no -- the three words come out differently, so the hypothesis fails as a whole; bump-commit is the one term (part-of release), main-takes and merge-kind are none. main-takes: a verb phrase, not a noun, and the key delivery.main = pull-request already says it (docs/reference.md delivery.main row; enum MainTakes at src/flowgraph/record/layers.py:209). merge-kind: a code identifier (MergeKind, src/flowgraph/tracker/port_pull.py:37; the hyphenated word occurs in no src, tests or docs file, only in the record); the sense is said in printed lines by plain words (\"with a merge commit\", record_pull_request.py:53), and development.merge already spends merge-commit on another thing (docs/reference.md:1948). bump-commit: printed by fgraph release (src/flowgraph/command/release_record.py:71) and used in docs/reference.md:2192, 2375, 2423 and in standing decision S-0336#2; no existing term or key says it (the delivery.bump row says only a command line that holds {version}; release says the tag on the head of main). Term bump-commit: \"The commit a release makes of the files its delivery.bump command changed, before it tags.\" Relation: part-of release. Not taken: bump as a term (declined by B-0160#2), a new key, a line in the docs. Proposal only: no term is added; the developer decides."

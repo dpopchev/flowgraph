@@ -35,10 +35,12 @@ commit = "6a8efe58317957131ab9da68da27d75135c1468c"
 
 [[tasks]]
 id = "T-2067"
-state = "started"
+state = "completed"
 title = "Open each section of a command with a sentence that names it"
 description = "Changes docs/reference.md and tests/functional/test_reference_headings.py. The test has one case per heading of a command or a part (52), each section's first sentence beginning with the command in backticks. The sample /tmp/claude-1000/s/986183282182/scratchpad/S-0355.patch covers the twelve of the description of S-0355 (add, add term, show, status, terms, land merge, land gate, land push, land tag, tracker plan, record push, config show); the drafter found 31 of the 52 failing that rule on main, so this Task also writes a sentence for the other sections that fail it (add story, amend task, remove, reorder, start, block, unblock, complete, land pull-request, note, verify, scope, config and the rest), as invariant 2 says each section. The new sentence goes before the old first sentence, which stays whole, so no rule and no example is lost; no heading, anchor or fenced block changes. To mend at the gate: docs/reference.md and tests/functional/test_reference_headings.py, as the first Task. Read only: tests/functional/page_links.py, tests/functional/test_readme.py. Out of bounds: README.md, docs/guides."
 check = "bash -c 'uv run pytest -q tests/functional/test_reference_headings.py -k \"names_its_command or says_in_words\"'"
 expected_output = "changed: docs/reference.md, every section under a heading fgraph X opens with a sentence that begins with its command in backticks and says what it does; tests/functional/test_reference_headings.py holds test_a_section_opens_with_a_sentence_that_names_its_command, one case per heading"
 created = 2026-12-17 18:34:51+00:00
 started = 2026-12-17 18:41:42+00:00
+completed = 2026-12-17 19:07:33+00:00
+commit = "2d54c7afaa52fd0a7ea60a9b977848029f03f81e"

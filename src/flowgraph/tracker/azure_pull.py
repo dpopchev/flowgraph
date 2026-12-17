@@ -12,6 +12,7 @@ from urllib.parse import quote
 
 from flowgraph.development.branch import MAIN
 from flowgraph.tracker.azure import API, HOST, Answer, AzureRequest, Send, number, read
+from flowgraph.tracker.azure_policy import policy_waited_for
 from flowgraph.tracker.port import (
     Abandoned,
     Active,
@@ -134,7 +135,11 @@ def _active(request: AzureRequest, repository: Repository, held: Mapping[str, ob
     commit = source.get("commitId") if isinstance(source, dict) else None
     if not isinstance(commit, str):
         raise TrackerError(f"{request.method} {request.url} answered no lastMergeSourceCommit")
-    return Active(pull_request_url(repository, number_of), number_of, commit)
+    project = held.get("repository", {})
+    place = project.get("project") if isinstance(project, dict) else None
+    project_id = place.get("id") if isinstance(place, dict) else None
+    url = pull_request_url(repository, number_of)
+    return Active(url, number_of, commit, project_id if isinstance(project_id, str) else "")
 
 
 def _state_of(
@@ -215,11 +220,16 @@ def approved_by(send: Send) -> ApprovePullRequest:
 def completed_by(send: Send) -> CompletePullRequest:
     """The callable that completes a pull request through send.
 
-    Raises TokenRefusedError and TrackerError as approved_by does.
+    Raises TokenRefusedError and TrackerError as approved_by does, PolicyRefusedError with what
+    the policies wait for (azure_policy) when one refuses the completion.
     """
 
     def complete_pull_request(repository: Repository, active: Active, kind: MergeKind) -> None:
         request = complete_request(repository, active, kind)
-        _written(request, send(request))
+        try:
+            _written(request, send(request))
+        except PolicyRefusedError as refused:
+            policy = policy_waited_for(send, repository, active)
+            raise PolicyRefusedError(str(refused), policy) from refused
 
     return complete_pull_request

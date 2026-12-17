@@ -18,6 +18,11 @@ depends_on = [
     "S-0344",
 ]
 
+[verified]
+answer = "yes"
+text = "6 runs on main, the source of d8e174a17. fgraph relate order paid-by customer: exit 0, and fgraph about and fgraph show of each of the three terms, as text and JSON, hold order paid-by customer. fgraph terms in its three formats and fgraph graph, whole and with --side project, hold it. A word that is no term, one of no category and one of the category actor: exit 2 each, and the commands each line names, run as printed with a meaning filled in, let the relate pass. fgraph about order --through reads no decision about customer, and reads it by is-a, so the run could fail. Each of the three terms renamed carries it, each is refused a removal while it stands, shown for customer in a record with no Story; a loop and a relation of a term to itself are written; --remove leaves the file of order byte for byte as before. On the record of this repository, read alone, fgraph terms in three formats, fgraph graph and two fgraph about print byte for byte what fc826ee76 prints."
+on = 2026-12-17 12:12:35+00:00
+
 [criterion]
 given = "a record with the terms order and customer, and the term paid-by of the category relation, with its meaning"
 when = "fgraph relate order paid-by customer is run"

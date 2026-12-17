@@ -32,13 +32,15 @@ commit = "80309be1d32ebb6166fb558fd5cc0b563b38dbdd"
 
 [[tasks]]
 id = "T-2012"
-state = "started"
+state = "completed"
 title = "Answer the reads of fgraph mcp while a long write runs"
 description = "It changes src/flowgraph/mcp/stdio.py (the streams of a call through taking, whether a line calls a tool that writes, the bound as an argument of serve_lines that serve_stdio gives) and tests/mcp/stdio/test_concurrent_calls.py (new: a read answered while a write is held by an event, a read behind a write that ends within the bound showing what it wrote, two writes in their order, a write that fails, the lines ending while a write runs, and no bound given; no test measures a time or sleeps). Read only: src/flowgraph/mcp/streams.py, src/flowgraph/mcp/reads.py, src/flowgraph/mcp/protocol.py, tests/mcp/stdio/test_serve_lines.py, tests/mcp/stdio/test_called.py, tests/functional/command.py. Out of bounds: two writes at once, a text that says a call waits, the tools and their descriptions, src/flowgraph/command/land.py, src/flowgraph/development/delivery.py."
 check = "uv run pytest -q tests/mcp/stdio/test_concurrent_calls.py"
 expected_output = "src/flowgraph/mcp/stdio.py: the calls of a tool that writes run one after the other, in the order read, on one thread of their own; a read sent after a write waits for it until the write is 2 seconds old and is then answered before it, so a read behind a quick move still sees that move; serve_lines given no such bound answers one line at a time, as today"
 created = 2026-12-17 02:16:00+00:00
 started = 2026-12-17 02:17:55+00:00
+completed = 2026-12-17 02:22:54+00:00
+commit = "fb720b6f43b14e0fa8c920c5f4585a691cedc06e"
 
 [[tasks]]
 id = "T-2013"

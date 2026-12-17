@@ -15,6 +15,15 @@ expected = "no line waits for a merge that nothing makes: one run of fgraph land
 steps = "It needs a host with a blocking build policy, so no command alone shows it from an empty repository. On the fakes of tests/functional/fake_git.py and tests/tracker/pushed.py: development.merge = \"pull-request\" and delivery.main = \"pull-request\", a tracker that refuses the completion of the pull request of the work item for a build until some 25 s have passed, a work item whose Tasks are completed; fgraph land S-0001"
 seen_on = "0.64.0"
 
+[[tasks]]
+id = "T-2026"
+state = "backlog"
+title = "Tell apart what a refused completion of a pull request waits for"
+description = "Changes src/flowgraph/tracker/azure_policy.py (new: the GET of the evaluations, api-version 7.1-preview.1, and what the unmet ones that are blocking and enabled wait for), src/flowgraph/tracker/azure_pull.py (the project id of the answer; a completion refused by a policy reads the evaluations), src/flowgraph/tracker/port_pull.py (Policy: build pending, build failed, review, other; Active keeps the project id, not compared), src/flowgraph/tracker/port.py (PolicyRefusedError holds the policy) and tests/tracker/test_azure_policy.py (new). The rules: a blocking build queued or running, and nothing else unmet, is a build to come; a build rejected or broken is a build failed; a review unmet is a review, beside a build too; any other unmet policy is other; a refusal with no unmet policy listed, all met or the list empty, is a build to come, since the build passed between the two calls or is not listed yet, and is asked again; a read that fails or a project id not known is other, and the refusal of the completion is raised as it was. The token is never printed. Read only: tests/tracker/test_azure_approve.py, src/flowgraph/tracker/azure.py. Out of bounds: a call to a host."
+check = "bash -c 'uv run pytest -q tests/tracker/test_azure_policy.py'"
+expected_output = "created: src/flowgraph/tracker/azure_policy.py, which reads the evaluations of the policies of a pull request after a refused completion and answers a build to come, a build failed, a review or another policy"
+created = 2026-12-17 08:47:54+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "A landing through a pull request waits for the required build and completes the pull request in the same run, within the bound fgraph record push has, about 5 minutes; past it the line says to run fgraph land again once the build has succeeded. Why: nothing merges the pull request otherwise, and a second run passes the whole gate again. Not taken: rewording the line alone, and the auto-complete of the host. Decided by the developer on 2026-12-17 (yes)."

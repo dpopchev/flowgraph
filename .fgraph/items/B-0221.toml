@@ -53,3 +53,17 @@ about = [
     "release",
     "landing",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A push of a tag that git refuses ends with the command that pushes it, git push REMOTE refs/tags/TAG:refs/tags/TAG, with the remote main tracks; with no remote it names none. Every push of a tag goes through pushed_tag, so a release and a landing say it alike. Why: the tag stays on the machine and no fgraph release pushes it again, since the version is taken. Not taken: a release that pushes a tag made earlier, and the command for a release alone. Decided by the coordinator on 2026-12-17 under F-0057#3, from the draft of sonnet-b0221."
+noted = 2026-12-17 03:08:44+00:00
+mark = "standing"
+about = [
+    "release",
+    "delivery",
+]
+governs = [
+    "src/flowgraph/development/release_tag.py",
+    "src/flowgraph/development/tag_git.py",
+]

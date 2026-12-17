@@ -1,0 +1,24 @@
+id = "S-0348"
+state = "backlog"
+title = "A newcomer reads the pillars in README.md and follows the business model guide"
+parent = "F-0059"
+realizes = 1
+about = [
+    "term",
+    "category",
+    "relation",
+    "workflow",
+]
+complexity = "medium"
+created = 2026-12-17 14:33:33+00:00
+
+[criterion]
+given = "an empty directory, git, and fgraph on the path"
+when = "a newcomer opens README.md, follows the link of the pillar vocabulary and business model, and types the commands of the guide in order in one shell"
+invariants = [
+    "README.md has a section Features before its Usage, with the six pillars, each in one line that says what the reader can do and a link that leads to a file or a heading that exists",
+    "the guide says the problem it solves, when to use it and when not, before its first command",
+    "each command of the guide exits 0 and prints the lines written under it, and a test runs them as written",
+    "the last commands of the guide print a workflow read in order and its diagram, and the graph of the project side",
+    "the guide warns that a record with a category or a relation is refused whole by an fgraph before 0.66.0",
+]

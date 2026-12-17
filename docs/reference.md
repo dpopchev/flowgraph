@@ -2458,6 +2458,45 @@ fgraph land S-0001
 # carried 1 commit of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 at 5d1e0a2
 ```
 
+Under `delivery.tag = "close"` or `"feature-close"` the tag of the landing waits
+for that carry: it is made on the head of `main`, which the remote `main` holds
+once the record is carried, and pushed, as a release does, so the tag never
+names a commit the remote `main` lacks:
+
+```sh
+fgraph land S-0001
+# landed S-0001 at 3e9ae5c
+# run: a Story is added -> fgraph status lists it under Backlog
+# carried 1 commit of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 at 5d1e0a2
+# tagged v0.1.0 at 5d1e0a2
+# pushed v0.1.0 to origin
+```
+
+While the remote `main` lacks commits of `main` -- the record-pull-request left
+open, or a carry refused -- the landing tags nothing and ends with one line that
+names the tag and the command that makes it: `fgraph release --version v0.1.0`,
+which carries the record first and tags after (`fgraph verify` first, as a
+release asks), with `--approved` at its end where `delivery.approver =
+"developer"`, since a release without it is refused. A work item that is landed
+is not landed twice, so that command is the one that makes the tag:
+
+```sh
+fgraph land S-0001
+# landed S-0001 at 3e9ae5c
+# run: a Story is added -> fgraph status lists it under Backlog
+# the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 is open: 1 commit of the record waits for its merge -- run fgraph record push again once it is merged
+# v0.1.0 is not tagged: main holds commits its remote lacks -- run fgraph release --version v0.1.0
+```
+
+The work item is completed by the time the tag is made, so a refusal of it is
+never one of a work item to land again: the lines of the landing stay on the
+output, the refusal ends the error output and the status is 2. A push of the tag
+that git refuses keeps `tagged v0.1.0 at 5d1e0a2` among the lines and ends with
+the command that pushes it, `git push origin refs/tags/v0.1.0:refs/tags/v0.1.0`;
+a tag that git refuses to make ends with `main is not tagged v0.1.0 -- run fgraph
+release --version v0.1.0`, with `--approved` at its end where `delivery.approver
+= "developer"`.
+
 A record-pull-request not merged within the bound of `fgraph record push` leaves
 the work item completed: the landing ends with the line that names that pull
 request and `fgraph record push`, exit 0, and the next `fgraph record push` takes

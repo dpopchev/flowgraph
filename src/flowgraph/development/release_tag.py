@@ -70,23 +70,38 @@ def tags_landing(tag: TagAt, alone: bool, closes: bool) -> bool:
             assert_never(unreachable)
 
 
-def release_landing(kind: Kind, sha: str, store: Store, steps: ReleaseSteps, config: Config) -> str:
-    """Tag main for the landing of a work item of that kind at that commit; the lines it says.
+def landing_version(kind: Kind, store: Store, steps: ReleaseSteps) -> str:
+    """The tag a landing of a work item of that kind makes: the next version after the last v* tag,
+    counting the kinds completed since it and the kind landed."""
+    last = last_version(steps.find_tags(RELEASE_TAGS))
+    bump = bump_of([*kinds_since(store, last, steps), kind])
+    return version_text(next_version(last, bump or Bump.PATCH))
+
+
+def made_landing_tag(kind: Kind, sha: str, store: Store, steps: ReleaseSteps) -> tuple[str, str]:
+    """Tag main for the landing of a work item of that kind at that commit; the tag and its sha.
 
     The tag the last v* tag is when it holds the commit, as a landing taken up finds it: none is
     made. Otherwise the next version is made on main, counting the kinds completed since the last
-    tag and the kind landed, which the record does not list completed yet. Under the push of the
-    delivery the tag is pushed, a tag taken up again. Raises GitError saying main is not tagged
-    when git refuses the tag, and that the tag is made and not pushed when it refuses the push.
+    tag and the kind landed, which the record does not list completed yet. Raises GitError saying
+    main is not tagged when git refuses the tag.
     """
     last = last_version(steps.find_tags(RELEASE_TAGS))
     if last is not None and steps.holds_commit(version_text(last), sha):
-        tag, at = version_text(last), sha
-    else:
-        bump = bump_of([*kinds_since(store, last, steps), kind])
-        tag = version_text(next_version(last, bump or Bump.PATCH))
-        try:
-            at = steps.make_tag(tag, f"release {tag}", MAIN)
-        except GitError as error:
-            raise GitError(f"{error} -- {MAIN} is not tagged {tag}") from error
+        return version_text(last), sha
+    tag = landing_version(kind, store, steps)
+    try:
+        return tag, steps.make_tag(tag, f"release {tag}", MAIN)
+    except GitError as error:
+        raise GitError(f"{error} -- {MAIN} is not tagged {tag}") from error
+
+
+def release_landing(kind: Kind, sha: str, store: Store, steps: ReleaseSteps, config: Config) -> str:
+    """Tag main for the landing of a work item of that kind at that commit; the lines it says.
+
+    The tag is made as `made_landing_tag` does and, under the push of the delivery, pushed, a tag
+    taken up again. Raises GitError saying main is not tagged when git refuses the tag, and that
+    the tag is made and not pushed when it refuses the push.
+    """
+    tag, at = made_landing_tag(kind, sha, store, steps)
     return f"tagged {tag} at {at}\n{pushed_tag(steps, tag, at, config)}"

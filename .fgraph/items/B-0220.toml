@@ -24,12 +24,27 @@ seen_on = "cf7b139d2"
 
 [[tasks]]
 id = "T-2009"
-state = "backlog"
+state = "completed"
 title = "Tag the head of main after the carry of a landing"
 description = "It changes src/flowgraph/command/land.py (no tag at the merge under the key, the tag asked after the carry), src/flowgraph/command/land_checks.py (whether a tag is asked apart from making it, and the tag or its line after the carry), src/flowgraph/command/land_record.py (the end of a landing says whether the remote main holds main), src/flowgraph/development/release_tag.py (the version of a landing read without making its tag), tests/functional/test_land_record_tag.py (new: merged, left open, the carry refused, the approver developer, feature-close, a landing that asks no tag, delivery.push false, and delivery.approver = developer, whose printed command holds --approved), docs/reference.md and docs/domain-model.md (the passages on the tag of a landing under the key). The line holds --approved where a release is held for the developer, since a release without it is refused (S-0339); release_held of src/flowgraph/development/approval.py says when. Read only: src/flowgraph/development/approval.py, src/flowgraph/command/record_pull_request.py, src/flowgraph/command/release_record.py, src/flowgraph/development/release.py, src/flowgraph/development/delivery.py, tests/functional/land_record_setup.py, tests/functional/test_land_record_open.py, tests/functional/test_release_approver.py, tests/functional/fake_git.py, tests/tracker/pushed.py. Out of bounds: the tag of a landing with delivery.main not set, or with delivery.push false, which stays at the merge and is pushed nowhere; every push of fgraph release."
 check = "uv run pytest -q tests/functional/test_land_record_tag.py"
 expected_output = "src/flowgraph/command/land.py: under delivery.main = \"pull-request\" with delivery.push true, a landing that delivery.tag asks a tag of carries the record first and then tags the head of main, which the remote main holds, and pushes the tag; with the record-pull-request left open or the carry refused it makes no tag and ends on v0.1.0 is not tagged: main holds commits its remote lacks -- run fgraph release --version v0.1.0, with --approved at its end where delivery.approver = developer, and with the exit status of today"
 created = 2026-12-17 01:59:10+00:00
+started = 2026-12-17 07:11:40+00:00
+completed = 2026-12-17 07:29:11+00:00
+commit = "4804a2d9e7c247aa0b2e6b02ac5e3d562fbe1469"
+
+[[tasks]]
+id = "T-2023"
+state = "completed"
+title = "Say a tag refused after the carry of a landing as one of a landed work item"
+description = "It changes src/flowgraph/command/land_checks.py (the tag after the carry goes not through tagged_at_merge, whose words are those of a work item merged and not completed), src/flowgraph/development/release_tag.py (the tag and its push answered apart, so the line of a tag made is kept when its push is refused; pushed_or_refused does so for a release), tests/functional/test_land_record_tag_refused.py (new: the push refused, its output, its error output and its status; the printed git push read and run, after which the remote holds the tag; the tag refused; delivery.approver = developer; and an install that fails beside a record-pull-request left open, whose warning, lines and status stay), docs/reference.md and docs/domain-model.md (the passage on the tag after the carry). A failure of the gate in a file of T-2009 is mended here: src/flowgraph/command/land.py, src/flowgraph/command/land_record.py, tests/functional/test_land_record_tag.py. Read only: src/flowgraph/development/delivery.py, src/flowgraph/development/tag_git.py, src/flowgraph/development/approval.py, tests/functional/fake_git.py, tests/functional/land_record_setup.py, tests/functional/test_release_record_tag_refused.py. Out of bounds: the tag at the merge and its words, whose rerun resumes; every file of a release."
+check = "uv run pytest -q tests/functional/test_land_record_tag_refused.py"
+expected_output = "src/flowgraph/command/land_checks.py: a tag whose push git refuses after the carry leaves every line of the landing on the output, tagged v0.1.0 at SHA the last, and ends on the error output with the words of git and v0.1.0 is tagged at SHA, it is not pushed -- run git push REMOTE refs/tags/v0.1.0:refs/tags/v0.1.0, exit 2; a tag git refuses to make ends there with main is not tagged v0.1.0 -- run fgraph release --version v0.1.0, with --approved where delivery.approver = developer, exit 2; neither says that the work item is not completed or that fgraph land is run again"
+created = 2026-12-17 07:30:32+00:00
+started = 2026-12-17 07:31:06+00:00
+completed = 2026-12-17 07:41:58+00:00
+commit = "a79a66fb3581424cd412c671414b872ec4fc60f3"
 
 [[knowledge]]
 kind = "finding"

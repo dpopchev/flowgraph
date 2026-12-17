@@ -59,3 +59,17 @@ about = [
     "release",
     "delivery",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Under delivery.push, with delivery.main not set, a release tags only once the remote main holds the head of main: it fetches, pushes main where the remote lacks its commits, and makes no tag where that is refused, naming the push and the release to run. Why: a tag pushed alone named a commit the remote main lacked (B-0220#2). A main that tracks no branch of a remote is refused before the bump, so no commit is left behind. Not taken: reading the tracking branch with no fetch, which is stale once another clone pushed. Decided by the developer on 2026-12-17, built by S-0341."
+noted = 2026-12-17 08:05:28+00:00
+mark = "standing"
+about = [
+    "release",
+    "delivery",
+]
+governs = [
+    "src/flowgraph/development/release.py",
+    "src/flowgraph/development/delivery.py",
+]

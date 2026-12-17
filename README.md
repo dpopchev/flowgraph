@@ -34,7 +34,7 @@ fgraph does six things. Each line says what you can do and links to where it is 
 - [Knowledge and decisions](docs/guides/knowledge-and-decisions.md): keep a finding or a decision on a work item and see it again with each file it governs.
 - [Vocabulary and business model](docs/guides/vocabulary-and-business-model.md): name the words of a business, write a workflow with who does each step, and read it back in order.
 - [In sync with the code](docs/guides/in-sync-with-the-code.md): list the words of the record that no module is named after, and the packages that no word names.
-- [Working with AI agents](docs/agents.md): hand a work item to an agent as a brief, and give it fgraph as tools.
+- [Working with AI agents](docs/guides/working-with-ai-agents.md): hand a work item to an agent as a brief, and give it fgraph as tools.
 - [Teams and releases](docs/guides/teams-and-releases.md): compute the next version of `main` from the work completed, tag it, and share the record of a team through git.
 
 ## Usage
@@ -255,8 +255,9 @@ fgraph tracker push
 - [docs/guides/knowledge-and-decisions.md](docs/guides/knowledge-and-decisions.md): keep a finding or a decision beside the file it governs, from an empty directory to a decision replaced.
 - [docs/guides/vocabulary-and-business-model.md](docs/guides/vocabulary-and-business-model.md): name the words of a business and write a workflow, from an empty directory to a workflow read in order.
 - [docs/guides/in-sync-with-the-code.md](docs/guides/in-sync-with-the-code.md): list the words the code lacks and the packages no word names, from a gap to no gap left.
-- [docs/agents.md](docs/agents.md): give `fgraph mcp` to an agent session and the tools it serves.
+- [docs/guides/working-with-ai-agents.md](docs/guides/working-with-ai-agents.md): hand a work item to an agent and check what it did, from a brief read to a landing verified.
 - [docs/guides/teams-and-releases.md](docs/guides/teams-and-releases.md): share a record between people, compute and tag the next version, and what needs Azure DevOps.
+- [docs/agents.md](docs/agents.md): give `fgraph mcp` to an agent session and the tools it serves.
 - [docs/quickstart.md](docs/quickstart.md): from an empty directory to a work item landed and verified.
 - [docs/reference.md](docs/reference.md): every command of fgraph, with its examples.
 - [docs/domain-model.md](docs/domain-model.md): the model of the record, its item types, states and rules.

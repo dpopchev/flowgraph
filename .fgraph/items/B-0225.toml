@@ -79,3 +79,17 @@ about = [
 supersedes = [
     "B-0225#2",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A release whose tag git refuses to push runs its install all the same, keeps its lines and ends with the refusal and the status 2; the note of the install is committed and main is not pushed until the tag is. Why: the tag is made and no later release installs it, and a push of main takes the refused tag along where git holds push.followTags. Not taken: a line that names the install and runs nothing. Whether the install should wait for the tag stays open in B-0225#1. Decided by the coordinator on 2026-12-17 under F-0057#3, from the draft of sonnet-b0225."
+noted = 2026-12-17 07:22:48+00:00
+mark = "standing"
+about = [
+    "release",
+    "delivery",
+]
+governs = [
+    "src/flowgraph/development/release_tag.py",
+    "src/flowgraph/development/release_install.py",
+]

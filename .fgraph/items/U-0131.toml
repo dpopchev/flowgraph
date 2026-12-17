@@ -13,6 +13,11 @@ agent = "haiku-u0131"
 commit = "3b50e895c"
 filed_during = "S-0348"
 
+[verified]
+answer = "yes"
+text = "4 runs on an archive of main at 3b50e895c. The guide of main and the two drafted ones, which hold three refused commands with their (exit N), pass. On a copy, (exit 2) changed to (exit 3) fails naming the command, exit 2 and the page says exit 3; that line dropped fails with the page says exit 0; one word of the error line changed fails naming the command and both lines. The 8 tests of test_guide_refusals.py pass, and the checkout is clean."
+on = 2026-12-17 15:50:38+00:00
+
 [criterion]
 given = "a guide of docs/guides/ with a command that fgraph refuses"
 when = "tests/functional/test_guides.py runs the guide"

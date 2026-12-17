@@ -1,5 +1,5 @@
 id = "B-0229"
-state = "started"
+state = "completed"
 title = "The reference says that fgraph about of a file leaves out a superseded line, as it does"
 about = [
     "knowledge-line",
@@ -7,7 +7,9 @@ about = [
 complexity = "low"
 created = 2026-12-17 15:56:42+00:00
 started = 2026-12-17 18:06:18+00:00
+completed = 2026-12-17 18:21:45+00:00
 agent = "haiku-b0229"
+commit = "533175168"
 filed_during = "S-0351"
 
 [criterion]

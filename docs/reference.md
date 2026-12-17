@@ -1,7 +1,3671 @@
 # Reference of fgraph
 
-Every command of fgraph with its examples, moved whole from README.md (U-0042);
+This page is the reference of fgraph: every command with its examples, each under a heading of its own, `fgraph NAME`; find one in the list Find a command below;
 the model of the record is docs/domain-model.md.
+
+## Find a command
+
+Each command of fgraph has a heading of its own, with its name in it, and a part of it a lower heading. The lists below link to each, in the pillars of fgraph and what belongs to none.
+
+- [Plan and deliver](#plan-and-deliver)
+  - [fgraph add](#fgraph-add) ([story](#fgraph-add-story), [upkeep](#fgraph-add-upkeep), [bug](#fgraph-add-bug), [spike](#fgraph-add-spike), [risk](#fgraph-add-risk), [feature](#fgraph-add-feature), [task](#fgraph-add-task), [term](#fgraph-add-term))
+  - [fgraph amend](#fgraph-amend) ([feature](#fgraph-amend-feature), [task](#fgraph-amend-task), [term](#fgraph-amend-term))
+  - [fgraph remove](#fgraph-remove)
+  - [fgraph reorder](#fgraph-reorder)
+  - [fgraph start](#fgraph-start)
+  - [fgraph block](#fgraph-block)
+  - [fgraph unblock](#fgraph-unblock)
+  - [fgraph complete](#fgraph-complete)
+  - [fgraph land](#fgraph-land) ([merge](#fgraph-land-merge), [gate](#fgraph-land-gate), [push](#fgraph-land-push), [pull-request](#fgraph-land-pull-request), [tag](#fgraph-land-tag))
+  - [fgraph sync](#fgraph-sync)
+  - [fgraph commit](#fgraph-commit)
+  - [fgraph status](#fgraph-status)
+  - [fgraph watch](#fgraph-watch)
+  - [fgraph flow](#fgraph-flow)
+
+## Plan and deliver
+
+### fgraph add
+
+`fgraph add --help` lists the kinds it adds, and each kind prints its own:
+`fgraph add story --help`.
+
+An add of a Story, an Upkeep, a Bug, a Spike, a Risk or a Feature given no `--about` still
+exits 0 and prints its `added ID` line alone on stdout. On stderr it writes one line,
+`fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM`, naming
+the item and the amend that tags it (S-0215); `fgraph shortfall` lists every item about no term. `fgraph add task` is never warned about `--about`, as it takes
+no `--about`. An add of a Task whose description names a bare file after the first of a group, as
+`Changes tests/item/a.py, b.py`, writes one line on stderr per bare name, naming it and the path it
+means: `fgraph: warning: T-0001: b.py names no file: write its path from the repository root, as
+tests/item/b.py` (S-0300). An add of a Task whose title opens with `Handle`, `Update` or `Work on`
+writes one line on stderr naming that verb and asking for the verb of the change in its place: `fgraph: warning: T-0001: the title opens with Update, which names no change: write the verb of the change in its place, as Add or Change` (S-0301). An add of a term of the process (`fgraph add term gate`, a name of the process)
+is taken and writes one line on stderr, naming it and saying what it cannot be
+(`fgraph: warning: gate is a term of the process: it cannot be removed or renamed, and it stays
+on the side of the process`, B-0136). A term of the project is never warned. An add of
+a guard Task of a Spike whose title, output or description holds a word that `fgraph complete`
+reads as a path, with the development on, writes one line on stderr, exit 0, naming the words:
+`fgraph: warning: T-0001 is a guard Task of a Spike whose brief reads as paths: wi/; fgraph complete asks its commit to change one of them: write the brief without them` (B-0183).
+
+An item and a line of knowledge name the terms they are about, with `--about`
+once per term. `fgraph note`, `fgraph add` of a work item or a Feature and
+`fgraph amend` of one in Backlog take it; `fgraph amend S-0001 --about none` takes
+every term of the item away. A term the record holds none of exits 2, names `fgraph
+add term` and writes nothing. On the branch of a work item the terms are those of
+`main`, a term added there after the branch was cut included. `fgraph show` of
+an item lists its terms and, after each line, the terms of the line; `fgraph show`
+of a term lists, after its relations, the items about it and the lines about it,
+each with the id of its item; `fgraph knowledge --about gate` lists the lines
+about that term alone:
+
+```sh
+fgraph add story "Hold the landing" --given a --when b --then c --about gate
+fgraph note S-0001 --decision "a gate runs on main" --about gate --about lane
+fgraph amend S-0001 --about lane
+fgraph show S-0001          # about  lane, and the line: decision  2026-11-22 UTC  a gate runs on main  (about gate, lane)
+fgraph show gate            # gate, with the lines: items  S-0001, knowledge  S-0001  decision  2026-11-22 UTC  a gate runs on main
+fgraph show S-0001#1        # that line whole: its day, kind, ref, text, mark, terms, files, superseded by
+fgraph knowledge --about gate
+# 2026-11-22 UTC  decision  S-0001#1  a gate runs on main  (about gate, lane)
+```
+
+A Story, an Upkeep, a Bug, a Spike and a Risk carry a complexity, `low`, `medium` or
+`high`, none when it is left out: `fgraph add` takes `--complexity`, and `fgraph
+amend` takes it in Backlog alone, in place of the one the item had. Every move
+carries it. `fgraph show` lists it, after the terms, only when there is one, and
+every work item of `fgraph status --format json` holds `complexity`, the word or
+`null`; the text of `fgraph status` does not change. Any other word exits 2,
+names the three and writes nothing. Which model a complexity maps to stays
+outside fgraph, with whoever hands the item to an agent:
+
+```sh
+fgraph add story "Hold the landing" --given a --when b --then c --complexity high
+fgraph amend S-0001 --complexity medium
+fgraph show S-0001          # the line: complexity  medium
+fgraph add story "Hold" --given a --when b --then c --complexity huge
+# fgraph: error: --complexity 'huge' is none of low, medium, high
+```
+
+An item made by hand in the tracker takes its name at the add: `fgraph add story`,
+`upkeep`, `bug`, `spike` and `feature` take `--external-name NAME` (the tools of
+fgraph mcp the field `external_name`), once, at the add; `fgraph add task` and
+`fgraph add term` take none. A blank name exits 2 with `an external name is
+never blank`, and a name another work item or Feature holds, in any bucket, exits 2
+with `AB#7 is already the external name of S-0001`; nothing is added:
+
+```sh
+fgraph add story "Made by hand" --given a --when b --then c --external-name AB#7
+fgraph show S-0001          # the line: external name AB#7
+```
+
+A work item can depend on another: `--depends-on ID` of `fgraph add` and of
+`fgraph amend`, once per work item it waits for, of any kind. The start of it
+is refused, with exit 2, while one it depends on is not completed, and the
+refusal names each with its bucket; `fgraph show` lists them with their bucket
+as they are now:
+
+```sh
+fgraph add story "Raise the Stories fgraph lists under Backlog from 1 to 2" \
+  --given "a record with a Story in Backlog" \
+  --when "a second Story is added" \
+  --then "fgraph status lists both under Backlog" \
+  --depends-on S-0001
+# added S-0002
+
+fgraph add task "Add a second Story to the listing" --parent S-0002 --output "changed: cli.py"
+# added T-0002 to S-0002
+
+fgraph start S-0002
+# fgraph: error: S-0002 cannot start: it depends on S-0001, in backlog
+
+fgraph show S-0002
+# S-0002  Raise the Stories fgraph lists under Backlog from 1 to 2
+#   bucket       backlog
+#   depends on   S-0001 (backlog)
+#   ...
+
+fgraph status --backlog
+# Backlog (2)
+#   S-0001  [1 T]  Add the show command
+# ~ S-0002  [1 T]  Raise the Stories fgraph lists under Backlog from 1 to 2
+#   -- depends on S-0001
+```
+
+A work item can name the one it was found during: `--filed-during ID` of
+`fgraph add`, of every kind of work item, once. The other work item has no
+say in it, and `fgraph show` lists it from both sides, the second read from the
+record:
+
+```sh
+fgraph add bug "Cut the traceback fgraph prints on a blank title from 1 to 0" \
+  --observed "it prints a traceback" --expected "it exits 2 and names the title" \
+  --steps "fgraph add story '' --given g --when w --then t" --seen-on "fgraph 0.37.0" \
+  --filed-during S-0001
+# added B-0001
+
+fgraph show B-0001
+# B-0001  Cut the traceback fgraph prints on a blank title from 1 to 0
+#   bucket       backlog
+#   filed during S-0001
+#   ...
+
+fgraph show S-0001
+# S-0001  ...
+#   bucket       in-progress
+#   filed here   B-0001
+#   ...
+```
+
+An id that is no work item of the record and a removed work item are refused
+with exit 2, and nothing is written. `fgraph amend` does not take it: when a
+work item was found does not change. A Risk in Backlog or completed is a work item here too
+(S-0321): `--filed-during R-0001` of `fgraph add story`, `bug`, `upkeep`, `spike` or `risk`
+is taken, `fgraph show` of the new item prints `filed during R-0001`, and `fgraph show R-0001`
+lists the item under `filed here`; a Risk removed, or an id the record lacks, is refused as
+any work item is. The Risk it names is the one `fgraph complete R-0001 --answer occurred` reads.
+
+A work item can name the completed one whose landed behavior it changes:
+`--amends ID` of `fgraph add`, of every kind of work item, once. The other work
+item has no say in it, and `fgraph show` lists it from both sides, the second
+read from the record:
+
+```sh
+fgraph add story "Raise the kinds of work item fgraph adds from 4 to 5" \
+  --given "a record" --when "fgraph add is run" --then "it adds the new kind" \
+  --amends S-0001
+# added S-0002
+
+fgraph show S-0002
+# S-0002  Raise the kinds of work item fgraph adds from 4 to 5
+#   bucket       backlog
+#   amends       S-0001
+#   ...
+
+fgraph show S-0001
+# S-0001  ...
+#   bucket       completed
+#   amended by   S-0002
+#   ...
+```
+
+An id that is no work item of the record and a work item that is not completed
+are refused with exit 2, and nothing is written. `fgraph amend` does not take
+it: which work item the new one changes does not change.
+
+The prefix `S` of a Story is one letter, as that of every other kind, since
+the developer's choice of 2026-11-21: `Q` for the Spike left `S` to the
+Story, which until then was written `ST-0001`. The Stories of flowgraph
+itself were renamed with their numbers kept, `ST-0036` to `S-0036`; the
+commits made before keep `ST` in their messages and map to the new ids by
+the number. `fgraph` reads `S` alone: an `items/ST-0001.toml` of an older
+record is left alone as a file of a prefix no kind knows, neither read as a
+Story nor renamed.
+
+A work item the record does not hold is refused with the hand-back named: the
+finding goes in the hand-back of the lane and the coordinator files it on main
+with `fgraph add --filed-during`.
+
+```sh
+fgraph add bug "A defect found" --filed-during S-0001 ...
+# fgraph: error: B-0001 is not written here: the branch wi/S-0001-raise-the-stories-fgraph writes S-0001 alone; put the finding in your hand-back and the coordinator files it on main with fgraph add --filed-during S-0001
+```
+
+#### fgraph add story
+
+Add a Story with its
+title and its one Given / When / Then, then list the record by bucket. The
+title names the outcome: a directional verb, the target metric or behavior,
+and the quantified shift or target state (`docs/domain-model.md`, Titles):
+
+```sh
+fgraph add story "Raise the Stories fgraph lists under Backlog from 0 to 1" \
+  --given "a record with no items" \
+  --when "a Story is added" \
+  --then "fgraph status lists it under Backlog"
+# added S-0001
+
+fgraph status
+# Backlog (1)
+#   S-0001  []  Raise the Stories fgraph lists under Backlog from 0 to 1
+# In Progress (0)
+# Completed (0)
+```
+
+A Story may state its Then as invariants instead, each an `--invariant` that
+holds after the When, given once per invariant, two or more (S-0251, S-0278).
+Exactly one of `--then` and `--invariant` is given:
+
+```sh
+fgraph add story "Raise the forms of a Then from one to two" \
+  --given "a record with no items" \
+  --when "a Story is added with its invariants" \
+  --invariant "fgraph show prints each invariant on a line of its own" \
+  --invariant "the JSON holds the invariants as a list"
+# added S-0002
+
+fgraph add story "a title" --given G --when W --then T --invariant I
+# fgraph add story: error: argument --invariant: not allowed with argument --then
+
+fgraph add story "a title" --given G --when W
+# fgraph add story: error: one of the arguments --then --invariant --case is required
+
+fgraph add story "a title" --given G --when W --invariant I
+# fgraph: error: a Then stated in invariants takes 2 invariants or more, not 1
+
+fgraph add story "a title" --given G --when W --invariant I --invariant " "
+# fgraph: error: invariant 2 is empty
+
+fgraph add story "a title" --given G --when W --rule R
+# fgraph add story: error: --rule is renamed --invariant
+```
+
+Each exits 2 and adds nothing. `--rule`, the name of the option before S-0278,
+is refused as renamed to `--invariant` on `add story`, `add upkeep` and
+`amend`, and is not kept as an alias; a work item file that holds the key
+`rules` in its criterion is still read, and written back with the key
+`invariants`. An Upkeep takes the forms of a Story: one of `--then`,
+`--invariant` or `--case`, given as for a Story.
+
+A Story may state its Then as cases too, each a `--case 'INPUT=>OUTPUT'` with
+the input and its output, split at the first `=>`, given once per case, two or
+more (S-0252). Exactly one of `--then`, `--invariant` and `--case` is given, the
+usage reads `(--then STATE | --invariant INVARIANT | --case INPUT=>OUTPUT)`, and an input
+or an output holds one line:
+
+```sh
+fgraph add story "Raise the forms of a Then from two to three" \
+  --given "a record with no items" \
+  --when "a Story is added with its cases" \
+  --case "fgraph show S-0003=>each case on a line of its own" \
+  --case "fgraph show S-0003 --format json=>the cases as a list"
+# added S-0003
+
+fgraph add story "a title" --given G --when W --case "no arrow"
+# fgraph add story: error: argument --case: 'no arrow' is not INPUT=>OUTPUT
+
+fgraph add story "a title" --given G --when W --case "a=>b"
+# fgraph: error: a Then stated in cases takes 2 cases or more, not 1
+
+fgraph add story "a title" --given G --when W --case "a=>b" --case "c=> "
+# fgraph: error: case 2 output is empty
+
+fgraph add story "a title" --given G --when W --invariant I --case "a=>b"
+# fgraph add story: error: argument --case: not allowed with argument --invariant
+```
+
+Each exits 2 and adds nothing. `fgraph show` and `fgraph brief` print each case
+as `case N`, its input, `=>` and its output; with `--format json` the
+`criterion` holds `cases` as a list of `input` and `output`, `null` for every
+other form:
+
+```sh
+fgraph show S-0003
+# S-0003  Raise the forms of a Then from two to three
+#   bucket       backlog
+#   given        a record with no items
+#   when         a Story is added with its cases
+#   case 1       fgraph show S-0003 => each case on a line of its own
+#   case 2       fgraph show S-0003 --format json => the cases as a list
+# Tasks (0)
+```
+
+`fgraph show` and `fgraph brief` print the Given, the When and each invariant
+on a line of its own, an invariant of several lines under the column of its
+first value; with `--format json` the `criterion` holds `invariants` as a list
+of texts, `null` for every other form:
+
+```sh
+fgraph show S-0002
+# S-0002  Raise the forms of a Then from one to two
+#   bucket       backlog
+#   given        a record with no items
+#   when         a Story is added with its invariants
+#   invariant 1  fgraph show prints each invariant on a line of its own
+#   invariant 2  the JSON holds the invariants as a list
+# Tasks (0)
+```
+
+#### fgraph add upkeep
+
+An Upkeep is work that keeps a behavior and changes the inside, such as a
+split of a module. Its criterion is a Given / When whose When already runs,
+and its Then, one state or as invariants or as cases, says it still holds. Its id
+counts on its own, `U-0001`:
+
+```sh
+fgraph add upkeep "Cut the lines of the largest module of src/flowgraph from 1068 to 400" \
+  --given "main" \
+  --when "make check runs" \
+  --then "it still passes"
+# added U-0001
+
+fgraph status
+# Backlog (1)
+#   U-0001  []  Cut the lines of the largest module of src/flowgraph from 1068 to 400
+# In Progress (0)
+# Completed (0)
+```
+
+`fgraph show U-0001` shows it with its criterion and its Tasks. An Upkeep
+takes Tasks and moves as a Story does, by the same commands; a Task id counts
+across both kinds:
+
+```sh
+fgraph add task "Split src/flowgraph/story.py into the story package" \
+  --parent U-0001 \
+  --output "created: src/flowgraph/story/ with no module above 400 lines"
+# added T-0001 to U-0001
+
+fgraph start U-0001
+# started U-0001
+# branch wi/U-0001-cut-the-lines-of in /src/project.worktrees/U-0001-cut-the-lines-of
+fgraph start T-0001
+# started T-0001 of U-0001
+fgraph complete T-0001 --commit 0636c92
+# completed T-0001 of U-0001 at 0636c92
+fgraph complete U-0001 --commit 6db7fac
+# completed U-0001 at 6db7fac
+```
+
+An Upkeep is kept as `items/U-0001.toml`, its Tasks inside it.
+
+#### fgraph add bug
+
+A Bug is a behavior that fails. Its criterion is what is observed and what is
+expected instead, the commands that reproduce it from an empty repository and what it was seen on, and its id
+counts on its own, `B-0001`. `--steps` is free text, never blank. `--seen-on` takes a version
+(0.58.0, v0.58.0 or fgraph 0.58.0) or a commit sha of 7 to 40 hex digits; any other text is
+refused at an add and an amend, exit 2, and nothing is changed. An add without either exits 2
+naming it; fgraph gives seen on no default:
+
+```sh
+fgraph add bug "Cut the tracebacks fgraph --dir prints for a file from 1 to 0" \
+  --observed "fgraph --dir given a file prints a traceback" \
+  --expected "it exits 2 and names the path" \
+  --steps "fgraph --dir README.md status" --seen-on "fgraph 0.37.0"
+# added B-0001
+
+fgraph show B-0001
+# B-0001  Cut the tracebacks fgraph --dir prints for a file from 1 to 0
+#   bucket       backlog
+#   observed     fgraph --dir given a file prints a traceback
+#   expected     it exits 2 and names the path
+#   steps        fgraph --dir README.md status
+#   seen on      fgraph 0.37.0
+# Tasks (0)
+```
+
+A Bug takes Tasks and moves as a Story does, by the same commands, and joins
+the queue of the Backlog. `fgraph amend B-0001 --expected "..."` rewrites its
+criterion, and `--steps` and `--seen-on` rewrite its steps and what it was seen on,
+either alone; `--given` on a Bug, or `--observed`, `--expected`, `--steps` or
+`--seen-on` on a Story, exits 2. A Bug filed before the two options was kept
+without them: it shows neither line, and `fgraph amend` gives it both together,
+`--steps` and `--seen-on`, one alone exiting 2 (`B-0001 was filed without steps and
+seen on: amend --steps and --seen-on together`). A Bug filed with a test, `--test`,
+takes `--test` at amend, which rewrites it and nothing else of the form: `--steps` on it
+exits 2 (`B-0001 has no steps: ...`), and `--test` on a Bug of steps exits 2 (`B-0002 has no
+test: ...`), so amend never moves a Bug between the two. The Bug that a no at `fgraph verify`
+files holds its steps and seen on when the item it answers holds a commit: the When of
+a Story or an Upkeep, or the steps of a Bug, and that commit. An item completed with no
+commit, or a Bug with no steps, files a Bug with neither. A Bug is kept as `items/B-0001.toml`, its criterion
+table of `observed` and `expected`, and `steps` and `seen_on` where it was filed with
+them; `fgraph show --format json` and `fgraph brief --format json` hold `steps`, `test` and
+`seen_on` in the criterion, `null` for a part the Bug does not state.
+
+A Bug says how it is reproduced in one of two forms, `--steps TEXT | --test ID`, exactly
+one given: its steps, or the id of a test that fails, `PATH::NAME` on one line, which fgraph
+stores and prints and never runs. `--seen-on` is given with either. An add with both exits 2
+(`argument --test: not allowed with argument --steps`), an add with neither exits 2 (`one of
+the arguments --steps --test is required`), and an id that is not `PATH::NAME` on one line
+exits 2 with `a test is PATH::NAME on one line, not 'ID'`. `fgraph show` prints `test` where
+another Bug prints `steps`. A no at `fgraph verify` of a Bug filed with a test, completed with
+a commit, files a Bug with the same test seen on that commit, and with no commit a Bug with
+neither.
+
+#### fgraph add spike
+
+A Spike is a question to answer. Its criterion is a hypothesis, a yes/no
+question, and it is completed with the decision that answers it and the yes
+or no of the hypothesis. Its id counts on its own, `Q-0001`, Q for question:
+
+```sh
+fgraph add spike "Settle whether one file per item can hold the record" \
+  --hypothesis "Can one file per item hold the record?" \
+  --description "falsified by: a read of the record takes over a second
+budget: one run of the timing"
+# added Q-0001
+
+fgraph complete Q-0001 --commit 677f9b0 \
+  --decision "one file per work item, its Tasks inside" --answer yes
+# completed Q-0001 at 677f9b0
+
+fgraph show Q-0001
+# Q-0001  Settle whether one file per item can hold the record
+#   bucket       completed
+#   commit       677f9b0
+#   description  falsified by: a read of the record takes over a second
+#                budget: one run of the timing
+#   hypothesis   Can one file per item hold the record?
+#   answer       yes
+# ...
+```
+
+The decision of the Spike is printed once, as its knowledge line under Knowledge with its ref,
+`Q-0001#1`, after the Tasks; the criterion prints its answer alone. A decision no line holds,
+as a Spike completed before its line was kept, is printed under the criterion as before.
+
+The description of a Spike holds a line `falsified by:`, what would show the hypothesis
+wrong, and a line `budget:`, the time or the runs the test takes, each on its own line
+with some text after its colon. The word is read at the start of a line after optional
+spaces, case aside. An add of a Spike, in either form, whose description lacks either line
+or has none exits 2, names each missing line with how to write it, and adds nothing; the
+tool add_spike is refused the same way.
+
+A Spike takes Tasks and moves as a Story does, and `fgraph land` takes
+`--decision` and `--answer` as `fgraph complete` does. `--answer` is `yes` or
+`no`, and a no completes the Spike as a yes does: nothing is refused for it and
+no Bug is filed. A Spike completed without its decision or without its answer
+exits 2, and so does a decision or an answer given for any other kind or for a
+Task. A Spike completed before the answer was taken holds none and is shown as
+before. `fgraph knowledge --kind decision` lists the decision with its answer.
+`fgraph complete` and `fgraph land` also take `--about TERM`, once per term, and
+`--governs PATH`, once per file: the decision of the Spike is kept as a standing knowledge
+line of its own, `Q-0001#N`, with the text of the decision and its answer, about those terms
+and governing those files, as `fgraph note --decision` reads them, so `fgraph knowledge
+--about TERM` lists it and `fgraph show Q-0001#N` prints it. A Spike given neither keeps the
+line about no term and governing no file; a term the record does not hold exits 2, and so
+does `--about` or `--governs` given with no `--decision` or for any other kind or a Task,
+with nothing written. A Spike completed before this keeps no ref.
+With the development off a Spike is completed with its decision and no
+commit, as any other kind is. `fgraph amend Q-0001 --hypothesis "..."` rewrites the hypothesis while
+the Spike is in Backlog. A Spike is kept as `items/Q-0001.toml`.
+
+A Spike states its question in one of two forms, `--hypothesis TEXT | --option TEXT`, exactly
+one given: a yes/no question, or the options it compares, `--option` once per option, 2 or
+more, each on one line and given once, on the measures they are compared on, `--measure`
+once per measure, 1 or more, each on one line:
+
+```sh
+fgraph add spike "Choose the store of the record" \
+  --option "one file per item" --option "one database" --measure "the size of a diff" \
+  --description "falsified by: one database reads the record faster than one file
+budget: one timed read of each"
+# added Q-0002
+
+fgraph show Q-0002
+# Q-0002  Choose the store of the record
+#   bucket       backlog
+#   description  falsified by: one database reads the record faster than one file
+#                budget: one timed read of each
+#   option 1     one file per item
+#   option 2     one database
+#   measure 1    the size of a diff
+# Tasks (0)
+```
+
+Each refusal exits 2 and adds nothing: one option (`a comparison takes 2 options or more,
+not 1`), no measure (`a comparison takes 1 measure or more, not 0`), an option given twice
+(`option 2 repeats option 1: 'A'`), `--option` beside `--hypothesis` (`argument --option: not
+allowed with argument --hypothesis`), `--measure` beside `--hypothesis` (`--measure goes with
+--option, not --hypothesis`), a blank one (`option 2 is empty`) and one of several lines
+(`option 1 takes one line`). `fgraph show` and `fgraph brief` print one `option N` line per
+option and one `measure N` line per measure, and no hypothesis line; a completed one prints its
+`decision` and `answer` first. With `--format json` the criterion holds `options` and
+`measures` as lists, null for every other form. A Spike of options is completed with
+`--decision` and `--answer`, the answer one of its options. A word that is none of them, or no
+answer, exits 2 and leaves the Spike in progress, before the merge of a landing, with the
+refusal line that names the options in quotes:
+
+```text
+fgraph: error: Q-0002 is completed with one of its options as its answer: "one file per item", "one database"
+```
+
+A landing with one of the options completes it with that answer, and `fgraph knowledge`
+lists its decision with the answer:
+
+```sh
+fgraph land Q-0002 --message "feat: land Q-0002" \
+  --decision "one file per item holds the record" --answer "one file per item"
+# landed Q-0002 at 4e1c9a2
+```
+
+The prefix `Q` is the developer's choice of 2026-11-21; until then a Spike
+was written `SP-0001`. `fgraph` reads `Q` alone: an `items/SP-0001.toml` of
+an older record is left alone as a file of a prefix no kind knows, neither
+read as a Spike nor renamed.
+
+#### fgraph add risk
+
+A Risk is an event that may happen. Its title names the event, and its criterion is what is
+observed when it happens, what it costs then and, where one is given, what is planned for it
+while it is open. Its id counts on its own, `R-0001`:
+
+```sh
+fgraph add risk "The push of main is refused by the host" \
+  --trigger "fgraph land exits non-zero after the merge" \
+  --impact "main and its remote disagree until a push by hand" \
+  --response "read the exit status of every landing"
+# added R-0001
+
+fgraph show R-0001
+# R-0001  The push of main is refused by the host
+#   bucket       backlog
+#   trigger      fgraph land exits non-zero after the merge
+#   impact       main and its remote disagree until a push by hand
+#   response     read the exit status of every landing
+# Tasks (0)
+```
+
+`--trigger` and `--impact` are required: a missing one exits 2, named, and nothing is added. It
+takes `--parent`, `--about`, `--filed-during`, `--complexity` and `--description` as a Story
+does, and no `--realizes`, `--amends` or `--external-name`. `--depends-on` names a Story, an
+Upkeep, a Bug or a Spike it waits for, which `fgraph show` prints with its bucket, as `depends on
+S-0001 (backlog)`; a Risk, a Feature or an id the record lacks exits 2 and adds nothing. `fgraph show
+--format json` holds `trigger`, `impact` and `response` in its `criterion`, `null` for a part not
+stated, and `kind` is `risk`.
+
+`fgraph brief`, `about`, `graph`, `shortfall`, `knowledge` and `watch` read a Risk as they read any
+work item (S-0325): no command prints `[WARN] not implemented yet` of one. The three options that
+relate an item to another take no Risk for good, since a Risk is no work another item waits for,
+changes or is replaced by: `--depends-on`, `--amends` and `--superseded-by`, of an add, an amend or a
+remove, write nothing and exit 2 with the line of any id the option takes none of, `fgraph: error:
+'R-0001' is no Story, Upkeep, Bug or Spike id`. So a Risk depends on a Story, an Upkeep, a Bug or a
+Spike and on no Risk; `--filed-during` takes it (S-0321).
+- `goal`, `reorder` and `commit` take no Risk: they refuse its id with exit 2, as any text that is
+  no id they take. A `start` with no id never starts one. `verify` refuses a completed Risk as a
+  Spike: `fgraph: error: R-0001 is a Risk: fgraph verify takes a completed Story, Bug or Upkeep`.
+
+A Risk takes Tasks (S-0320): `fgraph add task --parent R-0001 --output TEXT --check COMMAND` adds
+one as to a Story, and `fgraph start R-0001` starts the Risk by its id alone, as it starts a Story:
+it makes the branch `wi/R-0001-slug` and its worktree, and exits 2 with `R-0001 has no Task to
+start with` while it holds none, and with `R-0001 has no complexity to start with` under
+`development.driver = agent` while it has none. A Risk waits for what it depends on as a Story
+does, and a Risk under a Feature starts whatever the state of the Feature, since it is no work item
+of it. A `start` with no id, and a landing or a completion of another item, never start a Risk.
+The Tasks of a Risk are started, committed, blocked and completed in its worktree as those of a
+Story; `fgraph block`, `unblock`, `hand` and `note --progress` take the Risk. `fgraph status`
+lists a Risk started in In Progress as any started item, `R-0001  0/1 T  title`, in the text, the
+board and the JSON, under `limits.started` and `development.parallel` as any started item.
+`fgraph land R-0001 --answer mitigated --decision TEXT --message TEXT` merges its branch as it
+does a Story's, under each `development.merge`, completes the Risk with the answer mitigated, its
+Tasks being what mitigates it, so no item it depends on is read, keeps the decision as a plain
+line, and prints `landed R-0001 at SHA` and no `run:` line. A Risk that holds Tasks lands with the
+answer mitigated alone, and one of its Tasks at least is completed: a landing with no answer, with
+another than mitigated, with a Task not completed, or with every Task removed exits 2 with main
+and the branch where they were, `R-0001 lands with the answer mitigated alone, not the answer
+resolved` or `R-0001 has no completed Task: the answer mitigated needs one`; `fgraph complete
+R-0001 --answer mitigated` of a started Risk whose Tasks are all removed is refused the same way.
+`fgraph verify` refuses the landed Risk as a completed Spike, `fgraph release` counts it as a patch
+and asks no answer of it, and `fgraph show` prints its Done block with `verified none`.
+
+A Risk stands under a Feature with `--parent` and is no work item of it (S-0322). `fgraph show
+F-0001` lists the Risks under it that are neither completed nor removed, those in Backlog, started
+and blocked, in a block of their own after its work items, in the order they were filed, each line
+`id  title  bucket` as a line of its work items (a blocked Risk in `in-progress`, as a blocked work
+item); with none the block is not printed and the output is what it was. `show` of the Feature
+warns of none of them. A Risk completed or removed is on no line of the block: `fgraph status`
+lists it in its place, as under fgraph status, and `fgraph show R-0001` tells its bucket and its parent. The JSON
+holds them under `risks`, each with `bucket`, `id` and `title` as the items of `work_items`, and an
+empty list for none. The block `Risks` of `fgraph status` is as it was: Backlog alone, no bucket.
+
+```sh
+fgraph show F-0001
+# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   bucket       in-progress
+# Criteria (1), met 1 of 1
+#   1  met      a developer adds every kind of work  S-0001
+# Work items (1)
+#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  completed
+# Risks (1)
+#   R-0001  The push of main is refused by the host  in-progress
+```
+
+A Risk counts in no number of the Feature: not `0/2 W` of `fgraph status`, not its Done count, not
+the criteria met. The Feature is completed with its last work item while a Risk under it is open,
+started or blocked, and the Risk stays as it was, under the Feature; the remove of its last work
+item leaves it started, as with no Risk, and a Risk added with `--realizes` or amended with it is
+refused with exit 2, `fgraph add risk` as an argument it does not know. A Risk is no work item of
+a Feature: `fgraph about` and `fgraph goal` of the Feature still warn of its Risks (S-0325).
+
+#### fgraph add feature
+
+A Feature groups work items toward one bigger outcome. It states one or more
+criteria, what the user experiences, and holds no Task. A work item is added
+under it with `--parent`; without one it stands alone:
+
+```sh
+fgraph add feature "Raise the kinds of work a project tracks with fgraph from 1 to 5" \
+  --criterion "a developer sees every work item of the project by bucket" \
+  --criterion "a developer adds every kind of work"
+# added F-0001
+
+fgraph add story "Raise the Stories fgraph lists under Backlog from 0 to 1" \
+  --given "a record with no items" --when "a Story is added" \
+  --then "fgraph status lists it under Backlog" --parent F-0001
+# added S-0001
+
+fgraph show F-0001
+# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   bucket       backlog
+# Criteria (2)
+#   a developer sees every work item of the project by bucket
+#   a developer adds every kind of work
+# Work items (1)
+#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  backlog
+```
+
+A Feature has a state of its own, kept in its file as that of a work item is:
+it is in Backlog until `fgraph start` starts it, InProgress from then on,
+with its started time, and Completed once its last work item is completed,
+with its completed time and the commit of that completion (below). `fgraph
+show S-0001` names the Feature as its `parent`. An add exits 2 and names why
+when a criterion or the title is blank or when `--parent` names no Feature of
+the record, or one completed or removed. A work item added alone is put
+under a Feature later, by the same rule, and one under a Feature taken out
+while that one is in Backlog, with `fgraph amend --parent` (below). The
+wording of a Feature in Backlog is rewritten with
+`fgraph amend` too, and a Feature in Backlog, or a started or blocked Feature
+once no work item of it is started, is removed with `fgraph remove`, its work
+items in Backlog with it (below). A Feature is kept as `items/F-0001.toml`.
+
+A work item under a Feature may name the one criterion of it that its own
+criterion is, by its place in the list counted from 1. The link is optional
+(the decision kept on F-0013: a Feature may hold work items whose criterion is
+none of its criteria), and two work items may name one criterion. `fgraph add`
+takes `--realizes N` beside `--parent`, and `fgraph amend` takes it for a work
+item in Backlog, `none` taking it away:
+
+```sh
+fgraph add story "Raise the kinds of work item fgraph adds from 1 to 2" \
+  --given "a record with a Story" --when "an Upkeep is added" \
+  --then "fgraph status lists both kinds under Backlog" --parent F-0001 --realizes 2
+# added S-0002
+
+fgraph show S-0002
+# S-0002  Raise the kinds of work item fgraph adds from 1 to 2
+#   bucket       backlog
+#   parent       F-0001
+#   realizes     2  a developer adds every kind of work
+#   given        a record with a Story
+#   when         an Upkeep is added
+#   then         fgraph status lists both kinds under Backlog
+# Tasks (0)
+
+fgraph amend S-0002 --realizes 1
+# amended S-0002
+
+fgraph amend S-0002 --realizes none
+# amended S-0002
+
+fgraph add story "Hold" --given a --when b --then c --parent F-0001 --realizes 3
+# fgraph: error: F-0001 has no criterion 3: its criteria count from 1 to 2
+```
+
+An add or an amend exits 2 and writes nothing for a work item that stands
+alone, for a number the Feature does not have, for `0`, for a word that is
+neither a number nor `none`, and for a Feature id: a Feature is amended by its
+title, its description, its criteria and its terms. A work item started already
+is not amended. `fgraph amend F-0001 --criterion` rewrites the list and leaves
+the number a work item names as written: it then names the criterion now at
+that place, and `fgraph show` says `none of the criteria of F-0001` for a number
+past the end. An amend that would put another text at the place a completed work
+item realizes is refused, exit 2, with nothing written, one line naming the work
+item, its place and its text:
+
+```sh
+fgraph amend F-0001 --criterion "A buyer sees a price" --criterion "A buyer sees a receipt"
+# fgraph: error: F-0001 cannot change its criteria: S-0001 is completed for criterion 2, A buyer pays -- keep that text at place 2
+```
+
+A work item in Backlog or started is not asked, nor is a removed one.
+
+A Feature file without a state line reads as a Feature in Backlog: every
+Feature written before it had a state is such a file. `fgraph status` and
+`fgraph show` list that Feature in the bucket its work items derive, as they
+did -- InProgress once one of them is started or completed, Completed when
+each is completed or removed -- a started work item of it is worked and
+completed as before, and `fgraph start` of the Feature starts its next work
+item in Backlog and writes the state line. A Feature never started is
+completed by nothing: the completion of its last work item writes that work
+item alone, and the Feature keeps its derived bucket, listed under Completed
+without a commit, `F-0001  7/7 W  <title>`.
+
+The state of a Feature reverses the developer's decision of 2026-11-21 that a
+Feature has no state and that its bucket is derived from its work items. The
+developer's words of the same day reversed it: starting a Feature starts its
+work items one by one, in separate branches when git is used for the
+development; they are completed but all stay in progress, and the Feature
+moves to Completed when all are. The developer's word of 2026-11-23 replaced
+the one-by-one start: the work items of a started Feature start side by side,
+limited by `[development] parallel` alone.
+
+This reverses the developer's decision of 2026-11-21 that listed the Features
+in a block of their own above the buckets, under a heading `Features`, each
+with its derived bucket before its title, while a work item under a Feature
+stayed in its own bucket. By the developer's words of the same day a Feature
+is part of the Backlog and just holds its work items, so no heading
+`Features` is listed any more.
+
+#### fgraph add task
+
+Write the Tasks of a Story, then show it with them. A Task title is
+an action verb and its work object, with no arrow or target state; `--output`
+says what is there once the Task is completed, the result written once:
+
+```sh
+fgraph add task "Add the show command to src/flowgraph/cli.py, listing a Story" \
+  --parent S-0001 \
+  --output "changed: src/flowgraph/cli.py gains the show command"
+# added T-0001 to S-0001
+
+fgraph show S-0001
+# S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1
+#   bucket       backlog
+#   given        a record with no items
+#   when         a Story is added
+#   then         fgraph status lists it under Backlog
+# Tasks (1)
+#   T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
+#     expected output  changed: src/flowgraph/cli.py gains the show command
+```
+
+`--description "<text>"` adds free text to a Story or a Task. A blank title or
+part exits 2 and is named; so does a parent, or a Story to show, that the
+record does not hold. Each Story is one file, `items/S-0001.toml`, in the
+record, with its Tasks inside it; a Task id, `T-0001`, counts across the
+record. In a git repository it counts across the worktrees too: the next Task
+id is one above the highest in the record of main and of every worktree, so a
+Task added on a branch never takes an id main hands out meanwhile.
+
+With the development on (`development.enabled`), a Task is added with the
+command that checks it, `--check COMMAND`, which `fgraph show` lists under the
+Task; without it the add exits 2 naming `--check`, and a blank command is
+refused. A Spike holds one Task: added to a Spike with no `--check`, it is a
+guard whose check fgraph builds, `fgraph show Q-0001 --format json | jq -e
+'.progress[] | select(.text | startswith("Proposed answer: "))'`, which needs
+`jq` on the machine that completes it; a `--check` given on the first Task of
+a Spike is taken as it is; a second Task of a Spike, a removed one not
+counted, exits 2 with `fgraph: error: Q-0001 holds its one Task, T-0001: a Spike holds one Task`.
+A check in the form of board 1, a command then `->` and an expected
+result, is refused at `fgraph add task --check` and at `fgraph amend --check`
+with `fgraph: error: a check takes no -> with an expected result: it is one
+shell command judged by its exit status -- the shell reads a bare -> as a redirection into a file`,
+since the shell would redirect the output into a file and judge the command
+before the arrow alone; an arrow inside quotes, as
+`grep -q 'a -> b' README.md`, is taken; and a check a record already holds in
+that form is left as it is, read and run as before. With the development off, `--check` exits 2 naming
+`development.enabled`. `--guard` with `--check` adds a Task whose check is meant
+to pass on its first run, so `fgraph complete` asks no red of it, and `fgraph
+show` lists `guard yes` under it: `fgraph add task "Keep make check green"
+--parent S-0001 --output "..." --check "make check" --guard`; `--guard` with no
+check is refused. `fgraph amend T-0001 --guard` makes the check of a Task in Backlog a guard, and left out the kind of its check is kept. An add of a Task with no `--guard` whose title, output and description
+name only files under `development.test_paths` (`tests/` by default) warns on stderr and names `fgraph amend T-0001 --guard`: the red proof takes those files from the commit given, so the check cannot
+show red at `fgraph complete`. A Task added before holds no check and is read, started
+and completed as it was. `fgraph complete` of a Task that holds a check runs it,
+in the worktree of its work item, and writes what it prints as it prints it. A
+check that exits with another status than 0 refuses the complete with exit 2,
+naming the Task, the command and the status; nothing is written and the Task
+stays started. A check that passes completes the Task as before. The complete
+then runs the check once more, at the parent of the first commit on the branch
+whose subject cites the Task, as `fgraph commit` writes it (`feat: ...
+(S-0001, T-0001)`), in a worktree of its own that it removes after. Where no commit cites the Task, before is the parent of the commit given to `fgraph complete` That
+run is silent: neither a line of fgraph nor any output of the check
+reaches stdout or stderr, whatever its exit status, so a complete that succeeds
+shows only the run on the worktree. The files under `development.test_paths` (`tests/` by default) are those of the
+commit given, not of the parent, so a Task whose one commit edits a test and the
+source it tests is red there. Where the check exits 0 there, the check could not fail, so the complete is refused
+with exit 2 and nothing is written, the line saying its check
+exits 0 before its first work commit and naming the way out: remove the Task
+and add it again with `fgraph add task --guard`. A Task added with `--guard`
+asks no such proof, and neither does a Task with no check, a complete with no
+commit or work that no commit subject cites. Last, where `development.lint` is set, the complete runs it
+through the shell in the top of the work tree, with the files the commit changed outside the record, and that
+still exist, appended; a non-zero status refuses the complete with exit 2 and nothing written, the line
+`T-0001 cannot complete: development.lint = "CMD" exited with status N` followed by the last 10 lines the
+command said, and the Task stays started. A pass is silent; the key unset, the development off and a commit with no such file
+run nothing. Only the
+complete of a Task runs a check: the complete of a work item and `fgraph land`
+run none.
+
+```sh
+fgraph add task "Add the show command" --parent S-0001 \
+  --output "changed: cli.py" --check "make test"
+# added T-0001 to S-0001
+fgraph complete T-0001 --commit 677f9b0
+# fgraph: error: T-0001 cannot complete: its check "make test" exited with status 2
+fgraph complete T-0001 --commit 8c1d2e4
+# fgraph: error: T-0001 cannot complete: its check "make test" exits 0 before its first work commit 8c1d2e4 -- nothing is written; if it is a guard, remove T-0001 and add it again with fgraph add task --guard
+```
+
+#### fgraph add term
+
+A term is never named as an id, in any case: `fgraph add term` refuses it, and a term
+added before under such a name keeps its file.
+
+```sh
+fgraph add term f15 --means "a meaning"
+# fgraph: error: 'f15' reads as the id F-0015: a term name is no id
+```
+
+### fgraph amend
+
+A work item still in Backlog is rewritten with `fgraph amend`: its title, its
+description and each part of its criterion, each by its own option. A part
+without its option stays as it was, and so do its Tasks and its place in the
+queue:
+
+```sh
+fgraph amend S-0002 --then "fgraph status lists both kinds under Backlog"
+# amended S-0002
+
+fgraph show S-0002
+# S-0002  Raise the kinds of work item fgraph adds from 1 to 2
+#   bucket       backlog
+#   given        a record with a Story
+#   when         an Upkeep is added
+#   then         fgraph status lists both kinds under Backlog
+# Tasks (0)
+```
+
+`--title`, `--description`, `--given` and `--when` rewrite the other parts,
+several in one call when given together; `--description ""` clears the
+description, but amend refuses a Spike's description without
+its `falsified by:` and `budget:` lines, a blank one included: exit 2, nothing
+written, with the line `fgraph add spike` gives. An amend exits 2 and names
+why when it names no part, when the title or a part of the criterion is
+blank, when the work item is completed or removed already, or started and
+given no deviation, or when the record does not hold it.
+
+Once started, or blocked, a work item is amended with `--deviation TEXT`, the
+change to what it was agreed to do: the part is rewritten and the text kept as
+one deviation line in the same write and the same commit. `--complexity`,
+`--parent` and `--depends-on` stay of the Backlog alone, and `--deviation` given
+for a work item in Backlog is refused. With the development on it is run in the
+worktree of the work item, and on main it is refused naming that worktree:
+
+```sh
+fgraph amend S-0002 --then "fgraph status lists both kinds and their count" --deviation "the count was asked for"
+# amended S-0002
+
+fgraph show S-0002
+# ...
+# Knowledge (1)
+#   deviation  2026-11-24 UTC  the count was asked for
+
+fgraph amend S-0002 --then "fgraph status lists both kinds"
+# fgraph: error: S-0002 is started: amend it with --deviation TEXT, what changes in what it was agreed to do
+```
+
+`--parent` puts a work item in Backlog under a Feature, and with the word
+`none` takes it out of the one it is under, to stand alone; it is given alone
+or beside the other parts:
+
+```sh
+fgraph amend S-0002 --parent F-0001
+# amended S-0002
+
+fgraph show F-0001
+# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   bucket       backlog
+# Criteria (2)
+#   a developer sees every work item of the project by bucket
+#   a developer adds every kind of work
+# Work items (2)
+#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  backlog
+#   S-0002  Raise the kinds of work item fgraph adds from 1 to 2  backlog
+
+fgraph amend S-0002 --parent none
+# amended S-0002
+```
+
+The work item keeps its id, its Tasks and its entry in `queue.toml`, which an
+amend never writes. Put under a Feature it is on no line of the Backlog and
+starts where that entry orders it among the work items of the Feature; taken
+out it is the line of the Backlog that entry places. One never placed follows
+the placed ones as it was added. A `--parent` that names the Feature it is
+under already moves it nowhere, and the amend is taken. An amend to another
+parent or to none drops the criterion named, unless `--realizes` is given with
+it.
+
+The Feature it is put under takes it as it takes a work item added under it:
+in Backlog, started or blocked. The one it is taken out of is in Backlog, as
+the work item is. An amend with `--parent` exits 2, writes nothing and names
+why:
+
+- when the Feature it is put under is completed or removed;
+- when the Feature it is taken out of is started, blocked or completed,
+  whether the work item then stands alone or goes under another;
+- when the record does not hold the Feature named;
+- when the text is neither a Feature id nor `none`, naming both.
+
+```sh
+fgraph amend S-0003 --parent F-0001
+# fgraph: error: S-0003 cannot be put under F-0001: F-0001 is completed already
+
+fgraph amend S-0002 --parent none
+# fgraph: error: S-0002 cannot be taken out of F-0001: F-0001 is started already
+
+fgraph amend S-0002 --parent F-0009
+# fgraph: error: no Feature F-0009 in the record
+
+fgraph amend S-0002 --parent None
+# fgraph: error: 'None' is neither a Feature id nor none: a Feature id is F- and a number
+```
+
+`fgraph amend` rewrites the Then of a Story or an Upkeep in Backlog between its
+forms (S-0257): `--invariant`, once per invariant, or `--case 'INPUT=>OUTPUT'`,
+once per case, two or more, in place of the Then it had, and `--then` turns
+invariants or cases back into one state. The Given and the When stay, and `fgraph show` prints
+the form last given. A started one takes them with `--deviation`, as any amend:
+
+```sh
+fgraph amend S-0002 --invariant "the first invariant" --invariant "the second invariant"
+# amended S-0002
+
+fgraph amend S-0002 --case "a=>b" --case "c=>d"
+# amended S-0002
+
+fgraph amend S-0002 --then "one state"
+# amended S-0002
+
+fgraph amend S-0002 --then T --invariant I
+# fgraph amend: error: argument --invariant: not allowed with argument --then
+
+fgraph amend S-0002 --invariant I
+# fgraph: error: a Then stated in invariants takes 2 invariants or more, not 1
+
+fgraph amend B-0001 --invariant I1 --invariant I2
+# fgraph: error: B-0001 has no invariants: it states what is observed and expected, its steps and what it was seen on
+
+fgraph amend S-0002 --rule R
+# fgraph amend: error: --rule is renamed --invariant
+```
+
+Each refusal exits 2 and amends nothing; a Bug, a Spike, a Feature or a Task is
+refused `--invariant` and `--case` naming the part.
+
+`fgraph amend S-0002 --depends-on S-0003` replaces what it depends on and
+`--depends-on none` takes it all away. An id that is no work item of the
+record, a removed work item, the work item itself and a work item that depends
+on it, directly or through others, are refused at the write with exit 2, and
+nothing is written. The start of a Feature starts its first work item, and the
+next work item a completion starts is that of its Feature: both are refused as
+the start of that work item is, and say so.
+
+`fgraph amend Q-0002 --hypothesis "..."` turns a Spike of options in Backlog into a question,
+and `fgraph amend Q-0001 --option A --option B --measure M` states a Spike of yes or no in
+Backlog as options, the options and measures given replacing those it had; `--measure` alone on
+a Spike of options replaces its measures. Three refusals exit 2 and change nothing: `--option`
+with no measure on a question (`a comparison takes 1 measure or more, not 0`), `--hypothesis`
+beside `--option` or `--measure` (`--hypothesis is amended alone: not with --option or
+--measure`) and `--measure` alone on a question (`--measure goes with --option, not
+--hypothesis`); a Story or an Upkeep given a part of a Spike exits 2 (`S-0001 has no
+hypothesis, options or measures: it states a Given / When / Then`), `--option` and `--measure`
+beside `--means` too, and a part of another form, as `--given`, exits 2 (`Q-0002 has no given,
+when or then: it states options compared on measures`). The item file keeps them as `options` and `measures` in its
+criterion table, and a completed one its `decision` and `answer` beside them.
+
+`fgraph amend` rewrites a Risk in Backlog as it rewrites a Story (S-0326): `--title`,
+`--description`, `--complexity`, `--parent`, `--about` and `--depends-on`, and the parts of its
+criterion, `--trigger`, `--impact` and `--response`, one alone or several together. A blank
+`--trigger` or `--impact` exits 2 with `trigger is empty` or `impact is empty`, and a blank
+`--response` clears the response. A part of another kind, `--given`, `--when`, `--then`,
+`--invariant`, `--case`, `--hypothesis`, `--option`, `--measure`, `--observed`, `--expected`,
+`--steps`, `--seen-on` or `--test`, exits 2 naming it and the parts a Risk states, as does
+`--realizes`, which a Risk has no criterion to realize: `R-0001 has no realizes: a Risk realizes
+no criterion`. `--depends-on` names the Story, Upkeep, Bug or Spike the Risk waits for, in place
+of those it had, and `none` takes them away; a Risk, a Feature or an id the record lacks exits 2.
+
+#### fgraph amend feature
+
+A Feature still in Backlog is rewritten with `fgraph amend` too: its title
+with `--title`, its description with `--description` and its criteria with
+`--criterion`, given once per criterion as `fgraph add feature` takes it. The
+criteria given replace the ones it had, whole: none is added to them. A part
+without its option stays as it was, and so do its id, its work items and its
+place in the queue:
+
+```sh
+fgraph amend F-0001 --title "Raise the kinds of work a project tracks with fgraph from 1 to 4" \
+  --criterion "a developer sees every work item of the project by bucket" \
+  --criterion "a developer adds a Story, an Upkeep, a Bug and a Spike"
+# amended F-0001
+
+fgraph show F-0001
+# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 4
+#   bucket       backlog
+# Criteria (2)
+#   a developer sees every work item of the project by bucket
+#   a developer adds a Story, an Upkeep, a Bug and a Spike
+# Work items (1)
+#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  backlog
+```
+
+`--description ""` clears its description. An amend of a Feature exits 2,
+writes nothing and names why:
+
+- when it names no part;
+- when the title or a criterion is blank;
+- when it is given an option of a work item: `--given`, `--when`, `--then`,
+  `--observed`, `--expected`, `--steps`, `--seen-on`, `--hypothesis` or `--parent`;
+- when the Feature is completed or removed;
+- when the Feature is started or blocked and given no `--deviation`, taken as
+  for a work item;
+- when the record does not hold it.
+
+`--criterion` given to a work item is refused the same way: only a Feature
+states criteria.
+
+```sh
+fgraph amend F-0001 --then "fgraph status lists it under Backlog"
+# fgraph: error: F-0001 has no then: a Feature is amended by its title, its description, its criteria and its terms
+
+fgraph amend F-0001 --title "Raise the kinds of work a project tracks with fgraph from 1 to 4"
+# fgraph: error: F-0001 is started: amend it with --deviation TEXT, what changes in what it was agreed to do
+
+fgraph amend S-0002 --criterion "a developer adds every kind of work"
+# fgraph: error: S-0002 has no criteria: only a Feature states them
+```
+
+#### fgraph amend task
+
+A Task still in Backlog is rewritten with `fgraph amend` too: its title with
+`--title`, its output with `--output`, its check with `--check` and its
+description with `--description`, a blank one clearing it. A part without its
+option stays, and so do its id and its place among the Tasks. The Task of a
+work item in Backlog, started or blocked is taken; a Task that is started or
+blocked, of a started or blocked work item, takes `--description` with
+`--deviation`, the deviation kept on the work item that holds it (B-0052), and a
+started one takes `--output` with `--deviation` the same way (B-0183);
+a started Task given its title or its check is refused, since
+its title and its check are amended in Backlog alone, and a blocked one given its
+title, its output or its check, since its title, its output and its check are
+amended in Backlog alone. A completed
+Task is refused naming its state, and so is a part of a work item given to a
+Task. `--check` is refused with the development off, as `fgraph add task`
+refuses it:
+
+```sh
+fgraph amend T-0001 --output "fgraph status lists both kinds under Backlog"
+# amended T-0001 of S-0001
+
+fgraph amend T-0001 --description "name one more file" --deviation "the description names one more file"
+# amended T-0001 of S-0001
+
+fgraph amend T-0001 --output "the output without the directory word" --deviation "the output drops the word"
+# amended T-0001 of S-0001
+
+fgraph amend T-0001 --title "List both kinds"
+# fgraph: error: T-0001 is started: its title and its check are amended in Backlog alone
+```
+
+#### fgraph amend term
+
+The meaning of a term is changed in place with `fgraph amend` and `--means`:
+
+```sh
+fgraph amend gate --means "a check a work item passes before it lands"
+```
+
+The term keeps its relations and its day added, and the items and the knowledge lines about it
+stay about it. The old meaning is kept in git alone, in the history of the record: the commit
+says `amend term gate`, and no Decision line is written. It is written on `main` alone, as
+`fgraph add term` is, and exits 2 writing nothing for a term the record lacks, a blank meaning, no
+`--means`, another option beside it, and `--means` on the id of a work item, a Feature or a Task.
+The meaning of a term of the process is reworded as that of any term is, and the amend prints
+`amended gate`; a term of the process keeps its name and its side, which `--name` and `--side`
+below refuse to change.
+
+A term is renamed with `fgraph amend` and `--name`:
+
+```sh
+fgraph amend widget --name gadget
+```
+
+It prints `renamed widget to gadget`. The term keeps its meaning, its day added and its relations
+under the new name, and every other term related to it, every work item and Feature about it, in
+any state, and every knowledge line about it follow to the new name, all in one commit,
+`rename term widget to gadget`; `fgraph about gadget` lists what `fgraph about widget` listed, and
+`widget` is no term. The old name is kept in git alone. It is written on `main` alone, and exits 2
+writing nothing for a term of the process, old or new, a term the record lacks, a new name the
+record holds already or that is no term name, a started or blocked work item or Feature about the
+term or holding a line about it (its file on its branch would conflict at the landing), another
+option beside `--name` and `--name` on the id of a work item, a Feature or a Task.
+
+A term of the project is given a category, and takes it back, with `fgraph amend` and `--category`:
+
+```sh
+fgraph amend customer --category actor
+fgraph amend customer --category none
+```
+
+The first prints `gave customer the category actor` and the second `took back the category of
+customer`. The category is one of `workflow`, `activity`, `actor` and `relation`, kept in the file of
+the term as `category = "actor"`, written when it is set alone, so the file of a term with none is as
+it was; the commit says `give term customer the category actor` or `amend term customer`. A term
+with a category is no project term with no module: `fgraph shortfall` and `fgraph shortfall --since REF`
+leave it out of `term-no-module`, and a term that nothing is about is still named. A rename keeps the
+category. `fgraph add term` takes none. It is written on `main` alone, and exits 2 writing nothing,
+with one line each: `gate cannot take a category: it is a term of the process` for a term of the
+process on either side; `customer is of the category actor already`; `customer has no category` for
+`none` on a term with none; `customer has the category actor: take it back with --category none` for
+`--side process` on a term with one; `customer has no --means: --category is given alone` for another
+part of the amend beside it; `S-0001 has no category: only a term is given one by it` for the id of
+an item; the argparse line, naming the four words and `none`, for a word outside them; and
+`customer is not given a category here: the branch wi/S-0001-the-title writes S-0001 alone` on the
+branch of a work item. A record read by an fgraph older than this one is refused whole, as `PATH holds
+no term: category is no key of the file`, once a term of it has a category: restart each `fgraph mcp`
+and `fgraph watch` of that repository on the new version before the first category is written.
+
+A term of the project is put on the side of the process, and back, with `fgraph amend` and
+`--side`:
+
+```sh
+fgraph amend widget --side process
+fgraph amend widget --side project
+```
+
+The first prints `put widget on the side of the process`, and `fgraph terms` then lists it under
+`process`; the second takes it back and prints `put widget on the side of the project`. The side is
+kept in the file of the term as `side = "process"`, written for the process alone, and the commit
+says `put term widget on the side of the process`. A term put on the process is still amended,
+renamed and removed, and a rename keeps its side. It is written on `main` alone, and exits 2
+writing nothing, with one line each: `gate cannot be put on a side: it is a term of the process`
+for one of the 22 names, either side; `widget is of the process already` (or `of the project`) for
+a term on that side already; `widget has no --means: --side is given alone` for another part of
+the amend beside `--side`; `S-0001 has no side: only a term is put on a side by it` for the id of
+an item; and `widget is not put on a side here: the branch wi/S-0001-the-title writes S-0001
+alone` on the branch of a work item.
+
+### fgraph remove
+
+A work item filed by mistake or superseded is removed from the Backlog with
+the reason. Nothing is deleted: it is kept with its Tasks, apart from the
+flow, and `fgraph status` lists it under Removed:
+
+```sh
+fgraph remove S-0002 --reason "superseded by S-0003"
+# removed S-0002
+
+fgraph status
+# Backlog (0)
+# In Progress (0)
+# Completed (0)
+# Removed (1)
+#   S-0002  Raise the kinds of work item fgraph adds from 1 to 2
+#   superseded by S-0003
+```
+
+The heading Removed is listed only when a work item or a Feature is removed.
+A remove exits 2 and names why when the reason is blank, when the work item
+is completed or removed already, or when the record does not hold it. A
+removed work item takes no Task, no amend and no move.
+
+A work item removed with `--reason` and `--about` or `--governs`, the reason
+is kept as a decision line of its own, with a ref (`S-0002#1`), no mark, the
+terms of `--about` and the files of `--governs`; `fgraph knowledge --about TERM`
+lists it and `fgraph show S-0002#1` prints it. It is added after the lines the
+item holds. `fgraph show S-0002` prints that reason once, as its line under
+Knowledge with the ref, and not again under `reason`; a removal with no line
+prints its reason under `reason`. A Feature, a Task and a term are refused the
+options, as is a remove with no `--reason`, exiting 2 with nothing written. A
+work item removed before, or with neither option, holds no line: its reason is
+read with `fgraph show` alone.
+
+```sh
+fgraph remove S-0002 --reason "run by hand, nothing to fix" --about gate --governs src/gate.py
+# removed S-0002
+```
+
+A work item superseded by another names it, `--superseded-by ID`, in place of
+the reason or beside it, in place of the free text of a reason such as
+`superseded by S-0003`. `fgraph status` lists it under Removed with
+`superseded by` on a line of its own below it, before the reason, when one is given, and `fgraph show` lists
+it from both sides, the second read from the record:
+
+```sh
+fgraph remove S-0002 --superseded-by S-0003 --reason "refiled as a smaller step"
+# removed S-0002
+
+fgraph status
+# ...
+# Removed (1)
+#   S-0002  Raise the kinds of work item fgraph adds from 1 to 2
+#   superseded by S-0003, refiled as a smaller step
+
+fgraph show S-0002
+# S-0002  Raise the kinds of work item fgraph adds from 1 to 2
+#   bucket       removed
+#   superseded by S-0003
+#   reason       refiled as a smaller step
+#   ...
+
+fgraph show S-0003
+# S-0003  ...
+#   bucket       backlog
+#   supersedes   S-0002
+#   ...
+```
+
+A remove with neither `--reason` nor `--superseded-by` is refused, naming both,
+as is an id that is no work item of the record, the work item itself and a
+removed work item, with exit 2 and nothing written. A Feature takes `--reason`
+alone, and is refused `--superseded-by`.
+
+A started or blocked work item is removed the same way, on main, where it was
+started. With the development on it is read whole from the worktree of its
+branch and saved removed on main alone, in one commit: its completed Tasks
+are kept with their commits and its other Tasks are removed with it, for its
+reason. It counts no more under `development.parallel`, so the next start is
+taken. Of S-0001 holding T-0001 completed, T-0002 started and T-0003 in
+Backlog, its branch holding the commits of its work:
+
+```sh
+fgraph remove S-0001 --reason "pivoted"
+# removed S-0001
+# left branch wi/S-0001-<slug> in <path>: main does not hold every commit of it
+
+fgraph status
+# ...
+# Removed (1)
+#   S-0001  Raise the Stories fgraph lists from 0 to 1
+#   pivoted
+
+fgraph show S-0001
+# ...
+#   T-0001  <its title>
+#     bucket           completed
+#     commit           <sha>
+#   ...
+#   T-0002  <its title>
+#     bucket           removed
+#     reason           pivoted
+#   ...
+#   T-0003  <its title>
+#     bucket           removed
+#     reason           pivoted
+#   ...
+```
+
+The branch and its worktree are left while they hold work main does not, for
+the developer to remove by hand once it is not wanted, with `git worktree
+remove <path>` and `git branch -D wi/S-0001-<slug>`. A work item removed right
+after its clean start, whose branch main holds whole, loses both: the remove
+says `removed branch wi/S-0001-<slug> in <path>` after `removed S-0001`. Run in
+the worktree of the work item, the remove is refused naming main, `S-0001 is
+removed on main, in <path>: <worktree> is on wi/S-0001-<slug>`.
+
+A Task of a started work item -- in Backlog, started or blocked -- is removed
+the same way, with its reason, in the worktree of its work item once the
+development is on. It is kept in the file of its work item as removed, counts
+in no progress, and is no Task left to complete before its work item lands.
+Of S-0001 holding T-0001 started and T-0002 and T-0003 in Backlog:
+
+```sh
+fgraph remove T-0002 --reason "not needed"
+# removed T-0002 of S-0001
+
+fgraph remove T-0001 --reason "folded into T-0003"
+# removed T-0001 of S-0001
+
+fgraph status
+# ...
+#   S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+# ...
+
+fgraph show S-0001
+# ...
+#   T-0002  <its title>
+#     bucket           removed
+#     reason           not needed
+# ...
+
+fgraph remove T-0002 --reason "not needed"
+# fgraph: error: T-0002 is removed already
+```
+
+The remove of a Task is refused with exit 2 and nothing written when its work
+item is in Backlog, blocked, completed or removed, when the Task is completed
+or removed already, when the reason is blank, and when `--superseded-by` is
+given: a Task takes `--reason` alone.
+
+A Feature still in Backlog is removed the same way, `fgraph remove` with its
+id and the reason, and its work items are removed with it, each for the same
+reason: a Feature is to its work items what a work item is to its Tasks, and
+a removed work item keeps its Tasks. A started or blocked Feature is removed
+the same way once no work item of it is started: its started time and its
+block are dropped, a work item of it in Backlog is removed with it for the
+same reason, and a completed one stays as it is, still Completed under it.
+Nothing is deleted. `fgraph status` lists the Feature under Removed with its
+reason on a line of its own below it, after the removed work items, and its work items on no line of their
+own; `fgraph show` of it lists its bucket, its reason and its work items,
+each in its own state. Here F-0001 holds S-0001 and S-0004, both in Backlog:
+
+```sh
+fgraph remove F-0001 --reason "dropped from the plan"
+# removed F-0001
+
+fgraph status
+# Backlog (0)
+# In Progress (0)
+# Completed (0)
+# Removed (2)
+#   F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   dropped from the plan
+#   S-0002  Raise the kinds of work item fgraph adds from 1 to 2
+#   superseded by S-0003
+
+fgraph show F-0001
+# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   bucket       removed
+#   reason       dropped from the plan
+# Criteria (2)
+#   a developer sees every work item of the project by bucket
+#   a developer adds every kind of work
+# Work items (2)
+#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  removed
+#   S-0004  Raise the Stories fgraph lists under InProgress from 0 to 1  removed
+```
+
+Removed lists the last removed first, a Feature among the work items by the
+time it was removed. The line of a removed Feature holds no progress: its reason stands in its
+place, on a line of its own below it. The Feature and its work items are one write and one commit of the
+record, `fgraph: remove F-0001 in the record`. A work item of it that was
+removed before stays as it was, with the reason it had, and a completed one
+stays Completed; neither is listed on a line of its own once its Feature is
+removed. A work item removed
+under a Feature that is not removed keeps its line under Removed.
+
+A remove of a Feature exits 2 and names why, with nothing written:
+
+- when the reason is blank;
+- when the Feature is completed or removed already: a started or blocked
+  Feature is removed as one in Backlog is;
+- when a work item of it is started, naming the first such one, or completed
+  under a Feature never started, as under a Feature whose work items were
+  started before a Feature had a state;
+- when the record does not hold it;
+- in the worktree of a work item, whose branch writes that work item alone.
+
+```sh
+fgraph remove F-0001 --reason "dropped from the plan"
+# fgraph: error: F-0001 cannot be removed: S-0001 is started already
+
+fgraph remove F-0001 --reason "dropped from the plan"
+# fgraph: error: F-0001 is completed already
+```
+
+A removed Feature takes no move, no amend and no work item, added under it
+or put under it; each exits 2 with nothing written:
+
+```sh
+fgraph start F-0001
+# fgraph: error: F-0001 is removed already
+
+fgraph amend S-0005 --parent F-0001
+# fgraph: error: S-0005 cannot be put under F-0001: F-0001 is removed already
+```
+
+A term nothing names is removed with `fgraph remove NAME --reason TEXT`, on main alone like
+the add; it prints `removed NAME`, its file is deleted and its commit is `fgraph: remove term
+NAME: REASON in the record`. It is refused, exit 2 and nothing written, for a term an item
+(whatever its bucket) or a knowledge line is about, a term another term names with `is-a` or
+`part-of`, a term a declared relation names at either end or as its name, a term of the process
+and a call with `--superseded-by`; a knowledge line is never
+removed, so a term a line is about stays.
+
+`fgraph remove R-0001 --reason TEXT` removes a Risk in Backlog as it removes a Story (S-0326):
+`fgraph show` then prints its bucket `removed` and its reason, a second remove or an amend is
+refused as `R-0001 is removed already`, and a blank reason exits 2. `--superseded-by` is refused,
+`R-0001 is a Risk: it is removed with --reason alone`. `--about` and `--governs` keep the reason
+as a decision line, as for a work item. `fgraph remove F-0001` removes the open Risks under the
+Feature in Backlog with it, for the same reason, as it removes a work item; a Risk removed before
+stays with its reason, a completed Risk stays completed with its answer, and a Risk standing alone
+or under another Feature is left as it is. A Feature with a started or blocked Risk, or a started
+work item, is refused first, and its Risks stay open. `fgraph status` lists a Risk removed under
+Removed with its reason, as any item (S-0318). A started or blocked Risk is removed on main, as a
+started Story is: `fgraph remove` run in its worktree exits 2 and writes nothing, and names the
+checkout on main and the branch of the worktree, as `R-0001 is removed on main, in <checkout>:
+<worktree> is on wi/R-0001-<slug>`.
+
+### fgraph reorder
+
+The Backlog is a queue: `fgraph status` lists it in the order the work is to
+be pulled. A work item joins the end of the queue when it is added, whatever
+its kind, and so does a Feature; `fgraph reorder` puts one right before
+another:
+
+```sh
+fgraph status --backlog
+# Backlog (2)
+#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
+#   U-0002  []  Cut the lines one kind of work item holds from 885 to 250
+# In Progress (0)
+# Completed (0)
+
+fgraph reorder U-0002 --before S-0002
+# moved U-0002 before S-0002
+
+fgraph status --backlog
+# Backlog (2)
+#   U-0002  []  Cut the lines one kind of work item holds from 885 to 250
+#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
+# In Progress (0)
+# Completed (0)
+```
+
+A Feature is placed in the queue as a work item is: `fgraph reorder` takes
+its id on either side. Here a second Story, S-0003, was added under the
+Feature; the Story that stands alone is put before the Feature, then the
+Feature before it again:
+
+```sh
+fgraph reorder S-0002 --before F-0001
+# moved S-0002 before F-0001
+
+fgraph status --backlog
+# Backlog (2)
+#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
+#   F-0001  [2 W]  Raise the kinds of work a project tracks with fgraph from 1 to 5
+# In Progress (0)
+# Completed (0)
+
+fgraph reorder F-0001 --before S-0002
+# moved F-0001 before S-0002
+
+fgraph status --backlog
+# Backlog (2)
+#   F-0001  [2 W]  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
+# In Progress (0)
+# Completed (0)
+```
+
+A work item under a Feature is on no line of the Backlog, so it is reordered
+among the work items of its Feature alone: `fgraph reorder` puts it right
+before another work item of the same Feature, whatever the bucket of the
+Feature. That order is the one the work items of the Feature start in, and
+`fgraph show` of the Feature lists its work items in Backlog in it; the
+others stay where their kind and number put them:
+
+```sh
+fgraph reorder S-0003 --before S-0001
+# moved S-0003 before S-0001
+
+fgraph show F-0001
+# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   bucket       backlog
+# Criteria (2)
+#   a developer sees every work item of the project by bucket
+#   a developer adds every kind of work
+# Work items (2)
+#   S-0003  Raise the Upkeeps fgraph lists under Backlog from 0 to 1  backlog
+#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  backlog
+```
+
+A reorder exits 2 and names why:
+
+- when one of the two is not in Backlog: a Feature that is in progress or
+  completed is refused as a started work item is, and so is an id the record
+  does not hold;
+- when an item is put before itself;
+- when a text is neither a work item id nor a Feature id;
+- when a work item under a Feature is put before an item outside its Feature
+  -- a work item standing alone, a Feature, a work item of another Feature --
+  or such an item is put before it. The refusal names the Feature:
+
+```sh
+fgraph reorder S-0003 --before S-0002
+# fgraph: error: S-0003 is under F-0001: it is reordered among the work items of F-0001 alone
+```
+
+The order given is kept as `queue.toml` in the record, apart from the item
+files: one list, `backlog`, of the ids of the work items and of the Features
+placed.
+
+```toml
+backlog = [
+    "F-0001",
+    "S-0002",
+    "S-0003",
+    "S-0001",
+]
+```
+
+Two orders are read from that list and no other. The ids of the work items
+standing alone and of the Features give the order of the lines of the
+Backlog: F-0001, then S-0002. The ids of the work items under one Feature
+give the order they start in: S-0003, then S-0001. Where a work item under a
+Feature stands among the others says nothing. A reorder writes the whole
+Backlog as it is then listed and moves one id in it, leaving every other
+where it was, so each of the two orders is kept when the other changes. An
+id never placed follows the placed ones: the lines of the Backlog as they
+were added, then the work items under a Feature as they were added.
+
+### fgraph start
+
+Start a Story once it has a Task, then start its Tasks one by one. `fgraph
+start` takes a Story id or a Task id, or none, and then the first `fgraph status`
+marks; with the development on, the start of a Story names its branch:
+
+```sh
+fgraph start S-0001
+# started S-0001
+# branch wi/S-0001-raise-the-stories-fgraph in /src/project.worktrees/S-0001-raise-the-stories-fgraph
+
+fgraph start T-0001
+# started T-0001 of S-0001
+
+fgraph status
+# Backlog (0)
+# In Progress (1)
+#   S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+#     => T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
+# Completed (0)
+```
+
+`fgraph start T-nnnn` of a Task whose check already passes before any work starts it and
+says so on stderr, as a warning, the stdout line unchanged and the exit status 0:
+`fgraph: warning: T-0001 starts with its check already passing: make test exits 0 before any work, so fgraph complete refuses it when its commit changes no file under development.test_paths; if the check is meant to pass on its first run, remove T-0001 and add it again with fgraph add task --guard`.
+The check runs once, silently, through the red runner before the start, in the worktree of the
+work item, else the folder of the command. A guard, a Task with no check and a Task whose check
+fails print no warning; the tool start of `fgraph mcp` gives the same warning on stderr.
+
+`fgraph start` with no id starts the first of them, the `next_to_start` of the
+JSON: the Backlog is a stack `fgraph reorder` reorders, and the start takes its
+top that can start (S-0121). It says and does what `fgraph start` of that id
+does: a Feature on top starts with its first work item, and `--slug` and
+`--agent` are read as with an id. With the development on, a work item in
+Backlog of a started Feature comes before the lines of the Backlog, and a line
+not planned is passed over. With it off, the first line that waits for nothing
+is taken, and one that holds no Task is refused in the words of its start. When
+no line can start, it exits 2 and writes nothing, and names the first line of
+the Backlog, whose own start says why.
+
+```sh
+fgraph start
+# started S-0003
+# branch wi/S-0003-a-third-title in /src/project.worktrees/S-0003-a-third-title
+# fgraph: error: nothing to start: no line of the Backlog can start now -- fgraph start S-0002 says why its first line cannot
+# fgraph: error: nothing to start: the Backlog is empty
+```
+
+The development limits the work items started at once when the record says
+how many:
+
+```toml
+[development]
+enabled = true
+parallel = 1
+```
+
+`parallel` is how many work items are started at once, a whole number of 1 or
+more. The started work items are those of every kind -- Story, Upkeep, Bug,
+Spike -- that `fgraph status` lists under InProgress. With as many started
+already, the start of one more exits 2 naming the key, its number and each
+started work item; nothing is written and no branch is made:
+
+```sh
+fgraph start S-0002
+# fgraph: error: S-0002 cannot start: development.parallel = 1, started already: S-0001
+```
+
+It starts once one of them is completed or landed. The key has no default:
+left out, nothing limits the started work items. It is a key of the
+development, so it limits nothing with the development off. The start of a
+Task is neither counted nor limited by it: a Story has one started Task at a
+time whatever the key, as shown further down. The start of a Feature starts
+one work item, so it is refused as the start of that one is, naming the
+Feature (further down). The next work item of a Feature, which the completion
+of the one before starts, stays in Backlog when the key refuses it, and the
+completion stands (under fgraph complete).
+
+A start is refused as well when its Tasks
+name a file the Tasks of a started work item name, whatever its folder: a word
+with a slash or an extension: it exits 2 in one line naming the file and that
+work item, nothing started. A glob word such as `test_*.py` names no file, so two work items
+whose Tasks name the same glob start side by side (B-0171). A file under a path of `development.shared_paths`
+(`README.md, docs/` by default) refuses nothing, every pair of work items names
+them (S-0168, B-0129):
+
+```sh
+fgraph start S-0002
+# fgraph: error: S-0002 cannot start: its Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001 first
+```
+
+A work item under InProgress is listed with its progress, `0/1 T`: its Tasks
+completed of all it holds. One of three completed reads `1/3 T`, so two are
+still to be completed; a started or a blocked Task is not completed yet. A
+removed Task is not counted at all (`fgraph remove`).
+
+Under it comes the Task being worked, marked `=>`: the started Task of the
+work item. A Task in Backlog or completed is not listed, and a Task line does
+not count toward the top of a heading (below).
+
+A started work item that holds a Task, with every Task completed, is ready for
+review, and `fgraph status` marks it `@` in the first column of its line, beside
+`~` and `!`. `fgraph watch` shows it the same, with the development on or
+off, alone or under a started Feature. A work item with no Task, or with a Task
+still in Backlog, started or blocked, is not marked, and nor is the line of a
+Feature. The mark is read from the Tasks at each listing and kept in no file:
+
+```sh
+fgraph status
+# Backlog (0)
+# In Progress (2)
+# @ S-0001  1/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+#   S-0002  1/2 T  Add the show command to src/flowgraph/cli.py
+# Completed (0)
+```
+
+With the development on and `development.branch_max` set to an age such as
+`1d`, a line of its own below the line of a started or blocked work item says so
+once more than that many days have passed since it was started. It is a word and no
+refusal: nothing is held back for an old branch.
+
+```sh
+fgraph status
+# Backlog (0)
+# In Progress (1)
+#   S-0001  1/2 T  Raise the Stories fgraph lists
+#   its branch is older than 1d
+# Completed (0)
+```
+
+When the record is inside a git work tree, starting a Story commits its file
+alone as `fgraph: start S-0001 in the record`, as fgraph commits every write
+(below). With the development on it then checks out the branch
+`wi/<id>-<slug>` at that commit in a worktree beside the checkout,
+`<parent>/<checkout>.worktrees/`. The slug is the first four words of the
+title, lower-cased and kept to their letters and digits; `--slug
+branch-on-start` gives another. Outside a work tree the Story starts as
+before and, with the development on, fgraph warns that no branch was made. A
+git step refused exits 2 and names the git command: a commit refused puts the
+file back as it was, a worktree refused leaves the start committed.
+
+A start whose branch is there already is refused before it writes: nothing is
+written and the Story stays in Backlog. Delete the branch or give another
+`--slug`; the start takes over no branch that is there.
+
+```sh
+git branch wi/S-0001-branch-on-start
+fgraph start S-0001 --slug branch-on-start
+# fgraph: error: S-0001 cannot start: the branch wi/S-0001-branch-on-start is there already -- delete it or give another --slug
+```
+
+The rules of a branch that follow are those of a record with the development
+on: with it off fgraph makes no branch `wi/<id>-<slug>` and no worktree, so
+every write is taken on `main`. A start given `--slug` then exits 2 naming the
+key, of a work item as of a Feature, and starts nothing:
+
+```sh
+fgraph start S-0001 --slug branch-on-start
+# fgraph: error: S-0001 takes no --slug: the development is off, so its start makes no branch -- set development.enabled = true in /src/project/.fgraph/config.toml
+```
+
+A start can name the agent the work item is handed to, with `--agent`: one
+opaque word of at most 32 letters, digits and `. _ : / -`, which fgraph does
+not interpret. The started work item holds it, the completed one keeps it,
+`fgraph show` lists it on a line `agent`, `fgraph status` lists it as
+`[sonnet-a1]` between the progress and the title, and every work item of
+`fgraph status --format json` holds `agent`, the name or `null`. On a Feature
+the agent goes to the first work item the Feature starts. The start is read
+with the development on: it exits 2 and writes nothing for a Task, for a name
+that is no agent and with the development off, naming the key. A second start
+of a work item an agent holds is refused naming it, and of two starts run at
+one time one holds the work item, by the lock of a write (B-0035). The start a
+completion, a landing or an unblock makes names no agent:
+
+```sh
+fgraph start S-0001 --agent sonnet-a1
+fgraph status               # the line:  S-0001  0/1 T  [sonnet-a1]  Raise the Stories fgraph lists
+fgraph show S-0001          # the line: agent  sonnet-a1
+fgraph start T-0001 --agent sonnet-a1
+# fgraph: error: --agent names the agent of a work item: T-0001 is a Task
+fgraph start S-0001 --agent opus-b2
+# fgraph: error: S-0001 is started already: sonnet-a1 holds it
+```
+
+On the branch of a started Story, `wi/S-0001-<slug>`, fgraph writes that
+Story alone: its Tasks are added, started and completed there. A Task for
+another Story, a new Story or a reorder of the Backlog exits 2 there and
+names the Story the branch owns:
+
+```sh
+fgraph add task "Add the show command" --parent S-0002 --output "changed: cli.py"
+# fgraph: error: S-0002 is not written here: the branch wi/S-0001-raise-the-stories-fgraph writes S-0001 alone
+```
+
+A Story starts on main alone, with the development on or off. `fgraph start`
+of a Story exits 2 in a work tree on any other branch, with nothing written
+and no branch made, and names the work tree to start it in:
+
+```sh
+fgraph start S-0002
+# fgraph: error: S-0002 starts on main, in /src/project: /src/project.worktrees/S-0001-raise-the-stories-fgraph is on wi/S-0001-raise-the-stories-fgraph
+```
+
+The start of a Task is not checked against main: a Task starts on the branch
+of its Story. A Feature starts on main alone as a Story does, since its start
+starts its first work item (further down).
+
+A Task of a started Story that has a worktree is written there: added,
+started and completed in it, and its block and its unblock are written there
+too. On main the same write exits 2 and names the worktree, and so do the
+block and the unblock of its Task, whatever the copy of main holds of the Task:
+
+```sh
+fgraph add task "Add the show command" --parent S-0001 --output "changed: cli.py"
+# fgraph: error: S-0001 is started: its Tasks are written in its worktree, /src/project.worktrees/S-0001-raise-the-stories-fgraph
+fgraph unblock T-0001
+# fgraph: error: S-0001 is started: its Tasks are written in its worktree, /src/project.worktrees/S-0001-raise-the-stories-fgraph
+```
+
+A started Story whose branch has no worktree is written on main as before,
+and so is one started with the development off, which has no branch.
+
+`fgraph status` and `fgraph show` on main read a started Story where its Tasks
+are written: they list the Tasks of the Story as its worktree holds them,
+committed or not, so the progress, the Task being worked and the bucket and
+the commit of each Task are current before the landing. A worktree that holds
+no file of the Story leaves both to read it from the record of main:
+
+```sh
+cd /src/project.worktrees/S-0001-raise-the-stories-fgraph
+fgraph start T-0001
+# started T-0001 of S-0001
+# fgraph: warning: T-0001 starts with its check already passing: make test exits 0 before any work, so fgraph complete refuses it when its commit changes no file under development.test_paths; if the check is meant to pass on its first run, remove T-0001 and add it again with fgraph add task --guard
+
+cd /src/project
+fgraph status
+# Backlog (0)
+# In Progress (1)
+#   S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+#     => T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
+# Completed (0)
+
+fgraph show S-0001
+# ...
+# Tasks (1)
+#   T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
+#     bucket           in-progress
+#     expected output  changed: src/flowgraph/cli.py gains the show command
+```
+
+Run in the worktree of a Story, `fgraph status` and `fgraph watch` list the record of main
+there, each started Story read from its own worktree, and `fgraph show` reads the record of
+that worktree.
+
+`fgraph show` then names the bucket of the Story and of each Task that has
+left Backlog (`    bucket           in-progress`). A start exits 2 and names
+why when the Story has no Task, when a Task's Story is still in Backlog, when
+the item is started or completed already, or when the record does not hold
+it.
+
+A Story holds at most one started Task. Starting a second one exits 2 and
+names the started Task, until that one is completed or blocked:
+
+```sh
+fgraph start T-0002
+# fgraph: error: T-0002 cannot start: T-0001 is started -- complete or block it first
+```
+
+`fgraph start` takes a Feature, and starts its first work item with it:
+
+```sh
+fgraph start F-0001
+# started F-0001 with S-0001
+```
+
+A Feature is to its work items what a work item is to its Tasks, the
+principle the developer's words of 2026-11-21 were filed under (F-0002): it
+does not start without one, and its work item does not start before it. Its
+work items start side by side, as many as `[development] parallel` allows
+(below), which replaces the one-by-one start of the same decision. The first work item is the first of its work
+items in Backlog in the order they start in, the one `fgraph reorder` gives
+them (under fgraph reorder); a Feature that already holds completed work items starts with
+the next one. The Feature and that work item are started in one write and one
+commit, `fgraph: start F-0001 in the record`. The work item is started as any
+other: with the development on it gets its branch and its worktree, `--slug`
+naming the branch, and the start is made on main alone:
+
+```sh
+fgraph start F-0001
+# started F-0001 with S-0001
+# branch wi/S-0001-raise-the-stories-fgraph in /src/project.worktrees/S-0001-raise-the-stories-fgraph
+```
+
+A completed Feature takes no start and no work item added under it; each
+exits 2 with nothing written:
+
+```sh
+fgraph start F-0001
+# fgraph: error: F-0001 is completed already
+
+fgraph add story "Raise the Stories fgraph lists under Completed from 0 to 1" \
+  --given "a started Story" --when "it is completed" \
+  --then "fgraph status lists it under Completed" --parent F-0001
+# fgraph: error: F-0001 is completed already
+```
+
+The start of a Feature exits 2 and names why, with nothing written and no
+branch made:
+
+- when it is started already: `F-0001 is started already`;
+- when it is blocked: `F-0001 is blocked: unblock it first`;
+- when it is completed: `F-0001 is completed already`;
+- when it has no work item in Backlog:
+  `F-0001 has no work item in Backlog to start with`;
+- when its first work item has no Task:
+  `F-0001 cannot start: S-0001 has no Task to start with`;
+- with the development on, when its first work item in start order has no Task (a Feature
+  needs Tasks on its first work item alone; a later one with none is refused at its own
+  start): `F-0001 cannot start: S-0001 has no Task to start with`;
+- with `development.driver` set to `agent`, when a work item of it in Backlog
+  has no complexity, the first in start order named:
+  `F-0001 cannot start: S-0002 has no complexity to start with: set it with fgraph amend S-0002 --complexity low, medium or high`;
+- with the development on, when the branch of its first work item is there
+  already:
+  `F-0001 cannot start: the branch wi/S-0002-<slug> is there already -- delete it or give another --slug`;
+- when `[development] parallel` refuses one more started work item:
+  `F-0001 cannot start: development.parallel = 1, started already: S-0002`.
+
+A work item does not start before its Feature. `fgraph start` of a work item
+in Backlog under a Feature exits 2 naming the Feature and the command that starts it while the Feature is
+not started. Once it is, the work items of the Feature start side by side:
+`fgraph start` of a second Story, S-0002, under the started F-0001 succeeds
+and names its branch, and with `[development] parallel = 2` the start of a
+third, S-0003, is refused naming the key and the started work items:
+
+```sh
+fgraph start S-0001
+# fgraph: error: S-0001 cannot start: F-0001 is not started: fgraph start F-0001 starts it
+
+fgraph start S-0002
+# started S-0002
+# branch wi/S-0002-<slug> in <path>
+
+fgraph start S-0003
+# fgraph: error: S-0003 cannot start: development.parallel = 2, started already: S-0001, S-0002
+```
+
+Two keys of `[limits]` refuse a start or a hand the same way, with exit 2 and
+nothing written: `limits.started` is the most work items started at once, a
+blocked one not counted, whether the development is on or off, and
+`limits.agent` is the most work items in progress one agent holds. Neither has
+a default.
+
+```sh
+fgraph start S-0003
+# fgraph: error: S-0003 cannot start: limits.started = 2, started already: S-0001, S-0002
+
+fgraph hand S-0002 --agent sonnet-a1
+# fgraph: error: S-0002 cannot be handed to sonnet-a1: limits.agent = 1, held already: S-0001
+```
+
+The completion of S-0001 starts the next one by itself (under fgraph complete), beside those
+still started; `fgraph start S-0003` is for the one a completion left in
+Backlog. `parallel` alone limits them, for the start a completion makes too,
+and counts every started work item of the record, those under a Feature
+among them; left out, nothing limits them. The unblock of a Feature starts a
+work item only when none of it is started.
+
+### fgraph block
+
+A started Task that cannot go on is blocked, with the reason and who or what
+it waits on. It stays in InProgress and `fgraph show` lists it as blocked:
+
+```sh
+fgraph block T-0001 --reason "the review is not back" --waiting-on "the reviewer"
+# blocked T-0001 of S-0001
+
+fgraph show S-0001
+# ...
+# Tasks (1)
+#   T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
+#     bucket           in-progress, blocked
+#     reason           the review is not back
+#     waiting on       the reviewer
+#     expected output  changed: src/flowgraph/cli.py gains the show command
+```
+
+`fgraph status` lists a blocked Task under its work item too, marked `!`, with what it waits on and the reason of the block on a line of its own
+below it, beginning under its id:
+
+```sh
+fgraph status
+# Backlog (0)
+# In Progress (1)
+#   S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+#     !  T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
+#        waiting on the reviewer: the review is not back
+# Completed (0)
+```
+
+A block exits 2 and names why when the Task is still in Backlog, blocked
+already or completed, when the reason or what it waits on is blank, when the
+text is no id, or when the record does not hold the Task. With the development
+on, run on `main` for a Task of a started Story that has a worktree, it names
+that worktree: `S-0001 is started: its Tasks are written in its worktree, <path>`.
+A blocked Task is not started or completed, and its Story is not completed,
+while it is blocked. `fgraph block` and `fgraph unblock` take a started work
+item of any kind (next) and a started Feature too (below).
+
+A started work item that cannot go on is blocked the same way, a Story, an
+Upkeep, a Bug or a Spike, with the reason and who or what it waits on. It
+stays in InProgress, marked `!` with what it waits on, its Tasks being worked
+under it, and `fgraph show` lists it as blocked:
+
+```sh
+fgraph block S-0001 --reason "no key" --waiting-on "developer"
+# blocked S-0001
+
+fgraph status
+# Backlog (0)
+# In Progress (1)
+# ! S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+#   waiting on developer: no key
+# Completed (0)
+
+fgraph show S-0001
+# S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1
+#   bucket       in-progress, blocked
+#   reason       no key
+#   waiting on   developer
+# ...
+```
+
+It is one write and one commit, `fgraph: block S-0001 in the record`; with the
+development on it is written in the worktree of the work item, as its Tasks
+are, and refused on main naming that worktree. No Task of a blocked work item
+moves: its start, complete, block and unblock exit 2 naming the block, `T-0001
+cannot start: S-0001 is blocked, waiting on developer: unblock it first`,
+while a Task is still added to it and a line still noted. Its start, complete,
+hand and landing exit 2 with `S-0001 is blocked: unblock it first`, its remove
+with `S-0001 is blocked`, its amend being taken with `--deviation` as for a
+started one, and it counts against
+`development.parallel` as a started one does. A block exits 2 when the work
+item is in Backlog, blocked already, completed or removed, or the reason or
+what it waits on is blank; an unblock when it is not blocked. `fgraph unblock
+S-0001` takes it back to started, with what it held, says `unblocked S-0001`
+and commits `fgraph: unblock S-0001 in the record`.
+
+A blocked Task marks its Feature: while the started work item of a Feature
+holds a blocked Task, `fgraph status` lists the Feature with `!` before its
+id, in the first column of its line, and puts what that Task waits on on a line of its
+own below it, beginning under its id, as the line of the Task does:
+
+```sh
+fgraph block T-0001 --reason "the review is not back" --waiting-on "the reviewer"
+# blocked T-0001 of S-0001
+
+fgraph status
+# Backlog (1)
+#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
+# In Progress (1)
+# ! F-0001  0/1 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   waiting on the reviewer: the review is not back
+#     S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+#       !  T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
+#          waiting on the reviewer: the review is not back
+# Completed (0)
+```
+
+The mark is derived at each listing, from the Tasks of the started work item,
+and kept in no file: the file of the Feature and the file of the work item
+hold nothing of it, and `fgraph unblock T-0001` takes it away. A started Task
+beside the blocked one does not lift it: the Feature is marked as long as its
+started work item holds a blocked Task, and names what the first of them
+waits on, in the order the file of the work item holds them. The id of the
+Feature stays in its column, and the lines of the work item and of the Task
+under it are written as under any Feature. On a terminal the line is cut to
+the width as any line of the status, so the mark is kept and what is waited
+on is what the cut takes first. A blocked work item under a started Feature
+marks it the same way, with what that work item waits on, before what a Task
+of it waits on. A Feature is blocked itself with `fgraph block` too (below).
+
+A started Feature that cannot go on is blocked, with the reason and who or
+what it waits on, as a Task is: `fgraph block` takes the id of a Feature. It
+stays under InProgress. `fgraph status` lists it with `!` before its id and
+what it waits on on a line of its own below its title, the look of a Feature marked by a blocked
+Task (above), and `fgraph show` lists it as blocked, with its reason and what
+it waits on. Here F-0001 holds S-0001, started, and S-0003 in Backlog:
+
+```sh
+fgraph block F-0001 --reason "the budget is not agreed" --waiting-on "the sponsor"
+# blocked F-0001
+
+fgraph status
+# Backlog (1)
+#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
+# In Progress (1)
+# ! F-0001  0/2 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   waiting on the sponsor: the budget is not agreed
+#     S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+# Completed (0)
+
+fgraph show F-0001
+# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   bucket       in-progress, blocked
+#   reason       the budget is not agreed
+#   waiting on   the sponsor
+# Criteria (2)
+# ...
+```
+
+Only a started Feature is blocked. The block is a state of the Feature, kept
+in its file with its reason, what it waits on and the time it is blocked
+since, where the mark of a blocked Task is derived and kept in no file. It is
+one write and one commit, `fgraph: block F-0001 in the record`, made on main
+alone as every write of a Feature. Its own block comes before that of a Task
+of its work item: while both are blocked, the line of the Feature names what
+the Feature waits on, and the line of the Task what the Task waits on.
+
+While a Feature is blocked no further work item of it starts, and its started
+one goes on: its Tasks are written as before, and it is completed and landed
+as before. `fgraph start` of a work item of it in Backlog exits 2 naming the
+block, and the completion of its started one stands and says the next one is
+not started:
+
+```sh
+fgraph start S-0003
+# fgraph: error: S-0003 cannot start: F-0001 is blocked, waiting on the sponsor: unblock it first
+
+fgraph complete S-0001 --commit 677f9b0
+# completed S-0001 at 677f9b0
+# not started: S-0003 cannot start: F-0001 is blocked, waiting on the sponsor: unblock it first
+```
+
+`fgraph land S-0001` says the same after `landed S-0001 at 3e9ae5c` and its
+`run:` line. The
+completion of its last work item completes a blocked Feature as it completes
+a started one (under fgraph complete): the block holds back a start, never a completion. The
+alternative, that every write under a blocked Feature is refused, the Tasks
+of its started work item among them, was shown with the plan of S-0056 and
+not taken.
+
+A block of a Feature exits 2 and names why, with nothing written: when it is
+in Backlog, `F-0001 is in Backlog: start it first`; blocked already, `F-0001
+is blocked already`; or completed, `F-0001 is completed already`; when the
+reason or what it waits on is blank; when the record does not hold the
+Feature; and in the worktree of a work item, whose branch writes that work
+item alone. An unblock exits 2 when the Feature is not blocked, `F-0001 is
+not blocked`, or the record does not hold it. A blocked Feature is not
+started once more: `fgraph start F-0001` exits 2, `F-0001 is blocked: unblock
+it first`.
+
+### fgraph unblock
+
+A blocked Task or Feature is unblocked once it can go on. It is started again, with the started time it
+had, and can be completed or blocked once more:
+
+```sh
+fgraph unblock T-0001
+# unblocked T-0001 of S-0001
+```
+
+An unblock exits 2 and names why when the Task is not blocked, when the text
+is no id, or when the record does not hold the Task. With the development on,
+run on `main` for a Task of a started Story that has a worktree, it names
+that worktree: `S-0001 is started: its Tasks are written in its worktree, <path>`.
+
+A blocked Task or Feature is unblocked once it can go on. It is started again, with the started time it
+had, and its block leaves its file. When no work item of it is started, the
+unblock starts the next one, as the completion of one does:
+
+```sh
+fgraph unblock F-0001
+# unblocked F-0001
+# started S-0003
+```
+
+The two are one commit of the record, `fgraph: unblock F-0001 and start S-0003
+in the record`, and with the development on S-0003 gets its branch and its
+worktree at that commit, named on a third line as after a landing. While a
+work item of the Feature is started or blocked the unblock starts none: it
+says `unblocked F-0001` alone and its commit is `fgraph: unblock F-0001 in the
+record`. A next work item that cannot start stays in Backlog and the unblock
+stands: the line after it says `not started:` and why, as after a completion
+(under fgraph complete), and `fgraph start S-0003` starts it once what refused it is gone.
+
+### fgraph complete
+
+Complete each Task with the commit that holds its work, then the Story with
+the commit on `main` that holds it. `--commit` is a sha of 7 to 40 hex digits;
+with the development on `fgraph` looks it up in git, and with it off it is kept
+as given. With the development on that commit holds only files the Task names:
+
+```sh
+fgraph complete T-0001 --commit 3e9ae5c
+# completed T-0001 of S-0001 at 3e9ae5c
+
+fgraph complete S-0001 --commit 677f9b0
+# completed S-0001 at 677f9b0
+
+fgraph status
+# Backlog (0)
+# In Progress (0)
+# Completed (1)
+#   S-0001  677f9b0  Raise the Stories fgraph lists under Backlog from 0 to 1
+```
+
+`fgraph show` names the commit of the Story and of each completed Task. A
+complete exits 2 and names why when the item is still in Backlog, when a
+Story has Tasks not completed, when the item is completed already, when the
+commit is no sha, or, with the development on, when the repository does not hold
+the commit or, for a Task, when the commit changed a file its brief does not
+name. A completed Story takes no new Task.
+
+The commit is the evidence of the development: the work beside the record
+that the item is completed with. So `fgraph complete` needs `--commit` with
+the development on, of a Task as of a Story, and without it exits 2 naming
+the option and the key:
+
+```sh
+fgraph complete T-0001
+# fgraph: error: T-0001 is completed with --commit: the development is on, development.enabled = true
+
+fgraph complete T-0001 --commit c6e0f15
+# fgraph: error: T-0001 cannot complete: the repository holds no commit c6e0f15
+```
+
+With the development off there is no such work to name, and `fgraph complete`
+takes no commit, of a Task as of a Story. The item is completed without one:
+`fgraph status` lists the Story under Completed with its id and its title
+alone, and `fgraph show` lists no commit line of it nor of its Task:
+
+```sh
+fgraph complete T-0001
+# completed T-0001 of S-0001
+
+fgraph complete S-0001
+# completed S-0001
+
+fgraph status
+# Backlog (0)
+# In Progress (0)
+# Completed (1)
+#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1
+
+fgraph show S-0001
+# S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1
+#   bucket       completed
+#   given        a record with no items
+#   when         a Story is added
+#   then         fgraph status lists it under Backlog
+# Tasks (1)
+#   T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
+#     bucket           completed
+#     expected output  changed: src/flowgraph/cli.py gains the show command
+```
+
+A `--commit` given with the development off is still kept as the evidence, not
+looked up, and status and show list it. The file of an item completed without a commit
+holds no `commit` key.
+
+A `fgraph complete` at a sha whose brief names a file is refused, exit 2, when the commit
+changes none of the files its brief names: a sha of an older commit or of the record alone, as
+`T-0001 cannot complete: the commit SHA changes none of the files its brief names; its brief reads as paths: WORDS` (B-0135, B-0183), WORDS being each word read as a path, sorted and joined by `, `; a
+brief that names no file is not judged.
+
+The complete of a Task also reads the files its commit changed and refuses one
+the title, the output and the description of the Task do not name, by its path
+from the top of the repository or by a directory of two segments or more with a trailing slash (src/flowgraph/ names its files, src/ names none), a line
+number or a test name after a colon cut, so `src/a.py:12` names `src/a.py`; a word holding `*`, `?` or `[` is a glob that names a kind of
+file, never one file, so it names none (`test_*.py` names no file, B-0171); each text
+is read up to the words `Out of bounds:` alone, so what a Task puts out of bounds after them
+names no file (B-0053), and `fgraph commit` and `fgraph brief --not-named` read the same.
+The words `Read only:` end a text the same way, for a file a Task cites and does not
+change: a start beside a work item that changes it is not refused, and a commit that
+changes it is (B-0195). A file the commit renamed counts by its old path and by its new one,
+so a rename of a file the brief names by its new path alone is refused for the old (B-0222). The
+files of the record are never asked; with the development off nothing is asked:
+
+```sh
+fgraph complete T-0001 --commit 3e9ae5c
+# fgraph: error: T-0001 cannot complete: the commit 3e9ae5c changed what its brief does not name: docs/notes.md
+```
+
+A Risk with no Task is closed by `fgraph complete R-0001 --decision TEXT --answer WORD` (S-0319),
+the flags a Spike takes, with the answer `resolved` (its cause is gone), `mitigated` (what handles
+it is on `main`), `accepted` (it is kept as it is, the reason in the decision) or `occurred` (it
+happened, and a Bug or a Story filed during it is the work that follows):
+
+```sh
+fgraph complete R-0001 --decision "the host retries the push" --answer accepted
+# completed R-0001
+
+fgraph status
+# Backlog (0)
+# In Progress (0)
+# Completed (1)
+#   R-0001  accepted  The push of main is refused by the host
+```
+
+The Risk goes from Backlog to Completed and is never started: its file holds no `started` time
+and no commit, and `fgraph status --times` lists no flow for it. `--commit` is refused with exit 2
+(`R-0001 is completed with no commit: a Risk with no Task has no work`), with the development on
+as off. The decision is kept as a knowledge line, `R-0001#1  the host retries the push (answer
+accepted)`, listed by `fgraph knowledge`; the line of an accepted Risk alone is standing, so
+`fgraph knowledge --mark standing` lists it, and that of `resolved` or `mitigated` is a plain decision with no mark,
+as the Risk rules nothing after it. `--about` and `--governs` give it its terms and files as for a
+Spike, and a later line supersedes it as it does any line, `fgraph note R-0001 --decision TEXT
+--supersedes R-0001#1`. `mitigated` is taken once an item the Risk depends on is completed, one of
+several is enough, and a removed one is none: with none completed it exits 2 and the Risk stays
+open, `R-0001 is completed as mitigated once an item it depends on is completed: S-0001 is
+backlog`, or `it depends on none, amend it with --depends-on ID`. No answer, no decision or another
+word exits 2 naming the four answers, `resolved, mitigated, accepted or occurred`. `occurred` is
+taken once a Bug or a Story is filed during the Risk, `fgraph add bug ... --filed-during R-0001`
+(S-0321): the Risk is listed as completed with the answer `occurred` and that item stays in
+Backlog. A Spike, an Upkeep or a Risk filed during it is none, and a Bug or a Story removed
+counts for nothing, as a removed item does for `mitigated`; with none left it exits 2, writes
+nothing and the Risk stays open, `R-0001 is completed as occurred once a Bug or a Story is filed
+during it: none is, file it with --filed-during R-0001`. Its decision is a plain line, as that of
+`resolved`: no mark, and `fgraph knowledge --mark standing` does not list it. A Risk that holds
+Tasks is closed by `fgraph complete R-0001 --decision TEXT --answer WORD` with `resolved`,
+`accepted` or `occurred` (S-0327), a started one and one in Backlog alike: each Task neither
+completed nor removed is removed with the reason `R-0001 is closed as ANSWER`, the completed ones
+stay completed, the decision is kept with its answer, and main takes the write of the record
+alone, nothing of the branch merged. A started Risk is read where its Tasks are written, in its
+worktree. With the development on its worktree and its branch are then dropped, and the command
+prints `dropped branch BRANCH at SHA: git branch BRANCH SHA makes it again`, the short sha of the
+last commit of the branch, from which it can be made again; a step git refuses after the write
+leaves the Risk closed and the branch kept, exit 2, with the error of git followed by
+`R-0001 is closed, its branch BRANCH is kept at SHA`. Before any write the close is refused,
+exit 2 and nothing changed, while the worktree holds a change not committed
+(`R-0001 cannot be closed: the worktree of BRANCH holds changes not committed: FILE`) or the branch
+has no worktree (`BRANCH has no worktree`); a Risk whose worktree and branch are both gone is
+closed from the copy of main, and a blocked one is refused as blocked until it is unblocked. With
+the development off the Tasks are read on main and no branch is asked of git. A `--commit` is
+refused, the close having none, and the close starts no work item, a Feature's next one included.
+The counterpart of the Risk in the tracker is Done after it. The tool complete of `fgraph mcp`
+gives `resolved` and `occurred` to this command and still refuses `accepted`. The answer
+`mitigated` is refused of a Risk that holds Tasks as before, exit 2 and nothing written:
+`R-0001 holds Tasks: only a Risk with no Task is completed from Backlog` in Backlog,
+`R-0001 has Tasks to complete first: T-0001` started, the Tasks of a started Risk read in its
+worktree, not in the copy of main. Any `fgraph complete` of a Risk is refused for the state of the
+Risk before a commit is asked, with the development on: `R-0001 is completed already`,
+`R-0001 is removed already` and `R-0001 is blocked: unblock it first`. `fgraph status
+--format json` lists the Risk in the bucket `completed` with its `answer`, `kind` `risk` and
+`commit` and `flow` null; the board lists it as `R-0001  accepted  title`. `fgraph show R-0001`
+prints `answer` beside its trigger and impact and no Done block, its JSON holding `done` null: a
+Risk completed with no commit has no work to merge, to test, to tag or to install.
+The close of a Risk starts no work item of its Feature: the next one in Backlog stays there.
+
+The completion of a work item of a started Feature starts the next one, in
+the same write, beside those of the Feature still started. The next one is
+the first of its work items in Backlog in the order they start in, the one
+`fgraph reorder` gives them (under fgraph reorder). Here F-0001 holds S-0001, started, and
+S-0003, a second Story under it, in Backlog:
+
+```sh
+fgraph complete S-0001 --commit 677f9b0
+# completed S-0001 at 677f9b0
+# started S-0003
+
+fgraph status
+# Backlog (1)
+#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
+# In Progress (1)
+#   F-0001  1/2 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#     S-0003  0/1 T  Raise the Stories fgraph lists under Completed from 0 to 1
+#     S-0001  1/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+# Completed (0)
+```
+
+The start is named on a line of its own after the completion, and the two
+are one commit of the record, `fgraph: complete S-0001 and start S-0003 in the
+record`. The next work item is started as `fgraph start S-0003` starts it:
+with the development on it gets its branch, named by the slug of its title,
+checked out in a worktree of its own at that commit of the record. The
+completion is then a landing, which names the branch once the worktree and
+the branch it landed are removed; `fgraph complete` on main, after a merge
+made by hand, branches the next one the same way:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# landed S-0001 at 3e9ae5c
+# run: a Story is added -> fgraph status lists it under Backlog
+# started S-0003
+# branch wi/S-0003-raise-the-stories-fgraph in /src/project.worktrees/S-0003-raise-the-stories-fgraph
+```
+
+A next work item that cannot start stays in Backlog, and the completion
+stands: it exits 0, is committed as a completion alone, `fgraph: complete
+S-0001 in the record`, and names why on the line after it, as `not started:`
+and the refusal of that start:
+
+- when it has no Task: `not started: S-0003 has no Task to start with`;
+- with `development.driver` set to `agent`, when it has no complexity:
+  `not started: S-0003 has no complexity to start with: set it with fgraph amend S-0003 --complexity low, medium or high`;
+- when `[development] parallel` refuses one more started work item:
+  `not started: S-0003 cannot start: development.parallel = 1, started already: S-0002`;
+- when its title gives no slug to name its branch.
+
+`fgraph start S-0003`, on main, starts it once what refused it is gone. A
+completion starts nothing when no work item of the Feature is left in
+Backlog -- the last one completes the Feature, next -- and nothing under a
+Feature that was never started.
+
+The alternative, that the developer starts each work item of a Feature with
+`fgraph start`, was shown with the plan of S-0053 and not taken: by the
+developer's words of 2026-11-21 the Feature starts its work items.
+
+A Feature moves to Completed with its last work item: the completion that
+leaves each work item of a started Feature completed or removed completes the
+Feature in the same write. Here S-0001 is the one work item of F-0001:
+
+```sh
+fgraph complete S-0001 --commit 677f9b0
+# completed S-0001 at 677f9b0
+# completed F-0001 at 677f9b0
+
+fgraph status
+# Backlog (1)
+#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
+# In Progress (0)
+# Completed (1)
+#   F-0001  677f9b0  Raise the kinds of work a project tracks with fgraph from 1 to 5
+
+fgraph show F-0001
+# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   bucket       completed
+#   commit       677f9b0
+# Criteria (2)
+#   a developer sees every work item of the project by bucket
+#   a developer adds every kind of work
+# Work items (1)
+#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  completed
+```
+
+The Feature holds the commit of that completion as its evidence, and none
+when the work item is completed without one, as with the development off:
+`completed S-0001`, then `completed F-0001`, and the line of the Feature is
+`F-0001  677f9b0  <title>`. The line of a completed Feature is its id, its
+commit and its title, with no count of its work items: the commit stands right
+after the id, as the commit of a completed work item stands before its title.
+It is placed under Completed by its completed
+time, and its completed work items stay within it: counted in its progress,
+listed by `fgraph show F-0001`, on no line of `fgraph status`. The Feature
+and the work item are completed in one commit of the record, `fgraph: complete
+S-0001 and F-0001 in the record`.
+
+Only a completion completes a Feature. A completion that leaves a work item
+of it in Backlog leaves the Feature started, and starts that work item
+(above). `fgraph remove` of its last work item in Backlog leaves the Feature
+started too: that Feature stays under InProgress, `F-0001  1/1 W  <title>`. A
+removed work item holds nothing back and is counted in neither number.
+`fgraph complete F-0001` then completes it, now, at the commit of its last
+completed work item, none when none is, committed as `fgraph: complete F-0001
+in the record`. `fgraph remove F-0001` is the way out of a started or blocked Feature
+whose criteria were not met (under fgraph remove), as `fgraph complete F-0001` is of one whose were:
+
+```sh
+fgraph complete F-0001
+# completed F-0001 at 677f9b0
+```
+
+It exits 2 with nothing written while a work item of the Feature is neither
+completed nor removed, naming it, for a Feature in Backlog, completed or
+removed, and when given `--commit`:
+
+```sh
+fgraph complete F-0001
+# fgraph: error: F-0001 cannot complete: S-0002 is in Backlog
+
+fgraph complete F-0001 --commit 677f9b0
+# fgraph: error: F-0001 takes no --commit: it is completed at the commit of its last completed work item
+```
+
+### fgraph land
+
+In a git repository whose record has the development on, `fgraph land` does
+the landing in one step, run in the checkout of `main` once every Task of the
+Story is completed on its branch. The message of the merge commit is yours:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# landed S-0001 at 677f9b0
+# run: a Story is added -> fgraph status lists it under Backlog
+```
+
+The lines after the first name the criterion of the Story, to run on `main` at
+the commit named above it: a Story stated as one Then prints its When and its
+Then, as `run: <when> -> <then>`; a Story stated in invariants prints one line
+per invariant, `run: <when> -> <invariant>`, and a Story stated in cases one line per case,
+`run: <when> with <input> -> <output>`. `fgraph verify S-0001 --yes` or
+`fgraph verify S-0001 --no` keeps the answer. A Bug prints its expected alone,
+as `run: <expected>`; a Spike lands with its answer, and a Risk with its answer mitigated, and
+print no such line; a
+part written over several lines is printed on one.
+
+After the `run:` lines a landing prints one line,
+`governed: <ref> governs <path>, keep it or replace it: <first sentence>`, for each
+standing decision and each path it governs that the branch changed, the path as the decision
+holds it, a folder once; the decisions noted on the landed work item and those a line
+supersedes are left out. A file the branch renamed counts by its old path and by its new one,
+so a decision that governs the old path is named too. Keep the decision or replace it with a
+new one; the landing is made either way.
+
+With the development on, `fgraph land` of the last work item completes the
+Feature the same way, at the commit the landing leaves main on:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# landed S-0001 at 3e9ae5c
+# run: a Story is added -> fgraph status lists it under Backlog
+# completed F-0001 at 3e9ae5c
+```
+
+The Feature is written on main, as the landing is. A work item completes on
+main alone, as it starts there, so the next work item its completion starts
+is started on main too: `fgraph complete S-0001` in its worktree, or on any
+branch but main, exits 2 with nothing written, naming the work tree on main,
+and its landing completes it. A Task completes anywhere:
+
+```sh
+fgraph complete S-0001 --commit 677f9b0
+# fgraph: error: S-0001 completes on main, in /src/project: /src/project.worktrees/S-0001-raise-the-stories-fgraph is on wi/S-0001-raise-the-stories-fgraph
+```
+
+A landing reads the Feature of its work item with its other checks, while the
+merge is held: a Feature the record does not hold refuses the landing before
+`main` moves.
+
+#### fgraph land merge
+
+The development says how a landing merges when the record names a way:
+
+```toml
+[development]
+enabled = true
+merge = "squash"
+```
+
+`merge` is one of four words. Each is a way `fgraph land` puts the work of
+the branch on `main`:
+
+| `merge`                     | `main` gains                                               | `--message`                 |
+| --------------------------- | ---------------------------------------------------------- | --------------------------- |
+| `merge-commit`, the default | one merge commit of the branch, with two parents           | needed: it words the commit |
+| `squash`                    | one commit of its own that holds the work, with one parent | needed: it words the commit |
+| `fast-forward`              | no new commit: `main` moves to the tip of the branch       | refused: no commit to word  |
+| `pull-request`              | nothing from fgraph: its pull request merges the branch    | refused: no commit to word  |
+
+Left out, the key is `merge-commit`, the one merge a landing made before the
+key. Whatever the way, the Story is completed at the commit `main` is then
+on, the record is committed, and the worktree and the branch are removed, as
+shown under fgraph land. A landing by `fast-forward` exits 2,
+with nothing merged, when `main` holds a commit the branch lacks. It is a key
+of the development, so it says nothing with the development off. Any other
+word exits 2 naming the key, whatever the command:
+
+```sh
+fgraph status
+# fgraph: error: /src/project/.fgraph/config.toml: development.merge is "rebase": it takes merge-commit, squash, fast-forward or pull-request
+```
+
+It merges the branch `wi/S-0001-*` into `main` as one merge commit under
+that message, completes the Story at that commit, commits the record as
+`fgraph: complete S-0001 in the record`, and removes the worktree and the
+branch. A land exits 2 and names why, with nothing merged, when the
+development is off, when a Task of the Story is not completed, when the
+checkout it runs in is not on `main`, when `delivery.push` is `true` and
+`main` tracks no branch of a remote, when the Story is completed or removed
+already, said as `S-0001 is completed already` or `S-0001 is removed already`
+before its branch is looked for, so a branch gone or kept changes nothing of it,
+when the Story has no branch or several, when the record is outside a git work
+tree, when git refuses the merge, or when the gate of the record fails.
+
+A land is refused too, before the merge and with nothing merged, while the
+checkout of `main` holds a file changed and not committed: a tracked file
+changed, staged or not, and a new file git does not ignore, never a file of the
+record. It exits 2 and names each file; the file is left as it is:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# fgraph: error: S-0001 cannot land: the checkout of main holds changes not committed: other.txt -- nothing is merged; commit each or take it back
+```
+
+That is a landing by `merge-commit`, the way of a record whose `config.toml`
+names no `[development] merge`. With `merge = "squash"` the same command puts
+the work of the branch on `main` as one commit of its own under the message,
+with one parent: `main` holds none of the commits of the branch, and the
+Story is completed at that one commit. With `merge = "fast-forward"` `main`
+moves to the tip of the branch and no commit is made, so the landing takes no
+message, and the Story is completed at the tip:
+
+```sh
+fgraph land S-0001
+# landed S-0001 at 2c41d07
+# run: a Story is added -> fgraph status lists it under Backlog
+```
+
+The message goes with the commit a landing makes. A landing by `merge-commit`
+or `squash` exits 2 without `--message`, and one by `fast-forward` or
+`pull-request` exits 2 with it, each naming the key:
+
+```sh
+fgraph land S-0001
+# fgraph: error: S-0001 cannot land without --message: development.merge = squash makes a commit to word
+
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# fgraph: error: S-0001 cannot land with --message: development.merge = fast-forward makes no commit to word
+```
+
+A fast-forward needs a branch that holds every commit of `main`. When `main`
+holds a commit the branch lacks, the landing exits 2 with nothing merged:
+
+```sh
+fgraph land S-0001
+# fgraph: error: S-0001 cannot land by fast-forward: main holds a commit wi/S-0001-raise-the-stories-fgraph lacks -- rebase wi/S-0001-raise-the-stories-fgraph on main or merge main into it
+```
+
+A landing merges into a checkout of `main` that holds no merge of its own. One
+you left unconcluded there is named and left as it was, and a branch that
+brings no commit `main` lacks, merged by hand or by a landing that stopped
+after its merge, is taken up at the commit `main` is on: no commit is made, so
+nothing you staged is taken into the commit of a landing:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# fgraph: error: a merge is held in /src/project: commit it or abort it first
+```
+
+#### fgraph land gate
+
+The development gates a landing when the record names a command:
+
+```toml
+[development]
+enabled = true
+gate = "make check"
+```
+
+`gate` is one command of the record, a command line run at a landing. It is
+the reading, decided when S-0042 was ordered, of the developer's words of
+2026-11-21 on starting a work item, "checks if criteria are met before
+closing": the gate is apart from the check of a Task, which the complete of that
+Task runs, and the Given / When / Then of the Story is neither run nor
+confirmed by it. `fgraph land` runs the gate
+through the shell at the top of the work tree of `main`, once the work of the
+branch is merged there and before the landing is committed or the Story
+completed, so the gate checks the tree `main` will have. Its output is
+written as the gate writes it. A gate that exits with another status than 0
+leaves `main` where it was, whatever the `merge`, and the landing exits 2
+naming the command and its status:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# fgraph: error: S-0001 cannot land: development.gate = "make check" exited with status 2
+```
+
+With no gate set, a landing is refused instead, nothing merged, when the
+branch lacks a commit of `main` that changed a file outside the record; a gate
+set checks the merge held in its place:
+
+```sh
+fgraph land S-0002 --message "feat: land another Story"
+# fgraph: error: S-0002 cannot land: its branch lacks what main changed since outside the record: run fgraph sync in <its worktree> first
+```
+
+A landing run again once `main` holds the branch already, it is never refused
+for what `main` changed outside the record (B-0163), as after the host merged a
+pull request. Nothing is merged then: the Story stays started, with its branch and its
+worktree, to be fixed there and landed again. A gate that passes lands as the
+landing is shown under fgraph land. The Tasks completed stay the first rule of a
+landing: a Story with a Task to complete is refused for it, and its gate is
+not run. The key has no default: left out, a landing runs no gate. It is a
+key of the development, so it gates nothing with the development off. An
+empty command line exits 2 naming the key, whatever the command:
+
+```sh
+fgraph status
+# fgraph: error: /src/project/.fgraph/config.toml: development.gate is "": it takes a command line
+```
+
+A record whose `config.toml` names a `[development] gate` runs that command
+at every landing, by each way, between the merge and the commit. The gate
+runs in the checkout of `main` with the work of the branch merged in, not yet
+committed; a landing by `fast-forward` runs it on that same merge before
+`main` moves to the tip. When the gate fails the landing exits 2 naming the
+command and its status, as shown with the configuration, and the merge is
+dropped: `main` is where it was. Ctrl-C during the gate drops it as well.
+
+A gate checks the tree; it is not meant to change it. A file the merge brought
+that the gate changes goes with the merge when it is dropped, and is left
+changed in the checkout when the gate passes, as the commit of a landing holds
+what the merge staged alone. A file the gate writes or changes outside the
+merge -- a report, a cache, a build -- stays in the checkout, uncommitted,
+whatever the gate exits with. Unless git ignores it, a file the gate leaves
+changed or new there refuses the next landing until it is committed or taken
+back.
+
+#### fgraph land push
+
+The delivery pushes a landing to the remote of `main` when the record says so:
+
+```toml
+[development]
+enabled = true
+
+[delivery]
+push = true
+```
+
+`push` is `true` or `false`, `false` by default, so a record that names none
+pushes nothing, as a landing did before the key. With it `true`, `fgraph
+land` pushes `main` to the branch it tracks on its remote right after the
+merge and before the write that completes the Story, and again as its last
+step, to carry that write: after the removal of its worktree and its branch,
+and the branch of the next work item of a Feature. The landing names the
+remote once, on a line of its own (where `delivery.main` is `pull-request`,
+below, neither push is made and the record is carried by a record-pull-request):
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# landed S-0001 at 3e9ae5c
+# run: a Story is added -> fgraph status lists it under Backlog
+# pushed main to origin
+```
+
+With `push` `true`, a `main` that tracks no branch of a remote is refused
+before the merge, exit 2, with nothing merged, the Story started and its
+branch and worktree as they were. Give `main` an upstream, `git push
+--set-upstream origin main`, or turn the push off:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# fgraph: error: S-0001 cannot land: main tracks no branch of a remote to push to -- run git push --set-upstream <remote> main, or fgraph config set delivery.push false
+```
+
+A push git refuses -- a remote it cannot reach -- before the write that
+completes leaves the Story started and merged: `main` holds the merge, nothing
+is undone, since history only moves forward, and its branch and worktree stay.
+The landing exits 2 naming the git command and its error, then that `main` is
+not pushed and the Story merged and not completed. Run `fgraph land` again
+once the remote is there: it takes the landing up at the commit `main` is on,
+pushes and completes the Story:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: fatal: Could not read from remote repository. -- main is not pushed -- S-0001 is merged at 3e9ae5c and not completed -- run fgraph land S-0001 again
+```
+
+A push of `main` that the remote refuses for its policy -- the remote takes
+changes of `main` by pull request alone -- ends on a line of its own that names
+the case and the keys that answer it. The Story stays merged and not completed,
+as above:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: remote: TF402455: Pushes to this branch require a pull request. -- main is not pushed -- S-0001 is merged at 3e9ae5c and not completed -- run fgraph land S-0001 again
+# origin takes changes of main by pull request alone: set delivery.main = "pull-request", development.merge = "pull-request" and tracker.name with fgraph config set, then run fgraph land S-0001 again
+```
+
+What to run next depends on how `development.merge` merged the Story.
+
+Where it is `pull-request`, `main` holds commits of the record alone. Set the
+three keys, then run `fgraph land S-0001` again: it takes the landing up where
+it stopped.
+
+Where it merged on `main` itself, as above, the merge is on the local `main`
+and changes files outside the record. The record cannot carry it, so the rerun
+under the keys is refused, nothing merged and nothing pushed:
+
+```sh
+fgraph land S-0001
+# fgraph: error: S-0001 cannot land, nothing is merged: fgraph record push carries the commits of the record alone: 9233263 feat: do the work of the Task changes work.txt -- nothing is pushed and no record-pull-request is opened
+```
+
+Bring that merge to the remote by a pull request of your own. Once it is
+merged, run `fgraph land S-0001` again. It completes the Story and carries the
+record to `main` by a record-pull-request:
+
+```sh
+fgraph land S-0001
+# landed S-0001 at 2541b05
+# run: an action -> another
+# carried 1 commit of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/1 at 57099a8
+```
+
+If the Story has no counterpart in the tracker, the rerun stops before the
+carry: it exits 2 with `S-0001 cannot land through a pull request: it has no
+counterpart in the tracker -- run fgraph tracker push first`.
+
+The last push, once the Story is completed, refused leaves the landing whole,
+with the push left to you: the lines of the landing stay on the output, and it
+exits 2 with the error ending `-- S-0001 is landed at 3e9ae5c, main is not
+pushed -- run git push origin refs/heads/main:refs/heads/main`, the command
+that pushes `main` to the branch it tracks:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# landed S-0001 at 3e9ae5c
+# run: an action -> another
+# pushed main to origin
+# fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: fatal: Could not read from remote repository. -- S-0001 is landed at 3e9ae5c, main is not pushed -- run git push origin refs/heads/main:refs/heads/main
+```
+
+When the remote refuses that last push for its policy, the status is 2 as well,
+and the error ends on a line of its own that names the case and the key, then
+`fgraph record push`, in place of the git
+command -- a pull request carries the record, so the push is not repeated by hand:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# landed S-0001 at 3e9ae5c
+# pushed main to origin
+# installed: make install passed
+# fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: remote: TF402455: Pushes to this branch require a pull request. -- S-0001 is landed at 3e9ae5c, main is not pushed
+# origin takes changes of main by pull request alone: set delivery.main = "pull-request", development.merge = "pull-request" and tracker.name with fgraph config set, then run fgraph record push
+```
+
+It is a step of a landing, so it pushes nothing with the development off,
+where it is held as written and the landing is refused as above.
+
+#### fgraph land pull-request
+
+With `merge = "pull-request"` the landing is left to a pull request on the
+host of the remote. The first run checks the merge as any way does -- the
+Tasks completed, the gate -- drops it, pushes the branch to the remote `main`
+tracks and names the command that opens its pull request: nothing is merged,
+written or removed.
+A landing run again once `main`
+holds the branch already, it is never refused for what `main` changed outside the
+record (B-0163). With no tracker named, fgraph opens no pull request and
+fetches nothing. Once
+the pull request is merged and `main` pulled, the same command completes the
+Story at the commit `main` is on and removes the worktree and the branch:
+
+```sh
+fgraph land S-0001
+# pushed wi/S-0001-raise-the-stories-fgraph to origin
+# open its pull request: gh pr create --base main --head wi/S-0001-raise-the-stories-fgraph
+# S-0001 is not completed: run fgraph land S-0001 again once main holds its pull request merged
+
+git pull --ff-only origin main
+fgraph land S-0001
+# landed S-0001 at 3e9ae5c
+# run: a Story is added -> fgraph status lists it under Backlog
+```
+
+With the tracker named (`[tracker] name = "azure-devops"`) and the work item
+pushed to it, the first run opens the pull request in the repository of Azure
+DevOps the remote of `main` is (its url read from git), needing `tracker.organization`,
+`tracker.project` and the token file alone, from the branch to
+`main`, titled with the id and the title of the work item and linked to its
+counterpart. It is never set to complete itself, nor to move the counterpart
+at its merge, since fgraph moves it. The counterpart, the token and the
+repository are read before the branch is pushed, so a refusal of any of them
+pushes nothing:
+
+```sh
+fgraph land S-0001
+# pushed wi/S-0001-raise-the-stories-fgraph to origin
+# opened its pull request: https://dev.azure.com/org/Proj/_git/project/pullrequest/1
+# S-0001 is not completed: it waits for the merge of its pull request -- run fgraph land S-0001 again once it is merged
+```
+
+Each run reads the latest pull request of the branch first, before anything
+is merged. Run again while it is open, the landing opens no second one, holds
+no merge, pushes nothing and exits 0 with the work item in progress:
+
+```sh
+fgraph land S-0001
+# its pull request https://dev.azure.com/org/Proj/_git/project/pullrequest/1 is open: S-0001 waits for its merge
+```
+
+A pull request abandoned in the tracker is never replaced by a new one: the
+landing exits 2 naming it, with nothing merged, pushed or written, and the
+work item stays in progress until it is reactivated there:
+
+```sh
+fgraph land S-0001
+# fgraph: error: S-0001 cannot land: its pull request https://dev.azure.com/org/Proj/_git/project/pullrequest/1 is abandoned -- reactivate it and run fgraph land S-0001 again
+```
+
+Run once the pull request is merged in the tracker, the landing fetches
+`main` from the remote it tracks and merges the remote `main` into it, a
+fast-forward when it can be one, checks the work item completes, then completes
+it at the short sha of the merge commit of the pull request, removes the
+worktree and the branch, and steps the counterpart to the completed state. No
+gate runs then, since the merge is made. A `main` that holds a commit its
+remote lacks is merged, not refused; a conflict of that merge exits 2 naming
+the git command, `main` as it was. A `main` that, caught up, does not hold the
+merge commit exits 2 naming it:
+
+```sh
+fgraph land S-0001
+# landed S-0001 at 5d1c0b2
+# run: a Story is added -> fgraph status lists it under Backlog
+```
+
+A record whose `config.toml` names `[development] approver = "developer"` holds
+every landing for the developer: the landing waits, nothing is merged, and the
+command says why. The tool land of fgraph mcp is refused the same, with the same
+line, since no tool takes `--approved`. The developer approves it by the same command with
+`--approved`, which is the word of the developer and is kept in no record:
+
+```sh
+fgraph config set development.approver developer
+
+fgraph land S-0001 --message "feat: land the first Story"
+# fgraph: error: S-0001 cannot land: development.approver = developer, the landing waits for the developer -- run fgraph land S-0001 --approved once the developer approves it
+
+fgraph land S-0001 --message "feat: land the first Story" --approved
+# landed S-0001 at 3e9ae5c
+# run: a Story is added -> fgraph status lists it under Backlog
+```
+
+Under `[development] merge = "pull-request"` with the tracker named
+(`[tracker] name`), the merge of the pull request in the tracker is the approval
+of the developer: the landing is not held and needs no `--approved`, since it
+opens the pull request and completes the work item only once it is merged.
+Every other combination under `approver = "developer"` is held as above.
+
+Under `approver = "agent"` with the tracker named, one `fgraph land` opens the
+pull request, approves it as the owner of the token, completes it, reads it
+again as merged and completes the work item at its merge commit, with no hand
+step:
+
+```sh
+fgraph land S-0001
+# pushed wi/S-0001-raise-the-stories-fgraph to origin
+# opened its pull request: https://dev.azure.com/org/Proj/_git/project/pullrequest/1
+# approved its pull request
+# completed its pull request
+# landed S-0001 at 5d1c0b2
+# run: a Story is added -> fgraph status lists it under Backlog
+```
+
+Where a policy of the repository refuses the vote or the completion (a status
+400, 403 or 409), the landing says which, leaves the pull request open, exit 0
+with the work item in progress, and says what it waits for. A required build
+that is queued or running, or not listed yet, is waited for as `fgraph record
+push` waits: the completion is asked again and the pull request read every 10 s
+for at most 30 reads and 300 s, and the landing completes the pull request and
+lands in the same run, printing `completed its pull request` once its own ask
+took the completion; past the bound it prints `ID is not completed: the build
+the repository requires of its pull request has not succeeded yet -- run
+fgraph land ID again once it has succeeded`. A build that failed, a review the
+repository requires and any other policy are said at once, with no wait, each
+ending on the condition after which `fgraph land ID` completes the pull request;
+a build that fails during the wait ends it at once. A run cut short in the wait
+is taken up by the next one, which opens no second pull request. Under approver
+developer nothing changes. A
+completion the tracker queues merges a few seconds later, so after a completion
+the landing re-reads the pull request each second until it is merged, for at
+most 10 s and 10 reads, and lands at the merge commit; a completion not yet
+merged after those re-reads says so and waits too:
+
+```sh
+# its approval was refused by a policy of the repository: MESSAGE
+# its completion was refused by a policy of the repository: MESSAGE
+# its completion is not yet merged: the pull request URL is open
+```
+
+A token the tracker refuses at either call exits 2 naming the key.
+
+Run again while its pull request is still open, under `approver = "agent"` the
+landing runs the gate, pushes nothing, opens no second pull request, approves
+it, completes it and lands as above, so a refused vote or a completion not yet
+merged never leaves it waiting for good; a gate that fails asks for neither and
+leaves the pull request open. Under `approver = "developer"` it only says it
+waits.
+
+Every other rule of a landing holds for each way: what it refuses, that
+nothing is merged then, and the commit of the record after it.
+
+Under `pull-request` `fgraph land` is refused before anything is merged, exit 2,
+with nothing merged or pushed: where `development.merge` is another word than
+`pull-request`, since a merge made on `main` puts there a commit outside the
+record that no record-pull-request carries; where no tracker is set; and, under
+`delivery.push = true`, where `main` holds beyond its remote a commit that changes
+a file outside the record, named as `fgraph record push` names it:
+
+```sh
+fgraph land S-0001
+# fgraph: error: S-0001 cannot land: delivery.main = "pull-request" brings the record alone to main by a pull request, and development.merge = "squash" merges on main -- run fgraph config set development.merge pull-request
+fgraph land S-0001
+# fgraph: error: S-0001 cannot land: delivery.main = "pull-request" carries the record by a record-pull-request in the tracker, and no tracker is set -- set tracker.name with fgraph config set
+fgraph land S-0001
+# fgraph: error: S-0001 cannot land, nothing is merged: fgraph record push carries the commits of the record alone: 9b1c2d3 docs: write a note changes notes.txt -- nothing is pushed and no record-pull-request is opened
+```
+
+Under `pull-request` a landing pushes `main` neither after its merge nor as its
+last step. With `delivery.push = true` it ends, after the install, by carrying
+the commits of the record `main` holds beyond its remote -- the completion, the
+start of the next work item and the progress line of the install -- by one
+record-pull-request, as `fgraph record push` does, in one more line. With
+`delivery.push = false` nothing is carried: the record waits for `fgraph record
+push`.
+
+```sh
+fgraph land S-0001
+# pushed wi/S-0001-raise-the-stories-fgraph to origin
+# opened its pull request: https://dev.azure.com/org/Proj/_git/project/pullrequest/6
+# approved its pull request
+# completed its pull request
+# landed S-0001 at 3e9ae5c
+# run: a Story is added -> fgraph status lists it under Backlog
+# deleted wi/S-0001-raise-the-stories-fgraph from origin
+# carried 1 commit of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 at 5d1e0a2
+```
+
+A landing through a pull request, with a tracker or without, cuts the branch it
+published from the remote once the work item is completed and its local branch
+removed: the line `deleted <branch> from <remote>` follows the lines of the
+work item. The branch is deleted where it is at the last commit of the source
+branch the tracker holds for the merged pull request, as after a squash or a
+rebase of the host, or where `main` holds it; one that holds a commit `main`
+lacks, as when it was pushed to after the merge, stays, and `left <branch> on
+<remote>: it holds a commit main lacks` says so; one that moved between the read
+and the push stays too, as `it moved while it was read`. A branch the host
+deleted at the merge is no error and says nothing. A deletion the remote refuses
+leaves the landing whole with its exit status, and one warning names the push
+that deletes it at that commit alone:
+
+```sh
+# fgraph: warning: git push --quiet --force-with-lease=refs/heads/wi/S-0001-raise-the-stories-fgraph:3e9ae5c... origin :refs/heads/wi/S-0001-raise-the-stories-fgraph failed: ... -- wi/S-0001-raise-the-stories-fgraph stays on origin, delete it with: git push origin --force-with-lease=refs/heads/wi/S-0001-raise-the-stories-fgraph:3e9ae5c... :refs/heads/wi/S-0001-raise-the-stories-fgraph
+```
+
+Only the branch `wi/<id>-...` of that work item is ever deleted: never `main`,
+`fgraph/record` or the branch of another work item. The branches left by earlier
+landings are not touched.
+
+A record-pull-request not merged within the bound of `fgraph record push` leaves
+the work item completed: the landing ends with the line that names that pull
+request and `fgraph record push`, exit 0, and the next `fgraph record push` takes
+it up. A carry that git, the tracker, a key or a token refuses after the
+completion keeps every line of the landing and exits 2, as a failed install
+does, saying on the error output that the work item is landed and its record
+not carried; `fgraph land` run again is refused as completed already and moves
+nothing:
+
+```sh
+fgraph land S-0001
+# landed S-0001 at 3e9ae5c
+# run: a Story is added -> fgraph status lists it under Backlog
+# fgraph: error: git push --quiet origin refs/heads/main:refs/heads/fgraph/record failed: the remote refused it -- fgraph/record is not pushed and no record-pull-request is opened -- S-0001 is landed at 3e9ae5c, its record is not carried -- run fgraph record push
+```
+
+Under `development.approver = developer` the landing, once the pull request of
+the work item is merged, completes it, pushes nothing to `main`, opens one
+record-pull-request (or takes up the open one) and ends with the two lines that ask
+the developer to merge it with a merge commit and name it as open, exit 0; it
+approves, completes and waits for nothing:
+
+```sh
+fgraph land S-0001
+# landed S-0001 at d07eb3f
+# run: an action -> another
+# merge the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/2 with a merge commit: a squash or a rebase leaves main holding its commits, which the next record-pull-request carries again
+# the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/2 is open: 1 commit of the record waits for its merge -- run fgraph record push again once it is merged
+```
+
+#### fgraph land tag
+
+The delivery tags `main` at a landing when the record says so:
+
+```toml
+[delivery]
+push = true
+tag = "close"
+```
+
+`tag` is `feature-close`, `close` or `none`, `none` by default, so a record
+that names none tags nothing, as a landing did before the key. With
+`feature-close`, the landing of the last work item of a started Feature -- the
+write that completes the Feature -- is tagged with the tag `fgraph release`
+makes; with `close` so is the landing of a work item that stands alone, and a
+work item under a Feature that is not its last tags nothing under either. The
+version is the next minor for a Story or a Bug and the next patch for an Upkeep
+or a Spike, counted with the work completed since the last `v*` tag, and
+`v0.1.0` when there is none. The tag is on the commit of the landing, made
+after the first push of `main` and before the write that completes the work
+item, and pushed itself under `push = true`; so the record inside the tagged
+tree still lists the work item InProgress, the cost of completing after the
+tag. A tag made by a landing bumps no version in a file of the project, whatever
+`delivery.bump` holds:
+
+```sh
+fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
+# landed S-0001 at 3e9ae5c
+# run: a Story is added -> fgraph status lists it under Backlog
+# pushed main to origin
+# tagged v0.1.0 at 3e9ae5c
+# pushed v0.1.0 to origin
+```
+
+A landing of the last Story of a Feature says the Feature completed after the
+first line, as `completed F-0001 at 3e9ae5c`. A tag git refuses, or its push,
+leaves the Story merged and not completed, as a push of `main` refused does,
+and exits 2 ending with its line, `-- v0.1.0 is tagged at 3e9ae5c, it is not
+pushed -- run git push origin refs/tags/v0.1.0:refs/tags/v0.1.0 -- S-0001 is
+merged at 3e9ae5c and not completed -- run fgraph land S-0001 again`; the
+Feature stays as it was. Run `fgraph land` again once the
+cause is gone: a landing taken up whose commit the last `v*` tag is on makes no
+second tag and pushes that one. A push of `main` refused makes no tag. It is a
+step of a landing, so with the development off it tags nothing: `fgraph
+complete` of the last work item completes the Feature with no tag, and
+`fgraph release` tags it. Any other value is refused naming the three,
+`delivery.tag is "sometimes": it takes feature-close, close or none`.
+
+Under `delivery.tag = "close"` or `"feature-close"` the tag of the landing waits
+for that carry: it is made on the head of `main`, which the remote `main` holds
+once the record is carried, and pushed, as a release does, so the tag never
+names a commit the remote `main` lacks:
+
+```sh
+fgraph land S-0001
+# landed S-0001 at 3e9ae5c
+# run: a Story is added -> fgraph status lists it under Backlog
+# carried 1 commit of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 at 5d1e0a2
+# tagged v0.1.0 at 5d1e0a2
+# pushed v0.1.0 to origin
+```
+
+While the remote `main` lacks commits of `main` -- the record-pull-request left
+open, or a carry refused -- the landing tags nothing and ends with one line that
+names the tag and the command that makes it: `fgraph release --version v0.1.0`,
+which carries the record first and tags after (`fgraph verify` first, as a
+release asks), with `--approved` at its end where `delivery.approver =
+"developer"`, since a release without it is refused. A work item that is landed
+is not landed twice, so that command is the one that makes the tag:
+
+```sh
+fgraph land S-0001
+# landed S-0001 at 3e9ae5c
+# run: a Story is added -> fgraph status lists it under Backlog
+# the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 is open: 1 commit of the record waits for its merge -- run fgraph record push again once it is merged
+# v0.1.0 is not tagged: main holds commits its remote lacks -- run fgraph release --version v0.1.0
+```
+
+The work item is completed by the time the tag is made, so a refusal of it is
+never one of a work item to land again: the lines of the landing stay on the
+output, the refusal ends the error output and the status is 2. A push of the tag
+that git refuses keeps `tagged v0.1.0 at 5d1e0a2` among the lines and ends with
+the command that pushes it, `git push origin refs/tags/v0.1.0:refs/tags/v0.1.0`;
+a tag that git refuses to make ends with `main is not tagged v0.1.0 -- run fgraph
+release --version v0.1.0`, with `--approved` at its end where `delivery.approver
+= "developer"`.
+
+### fgraph sync
+
+When `main` moved since the start -- another work item landed first --
+`fgraph sync`, run in the worktree of the started work item, merges the local
+branch `main` into its branch by one merge commit, never a rebase and with no
+fetch:
+
+```sh
+cd ../project.worktrees/S-0001-raise-the-stories-fgraph
+fgraph sync
+# merged main into wi/S-0001-raise-the-stories-fgraph at <a sha>
+```
+
+The commit is worded `chore: merge main into <branch>`. A branch that holds
+`main` already says `<branch> holds main already at <sha>`, exits 0 and makes
+no commit. A `main` that conflicts with the branch is not merged:
+
+```sh
+fgraph sync
+# fgraph: error: main does not merge into wi/S-0001-...: conflict in <file> -- nothing is merged, the branch is as it was
+```
+
+`fgraph land` of the same branch on that conflict is refused in one line that
+names the files in conflict and `fgraph sync`; the merge it held is aborted, so
+nothing is merged and `main` is left as it was (B-0065):
+
+```sh
+fgraph land S-0001 --message "feat: land the first Story"
+# fgraph: error: S-0001 cannot land: main and wi/S-0001-raise-the-stories-fgraph conflict in notes.txt -- nothing is merged; run fgraph sync in its worktree
+```
+
+The merge is then yours, `git merge main` in the worktree. The refusals of
+exit 2 are the development off, outside a git work tree, on `main` or on a
+branch no work item owns, and a tracked file changed and not committed (an
+untracked file is left alone).
+
+### fgraph commit
+
+`fgraph commit T-0001 --message TEXT` commits the work of a Task: every file changed and not committed in
+the work tree of the started Task, in one commit whose message is the text given with the ids of
+the work item and the Task at its end. A message that already ends in those ids, in either spelling, has them stripped first, so they are cited once, and the error output then says one line for it (B-0117). It commits a named file removed with `git rm` and both
+paths of a named `git mv`, so the brief names both paths of a rename (B-0062). It says the sha, which `fgraph complete` takes, and does
+not complete the Task. It commits every changed file that its brief names, whatever the title or expected output of another open Task of the work item names, with no warning about another Task's file (B-0133); a changed file its brief does not name is refused (B-0098). It runs the check of the Task first, in the worktree of the work item, files not committed
+included, and a check that exits with another status than 0 refuses the commit, exit 2, with
+`T-0001 cannot commit: its check "<command>" exited with status <n>` (B-0093); a Task with no
+check runs none. The commit of the last open Task of a work item, every other Task of it
+completed or removed, then runs the gate of `development.gate` in the worktree, after the check
+of the Task, and a gate that exits with another status than 0 refuses the commit, exit 2, with
+`T-0001 cannot commit: it is the last open Task of S-0001 and its gate development.gate =
+"<command>" exited with status <n> -- nothing is committed`. No gate is run with another Task
+open, with no gate set, with the development off or with the work item blocked; `fgraph land`
+keeps its own run of the gate. The tool commit of `fgraph mcp` answers that refusal as a tool error whose text holds the last 20 lines the gate printed, before its refusal line, and the tool land answers a refused gate the same way; the command line prints the gate's output as it runs, as before. A changed file the brief does not name refuses the whole commit,
+exit 2, and nothing is committed:
+
+```sh
+fgraph commit T-0001 --message 'fix: name the gate'
+# committed T-0001 of S-0001 at 3e9ae5c...
+fgraph complete T-0001 --commit 3e9ae5c
+# a file the brief does not name:
+# fgraph: error: T-0001 cannot commit: its brief does not name other.txt -- nothing is committed; take each back or have the brief name it
+```
+
+A commit made in the worktree of a work item also reads the checkout of main: each file changed
+and not committed there, never a path git ignores and never a file of the record, is named by
+one warning line on the error output, exit 0, the commit made as before. Under the trunk the
+checkout is the tree of the commit and nothing is said.
+
+```sh
+fgraph commit T-0001 --message 'fix: name the gate'
+# committed T-0001 of S-0001 at 3e9ae5c...
+# fgraph: warning: the checkout of main holds changes not committed: other.txt -- the commit of T-0001 leaves them where they are
+```
+
+### fgraph status
+
+The buckets past the Backlog list the last one in on top: InProgress the work
+item started last, Completed the one completed last. Work items started or
+completed at one time are listed by kind and number. A Feature is placed
+among them by its work items: under InProgress by the one started last, under
+Completed by the one completed last:
+
+```sh
+fgraph status
+# Backlog (0)
+# In Progress (2)
+#   B-0001  0/2 T  Cut the tracebacks fgraph --dir prints for a file from 1 to 0
+#   S-0003  1/3 T  Raise the kinds of work item fgraph adds from 2 to 3
+# Completed (3)
+#   U-0002  757fbaf  Cut the lines one kind of work item holds from 885 to 250
+#   F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   S-0002  87c0307  Raise the kinds of work item fgraph adds from 1 to 2
+```
+
+`fgraph status` lists the headings in the order above, and then how many more
+the heading holds: unless the configuration says otherwise (`status.backlog`,
+`status.in-progress`, `status.completed` and `status.removed`), every item of
+InProgress, the top 5 of Completed and Removed, and the first line of the Backlog
+alone, then `... N more`, `M can start` and `next ID` on lines of their own, M the items of the whole Backlog that can start and ID the next one to start, shown or hidden. A Feature counts as one item, as a work
+item does. The count beside the heading stays that of all its items:
+
+```sh
+fgraph status
+# Backlog (0)
+# In Progress (0)
+# Completed (7)
+#   S-0007  e82af5a  Raise the kinds of work item fgraph takes to Completed from 3 to 4
+#   S-0006  c29f1b7  Raise the kinds of work item fgraph takes to Completed from 2 to 3
+#   S-0005  c399b40  Raise the kinds of work item fgraph takes to Completed from 1 to 2
+#   S-0004  87c0307  Raise the kinds of work item fgraph adds and lists from 1 to 2
+#   S-0003  4f1ae12  Raise the buckets a Story can reach from 2 to 3
+#   ... 2 more
+```
+
+Above the first heading it lists the notes of local/inbox above the Backlog: `Inbox (n)`, then the name of each note, one a line, sorted; nothing when there is none. The folder is the one beside the `.fgraph` the run reads: the record of main on main, that worktree's own in a worktree of a work item. A frame of `fgraph watch` and `fgraph context` list them the same; the JSON holds no such key (S-0204).
+
+A Backlog of five under a plain `fgraph status` lists its first line:
+
+```sh
+fgraph status
+# Backlog (5)
+#   S-0001  [1 T]  Add the show command
+#   ... 4 more
+#   1 can start
+#   next S-0001
+# In Progress (0)
+# Completed (0)
+```
+
+`fgraph status --backlog` lists the whole Backlog and leaves Completed and
+Removed short; `fgraph status --all` lists every item of every bucket, with no such line.
+
+On a terminal `fgraph status` cuts each line to the width of the terminal and
+ends a line it cut with `...`, so every item stays on one line. The commit of
+a completed work item, when it has one, stands before its title, where a cut
+keeps it:
+
+```sh
+fgraph status        # on a terminal 60 columns wide
+# Backlog (0)
+# In Progress (0)
+# Completed (7)
+#   S-0007  e82af5a  Raise the kinds of work item fgraph ta...
+#   S-0006  c29f1b7  Raise the kinds of work item fgraph ta...
+#   ...
+```
+
+Written to a pipe or a file, `fgraph status | less` or `fgraph status > f`,
+every line is whole. Only status is cut, and the frames of `fgraph watch`
+with it; `fgraph show` writes as before.
+
+The headings of status, of a frame and of `fgraph context` are the words
+Backlog, In Progress, Completed and Removed (S-0200, the developer's request of 2026-12-01).
+The JSON of status names the buckets backlog, in-progress, completed and removed, and so
+do the keys of the configuration.
+
+fgraph prints the four buckets in kebab case -- backlog, in-progress, completed, removed -- in
+every text and every JSON document, the developer's decision of 2026-11-23 (S-0137); this
+page names them in its prose as before.
+
+A work item in Backlog is listed with the count of its Tasks in brackets, `[]` while it holds
+none.
+
+`fgraph status` marks the line of a work item in Backlog that waits: it starts
+with `~`, and the line of what it depends on, `-- depends on` and each id it depends on that is not
+completed, stands on a line of its own below it, beginning under its id; that line opens with --.
+The mark is gone once each is completed; a block, marked `!`, says
+`waiting on` a person. A Feature in Backlog carries it when its first work item
+waits.
+
+`fgraph status` counts every work item that can start now, within
+`[development] parallel` less the work items started: first the work items in
+Backlog of a started Feature, then the lines of the Backlog that `fgraph start`
+would take, a work item that waits for nothing or a Feature whose first work
+item waits for nothing, which takes one place. With `parallel = 3` and one work
+item started, two lines can start (S-0003 and S-0004 below: S-0002 waits for
+S-0004, and the limit leaves out S-0005). The text marks none of them: a line of the Backlog
+that can start carries no mark, `[N T]` telling a planned line and `[]` one that is not; which
+lines can start is read from `can_start` of the JSON, from the more-line and from `fgraph start`
+with no id. The marks left are `@`, `~`, `!` and `=>`, the set the developer chose on
+2026-11-23 from three (S-0139): a greater-than sign at the start of a line pasted into Markdown
+opens a quote and a question mark is special in a search by a regular expression, and these
+are neither. The developer dropped the mark of a line that can start, the equals sign, on
+2026-11-24 (S-0152). With `parallel` left out every one that waits for nothing can start;
+with the development off the next to start alone, as before. With the development on a line can
+start only once planned: a work item holds a Task, and a Feature needs Tasks on its first work item alone, the first of its
+Backlog in start order (a later one is refused at its own start for having none); with `development.driver` set to `agent` planned also means each
+work item holds a complexity, and with the driver a developer the Tasks alone
+decide; a line not planned reads `[]`, and with the
+development off the Tasks are not read. The cut Backlog of `fgraph status` and of a frame of `fgraph watch` is followed by three lines of their own, `... N more`, `M can start` and `next ID` (S-0202):
+M counts every item of the Backlog that can start, shown or left out, and ID is the first of
+them, the next to start, shown or hidden; with nothing that can start it reads `... N more`
+with no count and no next. The JSON holds `can_start` and `next_to_start` as before (S-0195). What `fgraph status` and `fgraph watch` name as able to start is held to `limits.started`, the started work items with a blocked one not counted, as well as to `development.parallel`; `limits.agent` is not read by them, `fgraph start` with no id never being refused for it (S-0205). A line whose work item names a file that a started or blocked work item names, outside `development.shared_paths`, is named by neither `can_start` nor `next_to_start`, since `fgraph start` would refuse it for that file (B-0132). No `next` command is added. This replaces the next to start
+alone of S-0086.
+
+```sh
+fgraph status --backlog   # parallel = 3, S-0001 started, S-0002 waits for S-0004
+# Backlog (4)
+# ~ S-0002  []  a second title
+#   -- depends on S-0004
+#   S-0003  []  a third title
+#   S-0004  []  a fourth title
+#   S-0005  []  a fifth title
+# In Progress (1)
+#   S-0001  0/1 T  a first title
+```
+
+With `limits.started` set, `fgraph status` and `fgraph watch` head In Progress with the work items started against the limit, `In Progress (2/3)`, a blocked work item not counted, as the refusal of a start counts. Each work item of the bucket shows the whole days since its start, `3d`, `0d` on the day it started, after its Tasks count. With the limit unset nothing is shown: the heading is its count and no line holds an age. The JSON and the keys of the configuration are unchanged, and `fgraph context` shows neither (S-0217).
+
+```sh
+fgraph status   # limits.started = 3, S-0001 started three days ago, S-0002 one day ago
+# In Progress (2/3)
+#   S-0001  0/1 T  3d  a first title
+#   S-0002  0/1 T  1d  a second title
+```
+
+`fgraph status --board` prints Backlog, In Progress and Completed side by side as three columns, one line per item, `id  title` cut to the column with `...`, each headed as `fgraph status` heads its bucket. Removed and the Inbox are left out; each column holds the first lines the `status.*` cuts allow and ends with `... N more` (`--all` and `--backlog` work as they do for the list). A column is `(width - 6) // 3` wide and the board needs 66 columns, 80 when there is no terminal; on a narrower terminal the list `fgraph status` prints follows one line that says why. `fgraph watch --board` shows the same text under the head line of its frame. No key of the JSON or of the configuration changes. Features nested, marks and the Inbox are not in the board yet (S-0218).
+
+```sh
+fgraph status --board   # 80 columns
+# Backlog (1)              | In Progress (1)          | Completed (1)
+# S-0003  title 3          | S-0002  title 2          | S-0001  title 1
+fgraph status --board   # 50 columns
+# board needs 66 columns, has 50: as a list
+```
+
+`fgraph status --format json` prints the same view as one JSON document another
+tool reads, such as the SessionStart hook of an agent harness: each bucket with
+its count and every item of it, not the top of it, the Tasks of each work item with
+their state, the reason and what a block waits on, the ids a work item waits for,
+and the next to start. A Feature holds in `work_items` every work item under it,
+in any state -- Backlog, started, blocked, completed or removed -- where the text
+lists the started ones and, under a Feature in progress, the completed ones. `text` is the
+default and prints what `fgraph status` has
+always printed; another word is refused naming both, with exit 2. `--all` changes
+nothing for JSON, which lists every item anyway, and neither does `--backlog`;
+`fgraph watch` stays text.
+`fgraph status --format json --short` prints the same document cut for a reader with a bound:
+each bucket with its whole count and its first items, as many as the tops of the configuration
+list, and no Tasks under a work item; `can_start`, `next_to_start` and `ready_for_review` stay
+whole; `--short` changes nothing for text.
+The keys are sorted, so two runs on one record at one time of the clock print the same bytes; every key is
+listed in `docs/domain-model.md`, section Status as JSON.
+
+The document holds the open Risks under `risks`, a list of items shaped as a work item of a
+bucket, `kind` `risk`, in the order they were filed, `[]` for none (S-0318). A Risk is in no
+bucket while it is open, so no `count` and no `can_start` holds it; under `--short` the list is
+whole and a Risk holds no `tasks`. A Risk removed is an item of the bucket `removed`.
+
+The document lists in `can_start` the ids of every work item that can start now, in
+the order of the Backlog, and `[]` for none; `next_to_start`
+stays, the first of them or `null`. It lists in `ready_for_review` the ids of every work
+item marked `@`, in the order the text lists them, and `[]` for none; no item holds a key
+for it.
+
+Every work item of the full document (not of the `--short` one, which the tool `status` of
+`fgraph mcp` prints) holds `flow`: `null` before its start and once removed, else
+`lead_seconds` (from the time it was created to its end), `cycle_seconds` (from its start to its
+end) and `held_share` (the share of its lead time it was held in the Backlog before its start,
+from 0 to 1 in two places). The end of a completed work item is the time it was completed, that
+of one in progress the clock. The text of `fgraph status --times` lists the same on a line below
+the item, `lead 4d, cycle 3d, held 25%`, each time by its largest whole unit, `d`, `h` or `m`;
+the text without `--times`, and `fgraph watch`, list none. A Feature lists none of its own, and
+the read writes nothing.
+
+```sh
+fgraph status --times
+# Backlog (0)
+# In Progress (1)
+#   S-0001  1/2 T  Raise the Stories fgraph lists
+#   lead 4d, cycle 3d, held 25%
+# Completed (0)
+```
+
+```sh
+fgraph status --format json
+# {
+#   "buckets": [
+#     {
+#       "count": 1,
+#       "items": [
+#         {
+#           "agent": null,
+#           "block": null,
+#           "commit": null,
+#           "complexity": null,
+#           "id": "S-0001",
+#           "kind": "story",
+#           "progress": {
+#             "completed": 0,
+#             "total": 1
+#           },
+#           "reason": null,
+#           "state": "started",
+#           "superseded_by": null,
+#           "tasks": [
+#             {
+#               "commit": null,
+#               "id": "T-0001",
+#               "reason": "no key",
+#               "state": "blocked",
+#               "title": "Write the command",
+#               "waiting_on": "developer"
+#             }
+#           ],
+#           "title": "Add the show command",
+#           "waits_for": []
+#         }
+#       ],
+#       "name": "in-progress"
+#     }
+#   ],
+#   "can_start": [],
+#   "next_to_start": null,
+#   "ready_for_review": [],
+#   "risks": []
+# }
+```
+
+The example is cut to one bucket: the document always lists all four, in the order
+of the flow, Removed too, with a count of 0 and an empty list when it holds nothing.
+
+`fgraph status` and `fgraph context` list the open Risks in a block of their own (S-0318), above
+the Backlog and below the Inbox, headed with their count and one line each, `id  title`, in the
+order they were filed; with no open Risk the block is not printed:
+
+```sh
+fgraph status
+# Risks (2)
+#   R-0001  The push of main is refused by the host
+#   R-0002  The record of a worktree is read as that of main
+# Backlog (1)
+#   S-0001  []  Add the show command
+# In Progress (0)
+# Completed (0)
+```
+
+The block lists every open Risk whatever `--all`, `--backlog` and the `status.*` cuts, which cut the
+buckets alone, and it is the same under `--times`, where a Risk holds no times. A Risk under a
+Feature is listed in the block and, with its bucket, in the block of `fgraph show` of the Feature
+(S-0322, under fgraph add risk). An open Risk is no line of the Backlog: it is not in its count, the lines
+`... N more`, `M can start` and `next ID` do not hold it, and `fgraph start` with no id never takes it, whatever
+its complexity. `fgraph status --board` prints the block above its three columns; `fgraph watch`
+still leaves the Risks out and warns of them. The JSON of status holds the open Risks under
+`risks` (see Status as JSON of `docs/domain-model.md`). A Risk removed is a line of Removed with its
+reason, one item of the cut `status.removed` as any other, and not in the block; one removed with
+its Feature is on no line of its own, as the work items removed with it.
+
+`fgraph status` lists a Feature inside its bucket, as one line in place of
+its work items: its id, its progress and its title. Here a Story that stands
+alone, S-0002, was added after the Feature, and the Story under the Feature
+is on no line of its own:
+
+```sh
+fgraph status --backlog
+# Backlog (2)
+#   F-0001  [1 W]  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
+# In Progress (0)
+# Completed (0)
+```
+
+The count of a Feature: a Feature of the Backlog reads [n W], n the work items
+it holds, [] when it holds none. A Feature in progress reads `n/m W`, the work
+items of the Feature completed of all it holds, so one of three completed reads
+`1/3 W`, and two are still to be done. A removed work item is counted in
+neither number. A Feature under Completed is listed with its commit and no
+count of its work items.
+
+A Feature holds a place of its own in the Backlog: it joins the end when it
+is added, after the work items and the Features `fgraph reorder` placed and
+those added before it, and `fgraph reorder` places it as a work item (under fgraph reorder).
+It is counted once, beside the heading and toward the top of it (below). Its
+work items in Backlog are listed on no line of their own. A completed one of a
+Feature in progress stays listed under its line, counted beside no heading; those
+of a completed or a removed Feature stay on no line. They are counted in its
+progress, and `fgraph show F-0001` lists each with its bucket. A removed one keeps its line under
+Removed, unless the Feature itself is removed: that Feature is listed there
+in place of its work items (under fgraph remove).
+
+The started Feature is listed under InProgress, and its started work item
+under its line, indented, with its progress and its Task being worked:
+
+```sh
+fgraph status
+# Backlog (1)
+#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
+# In Progress (1)
+#   F-0001  0/1 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#     S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+#       => T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
+# Completed (0)
+```
+
+The lines under a Feature belong to it: they count neither beside the heading
+nor toward the top of the heading.
+
+### fgraph watch
+
+`fgraph watch` follows the record live: a frame opens with one line of its
+own, the work items of the record completed of those it holds and
+the time of the frame, and a second, `record: <path>`, the record it reads:
+the `.fgraph` the run reads, the record of main on main and that worktree's own
+in a worktree of a work item. Then it lists what `fgraph status` lists: the block of the open
+Risks, `Risks (n)`, whatever `watch.buckets` says (S-0325), then the buckets
+`watch.buckets` names; the line is cut to the width and counts toward the
+height as any other, so on a short terminal the block is kept before the Backlog. Watch writes a frame, waits 5 seconds and writes the
+next, each frame read anew from the record. On a terminal a frame replaces
+the one before it, each line cut to the width the terminal has then, and a
+frame as tall as the terminal or taller is cut to one line under its height,
+its last line naming the lines it left out (`... 5 more lines`); written to a
+pipe or a file the frames follow each other, every line whole, each one
+reaching the pipe as it is written, so `fgraph watch | cat` shows a frame
+every interval. Ctrl-C ends
+it, with exit 0:
+
+```sh
+fgraph watch            # a frame every 5 seconds, until Ctrl-C
+fgraph watch -n 2       # a frame every 2 seconds; -n 0.5 for two a second
+fgraph watch --all      # every item in each frame, as fgraph status --all
+fgraph watch --backlog   # the whole Backlog in each frame
+fgraph watch --count 3  # three frames, then exit 0
+```
+
+```sh
+fgraph watch --count 1
+# 12/40 W  2026-11-23 14:05:09+00:00
+# record: /path/to/project/.fgraph
+# Backlog (28)
+#   S-0041  []  Raise the kinds of work item fgraph adds from 1 to 2
+# ...
+```
+
+The count is that of every work item, under a Feature or standing alone, a
+removed one not held; the time is the one the clock of the run gives, in the zone `time.zone`
+names with its offset (`2026-01-02 01:30:00+02:00`), in UTC (`+00:00`) left out.
+`fgraph status` prints no such line and its JSON holds no such key.
+The `record:` line is cut to the width as any other line (S-0201).
+
+Every other time that fgraph prints in text is a day: with `time.zone` left
+out, the day in UTC followed by UTC, as 2026-01-01 UTC (S-0197); set, the day
+in the zone said by its abbreviation, as 2026-01-02 EET, and in summer
+2026-07-02 EEST (S-0277). So it is in `show`, `knowledge`, `about`, `brief`
+and `context`. The times of the JSON hold +00:00 whatever the zone.
+
+A frame shows the block of the open Risks and the buckets `watch.buckets` names.
+
+So a Story started while `fgraph watch` runs is listed under InProgress in
+its next frame, and on main the frames read a started Story where its Tasks
+are written, as `fgraph status` does. A `-n` or a `--count` that is no
+positive number exits 2 and writes no frame.
+
+### fgraph flow
+
+`fgraph flow` (S-0219) prints the flow of the whole record: for the last 4 weeks, `--weeks N`, the
+work items completed per week, this week first, a week being 7 x 24 hours ending at the clock; and
+the median and the longest cycle time of the last 10 completed work items, `--last N`, each from
+its start to its completion by its largest whole unit, `d`, `h` or `m`, with the id of the
+longest. A work item counts in the week its completion falls in; Features, Tasks and removed items
+are not counted, and a work item completed with no start is counted per week and left out of the
+cycle time. Beside the work items completed, each week also counts the terms added per week, the
+knowledge lines noted per week and the knowledge lines superseded per week, in the same windows: a
+term at the time it was added, a knowledge line of a work item or Feature at the time it was noted
+(progress is not counted), and a superseded line once, in the week of the first line that
+supersedes it. `--format json` prints the same numbers as one document with the sorted keys
+`cycle`, `knowledge` (with `noted` and `superseded`), `terms` and `throughput`; with no completed
+work item the median and the longest are `none` in the text and `null` in the document. It reads
+the clock, writes nothing and takes no lock; a count below 1 or a format other than `text` and
+`json` is refused with exit 2.
+
+```sh
+fgraph flow
+# throughput, completed per week, last 4 weeks
+#   this week  2  terms 1  noted 1  superseded 1
+#   1 week ago  1  terms 0  noted 0  superseded 0
+#   2 weeks ago  0  terms 0  noted 0  superseded 0
+#   3 weeks ago  0  terms 0  noted 0  superseded 0
+# cycle time, last 10 completed work items
+#   median 2h, longest 1d (S-0001)
+```
+
+```sh
+fgraph flow --weeks 2 --last 1 --format json
+# {
+#   "cycle": {
+#     "count": 1,
+#     "longest": {
+#       "id": "S-0002",
+#       "seconds": 7200
+#     },
+#     "median_seconds": 7200
+#   },
+#   "knowledge": {
+#     "noted": {
+#       "weeks": [
+#         1,
+#         0
+#       ]
+#     },
+#     "superseded": {
+#       "weeks": [
+#         1,
+#         0
+#       ]
+#     }
+#   },
+#   "terms": {
+#     "weeks": [
+#       1,
+#       0
+#     ]
+#   },
+#   "throughput": {
+#     "weeks": [
+#       2,
+#       1
+#     ]
+#   }
+# }
+```
+
+`fgraph flow --about TERM` (S-0295) prints the movement of one term in the same weeks, `--weeks N`,
+this week first: the work items completed directly about the term, never about a term below it, and
+the commits that changed a file of the term. The files of a term are those `fgraph about TERM`
+lists, with the coarseness that read states (a file of an item about two terms is carried by both,
+and the folder of the record is left out); a commit is any commit of the history of the checkout,
+whichever item made it or none, counted once whatever the number of its files, in the week of its
+committer date, a merge by what it brought to its first parent, so a commit of a side branch is not
+counted on its own date. Outside a git work tree the term has no file and the commits are 0. Then
+it lists the open Bugs about the term, those in the Backlog or in progress, and the work items
+about it that can start, read as `fgraph status` reads it, with the limit of the configuration;
+each by its id, a Feature never. `--format json` prints the same numbers as one document with the
+sorted keys `about`, `can_start`, `commits`, `completed` and `open_bugs`. `--last` is read and not
+used with a term. A name that is no term is refused with exit 2, naming it. `fgraph flow` with no
+`--about` prints what it printed before.
+
+```sh
+fgraph flow --about shipment --weeks 3
+# term shipment, last 3 weeks
+#   this week  completed 1  commits 1
+#   1 week ago  completed 1  commits 1
+#   2 weeks ago  completed 0  commits 1
+# open Bugs (2)
+#   B-0001
+#   B-0002
+# can start (1)
+#   S-0004
+```
+
+```sh
+fgraph flow --about shipment --weeks 3 --format json
+# {
+#   "about": "shipment",
+#   "can_start": [
+#     "S-0004"
+#   ],
+#   "commits": {
+#     "weeks": [
+#       1,
+#       1,
+#       1
+#     ]
+#   },
+#   "completed": {
+#     "weeks": [
+#       1,
+#       1,
+#       0
+#     ]
+#   },
+#   "open_bugs": [
+#     "B-0001",
+#     "B-0002"
+#   ]
+# }
+```
 
 ## Terms, links, briefs and the tools of an agent
 
@@ -146,14 +3810,6 @@ A term is of the process of fgraph when its name is one of the 22 fgraph holds
 feature, gate, in-progress, knowledge-line, landing, planned, record, removed,
 spike, story, task, term, upkeep, work-item), of the project otherwise; nothing
 in its file says which.
-
-A term nothing names is removed with `fgraph remove NAME --reason TEXT`, on main alone like
-the add; it prints `removed NAME`, its file is deleted and its commit is `fgraph: remove term
-NAME: REASON in the record`. It is refused, exit 2 and nothing written, for a term an item
-(whatever its bucket) or a knowledge line is about, a term another term names with `is-a` or
-`part-of`, a term a declared relation names at either end or as its name, a term of the process
-and a call with `--superseded-by`; a knowledge line is never
-removed, so a term a line is about stays.
 
 Two terms are related by one of the two kinds fgraph keeps, `is-a` or `part-of`, with `fgraph
 relate`; each side shows the relation:
@@ -320,120 +3976,6 @@ flowchart TD
 Any other term named alone, several names and a name given with `--category` narrow the diagram
 as before; `--category` keeps of a workflow drawn its terms of that category alone.
 
-The meaning of a term is changed in place with `fgraph amend` and `--means`:
-
-```sh
-fgraph amend gate --means "a check a work item passes before it lands"
-```
-
-The term keeps its relations and its day added, and the items and the knowledge lines about it
-stay about it. The old meaning is kept in git alone, in the history of the record: the commit
-says `amend term gate`, and no Decision line is written. It is written on `main` alone, as
-`fgraph add term` is, and exits 2 writing nothing for a term the record lacks, a blank meaning, no
-`--means`, another option beside it, and `--means` on the id of a work item, a Feature or a Task.
-The meaning of a term of the process is reworded as that of any term is, and the amend prints
-`amended gate`; a term of the process keeps its name and its side, which `--name` and `--side`
-below refuse to change.
-
-A term is renamed with `fgraph amend` and `--name`:
-
-```sh
-fgraph amend widget --name gadget
-```
-
-It prints `renamed widget to gadget`. The term keeps its meaning, its day added and its relations
-under the new name, and every other term related to it, every work item and Feature about it, in
-any state, and every knowledge line about it follow to the new name, all in one commit,
-`rename term widget to gadget`; `fgraph about gadget` lists what `fgraph about widget` listed, and
-`widget` is no term. The old name is kept in git alone. It is written on `main` alone, and exits 2
-writing nothing for a term of the process, old or new, a term the record lacks, a new name the
-record holds already or that is no term name, a started or blocked work item or Feature about the
-term or holding a line about it (its file on its branch would conflict at the landing), another
-option beside `--name` and `--name` on the id of a work item, a Feature or a Task.
-
-A term of the project is given a category, and takes it back, with `fgraph amend` and `--category`:
-
-```sh
-fgraph amend customer --category actor
-fgraph amend customer --category none
-```
-
-The first prints `gave customer the category actor` and the second `took back the category of
-customer`. The category is one of `workflow`, `activity`, `actor` and `relation`, kept in the file of
-the term as `category = "actor"`, written when it is set alone, so the file of a term with none is as
-it was; the commit says `give term customer the category actor` or `amend term customer`. A term
-with a category is no project term with no module: `fgraph shortfall` and `fgraph shortfall --since REF`
-leave it out of `term-no-module`, and a term that nothing is about is still named. A rename keeps the
-category. `fgraph add term` takes none. It is written on `main` alone, and exits 2 writing nothing,
-with one line each: `gate cannot take a category: it is a term of the process` for a term of the
-process on either side; `customer is of the category actor already`; `customer has no category` for
-`none` on a term with none; `customer has the category actor: take it back with --category none` for
-`--side process` on a term with one; `customer has no --means: --category is given alone` for another
-part of the amend beside it; `S-0001 has no category: only a term is given one by it` for the id of
-an item; the argparse line, naming the four words and `none`, for a word outside them; and
-`customer is not given a category here: the branch wi/S-0001-the-title writes S-0001 alone` on the
-branch of a work item. A record read by an fgraph older than this one is refused whole, as `PATH holds
-no term: category is no key of the file`, once a term of it has a category: restart each `fgraph mcp`
-and `fgraph watch` of that repository on the new version before the first category is written.
-
-A term of the project is put on the side of the process, and back, with `fgraph amend` and
-`--side`:
-
-```sh
-fgraph amend widget --side process
-fgraph amend widget --side project
-```
-
-The first prints `put widget on the side of the process`, and `fgraph terms` then lists it under
-`process`; the second takes it back and prints `put widget on the side of the project`. The side is
-kept in the file of the term as `side = "process"`, written for the process alone, and the commit
-says `put term widget on the side of the process`. A term put on the process is still amended,
-renamed and removed, and a rename keeps its side. It is written on `main` alone, and exits 2
-writing nothing, with one line each: `gate cannot be put on a side: it is a term of the process`
-for one of the 22 names, either side; `widget is of the process already` (or `of the project`) for
-a term on that side already; `widget has no --means: --side is given alone` for another part of
-the amend beside `--side`; `S-0001 has no side: only a term is put on a side by it` for the id of
-an item; and `widget is not put on a side here: the branch wi/S-0001-the-title writes S-0001
-alone` on the branch of a work item.
-
-An add of a Story, an Upkeep, a Bug, a Spike, a Risk or a Feature given no `--about` still
-exits 0 and prints its `added ID` line alone on stdout. On stderr it writes one line,
-`fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM`, naming
-the item and the amend that tags it (S-0215); `fgraph shortfall` lists every item about no term. `fgraph add task` is never warned about `--about`, as it takes
-no `--about`. An add of a Task whose description names a bare file after the first of a group, as
-`Changes tests/item/a.py, b.py`, writes one line on stderr per bare name, naming it and the path it
-means: `fgraph: warning: T-0001: b.py names no file: write its path from the repository root, as
-tests/item/b.py` (S-0300). An add of a Task whose title opens with `Handle`, `Update` or `Work on`
-writes one line on stderr naming that verb and asking for the verb of the change in its place: `fgraph: warning: T-0001: the title opens with Update, which names no change: write the verb of the change in its place, as Add or Change` (S-0301). An add of a term of the process (`fgraph add term gate`, a name of the process)
-is taken and writes one line on stderr, naming it and saying what it cannot be
-(`fgraph: warning: gate is a term of the process: it cannot be removed or renamed, and it stays
-on the side of the process`, B-0136). A term of the project is never warned. An add of
-a guard Task of a Spike whose title, output or description holds a word that `fgraph complete`
-reads as a path, with the development on, writes one line on stderr, exit 0, naming the words:
-`fgraph: warning: T-0001 is a guard Task of a Spike whose brief reads as paths: wi/; fgraph complete asks its commit to change one of them: write the brief without them` (B-0183).
-
-An item and a line of knowledge name the terms they are about, with `--about`
-once per term. `fgraph note`, `fgraph add` of a work item or a Feature and
-`fgraph amend` of one in Backlog take it; `fgraph amend S-0001 --about none` takes
-every term of the item away. A term the record holds none of exits 2, names `fgraph
-add term` and writes nothing. On the branch of a work item the terms are those of
-`main`, a term added there after the branch was cut included. `fgraph show` of
-an item lists its terms and, after each line, the terms of the line; `fgraph show`
-of a term lists, after its relations, the items about it and the lines about it,
-each with the id of its item; `fgraph knowledge --about gate` lists the lines
-about that term alone:
-
-```sh
-fgraph add story "Hold the landing" --given a --when b --then c --about gate
-fgraph note S-0001 --decision "a gate runs on main" --about gate --about lane
-fgraph amend S-0001 --about lane
-fgraph show S-0001          # about  lane, and the line: decision  2026-11-22 UTC  a gate runs on main  (about gate, lane)
-fgraph show gate            # gate, with the lines: items  S-0001, knowledge  S-0001  decision  2026-11-22 UTC  a gate runs on main
-fgraph show S-0001#1        # that line whole: its day, kind, ref, text, mark, terms, files, superseded by
-fgraph knowledge --about gate
-# 2026-11-22 UTC  decision  S-0001#1  a gate runs on main  (about gate, lane)
-```
-
 The steps of done of a completed work item end the text of `fgraph show` under
 `Done`, and its JSON holds them under `done`, `null` until the work item is
 completed: the six steps
@@ -463,23 +4005,6 @@ fgraph show S-0001
 #   installed  off
 ```
 
-A Story, an Upkeep, a Bug, a Spike and a Risk carry a complexity, `low`, `medium` or
-`high`, none when it is left out: `fgraph add` takes `--complexity`, and `fgraph
-amend` takes it in Backlog alone, in place of the one the item had. Every move
-carries it. `fgraph show` lists it, after the terms, only when there is one, and
-every work item of `fgraph status --format json` holds `complexity`, the word or
-`null`; the text of `fgraph status` does not change. Any other word exits 2,
-names the three and writes nothing. Which model a complexity maps to stays
-outside fgraph, with whoever hands the item to an agent:
-
-```sh
-fgraph add story "Hold the landing" --given a --when b --then c --complexity high
-fgraph amend S-0001 --complexity medium
-fgraph show S-0001          # the line: complexity  medium
-fgraph add story "Hold" --given a --when b --then c --complexity huge
-# fgraph: error: --complexity 'huge' is none of low, medium, high
-```
-
 A work item that has a counterpart in the tracker keeps its external name, the
 name the tracker gave the counterpart, as the key `external_name` of its file,
 beside its id. Every move keeps it. `fgraph show` lists it after the bucket,
@@ -487,18 +4012,6 @@ only when there is one, and `fgraph show --format json` holds `external_name`,
 the name or `null`:
 
 ```sh
-fgraph show S-0001          # the line: external name AB#7
-```
-
-An item made by hand in the tracker takes its name at the add: `fgraph add story`,
-`upkeep`, `bug`, `spike` and `feature` take `--external-name NAME` (the tools of
-fgraph mcp the field `external_name`), once, at the add; `fgraph add task` and
-`fgraph add term` take none. A blank name exits 2 with `an external name is
-never blank`, and a name another work item or Feature holds, in any bucket, exits 2
-with `AB#7 is already the external name of S-0001`; nothing is added:
-
-```sh
-fgraph add story "Made by hand" --given a --when b --then c --external-name AB#7
 fgraph show S-0001          # the line: external name AB#7
 ```
 
@@ -933,46 +4446,6 @@ fgraph brief S-0002 --not-named
 # (error output) checkout of main: other.txt
 ```
 
-Then `fgraph commit T-0001 --message TEXT` commits them: every file changed and not committed in
-the work tree of the started Task, in one commit whose message is the text given with the ids of
-the work item and the Task at its end. A message that already ends in those ids, in either spelling, has them stripped first, so they are cited once, and the error output then says one line for it (B-0117). It commits a named file removed with `git rm` and both
-paths of a named `git mv`, so the brief names both paths of a rename (B-0062). It says the sha, which `fgraph complete` takes, and does
-not complete the Task. It commits every changed file that its brief names, whatever the title or expected output of another open Task of the work item names, with no warning about another Task's file (B-0133); a changed file its brief does not name is refused (B-0098). It runs the check of the Task first, in the worktree of the work item, files not committed
-included, and a check that exits with another status than 0 refuses the commit, exit 2, with
-`T-0001 cannot commit: its check "<command>" exited with status <n>` (B-0093); a Task with no
-check runs none. The commit of the last open Task of a work item, every other Task of it
-completed or removed, then runs the gate of `development.gate` in the worktree, after the check
-of the Task, and a gate that exits with another status than 0 refuses the commit, exit 2, with
-`T-0001 cannot commit: it is the last open Task of S-0001 and its gate development.gate =
-"<command>" exited with status <n> -- nothing is committed`. No gate is run with another Task
-open, with no gate set, with the development off or with the work item blocked; `fgraph land`
-keeps its own run of the gate. The tool commit of `fgraph mcp` answers that refusal as a tool error whose text holds the last 20 lines the gate printed, before its refusal line, and the tool land answers a refused gate the same way; the command line prints the gate's output as it runs, as before. A changed file the brief does not name refuses the whole commit,
-exit 2, and nothing is committed:
-
-```sh
-fgraph commit T-0001 --message 'fix: name the gate'
-# committed T-0001 of S-0001 at 3e9ae5c...
-fgraph complete T-0001 --commit 3e9ae5c
-# a file the brief does not name:
-# fgraph: error: T-0001 cannot commit: its brief does not name other.txt -- nothing is committed; take each back or have the brief name it
-```
-
-A `fgraph complete` at a sha whose brief names a file is refused, exit 2, when the commit
-changes none of the files its brief names: a sha of an older commit or of the record alone, as
-`T-0001 cannot complete: the commit SHA changes none of the files its brief names; its brief reads as paths: WORDS` (B-0135, B-0183), WORDS being each word read as a path, sorted and joined by `, `; a
-brief that names no file is not judged.
-
-A commit made in the worktree of a work item also reads the checkout of main: each file changed
-and not committed there, never a path git ignores and never a file of the record, is named by
-one warning line on the error output, exit 0, the commit made as before. Under the trunk the
-checkout is the tree of the commit and nothing is said.
-
-```sh
-fgraph commit T-0001 --message 'fix: name the gate'
-# committed T-0001 of S-0001 at 3e9ae5c...
-# fgraph: warning: the checkout of main holds changes not committed: other.txt -- the commit of T-0001 leaves them where they are
-```
-
 A PreToolUse hook asks before a write whether the brief allows it: `fgraph scope PATH` exits 0
 when the brief of the started Task names the path or git ignores it, 1 with one line on the error
 output when it does not, and 2 on a refusal. The tree of the path decides the work item, wherever
@@ -1228,14 +4701,6 @@ out: `fgraph show f15`, `f-15`, `F15` and `f-0015` each show F-0015. What
 fgraph show f15             # shows F-0015, as fgraph show F-0015 does
 ```
 
-A term is never named as such a spelling: `fgraph add term` refuses it, and a term
-added before under such a name keeps its file.
-
-```sh
-fgraph add term f15 --means "a meaning"
-# fgraph: error: 'f15' reads as the id F-0015: a term name is no id
-```
-
 `fgraph --help` prints the menu of the commands, and every command prints its
 own help, its usage and its options, with `--help` or `-h`. Neither needs a
 record:
@@ -1258,13 +4723,6 @@ fgraph start --help
 #                 item; read with the development on
 ```
 
-`fgraph start T-nnnn` of a Task whose check already passes before any work starts it and
-says so on stderr, as a warning, the stdout line unchanged and the exit status 0:
-`fgraph: warning: T-0001 starts with its check already passing: make test exits 0 before any work, so fgraph complete refuses it when its commit changes no file under development.test_paths; if the check is meant to pass on its first run, remove T-0001 and add it again with fgraph add task --guard`.
-The check runs once, silently, through the red runner before the start, in the worktree of the
-work item, else the folder of the command. A guard, a Task with no check and a Task whose check
-fails print no warning; the tool start of `fgraph mcp` gives the same warning on stderr.
-
 `fgraph --version` prints the version of the installed fgraph on one line, and
 exits 0; it needs no record either. It is the version of the wheel, the one
 `pyproject.toml` holds, which `fgraph release` bumps only where `delivery.bump` is set (see below):
@@ -1273,9 +4731,6 @@ exits 0; it needs no record either. It is the version of the wheel, the one
 fgraph --version
 # fgraph 0.21.0
 ```
-
-`fgraph add --help` lists the kinds it adds, and each kind prints its own:
-`fgraph add story --help`.
 
 `fgraph init` makes the record: with `--dir PATH`, the record at the path, the same
 path every later command is given; else with the key `fgraph.record` set, the
@@ -1349,607 +4804,6 @@ file of the old board, and `fgraph show` alone answers an E-, W- or T- id so.
 expected output, check and state -- and names the archive only for an id the
 record does not hold (B-0061).
 
-Add a Story with its
-title and its one Given / When / Then, then list the record by bucket. The
-title names the outcome: a directional verb, the target metric or behavior,
-and the quantified shift or target state (`docs/domain-model.md`, Titles):
-
-```sh
-fgraph add story "Raise the Stories fgraph lists under Backlog from 0 to 1" \
-  --given "a record with no items" \
-  --when "a Story is added" \
-  --then "fgraph status lists it under Backlog"
-# added S-0001
-
-fgraph status
-# Backlog (1)
-#   S-0001  []  Raise the Stories fgraph lists under Backlog from 0 to 1
-# In Progress (0)
-# Completed (0)
-```
-
-A Story may state its Then as invariants instead, each an `--invariant` that
-holds after the When, given once per invariant, two or more (S-0251, S-0278).
-Exactly one of `--then` and `--invariant` is given:
-
-```sh
-fgraph add story "Raise the forms of a Then from one to two" \
-  --given "a record with no items" \
-  --when "a Story is added with its invariants" \
-  --invariant "fgraph show prints each invariant on a line of its own" \
-  --invariant "the JSON holds the invariants as a list"
-# added S-0002
-
-fgraph add story "a title" --given G --when W --then T --invariant I
-# fgraph add story: error: argument --invariant: not allowed with argument --then
-
-fgraph add story "a title" --given G --when W
-# fgraph add story: error: one of the arguments --then --invariant --case is required
-
-fgraph add story "a title" --given G --when W --invariant I
-# fgraph: error: a Then stated in invariants takes 2 invariants or more, not 1
-
-fgraph add story "a title" --given G --when W --invariant I --invariant " "
-# fgraph: error: invariant 2 is empty
-
-fgraph add story "a title" --given G --when W --rule R
-# fgraph add story: error: --rule is renamed --invariant
-```
-
-Each exits 2 and adds nothing. `--rule`, the name of the option before S-0278,
-is refused as renamed to `--invariant` on `add story`, `add upkeep` and
-`amend`, and is not kept as an alias; a work item file that holds the key
-`rules` in its criterion is still read, and written back with the key
-`invariants`. An Upkeep takes the forms of a Story: one of `--then`,
-`--invariant` or `--case`, given as for a Story.
-
-A Story may state its Then as cases too, each a `--case 'INPUT=>OUTPUT'` with
-the input and its output, split at the first `=>`, given once per case, two or
-more (S-0252). Exactly one of `--then`, `--invariant` and `--case` is given, the
-usage reads `(--then STATE | --invariant INVARIANT | --case INPUT=>OUTPUT)`, and an input
-or an output holds one line:
-
-```sh
-fgraph add story "Raise the forms of a Then from two to three" \
-  --given "a record with no items" \
-  --when "a Story is added with its cases" \
-  --case "fgraph show S-0003=>each case on a line of its own" \
-  --case "fgraph show S-0003 --format json=>the cases as a list"
-# added S-0003
-
-fgraph add story "a title" --given G --when W --case "no arrow"
-# fgraph add story: error: argument --case: 'no arrow' is not INPUT=>OUTPUT
-
-fgraph add story "a title" --given G --when W --case "a=>b"
-# fgraph: error: a Then stated in cases takes 2 cases or more, not 1
-
-fgraph add story "a title" --given G --when W --case "a=>b" --case "c=> "
-# fgraph: error: case 2 output is empty
-
-fgraph add story "a title" --given G --when W --invariant I --case "a=>b"
-# fgraph add story: error: argument --case: not allowed with argument --invariant
-```
-
-Each exits 2 and adds nothing. `fgraph show` and `fgraph brief` print each case
-as `case N`, its input, `=>` and its output; with `--format json` the
-`criterion` holds `cases` as a list of `input` and `output`, `null` for every
-other form:
-
-```sh
-fgraph show S-0003
-# S-0003  Raise the forms of a Then from two to three
-#   bucket       backlog
-#   given        a record with no items
-#   when         a Story is added with its cases
-#   case 1       fgraph show S-0003 => each case on a line of its own
-#   case 2       fgraph show S-0003 --format json => the cases as a list
-# Tasks (0)
-```
-
-`fgraph show` and `fgraph brief` print the Given, the When and each invariant
-on a line of its own, an invariant of several lines under the column of its
-first value; with `--format json` the `criterion` holds `invariants` as a list
-of texts, `null` for every other form:
-
-```sh
-fgraph show S-0002
-# S-0002  Raise the forms of a Then from one to two
-#   bucket       backlog
-#   given        a record with no items
-#   when         a Story is added with its invariants
-#   invariant 1  fgraph show prints each invariant on a line of its own
-#   invariant 2  the JSON holds the invariants as a list
-# Tasks (0)
-```
-
-`fgraph amend` rewrites the Then of a Story or an Upkeep in Backlog between its
-forms (S-0257): `--invariant`, once per invariant, or `--case 'INPUT=>OUTPUT'`,
-once per case, two or more, in place of the Then it had, and `--then` turns
-invariants or cases back into one state. The Given and the When stay, and `fgraph show` prints
-the form last given. A started one takes them with `--deviation`, as any amend:
-
-```sh
-fgraph amend S-0002 --invariant "the first invariant" --invariant "the second invariant"
-# amended S-0002
-
-fgraph amend S-0002 --case "a=>b" --case "c=>d"
-# amended S-0002
-
-fgraph amend S-0002 --then "one state"
-# amended S-0002
-
-fgraph amend S-0002 --then T --invariant I
-# fgraph amend: error: argument --invariant: not allowed with argument --then
-
-fgraph amend S-0002 --invariant I
-# fgraph: error: a Then stated in invariants takes 2 invariants or more, not 1
-
-fgraph amend B-0001 --invariant I1 --invariant I2
-# fgraph: error: B-0001 has no invariants: it states what is observed and expected, its steps and what it was seen on
-
-fgraph amend S-0002 --rule R
-# fgraph amend: error: --rule is renamed --invariant
-```
-
-Each refusal exits 2 and amends nothing; a Bug, a Spike, a Feature or a Task is
-refused `--invariant` and `--case` naming the part.
-
-fgraph prints the four buckets in kebab case -- backlog, in-progress, completed, removed -- in
-every text and every JSON document, the developer's decision of 2026-11-23 (S-0137); this
-README names them in its prose as before.
-
-A work item in Backlog is listed with the count of its Tasks in brackets, `[]` while it holds
-none.
-
-Write the Tasks of a Story, then show it with them. A Task title is
-an action verb and its work object, with no arrow or target state; `--output`
-says what is there once the Task is completed, the result written once:
-
-```sh
-fgraph add task "Add the show command to src/flowgraph/cli.py, listing a Story" \
-  --parent S-0001 \
-  --output "changed: src/flowgraph/cli.py gains the show command"
-# added T-0001 to S-0001
-
-fgraph show S-0001
-# S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1
-#   bucket       backlog
-#   given        a record with no items
-#   when         a Story is added
-#   then         fgraph status lists it under Backlog
-# Tasks (1)
-#   T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
-#     expected output  changed: src/flowgraph/cli.py gains the show command
-```
-
-`--description "<text>"` adds free text to a Story or a Task. A blank title or
-part exits 2 and is named; so does a parent, or a Story to show, that the
-record does not hold. Each Story is one file, `items/S-0001.toml`, in the
-record, with its Tasks inside it; a Task id, `T-0001`, counts across the
-record. In a git repository it counts across the worktrees too: the next Task
-id is one above the highest in the record of main and of every worktree, so a
-Task added on a branch never takes an id main hands out meanwhile.
-
-With the development on (`development.enabled`), a Task is added with the
-command that checks it, `--check COMMAND`, which `fgraph show` lists under the
-Task; without it the add exits 2 naming `--check`, and a blank command is
-refused. A Spike holds one Task: added to a Spike with no `--check`, it is a
-guard whose check fgraph builds, `fgraph show Q-0001 --format json | jq -e
-'.progress[] | select(.text | startswith("Proposed answer: "))'`, which needs
-`jq` on the machine that completes it; a `--check` given on the first Task of
-a Spike is taken as it is; a second Task of a Spike, a removed one not
-counted, exits 2 with `fgraph: error: Q-0001 holds its one Task, T-0001: a Spike holds one Task`.
-A check in the form of board 1, a command then `->` and an expected
-result, is refused at `fgraph add task --check` and at `fgraph amend --check`
-with `fgraph: error: a check takes no -> with an expected result: it is one
-shell command judged by its exit status -- the shell reads a bare -> as a redirection into a file`,
-since the shell would redirect the output into a file and judge the command
-before the arrow alone; an arrow inside quotes, as
-`grep -q 'a -> b' README.md`, is taken; and a check a record already holds in
-that form is left as it is, read and run as before. With the development off, `--check` exits 2 naming
-`development.enabled`. `--guard` with `--check` adds a Task whose check is meant
-to pass on its first run, so `fgraph complete` asks no red of it, and `fgraph
-show` lists `guard yes` under it: `fgraph add task "Keep make check green"
---parent S-0001 --output "..." --check "make check" --guard`; `--guard` with no
-check is refused. `fgraph amend T-0001 --guard` makes the check of a Task in Backlog a guard, and left out the kind of its check is kept. An add of a Task with no `--guard` whose title, output and description
-name only files under `development.test_paths` (`tests/` by default) warns on stderr and names `fgraph amend T-0001 --guard`: the red proof takes those files from the commit given, so the check cannot
-show red at `fgraph complete`. A Task added before holds no check and is read, started
-and completed as it was. `fgraph complete` of a Task that holds a check runs it,
-in the worktree of its work item, and writes what it prints as it prints it. A
-check that exits with another status than 0 refuses the complete with exit 2,
-naming the Task, the command and the status; nothing is written and the Task
-stays started. A check that passes completes the Task as before. The complete
-then runs the check once more, at the parent of the first commit on the branch
-whose subject cites the Task, as `fgraph commit` writes it (`feat: ...
-(S-0001, T-0001)`), in a worktree of its own that it removes after. Where no commit cites the Task, before is the parent of the commit given to `fgraph complete` That
-run is silent: neither a line of fgraph nor any output of the check
-reaches stdout or stderr, whatever its exit status, so a complete that succeeds
-shows only the run on the worktree. The files under `development.test_paths` (`tests/` by default) are those of the
-commit given, not of the parent, so a Task whose one commit edits a test and the
-source it tests is red there. Where the check exits 0 there, the check could not fail, so the complete is refused
-with exit 2 and nothing is written, the line saying its check
-exits 0 before its first work commit and naming the way out: remove the Task
-and add it again with `fgraph add task --guard`. A Task added with `--guard`
-asks no such proof, and neither does a Task with no check, a complete with no
-commit or work that no commit subject cites. Last, where `development.lint` is set, the complete runs it
-through the shell in the top of the work tree, with the files the commit changed outside the record, and that
-still exist, appended; a non-zero status refuses the complete with exit 2 and nothing written, the line
-`T-0001 cannot complete: development.lint = "CMD" exited with status N` followed by the last 10 lines the
-command said, and the Task stays started. A pass is silent; the key unset, the development off and a commit with no such file
-run nothing. Only the
-complete of a Task runs a check: the complete of a work item and `fgraph land`
-run none.
-
-```sh
-fgraph add task "Add the show command" --parent S-0001 \
-  --output "changed: cli.py" --check "make test"
-# added T-0001 to S-0001
-fgraph complete T-0001 --commit 677f9b0
-# fgraph: error: T-0001 cannot complete: its check "make test" exited with status 2
-fgraph complete T-0001 --commit 8c1d2e4
-# fgraph: error: T-0001 cannot complete: its check "make test" exits 0 before its first work commit 8c1d2e4 -- nothing is written; if it is a guard, remove T-0001 and add it again with fgraph add task --guard
-```
-
-The complete of a Task also reads the files its commit changed and refuses one
-the title, the output and the description of the Task do not name, by its path
-from the top of the repository or by a directory of two segments or more with a trailing slash (src/flowgraph/ names its files, src/ names none), a line
-number or a test name after a colon cut, so `src/a.py:12` names `src/a.py`; a word holding `*`, `?` or `[` is a glob that names a kind of
-file, never one file, so it names none (`test_*.py` names no file, B-0171); each text
-is read up to the words `Out of bounds:` alone, so what a Task puts out of bounds after them
-names no file (B-0053), and `fgraph commit` and `fgraph brief --not-named` read the same.
-The words `Read only:` end a text the same way, for a file a Task cites and does not
-change: a start beside a work item that changes it is not refused, and a commit that
-changes it is (B-0195). A file the commit renamed counts by its old path and by its new one,
-so a rename of a file the brief names by its new path alone is refused for the old (B-0222). The
-files of the record are never asked; with the development off nothing is asked:
-
-```sh
-fgraph complete T-0001 --commit 3e9ae5c
-# fgraph: error: T-0001 cannot complete: the commit 3e9ae5c changed what its brief does not name: docs/notes.md
-```
-
-A work item can depend on another: `--depends-on ID` of `fgraph add` and of
-`fgraph amend`, once per work item it waits for, of any kind. The start of it
-is refused, with exit 2, while one it depends on is not completed, and the
-refusal names each with its bucket; `fgraph show` lists them with their bucket
-as they are now:
-
-```sh
-fgraph add story "Raise the Stories fgraph lists under Backlog from 1 to 2" \
-  --given "a record with a Story in Backlog" \
-  --when "a second Story is added" \
-  --then "fgraph status lists both under Backlog" \
-  --depends-on S-0001
-# added S-0002
-
-fgraph add task "Add a second Story to the listing" --parent S-0002 --output "changed: cli.py"
-# added T-0002 to S-0002
-
-fgraph start S-0002
-# fgraph: error: S-0002 cannot start: it depends on S-0001, in backlog
-
-fgraph show S-0002
-# S-0002  Raise the Stories fgraph lists under Backlog from 1 to 2
-#   bucket       backlog
-#   depends on   S-0001 (backlog)
-#   ...
-
-fgraph status --backlog
-# Backlog (2)
-#   S-0001  [1 T]  Add the show command
-# ~ S-0002  [1 T]  Raise the Stories fgraph lists under Backlog from 1 to 2
-#   -- depends on S-0001
-```
-
-`fgraph status` marks the line of a work item in Backlog that waits: it starts
-with `~`, and the line of what it depends on, `-- depends on` and each id it depends on that is not
-completed, stands on a line of its own below it, beginning under its id; that line opens with --.
-The mark is gone once each is completed; a block, marked `!`, says
-`waiting on` a person. A Feature in Backlog carries it when its first work item
-waits.
-
-`fgraph status` counts every work item that can start now, within
-`[development] parallel` less the work items started: first the work items in
-Backlog of a started Feature, then the lines of the Backlog that `fgraph start`
-would take, a work item that waits for nothing or a Feature whose first work
-item waits for nothing, which takes one place. With `parallel = 3` and one work
-item started, two lines can start (S-0003 and S-0004 below: S-0002 waits for
-S-0004, and the limit leaves out S-0005). The text marks none of them: a line of the Backlog
-that can start carries no mark, `[N T]` telling a planned line and `[]` one that is not; which
-lines can start is read from `can_start` of the JSON, from the more-line and from `fgraph start`
-with no id. The marks left are `@`, `~`, `!` and `=>`, the set the developer chose on
-2026-11-23 from three (S-0139): a greater-than sign at the start of a line pasted into Markdown
-opens a quote and a question mark is special in a search by a regular expression, and these
-are neither. The developer dropped the mark of a line that can start, the equals sign, on
-2026-11-24 (S-0152). With `parallel` left out every one that waits for nothing can start;
-with the development off the next to start alone, as before. With the development on a line can
-start only once planned: a work item holds a Task, and a Feature needs Tasks on its first work item alone, the first of its
-Backlog in start order (a later one is refused at its own start for having none); with `development.driver` set to `agent` planned also means each
-work item holds a complexity, and with the driver a developer the Tasks alone
-decide; a line not planned reads `[]`, and with the
-development off the Tasks are not read. The cut Backlog of `fgraph status` and of a frame of `fgraph watch` is followed by three lines of their own, `... N more`, `M can start` and `next ID` (S-0202):
-M counts every item of the Backlog that can start, shown or left out, and ID is the first of
-them, the next to start, shown or hidden; with nothing that can start it reads `... N more`
-with no count and no next. The JSON holds `can_start` and `next_to_start` as before (S-0195). What `fgraph status` and `fgraph watch` name as able to start is held to `limits.started`, the started work items with a blocked one not counted, as well as to `development.parallel`; `limits.agent` is not read by them, `fgraph start` with no id never being refused for it (S-0205). A line whose work item names a file that a started or blocked work item names, outside `development.shared_paths`, is named by neither `can_start` nor `next_to_start`, since `fgraph start` would refuse it for that file (B-0132). No `next` command is added. This replaces the next to start
-alone of S-0086.
-
-```sh
-fgraph status --backlog   # parallel = 3, S-0001 started, S-0002 waits for S-0004
-# Backlog (4)
-# ~ S-0002  []  a second title
-#   -- depends on S-0004
-#   S-0003  []  a third title
-#   S-0004  []  a fourth title
-#   S-0005  []  a fifth title
-# In Progress (1)
-#   S-0001  0/1 T  a first title
-```
-
-With `limits.started` set, `fgraph status` and `fgraph watch` head In Progress with the work items started against the limit, `In Progress (2/3)`, a blocked work item not counted, as the refusal of a start counts. Each work item of the bucket shows the whole days since its start, `3d`, `0d` on the day it started, after its Tasks count. With the limit unset nothing is shown: the heading is its count and no line holds an age. The JSON and the keys of the configuration are unchanged, and `fgraph context` shows neither (S-0217).
-
-```sh
-fgraph status   # limits.started = 3, S-0001 started three days ago, S-0002 one day ago
-# In Progress (2/3)
-#   S-0001  0/1 T  3d  a first title
-#   S-0002  0/1 T  1d  a second title
-```
-
-`fgraph status --board` prints Backlog, In Progress and Completed side by side as three columns, one line per item, `id  title` cut to the column with `...`, each headed as `fgraph status` heads its bucket. Removed and the Inbox are left out; each column holds the first lines the `status.*` cuts allow and ends with `... N more` (`--all` and `--backlog` work as they do for the list). A column is `(width - 6) // 3` wide and the board needs 66 columns, 80 when there is no terminal; on a narrower terminal the list `fgraph status` prints follows one line that says why. `fgraph watch --board` shows the same text under the head line of its frame. No key of the JSON or of the configuration changes. Features nested, marks and the Inbox are not in the board yet (S-0218).
-
-```sh
-fgraph status --board   # 80 columns
-# Backlog (1)              | In Progress (1)          | Completed (1)
-# S-0003  title 3          | S-0002  title 2          | S-0001  title 1
-fgraph status --board   # 50 columns
-# board needs 66 columns, has 50: as a list
-```
-
-`fgraph start` with no id starts the first of them, the `next_to_start` of the
-JSON: the Backlog is a stack `fgraph reorder` reorders, and the start takes its
-top that can start (S-0121). It says and does what `fgraph start` of that id
-does: a Feature on top starts with its first work item, and `--slug` and
-`--agent` are read as with an id. With the development on, a work item in
-Backlog of a started Feature comes before the lines of the Backlog, and a line
-not planned is passed over. With it off, the first line that waits for nothing
-is taken, and one that holds no Task is refused in the words of its start. When
-no line can start, it exits 2 and writes nothing, and names the first line of
-the Backlog, whose own start says why.
-
-```sh
-fgraph start
-# started S-0003
-# branch wi/S-0003-a-third-title in /src/project.worktrees/S-0003-a-third-title
-# fgraph: error: nothing to start: no line of the Backlog can start now -- fgraph start S-0002 says why its first line cannot
-# fgraph: error: nothing to start: the Backlog is empty
-```
-
-`fgraph status --format json` prints the same view as one JSON document another
-tool reads, such as the SessionStart hook of an agent harness: each bucket with
-its count and every item of it, not the top of it, the Tasks of each work item with
-their state, the reason and what a block waits on, the ids a work item waits for,
-and the next to start. A Feature holds in `work_items` every work item under it,
-in any state -- Backlog, started, blocked, completed or removed -- where the text
-lists the started ones and, under a Feature in progress, the completed ones. `text` is the
-default and prints what `fgraph status` has
-always printed; another word is refused naming both, with exit 2. `--all` changes
-nothing for JSON, which lists every item anyway, and neither does `--backlog`;
-`fgraph watch` stays text.
-`fgraph status --format json --short` prints the same document cut for a reader with a bound:
-each bucket with its whole count and its first items, as many as the tops of the configuration
-list, and no Tasks under a work item; `can_start`, `next_to_start` and `ready_for_review` stay
-whole; `--short` changes nothing for text.
-The keys are sorted, so two runs on one record at one time of the clock print the same bytes; every key is
-listed in `docs/domain-model.md`, section Status as JSON.
-
-The document holds the open Risks under `risks`, a list of items shaped as a work item of a
-bucket, `kind` `risk`, in the order they were filed, `[]` for none (S-0318). A Risk is in no
-bucket while it is open, so no `count` and no `can_start` holds it; under `--short` the list is
-whole and a Risk holds no `tasks`. A Risk removed is an item of the bucket `removed`.
-
-The document lists in `can_start` the ids of every work item that can start now, in
-the order of the Backlog, and `[]` for none; `next_to_start`
-stays, the first of them or `null`. It lists in `ready_for_review` the ids of every work
-item marked `@`, in the order the text lists them, and `[]` for none; no item holds a key
-for it.
-
-Every work item of the full document (not of the `--short` one, which the tool `status` of
-`fgraph mcp` prints) holds `flow`: `null` before its start and once removed, else
-`lead_seconds` (from the time it was created to its end), `cycle_seconds` (from its start to its
-end) and `held_share` (the share of its lead time it was held in the Backlog before its start,
-from 0 to 1 in two places). The end of a completed work item is the time it was completed, that
-of one in progress the clock. The text of `fgraph status --times` lists the same on a line below
-the item, `lead 4d, cycle 3d, held 25%`, each time by its largest whole unit, `d`, `h` or `m`;
-the text without `--times`, and `fgraph watch`, list none. A Feature lists none of its own, and
-the read writes nothing.
-
-```sh
-fgraph status --times
-# Backlog (0)
-# In Progress (1)
-#   S-0001  1/2 T  Raise the Stories fgraph lists
-#   lead 4d, cycle 3d, held 25%
-# Completed (0)
-```
-
-`fgraph flow` (S-0219) prints the flow of the whole record: for the last 4 weeks, `--weeks N`, the
-work items completed per week, this week first, a week being 7 x 24 hours ending at the clock; and
-the median and the longest cycle time of the last 10 completed work items, `--last N`, each from
-its start to its completion by its largest whole unit, `d`, `h` or `m`, with the id of the
-longest. A work item counts in the week its completion falls in; Features, Tasks and removed items
-are not counted, and a work item completed with no start is counted per week and left out of the
-cycle time. Beside the work items completed, each week also counts the terms added per week, the
-knowledge lines noted per week and the knowledge lines superseded per week, in the same windows: a
-term at the time it was added, a knowledge line of a work item or Feature at the time it was noted
-(progress is not counted), and a superseded line once, in the week of the first line that
-supersedes it. `--format json` prints the same numbers as one document with the sorted keys
-`cycle`, `knowledge` (with `noted` and `superseded`), `terms` and `throughput`; with no completed
-work item the median and the longest are `none` in the text and `null` in the document. It reads
-the clock, writes nothing and takes no lock; a count below 1 or a format other than `text` and
-`json` is refused with exit 2.
-
-```sh
-fgraph flow
-# throughput, completed per week, last 4 weeks
-#   this week  2  terms 1  noted 1  superseded 1
-#   1 week ago  1  terms 0  noted 0  superseded 0
-#   2 weeks ago  0  terms 0  noted 0  superseded 0
-#   3 weeks ago  0  terms 0  noted 0  superseded 0
-# cycle time, last 10 completed work items
-#   median 2h, longest 1d (S-0001)
-```
-
-```sh
-fgraph flow --weeks 2 --last 1 --format json
-# {
-#   "cycle": {
-#     "count": 1,
-#     "longest": {
-#       "id": "S-0002",
-#       "seconds": 7200
-#     },
-#     "median_seconds": 7200
-#   },
-#   "knowledge": {
-#     "noted": {
-#       "weeks": [
-#         1,
-#         0
-#       ]
-#     },
-#     "superseded": {
-#       "weeks": [
-#         1,
-#         0
-#       ]
-#     }
-#   },
-#   "terms": {
-#     "weeks": [
-#       1,
-#       0
-#     ]
-#   },
-#   "throughput": {
-#     "weeks": [
-#       2,
-#       1
-#     ]
-#   }
-# }
-```
-
-`fgraph flow --about TERM` (S-0295) prints the movement of one term in the same weeks, `--weeks N`,
-this week first: the work items completed directly about the term, never about a term below it, and
-the commits that changed a file of the term. The files of a term are those `fgraph about TERM`
-lists, with the coarseness that read states (a file of an item about two terms is carried by both,
-and the folder of the record is left out); a commit is any commit of the history of the checkout,
-whichever item made it or none, counted once whatever the number of its files, in the week of its
-committer date, a merge by what it brought to its first parent, so a commit of a side branch is not
-counted on its own date. Outside a git work tree the term has no file and the commits are 0. Then
-it lists the open Bugs about the term, those in the Backlog or in progress, and the work items
-about it that can start, read as `fgraph status` reads it, with the limit of the configuration;
-each by its id, a Feature never. `--format json` prints the same numbers as one document with the
-sorted keys `about`, `can_start`, `commits`, `completed` and `open_bugs`. `--last` is read and not
-used with a term. A name that is no term is refused with exit 2, naming it. `fgraph flow` with no
-`--about` prints what it printed before.
-
-```sh
-fgraph flow --about shipment --weeks 3
-# term shipment, last 3 weeks
-#   this week  completed 1  commits 1
-#   1 week ago  completed 1  commits 1
-#   2 weeks ago  completed 0  commits 1
-# open Bugs (2)
-#   B-0001
-#   B-0002
-# can start (1)
-#   S-0004
-```
-
-```sh
-fgraph flow --about shipment --weeks 3 --format json
-# {
-#   "about": "shipment",
-#   "can_start": [
-#     "S-0004"
-#   ],
-#   "commits": {
-#     "weeks": [
-#       1,
-#       1,
-#       1
-#     ]
-#   },
-#   "completed": {
-#     "weeks": [
-#       1,
-#       1,
-#       0
-#     ]
-#   },
-#   "open_bugs": [
-#     "B-0001",
-#     "B-0002"
-#   ]
-# }
-```
-
-```sh
-fgraph status --format json
-# {
-#   "buckets": [
-#     {
-#       "count": 1,
-#       "items": [
-#         {
-#           "agent": null,
-#           "block": null,
-#           "commit": null,
-#           "complexity": null,
-#           "id": "S-0001",
-#           "kind": "story",
-#           "progress": {
-#             "completed": 0,
-#             "total": 1
-#           },
-#           "reason": null,
-#           "state": "started",
-#           "superseded_by": null,
-#           "tasks": [
-#             {
-#               "commit": null,
-#               "id": "T-0001",
-#               "reason": "no key",
-#               "state": "blocked",
-#               "title": "Write the command",
-#               "waiting_on": "developer"
-#             }
-#           ],
-#           "title": "Add the show command",
-#           "waits_for": []
-#         }
-#       ],
-#       "name": "in-progress"
-#     }
-#   ],
-#   "can_start": [],
-#   "next_to_start": null,
-#   "ready_for_review": [],
-#   "risks": []
-# }
-```
-
-The example is cut to one bucket: the document always lists all four, in the order
-of the flow, Removed too, with a count of 0 and an empty list when it holds nothing.
-
-`fgraph amend S-0002 --depends-on S-0003` replaces what it depends on and
-`--depends-on none` takes it all away. An id that is no work item of the
-record, a removed work item, the work item itself and a work item that depends
-on it, directly or through others, are refused at the write with exit 2, and
-nothing is written. The start of a Feature starts its first work item, and the
-next work item a completion starts is that of its Feature: both are refused as
-the start of that work item is, and say so.
-
 A record whose file was edited by hand or merged to name what is not there is
 refused when it is read, by every command, with exit 2 and nothing written: a
 parent, a dependency, a filed during, a superseded by, an amends or a term
@@ -2004,76 +4858,6 @@ such a name; a directory word of two segments or more, `src/sub/`, names the fil
 # src/caf\udce9.txt
 ```
 
-A work item can name the one it was found during: `--filed-during ID` of
-`fgraph add`, of every kind of work item, once. The other work item has no
-say in it, and `fgraph show` lists it from both sides, the second read from the
-record:
-
-```sh
-fgraph add bug "Cut the traceback fgraph prints on a blank title from 1 to 0" \
-  --observed "it prints a traceback" --expected "it exits 2 and names the title" \
-  --steps "fgraph add story '' --given g --when w --then t" --seen-on "fgraph 0.37.0" \
-  --filed-during S-0001
-# added B-0001
-
-fgraph show B-0001
-# B-0001  Cut the traceback fgraph prints on a blank title from 1 to 0
-#   bucket       backlog
-#   filed during S-0001
-#   ...
-
-fgraph show S-0001
-# S-0001  ...
-#   bucket       in-progress
-#   filed here   B-0001
-#   ...
-```
-
-An id that is no work item of the record and a removed work item are refused
-with exit 2, and nothing is written. `fgraph amend` does not take it: when a
-work item was found does not change. A Risk in Backlog or completed is a work item here too
-(S-0321): `--filed-during R-0001` of `fgraph add story`, `bug`, `upkeep`, `spike` or `risk`
-is taken, `fgraph show` of the new item prints `filed during R-0001`, and `fgraph show R-0001`
-lists the item under `filed here`; a Risk removed, or an id the record lacks, is refused as
-any work item is. The Risk it names is the one `fgraph complete R-0001 --answer occurred` reads.
-
-A work item can name the completed one whose landed behavior it changes:
-`--amends ID` of `fgraph add`, of every kind of work item, once. The other work
-item has no say in it, and `fgraph show` lists it from both sides, the second
-read from the record:
-
-```sh
-fgraph add story "Raise the kinds of work item fgraph adds from 4 to 5" \
-  --given "a record" --when "fgraph add is run" --then "it adds the new kind" \
-  --amends S-0001
-# added S-0002
-
-fgraph show S-0002
-# S-0002  Raise the kinds of work item fgraph adds from 4 to 5
-#   bucket       backlog
-#   amends       S-0001
-#   ...
-
-fgraph show S-0001
-# S-0001  ...
-#   bucket       completed
-#   amended by   S-0002
-#   ...
-```
-
-An id that is no work item of the record and a work item that is not completed
-are refused with exit 2, and nothing is written. `fgraph amend` does not take
-it: which work item the new one changes does not change.
-
-The prefix `S` of a Story is one letter, as that of every other kind, since
-the developer's choice of 2026-11-21: `Q` for the Spike left `S` to the
-Story, which until then was written `ST-0001`. The Stories of flowgraph
-itself were renamed with their numbers kept, `ST-0036` to `S-0036`; the
-commits made before keep `ST` in their messages and map to the new ids by
-the number. `fgraph` reads `S` alone: an `items/ST-0001.toml` of an older
-record is left alone as a file of a prefix no kind knows, neither read as a
-Story nor renamed.
-
 A record is layered by its configuration, the file `.fgraph/config.toml`, a
 table per layer: the developer's request of 2026-11-21. fgraph keeps the
 items and their lifecycle always. The development beside the source code --
@@ -2111,251 +4895,6 @@ was ordered. The file is no longer written by hand: `fgraph config set
 development.enabled true` writes the key, as shown further down with `fgraph
 config`, and the record of flowgraph itself holds it. Each key below is shown
 as the file holds it once it is set.
-
-The development limits the work items started at once when the record says
-how many:
-
-```toml
-[development]
-enabled = true
-parallel = 1
-```
-
-`parallel` is how many work items are started at once, a whole number of 1 or
-more. The started work items are those of every kind -- Story, Upkeep, Bug,
-Spike -- that `fgraph status` lists under InProgress. With as many started
-already, the start of one more exits 2 naming the key, its number and each
-started work item; nothing is written and no branch is made:
-
-```sh
-fgraph start S-0002
-# fgraph: error: S-0002 cannot start: development.parallel = 1, started already: S-0001
-```
-
-It starts once one of them is completed or landed. The key has no default:
-left out, nothing limits the started work items. It is a key of the
-development, so it limits nothing with the development off. The start of a
-Task is neither counted nor limited by it: a Story has one started Task at a
-time whatever the key, as shown further down. The start of a Feature starts
-one work item, so it is refused as the start of that one is, naming the
-Feature (further down). The next work item of a Feature, which the completion
-of the one before starts, stays in Backlog when the key refuses it, and the
-completion stands (further down).
-
-A start is refused as well when its Tasks
-name a file the Tasks of a started work item name, whatever its folder: a word
-with a slash or an extension: it exits 2 in one line naming the file and that
-work item, nothing started. A glob word such as `test_*.py` names no file, so two work items
-whose Tasks name the same glob start side by side (B-0171). A file under a path of `development.shared_paths`
-(`README.md, docs/` by default) refuses nothing, every pair of work items names
-them (S-0168, B-0129):
-
-```sh
-fgraph start S-0002
-# fgraph: error: S-0002 cannot start: its Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001 first
-```
-
-The development says how a landing merges when the record names a way:
-
-```toml
-[development]
-enabled = true
-merge = "squash"
-```
-
-`merge` is one of four words. Each is a way `fgraph land` puts the work of
-the branch on `main`:
-
-| `merge`                     | `main` gains                                               | `--message`                 |
-| --------------------------- | ---------------------------------------------------------- | --------------------------- |
-| `merge-commit`, the default | one merge commit of the branch, with two parents           | needed: it words the commit |
-| `squash`                    | one commit of its own that holds the work, with one parent | needed: it words the commit |
-| `fast-forward`              | no new commit: `main` moves to the tip of the branch       | refused: no commit to word  |
-| `pull-request`              | nothing from fgraph: its pull request merges the branch    | refused: no commit to word  |
-
-Left out, the key is `merge-commit`, the one merge a landing made before the
-key. Whatever the way, the Story is completed at the commit `main` is then
-on, the record is committed, and the worktree and the branch are removed, as
-shown further down with the landing. A landing by `fast-forward` exits 2,
-with nothing merged, when `main` holds a commit the branch lacks. It is a key
-of the development, so it says nothing with the development off. Any other
-word exits 2 naming the key, whatever the command:
-
-```sh
-fgraph status
-# fgraph: error: /src/project/.fgraph/config.toml: development.merge is "rebase": it takes merge-commit, squash, fast-forward or pull-request
-```
-
-The development gates a landing when the record names a command:
-
-```toml
-[development]
-enabled = true
-gate = "make check"
-```
-
-`gate` is one command of the record, a command line run at a landing. It is
-the reading, decided when S-0042 was ordered, of the developer's words of
-2026-11-21 on starting a work item, "checks if criteria are met before
-closing": the gate is apart from the check of a Task, which the complete of that
-Task runs, and the Given / When / Then of the Story is neither run nor
-confirmed by it. `fgraph land` runs the gate
-through the shell at the top of the work tree of `main`, once the work of the
-branch is merged there and before the landing is committed or the Story
-completed, so the gate checks the tree `main` will have. Its output is
-written as the gate writes it. A gate that exits with another status than 0
-leaves `main` where it was, whatever the `merge`, and the landing exits 2
-naming the command and its status:
-
-```sh
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# fgraph: error: S-0001 cannot land: development.gate = "make check" exited with status 2
-```
-
-With no gate set, a landing is refused instead, nothing merged, when the
-branch lacks a commit of `main` that changed a file outside the record; a gate
-set checks the merge held in its place:
-
-```sh
-fgraph land S-0002 --message "feat: land another Story"
-# fgraph: error: S-0002 cannot land: its branch lacks what main changed since outside the record: run fgraph sync in <its worktree> first
-```
-
-A landing run again once `main` holds the branch already, it is never refused
-for what `main` changed outside the record (B-0163), as after the host merged a
-pull request. Nothing is merged then: the Story stays started, with its branch and its
-worktree, to be fixed there and landed again. A gate that passes lands as the
-landing is shown further down. The Tasks completed stay the first rule of a
-landing: a Story with a Task to complete is refused for it, and its gate is
-not run. The key has no default: left out, a landing runs no gate. It is a
-key of the development, so it gates nothing with the development off. An
-empty command line exits 2 naming the key, whatever the command:
-
-```sh
-fgraph status
-# fgraph: error: /src/project/.fgraph/config.toml: development.gate is "": it takes a command line
-```
-
-The delivery pushes a landing to the remote of `main` when the record says so:
-
-```toml
-[development]
-enabled = true
-
-[delivery]
-push = true
-```
-
-`push` is `true` or `false`, `false` by default, so a record that names none
-pushes nothing, as a landing did before the key. With it `true`, `fgraph
-land` pushes `main` to the branch it tracks on its remote right after the
-merge and before the write that completes the Story, and again as its last
-step, to carry that write: after the removal of its worktree and its branch,
-and the branch of the next work item of a Feature. The landing names the
-remote once, on a line of its own (where `delivery.main` is `pull-request`,
-below, neither push is made and the record is carried by a record-pull-request):
-
-```sh
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# landed S-0001 at 3e9ae5c
-# run: a Story is added -> fgraph status lists it under Backlog
-# pushed main to origin
-```
-
-With `push` `true`, a `main` that tracks no branch of a remote is refused
-before the merge, exit 2, with nothing merged, the Story started and its
-branch and worktree as they were. Give `main` an upstream, `git push
---set-upstream origin main`, or turn the push off:
-
-```sh
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# fgraph: error: S-0001 cannot land: main tracks no branch of a remote to push to -- run git push --set-upstream <remote> main, or fgraph config set delivery.push false
-```
-
-A push git refuses -- a remote it cannot reach -- before the write that
-completes leaves the Story started and merged: `main` holds the merge, nothing
-is undone, since history only moves forward, and its branch and worktree stay.
-The landing exits 2 naming the git command and its error, then that `main` is
-not pushed and the Story merged and not completed. Run `fgraph land` again
-once the remote is there: it takes the landing up at the commit `main` is on,
-pushes and completes the Story:
-
-```sh
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: fatal: Could not read from remote repository. -- main is not pushed -- S-0001 is merged at 3e9ae5c and not completed -- run fgraph land S-0001 again
-```
-
-A push of `main` that the remote refuses for its policy -- the remote takes
-changes of `main` by pull request alone -- ends on a line of its own that names
-the case and the keys that answer it. The Story stays merged and not completed,
-as above:
-
-```sh
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: remote: TF402455: Pushes to this branch require a pull request. -- main is not pushed -- S-0001 is merged at 3e9ae5c and not completed -- run fgraph land S-0001 again
-# origin takes changes of main by pull request alone: set delivery.main = "pull-request", development.merge = "pull-request" and tracker.name with fgraph config set, then run fgraph land S-0001 again
-```
-
-What to run next depends on how `development.merge` merged the Story.
-
-Where it is `pull-request`, `main` holds commits of the record alone. Set the
-three keys, then run `fgraph land S-0001` again: it takes the landing up where
-it stopped.
-
-Where it merged on `main` itself, as above, the merge is on the local `main`
-and changes files outside the record. The record cannot carry it, so the rerun
-under the keys is refused, nothing merged and nothing pushed:
-
-```sh
-fgraph land S-0001
-# fgraph: error: S-0001 cannot land, nothing is merged: fgraph record push carries the commits of the record alone: 9233263 feat: do the work of the Task changes work.txt -- nothing is pushed and no record-pull-request is opened
-```
-
-Bring that merge to the remote by a pull request of your own. Once it is
-merged, run `fgraph land S-0001` again. It completes the Story and carries the
-record to `main` by a record-pull-request:
-
-```sh
-fgraph land S-0001
-# landed S-0001 at 2541b05
-# run: an action -> another
-# carried 1 commit of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/1 at 57099a8
-```
-
-If the Story has no counterpart in the tracker, the rerun stops before the
-carry: it exits 2 with `S-0001 cannot land through a pull request: it has no
-counterpart in the tracker -- run fgraph tracker push first`.
-
-The last push, once the Story is completed, refused leaves the landing whole,
-with the push left to you: the lines of the landing stay on the output, and it
-exits 2 with the error ending `-- S-0001 is landed at 3e9ae5c, main is not
-pushed -- run git push origin refs/heads/main:refs/heads/main`, the command
-that pushes `main` to the branch it tracks:
-
-```sh
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# landed S-0001 at 3e9ae5c
-# run: an action -> another
-# pushed main to origin
-# fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: fatal: Could not read from remote repository. -- S-0001 is landed at 3e9ae5c, main is not pushed -- run git push origin refs/heads/main:refs/heads/main
-```
-
-When the remote refuses that last push for its policy, the status is 2 as well,
-and the error ends on a line of its own that names the case and the key, then
-`fgraph record push`, in place of the git
-command -- a pull request carries the record, so the push is not repeated by hand:
-
-```sh
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# landed S-0001 at 3e9ae5c
-# pushed main to origin
-# installed: make install passed
-# fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: remote: TF402455: Pushes to this branch require a pull request. -- S-0001 is landed at 3e9ae5c, main is not pushed
-# origin takes changes of main by pull request alone: set delivery.main = "pull-request", development.merge = "pull-request" and tracker.name with fgraph config set, then run fgraph record push
-```
-
-It is a step of a landing, so it pushes nothing with the development off,
-where it is held as written and the landing is refused as above.
 
 `fgraph release` tags the trunk: with `--yes`, `--patch`, `--minor` or
 `--version` it makes an annotated `v*` tag on the head of `main`, in the
@@ -2642,132 +5181,6 @@ fgraph record push
 # nothing to carry: main holds no commit its remote lacks
 ```
 
-Under `pull-request` `fgraph land` is refused before anything is merged, exit 2,
-with nothing merged or pushed: where `development.merge` is another word than
-`pull-request`, since a merge made on `main` puts there a commit outside the
-record that no record-pull-request carries; where no tracker is set; and, under
-`delivery.push = true`, where `main` holds beyond its remote a commit that changes
-a file outside the record, named as `fgraph record push` names it:
-
-```sh
-fgraph land S-0001
-# fgraph: error: S-0001 cannot land: delivery.main = "pull-request" brings the record alone to main by a pull request, and development.merge = "squash" merges on main -- run fgraph config set development.merge pull-request
-fgraph land S-0001
-# fgraph: error: S-0001 cannot land: delivery.main = "pull-request" carries the record by a record-pull-request in the tracker, and no tracker is set -- set tracker.name with fgraph config set
-fgraph land S-0001
-# fgraph: error: S-0001 cannot land, nothing is merged: fgraph record push carries the commits of the record alone: 9b1c2d3 docs: write a note changes notes.txt -- nothing is pushed and no record-pull-request is opened
-```
-
-Under `pull-request` a landing pushes `main` neither after its merge nor as its
-last step. With `delivery.push = true` it ends, after the install, by carrying
-the commits of the record `main` holds beyond its remote -- the completion, the
-start of the next work item and the progress line of the install -- by one
-record-pull-request, as `fgraph record push` does, in one more line. With
-`delivery.push = false` nothing is carried: the record waits for `fgraph record
-push`.
-
-```sh
-fgraph land S-0001
-# pushed wi/S-0001-raise-the-stories-fgraph to origin
-# opened its pull request: https://dev.azure.com/org/Proj/_git/project/pullrequest/6
-# approved its pull request
-# completed its pull request
-# landed S-0001 at 3e9ae5c
-# run: a Story is added -> fgraph status lists it under Backlog
-# deleted wi/S-0001-raise-the-stories-fgraph from origin
-# carried 1 commit of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 at 5d1e0a2
-```
-
-A landing through a pull request, with a tracker or without, cuts the branch it
-published from the remote once the work item is completed and its local branch
-removed: the line `deleted <branch> from <remote>` follows the lines of the
-work item. The branch is deleted where it is at the last commit of the source
-branch the tracker holds for the merged pull request, as after a squash or a
-rebase of the host, or where `main` holds it; one that holds a commit `main`
-lacks, as when it was pushed to after the merge, stays, and `left <branch> on
-<remote>: it holds a commit main lacks` says so; one that moved between the read
-and the push stays too, as `it moved while it was read`. A branch the host
-deleted at the merge is no error and says nothing. A deletion the remote refuses
-leaves the landing whole with its exit status, and one warning names the push
-that deletes it at that commit alone:
-
-```sh
-# fgraph: warning: git push --quiet --force-with-lease=refs/heads/wi/S-0001-raise-the-stories-fgraph:3e9ae5c... origin :refs/heads/wi/S-0001-raise-the-stories-fgraph failed: ... -- wi/S-0001-raise-the-stories-fgraph stays on origin, delete it with: git push origin --force-with-lease=refs/heads/wi/S-0001-raise-the-stories-fgraph:3e9ae5c... :refs/heads/wi/S-0001-raise-the-stories-fgraph
-```
-
-Only the branch `wi/<id>-...` of that work item is ever deleted: never `main`,
-`fgraph/record` or the branch of another work item. The branches left by earlier
-landings are not touched.
-
-Under `delivery.tag = "close"` or `"feature-close"` the tag of the landing waits
-for that carry: it is made on the head of `main`, which the remote `main` holds
-once the record is carried, and pushed, as a release does, so the tag never
-names a commit the remote `main` lacks:
-
-```sh
-fgraph land S-0001
-# landed S-0001 at 3e9ae5c
-# run: a Story is added -> fgraph status lists it under Backlog
-# carried 1 commit of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 at 5d1e0a2
-# tagged v0.1.0 at 5d1e0a2
-# pushed v0.1.0 to origin
-```
-
-While the remote `main` lacks commits of `main` -- the record-pull-request left
-open, or a carry refused -- the landing tags nothing and ends with one line that
-names the tag and the command that makes it: `fgraph release --version v0.1.0`,
-which carries the record first and tags after (`fgraph verify` first, as a
-release asks), with `--approved` at its end where `delivery.approver =
-"developer"`, since a release without it is refused. A work item that is landed
-is not landed twice, so that command is the one that makes the tag:
-
-```sh
-fgraph land S-0001
-# landed S-0001 at 3e9ae5c
-# run: a Story is added -> fgraph status lists it under Backlog
-# the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 is open: 1 commit of the record waits for its merge -- run fgraph record push again once it is merged
-# v0.1.0 is not tagged: main holds commits its remote lacks -- run fgraph release --version v0.1.0
-```
-
-The work item is completed by the time the tag is made, so a refusal of it is
-never one of a work item to land again: the lines of the landing stay on the
-output, the refusal ends the error output and the status is 2. A push of the tag
-that git refuses keeps `tagged v0.1.0 at 5d1e0a2` among the lines and ends with
-the command that pushes it, `git push origin refs/tags/v0.1.0:refs/tags/v0.1.0`;
-a tag that git refuses to make ends with `main is not tagged v0.1.0 -- run fgraph
-release --version v0.1.0`, with `--approved` at its end where `delivery.approver
-= "developer"`.
-
-A record-pull-request not merged within the bound of `fgraph record push` leaves
-the work item completed: the landing ends with the line that names that pull
-request and `fgraph record push`, exit 0, and the next `fgraph record push` takes
-it up. A carry that git, the tracker, a key or a token refuses after the
-completion keeps every line of the landing and exits 2, as a failed install
-does, saying on the error output that the work item is landed and its record
-not carried; `fgraph land` run again is refused as completed already and moves
-nothing:
-
-```sh
-fgraph land S-0001
-# landed S-0001 at 3e9ae5c
-# run: a Story is added -> fgraph status lists it under Backlog
-# fgraph: error: git push --quiet origin refs/heads/main:refs/heads/fgraph/record failed: the remote refused it -- fgraph/record is not pushed and no record-pull-request is opened -- S-0001 is landed at 3e9ae5c, its record is not carried -- run fgraph record push
-```
-
-Under `development.approver = developer` the landing, once the pull request of
-the work item is merged, completes it, pushes nothing to `main`, opens one
-record-pull-request (or takes up the open one) and ends with the two lines that ask
-the developer to merge it with a merge commit and name it as open, exit 0; it
-approves, completes and waits for nothing:
-
-```sh
-fgraph land S-0001
-# landed S-0001 at d07eb3f
-# run: an action -> another
-# merge the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/2 with a merge commit: a squash or a rebase leaves main holding its commits, which the next record-pull-request carries again
-# the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/2 is open: 1 commit of the record waits for its merge -- run fgraph record push again once it is merged
-```
-
 Under `pull-request` with `delivery.push = true`, a release that tags pushes
 `main` at no step. Once the version is computed it bumps it as above, then
 carries the bump commit and the commits of the record `main` holds beyond its
@@ -2852,52 +5265,6 @@ and the command it names to run again holds it, since it is refused without it:
 fgraph release --yes --approved
 # the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 is open: 2 commits wait for its merge -- v0.2.0 is not tagged, run fgraph release --version v0.2.0 --approved again once it is merged
 ```
-
-The delivery tags `main` at a landing when the record says so:
-
-```toml
-[delivery]
-push = true
-tag = "close"
-```
-
-`tag` is `feature-close`, `close` or `none`, `none` by default, so a record
-that names none tags nothing, as a landing did before the key. With
-`feature-close`, the landing of the last work item of a started Feature -- the
-write that completes the Feature -- is tagged with the tag `fgraph release`
-makes; with `close` so is the landing of a work item that stands alone, and a
-work item under a Feature that is not its last tags nothing under either. The
-version is the next minor for a Story or a Bug and the next patch for an Upkeep
-or a Spike, counted with the work completed since the last `v*` tag, and
-`v0.1.0` when there is none. The tag is on the commit of the landing, made
-after the first push of `main` and before the write that completes the work
-item, and pushed itself under `push = true`; so the record inside the tagged
-tree still lists the work item InProgress, the cost of completing after the
-tag. A tag made by a landing bumps no version in a file of the project, whatever
-`delivery.bump` holds:
-
-```sh
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# landed S-0001 at 3e9ae5c
-# run: a Story is added -> fgraph status lists it under Backlog
-# pushed main to origin
-# tagged v0.1.0 at 3e9ae5c
-# pushed v0.1.0 to origin
-```
-
-A landing of the last Story of a Feature says the Feature completed after the
-first line, as `completed F-0001 at 3e9ae5c`. A tag git refuses, or its push,
-leaves the Story merged and not completed, as a push of `main` refused does,
-and exits 2 ending with its line, `-- v0.1.0 is tagged at 3e9ae5c, it is not
-pushed -- run git push origin refs/tags/v0.1.0:refs/tags/v0.1.0 -- S-0001 is
-merged at 3e9ae5c and not completed -- run fgraph land S-0001 again`; the
-Feature stays as it was. Run `fgraph land` again once the
-cause is gone: a landing taken up whose commit the last `v*` tag is on makes no
-second tag and pushes that one. A push of `main` refused makes no tag. It is a
-step of a landing, so with the development off it tags nothing: `fgraph
-complete` of the last work item completes the Feature with no tag, and
-`fgraph release` tags it. Any other value is refused naming the three,
-`delivery.tag is "sometimes": it takes feature-close, close or none`.
 
 The commits of the record are a layer the record turns off:
 
@@ -3588,15 +5955,6 @@ fgraph config set development.parallel 2
 # fgraph: error: the configuration is not set here: the branch wi/S-0001-raise-the-stories-fgraph writes S-0001 alone
 ```
 
-A work item the record does not hold is refused with the hand-back named: the
-finding goes in the hand-back of the lane and the coordinator files it on main
-with `fgraph add --filed-during`.
-
-```sh
-fgraph add bug "A defect found" --filed-during S-0001 ...
-# fgraph: error: B-0001 is not written here: the branch wi/S-0001-raise-the-stories-fgraph writes S-0001 alone; put the finding in your hand-back and the coordinator files it on main with fgraph add --filed-during S-0001
-```
-
 A key is taken back to its default by `fgraph config unset KEY`, which leaves
 it out of the file, or by setting that default, `fgraph config set
 development.merge merge-commit`, which writes it there. `parallel` and `gate`
@@ -3604,119 +5962,6 @@ have no default to set: an unset alone takes them back to none. A set or an
 unset writes the file whole from its keys, so a comment written in it is not
 kept. A `config.toml` fgraph refuses is refused by `fgraph config` too, as by
 every command, and is mended in the file.
-
-Start a Story once it has a Task, then start its Tasks one by one. `fgraph
-start` takes a Story id or a Task id, or none, and then the first `fgraph status`
-marks; with the development on, the start of a Story names its branch:
-
-```sh
-fgraph start S-0001
-# started S-0001
-# branch wi/S-0001-raise-the-stories-fgraph in /src/project.worktrees/S-0001-raise-the-stories-fgraph
-
-fgraph start T-0001
-# started T-0001 of S-0001
-
-fgraph status
-# Backlog (0)
-# In Progress (1)
-#   S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
-#     => T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
-# Completed (0)
-```
-
-A work item under InProgress is listed with its progress, `0/1 T`: its Tasks
-completed of all it holds. One of three completed reads `1/3 T`, so two are
-still to be completed; a started or a blocked Task is not completed yet. A
-removed Task is not counted at all (`fgraph remove`, below).
-
-Under it comes the Task being worked, marked `=>`: the started Task of the
-work item. A Task in Backlog or completed is not listed, and a Task line does
-not count toward the top of a heading (below).
-
-A started work item that holds a Task, with every Task completed, is ready for
-review, and `fgraph status` marks it `@` in the first column of its line, beside
-`~` and `!`. `fgraph watch` shows it the same, with the development on or
-off, alone or under a started Feature. A work item with no Task, or with a Task
-still in Backlog, started or blocked, is not marked, and nor is the line of a
-Feature. The mark is read from the Tasks at each listing and kept in no file:
-
-```sh
-fgraph status
-# Backlog (0)
-# In Progress (2)
-# @ S-0001  1/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
-#   S-0002  1/2 T  Add the show command to src/flowgraph/cli.py
-# Completed (0)
-```
-
-With the development on and `development.branch_max` set to an age such as
-`1d`, a line of its own below the line of a started or blocked work item says so
-once more than that many days have passed since it was started. It is a word and no
-refusal: nothing is held back for an old branch.
-
-```sh
-fgraph status
-# Backlog (0)
-# In Progress (1)
-#   S-0001  1/2 T  Raise the Stories fgraph lists
-#   its branch is older than 1d
-# Completed (0)
-```
-
-When the record is inside a git work tree, starting a Story commits its file
-alone as `fgraph: start S-0001 in the record`, as fgraph commits every write
-(below). With the development on it then checks out the branch
-`wi/<id>-<slug>` at that commit in a worktree beside the checkout,
-`<parent>/<checkout>.worktrees/`. The slug is the first four words of the
-title, lower-cased and kept to their letters and digits; `--slug
-branch-on-start` gives another. Outside a work tree the Story starts as
-before and, with the development on, fgraph warns that no branch was made. A
-git step refused exits 2 and names the git command: a commit refused puts the
-file back as it was, a worktree refused leaves the start committed.
-
-A start whose branch is there already is refused before it writes: nothing is
-written and the Story stays in Backlog. Delete the branch or give another
-`--slug`; the start takes over no branch that is there.
-
-```sh
-git branch wi/S-0001-branch-on-start
-fgraph start S-0001 --slug branch-on-start
-# fgraph: error: S-0001 cannot start: the branch wi/S-0001-branch-on-start is there already -- delete it or give another --slug
-```
-
-The rules of a branch that follow are those of a record with the development
-on: with it off fgraph makes no branch `wi/<id>-<slug>` and no worktree, so
-every write is taken on `main`. A start given `--slug` then exits 2 naming the
-key, of a work item as of a Feature, and starts nothing:
-
-```sh
-fgraph start S-0001 --slug branch-on-start
-# fgraph: error: S-0001 takes no --slug: the development is off, so its start makes no branch -- set development.enabled = true in /src/project/.fgraph/config.toml
-```
-
-A start can name the agent the work item is handed to, with `--agent`: one
-opaque word of at most 32 letters, digits and `. _ : / -`, which fgraph does
-not interpret. The started work item holds it, the completed one keeps it,
-`fgraph show` lists it on a line `agent`, `fgraph status` lists it as
-`[sonnet-a1]` between the progress and the title, and every work item of
-`fgraph status --format json` holds `agent`, the name or `null`. On a Feature
-the agent goes to the first work item the Feature starts. The start is read
-with the development on: it exits 2 and writes nothing for a Task, for a name
-that is no agent and with the development off, naming the key. A second start
-of a work item an agent holds is refused naming it, and of two starts run at
-one time one holds the work item, by the lock of a write (B-0035). The start a
-completion, a landing or an unblock makes names no agent:
-
-```sh
-fgraph start S-0001 --agent sonnet-a1
-fgraph status               # the line:  S-0001  0/1 T  [sonnet-a1]  Raise the Stories fgraph lists
-fgraph show S-0001          # the line: agent  sonnet-a1
-fgraph start T-0001 --agent sonnet-a1
-# fgraph: error: --agent names the agent of a work item: T-0001 is a Task
-fgraph start S-0001 --agent opus-b2
-# fgraph: error: S-0001 is started already: sonnet-a1 holds it
-```
 
 A started work item is handed to another agent, or to one when it holds none,
 with `fgraph hand ID --agent NAME`, the name required. It says `handed S-0001
@@ -3736,163 +5981,6 @@ fgraph --dir /src/project.worktrees/S-0001-raise-the-stories-fgraph/.fgraph hand
 fgraph hand S-0001 --agent opus-b2    # on main
 # fgraph: error: S-0001 is started: its Tasks are written in its worktree, /src/project.worktrees/S-0001-raise-the-stories-fgraph
 ```
-
-On the branch of a started Story, `wi/S-0001-<slug>`, fgraph writes that
-Story alone: its Tasks are added, started and completed there. A Task for
-another Story, a new Story or a reorder of the Backlog exits 2 there and
-names the Story the branch owns:
-
-```sh
-fgraph add task "Add the show command" --parent S-0002 --output "changed: cli.py"
-# fgraph: error: S-0002 is not written here: the branch wi/S-0001-raise-the-stories-fgraph writes S-0001 alone
-```
-
-A Story starts on main alone, with the development on or off. `fgraph start`
-of a Story exits 2 in a work tree on any other branch, with nothing written
-and no branch made, and names the work tree to start it in:
-
-```sh
-fgraph start S-0002
-# fgraph: error: S-0002 starts on main, in /src/project: /src/project.worktrees/S-0001-raise-the-stories-fgraph is on wi/S-0001-raise-the-stories-fgraph
-```
-
-The start of a Task is not checked against main: a Task starts on the branch
-of its Story. A Feature starts on main alone as a Story does, since its start
-starts its first work item (further down).
-
-A Task of a started Story that has a worktree is written there: added,
-started and completed in it, and its block and its unblock are written there
-too. On main the same write exits 2 and names the worktree, and so do the
-block and the unblock of its Task, whatever the copy of main holds of the Task:
-
-```sh
-fgraph add task "Add the show command" --parent S-0001 --output "changed: cli.py"
-# fgraph: error: S-0001 is started: its Tasks are written in its worktree, /src/project.worktrees/S-0001-raise-the-stories-fgraph
-fgraph unblock T-0001
-# fgraph: error: S-0001 is started: its Tasks are written in its worktree, /src/project.worktrees/S-0001-raise-the-stories-fgraph
-```
-
-A started Story whose branch has no worktree is written on main as before,
-and so is one started with the development off, which has no branch.
-
-`fgraph status` and `fgraph show` on main read a started Story where its Tasks
-are written: they list the Tasks of the Story as its worktree holds them,
-committed or not, so the progress, the Task being worked and the bucket and
-the commit of each Task are current before the landing. A worktree that holds
-no file of the Story leaves both to read it from the record of main:
-
-```sh
-cd /src/project.worktrees/S-0001-raise-the-stories-fgraph
-fgraph start T-0001
-# started T-0001 of S-0001
-# fgraph: warning: T-0001 starts with its check already passing: make test exits 0 before any work, so fgraph complete refuses it when its commit changes no file under development.test_paths; if the check is meant to pass on its first run, remove T-0001 and add it again with fgraph add task --guard
-
-cd /src/project
-fgraph status
-# Backlog (0)
-# In Progress (1)
-#   S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
-#     => T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
-# Completed (0)
-
-fgraph show S-0001
-# ...
-# Tasks (1)
-#   T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
-#     bucket           in-progress
-#     expected output  changed: src/flowgraph/cli.py gains the show command
-```
-
-Run in the worktree of a Story, `fgraph status` and `fgraph watch` list the record of main
-there, each started Story read from its own worktree, and `fgraph show` reads the record of
-that worktree.
-
-`fgraph show` then names the bucket of the Story and of each Task that has
-left Backlog (`    bucket           in-progress`). A start exits 2 and names
-why when the Story has no Task, when a Task's Story is still in Backlog, when
-the item is started or completed already, or when the record does not hold
-it.
-
-A Story holds at most one started Task. Starting a second one exits 2 and
-names the started Task, until that one is completed or blocked:
-
-```sh
-fgraph start T-0002
-# fgraph: error: T-0002 cannot start: T-0001 is started -- complete or block it first
-```
-
-Complete each Task with the commit that holds its work, then the Story with
-the commit on `main` that holds it. `--commit` is a sha of 7 to 40 hex digits;
-with the development on `fgraph` looks it up in git, and with it off it is kept
-as given. With the development on that commit holds only files the Task names:
-
-```sh
-fgraph complete T-0001 --commit 3e9ae5c
-# completed T-0001 of S-0001 at 3e9ae5c
-
-fgraph complete S-0001 --commit 677f9b0
-# completed S-0001 at 677f9b0
-
-fgraph status
-# Backlog (0)
-# In Progress (0)
-# Completed (1)
-#   S-0001  677f9b0  Raise the Stories fgraph lists under Backlog from 0 to 1
-```
-
-`fgraph show` names the commit of the Story and of each completed Task. A
-complete exits 2 and names why when the item is still in Backlog, when a
-Story has Tasks not completed, when the item is completed already, when the
-commit is no sha, or, with the development on, when the repository does not hold
-the commit or, for a Task, when the commit changed a file its brief does not
-name. A completed Story takes no new Task.
-
-The commit is the evidence of the development: the work beside the record
-that the item is completed with. So `fgraph complete` needs `--commit` with
-the development on, of a Task as of a Story, and without it exits 2 naming
-the option and the key:
-
-```sh
-fgraph complete T-0001
-# fgraph: error: T-0001 is completed with --commit: the development is on, development.enabled = true
-
-fgraph complete T-0001 --commit c6e0f15
-# fgraph: error: T-0001 cannot complete: the repository holds no commit c6e0f15
-```
-
-With the development off there is no such work to name, and `fgraph complete`
-takes no commit, of a Task as of a Story. The item is completed without one:
-`fgraph status` lists the Story under Completed with its id and its title
-alone, and `fgraph show` lists no commit line of it nor of its Task:
-
-```sh
-fgraph complete T-0001
-# completed T-0001 of S-0001
-
-fgraph complete S-0001
-# completed S-0001
-
-fgraph status
-# Backlog (0)
-# In Progress (0)
-# Completed (1)
-#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1
-
-fgraph show S-0001
-# S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1
-#   bucket       completed
-#   given        a record with no items
-#   when         a Story is added
-#   then         fgraph status lists it under Backlog
-# Tasks (1)
-#   T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
-#     bucket           completed
-#     expected output  changed: src/flowgraph/cli.py gains the show command
-```
-
-A `--commit` given with the development off is still kept as the evidence, not
-looked up, and status and show list it. The file of an item completed without a commit
-holds no `commit` key.
 
 A work item keeps what the work learned as lines of knowledge. `fgraph note`
 appends a finding, a decision or a deviation to a work item in any state, Completed and Removed included,
@@ -4286,769 +6374,11 @@ A no on a Story stated in cases (`--case`) files a Bug that amends the Story the
 same way: its expected is each case as `input => output`, one a line, and the
 verify exits 0.
 
-A started Task that cannot go on is blocked, with the reason and who or what
-it waits on. It stays in InProgress and `fgraph show` lists it as blocked:
-
-```sh
-fgraph block T-0001 --reason "the review is not back" --waiting-on "the reviewer"
-# blocked T-0001 of S-0001
-
-fgraph show S-0001
-# ...
-# Tasks (1)
-#   T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
-#     bucket           in-progress, blocked
-#     reason           the review is not back
-#     waiting on       the reviewer
-#     expected output  changed: src/flowgraph/cli.py gains the show command
-```
-
-`fgraph status` lists a blocked Task under its work item too, marked `!`, with what it waits on and the reason of the block on a line of its own
-below it, beginning under its id:
-
-```sh
-fgraph status
-# Backlog (0)
-# In Progress (1)
-#   S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
-#     !  T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
-#        waiting on the reviewer: the review is not back
-# Completed (0)
-```
-
-A block exits 2 and names why when the Task is still in Backlog, blocked
-already or completed, when the reason or what it waits on is blank, when the
-text is no id, or when the record does not hold the Task. With the development
-on, run on `main` for a Task of a started Story that has a worktree, it names
-that worktree: `S-0001 is started: its Tasks are written in its worktree, <path>`.
-A blocked Task is not started or completed, and its Story is not completed,
-while it is blocked. `fgraph block` and `fgraph unblock` take a started work
-item of any kind (next) and a started Feature too (below).
-
-Unblock it once it can go on. It is started again, with the started time it
-had, and can be completed or blocked once more:
-
-```sh
-fgraph unblock T-0001
-# unblocked T-0001 of S-0001
-```
-
-An unblock exits 2 and names why when the Task is not blocked, when the text
-is no id, or when the record does not hold the Task. With the development on,
-run on `main` for a Task of a started Story that has a worktree, it names
-that worktree: `S-0001 is started: its Tasks are written in its worktree, <path>`.
-
-A started work item that cannot go on is blocked the same way, a Story, an
-Upkeep, a Bug or a Spike, with the reason and who or what it waits on. It
-stays in InProgress, marked `!` with what it waits on, its Tasks being worked
-under it, and `fgraph show` lists it as blocked:
-
-```sh
-fgraph block S-0001 --reason "no key" --waiting-on "developer"
-# blocked S-0001
-
-fgraph status
-# Backlog (0)
-# In Progress (1)
-# ! S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
-#   waiting on developer: no key
-# Completed (0)
-
-fgraph show S-0001
-# S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1
-#   bucket       in-progress, blocked
-#   reason       no key
-#   waiting on   developer
-# ...
-```
-
-It is one write and one commit, `fgraph: block S-0001 in the record`; with the
-development on it is written in the worktree of the work item, as its Tasks
-are, and refused on main naming that worktree. No Task of a blocked work item
-moves: its start, complete, block and unblock exit 2 naming the block, `T-0001
-cannot start: S-0001 is blocked, waiting on developer: unblock it first`,
-while a Task is still added to it and a line still noted. Its start, complete,
-hand and landing exit 2 with `S-0001 is blocked: unblock it first`, its remove
-with `S-0001 is blocked`, its amend being taken with `--deviation` as for a
-started one, and it counts against
-`development.parallel` as a started one does. A block exits 2 when the work
-item is in Backlog, blocked already, completed or removed, or the reason or
-what it waits on is blank; an unblock when it is not blocked. `fgraph unblock
-S-0001` takes it back to started, with what it held, says `unblocked S-0001`
-and commits `fgraph: unblock S-0001 in the record`.
-
-When `main` moved since the start -- another work item landed first --
-`fgraph sync`, run in the worktree of the started work item, merges the local
-branch `main` into its branch by one merge commit, never a rebase and with no
-fetch:
-
-```sh
-cd ../project.worktrees/S-0001-raise-the-stories-fgraph
-fgraph sync
-# merged main into wi/S-0001-raise-the-stories-fgraph at <a sha>
-```
-
-The commit is worded `chore: merge main into <branch>`. A branch that holds
-`main` already says `<branch> holds main already at <sha>`, exits 0 and makes
-no commit. A `main` that conflicts with the branch is not merged:
-
-```sh
-fgraph sync
-# fgraph: error: main does not merge into wi/S-0001-...: conflict in <file> -- nothing is merged, the branch is as it was
-```
-
-`fgraph land` of the same branch on that conflict is refused in one line that
-names the files in conflict and `fgraph sync`; the merge it held is aborted, so
-nothing is merged and `main` is left as it was (B-0065):
-
-```sh
-fgraph land S-0001 --message "feat: land the first Story"
-# fgraph: error: S-0001 cannot land: main and wi/S-0001-raise-the-stories-fgraph conflict in notes.txt -- nothing is merged; run fgraph sync in its worktree
-```
-
-The merge is then yours, `git merge main` in the worktree. The refusals of
-exit 2 are the development off, outside a git work tree, on `main` or on a
-branch no work item owns, and a tracked file changed and not committed (an
-untracked file is left alone).
-
-In a git repository whose record has the development on, `fgraph land` does
-the landing in one step, run in the checkout of `main` once every Task of the
-Story is completed on its branch. The message of the merge commit is yours:
-
-```sh
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# landed S-0001 at 677f9b0
-# run: a Story is added -> fgraph status lists it under Backlog
-```
-
-The lines after the first name the criterion of the Story, to run on `main` at
-the commit named above it: a Story stated as one Then prints its When and its
-Then, as `run: <when> -> <then>`; a Story stated in invariants prints one line
-per invariant, `run: <when> -> <invariant>`, and a Story stated in cases one line per case,
-`run: <when> with <input> -> <output>`. `fgraph verify S-0001 --yes` or
-`fgraph verify S-0001 --no` keeps the answer. A Bug prints its expected alone,
-as `run: <expected>`; a Spike lands with its answer, and a Risk with its answer mitigated, and
-print no such line; a
-part written over several lines is printed on one.
-
-After the `run:` lines a landing prints one line,
-`governed: <ref> governs <path>, keep it or replace it: <first sentence>`, for each
-standing decision and each path it governs that the branch changed, the path as the decision
-holds it, a folder once; the decisions noted on the landed work item and those a line
-supersedes are left out. A file the branch renamed counts by its old path and by its new one,
-so a decision that governs the old path is named too. Keep the decision or replace it with a
-new one; the landing is made either way.
-
-It merges the branch `wi/S-0001-*` into `main` as one merge commit under
-that message, completes the Story at that commit, commits the record as
-`fgraph: complete S-0001 in the record`, and removes the worktree and the
-branch. A land exits 2 and names why, with nothing merged, when the
-development is off, when a Task of the Story is not completed, when the
-checkout it runs in is not on `main`, when `delivery.push` is `true` and
-`main` tracks no branch of a remote, when the Story is completed or removed
-already, said as `S-0001 is completed already` or `S-0001 is removed already`
-before its branch is looked for, so a branch gone or kept changes nothing of it,
-when the Story has no branch or several, when the record is outside a git work
-tree, when git refuses the merge, or when the gate of the record fails.
-
-A land is refused too, before the merge and with nothing merged, while the
-checkout of `main` holds a file changed and not committed: a tracked file
-changed, staged or not, and a new file git does not ignore, never a file of the
-record. It exits 2 and names each file; the file is left as it is:
-
-```sh
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# fgraph: error: S-0001 cannot land: the checkout of main holds changes not committed: other.txt -- nothing is merged; commit each or take it back
-```
-
-That is a landing by `merge-commit`, the way of a record whose `config.toml`
-names no `[development] merge`. With `merge = "squash"` the same command puts
-the work of the branch on `main` as one commit of its own under the message,
-with one parent: `main` holds none of the commits of the branch, and the
-Story is completed at that one commit. With `merge = "fast-forward"` `main`
-moves to the tip of the branch and no commit is made, so the landing takes no
-message, and the Story is completed at the tip:
-
-```sh
-fgraph land S-0001
-# landed S-0001 at 2c41d07
-# run: a Story is added -> fgraph status lists it under Backlog
-```
-
-With `merge = "pull-request"` the landing is left to a pull request on the
-host of the remote. The first run checks the merge as any way does -- the
-Tasks completed, the gate -- drops it, pushes the branch to the remote `main`
-tracks and names the command that opens its pull request: nothing is merged,
-written or removed.
-A landing run again once `main`
-holds the branch already, it is never refused for what `main` changed outside the
-record (B-0163). With no tracker named, fgraph opens no pull request and
-fetches nothing. Once
-the pull request is merged and `main` pulled, the same command completes the
-Story at the commit `main` is on and removes the worktree and the branch:
-
-```sh
-fgraph land S-0001
-# pushed wi/S-0001-raise-the-stories-fgraph to origin
-# open its pull request: gh pr create --base main --head wi/S-0001-raise-the-stories-fgraph
-# S-0001 is not completed: run fgraph land S-0001 again once main holds its pull request merged
-
-git pull --ff-only origin main
-fgraph land S-0001
-# landed S-0001 at 3e9ae5c
-# run: a Story is added -> fgraph status lists it under Backlog
-```
-
-With the tracker named (`[tracker] name = "azure-devops"`) and the work item
-pushed to it, the first run opens the pull request in the repository of Azure
-DevOps the remote of `main` is (its url read from git), needing `tracker.organization`,
-`tracker.project` and the token file alone, from the branch to
-`main`, titled with the id and the title of the work item and linked to its
-counterpart. It is never set to complete itself, nor to move the counterpart
-at its merge, since fgraph moves it. The counterpart, the token and the
-repository are read before the branch is pushed, so a refusal of any of them
-pushes nothing:
-
-```sh
-fgraph land S-0001
-# pushed wi/S-0001-raise-the-stories-fgraph to origin
-# opened its pull request: https://dev.azure.com/org/Proj/_git/project/pullrequest/1
-# S-0001 is not completed: it waits for the merge of its pull request -- run fgraph land S-0001 again once it is merged
-```
-
-Each run reads the latest pull request of the branch first, before anything
-is merged. Run again while it is open, the landing opens no second one, holds
-no merge, pushes nothing and exits 0 with the work item in progress:
-
-```sh
-fgraph land S-0001
-# its pull request https://dev.azure.com/org/Proj/_git/project/pullrequest/1 is open: S-0001 waits for its merge
-```
-
-A pull request abandoned in the tracker is never replaced by a new one: the
-landing exits 2 naming it, with nothing merged, pushed or written, and the
-work item stays in progress until it is reactivated there:
-
-```sh
-fgraph land S-0001
-# fgraph: error: S-0001 cannot land: its pull request https://dev.azure.com/org/Proj/_git/project/pullrequest/1 is abandoned -- reactivate it and run fgraph land S-0001 again
-```
-
-Run once the pull request is merged in the tracker, the landing fetches
-`main` from the remote it tracks and merges the remote `main` into it, a
-fast-forward when it can be one, checks the work item completes, then completes
-it at the short sha of the merge commit of the pull request, removes the
-worktree and the branch, and steps the counterpart to the completed state. No
-gate runs then, since the merge is made. A `main` that holds a commit its
-remote lacks is merged, not refused; a conflict of that merge exits 2 naming
-the git command, `main` as it was. A `main` that, caught up, does not hold the
-merge commit exits 2 naming it:
-
-```sh
-fgraph land S-0001
-# landed S-0001 at 5d1c0b2
-# run: a Story is added -> fgraph status lists it under Backlog
-```
-
-The message goes with the commit a landing makes. A landing by `merge-commit`
-or `squash` exits 2 without `--message`, and one by `fast-forward` or
-`pull-request` exits 2 with it, each naming the key:
-
-```sh
-fgraph land S-0001
-# fgraph: error: S-0001 cannot land without --message: development.merge = squash makes a commit to word
-
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# fgraph: error: S-0001 cannot land with --message: development.merge = fast-forward makes no commit to word
-```
-
-A fast-forward needs a branch that holds every commit of `main`. When `main`
-holds a commit the branch lacks, the landing exits 2 with nothing merged:
-
-```sh
-fgraph land S-0001
-# fgraph: error: S-0001 cannot land by fast-forward: main holds a commit wi/S-0001-raise-the-stories-fgraph lacks -- rebase wi/S-0001-raise-the-stories-fgraph on main or merge main into it
-```
-
-A record whose `config.toml` names `[development] approver = "developer"` holds
-every landing for the developer: the landing waits, nothing is merged, and the
-command says why. The tool land of fgraph mcp is refused the same, with the same
-line, since no tool takes `--approved`. The developer approves it by the same command with
-`--approved`, which is the word of the developer and is kept in no record:
-
-```sh
-fgraph config set development.approver developer
-
-fgraph land S-0001 --message "feat: land the first Story"
-# fgraph: error: S-0001 cannot land: development.approver = developer, the landing waits for the developer -- run fgraph land S-0001 --approved once the developer approves it
-
-fgraph land S-0001 --message "feat: land the first Story" --approved
-# landed S-0001 at 3e9ae5c
-# run: a Story is added -> fgraph status lists it under Backlog
-```
-
-Under `[development] merge = "pull-request"` with the tracker named
-(`[tracker] name`), the merge of the pull request in the tracker is the approval
-of the developer: the landing is not held and needs no `--approved`, since it
-opens the pull request and completes the work item only once it is merged.
-Every other combination under `approver = "developer"` is held as above.
-
-Under `approver = "agent"` with the tracker named, one `fgraph land` opens the
-pull request, approves it as the owner of the token, completes it, reads it
-again as merged and completes the work item at its merge commit, with no hand
-step:
-
-```sh
-fgraph land S-0001
-# pushed wi/S-0001-raise-the-stories-fgraph to origin
-# opened its pull request: https://dev.azure.com/org/Proj/_git/project/pullrequest/1
-# approved its pull request
-# completed its pull request
-# landed S-0001 at 5d1c0b2
-# run: a Story is added -> fgraph status lists it under Backlog
-```
-
-Where a policy of the repository refuses the vote or the completion (a status
-400, 403 or 409), the landing says which, leaves the pull request open, exit 0
-with the work item in progress, and says what it waits for. A required build
-that is queued or running, or not listed yet, is waited for as `fgraph record
-push` waits: the completion is asked again and the pull request read every 10 s
-for at most 30 reads and 300 s, and the landing completes the pull request and
-lands in the same run, printing `completed its pull request` once its own ask
-took the completion; past the bound it prints `ID is not completed: the build
-the repository requires of its pull request has not succeeded yet -- run
-fgraph land ID again once it has succeeded`. A build that failed, a review the
-repository requires and any other policy are said at once, with no wait, each
-ending on the condition after which `fgraph land ID` completes the pull request;
-a build that fails during the wait ends it at once. A run cut short in the wait
-is taken up by the next one, which opens no second pull request. Under approver
-developer nothing changes. A
-completion the tracker queues merges a few seconds later, so after a completion
-the landing re-reads the pull request each second until it is merged, for at
-most 10 s and 10 reads, and lands at the merge commit; a completion not yet
-merged after those re-reads says so and waits too:
-
-```sh
-# its approval was refused by a policy of the repository: MESSAGE
-# its completion was refused by a policy of the repository: MESSAGE
-# its completion is not yet merged: the pull request URL is open
-```
-
-A token the tracker refuses at either call exits 2 naming the key.
-
-Run again while its pull request is still open, under `approver = "agent"` the
-landing runs the gate, pushes nothing, opens no second pull request, approves
-it, completes it and lands as above, so a refused vote or a completion not yet
-merged never leaves it waiting for good; a gate that fails asks for neither and
-leaves the pull request open. Under `approver = "developer"` it only says it
-waits.
-
-Every other rule of a landing holds for each way: what it refuses, that
-nothing is merged then, and the commit of the record after it.
-
-A landing merges into a checkout of `main` that holds no merge of its own. One
-you left unconcluded there is named and left as it was, and a branch that
-brings no commit `main` lacks, merged by hand or by a landing that stopped
-after its merge, is taken up at the commit `main` is on: no commit is made, so
-nothing you staged is taken into the commit of a landing:
-
-```sh
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# fgraph: error: a merge is held in /src/project: commit it or abort it first
-```
-
-A record whose `config.toml` names a `[development] gate` runs that command
-at every landing, by each way, between the merge and the commit. The gate
-runs in the checkout of `main` with the work of the branch merged in, not yet
-committed; a landing by `fast-forward` runs it on that same merge before
-`main` moves to the tip. When the gate fails the landing exits 2 naming the
-command and its status, as shown with the configuration, and the merge is
-dropped: `main` is where it was. Ctrl-C during the gate drops it as well.
-
-A gate checks the tree; it is not meant to change it. A file the merge brought
-that the gate changes goes with the merge when it is dropped, and is left
-changed in the checkout when the gate passes, as the commit of a landing holds
-what the merge staged alone. A file the gate writes or changes outside the
-merge -- a report, a cache, a build -- stays in the checkout, uncommitted,
-whatever the gate exits with. Unless git ignores it, a file the gate leaves
-changed or new there refuses the next landing until it is committed or taken
-back.
-
-An Upkeep is work that keeps a behavior and changes the inside, such as a
-split of a module. Its criterion is a Given / When whose When already runs,
-and its Then, one state or as invariants or as cases, says it still holds. Its id
-counts on its own, `U-0001`:
-
-```sh
-fgraph add upkeep "Cut the lines of the largest module of src/flowgraph from 1068 to 400" \
-  --given "main" \
-  --when "make check runs" \
-  --then "it still passes"
-# added U-0001
-
-fgraph status
-# Backlog (1)
-#   U-0001  []  Cut the lines of the largest module of src/flowgraph from 1068 to 400
-# In Progress (0)
-# Completed (0)
-```
-
-`fgraph show U-0001` shows it with its criterion and its Tasks. An Upkeep
-takes Tasks and moves as a Story does, by the same commands; a Task id counts
-across both kinds:
-
-```sh
-fgraph add task "Split src/flowgraph/story.py into the story package" \
-  --parent U-0001 \
-  --output "created: src/flowgraph/story/ with no module above 400 lines"
-# added T-0001 to U-0001
-
-fgraph start U-0001
-# started U-0001
-# branch wi/U-0001-cut-the-lines-of in /src/project.worktrees/U-0001-cut-the-lines-of
-fgraph start T-0001
-# started T-0001 of U-0001
-fgraph complete T-0001 --commit 0636c92
-# completed T-0001 of U-0001 at 0636c92
-fgraph complete U-0001 --commit 6db7fac
-# completed U-0001 at 6db7fac
-```
-
-An Upkeep is kept as `items/U-0001.toml`, its Tasks inside it.
-
-A Bug is a behavior that fails. Its criterion is what is observed and what is
-expected instead, the commands that reproduce it from an empty repository and what it was seen on, and its id
-counts on its own, `B-0001`. `--steps` is free text, never blank. `--seen-on` takes a version
-(0.58.0, v0.58.0 or fgraph 0.58.0) or a commit sha of 7 to 40 hex digits; any other text is
-refused at an add and an amend, exit 2, and nothing is changed. An add without either exits 2
-naming it; fgraph gives seen on no default:
-
-```sh
-fgraph add bug "Cut the tracebacks fgraph --dir prints for a file from 1 to 0" \
-  --observed "fgraph --dir given a file prints a traceback" \
-  --expected "it exits 2 and names the path" \
-  --steps "fgraph --dir README.md status" --seen-on "fgraph 0.37.0"
-# added B-0001
-
-fgraph show B-0001
-# B-0001  Cut the tracebacks fgraph --dir prints for a file from 1 to 0
-#   bucket       backlog
-#   observed     fgraph --dir given a file prints a traceback
-#   expected     it exits 2 and names the path
-#   steps        fgraph --dir README.md status
-#   seen on      fgraph 0.37.0
-# Tasks (0)
-```
-
-A Bug takes Tasks and moves as a Story does, by the same commands, and joins
-the queue of the Backlog. `fgraph amend B-0001 --expected "..."` rewrites its
-criterion, and `--steps` and `--seen-on` rewrite its steps and what it was seen on,
-either alone; `--given` on a Bug, or `--observed`, `--expected`, `--steps` or
-`--seen-on` on a Story, exits 2. A Bug filed before the two options was kept
-without them: it shows neither line, and `fgraph amend` gives it both together,
-`--steps` and `--seen-on`, one alone exiting 2 (`B-0001 was filed without steps and
-seen on: amend --steps and --seen-on together`). A Bug filed with a test, `--test`,
-takes `--test` at amend, which rewrites it and nothing else of the form: `--steps` on it
-exits 2 (`B-0001 has no steps: ...`), and `--test` on a Bug of steps exits 2 (`B-0002 has no
-test: ...`), so amend never moves a Bug between the two. The Bug that a no at `fgraph verify`
-files holds its steps and seen on when the item it answers holds a commit: the When of
-a Story or an Upkeep, or the steps of a Bug, and that commit. An item completed with no
-commit, or a Bug with no steps, files a Bug with neither. A Bug is kept as `items/B-0001.toml`, its criterion
-table of `observed` and `expected`, and `steps` and `seen_on` where it was filed with
-them; `fgraph show --format json` and `fgraph brief --format json` hold `steps`, `test` and
-`seen_on` in the criterion, `null` for a part the Bug does not state.
-
-A Bug says how it is reproduced in one of two forms, `--steps TEXT | --test ID`, exactly
-one given: its steps, or the id of a test that fails, `PATH::NAME` on one line, which fgraph
-stores and prints and never runs. `--seen-on` is given with either. An add with both exits 2
-(`argument --test: not allowed with argument --steps`), an add with neither exits 2 (`one of
-the arguments --steps --test is required`), and an id that is not `PATH::NAME` on one line
-exits 2 with `a test is PATH::NAME on one line, not 'ID'`. `fgraph show` prints `test` where
-another Bug prints `steps`. A no at `fgraph verify` of a Bug filed with a test, completed with
-a commit, files a Bug with the same test seen on that commit, and with no commit a Bug with
-neither.
-
-A Spike is a question to answer. Its criterion is a hypothesis, a yes/no
-question, and it is completed with the decision that answers it and the yes
-or no of the hypothesis. Its id counts on its own, `Q-0001`, Q for question:
-
-```sh
-fgraph add spike "Settle whether one file per item can hold the record" \
-  --hypothesis "Can one file per item hold the record?" \
-  --description "falsified by: a read of the record takes over a second
-budget: one run of the timing"
-# added Q-0001
-
-fgraph complete Q-0001 --commit 677f9b0 \
-  --decision "one file per work item, its Tasks inside" --answer yes
-# completed Q-0001 at 677f9b0
-
-fgraph show Q-0001
-# Q-0001  Settle whether one file per item can hold the record
-#   bucket       completed
-#   commit       677f9b0
-#   description  falsified by: a read of the record takes over a second
-#                budget: one run of the timing
-#   hypothesis   Can one file per item hold the record?
-#   answer       yes
-# ...
-```
-
-The decision of the Spike is printed once, as its knowledge line under Knowledge with its ref,
-`Q-0001#1`, after the Tasks; the criterion prints its answer alone. A decision no line holds,
-as a Spike completed before its line was kept, is printed under the criterion as before.
-
-The description of a Spike holds a line `falsified by:`, what would show the hypothesis
-wrong, and a line `budget:`, the time or the runs the test takes, each on its own line
-with some text after its colon. The word is read at the start of a line after optional
-spaces, case aside. An add of a Spike, in either form, whose description lacks either line
-or has none exits 2, names each missing line with how to write it, and adds nothing; the
-tool add_spike is refused the same way.
-
-A Spike takes Tasks and moves as a Story does, and `fgraph land` takes
-`--decision` and `--answer` as `fgraph complete` does. `--answer` is `yes` or
-`no`, and a no completes the Spike as a yes does: nothing is refused for it and
-no Bug is filed. A Spike completed without its decision or without its answer
-exits 2, and so does a decision or an answer given for any other kind or for a
-Task. A Spike completed before the answer was taken holds none and is shown as
-before. `fgraph knowledge --kind decision` lists the decision with its answer.
-`fgraph complete` and `fgraph land` also take `--about TERM`, once per term, and
-`--governs PATH`, once per file: the decision of the Spike is kept as a standing knowledge
-line of its own, `Q-0001#N`, with the text of the decision and its answer, about those terms
-and governing those files, as `fgraph note --decision` reads them, so `fgraph knowledge
---about TERM` lists it and `fgraph show Q-0001#N` prints it. A Spike given neither keeps the
-line about no term and governing no file; a term the record does not hold exits 2, and so
-does `--about` or `--governs` given with no `--decision` or for any other kind or a Task,
-with nothing written. A Spike completed before this keeps no ref.
-With the development off a Spike is completed with its decision and no
-commit, as any other kind is. `fgraph amend Q-0001 --hypothesis "..."` rewrites the hypothesis while
-the Spike is in Backlog. A Spike is kept as `items/Q-0001.toml`.
-
-A Spike states its question in one of two forms, `--hypothesis TEXT | --option TEXT`, exactly
-one given: a yes/no question, or the options it compares, `--option` once per option, 2 or
-more, each on one line and given once, on the measures they are compared on, `--measure`
-once per measure, 1 or more, each on one line:
-
-```sh
-fgraph add spike "Choose the store of the record" \
-  --option "one file per item" --option "one database" --measure "the size of a diff" \
-  --description "falsified by: one database reads the record faster than one file
-budget: one timed read of each"
-# added Q-0002
-
-fgraph show Q-0002
-# Q-0002  Choose the store of the record
-#   bucket       backlog
-#   description  falsified by: one database reads the record faster than one file
-#                budget: one timed read of each
-#   option 1     one file per item
-#   option 2     one database
-#   measure 1    the size of a diff
-# Tasks (0)
-```
-
-Each refusal exits 2 and adds nothing: one option (`a comparison takes 2 options or more,
-not 1`), no measure (`a comparison takes 1 measure or more, not 0`), an option given twice
-(`option 2 repeats option 1: 'A'`), `--option` beside `--hypothesis` (`argument --option: not
-allowed with argument --hypothesis`), `--measure` beside `--hypothesis` (`--measure goes with
---option, not --hypothesis`), a blank one (`option 2 is empty`) and one of several lines
-(`option 1 takes one line`). `fgraph show` and `fgraph brief` print one `option N` line per
-option and one `measure N` line per measure, and no hypothesis line; a completed one prints its
-`decision` and `answer` first. With `--format json` the criterion holds `options` and
-`measures` as lists, null for every other form. A Spike of options is completed with
-`--decision` and `--answer`, the answer one of its options. A word that is none of them, or no
-answer, exits 2 and leaves the Spike in progress, before the merge of a landing, with the
-refusal line that names the options in quotes:
-
-```text
-fgraph: error: Q-0002 is completed with one of its options as its answer: "one file per item", "one database"
-```
-
-A landing with one of the options completes it with that answer, and `fgraph knowledge`
-lists its decision with the answer:
-
-```sh
-fgraph land Q-0002 --message "feat: land Q-0002" \
-  --decision "one file per item holds the record" --answer "one file per item"
-# landed Q-0002 at 4e1c9a2
-```
-
-`fgraph amend Q-0002 --hypothesis "..."` turns a Spike of options in Backlog into a question,
-and `fgraph amend Q-0001 --option A --option B --measure M` states a Spike of yes or no in
-Backlog as options, the options and measures given replacing those it had; `--measure` alone on
-a Spike of options replaces its measures. Three refusals exit 2 and change nothing: `--option`
-with no measure on a question (`a comparison takes 1 measure or more, not 0`), `--hypothesis`
-beside `--option` or `--measure` (`--hypothesis is amended alone: not with --option or
---measure`) and `--measure` alone on a question (`--measure goes with --option, not
---hypothesis`); a Story or an Upkeep given a part of a Spike exits 2 (`S-0001 has no
-hypothesis, options or measures: it states a Given / When / Then`), `--option` and `--measure`
-beside `--means` too, and a part of another form, as `--given`, exits 2 (`Q-0002 has no given,
-when or then: it states options compared on measures`). The item file keeps them as `options` and `measures` in its
-criterion table, and a completed one its `decision` and `answer` beside them.
-
-The prefix `Q` is the developer's choice of 2026-11-21; until then a Spike
-was written `SP-0001`. `fgraph` reads `Q` alone: an `items/SP-0001.toml` of
-an older record is left alone as a file of a prefix no kind knows, neither
-read as a Spike nor renamed.
-
-A Risk is an event that may happen. Its title names the event, and its criterion is what is
-observed when it happens, what it costs then and, where one is given, what is planned for it
-while it is open. Its id counts on its own, `R-0001`:
-
-```sh
-fgraph add risk "The push of main is refused by the host" \
-  --trigger "fgraph land exits non-zero after the merge" \
-  --impact "main and its remote disagree until a push by hand" \
-  --response "read the exit status of every landing"
-# added R-0001
-
-fgraph show R-0001
-# R-0001  The push of main is refused by the host
-#   bucket       backlog
-#   trigger      fgraph land exits non-zero after the merge
-#   impact       main and its remote disagree until a push by hand
-#   response     read the exit status of every landing
-# Tasks (0)
-```
-
-`--trigger` and `--impact` are required: a missing one exits 2, named, and nothing is added. It
-takes `--parent`, `--about`, `--filed-during`, `--complexity` and `--description` as a Story
-does, and no `--realizes`, `--amends` or `--external-name`. `--depends-on` names a Story, an
-Upkeep, a Bug or a Spike it waits for, which `fgraph show` prints with its bucket, as `depends on
-S-0001 (backlog)`; a Risk, a Feature or an id the record lacks exits 2 and adds nothing. `fgraph show
---format json` holds `trigger`, `impact` and `response` in its `criterion`, `null` for a part not
-stated, and `kind` is `risk`.
-
-`fgraph brief`, `about`, `graph`, `shortfall`, `knowledge` and `watch` read a Risk as they read any
-work item (S-0325): no command prints `[WARN] not implemented yet` of one. The three options that
-relate an item to another take no Risk for good, since a Risk is no work another item waits for,
-changes or is replaced by: `--depends-on`, `--amends` and `--superseded-by`, of an add, an amend or a
-remove, write nothing and exit 2 with the line of any id the option takes none of, `fgraph: error:
-'R-0001' is no Story, Upkeep, Bug or Spike id`. So a Risk depends on a Story, an Upkeep, a Bug or a
-Spike and on no Risk; `--filed-during` takes it (S-0321).
-- `goal`, `reorder` and `commit` take no Risk: they refuse its id with exit 2, as any text that is
-  no id they take. A `start` with no id never starts one. `verify` refuses a completed Risk as a
-  Spike: `fgraph: error: R-0001 is a Risk: fgraph verify takes a completed Story, Bug or Upkeep`.
-
-A Risk takes Tasks (S-0320): `fgraph add task --parent R-0001 --output TEXT --check COMMAND` adds
-one as to a Story, and `fgraph start R-0001` starts the Risk by its id alone, as it starts a Story:
-it makes the branch `wi/R-0001-slug` and its worktree, and exits 2 with `R-0001 has no Task to
-start with` while it holds none, and with `R-0001 has no complexity to start with` under
-`development.driver = agent` while it has none. A Risk waits for what it depends on as a Story
-does, and a Risk under a Feature starts whatever the state of the Feature, since it is no work item
-of it. A `start` with no id, and a landing or a completion of another item, never start a Risk.
-The Tasks of a Risk are started, committed, blocked and completed in its worktree as those of a
-Story; `fgraph block`, `unblock`, `hand` and `note --progress` take the Risk. `fgraph status`
-lists a Risk started in In Progress as any started item, `R-0001  0/1 T  title`, in the text, the
-board and the JSON, under `limits.started` and `development.parallel` as any started item.
-`fgraph land R-0001 --answer mitigated --decision TEXT --message TEXT` merges its branch as it
-does a Story's, under each `development.merge`, completes the Risk with the answer mitigated, its
-Tasks being what mitigates it, so no item it depends on is read, keeps the decision as a plain
-line, and prints `landed R-0001 at SHA` and no `run:` line. A Risk that holds Tasks lands with the
-answer mitigated alone, and one of its Tasks at least is completed: a landing with no answer, with
-another than mitigated, with a Task not completed, or with every Task removed exits 2 with main
-and the branch where they were, `R-0001 lands with the answer mitigated alone, not the answer
-resolved` or `R-0001 has no completed Task: the answer mitigated needs one`; `fgraph complete
-R-0001 --answer mitigated` of a started Risk whose Tasks are all removed is refused the same way.
-`fgraph verify` refuses the landed Risk as a completed Spike, `fgraph release` counts it as a patch
-and asks no answer of it, and `fgraph show` prints its Done block with `verified none`.
-
-A Risk with no Task is closed by `fgraph complete R-0001 --decision TEXT --answer WORD` (S-0319),
-the flags a Spike takes, with the answer `resolved` (its cause is gone), `mitigated` (what handles
-it is on `main`), `accepted` (it is kept as it is, the reason in the decision) or `occurred` (it
-happened, and a Bug or a Story filed during it is the work that follows):
-
-```sh
-fgraph complete R-0001 --decision "the host retries the push" --answer accepted
-# completed R-0001
-
-fgraph status
-# Backlog (0)
-# In Progress (0)
-# Completed (1)
-#   R-0001  accepted  The push of main is refused by the host
-```
-
-The Risk goes from Backlog to Completed and is never started: its file holds no `started` time
-and no commit, and `fgraph status --times` lists no flow for it. `--commit` is refused with exit 2
-(`R-0001 is completed with no commit: a Risk with no Task has no work`), with the development on
-as off. The decision is kept as a knowledge line, `R-0001#1  the host retries the push (answer
-accepted)`, listed by `fgraph knowledge`; the line of an accepted Risk alone is standing, so
-`fgraph knowledge --mark standing` lists it, and that of `resolved` or `mitigated` is a plain decision with no mark,
-as the Risk rules nothing after it. `--about` and `--governs` give it its terms and files as for a
-Spike, and a later line supersedes it as it does any line, `fgraph note R-0001 --decision TEXT
---supersedes R-0001#1`. `mitigated` is taken once an item the Risk depends on is completed, one of
-several is enough, and a removed one is none: with none completed it exits 2 and the Risk stays
-open, `R-0001 is completed as mitigated once an item it depends on is completed: S-0001 is
-backlog`, or `it depends on none, amend it with --depends-on ID`. No answer, no decision or another
-word exits 2 naming the four answers, `resolved, mitigated, accepted or occurred`. `occurred` is
-taken once a Bug or a Story is filed during the Risk, `fgraph add bug ... --filed-during R-0001`
-(S-0321): the Risk is listed as completed with the answer `occurred` and that item stays in
-Backlog. A Spike, an Upkeep or a Risk filed during it is none, and a Bug or a Story removed
-counts for nothing, as a removed item does for `mitigated`; with none left it exits 2, writes
-nothing and the Risk stays open, `R-0001 is completed as occurred once a Bug or a Story is filed
-during it: none is, file it with --filed-during R-0001`. Its decision is a plain line, as that of
-`resolved`: no mark, and `fgraph knowledge --mark standing` does not list it. A Risk that holds
-Tasks is closed by `fgraph complete R-0001 --decision TEXT --answer WORD` with `resolved`,
-`accepted` or `occurred` (S-0327), a started one and one in Backlog alike: each Task neither
-completed nor removed is removed with the reason `R-0001 is closed as ANSWER`, the completed ones
-stay completed, the decision is kept with its answer, and main takes the write of the record
-alone, nothing of the branch merged. A started Risk is read where its Tasks are written, in its
-worktree. With the development on its worktree and its branch are then dropped, and the command
-prints `dropped branch BRANCH at SHA: git branch BRANCH SHA makes it again`, the short sha of the
-last commit of the branch, from which it can be made again; a step git refuses after the write
-leaves the Risk closed and the branch kept, exit 2, with the error of git followed by
-`R-0001 is closed, its branch BRANCH is kept at SHA`. Before any write the close is refused,
-exit 2 and nothing changed, while the worktree holds a change not committed
-(`R-0001 cannot be closed: the worktree of BRANCH holds changes not committed: FILE`) or the branch
-has no worktree (`BRANCH has no worktree`); a Risk whose worktree and branch are both gone is
-closed from the copy of main, and a blocked one is refused as blocked until it is unblocked. With
-the development off the Tasks are read on main and no branch is asked of git. A `--commit` is
-refused, the close having none, and the close starts no work item, a Feature's next one included.
-The counterpart of the Risk in the tracker is Done after it. The tool complete of `fgraph mcp`
-gives `resolved` and `occurred` to this command and still refuses `accepted`. The answer
-`mitigated` is refused of a Risk that holds Tasks as before, exit 2 and nothing written:
-`R-0001 holds Tasks: only a Risk with no Task is completed from Backlog` in Backlog,
-`R-0001 has Tasks to complete first: T-0001` started, the Tasks of a started Risk read in its
-worktree, not in the copy of main. Any `fgraph complete` of a Risk is refused for the state of the
-Risk before a commit is asked, with the development on: `R-0001 is completed already`,
-`R-0001 is removed already` and `R-0001 is blocked: unblock it first`. `fgraph status
---format json` lists the Risk in the bucket `completed` with its `answer`, `kind` `risk` and
-`commit` and `flow` null; the board lists it as `R-0001  accepted  title`. `fgraph show R-0001`
-prints `answer` beside its trigger and impact and no Done block, its JSON holding `done` null: a
-Risk completed with no commit has no work to merge, to test, to tag or to install.
-The close of a Risk starts no work item of its Feature: the next one in Backlog stays there.
-
-`fgraph amend` rewrites a Risk in Backlog as it rewrites a Story (S-0326): `--title`,
-`--description`, `--complexity`, `--parent`, `--about` and `--depends-on`, and the parts of its
-criterion, `--trigger`, `--impact` and `--response`, one alone or several together. A blank
-`--trigger` or `--impact` exits 2 with `trigger is empty` or `impact is empty`, and a blank
-`--response` clears the response. A part of another kind, `--given`, `--when`, `--then`,
-`--invariant`, `--case`, `--hypothesis`, `--option`, `--measure`, `--observed`, `--expected`,
-`--steps`, `--seen-on` or `--test`, exits 2 naming it and the parts a Risk states, as does
-`--realizes`, which a Risk has no criterion to realize: `R-0001 has no realizes: a Risk realizes
-no criterion`. `--depends-on` names the Story, Upkeep, Bug or Spike the Risk waits for, in place
-of those it had, and `none` takes them away; a Risk, a Feature or an id the record lacks exits 2.
-
 `fgraph note` keeps a finding, a decision or a deviation on a Risk as on a Story, and `fgraph
 show` prints the line under Knowledge (S-0326). A progress line, `fgraph note R-0001 --progress TEXT`,
 is kept on a Risk as on a Story (S-0320). `fgraph knowledge` lists the lines of every Risk, open, completed or removed, as it lists those of a
 work item, its decision among them (S-0319, S-0325), with each filter of the command; `fgraph show
 R-0001#1` prints a line of a Risk, and `fgraph place R-0001#1 --side project` sets its side.
-
-`fgraph remove R-0001 --reason TEXT` removes a Risk in Backlog as it removes a Story (S-0326):
-`fgraph show` then prints its bucket `removed` and its reason, a second remove or an amend is
-refused as `R-0001 is removed already`, and a blank reason exits 2. `--superseded-by` is refused,
-`R-0001 is a Risk: it is removed with --reason alone`. `--about` and `--governs` keep the reason
-as a decision line, as for a work item. `fgraph remove F-0001` removes the open Risks under the
-Feature in Backlog with it, for the same reason, as it removes a work item; a Risk removed before
-stays with its reason, a completed Risk stays completed with its answer, and a Risk standing alone
-or under another Feature is left as it is. A Feature with a started or blocked Risk, or a started
-work item, is refused first, and its Risks stay open. `fgraph status` lists a Risk removed under
-Removed with its reason, as any item (S-0318). A started or blocked Risk is removed on main, as a
-started Story is: `fgraph remove` run in its worktree exits 2 and writes nothing, and names the
-checkout on main and the branch of the worktree, as `R-0001 is removed on main, in <checkout>:
-<worktree> is on wi/R-0001-<slug>`.
 
 A Risk has a counterpart in the tracker as a Story has (S-0324): `fgraph tracker plan` and `fgraph
 tracker push` take it with the type `tracker.type-risk` names and the tag `tracker.tag-risk`
@@ -5067,151 +6397,6 @@ blocked tag as those of a work item; a new counterpart of the type of the Risk i
 lands through a pull request as a Story does, and one with none is refused, `R-0001 cannot land
 through a pull request: it has no counterpart in the tracker -- run fgraph tracker push first`.
 
-`fgraph status` and `fgraph context` list the open Risks in a block of their own (S-0318), above
-the Backlog and below the Inbox, headed with their count and one line each, `id  title`, in the
-order they were filed; with no open Risk the block is not printed:
-
-```sh
-fgraph status
-# Risks (2)
-#   R-0001  The push of main is refused by the host
-#   R-0002  The record of a worktree is read as that of main
-# Backlog (1)
-#   S-0001  []  Add the show command
-# In Progress (0)
-# Completed (0)
-```
-
-The block lists every open Risk whatever `--all`, `--backlog` and the `status.*` cuts, which cut the
-buckets alone, and it is the same under `--times`, where a Risk holds no times. A Risk under a
-Feature is listed in the block and, with its bucket, in the block of `fgraph show` of the Feature
-(S-0322, below). An open Risk is no line of the Backlog: it is not in its count, the lines
-`... N more`, `M can start` and `next ID` do not hold it, and `fgraph start` with no id never takes it, whatever
-its complexity. `fgraph status --board` prints the block above its three columns; `fgraph watch`
-still leaves the Risks out and warns of them. The JSON of status holds the open Risks under
-`risks` (see Status as JSON of `docs/domain-model.md`). A Risk removed is a line of Removed with its
-reason, one item of the cut `status.removed` as any other, and not in the block; one removed with
-its Feature is on no line of its own, as the work items removed with it.
-
-A Risk stands under a Feature with `--parent` and is no work item of it (S-0322). `fgraph show
-F-0001` lists the Risks under it that are neither completed nor removed, those in Backlog, started
-and blocked, in a block of their own after its work items, in the order they were filed, each line
-`id  title  bucket` as a line of its work items (a blocked Risk in `in-progress`, as a blocked work
-item); with none the block is not printed and the output is what it was. `show` of the Feature
-warns of none of them. A Risk completed or removed is on no line of the block: `fgraph status`
-lists it in its place, as above, and `fgraph show R-0001` tells its bucket and its parent. The JSON
-holds them under `risks`, each with `bucket`, `id` and `title` as the items of `work_items`, and an
-empty list for none. The block `Risks` of `fgraph status` is as it was: Backlog alone, no bucket.
-
-```sh
-fgraph show F-0001
-# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#   bucket       in-progress
-# Criteria (1), met 1 of 1
-#   1  met      a developer adds every kind of work  S-0001
-# Work items (1)
-#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  completed
-# Risks (1)
-#   R-0001  The push of main is refused by the host  in-progress
-```
-
-A Risk counts in no number of the Feature: not `0/2 W` of `fgraph status`, not its Done count, not
-the criteria met. The Feature is completed with its last work item while a Risk under it is open,
-started or blocked, and the Risk stays as it was, under the Feature; the remove of its last work
-item leaves it started, as with no Risk, and a Risk added with `--realizes` or amended with it is
-refused with exit 2, `fgraph add risk` as an argument it does not know. A Risk is no work item of
-a Feature: `fgraph about` and `fgraph goal` of the Feature still warn of its Risks (S-0325).
-
-A Feature groups work items toward one bigger outcome. It states one or more
-criteria, what the user experiences, and holds no Task. A work item is added
-under it with `--parent`; without one it stands alone:
-
-```sh
-fgraph add feature "Raise the kinds of work a project tracks with fgraph from 1 to 5" \
-  --criterion "a developer sees every work item of the project by bucket" \
-  --criterion "a developer adds every kind of work"
-# added F-0001
-
-fgraph add story "Raise the Stories fgraph lists under Backlog from 0 to 1" \
-  --given "a record with no items" --when "a Story is added" \
-  --then "fgraph status lists it under Backlog" --parent F-0001
-# added S-0001
-
-fgraph show F-0001
-# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#   bucket       backlog
-# Criteria (2)
-#   a developer sees every work item of the project by bucket
-#   a developer adds every kind of work
-# Work items (1)
-#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  backlog
-```
-
-A Feature has a state of its own, kept in its file as that of a work item is:
-it is in Backlog until `fgraph start` starts it, InProgress from then on,
-with its started time, and Completed once its last work item is completed,
-with its completed time and the commit of that completion (below). `fgraph
-show S-0001` names the Feature as its `parent`. An add exits 2 and names why
-when a criterion or the title is blank or when `--parent` names no Feature of
-the record, or one completed or removed. A work item added alone is put
-under a Feature later, by the same rule, and one under a Feature taken out
-while that one is in Backlog, with `fgraph amend --parent` (below). The
-wording of a Feature in Backlog is rewritten with
-`fgraph amend` too, and a Feature in Backlog, or a started or blocked Feature
-once no work item of it is started, is removed with `fgraph remove`, its work
-items in Backlog with it (below). A Feature is kept as `items/F-0001.toml`.
-
-A work item under a Feature may name the one criterion of it that its own
-criterion is, by its place in the list counted from 1. The link is optional
-(the decision kept on F-0013: a Feature may hold work items whose criterion is
-none of its criteria), and two work items may name one criterion. `fgraph add`
-takes `--realizes N` beside `--parent`, and `fgraph amend` takes it for a work
-item in Backlog, `none` taking it away:
-
-```sh
-fgraph add story "Raise the kinds of work item fgraph adds from 1 to 2" \
-  --given "a record with a Story" --when "an Upkeep is added" \
-  --then "fgraph status lists both kinds under Backlog" --parent F-0001 --realizes 2
-# added S-0002
-
-fgraph show S-0002
-# S-0002  Raise the kinds of work item fgraph adds from 1 to 2
-#   bucket       backlog
-#   parent       F-0001
-#   realizes     2  a developer adds every kind of work
-#   given        a record with a Story
-#   when         an Upkeep is added
-#   then         fgraph status lists both kinds under Backlog
-# Tasks (0)
-
-fgraph amend S-0002 --realizes 1
-# amended S-0002
-
-fgraph amend S-0002 --realizes none
-# amended S-0002
-
-fgraph add story "Hold" --given a --when b --then c --parent F-0001 --realizes 3
-# fgraph: error: F-0001 has no criterion 3: its criteria count from 1 to 2
-```
-
-An add or an amend exits 2 and writes nothing for a work item that stands
-alone, for a number the Feature does not have, for `0`, for a word that is
-neither a number nor `none`, and for a Feature id: a Feature is amended by its
-title, its description, its criteria and its terms. A work item started already
-is not amended. `fgraph amend F-0001 --criterion` rewrites the list and leaves
-the number a work item names as written: it then names the criterion now at
-that place, and `fgraph show` says `none of the criteria of F-0001` for a number
-past the end. An amend that would put another text at the place a completed work
-item realizes is refused, exit 2, with nothing written, one line naming the work
-item, its place and its text:
-
-```sh
-fgraph amend F-0001 --criterion "A buyer sees a price" --criterion "A buyer sees a receipt"
-# fgraph: error: F-0001 cannot change its criteria: S-0001 is completed for criterion 2, A buyer pays -- keep that text at place 2
-```
-
-A work item in Backlog or started is not asked, nor is a removed one.
-
 Once a work item under a Feature names a criterion of it, `fgraph show` of the
 Feature numbers its criteria and lists them as met k of n, each with the work
 items that realize it. A criterion is met when one of them is completed; a
@@ -5229,1109 +6414,6 @@ fgraph show F-0001
 # Work items (2)
 #   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  completed
 #   S-0002  Raise the kinds of work item fgraph adds from 1 to 2  backlog
-```
-
-`fgraph status` lists a Feature inside its bucket, as one line in place of
-its work items: its id, its progress and its title. Here a Story that stands
-alone, S-0002, was added after the Feature, and the Story under the Feature
-is on no line of its own:
-
-```sh
-fgraph status --backlog
-# Backlog (2)
-#   F-0001  [1 W]  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (0)
-# Completed (0)
-```
-
-The count of a Feature: a Feature of the Backlog reads [n W], n the work items
-it holds, [] when it holds none. A Feature in progress reads `n/m W`, the work
-items of the Feature completed of all it holds, so one of three completed reads
-`1/3 W`, and two are still to be done. A removed work item is counted in
-neither number. A Feature under Completed is listed with its commit and no
-count of its work items.
-
-A Feature holds a place of its own in the Backlog: it joins the end when it
-is added, after the work items and the Features `fgraph reorder` placed and
-those added before it, and `fgraph reorder` places it as a work item (below).
-It is counted once, beside the heading and toward the top of it (below). Its
-work items in Backlog are listed on no line of their own. A completed one of a
-Feature in progress stays listed under its line, counted beside no heading; those
-of a completed or a removed Feature stay on no line. They are counted in its
-progress, and `fgraph show F-0001` lists each with its bucket. A removed one keeps its line under
-Removed, unless the Feature itself is removed: that Feature is listed there
-in place of its work items (below).
-
-`fgraph start` takes a Feature, and starts its first work item with it:
-
-```sh
-fgraph start F-0001
-# started F-0001 with S-0001
-```
-
-A Feature is to its work items what a work item is to its Tasks, the
-principle the developer's words of 2026-11-21 were filed under (F-0002): it
-does not start without one, and its work item does not start before it. Its
-work items start side by side, as many as `[development] parallel` allows
-(below), which replaces the one-by-one start of the same decision. The first work item is the first of its work
-items in Backlog in the order they start in, the one `fgraph reorder` gives
-them (below); a Feature that already holds completed work items starts with
-the next one. The Feature and that work item are started in one write and one
-commit, `fgraph: start F-0001 in the record`. The work item is started as any
-other: with the development on it gets its branch and its worktree, `--slug`
-naming the branch, and the start is made on main alone:
-
-```sh
-fgraph start F-0001
-# started F-0001 with S-0001
-# branch wi/S-0001-raise-the-stories-fgraph in /src/project.worktrees/S-0001-raise-the-stories-fgraph
-```
-
-The started Feature is listed under InProgress, and its started work item
-under its line, indented, with its progress and its Task being worked:
-
-```sh
-fgraph status
-# Backlog (1)
-#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (1)
-#   F-0001  0/1 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#     S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
-#       => T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
-# Completed (0)
-```
-
-The lines under a Feature belong to it: they count neither beside the heading
-nor toward the top of the heading.
-
-A blocked Task marks its Feature: while the started work item of a Feature
-holds a blocked Task, `fgraph status` lists the Feature with `!` before its
-id, in the first column of its line, and puts what that Task waits on on a line of its
-own below it, beginning under its id, as the line of the Task does:
-
-```sh
-fgraph block T-0001 --reason "the review is not back" --waiting-on "the reviewer"
-# blocked T-0001 of S-0001
-
-fgraph status
-# Backlog (1)
-#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (1)
-# ! F-0001  0/1 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#   waiting on the reviewer: the review is not back
-#     S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
-#       !  T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
-#          waiting on the reviewer: the review is not back
-# Completed (0)
-```
-
-The mark is derived at each listing, from the Tasks of the started work item,
-and kept in no file: the file of the Feature and the file of the work item
-hold nothing of it, and `fgraph unblock T-0001` takes it away. A started Task
-beside the blocked one does not lift it: the Feature is marked as long as its
-started work item holds a blocked Task, and names what the first of them
-waits on, in the order the file of the work item holds them. The id of the
-Feature stays in its column, and the lines of the work item and of the Task
-under it are written as under any Feature. On a terminal the line is cut to
-the width as any line of the status, so the mark is kept and what is waited
-on is what the cut takes first. A blocked work item under a started Feature
-marks it the same way, with what that work item waits on, before what a Task
-of it waits on. A Feature is blocked itself with `fgraph block` too (below).
-
-The completion of a work item of a started Feature starts the next one, in
-the same write, beside those of the Feature still started. The next one is
-the first of its work items in Backlog in the order they start in, the one
-`fgraph reorder` gives them (below). Here F-0001 holds S-0001, started, and
-S-0003, a second Story under it, in Backlog:
-
-```sh
-fgraph complete S-0001 --commit 677f9b0
-# completed S-0001 at 677f9b0
-# started S-0003
-
-fgraph status
-# Backlog (1)
-#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (1)
-#   F-0001  1/2 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#     S-0003  0/1 T  Raise the Stories fgraph lists under Completed from 0 to 1
-#     S-0001  1/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
-# Completed (0)
-```
-
-The start is named on a line of its own after the completion, and the two
-are one commit of the record, `fgraph: complete S-0001 and start S-0003 in the
-record`. The next work item is started as `fgraph start S-0003` starts it:
-with the development on it gets its branch, named by the slug of its title,
-checked out in a worktree of its own at that commit of the record. The
-completion is then a landing, which names the branch once the worktree and
-the branch it landed are removed; `fgraph complete` on main, after a merge
-made by hand, branches the next one the same way:
-
-```sh
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# landed S-0001 at 3e9ae5c
-# run: a Story is added -> fgraph status lists it under Backlog
-# started S-0003
-# branch wi/S-0003-raise-the-stories-fgraph in /src/project.worktrees/S-0003-raise-the-stories-fgraph
-```
-
-A next work item that cannot start stays in Backlog, and the completion
-stands: it exits 0, is committed as a completion alone, `fgraph: complete
-S-0001 in the record`, and names why on the line after it, as `not started:`
-and the refusal of that start:
-
-- when it has no Task: `not started: S-0003 has no Task to start with`;
-- with `development.driver` set to `agent`, when it has no complexity:
-  `not started: S-0003 has no complexity to start with: set it with fgraph amend S-0003 --complexity low, medium or high`;
-- when `[development] parallel` refuses one more started work item:
-  `not started: S-0003 cannot start: development.parallel = 1, started already: S-0002`;
-- when its title gives no slug to name its branch.
-
-`fgraph start S-0003`, on main, starts it once what refused it is gone. A
-completion starts nothing when no work item of the Feature is left in
-Backlog -- the last one completes the Feature, next -- and nothing under a
-Feature that was never started.
-
-The alternative, that the developer starts each work item of a Feature with
-`fgraph start`, was shown with the plan of S-0053 and not taken: by the
-developer's words of 2026-11-21 the Feature starts its work items.
-
-A Feature moves to Completed with its last work item: the completion that
-leaves each work item of a started Feature completed or removed completes the
-Feature in the same write. Here S-0001 is the one work item of F-0001:
-
-```sh
-fgraph complete S-0001 --commit 677f9b0
-# completed S-0001 at 677f9b0
-# completed F-0001 at 677f9b0
-
-fgraph status
-# Backlog (1)
-#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (0)
-# Completed (1)
-#   F-0001  677f9b0  Raise the kinds of work a project tracks with fgraph from 1 to 5
-
-fgraph show F-0001
-# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#   bucket       completed
-#   commit       677f9b0
-# Criteria (2)
-#   a developer sees every work item of the project by bucket
-#   a developer adds every kind of work
-# Work items (1)
-#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  completed
-```
-
-The Feature holds the commit of that completion as its evidence, and none
-when the work item is completed without one, as with the development off:
-`completed S-0001`, then `completed F-0001`, and the line of the Feature is
-`F-0001  677f9b0  <title>`. The line of a completed Feature is its id, its
-commit and its title, with no count of its work items: the commit stands right
-after the id, as the commit of a completed work item stands before its title.
-It is placed under Completed by its completed
-time, and its completed work items stay within it: counted in its progress,
-listed by `fgraph show F-0001`, on no line of `fgraph status`. The Feature
-and the work item are completed in one commit of the record, `fgraph: complete
-S-0001 and F-0001 in the record`.
-
-With the development on, `fgraph land` of the last work item completes the
-Feature the same way, at the commit the landing leaves main on:
-
-```sh
-fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
-# landed S-0001 at 3e9ae5c
-# run: a Story is added -> fgraph status lists it under Backlog
-# completed F-0001 at 3e9ae5c
-```
-
-The Feature is written on main, as the landing is. A work item completes on
-main alone, as it starts there, so the next work item its completion starts
-is started on main too: `fgraph complete S-0001` in its worktree, or on any
-branch but main, exits 2 with nothing written, naming the work tree on main,
-and its landing completes it. A Task completes anywhere:
-
-```sh
-fgraph complete S-0001 --commit 677f9b0
-# fgraph: error: S-0001 completes on main, in /src/project: /src/project.worktrees/S-0001-raise-the-stories-fgraph is on wi/S-0001-raise-the-stories-fgraph
-```
-
-Only a completion completes a Feature. A completion that leaves a work item
-of it in Backlog leaves the Feature started, and starts that work item
-(above). `fgraph remove` of its last work item in Backlog leaves the Feature
-started too: that Feature stays under InProgress, `F-0001  1/1 W  <title>`. A
-removed work item holds nothing back and is counted in neither number.
-`fgraph complete F-0001` then completes it, now, at the commit of its last
-completed work item, none when none is, committed as `fgraph: complete F-0001
-in the record`. `fgraph remove F-0001` is the way out of a started or blocked Feature
-whose criteria were not met (below), as `fgraph complete F-0001` is of one whose were:
-
-```sh
-fgraph complete F-0001
-# completed F-0001 at 677f9b0
-```
-
-It exits 2 with nothing written while a work item of the Feature is neither
-completed nor removed, naming it, for a Feature in Backlog, completed or
-removed, and when given `--commit`:
-
-```sh
-fgraph complete F-0001
-# fgraph: error: F-0001 cannot complete: S-0002 is in Backlog
-
-fgraph complete F-0001 --commit 677f9b0
-# fgraph: error: F-0001 takes no --commit: it is completed at the commit of its last completed work item
-```
-
-A landing reads the Feature of its work item with its other checks, while the
-merge is held: a Feature the record does not hold refuses the landing before
-`main` moves.
-
-A started Feature that cannot go on is blocked, with the reason and who or
-what it waits on, as a Task is: `fgraph block` takes the id of a Feature. It
-stays under InProgress. `fgraph status` lists it with `!` before its id and
-what it waits on on a line of its own below its title, the look of a Feature marked by a blocked
-Task (above), and `fgraph show` lists it as blocked, with its reason and what
-it waits on. Here F-0001 holds S-0001, started, and S-0003 in Backlog:
-
-```sh
-fgraph block F-0001 --reason "the budget is not agreed" --waiting-on "the sponsor"
-# blocked F-0001
-
-fgraph status
-# Backlog (1)
-#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (1)
-# ! F-0001  0/2 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#   waiting on the sponsor: the budget is not agreed
-#     S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
-# Completed (0)
-
-fgraph show F-0001
-# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#   bucket       in-progress, blocked
-#   reason       the budget is not agreed
-#   waiting on   the sponsor
-# Criteria (2)
-# ...
-```
-
-Only a started Feature is blocked. The block is a state of the Feature, kept
-in its file with its reason, what it waits on and the time it is blocked
-since, where the mark of a blocked Task is derived and kept in no file. It is
-one write and one commit, `fgraph: block F-0001 in the record`, made on main
-alone as every write of a Feature. Its own block comes before that of a Task
-of its work item: while both are blocked, the line of the Feature names what
-the Feature waits on, and the line of the Task what the Task waits on.
-
-While a Feature is blocked no further work item of it starts, and its started
-one goes on: its Tasks are written as before, and it is completed and landed
-as before. `fgraph start` of a work item of it in Backlog exits 2 naming the
-block, and the completion of its started one stands and says the next one is
-not started:
-
-```sh
-fgraph start S-0003
-# fgraph: error: S-0003 cannot start: F-0001 is blocked, waiting on the sponsor: unblock it first
-
-fgraph complete S-0001 --commit 677f9b0
-# completed S-0001 at 677f9b0
-# not started: S-0003 cannot start: F-0001 is blocked, waiting on the sponsor: unblock it first
-```
-
-`fgraph land S-0001` says the same after `landed S-0001 at 3e9ae5c` and its
-`run:` line. The
-completion of its last work item completes a blocked Feature as it completes
-a started one (above): the block holds back a start, never a completion. The
-alternative, that every write under a blocked Feature is refused, the Tasks
-of its started work item among them, was shown with the plan of S-0056 and
-not taken.
-
-Unblock it once it can go on. It is started again, with the started time it
-had, and its block leaves its file. When no work item of it is started, the
-unblock starts the next one, as the completion of one does:
-
-```sh
-fgraph unblock F-0001
-# unblocked F-0001
-# started S-0003
-```
-
-The two are one commit of the record, `fgraph: unblock F-0001 and start S-0003
-in the record`, and with the development on S-0003 gets its branch and its
-worktree at that commit, named on a third line as after a landing. While a
-work item of the Feature is started or blocked the unblock starts none: it
-says `unblocked F-0001` alone and its commit is `fgraph: unblock F-0001 in the
-record`. A next work item that cannot start stays in Backlog and the unblock
-stands: the line after it says `not started:` and why, as after a completion
-(above), and `fgraph start S-0003` starts it once what refused it is gone.
-
-A block of a Feature exits 2 and names why, with nothing written: when it is
-in Backlog, `F-0001 is in Backlog: start it first`; blocked already, `F-0001
-is blocked already`; or completed, `F-0001 is completed already`; when the
-reason or what it waits on is blank; when the record does not hold the
-Feature; and in the worktree of a work item, whose branch writes that work
-item alone. An unblock exits 2 when the Feature is not blocked, `F-0001 is
-not blocked`, or the record does not hold it. A blocked Feature is not
-started once more: `fgraph start F-0001` exits 2, `F-0001 is blocked: unblock
-it first`.
-
-A completed Feature takes no start and no work item added under it; each
-exits 2 with nothing written:
-
-```sh
-fgraph start F-0001
-# fgraph: error: F-0001 is completed already
-
-fgraph add story "Raise the Stories fgraph lists under Completed from 0 to 1" \
-  --given "a started Story" --when "it is completed" \
-  --then "fgraph status lists it under Completed" --parent F-0001
-# fgraph: error: F-0001 is completed already
-```
-
-The start of a Feature exits 2 and names why, with nothing written and no
-branch made:
-
-- when it is started already: `F-0001 is started already`;
-- when it is blocked: `F-0001 is blocked: unblock it first`;
-- when it is completed: `F-0001 is completed already`;
-- when it has no work item in Backlog:
-  `F-0001 has no work item in Backlog to start with`;
-- when its first work item has no Task:
-  `F-0001 cannot start: S-0001 has no Task to start with`;
-- with the development on, when its first work item in start order has no Task (a Feature
-  needs Tasks on its first work item alone; a later one with none is refused at its own
-  start): `F-0001 cannot start: S-0001 has no Task to start with`;
-- with `development.driver` set to `agent`, when a work item of it in Backlog
-  has no complexity, the first in start order named:
-  `F-0001 cannot start: S-0002 has no complexity to start with: set it with fgraph amend S-0002 --complexity low, medium or high`;
-- with the development on, when the branch of its first work item is there
-  already:
-  `F-0001 cannot start: the branch wi/S-0002-<slug> is there already -- delete it or give another --slug`;
-- when `[development] parallel` refuses one more started work item:
-  `F-0001 cannot start: development.parallel = 1, started already: S-0002`.
-
-A work item does not start before its Feature. `fgraph start` of a work item
-in Backlog under a Feature exits 2 naming the Feature and the command that starts it while the Feature is
-not started. Once it is, the work items of the Feature start side by side:
-`fgraph start` of a second Story, S-0002, under the started F-0001 succeeds
-and names its branch, and with `[development] parallel = 2` the start of a
-third, S-0003, is refused naming the key and the started work items:
-
-```sh
-fgraph start S-0001
-# fgraph: error: S-0001 cannot start: F-0001 is not started: fgraph start F-0001 starts it
-
-fgraph start S-0002
-# started S-0002
-# branch wi/S-0002-<slug> in <path>
-
-fgraph start S-0003
-# fgraph: error: S-0003 cannot start: development.parallel = 2, started already: S-0001, S-0002
-```
-
-Two keys of `[limits]` refuse a start or a hand the same way, with exit 2 and
-nothing written: `limits.started` is the most work items started at once, a
-blocked one not counted, whether the development is on or off, and
-`limits.agent` is the most work items in progress one agent holds. Neither has
-a default.
-
-```sh
-fgraph start S-0003
-# fgraph: error: S-0003 cannot start: limits.started = 2, started already: S-0001, S-0002
-
-fgraph hand S-0002 --agent sonnet-a1
-# fgraph: error: S-0002 cannot be handed to sonnet-a1: limits.agent = 1, held already: S-0001
-```
-
-The completion of S-0001 starts the next one by itself (above), beside those
-still started; `fgraph start S-0003` is for the one a completion left in
-Backlog. `parallel` alone limits them, for the start a completion makes too,
-and counts every started work item of the record, those under a Feature
-among them; left out, nothing limits them. The unblock of a Feature starts a
-work item only when none of it is started.
-
-A Feature file without a state line reads as a Feature in Backlog: every
-Feature written before it had a state is such a file. `fgraph status` and
-`fgraph show` list that Feature in the bucket its work items derive, as they
-did -- InProgress once one of them is started or completed, Completed when
-each is completed or removed -- a started work item of it is worked and
-completed as before, and `fgraph start` of the Feature starts its next work
-item in Backlog and writes the state line. A Feature never started is
-completed by nothing: the completion of its last work item writes that work
-item alone, and the Feature keeps its derived bucket, listed under Completed
-without a commit, `F-0001  7/7 W  <title>`.
-
-The state of a Feature reverses the developer's decision of 2026-11-21 that a
-Feature has no state and that its bucket is derived from its work items. The
-developer's words of the same day reversed it: starting a Feature starts its
-work items one by one, in separate branches when git is used for the
-development; they are completed but all stay in progress, and the Feature
-moves to Completed when all are. The developer's word of 2026-11-23 replaced
-the one-by-one start: the work items of a started Feature start side by side,
-limited by `[development] parallel` alone.
-
-This reverses the developer's decision of 2026-11-21 that listed the Features
-in a block of their own above the buckets, under a heading `Features`, each
-with its derived bucket before its title, while a work item under a Feature
-stayed in its own bucket. By the developer's words of the same day a Feature
-is part of the Backlog and just holds its work items, so no heading
-`Features` is listed any more.
-
-The Backlog is a queue: `fgraph status` lists it in the order the work is to
-be pulled. A work item joins the end of the queue when it is added, whatever
-its kind, and so does a Feature; `fgraph reorder` puts one right before
-another:
-
-```sh
-fgraph status --backlog
-# Backlog (2)
-#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-#   U-0002  []  Cut the lines one kind of work item holds from 885 to 250
-# In Progress (0)
-# Completed (0)
-
-fgraph reorder U-0002 --before S-0002
-# moved U-0002 before S-0002
-
-fgraph status --backlog
-# Backlog (2)
-#   U-0002  []  Cut the lines one kind of work item holds from 885 to 250
-#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (0)
-# Completed (0)
-```
-
-A Feature is placed in the queue as a work item is: `fgraph reorder` takes
-its id on either side. Here a second Story, S-0003, was added under the
-Feature; the Story that stands alone is put before the Feature, then the
-Feature before it again:
-
-```sh
-fgraph reorder S-0002 --before F-0001
-# moved S-0002 before F-0001
-
-fgraph status --backlog
-# Backlog (2)
-#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-#   F-0001  [2 W]  Raise the kinds of work a project tracks with fgraph from 1 to 5
-# In Progress (0)
-# Completed (0)
-
-fgraph reorder F-0001 --before S-0002
-# moved F-0001 before S-0002
-
-fgraph status --backlog
-# Backlog (2)
-#   F-0001  [2 W]  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (0)
-# Completed (0)
-```
-
-A work item under a Feature is on no line of the Backlog, so it is reordered
-among the work items of its Feature alone: `fgraph reorder` puts it right
-before another work item of the same Feature, whatever the bucket of the
-Feature. That order is the one the work items of the Feature start in, and
-`fgraph show` of the Feature lists its work items in Backlog in it; the
-others stay where their kind and number put them:
-
-```sh
-fgraph reorder S-0003 --before S-0001
-# moved S-0003 before S-0001
-
-fgraph show F-0001
-# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#   bucket       backlog
-# Criteria (2)
-#   a developer sees every work item of the project by bucket
-#   a developer adds every kind of work
-# Work items (2)
-#   S-0003  Raise the Upkeeps fgraph lists under Backlog from 0 to 1  backlog
-#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  backlog
-```
-
-A reorder exits 2 and names why:
-
-- when one of the two is not in Backlog: a Feature that is in progress or
-  completed is refused as a started work item is, and so is an id the record
-  does not hold;
-- when an item is put before itself;
-- when a text is neither a work item id nor a Feature id;
-- when a work item under a Feature is put before an item outside its Feature
-  -- a work item standing alone, a Feature, a work item of another Feature --
-  or such an item is put before it. The refusal names the Feature:
-
-```sh
-fgraph reorder S-0003 --before S-0002
-# fgraph: error: S-0003 is under F-0001: it is reordered among the work items of F-0001 alone
-```
-
-The order given is kept as `queue.toml` in the record, apart from the item
-files: one list, `backlog`, of the ids of the work items and of the Features
-placed.
-
-```toml
-backlog = [
-    "F-0001",
-    "S-0002",
-    "S-0003",
-    "S-0001",
-]
-```
-
-Two orders are read from that list and no other. The ids of the work items
-standing alone and of the Features give the order of the lines of the
-Backlog: F-0001, then S-0002. The ids of the work items under one Feature
-give the order they start in: S-0003, then S-0001. Where a work item under a
-Feature stands among the others says nothing. A reorder writes the whole
-Backlog as it is then listed and moves one id in it, leaving every other
-where it was, so each of the two orders is kept when the other changes. An
-id never placed follows the placed ones: the lines of the Backlog as they
-were added, then the work items under a Feature as they were added.
-
-The buckets past the Backlog list the last one in on top: InProgress the work
-item started last, Completed the one completed last. Work items started or
-completed at one time are listed by kind and number. A Feature is placed
-among them by its work items: under InProgress by the one started last, under
-Completed by the one completed last:
-
-```sh
-fgraph status
-# Backlog (0)
-# In Progress (2)
-#   B-0001  0/2 T  Cut the tracebacks fgraph --dir prints for a file from 1 to 0
-#   S-0003  1/3 T  Raise the kinds of work item fgraph adds from 2 to 3
-# Completed (3)
-#   U-0002  757fbaf  Cut the lines one kind of work item holds from 885 to 250
-#   F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#   S-0002  87c0307  Raise the kinds of work item fgraph adds from 1 to 2
-```
-
-`fgraph status` lists the headings in the order above, and then how many more
-the heading holds: unless the configuration says otherwise (`status.backlog`,
-`status.in-progress`, `status.completed` and `status.removed`), every item of
-InProgress, the top 5 of Completed and Removed, and the first line of the Backlog
-alone, then `... N more`, `M can start` and `next ID` on lines of their own, M the items of the whole Backlog that can start and ID the next one to start, shown or hidden. A Feature counts as one item, as a work
-item does. The count beside the heading stays that of all its items:
-
-```sh
-fgraph status
-# Backlog (0)
-# In Progress (0)
-# Completed (7)
-#   S-0007  e82af5a  Raise the kinds of work item fgraph takes to Completed from 3 to 4
-#   S-0006  c29f1b7  Raise the kinds of work item fgraph takes to Completed from 2 to 3
-#   S-0005  c399b40  Raise the kinds of work item fgraph takes to Completed from 1 to 2
-#   S-0004  87c0307  Raise the kinds of work item fgraph adds and lists from 1 to 2
-#   S-0003  4f1ae12  Raise the buckets a Story can reach from 2 to 3
-#   ... 2 more
-```
-
-Above the first heading it lists the notes of local/inbox above the Backlog: `Inbox (n)`, then the name of each note, one a line, sorted; nothing when there is none. The folder is the one beside the `.fgraph` the run reads: the record of main on main, that worktree's own in a worktree of a work item. A frame of `fgraph watch` and `fgraph context` list them the same; the JSON holds no such key (S-0204).
-
-A Backlog of five under a plain `fgraph status` lists its first line:
-
-```sh
-fgraph status
-# Backlog (5)
-#   S-0001  [1 T]  Add the show command
-#   ... 4 more
-#   1 can start
-#   next S-0001
-# In Progress (0)
-# Completed (0)
-```
-
-`fgraph status --backlog` lists the whole Backlog and leaves Completed and
-Removed short; `fgraph status --all` lists every item of every bucket, with no such line.
-
-On a terminal `fgraph status` cuts each line to the width of the terminal and
-ends a line it cut with `...`, so every item stays on one line. The commit of
-a completed work item, when it has one, stands before its title, where a cut
-keeps it:
-
-```sh
-fgraph status        # on a terminal 60 columns wide
-# Backlog (0)
-# In Progress (0)
-# Completed (7)
-#   S-0007  e82af5a  Raise the kinds of work item fgraph ta...
-#   S-0006  c29f1b7  Raise the kinds of work item fgraph ta...
-#   ...
-```
-
-Written to a pipe or a file, `fgraph status | less` or `fgraph status > f`,
-every line is whole. Only status is cut, and the frames of `fgraph watch`
-with it; `fgraph show` writes as before.
-
-The headings of status, of a frame and of `fgraph context` are the words
-Backlog, In Progress, Completed and Removed (S-0200, the developer's request of 2026-12-01).
-The JSON of status names the buckets backlog, in-progress, completed and removed, and so
-do the keys of the configuration.
-
-`fgraph watch` follows the record live: a frame opens with one line of its
-own, the work items of the record completed of those it holds and
-the time of the frame, and a second, `record: <path>`, the record it reads:
-the `.fgraph` the run reads, the record of main on main and that worktree's own
-in a worktree of a work item. Then it lists what `fgraph status` lists: the block of the open
-Risks, `Risks (n)`, whatever `watch.buckets` says (S-0325), then the buckets
-`watch.buckets` names; the line is cut to the width and counts toward the
-height as any other, so on a short terminal the block is kept before the Backlog. Watch writes a frame, waits 5 seconds and writes the
-next, each frame read anew from the record. On a terminal a frame replaces
-the one before it, each line cut to the width the terminal has then, and a
-frame as tall as the terminal or taller is cut to one line under its height,
-its last line naming the lines it left out (`... 5 more lines`); written to a
-pipe or a file the frames follow each other, every line whole, each one
-reaching the pipe as it is written, so `fgraph watch | cat` shows a frame
-every interval. Ctrl-C ends
-it, with exit 0:
-
-```sh
-fgraph watch            # a frame every 5 seconds, until Ctrl-C
-fgraph watch -n 2       # a frame every 2 seconds; -n 0.5 for two a second
-fgraph watch --all      # every item in each frame, as fgraph status --all
-fgraph watch --backlog   # the whole Backlog in each frame
-fgraph watch --count 3  # three frames, then exit 0
-```
-
-```sh
-fgraph watch --count 1
-# 12/40 W  2026-11-23 14:05:09+00:00
-# record: /path/to/project/.fgraph
-# Backlog (28)
-#   S-0041  []  Raise the kinds of work item fgraph adds from 1 to 2
-# ...
-```
-
-The count is that of every work item, under a Feature or standing alone, a
-removed one not held; the time is the one the clock of the run gives, in the zone `time.zone`
-names with its offset (`2026-01-02 01:30:00+02:00`), in UTC (`+00:00`) left out.
-`fgraph status` prints no such line and its JSON holds no such key.
-The `record:` line is cut to the width as any other line (S-0201).
-
-Every other time that fgraph prints in text is a day: with `time.zone` left
-out, the day in UTC followed by UTC, as 2026-01-01 UTC (S-0197); set, the day
-in the zone said by its abbreviation, as 2026-01-02 EET, and in summer
-2026-07-02 EEST (S-0277). So it is in `show`, `knowledge`, `about`, `brief`
-and `context`. The times of the JSON hold +00:00 whatever the zone.
-
-A frame shows the block of the open Risks and the buckets `watch.buckets` names.
-
-So a Story started while `fgraph watch` runs is listed under InProgress in
-its next frame, and on main the frames read a started Story where its Tasks
-are written, as `fgraph status` does. A `-n` or a `--count` that is no
-positive number exits 2 and writes no frame.
-
-A work item still in Backlog is rewritten with `fgraph amend`: its title, its
-description and each part of its criterion, each by its own option. A part
-without its option stays as it was, and so do its Tasks and its place in the
-queue:
-
-```sh
-fgraph amend S-0002 --then "fgraph status lists both kinds under Backlog"
-# amended S-0002
-
-fgraph show S-0002
-# S-0002  Raise the kinds of work item fgraph adds from 1 to 2
-#   bucket       backlog
-#   given        a record with a Story
-#   when         an Upkeep is added
-#   then         fgraph status lists both kinds under Backlog
-# Tasks (0)
-```
-
-`--title`, `--description`, `--given` and `--when` rewrite the other parts,
-several in one call when given together; `--description ""` clears the
-description, but amend refuses a Spike's description without
-its `falsified by:` and `budget:` lines, a blank one included: exit 2, nothing
-written, with the line `fgraph add spike` gives. An amend exits 2 and names
-why when it names no part, when the title or a part of the criterion is
-blank, when the work item is completed or removed already, or started and
-given no deviation, or when the record does not hold it.
-
-Once started, or blocked, a work item is amended with `--deviation TEXT`, the
-change to what it was agreed to do: the part is rewritten and the text kept as
-one deviation line in the same write and the same commit. `--complexity`,
-`--parent` and `--depends-on` stay of the Backlog alone, and `--deviation` given
-for a work item in Backlog is refused. With the development on it is run in the
-worktree of the work item, and on main it is refused naming that worktree:
-
-```sh
-fgraph amend S-0002 --then "fgraph status lists both kinds and their count" --deviation "the count was asked for"
-# amended S-0002
-
-fgraph show S-0002
-# ...
-# Knowledge (1)
-#   deviation  2026-11-24 UTC  the count was asked for
-
-fgraph amend S-0002 --then "fgraph status lists both kinds"
-# fgraph: error: S-0002 is started: amend it with --deviation TEXT, what changes in what it was agreed to do
-```
-
-`--parent` puts a work item in Backlog under a Feature, and with the word
-`none` takes it out of the one it is under, to stand alone; it is given alone
-or beside the other parts:
-
-```sh
-fgraph amend S-0002 --parent F-0001
-# amended S-0002
-
-fgraph show F-0001
-# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#   bucket       backlog
-# Criteria (2)
-#   a developer sees every work item of the project by bucket
-#   a developer adds every kind of work
-# Work items (2)
-#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  backlog
-#   S-0002  Raise the kinds of work item fgraph adds from 1 to 2  backlog
-
-fgraph amend S-0002 --parent none
-# amended S-0002
-```
-
-The work item keeps its id, its Tasks and its entry in `queue.toml`, which an
-amend never writes. Put under a Feature it is on no line of the Backlog and
-starts where that entry orders it among the work items of the Feature; taken
-out it is the line of the Backlog that entry places. One never placed follows
-the placed ones as it was added. A `--parent` that names the Feature it is
-under already moves it nowhere, and the amend is taken. An amend to another
-parent or to none drops the criterion named, unless `--realizes` is given with
-it.
-
-The Feature it is put under takes it as it takes a work item added under it:
-in Backlog, started or blocked. The one it is taken out of is in Backlog, as
-the work item is. An amend with `--parent` exits 2, writes nothing and names
-why:
-
-- when the Feature it is put under is completed or removed;
-- when the Feature it is taken out of is started, blocked or completed,
-  whether the work item then stands alone or goes under another;
-- when the record does not hold the Feature named;
-- when the text is neither a Feature id nor `none`, naming both.
-
-```sh
-fgraph amend S-0003 --parent F-0001
-# fgraph: error: S-0003 cannot be put under F-0001: F-0001 is completed already
-
-fgraph amend S-0002 --parent none
-# fgraph: error: S-0002 cannot be taken out of F-0001: F-0001 is started already
-
-fgraph amend S-0002 --parent F-0009
-# fgraph: error: no Feature F-0009 in the record
-
-fgraph amend S-0002 --parent None
-# fgraph: error: 'None' is neither a Feature id nor none: a Feature id is F- and a number
-```
-
-A Feature still in Backlog is rewritten with `fgraph amend` too: its title
-with `--title`, its description with `--description` and its criteria with
-`--criterion`, given once per criterion as `fgraph add feature` takes it. The
-criteria given replace the ones it had, whole: none is added to them. A part
-without its option stays as it was, and so do its id, its work items and its
-place in the queue:
-
-```sh
-fgraph amend F-0001 --title "Raise the kinds of work a project tracks with fgraph from 1 to 4" \
-  --criterion "a developer sees every work item of the project by bucket" \
-  --criterion "a developer adds a Story, an Upkeep, a Bug and a Spike"
-# amended F-0001
-
-fgraph show F-0001
-# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 4
-#   bucket       backlog
-# Criteria (2)
-#   a developer sees every work item of the project by bucket
-#   a developer adds a Story, an Upkeep, a Bug and a Spike
-# Work items (1)
-#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  backlog
-```
-
-`--description ""` clears its description. An amend of a Feature exits 2,
-writes nothing and names why:
-
-- when it names no part;
-- when the title or a criterion is blank;
-- when it is given an option of a work item: `--given`, `--when`, `--then`,
-  `--observed`, `--expected`, `--steps`, `--seen-on`, `--hypothesis` or `--parent`;
-- when the Feature is completed or removed;
-- when the Feature is started or blocked and given no `--deviation`, taken as
-  for a work item;
-- when the record does not hold it.
-
-`--criterion` given to a work item is refused the same way: only a Feature
-states criteria.
-
-```sh
-fgraph amend F-0001 --then "fgraph status lists it under Backlog"
-# fgraph: error: F-0001 has no then: a Feature is amended by its title, its description, its criteria and its terms
-
-fgraph amend F-0001 --title "Raise the kinds of work a project tracks with fgraph from 1 to 4"
-# fgraph: error: F-0001 is started: amend it with --deviation TEXT, what changes in what it was agreed to do
-
-fgraph amend S-0002 --criterion "a developer adds every kind of work"
-# fgraph: error: S-0002 has no criteria: only a Feature states them
-```
-
-A Task still in Backlog is rewritten with `fgraph amend` too: its title with
-`--title`, its output with `--output`, its check with `--check` and its
-description with `--description`, a blank one clearing it. A part without its
-option stays, and so do its id and its place among the Tasks. The Task of a
-work item in Backlog, started or blocked is taken; a Task that is started or
-blocked, of a started or blocked work item, takes `--description` with
-`--deviation`, the deviation kept on the work item that holds it (B-0052), and a
-started one takes `--output` with `--deviation` the same way (B-0183);
-a started Task given its title or its check is refused, since
-its title and its check are amended in Backlog alone, and a blocked one given its
-title, its output or its check, since its title, its output and its check are
-amended in Backlog alone. A completed
-Task is refused naming its state, and so is a part of a work item given to a
-Task. `--check` is refused with the development off, as `fgraph add task`
-refuses it:
-
-```sh
-fgraph amend T-0001 --output "fgraph status lists both kinds under Backlog"
-# amended T-0001 of S-0001
-
-fgraph amend T-0001 --description "name one more file" --deviation "the description names one more file"
-# amended T-0001 of S-0001
-
-fgraph amend T-0001 --output "the output without the directory word" --deviation "the output drops the word"
-# amended T-0001 of S-0001
-
-fgraph amend T-0001 --title "List both kinds"
-# fgraph: error: T-0001 is started: its title and its check are amended in Backlog alone
-```
-
-A work item filed by mistake or superseded is removed from the Backlog with
-the reason. Nothing is deleted: it is kept with its Tasks, apart from the
-flow, and `fgraph status` lists it under Removed:
-
-```sh
-fgraph remove S-0002 --reason "superseded by S-0003"
-# removed S-0002
-
-fgraph status
-# Backlog (0)
-# In Progress (0)
-# Completed (0)
-# Removed (1)
-#   S-0002  Raise the kinds of work item fgraph adds from 1 to 2
-#   superseded by S-0003
-```
-
-The heading Removed is listed only when a work item or a Feature is removed.
-A remove exits 2 and names why when the reason is blank, when the work item
-is completed or removed already, or when the record does not hold it. A
-removed work item takes no Task, no amend and no move.
-
-A work item removed with `--reason` and `--about` or `--governs`, the reason
-is kept as a decision line of its own, with a ref (`S-0002#1`), no mark, the
-terms of `--about` and the files of `--governs`; `fgraph knowledge --about TERM`
-lists it and `fgraph show S-0002#1` prints it. It is added after the lines the
-item holds. `fgraph show S-0002` prints that reason once, as its line under
-Knowledge with the ref, and not again under `reason`; a removal with no line
-prints its reason under `reason`. A Feature, a Task and a term are refused the
-options, as is a remove with no `--reason`, exiting 2 with nothing written. A
-work item removed before, or with neither option, holds no line: its reason is
-read with `fgraph show` alone.
-
-```sh
-fgraph remove S-0002 --reason "run by hand, nothing to fix" --about gate --governs src/gate.py
-# removed S-0002
-```
-
-A work item superseded by another names it, `--superseded-by ID`, in place of
-the reason or beside it, in place of the free text of a reason such as
-`superseded by S-0003`. `fgraph status` lists it under Removed with
-`superseded by` on a line of its own below it, before the reason, when one is given, and `fgraph show` lists
-it from both sides, the second read from the record:
-
-```sh
-fgraph remove S-0002 --superseded-by S-0003 --reason "refiled as a smaller step"
-# removed S-0002
-
-fgraph status
-# ...
-# Removed (1)
-#   S-0002  Raise the kinds of work item fgraph adds from 1 to 2
-#   superseded by S-0003, refiled as a smaller step
-
-fgraph show S-0002
-# S-0002  Raise the kinds of work item fgraph adds from 1 to 2
-#   bucket       removed
-#   superseded by S-0003
-#   reason       refiled as a smaller step
-#   ...
-
-fgraph show S-0003
-# S-0003  ...
-#   bucket       backlog
-#   supersedes   S-0002
-#   ...
-```
-
-A remove with neither `--reason` nor `--superseded-by` is refused, naming both,
-as is an id that is no work item of the record, the work item itself and a
-removed work item, with exit 2 and nothing written. A Feature takes `--reason`
-alone, and is refused `--superseded-by`.
-
-A started or blocked work item is removed the same way, on main, where it was
-started. With the development on it is read whole from the worktree of its
-branch and saved removed on main alone, in one commit: its completed Tasks
-are kept with their commits and its other Tasks are removed with it, for its
-reason. It counts no more under `development.parallel`, so the next start is
-taken. Of S-0001 holding T-0001 completed, T-0002 started and T-0003 in
-Backlog, its branch holding the commits of its work:
-
-```sh
-fgraph remove S-0001 --reason "pivoted"
-# removed S-0001
-# left branch wi/S-0001-<slug> in <path>: main does not hold every commit of it
-
-fgraph status
-# ...
-# Removed (1)
-#   S-0001  Raise the Stories fgraph lists from 0 to 1
-#   pivoted
-
-fgraph show S-0001
-# ...
-#   T-0001  <its title>
-#     bucket           completed
-#     commit           <sha>
-#   ...
-#   T-0002  <its title>
-#     bucket           removed
-#     reason           pivoted
-#   ...
-#   T-0003  <its title>
-#     bucket           removed
-#     reason           pivoted
-#   ...
-```
-
-The branch and its worktree are left while they hold work main does not, for
-the developer to remove by hand once it is not wanted, with `git worktree
-remove <path>` and `git branch -D wi/S-0001-<slug>`. A work item removed right
-after its clean start, whose branch main holds whole, loses both: the remove
-says `removed branch wi/S-0001-<slug> in <path>` after `removed S-0001`. Run in
-the worktree of the work item, the remove is refused naming main, `S-0001 is
-removed on main, in <path>: <worktree> is on wi/S-0001-<slug>`.
-
-A Task of a started work item -- in Backlog, started or blocked -- is removed
-the same way, with its reason, in the worktree of its work item once the
-development is on. It is kept in the file of its work item as removed, counts
-in no progress, and is no Task left to complete before its work item lands.
-Of S-0001 holding T-0001 started and T-0002 and T-0003 in Backlog:
-
-```sh
-fgraph remove T-0002 --reason "not needed"
-# removed T-0002 of S-0001
-
-fgraph remove T-0001 --reason "folded into T-0003"
-# removed T-0001 of S-0001
-
-fgraph status
-# ...
-#   S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
-# ...
-
-fgraph show S-0001
-# ...
-#   T-0002  <its title>
-#     bucket           removed
-#     reason           not needed
-# ...
-
-fgraph remove T-0002 --reason "not needed"
-# fgraph: error: T-0002 is removed already
-```
-
-The remove of a Task is refused with exit 2 and nothing written when its work
-item is in Backlog, blocked, completed or removed, when the Task is completed
-or removed already, when the reason is blank, and when `--superseded-by` is
-given: a Task takes `--reason` alone.
-
-A Feature still in Backlog is removed the same way, `fgraph remove` with its
-id and the reason, and its work items are removed with it, each for the same
-reason: a Feature is to its work items what a work item is to its Tasks, and
-a removed work item keeps its Tasks. A started or blocked Feature is removed
-the same way once no work item of it is started: its started time and its
-block are dropped, a work item of it in Backlog is removed with it for the
-same reason, and a completed one stays as it is, still Completed under it.
-Nothing is deleted. `fgraph status` lists the Feature under Removed with its
-reason on a line of its own below it, after the removed work items, and its work items on no line of their
-own; `fgraph show` of it lists its bucket, its reason and its work items,
-each in its own state. Here F-0001 holds S-0001 and S-0004, both in Backlog:
-
-```sh
-fgraph remove F-0001 --reason "dropped from the plan"
-# removed F-0001
-
-fgraph status
-# Backlog (0)
-# In Progress (0)
-# Completed (0)
-# Removed (2)
-#   F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#   dropped from the plan
-#   S-0002  Raise the kinds of work item fgraph adds from 1 to 2
-#   superseded by S-0003
-
-fgraph show F-0001
-# F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#   bucket       removed
-#   reason       dropped from the plan
-# Criteria (2)
-#   a developer sees every work item of the project by bucket
-#   a developer adds every kind of work
-# Work items (2)
-#   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1  removed
-#   S-0004  Raise the Stories fgraph lists under InProgress from 0 to 1  removed
-```
-
-Removed lists the last removed first, a Feature among the work items by the
-time it was removed. The line of a removed Feature holds no progress: its reason stands in its
-place, on a line of its own below it. The Feature and its work items are one write and one commit of the
-record, `fgraph: remove F-0001 in the record`. A work item of it that was
-removed before stays as it was, with the reason it had, and a completed one
-stays Completed; neither is listed on a line of its own once its Feature is
-removed. A work item removed
-under a Feature that is not removed keeps its line under Removed.
-
-A remove of a Feature exits 2 and names why, with nothing written:
-
-- when the reason is blank;
-- when the Feature is completed or removed already: a started or blocked
-  Feature is removed as one in Backlog is;
-- when a work item of it is started, naming the first such one, or completed
-  under a Feature never started, as under a Feature whose work items were
-  started before a Feature had a state;
-- when the record does not hold it;
-- in the worktree of a work item, whose branch writes that work item alone.
-
-```sh
-fgraph remove F-0001 --reason "dropped from the plan"
-# fgraph: error: F-0001 cannot be removed: S-0001 is started already
-
-fgraph remove F-0001 --reason "dropped from the plan"
-# fgraph: error: F-0001 is completed already
-```
-
-A removed Feature takes no move, no amend and no work item, added under it
-or put under it; each exits 2 with nothing written:
-
-```sh
-fgraph start F-0001
-# fgraph: error: F-0001 is removed already
-
-fgraph amend S-0005 --parent F-0001
-# fgraph: error: S-0005 cannot be put under F-0001: F-0001 is removed already
 ```
 
 When the record is inside a git work tree, `fgraph` commits every write of

@@ -31,6 +31,7 @@ HEADINGS = "item-about-no-term (0)\nterm-nothing-is-about (0)\nstanding-line-no-
 UNMOVED = (
     f"{HEADINGS}standing-line-path-gone (1)\n  S-0001#1  {GONE}\ndoc-no-standing-line (0)\n"
     "term-no-module (0)\npackage-no-term (0)\n"
+    "nothing was read under src/: term-no-module and package-no-term list nothing\n"
 )
 MOVED = (
     f"{HEADINGS}standing-line-path-gone (1)\n  S-0001#1  {GONE}  moved to {NEW}\n"

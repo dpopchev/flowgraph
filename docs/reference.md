@@ -64,7 +64,10 @@ package named after no term of the project or of the process, by name; the modul
 (each folder directly under a folder of `src/` is a package; every file stem and folder name at
 any depth, but those starting with `_` or `.`, is a name), and a term and a name match when they
 are equal after lowercase, a hyphen read as an underscore and one trailing `s` dropped; a record
-with no `src/` lists nothing under the two kinds (S-0271). A part-of term is not listed under
+with no `src/` lists nothing under the two kinds (S-0271). When no name was read there (no `src/`,
+an empty one, one that is a file, or one holding only names that start with `_` or `.`), the text
+ends with the line `nothing was read under src/: term-no-module and package-no-term list nothing`
+and the exit status is as before (B-0216). A part-of term is not listed under
 `term-no-module` when a module named after one of its part-of ancestors, nearest first to any
 depth, defines a type named after it (S-0304): a type and a term match when they are equal after
 lowercase, `-` and `_` removed and one trailing `s` dropped, so `OrderLine`, `order-line` and
@@ -74,7 +77,8 @@ looked. It writes nothing and takes no lock (S-0230, S-0244). `--format json`
 prints the same findings as one JSON document, `{"kinds": [{"kind": "item-about-no-term",
 "found": [{"bucket": ..., "subject": ID, "title": ...}]}, {"kind": "term-nothing-is-about",
 "found": [{"bucket": null, "subject": NAME, "title": MEANING}]}]}`, keys sorted, every kind present
-even with `found` empty; another format is refused, exit 2, naming the word and the formats `text`
+even with `found` empty, and a key `src_read` that is `false` when no name was read under `src/`,
+`true` else; another format is refused, exit 2, naming the word and the formats `text`
 and `json`.
 
 ```sh

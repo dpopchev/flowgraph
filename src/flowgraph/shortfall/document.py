@@ -43,6 +43,9 @@ type Reader = Callable[[Store, Exists, Listing, Modules], list[Finding]]
 # The modules known when none are given: none, so the two module kinds list nothing.
 NO_MODULES = Modules(frozenset(), frozenset())
 
+# What the text says when no module name was read, beside the two kinds that rest on them.
+NO_SRC_LINE = "nothing was read under src/: term-no-module and package-no-term list nothing\n"
+
 # The renames of the history of HEAD, old path to new, read only when a governed path is gone.
 type Renamed = Callable[[], dict[str, str]]
 
@@ -164,9 +167,10 @@ def shortfall_text(
     modules: Modules = NO_MODULES,
 ) -> str:
     """The kinds of the registry in order, each with its findings, as text."""
-    return "".join(
+    kinds = "".join(
         _kind_text(kind, _read(kind, store, exists, listing, renamed, modules)) for kind in Kind
     )
+    return kinds if modules.names else kinds + NO_SRC_LINE
 
 
 def shortfall_json(
@@ -179,6 +183,7 @@ def shortfall_json(
 ) -> str:
     """The kinds of the registry in order, each with its findings, as one JSON document."""
     document = {
+        "src_read": bool(modules.names),
         "kinds": [
             {
                 "kind": str(kind),
@@ -187,7 +192,7 @@ def shortfall_json(
                 ],
             }
             for kind in Kind
-        ]
+        ],
     }
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
 

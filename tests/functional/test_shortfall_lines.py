@@ -128,6 +128,7 @@ class TestARecordWithNoBareStandingLine:
         tail = (
             f"{HEADING} (0)\nstanding-line-path-gone (0)\ndoc-no-standing-line (0)\n"
             "term-no-module (0)\npackage-no-term (0)\n"
+            "nothing was read under src/: term-no-module and package-no-term list nothing\n"
         )
         assert (out.status, out.out.endswith(tail)) == (0, True)
 

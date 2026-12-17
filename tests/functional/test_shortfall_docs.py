@@ -20,6 +20,7 @@ GOVERNED = "docs/guide.md"
 FREE = "docs/ops.md"
 HEADINGS = "item-about-no-term (0)\nterm-nothing-is-about (0)\nstanding-line-no-file-no-term (0)\n"
 PATH_GONE_EMPTY = "standing-line-path-gone (0)\n"
+NO_SRC = "nothing was read under src/: term-no-module and package-no-term list nothing\n"
 
 
 def standing(*governs: str) -> list[str]:
@@ -44,6 +45,7 @@ def test_a_doc_no_standing_line_governs_is_listed_by_its_path_and_heading(tmp_pa
     fgraph(standing(GOVERNED), tmp_path)
     assert fgraph(["shortfall"], tmp_path).out.endswith(
         "doc-no-standing-line (1)\n  docs/ops.md  Ops\nterm-no-module (0)\npackage-no-term (0)\n"
+        + NO_SRC
     )
 
 
@@ -63,7 +65,7 @@ def test_a_doc_with_no_heading_is_listed_by_its_path_alone(tmp_path: Path) -> No
     docs_record(tmp_path)
     (tmp_path / "README.md").write_text("no heading here\n", encoding="utf-8")
     assert fgraph(["shortfall"], tmp_path).out.endswith(
-        "doc-no-standing-line (1)\n  README.md\nterm-no-module (0)\npackage-no-term (0)\n"
+        "doc-no-standing-line (1)\n  README.md\nterm-no-module (0)\npackage-no-term (0)\n" + NO_SRC
     )
 
 
@@ -81,7 +83,7 @@ def test_shortfall_text_prints_the_fifth_kind_after_the_path_gone_kind(tmp_path:
     fgraph(standing(GOVERNED), tmp_path)
     assert fgraph(["shortfall"], tmp_path).out == (
         f"{HEADINGS}{PATH_GONE_EMPTY}doc-no-standing-line (0)\n"
-        "term-no-module (0)\npackage-no-term (0)\n"
+        "term-no-module (0)\npackage-no-term (0)\n" + NO_SRC
     )
 
 

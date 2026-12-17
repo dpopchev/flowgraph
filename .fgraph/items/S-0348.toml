@@ -31,3 +31,12 @@ description = "Changes docs/guides/vocabulary-and-business-model.md (new), tests
 check = "bash -c 'uv run pytest -q tests/functional/test_guides.py tests/functional/test_vocabulary_guide.py'"
 expected_output = "created: docs/guides/vocabulary-and-business-model.md, from an empty directory to a workflow read in order, its diagram and the graph of the project side"
 created = 2026-12-17 14:55:28+00:00
+
+[[tasks]]
+id = "T-2054"
+state = "backlog"
+title = "Add the section Features with the six pillars to README.md"
+description = "Changes README.md (the section Features, and the guide in the list of Documentation), tests/functional/test_readme.py (the order of the sections, the six pillars in order, each one line with a link, the pillar vocabulary and business model linked to its guide), tests/functional/page_links.py (new, the links of a page and those that lead to no file or no heading), tests/functional/test_page_links.py (new, on the section Features and on every file of docs/guides/). The five pillars whose guide is not written yet link to what exists today. The status line under the introduction stays as it is, a standing decision (B-0211#1). To mend at the gate: docs/guides/vocabulary-and-business-model.md, tests/functional/test_guides.py, tests/functional/test_vocabulary_guide.py, tests/conftest.py. Read only: docs/reference.md, docs/quickstart.md, docs/agents.md, tests/functional/page_commands.py. Out of bounds: src/."
+check = "bash -c 'uv run pytest -q tests/functional/test_readme.py tests/functional/test_page_links.py'"
+expected_output = "changed: README.md, where the section Features stands before Usage and holds the six pillars, each in one line with a link"
+created = 2026-12-17 14:55:30+00:00

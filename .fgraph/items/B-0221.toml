@@ -23,3 +23,13 @@ description = "It changes src/flowgraph/development/tag_git.py (a refused push r
 check = "uv run pytest -q tests/development/git/test_tag_push_by_hand.py"
 expected_output = "src/flowgraph/development/release_tag.py: the error of a push of a tag that git refuses ends v0.1.0 is tagged at SHA, it is not pushed -- run git push origin refs/tags/v0.1.0:refs/tags/v0.1.0, exit 2, with the remote main tracks; with no remote to push to it names no command, as today"
 created = 2026-12-17 02:48:36+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The command of B-0221 is named by a landing too, where the tag is pushed at the merge: its line then holds git push for the tag and fgraph land S-0001 again, and the second alone pushes the tag as well. Kept in both, since B-0220 makes a tag after the completion, where no landing is run again. Where git holds push.followTags = true, the next push of main takes the tag along, so the tag is not lost there; it is set on the machine of these runs. From the draft of sonnet-b0221 on 2026-12-17."
+noted = 2026-12-17 02:48:37+00:00
+mark = "open"
+about = [
+    "release",
+    "landing",
+]

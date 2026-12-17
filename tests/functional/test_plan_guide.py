@@ -177,3 +177,19 @@ def test_the_readme_documentation_lists_the_guide_on_one_line() -> None:
         if x.startswith("- [docs/guides/plan-and-deliver.md](docs/guides/plan-and-deliver.md): ")
     ]
     assert len(held) == 1
+
+
+# each word of the page and the sentence that says it where the word first stands, fences included
+FIRST = {
+    r"\bcriteria\b": "the criteria, each what a person sees once the work is done",
+    r"\bverify\b": "`fgraph verify`, which keeps the answer to the criterion",
+}
+
+
+@pytest.mark.parametrize("word", FIRST)
+def test_each_word_is_said_where_it_first_stands(word: str) -> None:
+    text = " ".join(page().split())
+    first = re.search(word, text)
+    said = FIRST[word]
+    assert first is not None and said in text
+    assert text.index(said) <= first.start() < text.index(said) + len(said)

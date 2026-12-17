@@ -1,5 +1,5 @@
 id = "B-0215"
-state = "started"
+state = "completed"
 title = "Cut the amends of the criteria of a Feature that credit a completed work item with a criterion it does not realize from every one to none"
 about = [
     "feature",
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-16 18:02:12+00:00
 started = 2026-12-17 00:43:04+00:00
+completed = 2026-12-17 01:02:35+00:00
 agent = "haiku-b0215"
+commit = "95cc3f1d9"
 filed_during = "S-0332"
 
 [criterion]

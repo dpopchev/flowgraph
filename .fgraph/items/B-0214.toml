@@ -31,3 +31,12 @@ description = "It changes src/flowgraph/entry.py (both output streams write a lo
 check = "uv run pytest -q tests/parser/test_non_utf8_output.py"
 expected_output = "src/flowgraph/entry.py: fgraph brief S-0001 --not-named prints src/caf\\udce9.txt, exit 0, with --format json too; fgraph commit and fgraph complete exit 2 with their one line that names it; fgraph shortfall prints its package; none ends in a traceback"
 created = 2026-12-17 00:09:54+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "More than the three commands of B-0214 end in a traceback on a file name that is no UTF-8: land, sync on a conflict, which leaves the merge held, release with delivery.bump, shortfall on such a folder, and every command in a repository whose own path holds such a byte. Run by sonnet-b0214 on 2026-12-17 on main at d7ffb2c2c; run_git is the one place that mends the reads. Chosen by the coordinator: the byte is printed as \\udce9, as the refusal of a title already prints it, over the octal quoting of git; and the five runs of git that read its error output alone are left, since no command run reached a traceback through them. For the review of the developer."
+noted = 2026-12-17 00:09:55+00:00
+mark = "open"
+about = [
+    "development",
+]

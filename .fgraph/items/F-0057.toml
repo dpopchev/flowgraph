@@ -77,3 +77,18 @@ supersedes = [
     "S-0335#1",
     "S-0336#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Three limits of F-0057 are accepted. A host that takes squash merges alone is not served: each run there opens one more record-pull-request with nothing in its diff (S-0337#1), filed when such a host is met. The pull request of a work item may show record commits of another one, as nothing is lost (S-0337#4). Where the merge of a landing was made on the local main, the developer brings it to the remote by a pull request of their own, as docs/reference.md says (S-0338#1). A push of main that fgraph release makes and a policy refuses names the key as a landing does: S-0341 builds it. Decided by the developer on 2026-12-17 at the close of F-0057 (go with suggestions)."
+noted = 2026-12-17 06:39:25+00:00
+about = [
+    "record-pull-request",
+    "record",
+    "landing",
+]
+supersedes = [
+    "S-0337#1",
+    "S-0337#4",
+    "S-0338#1",
+]

@@ -89,12 +89,13 @@ commit = "6c304f664bd762cac7b32417693a18063435ad0c"
 
 [[tasks]]
 id = "T-2047"
-state = "backlog"
+state = "started"
 title = "Refuse a rename of a term of the category relation to is-a or part-of"
 description = "Changes src/flowgraph/across/term_rename.py, tests/functional/test_declared_relation_name.py (new) and docs/reference.md (the refusal, beside that of the category relation given to is-a). Seen by the coordinator in a throwaway record: fgraph amend paid-by --name is-a exits 0 while order paid-by customer stands, the file of order then holds is-a under its declared relations, and fgraph relate order is-a customer --remove takes back only the relation of fgraph itself, so the declared one is held for good. The rename is refused with exit 2 and the words the amend of the category uses, for is-a and for part-of, with a relation that stands and with none, and no file changes, a test on each. A term with no category, or of another one, is renamed as before, a test too. To mend at the gate: src/flowgraph/across/term_amend.py, src/flowgraph/term/declared.py, tests/functional/test_declared_relation_held.py. Read only: src/flowgraph/term/model.py."
 check = "bash -c 'uv run pytest -q tests/functional/test_declared_relation_name.py'"
 expected_output = "changed: src/flowgraph/across/term_rename.py, where a term of the category relation takes neither is-a nor part-of as its new name"
 created = 2026-12-17 11:59:51+00:00
+started = 2026-12-17 12:00:11+00:00
 
 [[knowledge]]
 kind = "finding"

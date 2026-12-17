@@ -225,6 +225,101 @@ relations is no key of the file`, once a term of it holds a declared relation: r
 `fgraph mcp` and `fgraph watch` of that repository on the new version before the first relation is
 written.
 
+A workflow is read as its activities in order, each with who does it (S-0346). From an empty
+record, the workflow order-to-cash, its activities place-order, pay-order and ship-order, and the
+actors customer and warehouse are recorded by these commands, in the order they are typed:
+
+```sh
+fgraph add term order-to-cash --means "the steps from an order to its shipping"
+fgraph add term place-order --means "the customer places an order"
+fgraph add term pay-order --means "the customer pays the order"
+fgraph add term ship-order --means "the warehouse ships the order"
+fgraph add term customer --means "the one who buys"
+fgraph add term warehouse --means "the one who ships"
+fgraph add term followed-by --means "the activity done next"
+fgraph add term done-by --means "who does the activity"
+fgraph amend order-to-cash --category workflow
+fgraph amend place-order --category activity
+fgraph amend pay-order --category activity
+fgraph amend ship-order --category activity
+fgraph amend customer --category actor
+fgraph amend warehouse --category actor
+fgraph amend followed-by --category relation
+fgraph amend done-by --category relation
+fgraph relate place-order part-of order-to-cash
+fgraph relate pay-order part-of order-to-cash
+fgraph relate ship-order part-of order-to-cash
+fgraph relate place-order followed-by pay-order
+fgraph relate pay-order followed-by ship-order
+fgraph relate place-order done-by customer
+fgraph relate pay-order done-by customer
+fgraph relate ship-order done-by warehouse
+fgraph about order-to-cash
+# order-to-cash
+#   means  the steps from an order to its shipping
+#   category  workflow
+#   parts  pay-order, place-order, ship-order
+#   added  2026-12-17 UTC
+#   activities (3)
+#     1  place-order  by customer  then pay-order
+#     2  pay-order  by customer  then ship-order
+#     3  ship-order  by warehouse
+```
+
+`fgraph about` of a term of the category workflow lists its activities under `activities (N)`,
+after the day added, each on a line of its own: its place, its name, `by` and who does it, then
+`then` and the activities it leads to that are listed after it, then `back to` and those it leads
+to that are listed before it or itself. An activity belongs to a workflow by part-of: its
+activities are the terms of the category activity that are part of it, so an activity part of two
+workflows is listed in each, and a term part of it that is no activity, a workflow in it included,
+is not listed. Two names are read, as written: their order is that of the declared relation
+`followed-by` between two of them, and who does one is each term it is `done-by`, several in the
+order they were related. A relation of any other name, as `cancels` or `approved-by`, is neither a
+step nor an actor; one of another name meant as either is renamed to be read, as `fgraph amend next
+--name followed-by`, which carries every relation by it.
+
+Each activity comes after every activity that leads to it. Where that leaves a choice, between
+several starts, between two that follow one, or where a loop leaves none whose leaders are all
+listed, the activity whose term was added first goes first, then by name; where a loop leaves none
+free, the next is taken from the activities on a loop that a listed one leads to, else from those
+on a loop. So a workflow whose pay-order leads back to place-order is listed from place-order,
+added first, as `2  pay-order  by customer  then ship-order  back to place-order`, and an activity
+renamed keeps its place, since a rename keeps the time its term was added. Each activity is listed
+once: one followed by itself goes `back to` itself. An activity with no actor reads `by no actor`,
+and one joined to no other by `followed-by` comes last, in the same order; a step to a term of no
+activity of the workflow is left out. A workflow with no activity prints no such line, and a term of
+any other category or none prints as before.
+
+The JSON of `fgraph about` of a workflow holds the key activities, a list in that order of
+`{"name": "place-order", "actors": ["customer"], "then": ["pay-order"], "back_to": []}`, `[]` for
+a workflow with none; a term of no workflow has no such key. The tool about of `fgraph mcp` answers
+that JSON, with no argument of its own.
+
+The diagram of a workflow is `fgraph terms order-to-cash --format mermaid`, the workflow named
+alone, which draws it with its activities and the terms each is done-by, each relation between two
+of them an edge, a step back included:
+
+```mermaid
+flowchart TD
+  t_customer["customer"]:::actor
+  t_order_to_cash["order-to-cash"]:::workflow
+  t_pay_order["pay-order"]:::activity
+  t_place_order["place-order"]:::activity
+  t_ship_order["ship-order"]:::activity
+  t_warehouse["warehouse"]:::actor
+  t_pay_order -->|part-of| t_order_to_cash
+  t_place_order -->|part-of| t_order_to_cash
+  t_ship_order -->|part-of| t_order_to_cash
+  t_pay_order -->|done-by| t_customer
+  t_pay_order -->|followed-by| t_ship_order
+  t_place_order -->|done-by| t_customer
+  t_place_order -->|followed-by| t_pay_order
+  t_ship_order -->|done-by| t_warehouse
+```
+
+Any other term named alone, several names and a name given with `--category` narrow the diagram
+as before; `--category` keeps of a workflow drawn its terms of that category alone.
+
 The meaning of a term is changed in place with `fgraph amend` and `--means`:
 
 ```sh

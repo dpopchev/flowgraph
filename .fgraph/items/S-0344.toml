@@ -10,6 +10,7 @@ about = [
 complexity = "medium"
 created = 2026-12-17 08:36:24+00:00
 started = 2026-12-17 09:52:34+00:00
+agent = "sonnet-s0344"
 
 [criterion]
 given = "a record with the term customer, which no module of the code is named after"

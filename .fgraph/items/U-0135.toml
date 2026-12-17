@@ -22,12 +22,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2075"
-state = "backlog"
+state = "completed"
 title = "Mark the two flaky tests to run once more before the gate counts them"
 description = "Changes pyproject.toml (pytest-rerunfailures in the dev group, by uv add --dev; the plugin registers the marker flaky, so no markers line), uv.lock (written by uv), tests/development/git/test_landing_git.py (@pytest.mark.flaky(reruns=1) on test_a_branch_without_a_worktree_has_none), tests/test_conftest.py (the same on test_report_counts_setup_and_teardown) and tests/test_flaky_rerun.py (new: the two named tests carry the mark with one rerun; by pytester, a marked test failing once is counted passed, one failing twice fails, a marked setup failing once is run again, an unmarked test failing once is not run again). A tried sample is /tmp/claude-1000/s/986183282182/scratchpad/U-0135.patch (drafter haiku-u0135, 2026-12-17, main 3ecaa6c31, make check 11893 passed). Read only: none. Out of bounds: README.md, docs."
 check = "bash -c 'uv run pytest -q tests/test_flaky_rerun.py'"
 expected_output = "created: tests/test_flaky_rerun.py, its cases pass; the two named tests carry @pytest.mark.flaky(reruns=1); pytest-rerunfailures is in the dev group of pyproject.toml"
 created = 2026-12-17 19:34:06+00:00
+started = 2026-12-17 19:34:54+00:00
+completed = 2026-12-17 19:48:21+00:00
+commit = "8a6cceb49a93d4e025e3e74e2527f9f27c3b6ea7"
 
 [[knowledge]]
 kind = "finding"

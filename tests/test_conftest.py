@@ -74,6 +74,7 @@ def test_report_lists_the_slowest_first(pytester: pytest.Pytester) -> None:
     assert [row[1] for row in rows(pytester, RANKED)] == ["test_slow", "test_middle", "test_fast"]
 
 
+@pytest.mark.flaky(reruns=1)
 def test_report_counts_setup_and_teardown(pytester: pytest.Pytester) -> None:
     assert rows(pytester, SLOW_SETUP)[0][1] == "test_slow_setup"
 

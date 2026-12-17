@@ -33,3 +33,9 @@ description = "Changes docs/guides/plan-and-deliver.md (new), tests/functional/t
 check = "bash -c 'uv run pytest -q tests/functional/test_plan_guide.py tests/functional/test_guides.py tests/functional/test_page_links.py'"
 expected_output = "created: docs/guides/plan-and-deliver.md, from an empty directory to a Feature completed by a Story and an Upkeep, each landed and verified"
 created = 2026-12-17 15:37:08+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The choices of the guide to planning and delivering work, agreed by the coordinator for the review at the close of F-0059: 38 commands on the menu of a coffee bar, with a Story and an Upkeep; a Bug, a Spike and a Risk are in the table of the five kinds alone, since each adds commands; the usage line fgraph prints above a refusal is left out; a release is not shown, since it is of the guide to teams and releases. It waits for U-0131, which reads a refusal in a guide, and for S-0349, which makes the nine headings it links to (drafter sonnet-s0352, 2026-12-17: all 38 commands typed in order print what the page says, in 34 s)."
+noted = 2026-12-17 15:37:10+00:00
+mark = "open"

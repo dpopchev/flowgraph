@@ -55,3 +55,8 @@ about = [
     "feature",
     "backlog",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-2018 replaces T-1992 of S-0338, started and blocked on its own check: the check forbids the one wrong sentence, development.merge = pull-request makes no commit to word, in place of the words makes no commit to word anywhere in docs/reference.md, which a true line on the fast-forward merge holds. The corrected check exits 0 on the new passage and 1 on the committed one; title, expected output and work are unchanged. The check was written wrong by the coordinator. Decided by the developer on 2026-12-17 (yes, replace T-1992 and land S-0338)."
+noted = 2026-12-17 05:52:30+00:00

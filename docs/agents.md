@@ -68,7 +68,7 @@ Each tool runs the command of its name and gives back what it prints; the order 
 - `mcp__fgraph__amend`: rewrite parts of a work item, a Feature or a Task, or, with means, the meaning of a term, or, with name, the name of a term, or, with side, the side of a term, project or process
 - `mcp__fgraph__remove`: remove a work item, a Task, a Feature or a term (by its name), with its reason
 - `mcp__fgraph__reorder`: put a work item or a Feature of the Backlog before another
-- `mcp__fgraph__release`: print the next version of main with why; with yes, patch, minor (`--minor`) or version it tags
+- `mcp__fgraph__release`: print the next version of main with why; with yes, patch, minor (`--minor`) or version it tags; under delivery.approver = developer a release that tags is refused, since no tool takes --approved
 - `mcp__fgraph__goal`: print the /goal line of a Feature
 - `mcp__fgraph__config_show`: list every key of the configuration
 - `mcp__fgraph__config_set`: set one key of the configuration; it refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, the developer's to set

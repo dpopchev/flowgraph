@@ -2169,6 +2169,34 @@ version it printed, `--patch` or `--minor` the next of that bump instead, and
 `--version` names the version in place of the next one, as `--version v1.0.0`
 for a major; the four exclude each other.
 
+Where `delivery.approver = "developer"` (`agent` by default, and the key not
+set is `agent`), a release that tags waits for the word of the developer:
+`--yes`, `--patch`, `--minor` or `--version`, with no `--approved` on the
+command line, exits 2 with one line that names the key and the flag, before
+anything is made, changed, run or asked -- no tag, no commit, no push, no bump,
+no install, no pull request -- whatever else the release would refuse. With
+`--approved` it releases as above. The plain `fgraph release` is never held: its
+plan prints, and names `--approved` with the flags that tag. The key is the
+developer's to set, since no tool takes the flag, and a landing, its tag at the
+close of a Feature and its install are those of `development.approver` and stay
+as they are. An fgraph older than the key refuses the whole configuration that
+holds it, so the key is set once every machine runs one that knows it:
+
+```sh
+fgraph config set delivery.approver developer
+fgraph release
+# next v0.2.0 (minor: S-0002 is a Story); tag with --yes, --patch, --minor or --version, each with --approved
+
+fgraph release --yes
+# fgraph: error: fgraph release cannot tag: delivery.approver = developer, a release waits for the developer -- the developer runs it again with --approved on the command line, which no tool takes
+
+fgraph release --yes --approved
+# tagged v0.2.0 at 3becb1b
+```
+
+A throwaway repository does not set the key, so a command written for it holds
+no `--approved` and is refused in a checkout that sets it.
+
 A tag is never moved or deleted: a version that is tagged already is refused.
 A version below the last tag is refused, exit 2, naming the version and the last tag.
 A release with nothing completed since the last tag is refused under the plain call,
@@ -2478,7 +2506,9 @@ no bump of that version an earlier run made, named as `fgraph record push`
 names it. A bump an earlier run made is a commit with the subject of the bump
 whose files the command of `delivery.bump`, run with the version in a worktree
 of its parent, makes exactly: one that changes one more file is refused. A plain
-`fgraph release` prints its plan as before. Under `development.approver =
+`fgraph release` prints its plan as before; under `delivery.approver =
+developer` the command it names to run again holds `--approved` (below).
+Under `development.approver =
 developer` the merge of the pull request on the host is the approval: the
 release bumps, opens the record-pull-request, ends with the line that asks the
 developer to merge it with a merge commit and the one that names the command
@@ -2521,6 +2551,14 @@ fgraph release --version v0.2.0
 # carried 2 commits of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 at 7c2e9f1
 # tagged v0.2.0 at 7c2e9f1
 # pushed v0.2.0 to origin
+```
+
+Under `delivery.approver = "developer"` the release is run with `--approved`,
+and the command it names to run again holds it, since it is refused without it:
+
+```sh
+fgraph release --yes --approved
+# the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 is open: 2 commits wait for its merge -- v0.2.0 is not tagged, run fgraph release --version v0.2.0 --approved again once it is merged
 ```
 
 The delivery tags `main` at a landing when the record says so:

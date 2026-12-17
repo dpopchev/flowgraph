@@ -1783,7 +1783,8 @@ id, hours), `config_show` (directory) and `config_set` (directory, key, value). 
 `fgraph config` are two tools, the name of a tool being one word, and `fgraph config unset` is not
 served. A release is refused as on the command line -- nothing completed since the last tag, a work
 item with no answer of `fgraph verify` (a Story whose When opens with the command that tags aside), a version tagged already or below the last tag -- its one line a tool error. No
-tool takes an approval. config_set refuses development.approver, development.gate and delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver the
+tool takes an approval: under `delivery.approver = developer` a release that tags is refused with
+the line that names `--approved` on the command line. config_set refuses development.approver, development.gate and delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver the
 same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, an eleventh key being one more
 member, and its one line is a tool error. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
 
@@ -4947,7 +4948,11 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
 - `fgraph release` tags the trunk, the reading of the agent for S-0091 of
   the release rule the developer works by. With no flag it prints the plan,
   `next v0.2.0 (minor: S-0002 is a Story); tag with --yes, --patch, --minor
-  or --version`, and tags nothing. Run in the checkout of `main` with `--yes`,
+  or --version`, and tags nothing; under `delivery.approver = developer` (S-0339) the plan ends
+  `, each with --approved`, and a release that tags without the flag `--approved` exits 2 with one
+  line that names the key and the flag, before anything is made, changed, run or asked (the check
+  `check_release_approved` of `src/flowgraph/development/approval.py`; a landing keeps its own).
+  Run in the checkout of `main` with `--yes`,
   `--patch` or `--minor`, it makes an annotated tag on the head of `main`, under the message `release
   <version>`, and says `tagged <version> at <sha>`. A version is
   `v<major>.<minor>.<patch>`, each a whole number with no leading zero, built

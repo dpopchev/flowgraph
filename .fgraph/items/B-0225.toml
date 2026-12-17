@@ -31,13 +31,15 @@ commit = "9fdc4179b13bf33b0041367580d7b51a12519ca0"
 
 [[tasks]]
 id = "T-2017"
-state = "started"
+state = "completed"
 title = "Run the install of a release under delivery.main whose tag push git refuses"
 description = "It changes src/flowgraph/command/release_record.py (the refused push answered as in the release of the Task before it), tests/functional/test_release_record_tag_refused.py (new, on the fakes: the install run, the lines kept, no install set) and docs/reference.md (the passage that says what a push of the tag refused keeps under the key). A failure of the gate in src/flowgraph/development/release.py, src/flowgraph/development/release_tag.py, src/flowgraph/development/release_install.py, tests/development/release/test_release_tag_refused.py, tests/development/release/test_release.py or docs/domain-model.md is mended here. Read only: tests/functional/test_release_record_pull.py, tests/functional/test_release_record_open.py, tests/functional/fake_git.py. Out of bounds: src/flowgraph/command/land.py, src/flowgraph/command/land_checks.py, src/flowgraph/command/land_record.py, src/flowgraph/development/delivery.py."
 check = "uv run pytest -q tests/functional/test_release_record_tag_refused.py"
 expected_output = "src/flowgraph/command/release_record.py: with delivery.main = \"pull-request\", a release whose tag git refuses to push runs delivery.install and keeps the lines verified and installed beside bumped, carried and tagged, the note of the install waiting for fgraph record push as today, and ends on the error output with the words of today, exit 2"
 created = 2026-12-17 03:20:03+00:00
 started = 2026-12-17 03:35:25+00:00
+completed = 2026-12-17 03:39:58+00:00
+commit = "cc4106a70f37e855ee0963a81b9add1a5bd8492e"
 
 [[knowledge]]
 kind = "finding"

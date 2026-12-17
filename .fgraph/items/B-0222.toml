@@ -13,6 +13,11 @@ agent = "haiku-b0222"
 commit = "36abd175a"
 filed_during = "B-0213"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-b0222 on main at 36abd175a on 2026-12-17, by the CLI on real git in throwaway repositories. The steps of the Bug: T-0001 cannot complete: the commit 6e2f5477a6ffcd42e3bdd09bef3e5439778796d3 changed what its brief does not name: src/old.sh, exit 2, and fgraph show T-0001 says state started. The same steps at a844ba6c5, before the fix, completed the Task. Beside the steps: a Task that names both paths completes, and once landed fgraph about src/old.sh lists S-0001 and T-0001 (the landing run by the coordinator in the same repository, the brief of the run having left out its --message), where a844ba6c5 says no commit of the record touched it; a copied file needs its new path alone."
+on = 2026-12-17 00:31:49+00:00
+
 [criterion]
 observed = "fgraph brief S-0001 --not-named lists src/old.sh, and after the commit made with git, fgraph complete T-0001 --commit SHA prints completed T-0001 of S-0001 at SHA, exit 0; a commit that deletes or edits a file the brief does not name is refused there, and fgraph commit refuses the same rename"
 expected = "fgraph complete exits 2 with T-0001 cannot complete: the commit SHA changed what its brief does not name: src/old.sh, and the Task stays started, as for a file deleted"

@@ -124,3 +124,39 @@ def test_a_ref_git_does_not_know_is_refused_naming_it() -> None:
 def test_a_record_in_no_git_work_tree_is_refused() -> None:
     with pytest.raises(NoWorkTreeError, match="git work tree"):
         raise NoWorkTreeError
+
+
+def test_no_src_a_first_package_that_names_one_held_term_is_no_new_gap() -> None:
+    then = state([term("widgets"), term("ghost")], {})
+    now = state([term("widgets"), term("ghost")], WIDGET)
+    assert text(now, then) == ("no new gap since main\n", 0)
+
+
+def test_no_src_a_term_added_with_no_module_is_a_new_gap() -> None:
+    then = state([term("widgets"), term("ghost")], {})
+    now = state([term("widgets"), term("ghost"), term("fresh", "new thing")], WIDGET)
+    assert text(now, then) == ("term-no-module (1)\n  fresh  new thing\npackage-no-term (0)\n", 1)
+
+
+def test_no_src_a_package_named_after_no_term_is_a_new_gap() -> None:
+    then = state([term("widgets"), term("ghost")], {})
+    now = state([term("widgets"), term("ghost")], WIDGET | OTHER)
+    assert text(now, then) == ("term-no-module (0)\npackage-no-term (1)\n  other\n", 1)
+
+
+def test_no_src_on_both_sides_is_no_new_gap() -> None:
+    held = state([term("widgets")], {})
+    assert text(held, held) == ("no new gap since main\n", 0)
+
+
+def test_no_src_removed_now_keeps_no_new_gap() -> None:
+    then = state([term("widgets"), term("ghost")], WIDGET)
+    assert text(state([term("widgets"), term("ghost")], {}), then) == ("no new gap since main\n", 0)
+
+
+def test_no_src_json_names_only_the_term_added_with_no_module() -> None:
+    then = state([term("widgets"), term("ghost")], {})
+    now = state([term("widgets"), term("ghost"), term("fresh")], WIDGET)
+    out, status = since_output("json", "main", now, then)
+    found = [each["subject"] for each in json.loads(out)["kinds"][0]["found"]]
+    assert (status, found) == (1, ["fresh"])

@@ -102,8 +102,11 @@ or a submodule is a name alone; a file a sparse checkout leaves off the disk is 
 So a run on REF with nothing changed finds no new gap. `fgraph shortfall` with no `--since` reads
 every path under `src/` on the disk as before. A gap is new when its subject is listed now and was not at REF: a package added,
 a term added with no module, a term whose module the work removed; a part-of term covered at REF
-by a type in the module of its whole is no gap (S-0304). It prints the two kinds as `fgraph
-shortfall` does, each with its new gaps, or `no new gap since REF` when there is none, and ends
+by a type in the module of its whole is no gap (S-0304). A REF with no name under `src/` holds
+each of its project terms as a gap already (S-0340): the first package a branch adds names only
+itself, and a term the branch adds with no module is the new gap. The plain `fgraph shortfall`
+still names each such term, as the gap it is until a module is named after it. It prints the two
+kinds as `fgraph shortfall` does, each with its new gaps, or `no new gap since REF` when there is none, and ends
 with exit 1 for a new gap, as `fgraph scope` ends, 0 with none, and 2 for a refusal: a ref git does
 not know is named as one, and a record in no git work tree is refused. A run on REF itself prints
 `no new gap since REF`. `--format json` prints the two kinds, each with `found` empty or not, and

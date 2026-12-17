@@ -49,12 +49,13 @@ commit = "9df83b3c75725241cb7479a4cec197f90431b98c"
 
 [[tasks]]
 id = "T-2034"
-state = "backlog"
+state = "started"
 title = "Leave a term with a category out of the terms with no module"
 description = "Changes src/flowgraph/shortfall/document.py, src/flowgraph/shortfall/since.py and tests/shortfall/test_category_no_module.py (new: the listing, the gaps new since a ref with the same term named before its category and after it, a package named after such a term still found, and a term with no category still named). Nothing else of fgraph shortfall changes: a term that nothing is about is named with a category or without. Read only: src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/terms.py."
 check = "bash -c 'uv run pytest -q tests/shortfall/test_category_no_module.py'"
 expected_output = "changed: src/flowgraph/shortfall/document.py, where a term that has a category is no term with no module, in the listing and in the gaps new since a ref"
 created = 2026-12-17 09:32:38+00:00
+started = 2026-12-17 10:09:28+00:00
 
 [[tasks]]
 id = "T-2035"

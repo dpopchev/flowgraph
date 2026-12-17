@@ -33,3 +33,9 @@ description = "Changes docs/guides/in-sync-with-the-code.md (new), tests/functio
 check = "bash -c 'uv run pytest -q tests/functional/test_sync_guide.py tests/functional/test_guides.py tests/functional/test_page_links.py'"
 expected_output = "created: docs/guides/in-sync-with-the-code.md, from a term no module is named after to no gap left, with the gate that keeps a new gap out of main"
 created = 2026-12-17 15:37:59+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The choices of the guide to a record in sync with the code, agreed by the coordinator for the review at the close of F-0059: 25 commands on a small shop in Python; the gate is set by the guide and not seen refusing a landing there, since that takes a Story and a worktree; drafter sonnet-s0350 ran it by hand on 2026-12-17, where a branch with a package no term names was refused at its last commit and at its landing, and landed once the term was added on main and taken with fgraph sync. The branch of the guide is a plain one, where fgraph add term writes; on the branch of a work item it is refused. It waits for U-0131 and for S-0349."
+noted = 2026-12-17 15:38:01+00:00
+mark = "open"

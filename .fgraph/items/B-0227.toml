@@ -1,0 +1,16 @@
+id = "B-0227"
+state = "backlog"
+title = "Cut the landings under a blocking build that wait for a merge nothing makes from every one to none"
+about = [
+    "landing",
+    "pull-request",
+    "gate",
+]
+complexity = "medium"
+created = 2026-12-17 08:07:27+00:00
+
+[criterion]
+observed = "fgraph land B-0002 on a host whose main has a blocking build policy prints opened its pull request: URL, approved its pull request, its completion was refused by a policy of the repository: cal-parser build policy must succeed to update main. and B-0002 is not completed: it waits for the merge of its pull request -- run fgraph land B-0002 again once it is merged, exit 0 after 33 s; the build passes in 22 s and nothing merges the pull request, which stays open until fgraph land is run again; that second run passes the gate once more, completes the pull request and lands, 133 s"
+expected = "no line waits for a merge that nothing makes: one run of fgraph land completes the pull request once its required build has succeeded, or the line says to run fgraph land again once the build has succeeded"
+steps = "It needs a host with a blocking build policy, so no command alone shows it from an empty repository. On the fakes of tests/functional/fake_git.py and tests/tracker/pushed.py: development.merge = \"pull-request\" and delivery.main = \"pull-request\", a tracker that refuses the completion of the pull request of the work item for a build until some 25 s have passed, a work item whose Tasks are completed; fgraph land S-0001"
+seen_on = "0.64.0"

@@ -12,6 +12,11 @@ agent = "haiku-b0229"
 commit = "533175168"
 filed_during = "S-0351"
 
+[verified]
+answer = "yes"
+text = "Runs on main at 72cfb80a5. The steps as written in a throwaway record: fgraph about f.py lists S-0001#2 alone under Governed by, fgraph knowledge lists both lines. With development on and a Task naming f.py, fgraph brief S-0001 lists S-0001#2 alone under Governed by and S-0001#1 under Knowledge marked superseded. The sentence under fgraph brief in docs/reference.md now says that fgraph about of a file leaves the superseded line out as the brief does and that fgraph knowledge lists every one."
+on = 2026-12-17 18:23:36+00:00
+
 [criterion]
 observed = "the last command exits 0 and prints under Governed by the line S-0001#2 alone; docs/reference.md, under fgraph brief, says \"Under `Governed by` a line a later line supersedes is left out; `fgraph about` of a file lists every one.\""
 expected = "the sentence of docs/reference.md says what the command prints: fgraph about of a file leaves out a line a later line supersedes, as the brief does, and fgraph knowledge lists every one"

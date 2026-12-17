@@ -1,5 +1,5 @@
 id = "U-0135"
-state = "started"
+state = "completed"
 title = "Cut the gates that fail on one failure under load of the two flaky tests from every one to none"
 description = "On the word of the developer at the close of F-0059, 2026-12-17: mark the flaky tests for now; the finding S-0351#2 stays open until the cause is shown. pytest has no rerun plugin in this repository yet; adding one as a dev dependency is the drafter's to weigh against a marker of its own in tests/conftest.py."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-17 19:18:24+00:00
 started = 2026-12-17 19:34:25+00:00
+completed = 2026-12-17 19:57:52+00:00
 agent = "haiku-u0135"
+commit = "92985a053"
 filed_during = "S-0351"
 
 [criterion]

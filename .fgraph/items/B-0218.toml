@@ -12,6 +12,11 @@ agent = "haiku-b0218"
 commit = "fc5bb1984"
 filed_during = "S-0334"
 
+[verified]
+answer = "yes"
+text = "Run by haiku-b0218 on main at fc5bb1984 on 2026-12-17, on the fakes of git and of the tracker, no real host. The steps of the Bug: the first run says 2 commits of the record wait for its merge, the run after it says carried 2 commits of the record to main, exit 0 both, and the remote main holds every commit of main after it; the same steps at 84300dc71, before the fix, said carried 3 commits. With three commits of the record: 3 wait, carried 3. Under development.approver = developer: 2 wait in both runs. On real git with a local bare remote, ahead lists two commits of the record and the merge of the remote with no file, and written counts 2."
+on = 2026-12-17 01:54:04+00:00
+
 [criterion]
 observed = "the first run leaves its record-pull-request open and says 2 commits of the record wait for its merge; the run after it says carried 3 commits of the record to main, though main held the same two commits of the record and one merge made by the catch-up"
 expected = "the run after it says carried 2 commits of the record to main, exit 0: a merge of the catch-up is carried and not counted"

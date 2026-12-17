@@ -1,5 +1,5 @@
 id = "S-0342"
-state = "backlog"
+state = "started"
 title = "Cut the branches of landed work items left on the remote from every one to none"
 description = "fgraph removes the local branch and the worktree of a landed work item and leaves the branch it pushed on the remote: 25 had to be deleted by hand in cal-parser on 2026-12-16. Decided by the developer on 2026-12-17 (yes). Adjacent scope left out: the branches left by landings before this one, and fgraph/record, which each carry takes up again."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-17 08:16:35+00:00
+started = 2026-12-17 10:01:22+00:00
+agent = "sonnet-s0342"
 filed_during = "B-0227"
 
 [criterion]

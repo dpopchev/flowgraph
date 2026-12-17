@@ -1,5 +1,5 @@
 id = "U-0134"
-state = "started"
+state = "completed"
 title = "Cut the words the other four guides use before they say them from fourteen to none"
 description = "The words of U-0133#1 to #4, which the runners of S-0351, S-0354, S-0353 and U-0132 found on 2026-12-17; U-0133 keeps to the two guides its Given names. Drafted by haiku-u0133 as one Task per guide, sample in /tmp/claude-1000/s/986183282182/scratchpad/U-0133.patch. Left as they are, by the drafter's reading: the repeats of the vocabulary guide (the four words said again in steps 2 and 3, the drink of no actor, the version warning), each a pointer or the setup of a step, not a first use."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-17 18:37:40+00:00
 started = 2026-12-17 19:09:33+00:00
+completed = 2026-12-17 19:48:34+00:00
 agent = "haiku-u0134"
+commit = "efeb4942d"
 filed_during = "U-0133"
 
 [criterion]

@@ -32,3 +32,13 @@ description = "It changes src/flowgraph/command/release_record.py (the refused p
 check = "uv run pytest -q tests/functional/test_release_record_tag_refused.py"
 expected_output = "src/flowgraph/command/release_record.py: with delivery.main = \"pull-request\", a release whose tag git refuses to push runs delivery.install and keeps the lines verified and installed beside bumped, carried and tagged, the note of the install waiting for fgraph record push as today, and ends on the error output with the words of today, exit 2"
 created = 2026-12-17 03:20:03+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "A release whose tag push is refused installs all the same, so the program on the machine says a version no tag of the remote names until the tag is pushed by hand. Taken by the coordinator since a landing installs before its refused last push too, and no later run of fgraph installs that release; the other way is a line that names the install command and runs nothing. The note of the install is then committed and main is not pushed, since git with push.followTags pushes the refused tag along with main and is refused again, shown on real git. Open for the developer: whether the install should wait for the tag. From the draft of sonnet-b0225 on 2026-12-17."
+noted = 2026-12-17 03:20:04+00:00
+mark = "open"
+about = [
+    "release",
+    "delivery",
+]

@@ -27,11 +27,12 @@ of fgraph is needed. The record holds:
   that changes the inside and keeps every behavior;
 - a Task: one step of a work item, with a check, a command that must pass.
 
-A work item is done on a branch of its own. A landing is the merge of that branch into main, the
-branch the team shares. A tag is a name git puts on one commit, and git never moves it. A version is
-the number of a tag, as v0.2.0: a major, a minor and a patch number. A remote is a copy of the
-repository kept where the whole team can reach it, which each person pushes to and clones from. A
-tracker is the board that a host keeps, as Azure DevOps does, where a team lists its work.
+A work item is done on a branch of its own, a line of commits that git keeps. A landing is the merge
+of that branch into main, the branch the team shares. A tag is a name git puts on one commit, and
+git never moves it. A version is the number of a tag, as v0.2.0: a major, a minor and a patch
+number. A remote is a copy of the repository kept where the whole team can reach it, which each
+person pushes to and clones from. A tracker is the board that a host keeps, as Azure DevOps does,
+where a team lists its work.
 
 For a team, fgraph:
 
@@ -45,7 +46,8 @@ For a team, fgraph:
 - Several people land work on one main, and must say what a version holds.
 - The next version should follow from the work done and answered, not be chosen by hand.
 - The team lists its work in Azure DevOps, and that list and the code should agree.
-- Your host is Azure DevOps, and it takes changes of main by pull request alone.
+- Your host is Azure DevOps, and it takes changes of main by pull request alone, a proposed change
+  that someone reviews before it is merged.
 
 ## When not to use it
 
@@ -73,8 +75,9 @@ reads what the first did.
 
 ### Step 1: a place to share, and a record
 
-A team shares a remote. Here the remote is a bare repository: a folder of git with no checkout, made
-beside yours. Anyone who can read the folder can clone it. On a host it would be an address instead.
+A team shares a remote. Here the remote is a bare repository: a folder of git with no checkout, that
+is, no folder of files to edit, made beside yours. Anyone who can read the folder can clone it. On a
+host it would be an address instead.
 
 Everything is made inside a new folder, and `mkdir` refuses a name that is taken, so nothing you
 already have is touched. `fgraph init` makes the record. Then two keys of the configuration are set:
@@ -147,9 +150,10 @@ fgraph verify S-0001 --yes "sh menu.sh printed espresso 3"
 
 ### Step 4: the next version, and the tag
 
-`fgraph release` with no flag prints the next version and why, and tags nothing. The version is a
-minor when a Story or a Bug was completed since the last tag, and a patch when only other work was.
-With no tag yet it is v0.1.0. A major is never computed: you name it, as `--version v1.0.0`.
+`fgraph release` with no flag prints the next version and why, and tags nothing. A Bug is the kind
+that fixes a behavior that is wrong. The version is a minor when a Story or a Bug was completed
+since the last tag, and a patch when only other work was. With no tag yet it is v0.1.0. A major is
+never computed: you name it, as `--version v1.0.0`.
 
 `--yes` tags the version it printed, on the head of main, and pushes the tag to the remote. Whoever
 runs `fgraph release` in the checkout of main may tag, a person or an agent. A record can keep the
@@ -210,7 +214,8 @@ The release names a patch, since no behavior was added. It is left untagged here
 ### Step 6: what was done
 
 `fgraph flow` counts the work items completed per week, this week first. It reads the clock and
-writes nothing. Its cycle times change from run to run, so only the lines that hold are shown.
+writes nothing. Its cycle times, each the time from a work item's start to its completion, change
+from run to run, so only the lines that hold are shown.
 
 ```sh
 fgraph flow

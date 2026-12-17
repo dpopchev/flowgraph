@@ -1,5 +1,5 @@
 id = "S-0349"
-state = "started"
+state = "completed"
 title = "A reader finds each command under a heading of its own in the reference"
 parent = "F-0059"
 realizes = 2
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-17 14:33:35+00:00
 started = 2026-12-17 15:15:43+00:00
+completed = 2026-12-17 15:55:52+00:00
 agent = "sonnet-s0349"
+commit = "0a77750fc"
 
 [criterion]
 given = "docs/reference.md with its passages on the commands under two headings"

@@ -1,5 +1,5 @@
 id = "S-0350"
-state = "backlog"
+state = "started"
 title = "A newcomer follows the guide to a record in sync with the code"
 parent = "F-0059"
 realizes = 3
@@ -10,6 +10,7 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-17 14:34:11+00:00
+started = 2026-12-17 15:55:53+00:00
 depends_on = [
     "S-0348",
     "S-0349",

@@ -6,6 +6,7 @@ from flowgraph.parser.base import Commands, new_command
 from flowgraph.parser.case import case_split
 from flowgraph.parser.renamed import refuse_renamed
 from flowgraph.side import SIDES
+from flowgraph.term.category import CATEGORIES, TAKEN_BACK
 
 # The options of amend, by the name of their destination, that a term is not amended by.
 BESIDE_MEANS = (
@@ -35,6 +36,7 @@ BESIDE_MEANS = (
     "about",
     "deviation",
     "name",
+    "category",
 )
 
 
@@ -164,6 +166,12 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
         "--side",
         choices=SIDES,
         help="the side to put a term on, given alone: project or process",
+    )
+    amend.add_argument(
+        "--category",
+        choices=(*CATEGORIES, TAKEN_BACK),
+        help="the category to give a term, given alone, or none to take it back: "
+        + ", ".join(CATEGORIES),
     )
     amend.add_argument(
         "--deviation",

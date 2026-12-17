@@ -61,16 +61,13 @@ commit = "89ae3eac4a4d1a992ac2789c3e1d17a6bd3b7796"
 
 [[tasks]]
 id = "T-2035"
-state = "blocked"
+state = "started"
 title = "Give the category to the tools of fgraph mcp and to the reference"
 description = "Changes src/flowgraph/mcp/planning.py (the tool amend), src/flowgraph/mcp/terms.py (the tool terms), tests/mcp/tools/test_category_tools.py (new), tests/mcp/terms/test_term_tools.py (the list of the arguments the tool terms takes holds the category too), tests/mcp/tools/test_listed_size.py (the ceiling raised by the size measured, with its line in the list above it, B-0154), docs/reference.md (the listing of the terms in its three formats, the amend with its refusals, the terms with no module, the two tools, and that an older fgraph refuses a record that holds a category) and docs/domain-model.md (the term and its category). To mend at the gate: src/flowgraph/term/category.py, src/flowgraph/term/model.py, src/flowgraph/across/term_amend.py, src/flowgraph/across/term_rename.py, src/flowgraph/across/term_item.py, src/flowgraph/across/term_document.py, src/flowgraph/across/term_mermaid.py, src/flowgraph/development/scope.py, src/flowgraph/parser/amend.py, src/flowgraph/parser/checks.py, src/flowgraph/parser/command.py, src/flowgraph/parser/terms.py, src/flowgraph/parser/views.py, src/flowgraph/shortfall/document.py, src/flowgraph/shortfall/since.py, tests/functional/test_term_category.py, tests/functional/test_terms_by_category.py, tests/term/test_category_file.py, tests/shortfall/test_category_no_module.py."
 check = "bash -c 'uv run pytest -q tests/mcp/tools/test_category_tools.py tests/mcp/tools/test_listed_size.py && grep -qF \"fgraph amend customer --category actor\" docs/reference.md && grep -qF \"S-0344\" docs/domain-model.md'"
 expected_output = "changed: src/flowgraph/mcp/planning.py, where the tool amend takes the category, as the tool terms does in src/flowgraph/mcp/terms.py, and docs/reference.md says both"
 created = 2026-12-17 09:32:46+00:00
 started = 2026-12-17 10:12:40+00:00
-since = 2026-12-17 10:28:32+00:00
-reason = "gate fails on tests/mcp/terms/test_term_tools.py::test_terms_takes_the_directory_and_the_names (asserts the fields of the tool terms are directory and names; the new category field makes it fail); the file is not named by the brief nor in its to-mend list, so it needs one line changed: [\"directory\", \"names\", \"category\"]. All other 11279 tests pass; work of T-2035 is uncommitted in the worktree"
-waiting_on = "coordinator"
 
 [[knowledge]]
 kind = "finding"

@@ -64,11 +64,12 @@ def state_of(tree: Mapping[str, str] | None, record: str, ref: str) -> State:
 
 
 def _project(state: State) -> list[tuple[str, str]]:
-    """The project terms of the state as (name, meaning); the terms of the process are left out."""
+    """The project terms of the state as (name, meaning); those of the process and those with a
+    category, which name the business and no module, are left out."""
     return [
         (term.name, term.meaning)
         for term in state.terms
-        if term_of(term.name, term.side) is TermOf.PROJECT
+        if term_of(term.name, term.side) is TermOf.PROJECT and term.category is None
     ]
 
 

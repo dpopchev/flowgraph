@@ -88,3 +88,18 @@ about = [
     "actor",
     "relation",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A workflow is read from its terms and stored nowhere: its activities are the terms of the category activity that are part-of it, their order is the declared relation followed-by and who does one is done-by, two names fixed in the code. Each activity is listed once, a step to one listed before it or to itself as back to, and where the steps leave a choice, or a loop has no start, the activity added first goes first, so a rename moves nothing. Why: an order by name listed pay-order before place-order once the one led back to the other, and a relation read by its ends alone would take cancels for a step. Not taken: a mark on the relation that says what it means, which can be added later with these two names as its default, and a start named by the user. By the coordinator on 2026-12-17 under F-0058#1."
+noted = 2026-12-17 12:55:47+00:00
+mark = "standing"
+about = [
+    "workflow",
+    "activity",
+    "actor",
+    "relation",
+]
+governs = [
+    "src/flowgraph/term/workflow.py",
+]

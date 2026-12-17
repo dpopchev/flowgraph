@@ -115,3 +115,16 @@ about = [
     "record-pull-request",
     "delivery",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph record push works on a real host: in cal-parser on Azure DevOps, whose main refuses direct pushes and whose one policy is a blocking build, fgraph 0.64.0 carried 1 commit of the record by one record-pull-request, completed with a merge commit the policy took, in 74 s with a build of 22 s, the diff .fgraph/ alone; run again it said nothing to carry and opened none. Run by the session of cal-parser on 2026-12-17 (inbox note cal-parser-pull-request-mode). Not run yet: a landing in this mode, the count after a verify, and a read of the record through fgraph mcp while one runs, since no work item was ready there. Not known still: a policy that asks for a reviewer or limits the merge types, an open record-pull-request whose branch moves, and the push of a tag. Seen beside it: each carry costs two runs of the pipeline though .fgraph/ alone changed, which a path filter of the build policy would spare, the developer's to set; and the branch fgraph/record stays on the remote after the merge, as fgraph takes it up again at the next carry. Open for the developer: whether it should be deleted at the merge."
+noted = 2026-12-17 07:13:01+00:00
+mark = "open"
+about = [
+    "record-pull-request",
+    "delivery",
+]
+supersedes = [
+    "F-0057#8",
+]

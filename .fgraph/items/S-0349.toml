@@ -22,12 +22,13 @@ invariants = [
 
 [[tasks]]
 id = "T-2055"
-state = "backlog"
+state = "started"
 title = "Move the passages on planning and delivering under a heading for each command"
 description = "Changes docs/reference.md. Passages are moved whole and not rewritten: each line of the page before is in it after, the same number of times, but for the sentences a move breaks, as one that says below or above, which are mended. A passage stands under the command it tells of, judged by what it says and not by its first line. The passages of the other commands stay under the two old headings until the next Tasks. Read only: tests/functional/page_commands.py, tests/functional/test_mcp_workflow.py, tests/across/test_keys_in_docs.py. Out of bounds: README.md, docs/quickstart.md, docs/agents.md, docs/domain-model.md, src/."
 check = "bash -c 'for c in add amend remove reorder start block unblock complete land sync commit status watch flow; do grep -qxF \"### fgraph $c\" docs/reference.md && grep -qF \"(#fgraph-$c)\" docs/reference.md || exit 1; done'"
 expected_output = "changed: docs/reference.md, where the list Find a command and the group Plan and deliver hold fgraph add, amend, remove, reorder, start, block, unblock, complete, land, sync, commit, status, watch and flow, each under its heading"
 created = 2026-12-17 15:15:32+00:00
+started = 2026-12-17 15:27:06+00:00
 
 [[tasks]]
 id = "T-2056"

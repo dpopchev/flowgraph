@@ -20,6 +20,7 @@ from flowgraph.about.links import (
 )
 from flowgraph.about.modelled import ModelFile
 from flowgraph.across.knowledge_list import KnowledgeEntry
+from flowgraph.across.term_document import relations_json
 from flowgraph.knowledge.model import KnowledgeRow, knowledge_fields, with_refs
 from flowgraph.store.store import HELD_KINDS
 
@@ -114,6 +115,7 @@ def _term(links: TermLinks) -> Part:
         "files": [{"path": each.path, "items": each.items} for each in links.files],
         "model": [_modelled(each) for each in links.model],
         **({} if links.category is None else {"category": links.category.value}),
+        **({"relations": relations_json(links.relations)} if links.relations else {}),
     }
 
 

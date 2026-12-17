@@ -5,7 +5,7 @@ empty list, the keys sorted, an indent of two and a newline.
 """
 
 import json
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from enum import StrEnum
 
 from flowgraph.across.term_item import TermShown, terms_held, terms_text
@@ -13,6 +13,7 @@ from flowgraph.across.term_mermaid import terms_mermaid
 from flowgraph.knowledge import knowledge_fields
 from flowgraph.store.store import Store
 from flowgraph.term.category import Category
+from flowgraph.term.declared import Triple
 from flowgraph.term.process import term_of
 
 
@@ -45,8 +46,14 @@ def term_json(shown: TermShown) -> str:
         "part_of": list(shown.part_of),
         "parts": list(shown.parts),
         **({} if shown.category is None else {"category": shown.category.value}),
+        **({"relations": relations_json(shown.relations)} if shown.relations else {}),
     }
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
+
+
+def relations_json(triples: Iterable[Triple]) -> list[dict[str, str]]:
+    """Declared relations as JSON: the term each starts from, its name and the term it ends on."""
+    return [{"from": start, "relation": name, "to": end} for start, name, end in triples]
 
 
 def terms_json(store: Store, names: Sequence[str] = (), category: Category | None = None) -> str:
@@ -54,7 +61,8 @@ def terms_json(store: Store, names: Sequence[str] = (), category: Category | Non
 
     The names alone, when given; every term of the record for none. The side is that of the term.
     A term with a category has the key category, and one with none has no such key; with a
-    category given, the terms of it alone.
+    category given, the terms of it alone. A term that starts a relation a user declared has the
+    key relations, and one that starts none has no such key.
     """
     terms = terms_held(store, names, category)
     document = [
@@ -65,6 +73,11 @@ def terms_json(store: Store, names: Sequence[str] = (), category: Category | Non
             "part_of": list(term.part_of),
             "side": term_of(term.name, term.side).value,
             **({} if term.category is None else {"category": term.category.value}),
+            **(
+                {"relations": relations_json((term.name, *pair) for pair in term.relations)}
+                if term.relations
+                else {}
+            ),
         }
         for term in terms
     ]

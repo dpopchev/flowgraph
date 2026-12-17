@@ -6,8 +6,9 @@ of it that a work item realizes, a work item, a Task or a term, with its id, its
 status writes it; a term node and a line node hold their side, project or process, null for a
 line placed on no side. An edge has a kind and two ends, from and to: a work item is under a Feature
 and realizes its criterion, a Task is of its work item, a work item depends on, was filed
-during, is superseded by or amends another, a term is a kind of or part of another, and a work
-item or a Feature is about a term. A knowledge line with a ref is a node, its
+during, is superseded by or amends another, a term is a kind of or part of another or related
+to one by a relation a user declared (graph.declared), and a work item or a Feature is about a
+term. A knowledge line with a ref is a node, its
 bucket superseded when a later line supersedes it; it is noted on its item, about its terms and
 supersedes the lines it names. A live line governs its files, each a node, and a Task names a
 file as the brief reads it (rule_parts). The knowledge lines are a list of their own, each with
@@ -24,6 +25,7 @@ from flowgraph.across.knowledge_list import KnowledgeEntry, collected
 from flowgraph.across.relation_depends import record_standing
 from flowgraph.feature import feature_bucket
 from flowgraph.feature.realizes import criterion_at
+from flowgraph.graph.declared import DECLARED, declared_kind, edge_part, kind_of
 from flowgraph.graph.rules import rule_parts
 from flowgraph.graph.side import cut_to_side, lines_of_side
 from flowgraph.parent import feature_id_text, parse_feature_id
@@ -50,6 +52,7 @@ EDGES = (
     "amends",
     "is a",
     "part of",
+    DECLARED,
     "about",
     "noted on",
     "governs",
@@ -152,7 +155,8 @@ def _item_parts(
 
 
 def _term_parts(store: Store) -> tuple[list[Node], list[Edge]]:
-    """The node of every term of the record, and its edges to the terms it is a kind or part of."""
+    """The node of every term of the record, and its edges to the terms it is a kind or part of
+    and to those it is related to by a relation a user declared."""
     nodes: list[Node] = []
     edges: list[Edge] = []
     for name in store.terms.find_term_names():
@@ -160,6 +164,7 @@ def _term_parts(store: Store) -> tuple[list[Node], list[Edge]]:
         nodes.append({**_node(name, "term", term.meaning), "side": term_of(name, term.side).value})
         edges += [("is a", name, each) for each in term.is_a]
         edges += [("part of", name, each) for each in term.part_of]
+        edges += [(declared_kind(by), name, to) for by, to in term.relations]
     return nodes, edges
 
 
@@ -178,9 +183,14 @@ def _line(entry: KnowledgeEntry) -> dict[str, str | list[str] | None]:
 
 
 def _edges_in_order(edges: Iterable[Edge]) -> list[dict[str, str]]:
-    """The edges as the document writes them, by the order of their kinds, then their ends."""
-    ordered = sorted(set(edges), key=lambda edge: (EDGES.index(edge[0]), edge[1], edge[2]))
-    return [{"kind": kind, "from": start, "to": end} for kind, start, end in ordered]
+    """The edges as the document writes them, by the order of their kinds, then their ends.
+
+    An edge a user declared is of the kind relation, its name under the key relation; two of one
+    pair of terms are in the order of their names.
+    """
+    place = {kind: at for at, kind in enumerate(EDGES)}
+    ordered = sorted(set(edges), key=lambda edge: (place[kind_of(edge[0])], *edge[1:], edge[0]))
+    return [edge_part(kind, start, end) for kind, start, end in ordered]
 
 
 def nodes_and_edges(store: Store) -> tuple[list[Node], list[Edge]]:

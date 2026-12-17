@@ -199,7 +199,14 @@ def test_two_terms_related_save_the_first_with_the_relation() -> None:
 @pytest.mark.parametrize(
     ("first", "kind", "second", "said"),
     [
-        ("gate", "owns", "lane", "'owns' is no kind of relation: is-a or part-of"),
+        (
+            "gate",
+            "owns",
+            "lane",
+            "'owns' is no kind of relation: is-a, part-of or a term of the category relation, "
+            "declared with fgraph add term owns --means TEXT, then fgraph amend owns "
+            "--category relation",
+        ),
         ("gate", "part-of", "gate", "gate cannot be part-of itself"),
         ("gate", "part-of", "none", "no term 'none' in the record"),
         ("none", "part-of", "lane", "no term 'none' in the record"),

@@ -7,14 +7,15 @@ its name and its side; its meaning is amended as that of any term is.
 from collections.abc import Sequence
 from dataclasses import replace
 
-from flowgraph.across.term_remove import ProcessTermError
+from flowgraph.across.term_remove import ProcessTermError, standing
 from flowgraph.across.term_rename import rename_term_item
 from flowgraph.criterion import said
 from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.id import id_spelled
 from flowgraph.store.store import Store
-from flowgraph.term import TermError, is_term_name
+from flowgraph.term import KINDS, TermError, is_term_name
 from flowgraph.term.category import TAKEN_BACK, Category
+from flowgraph.term.declared import naming
 from flowgraph.term.process import PROCESS, TermOf, term_of
 from flowgraph.work_item import NoPartError, NoSuchPartError
 from flowgraph.work_item.amend_criterion import listed
@@ -53,9 +54,17 @@ def put_term_category(name: str, category: Category | None, store: Store) -> Wri
 
     Raises TermNotFoundError when the record holds no such term, ProcessTermError for a term of
     the process, on either side, that is given one, and TermError for a term that has the category
-    already or has none to take back; nothing is saved.
+    already or has none to take back, for the category relation taken from a term that names a
+    declared relation that stands, and for it given to is-a or part-of; nothing is saved.
     """
     term = store.terms.load_term(name)
+    if term.category is Category.RELATION and category is not Category.RELATION:
+        held = {each: store.terms.load_term(each) for each in store.terms.find_term_names()}
+        used = [each for each in naming(name, held) if each[1] == name]
+        if used:
+            raise TermError(f"{name} keeps the category relation: {standing(used[0])}")
+    if category is Category.RELATION and name in KINDS:
+        raise TermError(f"{name} cannot take the category relation: fgraph keeps {name} itself")
     if category is None:
         if term.category is None:
             raise TermError(f"{name} has no category")

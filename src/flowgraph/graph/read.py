@@ -5,7 +5,8 @@ can still name an id or a term that is not in the record, or close a cycle of wh
 or of one kind between terms, or close a cycle of the knowledge lines that supersede one another.
 This reads every edge of the record as plain data, those of
 `flowgraph.graph` and the terms its knowledge lines are about, and refuses the first that is
-broken, naming the file that holds it; a Risk is a node of the graph and its lines are lines of the
+broken, naming the file that holds it; a relation a user declared names a term as its name and as
+its end, and may close a cycle; a Risk is a node of the graph and its lines are lines of the
 record for a supersedes. A relation that names a work item the write
 would refuse is broken too: an amends of a work item that is not completed. It reads and writes
 nothing else.
@@ -16,6 +17,7 @@ from pathlib import Path
 
 from flowgraph.across.knowledge_list import collected
 from flowgraph.feature.file import feature_file
+from flowgraph.graph.declared import DECLARED, declared_name
 from flowgraph.graph.view import Edge, nodes_and_edges
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.parent import parse_feature_id
@@ -42,6 +44,7 @@ ENDS: dict[str, frozenset[str]] = {
     "is a": frozenset({TERM}),
     "part of": frozenset({TERM}),
     "about": frozenset({TERM}),
+    DECLARED: frozenset({TERM}),
 }
 NAMED = {"under": "parent"}
 
@@ -131,7 +134,13 @@ def check_relations(record: Path, store: Store, elsewhere: Elsewhere) -> None:
     every = collected(store)
     entries = [entry for entry in every if entry.item in kinds]
     lines = [("about", entry.item, term) for entry in entries for term in entry.about]
-    named = sorted({edge for edge in [*edges, *lines] if edge[0] in ENDS})
+    declared = [
+        (DECLARED, start, each)
+        for kind, start, end in edges
+        if (name := declared_name(kind)) is not None
+        for each in (name, end)
+    ]
+    named = sorted({edge for edge in [*edges, *lines, *declared] if edge[0] in ENDS})
     for edge in named:
         refused = _names(edge, kinds, buckets, elsewhere)
         if refused is not None:

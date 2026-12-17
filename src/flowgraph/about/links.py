@@ -12,6 +12,7 @@ from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.brief.model import TermLine
 from flowgraph.knowledge import KnowledgeRow
 from flowgraph.term.category import Category
+from flowgraph.term.declared import Triple
 
 
 @dataclass(frozen=True)
@@ -81,7 +82,10 @@ class CarriedTerm:
 
 @dataclass
 class TermLinks:
-    """A term with its head and what is about it and about every term above it."""
+    """A term with its head and what is about it and about every term above it.
+
+    `relations` are the relations a user declared that name it, never walked to the term above.
+    """
 
     name: str
     meaning: str
@@ -96,6 +100,7 @@ class TermLinks:
     model: list[ModelFile] = field(default_factory=list[ModelFile])
     unread: list[str] = field(default_factory=list[str])
     category: Category | None = None
+    relations: list[Triple] = field(default_factory=list[Triple])
 
 
 @dataclass(frozen=True)

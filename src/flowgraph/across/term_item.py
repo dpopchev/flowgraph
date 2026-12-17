@@ -8,6 +8,7 @@ from dataclasses import dataclass, replace
 from datetime import UTC, datetime, tzinfo
 
 from flowgraph.across.knowledge_list import KnowledgeEntry, collected, newest_first
+from flowgraph.across.term_declared import relate_declared
 from flowgraph.feature import feature_detail
 from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.id import id_spelled
@@ -17,7 +18,8 @@ from flowgraph.record import Now
 from flowgraph.relation import Standing, closes_cycle
 from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term.category import Category
-from flowgraph.term.model import Term, TermError, make_term, named_by, relate, unrelate
+from flowgraph.term.declared import Triple, naming
+from flowgraph.term.model import KINDS, Term, TermError, make_term, named_by, relate, unrelate
 from flowgraph.term.process import TermOf, term_of
 from flowgraph.work_item import parse_work_item_id
 
@@ -50,8 +52,11 @@ def relate_term_item(
 
     Raises TermNotFoundError for a term the record holds none of, TermError for a kind outside
     the set, a term related to itself, a relation kept already, a relation to take back that is
-    not held and a relation that would close a cycle of its kind; nothing is saved then.
+    not held and a relation that would close a cycle of its kind; nothing is saved then. Any other
+    word is a declared relation (`relate_declared`).
     """
+    if kind not in KINDS:
+        return relate_declared(first, kind, second, store, remove)
     term = store.terms.load_term(first)
     store.terms.load_term(second)
     if remove:
@@ -81,10 +86,14 @@ class TermShown:
     items: tuple[str, ...] = ()
     knowledge: tuple[KnowledgeEntry, ...] = ()
     category: Category | None = None
+    relations: tuple[Triple, ...] = ()
 
 
 def _head_of(name: str, store: Store) -> TermShown:
-    """The term of that name with its relations, and no item and no knowledge line yet."""
+    """The term of that name with its relations, and no item and no knowledge line yet.
+
+    Its relations a user declared are each one that names it, at either end or as its name.
+    """
     term = store.terms.load_term(name)
     others = [store.terms.load_term(each) for each in sorted(store.terms.find_term_names())]
     return TermShown(
@@ -96,6 +105,7 @@ def _head_of(name: str, store: Store) -> TermShown:
         tuple(each.name for each in others if name in each.is_a),
         tuple(each.name for each in others if name in each.part_of),
         category=term.category,
+        relations=tuple(naming(name, {each.name: each for each in others})),
     )
 
 
@@ -120,6 +130,7 @@ def _head_text(shown: TermShown, zone: tzinfo = UTC) -> str:
         ("parts", ", ".join(shown.parts)),
     ]
     lines = "".join(f"  {label}  {named}\n" for label, named in relations if named)
+    lines += "".join(f"  relation  {' '.join(each)}\n" for each in shown.relations)
     added = zoned_day(shown.added, zone)
     kept = "" if shown.category is None else f"  category  {shown.category.value}\n"
     return f"{shown.name}\n  means  {shown.meaning}\n{kept}{lines}  added  {added}\n"
@@ -159,9 +170,13 @@ def terms_held(
 
 
 def _line(term: Term) -> str:
-    """One line of fgraph terms: the name, the meaning, then the category in brackets when set."""
+    """One line of fgraph terms: the name, the meaning, then the category in brackets when set.
+
+    Under it a line for each relation a user declared that the term starts.
+    """
     kept = "" if term.category is None else f"  ({term.category.value})"
-    return f"  {term.name}  {term.meaning}{kept}\n"
+    held = "".join(f"    {term.name} {by} {to}\n" for by, to in term.relations)
+    return f"  {term.name}  {term.meaning}{kept}\n{held}"
 
 
 def terms_text(store: Store, names: Sequence[str] = (), category: Category | None = None) -> str:

@@ -14,11 +14,13 @@ from flowgraph.term import KINDS
 
 
 class RelateArguments(ToolArguments):
-    """The arguments of relate: the term that is a kind or a part, the kind, the term it is of."""
+    """The arguments of relate: the term it starts from, the kind, the term it ends on."""
 
-    first: str = Field(description="the term that is a kind or a part")
-    kind: str = Field(description=f"the kind of relation: {' or '.join(KINDS)}")
-    second: str = Field(description="the term it is of")
+    first: str = Field(description="the term it starts from")
+    kind: str = Field(
+        description=f"the kind of relation: {', '.join(KINDS)} or a term of the category relation"
+    )
+    second: str = Field(description="the term it ends on")
     remove: bool = Field(default=False, description="take the relation back")
 
 
@@ -48,14 +50,15 @@ def _relate(given: RelateArguments) -> list[str]:
 TERM_TOOLS = (
     Tool(
         "terms",
-        "List the terms of the record, each with its name, means, is_a, part_of and side; "
-        "with names, only those terms",
+        "List the terms of the record, each with its name, means, is_a, part_of, side and "
+        "relations; with names, only those terms",
         TermsArguments,
         _terms,
     ),
     Tool(
         "relate",
-        "Relate a term to another: is-a or part-of; with remove take the relation back",
+        "Relate a term to another: is-a, part-of or a term of the category relation; with remove "
+        "take the relation back",
         RelateArguments,
         _relate,
     ),

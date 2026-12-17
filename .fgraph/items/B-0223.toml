@@ -13,6 +13,11 @@ agent = "haiku-b0223"
 commit = "541c6b2ba"
 filed_during = "B-0214"
 
+[verified]
+answer = "yes"
+text = "Run on main at 541c6b2ba on 2026-12-17, by haiku-b0223 and, for the uncommitted change, by the coordinator, in throwaway repositories. The steps of the Bug: conflict in café.txt -- nothing is merged, the branch is as it was, exit 2; at fc5bb1984, before the fix, conflict in \"caf\\303\\251.txt\". fgraph sync with the tracked file changed: holds café.txt, before holds \"caf\\303\\251.txt\". fgraph land with development.gate true and the same conflict: S-0001 cannot land: main and wi/S-0001-say-hello conflict in café.txt -- nothing is merged, the checkout clean with no merge held; before, a pathspec error of git restore with the merge held in the checkout of main. fgraph complete of a commit that adds tests/tést.py: the refusal of a check that passed already, before a pathspec error of git checkout."
+on = 2026-12-17 02:32:41+00:00
+
 [criterion]
 observed = "fgraph sync exits 2 with main does not merge into wi/S-0001-say-hello: conflict in \"caf\\303\\251.txt\" -- nothing is merged, the branch is as it was"
 expected = "the same line and exit with the name as the disk spells it: conflict in café.txt, as fgraph brief --not-named prints it"

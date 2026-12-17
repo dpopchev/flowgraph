@@ -1533,6 +1533,16 @@ The order is fixed: the nodes by id, the edges by their kind in the order above 
 then by their two ends, the knowledge lines by item and time noted, and the keys of
 each object in the order given here, so two runs on one record print the same bytes.
 
+`fgraph graph --side project` or `--side process` prints the graph of one side alone (S-0343);
+any other word is refused naming the two, exit 2. A term and a knowledge line are of the side
+they hold, a line with none of the process; every other node, a file too, is of the process.
+The cut is made last, after the relations of the whole record are read: it keeps the nodes of
+the side, each edge that touches one of them and the far end of that edge, and
+a node outside the side holds `outside` true, a node of the side no such key. An edge with both
+ends outside the side is dropped, and so is a node reached only through an outside node. The
+knowledge list holds the lines of the side, and the document names its side last, under `side`.
+With no side the output is what it was.
+
 ## Show as JSON
 
 `fgraph show ID --format json` prints the item as one JSON document, a second formatter

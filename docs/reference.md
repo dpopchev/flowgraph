@@ -898,6 +898,23 @@ its text and with no bucket, only where a work item realizes it; the work item `
 it by an edge to it. The terms the rules of a file reach are read with
 `fgraph about FILE --through` (S-0214, S-0265).
 
+`fgraph graph --side project` prints the graph of one side alone, and `--side process` that of
+the other (S-0343). A term and a knowledge line are of the side they hold, a line with none of
+the process; every other node, a file too, is of the process. It keeps the nodes of the side,
+each edge that touches one of them and the far end of that edge: a node outside the side holds
+`outside` true, a node of the side holds no such key. An edge with both ends outside the side
+is dropped, and a node reached only through an outside node with it. The `knowledge` list holds
+the lines of the side, and the document names its side last, under `side`. With no `--side` the
+output is what it was. Any other word is refused with exit 2, the line naming the two. The
+work that touches the terms of the project, read with `jq`:
+
+```sh
+fgraph graph --side project | jq -r '.nodes[] | select(.outside) | .id'
+# S-0001
+fgraph graph --side code
+# fgraph graph: error: argument --side: invalid choice: 'code' (choose from 'project', 'process')
+```
+
 Another tool asks the document what the record does not list in one view. With
 `jq`, the work items about the term `gate`:
 

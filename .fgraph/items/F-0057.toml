@@ -105,3 +105,13 @@ supersedes = [
     "S-0334#3",
     "S-0336#4",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Nothing of F-0057 has run against a real host: the fakes and local git remotes alone. Not known until it does: whether a merge commit is taken where a policy limits the merge types; which status the completion of a record-pull-request gets while a required build runs; whether an open one takes up a branch that moved, and whether that clears a vote; and whether a policy that refuses pushes of main lets a tag through. Agreed by the developer on 2026-12-17: the first run is made in cal-parser by its own session, with a prompt that tests R-0002 as well."
+noted = 2026-12-17 06:39:29+00:00
+mark = "open"
+about = [
+    "record-pull-request",
+    "delivery",
+]

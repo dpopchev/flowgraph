@@ -1,5 +1,5 @@
 id = "B-0219"
-state = "backlog"
+state = "started"
 title = "Cut the landings whose last push of main is refused and that lose their printed lines from every one to none"
 about = [
     "landing",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-16 21:14:00+00:00
+started = 2026-12-17 05:59:36+00:00
+agent = "haiku-b0219"
 depends_on = [
     "S-0338",
 ]

@@ -1,5 +1,5 @@
 id = "F-0058"
-state = "started"
+state = "completed"
 title = "A developer records the business of a project and reads it apart from the work that builds it"
 description = "A business is written down before its code exists, beside the development process that fgraph records already. Defaults agreed with the tree on 2026-12-17: a workflow may loop, as a payment tried again; a knowledge line with no side goes to the graph of the process; a relation a user declares is not walked by fgraph about --through. Adjacent scope left out: events, states, branching and rules of a workflow, OWL, RDF and reasoning, attributes and cardinality of a term, and the relations of a term in fgraph brief."
 about = [
@@ -11,6 +11,8 @@ about = [
 ]
 created = 2026-12-17 08:35:42+00:00
 started = 2026-12-17 09:19:05+00:00
+completed = 2026-12-17 12:55:21+00:00
+commit = "358449b49"
 criteria = [
     "A developer reads the graph of one side alone, with each link that crosses to the other side kept and marked",
     "A developer gives a term a category and lists it, and a term of the business is not reported as missing from the code",

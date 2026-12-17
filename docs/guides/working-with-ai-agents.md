@@ -55,13 +55,16 @@ fgraph gives an agent five things:
   file the brief does not name.
 - For a one-line change that you make yourself.
 
-Nor does fgraph stand between an agent and git. In a test of this, a plain `git commit` exits 0,
-with a file the brief does not name and with a check that fails. Two commands catch both later.
-`fgraph complete` refuses to close a Task at a commit that changed a file the brief does not name,
-or at a commit where the check fails. `fgraph land` refuses to merge the work into `main` while a
-Task is open. They judge only the commit they are given: a plain commit that took a wrong file
-stays in the history of the branch when a later commit mends it, and the message of a plain commit
-carries no id of the item or the Task, which `fgraph commit` adds.
+Nor does fgraph stand between an agent and git. In a test of this guide,
+`test_a_plain_git_commit_is_not_stopped_and_fgraph_complete_and_land_catch_it_later`, a plain
+`git commit` exits 0, with a file the brief does not name and with a check that fails. Two commands
+catch both later: `fgraph complete`, which closes a Task at its commit, and `fgraph land`, which
+merges the work of an item into `main`, the shared branch. `fgraph complete` refuses to close a Task
+at a commit that changed a file the brief does not name, or at a commit where the check fails.
+`fgraph land` refuses to merge the work into `main` while a Task is not completed. They judge only
+the commit they are given: a plain commit that took a wrong file stays in the history of the branch
+when a later commit mends it, and the message of a plain commit carries no id of the item or the
+Task, which `fgraph commit` adds.
 
 ## Before the first command
 
@@ -296,7 +299,8 @@ fgraph about menu.sh
 
 ## Read next
 
-- [Plan and deliver](plan-and-deliver.md): cut a Feature into work items and Tasks, and land them.
+- [Plan and deliver](plan-and-deliver.md): cut a Feature (a goal of several work items) into work
+  items and Tasks, and land them.
 - [In sync with the code](in-sync-with-the-code.md): list the words the code lacks.
 - [fgraph brief](../reference.md#fgraph-brief): the brief, and `--not-named`.
 - [fgraph hand](../reference.md#fgraph-hand) and [fgraph start](../reference.md#fgraph-start): the

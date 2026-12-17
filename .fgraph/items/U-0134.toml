@@ -21,36 +21,48 @@ invariants = [
 
 [[tasks]]
 id = "T-2070"
-state = "backlog"
+state = "completed"
 title = "Say the words of the knowledge guide where it first uses them"
 description = "Changes docs/guides/knowledge-and-decisions.md and tests/functional/test_knowledge_guide.py (a test parametrized over AI agent, supersedes, live; live matched as a whole word, since lives stands in the problem). A tried sample is the knowledge part of /tmp/claude-1000/s/986183282182/scratchpad/U-0133.patch. Prose only: no line inside an sh fence changes. Out of bounds: README.md, docs/reference.md, the guides of U-0133."
 check = "bash -c 'uv run pytest -q tests/functional/test_knowledge_guide.py -k test_each_word_is_said_where_it_first_stands'"
 expected_output = "changed: docs/guides/knowledge-and-decisions.md says AI agent, supersedes and live where each first stands; tests/functional/test_knowledge_guide.py holds test_each_word_is_said_where_it_first_stands"
 created = 2026-12-17 18:38:02+00:00
+started = 2026-12-17 19:10:14+00:00
+completed = 2026-12-17 19:13:38+00:00
+commit = "498eeedf2"
 
 [[tasks]]
 id = "T-2071"
-state = "backlog"
+state = "completed"
 title = "Say the words of the teams guide where it first uses them"
 description = "Changes docs/guides/teams-and-releases.md and tests/functional/test_release_guide.py (a test parametrized over branch, pull request, checkout, Bug, cycle time). A tried sample is the teams part of /tmp/claude-1000/s/986183282182/scratchpad/U-0133.patch; the Bug gloss stands before the sentence on a minor version, which an existing test reads word for word; cycle time as docs/reference.md under fgraph flow says it. Prose only: no line inside an sh fence changes. Read only: docs/reference.md. Out of bounds: README.md, the guides of U-0133."
 check = "bash -c 'uv run pytest -q tests/functional/test_release_guide.py -k test_each_word_is_said_where_it_first_stands'"
 expected_output = "changed: docs/guides/teams-and-releases.md says branch, pull request, checkout, Bug and cycle time where each first stands; tests/functional/test_release_guide.py holds test_each_word_is_said_where_it_first_stands"
 created = 2026-12-17 18:38:06+00:00
+started = 2026-12-17 19:13:49+00:00
+completed = 2026-12-17 19:22:27+00:00
+commit = "34cebc451"
 
 [[tasks]]
 id = "T-2072"
-state = "backlog"
+state = "completed"
 title = "Say the words of the agents guide where it first uses them"
 description = "Changes docs/guides/working-with-ai-agents.md and tests/functional/test_agent_guide.py. A tried sample is the agents part of /tmp/claude-1000/s/986183282182/scratchpad/U-0133.patch; \"In a test of this\" names the test that runs it, test_a_plain_git_commit_is_not_stopped_and_fgraph_complete_and_land_catch_it_later of tests/functional/test_agent_guide.py, if that is where the run is, else says the run plainly; the sentences \"`fgraph complete` refuses\" and \"`fgraph land` refuses\" stay word for word. Prose only: no line inside an sh fence changes. Out of bounds: README.md, docs/reference.md, the guides of U-0133."
 check = "bash -c 'uv run pytest -q tests/functional/test_agent_guide.py -k test_each_word_is_said_where_it_first_stands'"
 expected_output = "changed: docs/guides/working-with-ai-agents.md says fgraph complete, fgraph land, main and Feature where each first stands and no more says open Task; tests/functional/test_agent_guide.py holds test_each_word_is_said_where_it_first_stands"
 created = 2026-12-17 18:38:08+00:00
+started = 2026-12-17 19:22:52+00:00
+completed = 2026-12-17 19:29:28+00:00
+commit = "b65d1b83a"
 
 [[tasks]]
 id = "T-2073"
-state = "backlog"
+state = "completed"
 title = "Say the words of the vocabulary guide where it first uses them"
 description = "Changes docs/guides/vocabulary-and-business-model.md and tests/functional/test_vocabulary_guide.py (a test parametrized over term, category, workflow, relation; term and category pass on main and pin their first standing). A tried sample is the vocabulary part of /tmp/claude-1000/s/986183282182/scratchpad/U-0133.patch. Prose only: no line inside an sh fence changes. To mend at the gate: docs/guides/knowledge-and-decisions.md, docs/guides/teams-and-releases.md, docs/guides/working-with-ai-agents.md, tests/functional/test_knowledge_guide.py, tests/functional/test_release_guide.py, tests/functional/test_agent_guide.py, as the earlier Tasks. Out of bounds: README.md, docs/reference.md, the guides of U-0133."
 check = "bash -c 'uv run pytest -q tests/functional/test_vocabulary_guide.py -k test_each_word_is_said_where_it_first_stands'"
 expected_output = "changed: docs/guides/vocabulary-and-business-model.md says workflow and relation where each first stands; tests/functional/test_vocabulary_guide.py holds test_each_word_is_said_where_it_first_stands"
 created = 2026-12-17 18:38:15+00:00
+started = 2026-12-17 19:29:45+00:00
+completed = 2026-12-17 19:41:14+00:00
+commit = "d136a01d0"

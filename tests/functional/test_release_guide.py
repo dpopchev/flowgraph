@@ -264,3 +264,22 @@ def test_the_readme_pillar_of_the_teams_leads_to_the_guide_and_names_the_team() 
 def test_the_documentation_of_the_readme_lists_the_guide_once() -> None:
     docs = section(README.read_text(encoding="utf-8"), "Documentation")
     assert len([x for x in docs.splitlines() if f"]({LINK})" in x]) == 1
+
+
+# each word of the page, and the sentence that says it where the word first stands
+FIRST = {
+    r"\bbranch\b": "a branch of its own, a line of commits that git keeps",
+    r"\bpull request\b": "by pull request alone, a proposed change that someone reviews",
+    r"\bcheckout\b": "no checkout, that is, no folder of files to edit",
+    r"\bBug\b": "A Bug is the kind that fixes a behavior that is wrong",
+    r"\bcycle times?\b": "cycle times, each the time from a work item's start to its completion",
+}
+
+
+@pytest.mark.parametrize("word", FIRST)
+def test_each_word_is_said_where_it_first_stands(word: str) -> None:
+    text = " ".join(page().split())
+    first = re.search(word, text)
+    said = FIRST[word]
+    assert first is not None and said in text
+    assert text.index(said) <= first.start() < text.index(said) + len(said)

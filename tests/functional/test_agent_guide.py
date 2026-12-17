@@ -200,3 +200,21 @@ def test_the_readme_pillar_of_the_agents_leads_to_the_guide() -> None:
 def test_the_documentation_of_the_readme_lists_the_guide_once() -> None:
     docs = section(README.read_text(encoding="utf-8"), "Documentation")
     assert len([x for x in docs.splitlines() if f"]({LINK})" in x]) == 1
+
+
+# each word of the page, and the sentence that says it where the word first stands
+FIRST = {
+    r"\bfgraph complete\b": "`fgraph complete`, which closes a Task at its commit",
+    r"\bfgraph land\b": "`fgraph land`, which merges the work of an item into `main`",
+    r"\bmain\b": "into `main`, the shared branch",
+    r"\bFeature\b": "a Feature (a goal of several work items)",
+}
+
+
+@pytest.mark.parametrize("word", FIRST)
+def test_each_word_is_said_where_it_first_stands(word: str) -> None:
+    text = " ".join(page().split())
+    first = re.search(word, text)
+    said = FIRST[word]
+    assert first is not None and said in text
+    assert text.index(said) <= first.start() < text.index(said) + len(said)

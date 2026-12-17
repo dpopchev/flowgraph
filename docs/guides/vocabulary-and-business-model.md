@@ -26,9 +26,9 @@ fgraph keeps that writing in a record, next to the code. The record is a folder 
 git tracks, so git is its history. The record holds:
 
 - a term: a word of the project, with its meaning;
+- a workflow: the steps of a business in order, and who does each one;
 - a link between two terms, as "a step is part of a workflow";
-- a category, which says what role a term plays;
-- a workflow: the steps of a business in order, and who does each one.
+- a category, which says what role a term plays.
 
 ## When to use it
 
@@ -52,10 +52,10 @@ You need git 2.28 or later, with a `user.name` and a `user.email`, since fgraph 
 of the record.
 You need fgraph on the path: the installation is in [README.md](../../README.md#installation).
 
-An fgraph older than 0.66.0 refuses the whole record once it holds a category or a relation you
-declared. Each of its commands stops with a line that names the file and the key it does not know.
-So bring every machine of the team, and each `fgraph mcp` and `fgraph watch` that runs, to 0.66.0
-or later before the first category is written.
+An fgraph older than 0.66.0 refuses the whole record once it holds a category or a relation (a link
+between two terms) you declared. Each of its commands stops with a line that names the file and the
+key it does not know. So bring every machine of the team, and each `fgraph mcp` and `fgraph watch`
+that runs, to 0.66.0 or later before the first category is written.
 
 ## The example: a coffee bar
 

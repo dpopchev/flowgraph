@@ -91,3 +91,21 @@ def test_the_guide_repeats_none_of_the_five_sentences_read_twice() -> None:
 
 def test_main_is_named_above_the_first_command_that_holds_it() -> None:
     assert "`main`" in above()
+
+
+# each word of the page, and the sentence that says it where the word first stands
+FIRST = {
+    r"\bterm\b": "a term: a word of the project",
+    r"\bworkflow\b": "a workflow: the steps of a business in order",
+    r"\brelation\b": "a relation (a link between two terms)",
+    r"\bcategory\b": "a category, which says what role a term plays",
+}
+
+
+@pytest.mark.parametrize("word", FIRST)
+def test_each_word_is_said_where_it_first_stands(word: str) -> None:
+    text = " ".join(page().split())
+    first = re.search(word, text)
+    said = FIRST[word]
+    assert first is not None and said in text
+    assert text.index(said) <= first.start() < text.index(said) + len(said)

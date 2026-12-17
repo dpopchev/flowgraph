@@ -1,0 +1,22 @@
+id = "S-0344"
+state = "backlog"
+title = "A developer gives a term its category"
+parent = "F-0058"
+realizes = 2
+about = [
+    "term",
+    "category",
+]
+complexity = "medium"
+created = 2026-12-17 08:36:24+00:00
+
+[criterion]
+given = "a record with the term customer, which no module of the code is named after"
+when = "fgraph amend customer --category actor is run"
+invariants = [
+    "fgraph terms prints customer with the category actor, in its text and in its JSON",
+    "fgraph terms lists the terms of one category alone when it is asked for",
+    "a category that is none of workflow, activity, actor and relation is refused with exit 2, and the line names the four",
+    "fgraph shortfall does not name customer as a term with no module",
+    "a term with no category is read and printed as before, and no term file of a record changes",
+]

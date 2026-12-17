@@ -65,13 +65,15 @@ commit = "bb970fa2c7440b8a3d1b18fdd584c3aa9aa4de9a"
 
 [[tasks]]
 id = "T-2051"
-state = "started"
+state = "completed"
 title = "Write the workflow into the reference and read it through the tool about"
 description = "Changes docs/reference.md (every command that records the workflow of the Given, from an empty record, in the order they are typed; what fgraph about prints; that an activity belongs to its workflow by part-of; that followed-by and done-by are the two names read, and that a relation of another name is renamed to one of them to be read; the rule of the order with its ties and its loops; an activity with no actor and one joined to none; the key activities of the JSON; the diagram), docs/domain-model.md and tests/functional/test_mcp_workflow.py (new: the commands of the reference are run as written there and print what it shows, and the tool about answers the activities in order). The tool about takes no new words, so the ceiling of its size stays. To mend at the gate: src/flowgraph/term/workflow.py, src/flowgraph/about/links.py, src/flowgraph/about/view.py, src/flowgraph/about/text.py, src/flowgraph/about/document.py, src/flowgraph/across/term_mermaid.py, tests/term/test_workflow.py, tests/functional/test_workflow_read.py, tests/functional/test_workflow_diagram.py. Read only: src/flowgraph/mcp/reads.py, tests/functional/command.py, tests/mcp/tools/test_listed_size.py, docs/agents.md. Out of bounds: the tool amend, src/flowgraph/term/model.py."
 check = "bash -c 'uv run pytest -q tests/functional/test_mcp_workflow.py && grep -qF \"activities (3)\" docs/reference.md && grep -qF \"S-0346\" docs/domain-model.md'"
 expected_output = "changed: docs/reference.md, which shows how a workflow is recorded and read, with its list and its diagram"
 created = 2026-12-17 12:28:09+00:00
 started = 2026-12-17 12:43:56+00:00
+completed = 2026-12-17 12:50:55+00:00
+commit = "b8d15608333c36f73a35c0944b71a2b043243dd2"
 
 [[knowledge]]
 kind = "finding"

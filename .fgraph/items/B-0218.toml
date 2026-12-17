@@ -1,5 +1,5 @@
 id = "B-0218"
-state = "started"
+state = "completed"
 title = "Cut the merges of the catch-up that fgraph record push counts as commits of the record from one for each to none"
 about = [
     "record-pull-request",
@@ -7,7 +7,9 @@ about = [
 complexity = "low"
 created = 2026-12-16 20:30:22+00:00
 started = 2026-12-17 01:31:36+00:00
+completed = 2026-12-17 01:50:31+00:00
 agent = "haiku-b0218"
+commit = "fc5bb1984"
 filed_during = "S-0334"
 
 [criterion]

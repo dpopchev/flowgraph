@@ -2165,7 +2165,20 @@ once it is made, on a line of its own. A push git refuses leaves the tag as
 it is, made and not pushed, and exits 2 ending with the command that pushes it:
 `-- v0.2.2 is tagged at 94959ae, it is not pushed -- run git push origin
 refs/tags/v0.2.2:refs/tags/v0.2.2`. `fgraph release` makes no second tag for the
-same commit, so that command is left to you.
+same commit, so that command is left to you. The lines said before stay on the
+output, and `[delivery] install`, when set, runs as after a push taken, so the
+release is installed: the refusal is the last line of the error output, and the
+note of the install is committed on main and not pushed, since a push of main
+carries the tag along where git is set to. The output says it waits for the
+push of the tag:
+
+```sh
+fgraph release --yes
+# tagged v0.2.2 at 94959ae
+# installed: make install passed
+# the note of the install of v0.2.2 waits on main: push main once v0.2.2 is pushed
+# fgraph: error: git push --quiet origin refs/tags/v0.2.2:refs/tags/v0.2.2 failed: ... -- v0.2.2 is tagged at 94959ae, it is not pushed -- run git push origin refs/tags/v0.2.2:refs/tags/v0.2.2
+```
 
 ```sh
 fgraph release
@@ -2441,8 +2454,8 @@ again makes no second bump commit -- the bump of the earlier run is told by its
 subject and its files, and the bump changes no file then -- takes up the same
 pull request, or finds it merged, and tags. A carry that git, the tracker, a key
 or a token refuses after the bump keeps the lines said before and exits 2,
-naming that command; a push of the tag refused keeps them too and exits 2,
-saying the tag is made and not pushed:
+naming that command; a push of the tag refused keeps them too, runs the install
+as after a push taken and exits 2, saying the tag is made and not pushed:
 
 ```sh
 fgraph release --yes

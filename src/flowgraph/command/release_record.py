@@ -11,7 +11,6 @@ that tags it once merged; a
 carry or a push of the tag refused after the bump keeps its lines and ends with the status 2.
 """
 
-from dataclasses import replace
 from functools import partial
 from pathlib import Path
 from typing import assert_never
@@ -38,7 +37,7 @@ from flowgraph.development.gate import RunGate
 from flowgraph.development.git_command import GitError
 from flowgraph.development.release import ReleaseError, TagRelease, released_by_push
 from flowgraph.development.release_install import installed_at_release
-from flowgraph.development.release_tag import pushed_tag
+from flowgraph.development.release_tag import pushed_or_refused
 from flowgraph.record import Config, ConfigError, Now
 from flowgraph.record.config_key import DELIVERY_MAIN, DELIVERY_PUSH, TRACKER_NAME
 from flowgraph.record.layers import MainTakes, NotBumped
@@ -142,12 +141,16 @@ def released_by_pull_request(
     steps = work_tree.release
     sha = steps.make_tag(tag, f"release {tag}", MAIN)
     said += f"tagged {tag} at {sha}\n"
-    try:
-        lines = f"{said}{pushed_tag(steps, tag, sha, config)}{verified}"
-    except GitError as error:
-        return Said(said, f"fgraph: error: {error}\n", NOT_CARRIED)
-    installed = installed_at_release(tag, work_tree, run_step, store, record, config)
-    return replace(installed, out=lines + installed.out)
+    pushed, refused = pushed_or_refused(steps, tag, sha, config)
+    lines = f"{said}{pushed}{verified}"
+    installed = installed_at_release(
+        tag, work_tree, run_step, store, record, config, tag_pushed=not refused
+    )
+    return Said(
+        lines + installed.out,
+        installed.warning + refused,
+        max(installed.status, NOT_CARRIED if refused else 0),
+    )
 
 
 def tags_by(config: Config, open_tracker: OpenTracker, now: Now, wait: Wait) -> TagRelease:

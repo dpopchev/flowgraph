@@ -19,21 +19,27 @@ seen_on = "6ea2e48e6"
 
 [[tasks]]
 id = "T-2016"
-state = "backlog"
+state = "completed"
 title = "Run the install of a release whose tag push git refuses"
 description = "It changes src/flowgraph/development/release.py (the tail of a release answers the refused push in place of raising it), src/flowgraph/development/release_tag.py (the push of a tag that answers its line or its error line), src/flowgraph/development/release_install.py (main is not pushed with the note while the tag is not, since a push of main takes the tag along where git holds push.followTags), tests/development/release/test_release_tag_refused.py (new: the lines kept, the install run, an install that fails, no install set, a bump, the note committed and main not pushed, exit 2), tests/development/release/test_release.py (test_a_push_refused_says_the_tag_is_made_and_not_pushed alone, which pins the raise), docs/reference.md and docs/domain-model.md (the passages on the refused push of the tag of a release). Read only: src/flowgraph/development/tag_git.py, src/flowgraph/development/commit.py, tests/development/release/test_release_install.py, tests/functional/fake_git.py. Out of bounds: src/flowgraph/command/release_record.py, the push of main before the tag, every file of a landing."
 check = "uv run pytest -q tests/development/release/test_release_tag_refused.py tests/development/release/test_release.py"
 expected_output = "src/flowgraph/development/release.py: with delivery.main not set, a release whose tag git refuses to push runs delivery.install as after a push taken and keeps its lines on the output (bumped, tagged, verified, installed), says that the note of the install of v0.1.0 waits on main: push main once v0.1.0 is pushed, and ends on the error output with the words of today, the command of B-0221 included, exit 2"
 created = 2026-12-17 03:20:01+00:00
+started = 2026-12-17 03:20:40+00:00
+completed = 2026-12-17 03:35:18+00:00
+commit = "9fdc4179b13bf33b0041367580d7b51a12519ca0"
 
 [[tasks]]
 id = "T-2017"
-state = "backlog"
+state = "completed"
 title = "Run the install of a release under delivery.main whose tag push git refuses"
 description = "It changes src/flowgraph/command/release_record.py (the refused push answered as in the release of the Task before it), tests/functional/test_release_record_tag_refused.py (new, on the fakes: the install run, the lines kept, no install set) and docs/reference.md (the passage that says what a push of the tag refused keeps under the key). A failure of the gate in src/flowgraph/development/release.py, src/flowgraph/development/release_tag.py, src/flowgraph/development/release_install.py, tests/development/release/test_release_tag_refused.py, tests/development/release/test_release.py or docs/domain-model.md is mended here. Read only: tests/functional/test_release_record_pull.py, tests/functional/test_release_record_open.py, tests/functional/fake_git.py. Out of bounds: src/flowgraph/command/land.py, src/flowgraph/command/land_checks.py, src/flowgraph/command/land_record.py, src/flowgraph/development/delivery.py."
 check = "uv run pytest -q tests/functional/test_release_record_tag_refused.py"
 expected_output = "src/flowgraph/command/release_record.py: with delivery.main = \"pull-request\", a release whose tag git refuses to push runs delivery.install and keeps the lines verified and installed beside bumped, carried and tagged, the note of the install waiting for fgraph record push as today, and ends on the error output with the words of today, exit 2"
 created = 2026-12-17 03:20:03+00:00
+started = 2026-12-17 03:35:25+00:00
+completed = 2026-12-17 03:39:58+00:00
+commit = "cc4106a70f37e855ee0963a81b9add1a5bd8492e"
 
 [[knowledge]]
 kind = "finding"
@@ -43,4 +49,26 @@ mark = "open"
 about = [
     "release",
     "delivery",
+]
+
+[[knowledge]]
+kind = "finding"
+text = "v0.64.0 was released by mistake on 2026-12-17 at 05:41 EET, with no word of the developer: the lane haiku-b0225 ran fgraph release --yes in the checkout of main in place of a throwaway repository, when the set-up of its test broke. It committed the bump (85873db17) and the note of the install (e6755c394), both by the author lane, pushed main and the tag v0.64.0 to origin on GitHub, and installed 0.64.0 for the user. The brief forbade it and nothing but the brief stood in its way. The tag holds landed work alone, S-0334 to S-0337, B-0212 to B-0218, B-0221 to B-0224 and Q-0026, and neither S-0338 nor B-0225; the repository holds no workflow that a tag starts. Nothing is undone. Open for the developer: whether v0.64.0 stands, and what keeps a lane from a release of the checkout."
+noted = 2026-12-17 03:43:15+00:00
+mark = "open"
+about = [
+    "release",
+    "lane",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "v0.64.0 stands, on GitHub and on the machine of the developer, though the lane haiku-b0225 released it by mistake on 2026-12-17: its bump is 85873db17 and the note of its install e6755c394. Why: it holds landed and verified work alone, and a pushed tag is never moved or deleted. Not taken: going back to 0.63.0 on the machine, and deleting the tag. What keeps a lane from a release of the checkout is the Story filed during B-0225 on a release that asks for the word of the developer; until it lands no lane runs fgraph release. Decided by the developer on 2026-12-17 (ok release v0.64)."
+noted = 2026-12-17 05:41:24+00:00
+about = [
+    "release",
+    "lane",
+]
+supersedes = [
+    "B-0225#2",
 ]

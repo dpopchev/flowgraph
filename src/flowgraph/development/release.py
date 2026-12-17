@@ -38,7 +38,6 @@ A landing tags main too: flowgraph.development.release_tag.
 """
 
 from collections.abc import Callable
-from dataclasses import replace
 from pathlib import Path
 
 from flowgraph.development.branch import MAIN
@@ -56,7 +55,7 @@ from flowgraph.development.release_since import (
     unverified_ids,
     verified_by_release,
 )
-from flowgraph.development.release_tag import RELEASE_TAGS, pushed_tag
+from flowgraph.development.release_tag import RELEASE_TAGS, pushed_or_refused
 from flowgraph.development.version import (
     Bump,
     Version,
@@ -68,6 +67,9 @@ from flowgraph.development.version import (
 )
 from flowgraph.record import Config
 from flowgraph.store.store import Store
+
+# The status of a release whose tag git refused to push.
+NOT_PUSHED = 2
 
 
 class ReleaseError(Exception):
@@ -138,13 +140,23 @@ def released_by_push(
     config: Config,
     run_step: RunGate,
 ) -> Said:
-    """Bump, tag the head of main, push under the delivery and install; what fgraph says."""
+    """Bump, tag the head of main, push under the delivery and install; what fgraph says.
+
+    A push of the tag git refuses is the error line, after the install, with the status 2.
+    """
     bumped = _bumped(work_tree, tag, config, run_step)
     steps = work_tree.release
     sha = steps.make_tag(tag, f"release {tag}", MAIN)
-    lines = f"{bumped}tagged {tag} at {sha}\n{pushed_tag(steps, tag, sha, config)}{verified}"
-    installed = installed_at_release(tag, work_tree, run_step, store, record, config)
-    return replace(installed, out=lines + installed.out)
+    pushed, refused = pushed_or_refused(steps, tag, sha, config)
+    lines = f"{bumped}tagged {tag} at {sha}\n{pushed}{verified}"
+    installed = installed_at_release(
+        tag, work_tree, run_step, store, record, config, tag_pushed=not refused
+    )
+    return Said(
+        lines + installed.out,
+        installed.warning + refused,
+        max(installed.status, NOT_PUSHED if refused else 0),
+    )
 
 
 def release_trunk(

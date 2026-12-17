@@ -1,0 +1,15 @@
+id = "B-0229"
+state = "backlog"
+title = "The reference says that fgraph about of a file leaves out a superseded line, as it does"
+about = [
+    "knowledge-line",
+]
+complexity = "low"
+created = 2026-12-17 15:56:42+00:00
+filed_during = "S-0351"
+
+[criterion]
+observed = "the last command exits 0 and prints under Governed by the line S-0001#2 alone; docs/reference.md, under fgraph brief, says \"Under `Governed by` a line a later line supersedes is left out; `fgraph about` of a file lists every one.\""
+expected = "the sentence of docs/reference.md says what the command prints: fgraph about of a file leaves out a line a later line supersedes, as the brief does, and fgraph knowledge lists every one"
+steps = "git init -q -b main; fgraph init; fgraph add story \"A thing\" --given g --when w --then t; fgraph note S-0001 --decision \"first rule\" --governs f.py --mark standing; fgraph note S-0001 --decision \"second rule\" --supersedes S-0001#1 --governs f.py --mark standing; fgraph about f.py"
+seen_on = "0.66.0"

@@ -916,7 +916,10 @@ An agent session reads the record with no shell through `fgraph mcp`, a stdio
 server of the Model Context Protocol: the session starts it, lists its tools
 and calls them; each call is a run of fgraph in the directory it names,
 the checkout of main or the worktree of a work item, and is given what the command
-prints; a refusal comes back as its one line. The server writes nothing itself
+prints; a refusal comes back as its one line. The calls of the tools that write run one after the other,
+in the order read. A read is answered while a write runs once that write is 2 seconds old, before the
+reply of the write; a read sent behind a quicker write waits for it, so a move and the read sent with
+it stay in order (B-0224). The server writes nothing itself
 its reply to initialize gives one sentence of instructions that names the tool context, the
 read a session calls first, and says an id is as S-0001, T-0001 or R-0001, which no tool of the moves
 lists in its arguments. The server writes nothing itself

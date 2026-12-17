@@ -2,7 +2,10 @@
 
 `fgraph mcp` is a stdio server of the Model Context Protocol that an agent session starts. Each call
 is a run of fgraph in the directory it names, the checkout of main or the worktree of a work item;
-a refusal comes back as its one line. The server writes nothing itself and ends when its input
+a refusal comes back as its one line. The calls of the tools that write run one after the other,
+in the order read. A read is answered while a write runs once that write is 2 seconds old, before the
+reply of the write; a read sent behind a quicker write waits for it, so a move and the read sent with
+it stay in order (B-0224). The server writes nothing itself and ends when its input
 closes.
 
 ## Serve it

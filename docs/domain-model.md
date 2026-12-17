@@ -1699,7 +1699,10 @@ differs from the `serverInfo` version of the running server, the answer, a resul
 or the message of a -32603, ends with a text naming both versions and asking to reconnect the
 session (B-0118), whatever the record holds. `mcp` writes nothing itself and is of `READS`, so the server holds no lock
 while it serves and each write takes its own as the command line does; it needs no record; it
-exits 0 when stdin closes. The tool of S-0157 is `status`, its one argument `directory`, returning
+exits 0 when stdin closes. The calls of the tools that write run one after the other, in the order
+read, on a thread of their own; a read is answered while a write runs once that write is 2 seconds
+old, before the reply of the write, and one behind a quicker write waits for it, so a move and the
+read sent with it stay in order (B-0224). The tool of S-0157 is `status`, its one argument `directory`, returning
 what `fgraph status --format json --short` prints there since S-0170, the short document of Status
 as JSON, so the result of a big record is given in itself. The modules are `src/flowgraph/mcp/tools.py` (a
 tool as data), `reads.py` (the reads), `protocol.py` (the reply to a line) and

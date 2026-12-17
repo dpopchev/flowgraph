@@ -47,3 +47,13 @@ description = "Changes src/flowgraph/command/land_remote.py (new), src/flowgraph
 check = "bash -c 'uv run pytest -q tests/functional/test_land_remote.py && grep -qF \"deleted wi/S-0001-raise-the-stories-fgraph from origin\" docs/reference.md'"
 expected_output = "created: src/flowgraph/command/land_remote.py, which says what became of the branch of a landed work item on the remote: deleted, left or refused"
 created = 2026-12-17 10:01:13+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "A landing cut short between the write that completes its work item and the deletion leaves the branch on the remote with nothing to delete it later, since a completed work item is not landed again; the same holds for the local branch today. Taken by the coordinator over deleting before that write, which would delete the branch of a work item not completed yet. Not shown on a real host: what a policy prints that refuses the deletion, and that the answer for a merged pull request holds its last source commit, which the public documentation lists. From the draft of sonnet-s0342 on 2026-12-17."
+noted = 2026-12-17 10:01:16+00:00
+mark = "open"
+about = [
+    "landing",
+    "pull-request",
+]

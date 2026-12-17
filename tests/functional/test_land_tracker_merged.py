@@ -57,9 +57,8 @@ def landed(checkout: Path, repo: FakeGit, tracker: FakeTracker) -> Landed:
 
 
 def test_land_says_the_story_is_landed_at_the_merge_commit(landed: Landed) -> None:
-    assert landed.outcome == Outcome(
-        0, f"landed S-0001 at {landed.at}\nrun: an action -> another\n", ""
-    )
+    said = f"landed S-0001 at {landed.at}\nrun: an action -> another\n"
+    assert landed.outcome == Outcome(0, f"{said}deleted {BRANCH} from origin\n", "")
 
 
 def test_main_is_caught_up_with_the_origin_before_the_write_that_completes(

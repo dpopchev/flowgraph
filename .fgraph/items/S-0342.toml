@@ -25,30 +25,39 @@ invariants = [
 
 [[tasks]]
 id = "T-2037"
-state = "backlog"
+state = "completed"
 title = "Read the source commit of a merged pull request from the tracker"
 description = "Changes src/flowgraph/tracker/port_pull.py (the source commit of a merged pull request, empty by default and not compared), src/flowgraph/tracker/azure_pull.py (read from the last merge source commit of the answer; absent or no text leaves it empty and is no error) and tests/tracker/test_azure_pull_source.py (new). Nothing printed changes. Read only: tests/tracker/test_azure_policy_project.py."
 check = "bash -c 'uv run pytest -q tests/tracker/test_azure_pull_source.py'"
 expected_output = "changed: src/flowgraph/tracker/port_pull.py, where a merged pull request holds the full sha of the last commit of its source branch, empty when the answer gave none"
 created = 2026-12-17 10:01:06+00:00
+started = 2026-12-17 10:02:02+00:00
+completed = 2026-12-17 10:04:50+00:00
+commit = "078a45151dc9011d9d336889feca5180cfaec07c"
 
 [[tasks]]
 id = "T-2038"
-state = "backlog"
+state = "completed"
 title = "Delete a branch of the remote only where it is at the commit read"
 description = "Changes src/flowgraph/development/pull_git.py (the two adapters), src/flowgraph/development/steps.py (their two steps of a landing), src/flowgraph/development/work_tree.py (the wiring), tests/functional/fake_git.py (the two steps on the fake origin) and tests/development/git/test_pull_git_delete.py (new, real git on a local bare remote: deleted at the commit read; none there answers none; moved since is refused as stale and the branch stays with its new commit; a hook of the remote that refuses leaves it; main that tracks no branch raises as the other steps do; no upstream is set and no local ref changes). Nothing printed changes. Read only: tests/development/git/test_pull_git.py."
 check = "bash -c 'uv run pytest -q tests/development/git/test_pull_git_delete.py'"
 expected_output = "changed: src/flowgraph/development/pull_git.py, which reads the commit a branch is at on the remote and deletes the branch with a lease on that commit"
 created = 2026-12-17 10:01:10+00:00
+started = 2026-12-17 10:05:00+00:00
+completed = 2026-12-17 10:11:35+00:00
+commit = "0c94c35ac06fdc1dba10eb764ada716560e49ab1"
 
 [[tasks]]
 id = "T-2039"
-state = "backlog"
+state = "completed"
 title = "Cut the branch of a landed work item from the remote"
 description = "Changes src/flowgraph/command/land_remote.py (new), src/flowgraph/command/land.py (one call once the work item is completed and its local branch removed), tests/functional/test_land_remote.py (new), docs/reference.md, docs/domain-model.md, and the tests that state the whole output of such a landing or build a work tree with no such steps: tests/command/test_land.py, tests/functional/test_land_pull_request.py, tests/functional/test_land_record_open.py, tests/functional/test_land_record_pull.py, tests/functional/test_land_tracker_agent_rerun.py, tests/functional/test_land_tracker_approve.py, tests/functional/test_land_tracker_build.py, tests/functional/test_land_tracker_merged.py, tests/functional/test_land_tracker_settle.py. Only a landing through a pull request does it, with a tracker or without, under either approver. The branch is deleted when it is at the source commit of the merged pull request, as after a squash or a rebase of the host, or when main holds the commit it is at; else it is left and one line says that it holds a commit main lacks, or that it moved. A branch gone already is silent. A read or a deletion git refuses is a warning on the error output with the push that deletes it at that commit alone, the exit status of the landing unchanged; nothing here raises. A name that is not the branch of this very work item is never deleted, nor is main or the branch of the record, shown by a test on each. To mend at the gate: src/flowgraph/tracker/port_pull.py, src/flowgraph/tracker/azure_pull.py, src/flowgraph/development/pull_git.py, src/flowgraph/development/steps.py, src/flowgraph/development/work_tree.py, tests/functional/fake_git.py, tests/tracker/test_azure_pull_source.py, tests/development/git/test_pull_git_delete.py. Out of bounds: the branches of landings before this one."
 check = "bash -c 'uv run pytest -q tests/functional/test_land_remote.py && grep -qF \"deleted wi/S-0001-raise-the-stories-fgraph from origin\" docs/reference.md'"
 expected_output = "created: src/flowgraph/command/land_remote.py, which says what became of the branch of a landed work item on the remote: deleted, left or refused"
 created = 2026-12-17 10:01:13+00:00
+started = 2026-12-17 10:11:39+00:00
+completed = 2026-12-17 10:37:09+00:00
+commit = "78f57db0371c9936ce9b2dca4317fe921d2548ba"
 
 [[knowledge]]
 kind = "finding"

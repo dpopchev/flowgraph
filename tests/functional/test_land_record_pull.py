@@ -29,7 +29,7 @@ pytestmark = pytest.mark.functional
 LANDED = (
     f"pushed {BRANCH} to origin\nopened its pull request: {PULLS}/1\n"
     "approved its pull request\ncompleted its pull request\n"
-    "landed S-0001 at {at}\nrun: an action -> another\n"
+    f"landed S-0001 at {{at}}\nrun: an action -> another\ndeleted {BRANCH} from origin\n"
 )
 
 

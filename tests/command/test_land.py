@@ -1005,7 +1005,7 @@ def test_a_landing_through_a_pull_request_merged_completes_and_removes_the_branc
     None
 ):
     steps: list[object] = []
-    merged = with_step(work_tree(steps), merge=lambda _: "abc1234")
+    merged = with_step(work_tree(steps), merge=lambda _: "abc1234", remote_tip=lambda *_: None)
     land(READY, merged, config=PULL_REQUEST, message=None)
     assert steps == [
         RECORD_COMMIT,
@@ -1015,7 +1015,7 @@ def test_a_landing_through_a_pull_request_merged_completes_and_removes_the_branc
 
 
 def test_a_landing_through_a_pull_request_merged_names_the_commit_main_is_on() -> None:
-    merged = with_step(work_tree([]), merge=lambda _: "abc1234")
+    merged = with_step(work_tree([]), merge=lambda _: "abc1234", remote_tip=lambda *_: None)
     landed = land(READY, merged, config=PULL_REQUEST, message=None)
     assert landed == Said("landed S-0001 at abc1234\nrun: b -> c\n")
 

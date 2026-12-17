@@ -206,6 +206,8 @@ def open_git(directory: Path) -> WorkTree | None:
             push=partial(git.push, top),
             upstream=partial(git.upstream_of, top),
             publish=partial(pull_git.push_beside, top),
+            remote_tip=partial(pull_git.remote_tip, top),
+            delete_remote=partial(pull_git.delete_remote, top),
             behind_main=partial(behind_main, top),
             catch_up=partial(pull_git.catch_up, top),
             remote_url=partial(pull_git.remote_url, top),

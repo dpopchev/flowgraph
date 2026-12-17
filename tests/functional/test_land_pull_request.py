@@ -32,6 +32,7 @@ ADD_TASK = [
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 DEVELOPMENT = "[development]\nenabled = true\n"
 BRANCH = "wi/S-0001-raise-the-stories-fgraph"
+DELETED = f"deleted {BRANCH} from origin\n"
 LAND = ["land", "S-0001"]
 REQUESTED = (
     f"pushed {BRANCH} to origin\n"
@@ -161,9 +162,8 @@ class TestALandingRunAgainOnceThePullRequestIsMerged:
         return Landed(fgraph(LAND, checkout, origin), at)
 
     def test_land_says_the_story_is_landed_at_the_commit_main_is_on(self, landed: Landed) -> None:
-        assert landed.outcome == Outcome(
-            0, f"landed S-0001 at {landed.at}\nrun: an action -> another\n", ""
-        )
+        said = f"landed S-0001 at {landed.at}\nrun: an action -> another\n{DELETED}"
+        assert landed.outcome == Outcome(0, said, "")
 
     def test_the_story_is_completed_at_that_commit(
         self, landed: Landed, checkout: Path, origin: FakeGit
@@ -196,9 +196,8 @@ class TestALandingRunAgainOnceThePullRequestIsMerged:
         origin.merge_on_origin(BRANCH, "Merge pull request")
         origin.pull(checkout)
         at = origin.at("main").sha[:7]
-        assert fgraph(LAND, checkout, origin) == Outcome(
-            0, f"landed S-0001 at {at}\nrun: an action -> another\n", ""
-        )
+        said = f"landed S-0001 at {at}\nrun: an action -> another\n{DELETED}"
+        assert fgraph(LAND, checkout, origin) == Outcome(0, said, "")
 
 
 def test_a_land_through_a_pull_request_with_a_message_exits_with_two_naming_the_key(

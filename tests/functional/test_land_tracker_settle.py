@@ -84,7 +84,7 @@ def test_land_lands_once_the_completion_merges_a_queue_later(
             0,
             f"pushed {BRANCH} to origin\nopened its pull request: {URL}\n"
             f"approved its pull request\ncompleted its pull request\n"
-            f"landed S-0001 at {at}\nrun: an action -> another\n",
+            f"landed S-0001 at {at}\nrun: an action -> another\ndeleted {BRANCH} from origin\n",
             "",
         ),
         [1, 1, 1],

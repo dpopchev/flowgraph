@@ -15,6 +15,11 @@ agent = "haiku-s0347"
 commit = "1e41284dc"
 filed_during = "S-0345"
 
+[verified]
+answer = "yes"
+text = "4 runs on main at 1e41284dc. fgraph graph of a throwaway record: the category actor on the node of customer, activity on place-order and relation on done-by, and by a script no such key on order, on a Story, a Task or a knowledge line. --side project: the same categories on the same nodes. order given the category workflow shows it, and after --category none the graph is byte for byte that of the first run. The record of this repository, which holds no category, read alone: the graph whole and of each side byte for byte what v0.66.0 prints."
+on = 2026-12-17 14:52:01+00:00
+
 [criterion]
 given = "a record with the term customer of the category actor, the term place-order of the category activity, related to it by done-by, and the term order with no category"
 when = "fgraph graph is run"

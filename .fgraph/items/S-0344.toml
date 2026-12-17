@@ -73,12 +73,13 @@ commit = "a07a1d04f7ed9ef782e01cf31d19d2a93b51b999"
 
 [[tasks]]
 id = "T-2041"
-state = "backlog"
+state = "started"
 title = "Give the category of a term to the JSON of fgraph about"
 description = "Changes src/flowgraph/about/links.py (the links of a term hold its category, none by default), src/flowgraph/about/view.py (read from the term), src/flowgraph/about/document.py (the key, written only where set, as fgraph show and fgraph terms write it) and tests/functional/test_about_category.py (new: the key of a term with a category, no such key for a term with none, and a category kept when the meaning of its term is amended and when the term is related). The text of fgraph about prints it already and stays as it is. The description of T-2033 asks for this key and its tests read the text alone, so it was missed there. To mend at the gate: src/flowgraph/mcp/planning.py, src/flowgraph/mcp/terms.py, src/flowgraph/term/category.py, src/flowgraph/term/model.py, src/flowgraph/across/term_amend.py, src/flowgraph/across/term_rename.py, src/flowgraph/across/term_item.py, src/flowgraph/across/term_document.py, src/flowgraph/across/term_mermaid.py, src/flowgraph/development/scope.py, src/flowgraph/parser/amend.py, src/flowgraph/parser/checks.py, src/flowgraph/parser/command.py, src/flowgraph/parser/terms.py, src/flowgraph/parser/views.py, src/flowgraph/shortfall/document.py, src/flowgraph/shortfall/since.py, tests/functional/test_term_category.py, tests/functional/test_terms_by_category.py, tests/term/test_category_file.py, tests/shortfall/test_category_no_module.py, tests/mcp/tools/test_category_tools.py, tests/mcp/tools/test_listed_size.py, tests/mcp/terms/test_term_tools.py, docs/reference.md, docs/domain-model.md."
 check = "bash -c 'uv run pytest -q tests/functional/test_about_category.py'"
 expected_output = "changed: src/flowgraph/about/document.py, where the JSON of a term holds the key category only where the term has one"
 created = 2026-12-17 10:33:07+00:00
+started = 2026-12-17 10:37:08+00:00
 
 [[knowledge]]
 kind = "finding"

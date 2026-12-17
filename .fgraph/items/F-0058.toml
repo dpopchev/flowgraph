@@ -1,0 +1,18 @@
+id = "F-0058"
+state = "backlog"
+title = "A developer records the business of a project and reads it apart from the work that builds it"
+description = "A business is written down before its code exists, beside the development process that fgraph records already. Defaults agreed with the tree on 2026-12-17: a workflow may loop, as a payment tried again; a knowledge line with no side goes to the graph of the process; a relation a user declares is not walked by fgraph about --through. Adjacent scope left out: events, states, branching and rules of a workflow, OWL, RDF and reasoning, attributes and cardinality of a term, and the relations of a term in fgraph brief."
+about = [
+    "term",
+    "side",
+    "graph",
+    "relation",
+    "workflow",
+]
+created = 2026-12-17 08:35:42+00:00
+criteria = [
+    "A developer reads the graph of one side alone, with each link that crosses to the other side kept and marked",
+    "A developer gives a term a category and lists it, and a term of the business is not reported as missing from the code",
+    "A developer relates two terms by a relation declared with a meaning and reads it from both terms",
+    "A developer reads a workflow as its activities in order, each with who does it, as a list and as a diagram",
+]

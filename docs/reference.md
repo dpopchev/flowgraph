@@ -43,7 +43,9 @@ flowchart TD
 Each term is one node, its id the prefix `t_` and its name with each `-` written `_`, its label the
 name in quotes. Each relation is one edge labelled `is-a` or `part-of`. The node lines come by name;
 the edge lines by source, then kind (`is-a` before `part-of`), then target. The names given narrow
-the diagram as they narrow the list, and an edge to a term not drawn is left out. A record with no
+the diagram as they narrow the list, a workflow named alone excepted: it is drawn with its
+activities and each term they are done-by, as `fgraph about` lists them (S-0346), while its text and
+JSON stay narrowed to it. An edge to a term not drawn is left out. A record with no
 term prints `flowchart TD` alone. The output is checked by its lines; no Mermaid renderer is run.
 The node of a term that has a category ends in `:::` and the category, as `t_customer["customer"]:::actor`;
 no style is declared for the class. A declared relation is one edge labelled by its name, as

@@ -1,0 +1,26 @@
+id = "S-0353"
+state = "backlog"
+title = "A newcomer follows the guide to working with AI agents"
+parent = "F-0059"
+realizes = 6
+about = [
+    "agent",
+    "brief",
+    "mcp-server",
+]
+complexity = "medium"
+created = 2026-12-17 14:34:17+00:00
+depends_on = [
+    "S-0348",
+    "S-0349",
+]
+
+[criterion]
+given = "an empty directory, git, and fgraph on the path"
+when = "a newcomer follows the link of the pillar working with AI agents in README.md and types the commands of the guide in order in one shell"
+invariants = [
+    "the guide says the problem it solves, when to use it and when not, before its first command",
+    "each command that needs no agent session exits as the guide says and prints the lines written under it, and a test runs them as written; one that needs a session is marked so",
+    "a work item is handed to an agent by name, its brief is read, and a file its brief does not name is refused",
+    "docs/agents.md stays the list of the tools, linked from the guide and not copied into it",
+]

@@ -1,5 +1,5 @@
 id = "S-0346"
-state = "backlog"
+state = "started"
 title = "A developer reads a workflow as its activities in order"
 parent = "F-0058"
 realizes = 4
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "high"
 created = 2026-12-17 08:37:03+00:00
+started = 2026-12-17 12:28:13+00:00
+agent = "opus-s0346"
 depends_on = [
     "S-0345",
 ]

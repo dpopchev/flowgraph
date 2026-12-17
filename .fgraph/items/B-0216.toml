@@ -1,5 +1,5 @@
 id = "B-0216"
-state = "backlog"
+state = "started"
 title = "Cut the runs of fgraph shortfall with no src/ to read that look as if every term had a module from every one to none"
 description = "Asked by the coordinator of ~/.claude on 2026-12-16 on the word of the developer (inbox note claude-shortfall-no-src), met there in the criterion run of its S-0068. A repository with no src/ on purpose keeps its exit status."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-16 18:03:14+00:00
+started = 2026-12-17 00:58:06+00:00
+agent = "sonnet-b0216"
 
 [criterion]
 observed = "in a repository with no src/ and the term order-line, fgraph shortfall prints term-no-module (0), exit 0, the line it prints when every term has a module; with src/shop/ made it prints term-no-module (1) and order-line"

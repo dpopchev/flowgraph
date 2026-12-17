@@ -12,7 +12,7 @@ from flowgraph.across.term_amend import is_term_id
 from flowgraph.command.start import check_start_under_feature
 from flowgraph.command.start_branch import check_branch_free
 from flowgraph.development import RunGate, check_slug_branched
-from flowgraph.development.approval import check_approved
+from flowgraph.development.approval import check_approved, check_release_approved
 from flowgraph.development.commit import OpenGit
 from flowgraph.development.commit_gate import check_commit_gate
 from flowgraph.development.commit_held import check_commit_held
@@ -130,5 +130,7 @@ def check_command(
         check_commit_gate(args.id, store, record, open_git, config, cwd, run_gate)
     if args.command == "remove":
         check_remove_on_main(args.id, store, record, open_git)
+    if args.command == "release":
+        check_release_approved(args.approved, bool(args.yes or args.version or args.bump), config)
     if args.command == "land":
         check_approved(args.id, args.approved, config)

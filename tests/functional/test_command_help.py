@@ -186,6 +186,7 @@ def test_the_help_of_release_names_the_flags_that_tag() -> None:
         ["--yes", "tag"],
         ["--minor", "tag"],
         ["--patch", "tag"],
+        ["--approved", "the"],
     ]
 
 

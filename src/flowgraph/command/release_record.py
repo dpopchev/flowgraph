@@ -24,6 +24,7 @@ from flowgraph.command.record_pull_request import (
     carry,
     judged,
 )
+from flowgraph.development.approval import release_held
 from flowgraph.development.branch import MAIN
 from flowgraph.development.bump import (
     BumpError,
@@ -51,9 +52,11 @@ from flowgraph.tracker.token import TokenMissingError
 NOT_CARRIED = 2
 
 
-def _again(tag: str) -> str:
-    """The command that takes the release of that tag up again."""
-    return f"fgraph release --version {tag}"
+def _again(tag: str, config: Config) -> str:
+    """The command that takes the release of that tag up again, with --approved where the
+    developer approves a release, since it is refused without it."""
+    approved = " --approved" if release_held(config) else ""
+    return f"fgraph release --version {tag}{approved}"
 
 
 def _check_asked(tag: str, config: Config) -> None:
@@ -123,14 +126,14 @@ def released_by_pull_request(
     try:
         done = carry(*held, allowed)
     except (GitError, TrackerError, OutsideRecordError, ConfigError, TokenMissingError) as error:
-        left = f"{tag} is not tagged -- run {_again(tag)} again"
+        left = f"{tag} is not tagged -- run {_again(tag, config)} again"
         return Said(said, f"fgraph: error: {error} -- {left}\n", NOT_CARRIED)
     match done:
         case LeftOpen(count, url, policy):
             waits = f"{count} commit{'' if count == 1 else 's'} wait{'s' if count == 1 else ''}"
             return Said(
                 f"{said}{policy}the record-pull-request {url} is open: {waits} for its merge --"
-                f" {tag} is not tagged, run {_again(tag)} again once it is merged\n"
+                f" {tag} is not tagged, run {_again(tag, config)} again once it is merged\n"
             )
         case Carried():
             said += carried_lines(done)

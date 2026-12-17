@@ -1244,7 +1244,7 @@ branch renamed is listed by both its paths (B-0213).
 `fgraph brief ID --not-named` prints the files changed in the worktree of the work item and not
 committed that the brief of its started Task does not name, one per line by path, or a JSON list
 under `--format json` (S-0153). Changed is what the next commit of the Task can hold -- the
-tracked files changed since HEAD, staged or not, a staged rename by its new path, a deleted file,
+tracked files changed since HEAD, staged or not, a staged rename by both its paths (B-0062), a deleted file,
 and the files git neither tracks nor ignores -- and not the commits on the branch already, each
 held to the brief of its own Task at its complete. The files under the directory of the record
 are never listed. The rule is `files_not_named` of `src/flowgraph/development/named_files.py`
@@ -2930,7 +2930,9 @@ commit, a Task as a work item.
   change: a start beside a work item that changes it is not refused, and a commit that
   changes it is (B-0195). The files under
   the directory of the record are never asked, since
-  `fgraph` commits its own writes there. A file not named exits 2 with the line
+  `fgraph` commits its own writes there. A file the commit renamed is read by both its paths
+  (`changed_files` and `changed_files_of` give `--no-renames`, B-0222), so a rename whose old path
+  the brief does not name is refused. A file not named exits 2 with the line
   below, each such file listed, nothing saved and the check of the Task not run:
   `fgraph: error: T-0001 cannot complete: the commit 3e9ae5c changed what its brief does not name: docs/notes.md`.
   One commit is measured, so work made in several commits is held to its brief

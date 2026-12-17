@@ -16,11 +16,11 @@ An AI agent that reads a word with no code behind it, or code with no word behin
 it means. Then it writes the wrong code.
 
 A use case: a shop keeps the word invoice, "a bill sent to a customer", in its notes. A year on, a
-developer asks an agent to add refunds. The agent finds the word and no code for it, so it writes
-an invoice of its own, with fields it chose. The shop had one already, under another name, and now
-has two that disagree. The reverse is as bad: a package that no word names has no meaning for the
-next reader, who guesses again. Had the shop listed the words that the code lacks, and the packages
-that no word names, the day it changed, neither would have gone on.
+developer asks an agent to add refunds. The agent finds the word and no code for it, so it writes an
+invoice of its own, with fields (the named values an invoice holds) it chose. The shop had one
+already, under another name, and now has two that disagree. The reverse is as bad: a package that no
+word names has no meaning for the next reader, who guesses again. Had the shop listed the words that
+the code lacks, and the packages that no word names, the day it changed, neither would have gone on.
 
 fgraph keeps the words in a record, next to the code. The record is a folder of plain files that git
 tracks, so git is its history. The record holds terms. A term is a word of the project, with its
@@ -96,7 +96,8 @@ fgraph shortfall
 
 ### Step 4: add the module
 
-The code the word lacks is a module named `invoice.py`, with a dataclass of three fields.
+The code the word lacks is a module named `invoice.py`, with a dataclass (a Python class that holds
+named fields) of three fields.
 
 ```sh
 printf 'from dataclasses import dataclass\n\n\n@dataclass\nclass Invoice:\n    number: int\n    total: int\n    paid: bool\n' > src/shop/billing/invoice.py
@@ -108,8 +109,8 @@ fgraph shortfall
 ### Step 5: read the term back with its types
 
 `fgraph about` of a term lists what the record knows of it. Once a module is named after the term,
-it prints the types of that module and their fields. fgraph reads them from the code each time and
-keeps nothing.
+it prints the model of the term: the types of that module and their fields. fgraph reads them from
+the code each time and keeps nothing.
 
 ```sh
 fgraph about invoice
@@ -167,12 +168,12 @@ fgraph shortfall
 
 ### Step 9: keep a new gap out of main
 
-A landing is the merge of a branch into `main`. `fgraph land` does it for a work item, and the
-quickstart shows one. With the development turned on, fgraph runs the gate, a command of the record,
-after the merge and before it commits the landing. A gate that exits with a status other than 0
-stops the landing and leaves `main` as it was. During the gate `main` still names the commit before
-the merge, so `fgraph shortfall --since main` lists the gaps that landing would add. Make the gate
-that command.
+A landing is the merge of a branch into `main`. `fgraph land` does it for a work item (one unit of
+work that the record keeps), and the quickstart shows one. With the development turned on (the
+setting development.enabled, set in step 9), fgraph runs the gate, a command of the record, after the
+merge and before it commits the landing. A gate that exits with a status other than 0 stops the
+landing and leaves `main` as it was. During the gate `main` still names the commit before the merge,
+so `fgraph shortfall --since main` lists the gaps that landing would add. Make the gate that command.
 
 ```sh
 git add src

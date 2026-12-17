@@ -22,7 +22,8 @@ wait would have been written down.
 fgraph keeps a record, next to the code. The record is a folder of plain files that git tracks, so
 git is its history. In it you write a plan, work it and land it:
 
-- a Feature is a goal, and it holds the criteria that say when it is reached;
+- a Feature is a goal, and it holds the criteria, each what a person sees once the work is done,
+  that say when it is reached;
 - a work item is one unit of work toward a criterion, of one of five kinds, told below;
 - a Task is one step of a work item, with a check: a command that must pass.
 
@@ -152,10 +153,11 @@ fgraph complete T-0001 --commit "$(git rev-parse --short HEAD)"
 # completed T-0001 of S-0001 at <sha>
 ```
 
-### Step 4: land the Story and verify it
+### Step 4: land the Story and keep its answer
 
 Landing merges the branch into `main` and completes the work item. It then prints the When and the
-Then of the criterion. Run that on `main`, and answer with `fgraph verify`, yes or no.
+Then of the criterion. Run that on `main`, and answer with `fgraph verify`, which keeps the answer
+to the criterion: yes or no.
 
 The landing also starts the next work item of the Feature, the Upkeep, since the Story it waited for
 is completed.

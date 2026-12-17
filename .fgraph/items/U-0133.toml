@@ -21,21 +21,27 @@ invariants = [
 
 [[tasks]]
 id = "T-2068"
-state = "backlog"
+state = "completed"
 title = "Say the words of the in-sync guide where it first uses them"
 description = "Changes docs/guides/in-sync-with-the-code.md and tests/functional/test_sync_guide.py (a test parametrized over model, fields, dataclass, work item, development). A tried sample is the in-sync part of /tmp/claude-1000/s/986183282182/scratchpad/U-0133.patch (drafter haiku-u0133, 2026-12-17, main at b818706ee). Prose only: no line inside an sh fence changes. Out of bounds: README.md, docs/reference.md, the other guides."
 check = "bash -c 'uv run pytest -q tests/functional/test_sync_guide.py -k test_each_word_is_said_where_it_first_stands'"
 expected_output = "changed: docs/guides/in-sync-with-the-code.md says model, fields, dataclass, work item and development where each first stands; tests/functional/test_sync_guide.py holds test_each_word_is_said_where_it_first_stands"
 created = 2026-12-17 18:37:32+00:00
+started = 2026-12-17 18:39:21+00:00
+completed = 2026-12-17 18:44:31+00:00
+commit = "3abdf47e918b291c98673daef63226fc2ee56933"
 
 [[tasks]]
 id = "T-2069"
-state = "backlog"
+state = "completed"
 title = "Say the words of the plan guide where it first uses them"
 description = "Changes docs/guides/plan-and-deliver.md and tests/functional/test_plan_guide.py (a test parametrized over criteria and verify). A tried sample is the plan part of /tmp/claude-1000/s/986183282182/scratchpad/U-0133.patch; its step 4 heading says \"keep its answer\" in place of verify. Prose only: no line inside an sh fence changes. To mend at the gate: docs/guides/in-sync-with-the-code.md and tests/functional/test_sync_guide.py, as the first Task. Out of bounds: README.md, docs/reference.md, the other guides."
 check = "bash -c 'uv run pytest -q tests/functional/test_plan_guide.py -k test_each_word_is_said_where_it_first_stands'"
 expected_output = "changed: docs/guides/plan-and-deliver.md says criteria and verify where each first stands; tests/functional/test_plan_guide.py holds test_each_word_is_said_where_it_first_stands"
 created = 2026-12-17 18:37:37+00:00
+started = 2026-12-17 18:44:42+00:00
+completed = 2026-12-17 18:58:38+00:00
+commit = "bffff9df140d36ea940785bf380e301a1fdd25cc"
 
 [[knowledge]]
 kind = "finding"

@@ -1,6 +1,7 @@
 """The entry point of the `fgraph` command: it wires the real effects into flowgraph.cli.run."""
 
 import importlib.metadata
+import io
 import os
 import sys
 import time
@@ -20,10 +21,14 @@ from flowgraph.tracker.azure_send import open_azure
 def main() -> None:
     """Run the command in the working directory of the process, on its arguments and streams.
 
-    Each write to stdout is flushed, so a frame of watch reaches a pipe as it is written. A call of
-    a tool of fgraph mcp is a run on these same effects, given its own two streams, and what it
-    prints on stdout is taken too, as the text which its answer takes.
+    A name that is no UTF-8 reaches both streams with each such byte escaped, never as an error of
+    the encoding (B-0214). Each write to stdout is flushed, so a frame of watch reaches a pipe as
+    it is written. A call of a tool of fgraph mcp is a run on these same effects, given its own two
+    streams, and what it prints on stdout is taken too, as the text which its answer takes.
     """
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(errors="backslashreplace")
     fgraph = partial(
         run,
         is_dir=Path.is_dir,

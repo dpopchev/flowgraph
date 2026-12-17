@@ -4042,6 +4042,15 @@ and its merge tool.
   'a t\udcfftle' cannot be written as UTF-8`, the file as it was and no `.tmp`
   file beside it (B-0042, `UnwritableTextError` of `src/flowgraph/held/file.py`).
   Before it the command ended in a traceback and left `<id>.toml.tmp`.
+- A file name that is no UTF-8 -- one git lists as the disk spells it, a byte `\xe9` in
+  `src/caf\xe9.txt` -- is read with the byte kept (`run_git` of
+  `src/flowgraph/development/git_command.py` decodes with surrogateescape, as os.fsdecode
+  reads a name) and printed with each such byte as `\udcXX`: `src/caf\udce9.txt`, on stdout
+  and on stderr alike (B-0214, `main()` of `src/flowgraph/entry.py`), so no command ends in a
+  traceback on it. No text of a Task holds it, the record being UTF-8, so `fgraph commit` and
+  `fgraph complete` refuse it as a file the brief does not name, unless a directory word of
+  two segments or more, `src/sub/`, starts it; a path built from the name is handed back to git
+  as the same bytes.
 - A file of a work item, of a Feature or the queue that holds none of them
   -- no TOML, a commit that is no sha, two started Tasks, the criterion of
   another kind -- is refused as every other refusal is (B-0019): exit 2,

@@ -2162,8 +2162,10 @@ for none.
 
 With `[delivery] push = true` the tag is pushed to the remote `main` tracks,
 once it is made, on a line of its own. A push git refuses leaves the tag as
-it is, made and not pushed, and exits 2 saying so: `git push origin v0.2.2`
-is left to you.
+it is, made and not pushed, and exits 2 ending with the command that pushes it:
+`-- v0.2.2 is tagged at 94959ae, it is not pushed -- run git push origin
+refs/tags/v0.2.2:refs/tags/v0.2.2`. `fgraph release` makes no second tag for the
+same commit, so that command is left to you.
 
 ```sh
 fgraph release
@@ -2489,8 +2491,9 @@ A landing of the last Story of a Feature says the Feature completed after the
 first line, as `completed F-0001 at 3e9ae5c`. A tag git refuses, or its push,
 leaves the Story merged and not completed, as a push of `main` refused does,
 and exits 2 ending with its line, `-- v0.1.0 is tagged at 3e9ae5c, it is not
-pushed -- S-0001 is merged at 3e9ae5c and not completed -- run fgraph land
-S-0001 again`; the Feature stays as it was. Run `fgraph land` again once the
+pushed -- run git push origin refs/tags/v0.1.0:refs/tags/v0.1.0 -- S-0001 is
+merged at 3e9ae5c and not completed -- run fgraph land S-0001 again`; the
+Feature stays as it was. Run `fgraph land` again once the
 cause is gone: a landing taken up whose commit the last `v*` tag is on makes no
 second tag and pushes that one. A push of `main` refused makes no tag. It is a
 step of a landing, so with the development off it tags nothing: `fgraph

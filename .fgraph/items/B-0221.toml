@@ -19,12 +19,28 @@ seen_on = "0.63.0"
 
 [[tasks]]
 id = "T-2014"
-state = "backlog"
+state = "completed"
 title = "Add the command that pushes a tag to the error of its refused push"
 description = "It changes src/flowgraph/development/tag_git.py (a refused push raises an error that holds its remote), src/flowgraph/development/release_tag.py (pushed_tag, the one place every push of a tag goes through, ends the error with the command), tests/development/git/test_tag_push_by_hand.py (new, on real git with a local bare remote whose hook refuses: the line, the command it names run once the hook is gone, and no remote), docs/reference.md and docs/domain-model.md (the passages that show the refused push of a tag, of a release and of a landing). Read only: src/flowgraph/development/steps.py, src/flowgraph/development/git.py, src/flowgraph/development/release.py, src/flowgraph/command/release_record.py, src/flowgraph/development/delivery.py, tests/functional/fake_git.py, tests/development/release/test_release.py, tests/development/release/test_release_landing.py, tests/command/test_land_tag.py. Out of bounds: the install of a release, which is B-0225; the push of main; src/flowgraph/command/land.py, src/flowgraph/command/land_checks.py, src/flowgraph/command/land_record.py, which B-0219 and B-0220 change."
 check = "uv run pytest -q tests/development/git/test_tag_push_by_hand.py"
 expected_output = "src/flowgraph/development/release_tag.py: the error of a push of a tag that git refuses ends v0.1.0 is tagged at SHA, it is not pushed -- run git push origin refs/tags/v0.1.0:refs/tags/v0.1.0, exit 2, with the remote main tracks; with no remote to push to it names no command, as today"
 created = 2026-12-17 02:48:36+00:00
+started = 2026-12-17 02:49:16+00:00
+completed = 2026-12-17 02:53:43+00:00
+commit = "6a779a7b22ce8252e9d55c23896ef4b9d942f271"
+
+[[tasks]]
+id = "T-2015"
+state = "completed"
+title = "Run the command the error names in the test of a refused push of a tag"
+description = "It changes tests/development/git/test_tag_push_by_hand.py alone, the output of T-2014: its second test types the command itself, so it passes whatever the error names. Read only: src/flowgraph/development/release_tag.py, src/flowgraph/development/tag_git.py. Out of bounds: every file under src/ and the docs."
+check = "uv run pytest -q tests/development/git/test_tag_push_by_hand.py"
+guard = true
+expected_output = "tests/development/git/test_tag_push_by_hand.py: the test on the command takes it from the error that pushed_tag raises and runs it once the hook is gone, and one case pushes to a remote whose name is not origin"
+created = 2026-12-17 02:58:09+00:00
+started = 2026-12-17 02:58:40+00:00
+completed = 2026-12-17 03:02:50+00:00
+commit = "f31f5940f"
 
 [[knowledge]]
 kind = "finding"

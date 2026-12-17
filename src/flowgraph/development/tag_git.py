@@ -13,6 +13,14 @@ from flowgraph.development.git import upstream_of
 from flowgraph.development.git_command import GitError, run_git
 
 
+class TagPushError(GitError):
+    """A push of a tag git refused: `remote` is where it was pushed, for the command by hand."""
+
+    def __init__(self, message: str, remote: str) -> None:
+        super().__init__(message)
+        self.remote = remote
+
+
 def tags_like(work_tree: Path, pattern: str) -> list[str]:
     """Adapter: the tags of the repository whose name matches the pattern, by name."""
     return run_git(work_tree, "tag", "--list", pattern).splitlines()
@@ -68,11 +76,14 @@ def make_tag(work_tree: Path, tag: str, message: str, branch: str) -> str:
 def push_tag(work_tree: Path, branch: str, tag: str) -> str:
     """Adapter: push the tag to the remote the branch tracks; the name of the remote.
 
-    Raises GitError when the branch tracks none, and naming the command when git refuses the push,
-    as when the remote holds a tag of that name already.
+    Raises GitError when the branch tracks none, and TagPushError naming the command when git
+    refuses the push, as when the remote holds a tag of that name already.
     """
     remote, _ = upstream_of(work_tree, branch)
-    run_git(work_tree, "push", "--quiet", remote, f"refs/tags/{tag}:refs/tags/{tag}")
+    try:
+        run_git(work_tree, "push", "--quiet", remote, f"refs/tags/{tag}:refs/tags/{tag}")
+    except GitError as error:
+        raise TagPushError(str(error), remote) from error
     return remote
 
 

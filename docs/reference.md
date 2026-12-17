@@ -4962,8 +4962,8 @@ lines of the record that govern a path one of its Tasks names under `Governed by
 and the terms it, its Feature or a line under `Governed by` is about under
 `Terms`. A section with nothing in it is left out. A Task names a path in its
 title, its output or its description by the rule the complete of a Task reads, under fgraph complete.
-Under `Governed by` a line a later line supersedes is left out;
-`fgraph about` of a file lists every one. A line of the Feature or of the work item that a
+Under `Governed by` a line a later line supersedes is left out, as `fgraph about` of a file
+leaves it out; `fgraph knowledge` lists every one. A line of the Feature or of the work item that a
 later line supersedes is listed, ending with `(superseded by REF)` as `fgraph show` lists it,
 and holds `superseded_by`, a list of refs, in the JSON. A started work item is told under
 `Superseded since its start` each such line superseded since it started, with the refs of both. `--format json` prints the same as one

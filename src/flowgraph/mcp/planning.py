@@ -58,6 +58,9 @@ class AmendArguments(ItemArguments):
     means: str | None = Field(default=None, description="the new meaning of a term")
     name: str | None = Field(default=None, description="the new name of a term")
     side: str | None = Field(default=None, description="project or process")
+    category: str | None = Field(
+        default=None, description="workflow, activity, actor or relation; none takes it back"
+    )
     deviation: str | None = Field(
         default=None,
         description="the change to what a started item was agreed to do; needed once started",

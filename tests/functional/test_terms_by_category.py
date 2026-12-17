@@ -223,6 +223,28 @@ def test_show_of_a_term_with_none_holds_no_key_category_in_json(record: Path) ->
     assert "category" not in shown
 
 
+def test_about_holds_the_key_category_in_json(record: Path) -> None:
+    held: dict[str, Any] = json.loads(run(record, "about", "invoice", "--format", "json"))
+    assert held["category"] == "actor"
+
+
+def test_about_of_a_term_with_none_holds_no_key_category_in_json(record: Path) -> None:
+    held: dict[str, Any] = json.loads(run(record, "about", "credit-note", "--format", "json"))
+    assert "category" not in held
+
+
+def test_amending_the_meaning_of_a_term_keeps_its_category(record: Path) -> None:
+    run(record, "amend", "invoice", "--means", "a new bill")
+    assert run(record, "terms", "invoice") == "project (1)\n  invoice  a new bill  (actor)\n"
+
+
+def test_relating_a_term_keeps_its_category(record: Path) -> None:
+    run(record, "relate", "invoice", "is-a", "gate")
+    assert run(record, "terms", "invoice") == (
+        "project (1)\n  invoice  a bill issued to a customer  (actor)\n"
+    )
+
+
 def test_about_prints_the_category_on_a_line_of_its_own_in_text(record: Path) -> None:
     assert run(record, "about", "invoice") == (
         "invoice\n  means  a bill issued to a customer\n  category  actor\n"

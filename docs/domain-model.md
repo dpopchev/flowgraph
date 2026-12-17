@@ -1410,7 +1410,9 @@ a term of the process (S-0216).
   holds none; `fgraph terms --format json` lists them as one JSON list by name, each
   with name, means, is_a, part_of and side, [] for none; the side is `process` for
   the 22 names and for a term put there with `fgraph amend NAME --side process`, else
-  `project`; `fgraph terms --format mermaid` draws them as a
+  `project`, and the key category for a term that has one; a term that has a category prints it
+  in brackets after its meaning, and `fgraph terms --category WORD` lists the terms of that
+  category alone (S-0344); `fgraph terms --format mermaid` draws them as a
   Mermaid flowchart (S-0296), and any format that is none of text, json and mermaid is refused,
   naming the three. `fgraph show NAME` prints the term with its meaning; a name
   that is no term of the record is refused.
@@ -1425,6 +1427,12 @@ a term of the process (S-0216).
   rename keeps its side. The meaning of
   each stays in the record of the project; `fgraph init` adds none; `fgraph show`,
   `fgraph brief`, `fgraph about` and `fgraph graph` list a term as before (S-0193).
+- A term takes a category, one of `workflow`, `activity`, `actor` and `relation` (S-0344),
+  by `fgraph amend NAME --category WORD`, taken back by `--category none`; it is held once in
+  `src/flowgraph/term/category.py` and kept in the file of the term as `category`, written when
+  set, so no file of a record changes. A term of the process, on either side, takes none, and a
+  term with one is not put on the process. A term with a category is left out of
+  `term-no-module`, as `fgraph shortfall` and its `--since` read it.
 - A term is written on `main` alone, the developer's decision of 2026-11-22. On
   the branch of a work item `fgraph add term` is refused, exit 2, naming the work
   item the branch owns, and writes nothing. The worktree of a started work item

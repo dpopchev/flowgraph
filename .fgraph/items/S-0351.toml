@@ -28,9 +28,12 @@ invariants = [
 
 [[tasks]]
 id = "T-2061"
-state = "backlog"
+state = "completed"
 title = "Write the guide to findings and decisions and link its pillar to it"
 description = "Changes docs/guides/knowledge-and-decisions.md (new), tests/functional/test_knowledge_guide.py (new, the text alone, no process) and README.md (the line of the pillar knowledge and decisions leads to the guide, and one line in the list of Documentation, nothing else). The page as the sample holds it, on the cake orders of a bakery, but for four things: the use case tells of a developer who finds a rule in the code odd and takes it out, since nothing beside the file says why it is there; the file changes with the rule, so that the code and the live decision say the same at the end; a deviation is a change to the agreed plan of the work, and its example is one; the last step shows the live lines, the first decision with what superseded it, and the file asked again, with no listing the point does not need. A test on each: the three kinds and the two marks, each with an example; the decision noted standing with its file; the file and the brief of the second work item both answer it before the file is changed; the later decision supersedes it, the live list leaves the first out and fgraph show of it names the later one; only the ids the record of the reader makes; the pillar and the list of README.md lead to the guide. Read only: docs/guides/vocabulary-and-business-model.md, docs/reference.md, tests/functional/test_guides.py, tests/functional/page_commands.py, tests/functional/page_links.py, tests/functional/test_readme.py. Out of bounds: src/, tests/conftest.py."
 check = "bash -c 'uv run pytest -q tests/functional/test_knowledge_guide.py tests/functional/test_guides.py tests/functional/test_page_links.py'"
 expected_output = "created: docs/guides/knowledge-and-decisions.md, from a decision noted to the later one that replaces it read from the file it governs"
 created = 2026-12-17 15:56:24+00:00
+started = 2026-12-17 15:59:22+00:00
+completed = 2026-12-17 16:24:15+00:00
+commit = "a034ddf5d534fb68f9716c2265923f72a1e68ede"

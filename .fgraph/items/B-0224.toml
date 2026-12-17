@@ -1,5 +1,5 @@
 id = "B-0224"
-state = "started"
+state = "completed"
 title = "Cut the reads of the record through fgraph mcp that wait for the gate of another call from every one to none"
 description = "Met on 2026-12-17: the addition of a term by the coordinator waited more than 2 minutes for the gate of a commit of another agent of the same session, since a session and its subagents share one server. Read in the code: serve_lines of src/flowgraph/mcp/stdio.py answers each line before it reads the next. Open: whether a write waits too, and for what, since two writes at once on main are not shown to be safe; the Bug asks for the reads alone."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-17 01:17:10+00:00
 started = 2026-12-17 02:16:07+00:00
+completed = 2026-12-17 02:38:59+00:00
 agent = "sonnet-b0224"
+commit = "6ea2e48e6"
 filed_during = "Q-0026"
 
 [criterion]

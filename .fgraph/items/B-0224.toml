@@ -15,3 +15,12 @@ observed = "fgraph mcp answers one call at a time: a call of the tool status sen
 expected = "the call of the tool status is answered while the gate of the landing still runs, before the answer of land, with the record as fgraph status prints it at that moment; land prints what it prints today"
 steps = "git init -b main .\nfgraph init\nfgraph config set development.enabled true\nfgraph config set development.gate 'sleep 15'\ngit commit --allow-empty -m 'chore: start'\nfgraph add upkeep 'Keep it' --given a --when b --then c --complexity low\nfgraph add task 'Write a file' --parent U-0001 --output 'a.txt holds a' --check 'test -s a.txt' --description 'It changes a.txt.'\nfgraph start U-0001\nin the worktree fgraph start prints: fgraph start T-0001; echo a > a.txt; fgraph commit T-0001 --message 'chore: write a.txt'; fgraph complete T-0001 --commit $(git rev-parse HEAD)\nin the checkout: run fgraph mcp; send initialize and notifications/initialized, then in one go tools/call land with id U-0001 and message 'chore: land (U-0001)' and tools/call status; note the seconds at which each reply arrives\ntime fgraph status"
 seen_on = "0.63.0"
+
+[[tasks]]
+id = "T-2011"
+state = "backlog"
+title = "Keep the text two calls write on a stream apart"
+description = "It changes src/flowgraph/mcp/streams.py (new) and tests/mcp/stdio/test_streams.py (new: two threads held by a barrier and never by a sleep, the streams put back when the first to enter leaves last, a thread of no call writing to the stream as it was). Read only: src/flowgraph/mcp/stdio.py, tests/mcp/stdio/test_called.py. Out of bounds: every tool of src/flowgraph/mcp/, src/flowgraph/command/land.py, src/flowgraph/development/delivery.py."
+check = "uv run pytest -q tests/mcp/stdio/test_streams.py"
+expected_output = "src/flowgraph/mcp/streams.py: taking(out, err) gives each thread its own text of what it writes on sys.stdout and sys.stderr while a call runs, and puts the streams back when the last call leaves, in whatever order they leave"
+created = 2026-12-17 02:15:58+00:00

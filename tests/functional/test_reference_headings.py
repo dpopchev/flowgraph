@@ -88,6 +88,26 @@ def opening_sentence(heading: str) -> str:
     return re.split(r"(?<=[.:;]) ", " ".join(paragraph))[0]
 
 
+WHAT_ITS_COMMAND_TAKES = (
+    ("fgraph amend", "--deviation"),
+    ("fgraph remove", "a Task"),
+    ("fgraph start", "Feature"),
+    ("fgraph block", "work item, Task or Feature"),
+    ("fgraph unblock", "work item, Task or Feature"),
+    ("fgraph add spike", "options compared"),
+    ("fgraph relate", "category relation"),
+    ("fgraph land", "pull request"),
+    ("fgraph land merge", "fast-forward"),
+    ("fgraph land pull-request", "approves"),
+    ("fgraph land tag", "feature-close"),
+)
+
+
+@pytest.mark.parametrize(("heading", "phrase"), WHAT_ITS_COMMAND_TAKES)
+def test_an_opening_sentence_names_what_its_command_takes(heading: str, phrase: str) -> None:
+    assert phrase in opening_sentence(heading)
+
+
 @pytest.mark.parametrize(
     "heading",
     command_headings() + [f"fgraph land {part}" for part in LAND_PARTS],

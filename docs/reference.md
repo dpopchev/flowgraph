@@ -9,12 +9,12 @@ Each command of fgraph has a heading of its own, with its name in it, and a part
 
 - [Plan and deliver](#plan-and-deliver)
   - [fgraph add](#fgraph-add) -- file a work item, a Feature, a Task or a term ([story](#fgraph-add-story), [upkeep](#fgraph-add-upkeep), [bug](#fgraph-add-bug), [spike](#fgraph-add-spike), [risk](#fgraph-add-risk), [feature](#fgraph-add-feature), [task](#fgraph-add-task), [term](#fgraph-add-term))
-  - [fgraph amend](#fgraph-amend) -- rewrite an item or a term still in Backlog ([feature](#fgraph-amend-feature), [task](#fgraph-amend-task), [term](#fgraph-amend-term))
-  - [fgraph remove](#fgraph-remove) -- take a work item filed by mistake out of the Backlog, with the reason
+  - [fgraph amend](#fgraph-amend) -- rewrite a work item, a Feature, a Task or a term; a started one with --deviation ([feature](#fgraph-amend-feature), [task](#fgraph-amend-task), [term](#fgraph-amend-term))
+  - [fgraph remove](#fgraph-remove) -- take a work item, a Task, a Feature or a term out of the record, with the reason
   - [fgraph reorder](#fgraph-reorder) -- order the Backlog: put one item right before another
-  - [fgraph start](#fgraph-start) -- start a work item or one of its Tasks
-  - [fgraph block](#fgraph-block) -- block a started Task, with the reason and who it waits on
-  - [fgraph unblock](#fgraph-unblock) -- put a blocked Task or Feature back to work
+  - [fgraph start](#fgraph-start) -- start a work item, a Feature or a Task
+  - [fgraph block](#fgraph-block) -- block a started work item, Task or Feature, with the reason and who it waits on
+  - [fgraph unblock](#fgraph-unblock) -- put a blocked work item, Task or Feature back to work
   - [fgraph complete](#fgraph-complete) -- complete a Task with its commit, or a work item
   - [fgraph land](#fgraph-land) -- land a work item on main, and set how it merges, the gate it passes, the push and the tag ([merge](#fgraph-land-merge), [gate](#fgraph-land-gate), [push](#fgraph-land-push), [pull-request](#fgraph-land-pull-request), [tag](#fgraph-land-tag))
   - [fgraph sync](#fgraph-sync) -- merge main into the branch of a work item when main moved
@@ -28,10 +28,10 @@ Each command of fgraph has a heading of its own, with its name in it, and a part
   - [fgraph verify](#fgraph-verify) -- record the answer to the criterion of a completed work item
   - [fgraph knowledge](#fgraph-knowledge) -- list the lines of knowledge of the record, by term or kind
   - [fgraph show](#fgraph-show) -- show one item, a line or a term whole
-  - [fgraph about](#fgraph-about) -- list every link of an item, or read a workflow over its terms
+  - [fgraph about](#fgraph-about) -- list every link of an item, a Feature, a term or a file, or read a workflow over its terms
 - [Vocabulary and business model](#vocabulary-and-business-model)
   - [fgraph terms](#fgraph-terms) -- list the terms of the vocabulary and their meanings
-  - [fgraph relate](#fgraph-relate) -- relate two terms as is-a or part-of
+  - [fgraph relate](#fgraph-relate) -- relate two terms as is-a, part-of or a relation term
   - [fgraph graph](#fgraph-graph) -- export the whole record as one JSON document
 - [In sync with the code](#in-sync-with-the-code)
   - [fgraph shortfall](#fgraph-shortfall) -- list where the record falls short of its vocabulary, or the gaps of a branch with --since
@@ -458,7 +458,7 @@ neither.
 
 #### fgraph add spike
 
-`fgraph add spike` files a Spike, a question to answer, with its hypothesis. A Spike is a question to answer. Its criterion is a hypothesis, a yes/no
+`fgraph add spike` files a Spike, a question to answer, with a hypothesis answered yes or no, or with options compared on measures. A Spike is a question to answer. Its criterion is a hypothesis, a yes/no
 question, and it is completed with the decision that answers it and the yes
 or no of the hypothesis. Its id counts on its own, `Q-0001`, Q for question:
 
@@ -883,7 +883,7 @@ fgraph add term f15 --means "a meaning"
 
 ### fgraph amend
 
-`fgraph amend` rewrites a work item, a Feature, a Task or a term still in Backlog, each part by its own option. A work item still in Backlog is rewritten with `fgraph amend`: its title, its
+`fgraph amend` rewrites a work item, a Feature or a Task, each part by its own option, in Backlog as it is and once started with `--deviation`, and a term in place. A work item still in Backlog is rewritten with `fgraph amend`: its title, its
 description and each part of its criterion, each by its own option. A part
 without its option stays as it was, and so do its Tasks and its place in the
 queue:
@@ -1213,7 +1213,7 @@ alone` on the branch of a work item.
 
 ### fgraph remove
 
-`fgraph remove` takes a work item out of the Backlog, with the reason, and deletes nothing. A work item filed by mistake or superseded is removed from the Backlog with
+`fgraph remove` takes a work item, a Feature, a Task or a term out of the record, with the reason, whether in Backlog or started, and deletes nothing. A work item filed by mistake or superseded is removed from the Backlog with
 the reason. Nothing is deleted: it is kept with its Tasks, apart from the
 flow, and `fgraph status` lists it under Removed:
 
@@ -1578,7 +1578,7 @@ were added, then the work items under a Feature as they were added.
 
 ### fgraph start
 
-`fgraph start` starts a work item, or one of its Tasks, and moves it out of the Backlog. Start a Story once it has a Task, then start its Tasks one by one. `fgraph
+`fgraph start` starts a work item, a Feature (through its first work item) or a Task, and with no id the first item of the Backlog that can start. Start a Story once it has a Task, then start its Tasks one by one. `fgraph
 start` takes a Story id or a Task id, or none, and then the first `fgraph status`
 marks; with the development on, the start of a Story names its branch:
 
@@ -1946,7 +1946,7 @@ work item only when none of it is started.
 
 ### fgraph block
 
-`fgraph block` blocks a started Task, with the reason and who or what it waits on. A started Task that cannot go on is blocked, with the reason and who or what
+`fgraph block` blocks a started work item, Task or Feature, with the reason and who or what it waits on. A started Task that cannot go on is blocked, with the reason and who or what
 it waits on. It stays in InProgress and `fgraph show` lists it as blocked:
 
 ```sh
@@ -2130,7 +2130,7 @@ it first`.
 
 ### fgraph unblock
 
-`fgraph unblock` puts a blocked Task or Feature back to work. A blocked Task or Feature is unblocked once it can go on. It is started again, with the started time it
+`fgraph unblock` puts a blocked work item, Task or Feature back to work. A blocked Task or Feature is unblocked once it can go on. It is started again, with the started time it
 had, and can be completed or blocked once more:
 
 ```sh
@@ -2453,7 +2453,7 @@ fgraph complete F-0001 --commit 677f9b0
 
 ### fgraph land
 
-`fgraph land` lands a work item on `main` in one step: it merges the branch, gates it, and pushes and tags when the record says so. In a git repository whose record has the development on, `fgraph land` does
+`fgraph land` lands a work item on `main` in one step, and merges the branch, or with a pull request waits for the host to, gates it, and pushes and tags when the record says so. In a git repository whose record has the development on, `fgraph land` does
 the landing in one step, run in the checkout of `main` once every Task of the
 Story is completed on its branch. The message of the merge commit is yours:
 
@@ -2508,7 +2508,7 @@ merge is held: a Feature the record does not hold refuses the landing before
 
 #### fgraph land merge
 
-`fgraph land merge` merges the branch of a work item into `main` in the way the record names. The development says how a landing merges when the record names a way:
+`fgraph land merge` sets how a landing merges the branch of a work item into `main`, by merge-commit, squash, fast-forward or pull-request. The development says how a landing merges when the record names a way:
 
 ```toml
 [development]
@@ -2800,7 +2800,7 @@ where it is held as written and the landing is refused as above.
 
 #### fgraph land pull-request
 
-`fgraph land pull-request` leaves the landing to a pull request on the host of the remote, and merges nothing itself. With `merge = "pull-request"` the landing is left to a pull request on the
+`fgraph land pull-request` leaves the landing to a pull request on the host of the remote, so fgraph merges nothing into `main` itself, and under `approver = "agent"` with a tracker it approves and completes that pull request. With `merge = "pull-request"` the landing is left to a pull request on the
 host of the remote. The first run checks the merge as any way does -- the
 Tasks completed, the gate -- drops it, pushes the branch to the remote `main`
 tracks and names the command that opens its pull request: nothing is merged,
@@ -3040,7 +3040,7 @@ fgraph land S-0001
 
 #### fgraph land tag
 
-`fgraph land tag` tags `main` at a landing. The delivery tags `main` at a landing when the record says so:
+`fgraph land tag` tags `main` at the landing that completes a Feature (`feature-close`), and with `close` also at one that completes a work item standing alone, and tags nothing by default (`none`). The delivery tags `main` at a landing when the record says so:
 
 ```toml
 [delivery]
@@ -4674,7 +4674,7 @@ as before; `--category` keeps of a workflow drawn its terms of that category alo
 
 ### fgraph relate
 
-`fgraph relate` relates two terms as `is-a` or `part-of`. Two terms are related by one of the two kinds fgraph keeps, `is-a` or `part-of`, with `fgraph
+`fgraph relate` relates two terms as `is-a`, `part-of` or a term of the category relation, and takes a relation back with `--remove`. Two terms are related by one of the two kinds fgraph keeps, `is-a` or `part-of`, with `fgraph
 relate`; each side shows the relation:
 
 ```sh

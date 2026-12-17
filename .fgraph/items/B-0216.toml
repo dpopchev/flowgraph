@@ -66,3 +66,16 @@ about = [
 governs = [
     "src/flowgraph/shortfall/document.py",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph shortfall --since REF counts the terms of a ref with no src/ as gaps already there, not as new ones; S-0340 builds it. Every term is still meant to reach src/ in the end, so the plain fgraph shortfall keeps naming each one no module is named after. Why: a repository that writes its vocabulary first was stopped by its gate at its first code. Not taken: leaving it, which costs no code. It answers B-0216#1 and the open part of B-0216#2. Decided by the developer on 2026-12-17."
+noted = 2026-12-17 05:54:40+00:00
+about = [
+    "term",
+    "drift",
+]
+supersedes = [
+    "B-0216#1",
+    "B-0216#2",
+]

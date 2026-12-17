@@ -50,3 +50,13 @@ about = [
     "release",
     "delivery",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "v0.64.0 was released by mistake on 2026-12-17 at 05:41 EET, with no word of the developer: the lane haiku-b0225 ran fgraph release --yes in the checkout of main in place of a throwaway repository, when the set-up of its test broke. It committed the bump (85873db17) and the note of the install (e6755c394), both by the author lane, pushed main and the tag v0.64.0 to origin on GitHub, and installed 0.64.0 for the user. The brief forbade it and nothing but the brief stood in its way. The tag holds landed work alone, S-0334 to S-0337, B-0212 to B-0218, B-0221 to B-0224 and Q-0026, and neither S-0338 nor B-0225; the repository holds no workflow that a tag starts. Nothing is undone. Open for the developer: whether v0.64.0 stands, and what keeps a lane from a release of the checkout."
+noted = 2026-12-17 03:43:15+00:00
+mark = "open"
+about = [
+    "release",
+    "lane",
+]

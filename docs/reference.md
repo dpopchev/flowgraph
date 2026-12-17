@@ -24,7 +24,9 @@ name, means, is_a, part_of and side. is_a and part_of hold the terms it is a kin
 holds and for a term put there with `fgraph amend TERM --side process`, "project" for every other
 term. A record with no term prints [].
 A term that has a category has one more key, category, "workflow", "activity", "actor" or
-"relation"; a term with none has no such key.
+"relation"; a term with none has no such key. A term a declared relation starts from has one more
+key, relations, a list of `{"from": "order", "relation": "paid-by", "to": "customer"}` in the order
+of its file; a term that starts none has no such key, the term it ends on included.
 
 `fgraph terms --format mermaid` draws the same terms as a Mermaid flowchart. For the three terms
 invoice, credit-note (a kind of invoice) and invoice-line (part of invoice) it prints:
@@ -44,7 +46,9 @@ the edge lines by source, then kind (`is-a` before `part-of`), then target. The 
 the diagram as they narrow the list, and an edge to a term not drawn is left out. A record with no
 term prints `flowchart TD` alone. The output is checked by its lines; no Mermaid renderer is run.
 The node of a term that has a category ends in `:::` and the category, as `t_customer["customer"]:::actor`;
-no style is declared for the class.
+no style is declared for the class. A declared relation is one edge labelled by its name, as
+`t_order -->|paid-by| t_customer`, after the edges of is-a and part-of, by source, name and target;
+none is drawn to a term not drawn.
 
 A term that has a category prints it in brackets after its meaning, `  customer  the one who buys  (actor)`
 in the text, and a term with none prints as before. `fgraph terms --category actor` lists the terms of
@@ -52,8 +56,8 @@ that category alone, in the same groups, order and formats, beside the names giv
 `no terms of the category actor in the record` when none has it (`[]` in JSON, `flowchart TD` alone in
 Mermaid), exit 0; a word that is none of `workflow`, `activity`, `actor` and `relation` is refused by
 argparse, exit 2, naming them. `fgraph show` and `fgraph about` of a term print the category on a line
-of its own after the meaning, and the JSON of `fgraph show` holds the key category, each only where the
-term has one.
+of its own after the meaning, and the JSON of `fgraph show` and that of `fgraph about` hold the key
+category, each only where the term has one.
 
 `fgraph terms NAME...` lists only the terms named, in the same groups, order and JSON shape as the
 whole list; a name given twice is listed once, and a name that is no term is refused as `fgraph
@@ -145,10 +149,11 @@ A term nothing names is removed with `fgraph remove NAME --reason TEXT`, on main
 the add; it prints `removed NAME`, its file is deleted and its commit is `fgraph: remove term
 NAME: REASON in the record`. It is refused, exit 2 and nothing written, for a term an item
 (whatever its bucket) or a knowledge line is about, a term another term names with `is-a` or
-`part-of`, a term of the process and a call with `--superseded-by`; a knowledge line is never
+`part-of`, a term a declared relation names at either end or as its name, a term of the process
+and a call with `--superseded-by`; a knowledge line is never
 removed, so a term a line is about stays.
 
-Two terms are related by one of two kinds, `is-a` or `part-of`, with `fgraph
+Two terms are related by one of the two kinds fgraph keeps, `is-a` or `part-of`, with `fgraph
 relate`; each side shows the relation:
 
 ```sh
@@ -164,6 +169,57 @@ under `check`. Like `fgraph add term`, it is written on `main` alone.
 A relation is taken back with `fgraph relate gate is-a check --remove`: it prints `unrelated gate
 is-a check`, `show` lists it no more and both terms stand. It is refused, exit 2 and nothing
 written, when `gate` holds no such relation (`gate is not is-a check`), and on a `wi/` branch.
+
+A developer declares a relation of their own as a term of the category relation, with its meaning,
+then relates two terms by it with the same command (S-0345):
+
+```sh
+fgraph add term paid-by --means "the one who pays for it"
+fgraph amend paid-by --category relation
+fgraph relate order paid-by customer      # related order paid-by customer
+fgraph about order                        # order, with the line: relation  order paid-by customer
+fgraph about customer                     # customer, with the same line
+fgraph terms                              # under order:     order paid-by customer
+```
+
+The relation is kept in the file of `order` alone, under a table `[relations]` as `paid-by =
+["customer"]`; a term with none has no such table, so its file is as it was. The commit of the
+relate is `fgraph: relate order in the record` and that of a `--remove` `fgraph: unrelate order in
+the record`, each changing that one file. `fgraph about` and `fgraph show` of each of the three
+terms, `order`, `customer` and `paid-by`, print it on a line of its own, `relation  order paid-by
+customer`, after the parts and before the day added, those it starts first; their JSON holds the key
+relations, a list of `{"from": "order", "relation": "paid-by", "to": "customer"}`, only where the
+term has one. A relation of a term to itself is printed once. `fgraph terms` prints it under the
+term it starts from, `    order paid-by customer`, its JSON holds the key relations on that term
+alone, and its Mermaid form draws it as `t_order -->|paid-by| t_customer`. `fgraph graph` holds it
+as an edge of the kind `relation` with one more key, `relation`, its name: `{"kind": "relation",
+"from": "order", "to": "customer", "relation": "paid-by"}`, so a relation named as a kind of edge,
+`about` or `under`, is never read as that kind; `--side` keeps it as any edge with one end on the
+side.
+
+Either term may be of the project or of the process, with a category or none. Unlike is-a and
+part-of, a declared relation may close a cycle and may relate a term to itself, as an activity
+tried again follows itself, and `fgraph about TERM --through` never walks it: the lines about
+`customer` are not reached from `order`. It is taken back with `--remove`, which prints `unrelated
+order paid-by customer`, leaves the file of `order` as it was before the relate and leaves the
+three terms. It is refused, exit 2 and nothing written: `'owns' is no kind of relation: is-a,
+part-of or a term of the category relation, declared with fgraph add term owns --means TEXT, then
+fgraph amend owns --category relation` for a word that is no term; `'paid' is no term of the
+category relation: declare it with fgraph amend paid --category relation` for a term of another
+category or none; `order paid-by customer is held already`; `order is not paid-by customer` for a
+`--remove` of one not held; and on a `wi/` branch, `order is not related here: the branch
+wi/S-0001-the-title writes S-0001 alone`. A rename of any of the three terms carries it; the removal
+of any of them, and `--category` taking the category relation from `paid-by` (none or another
+word), is refused while it stands, naming it: `customer cannot be removed: order paid-by customer
+stands, taken back with fgraph relate order paid-by customer --remove` and `paid-by keeps the
+category relation: order paid-by customer stands, ...`. `is-a` and `part-of` cannot take the
+category relation: `is-a cannot take the category relation: fgraph keeps is-a itself`. A file
+edited by hand that relates a term to no term, or by a word that is no term, is refused at every
+read, as `PATH: relation names nobody, which is not in the record`; a loop is read. A record read
+by an fgraph older than this one is refused whole, as `PATH holds no term:
+relations is no key of the file`, once a term of it holds a declared relation: restart each
+`fgraph mcp` and `fgraph watch` of that repository on the new version before the first relation is
+written.
 
 The meaning of a term is changed in place with `fgraph amend` and `--means`:
 
@@ -919,7 +975,9 @@ fgraph graph --format json
 
 The kinds of edge, in the order the document lists them, are `under`, `realizes`,
 `task of`, `depends on`, `filed during`, `superseded by`, `supersedes`, `amends`, `is a`,
-`part of`, `about`, `noted on`, `governs` and `names`.
+`part of`, `relation`, `about`, `noted on`, `governs` and `names`. An edge of the kind `relation`
+is a relation a developer declared between two terms, and holds one more key, `relation`, its name;
+two of one pair of terms come in the order of their names.
 
 A Risk is a node of kind `risk` with its bucket, and its edges are those of a work item: `under` its Feature,
 `depends on`, `filed during`, `about` and `task of`, an item filed during it and a line noted on it
@@ -1029,8 +1087,8 @@ configuration and config_set sets one key, each called on main.
 config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set.
 The tool complete refuses the answer accepted of a Risk (S-0323), the one answer the developer alone gives: it runs nothing and answers the tool error ``refused: the answer accepted is the developer's to give; run `fgraph complete R-0001 --answer accepted --decision TEXT` yourself``, and the developer types that command. It reads the id of the call, so an item that is no Risk keeps the word, since an option of a Spike may be named so. The other answers of a Risk, resolved, mitigated and occurred, the tool gives to the command with the decision.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
-the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, or with remove takes that relation back, on main
-alone; a term itself is added with the tool add_term, and its meaning is changed in place with the tool amend, which takes means on a term as fgraph amend TERM --means does. It takes name on a term as fgraph amend TERM --name does: the name of a term is changed, everything about it following. It takes side on a term, project or process, as fgraph amend TERM --side does. It takes category on a term, one of workflow, activity, actor and relation or none, as fgraph amend TERM --category does. The tool terms gives the key category of a term that has one, and takes category, one of the four words, as fgraph terms --category does. The tool terms takes names, a list of text that is empty by default: with names it answers the JSON of only those terms, as fgraph terms --format json NAME... prints it, and a name that is no term is a tool error.
+the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, or is related to it by a term of the category relation, or with remove takes that relation back, on main
+alone; a term itself is added with the tool add_term, and its meaning is changed in place with the tool amend, which takes means on a term as fgraph amend TERM --means does. It takes name on a term as fgraph amend TERM --name does: the name of a term is changed, everything about it following. It takes side on a term, project or process, as fgraph amend TERM --side does. It takes category on a term, one of workflow, activity, actor and relation or none, as fgraph amend TERM --category does. The tool terms gives the key category of a term that has one, and the key relations of a term a declared relation starts from, and takes category, one of the four words, as fgraph terms --category does. The tool terms takes names, a list of text that is empty by default: with names it answers the JSON of only those terms, as fgraph terms --format json NAME... prints it, and a name that is no term is a tool error.
 
 ```sh
 claude mcp add fgraph -- fgraph mcp

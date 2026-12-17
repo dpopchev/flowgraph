@@ -27,7 +27,8 @@ pytestmark = pytest.mark.view
 # 19870 with the side of the tool knowledge, S-0309
 # 19885 with the Spike wording of the tool amend, U-0129 (raised by 15, B-0154)
 # 20061 with the category of the tools amend and terms, S-0344 (raised by 176, B-0154#2)
-CEILING = 20061
+# 20130 with the declared relation in the tools relate and terms, S-0345 (raised by 69, B-0154#2)
+CEILING = 20130
 
 
 def test_the_compact_tools_array_is_within_its_ceiling() -> None:

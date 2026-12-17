@@ -1464,6 +1464,19 @@ a term of the process (S-0216).
   the first term and one commit, `fgraph: unrelate gate in the record`, saying `unrelated gate
   part-of lane`; both terms stand. A relation the first term does not hold is refused, exit 2,
   `gate is not part-of lane`, with nothing written; it is refused on a `wi/` branch as relate is.
+- A developer declares a relation of their own as a term of the category relation, with its
+  meaning, and relates two terms by it with the same command, `fgraph relate order paid-by
+  customer` (S-0345). It is stored on the file of the first term alone, under the table
+  `relations`, the name of the relation over the names of the terms it relates the first to,
+  written only when it holds one, so no file of a record with none changes; it is held in
+  `src/flowgraph/term/declared.py`. Either end may be any term, of the project or of the process;
+  the relation may close a cycle and may relate a term to itself, and it is never walked by
+  `fgraph about --through`. It is read from each of the three terms, `relation  order paid-by
+  customer` in `fgraph about` and `fgraph show` and the key relations in their JSON; `fgraph terms`
+  holds it on the term it starts from in its three formats, and `fgraph graph` as an edge of the
+  kind `relation`, its name under the key `relation` (`src/flowgraph/graph/declared.py`). A rename
+  of any of the three terms carries it; the removal of any of them, and the category relation
+  taken from its term, are refused while it stands, naming it.
 - A work item, a Feature and a line of knowledge name the terms they are about,
   each by its name. The item or the line stores them, as `about`, a list of names
   in the order given, each once, in its file: at the top of the file of the item

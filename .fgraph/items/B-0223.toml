@@ -23,3 +23,13 @@ description = "It changes src/flowgraph/development/git_command.py, tests/develo
 check = "uv run pytest -q tests/development/git/test_accented_names.py tests/development/commit/test_non_utf8_names.py"
 expected_output = "src/flowgraph/development/git_command.py: run_git runs git with core.quotePath=false, so the file of a conflict, of an uncommitted change, of a merge taken back and of a test taken from a commit is named as the disk spells it, and a name handed back to git reaches the same file; the words of a refused git command are as today"
 created = 2026-12-17 02:15:55+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The quoted name does more than read badly: fgraph land with a conflict on an accented file ends in a pathspec error of git restore and leaves the merge held in the checkout of main, and fgraph complete of a Task whose commit adds an accented test file ends in the same error of git checkout, both exit 2 on 0.63.0 at e908993ad. The mend of B-0223 in run_git closes both. Left open by it: the rule of .gitignore that fgraph commit prints names its file quoted, since src/flowgraph/development/ignore_git.py calls git itself, and a name with a tab, a newline, a quote or a backslash stays quoted everywhere. From the draft of sonnet-b0224 on 2026-12-17, each by a run."
+noted = 2026-12-17 02:15:57+00:00
+mark = "open"
+about = [
+    "landing",
+    "catch-up",
+]

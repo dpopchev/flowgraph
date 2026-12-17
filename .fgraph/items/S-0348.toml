@@ -61,3 +61,15 @@ kind = "finding"
 text = "The choices of the first guide, agreed by the coordinator for the review at the close of F-0059: Features stands after Installation and before Usage; a guide is docs/guides/ with the name of its pillar; the example is a coffee bar of some 60 commands, which adds about a minute of one worker to the suite; one test runs every guide, so the later ones are written side by side; a guide shows the lines that matter of what a command prints, in their order, since the page helper compares them so. No line governs docs/guides/, and the gate asks for none: fgraph shortfall --since main prints no new gap with the guide added (run by drafter sonnet-s0348 on 2026-12-17, its whole suite 11579 passed)."
 noted = 2026-12-17 14:55:32+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "decision"
+text = "A guide of docs/guides/ is named after its pillar and says the problem it solves with a use case, when to use it and when not, before its first command; then one worked example built in steps, the why before the commands of each, whose sh blocks a test runs as written in an empty directory; then what to read next. What needs a host or an agent session is in a block fenced bash and marked so. Why: a newcomer must know whether a feature is for them before typing, and a page nobody runs goes stale. Not taken: a list of options, which is docs/reference.md. Decided by the developer on 2026-12-17 with the plan of F-0059 (go ahead)."
+noted = 2026-12-17 15:18:03+00:00
+mark = "standing"
+about = [
+    "record",
+]
+governs = [
+    "docs/guides",
+]

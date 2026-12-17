@@ -60,3 +60,15 @@ about = [
     "release",
     "lane",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "v0.64.0 stands, on GitHub and on the machine of the developer, though the lane haiku-b0225 released it by mistake on 2026-12-17: its bump is 85873db17 and the note of its install e6755c394. Why: it holds landed and verified work alone, and a pushed tag is never moved or deleted. Not taken: going back to 0.63.0 on the machine, and deleting the tag. What keeps a lane from a release of the checkout is the Story filed during B-0225 on a release that asks for the word of the developer; until it lands no lane runs fgraph release. Decided by the developer on 2026-12-17 (ok release v0.64)."
+noted = 2026-12-17 05:41:24+00:00
+about = [
+    "release",
+    "lane",
+]
+supersedes = [
+    "B-0225#2",
+]

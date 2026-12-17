@@ -16,3 +16,20 @@ criteria = [
     "A developer relates two terms by a relation declared with a meaning and reads it from both terms",
     "A developer reads a workflow as its activities in order, each with who does it, as a list and as a diagram",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The business of a project may be written in its record before its code exists: a term takes a category, two terms are related by a relation the user declares with a meaning, and a workflow is read from its activities; the read of the types under a term stays as it is and stores nothing. Why: Q-0019 turned a third kind of relation down until a model must be read before its code exists, and the developer takes that case as met. Accepted with it: a relation written here may repeat a field of the code once that code exists, as order paid-by customer beside Order.customer, a second home that F-0050#2 otherwise refuses. What stands of Q-0019#3: no node of the domain with an id of its own, no SQLite index, no catalog of metrics; a workflow, an activity and an actor are terms. Not taken: a process file of its own with ordered steps; verbs used with no declaration, which drift apart with no meaning; the graph of one side alone with nothing else built, which the coordinator recommended. Decided by the developer on 2026-12-17 (all)."
+noted = 2026-12-17 08:36:06+00:00
+mark = "standing"
+side = "project"
+about = [
+    "term",
+    "graph",
+    "relation",
+    "model",
+]
+supersedes = [
+    "Q-0019#2",
+    "Q-0019#3",
+]

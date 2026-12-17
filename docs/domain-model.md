@@ -4207,8 +4207,10 @@ development too.
   first`. A word is a file by `path_words` of `named_files.py`, read up to the
   words `Out of bounds:` alone, kept when it holds a slash (no `://`) or is a name
   with an extension, and it is not under a path of `development.shared_paths`.
-  The words `Read only:` end a text the same way, for a file a Task cites and does not
-  change, so such a file is held by no start (B-0195);
+  A dotted key of the configuration, as `delivery.push`, names no file (B-0226):
+  two work items that name one hold no start for it, and a file both name beside
+  it is held as any file is. The words `Read only:` end a text the same way, for
+  a file a Task cites and does not change, so such a file is held by no start (B-0195);
   a word ending in a slash names no file at start, so the start judge holds two
   work items apart only by a file both name (B-0087); the commit scope gate still
   reads such a word as the files under it. A file under a shared path

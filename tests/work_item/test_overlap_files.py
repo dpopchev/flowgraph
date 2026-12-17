@@ -59,3 +59,15 @@ def test_a_file_both_change_is_shared_beside_a_read_only_file() -> None:
     mine = row("S-0002", "backlog", "changed: src/a.py. Read only: src/c.py")
     other = row("S-0001", "started", "changed: src/a.py. Read only: src/c.py")
     assert shared_files([other, mine], mine, SHARED) == [("src/a.py", "S-0001")]
+
+
+def test_a_key_of_the_configuration_named_by_two_started_work_items_shares_none() -> None:
+    mine = row("S-0002", "backlog", "It reads delivery.push.")
+    other = row("S-0001", "started", "It reads delivery.push.")
+    assert shared_files([other, mine], mine, SHARED) == []
+
+
+def test_a_key_of_the_configuration_and_a_source_file_both_named_share_that_file_alone() -> None:
+    mine = row("S-0002", "backlog", "changed: src/a.py. It reads delivery.push.")
+    other = row("S-0001", "started", "changed: src/a.py. It reads delivery.push.")
+    assert shared_files([other, mine], mine, SHARED) == [("src/a.py", "S-0001")]

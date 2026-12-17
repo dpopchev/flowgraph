@@ -1,0 +1,22 @@
+id = "S-0347"
+state = "backlog"
+title = "A developer reads the category of a term from the graph"
+description = "An agent that reads the graph of the business alone cannot tell an actor from an activity or a workflow: a term is told apart by its edges and nothing else, seen in the criterion run of S-0346 on 2026-12-17. Agreed by the developer at the close of F-0058."
+about = [
+    "graph",
+    "category",
+    "term",
+]
+complexity = "low"
+created = 2026-12-17 14:26:25+00:00
+filed_during = "S-0345"
+
+[criterion]
+given = "a record with the term customer of the category actor, the term place-order of the category activity, related to it by done-by, and the term order with no category"
+when = "fgraph graph is run"
+invariants = [
+    "the node of customer holds the category actor and that of place-order the category activity",
+    "the node of order, and each node that is no term, holds no such key, and a record with no category prints its graph as before, byte for byte",
+    "fgraph graph --side project holds the same categories on the same nodes",
+    "a category taken back with --category none is gone from the node",
+]

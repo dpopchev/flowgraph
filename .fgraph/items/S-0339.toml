@@ -24,13 +24,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2019"
-state = "started"
+state = "completed"
 title = "Add the key delivery.approver to the configuration"
 description = "It changes src/flowgraph/record/layers.py, src/flowgraph/record/config_file.py, src/flowgraph/record/config.py (247 lines now, 250 at the most), src/flowgraph/record/config_key.py, src/flowgraph/record/config_text.py (its purpose line), src/flowgraph/record/config_refusal.py, src/flowgraph/across/record_setting.py, src/flowgraph/mcp/record.py (a held key), docs/domain-model.md (the key list and the sentence on the keys config_set refuses), docs/reference.md (the table of fgraph config set, the two listings of config show and the sentence on config_set), docs/agents.md (the line of config_set), tests/record/config/test_config_delivery_approver.py (new), tests/across/test_show_config.py, tests/functional/test_config_command.py and tests/mcp/record/test_record_tools.py (the listings and the held keys). Nothing reads the key yet: the next Task does. Read only: tests/across/test_keys_in_docs.py, tests/record/config/test_config_install_at.py. Out of bounds: the configuration of this repository, every file of a landing."
 check = "bash -c 'uv run fgraph config show | grep -qx \"delivery.approver = .agent.\"'"
 expected_output = "src/flowgraph/record/layers.py: the delivery holds an approver, agent where the record leaves it out; fgraph config show lists delivery.approver = \"agent\", fgraph config set delivery.approver developer writes it, another word exits 2 naming the key, and the tool config_set refuses the key as one the developer sets"
 created = 2026-12-17 06:05:16+00:00
 started = 2026-12-17 06:39:03+00:00
+completed = 2026-12-17 06:43:04+00:00
+commit = "d6c7dd95e2de93862261d524c81e0be87fb06356"
 
 [[tasks]]
 id = "T-2020"

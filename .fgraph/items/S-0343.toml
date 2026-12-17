@@ -29,3 +29,12 @@ description = "Changes src/flowgraph/graph/side.py (new, pure: the side of a nod
 check = "bash -c 'uv run pytest -q tests/functional/test_graph_one_side.py tests/graph/test_graph_cut_to_side.py'"
 expected_output = "created: src/flowgraph/graph/side.py, which keeps the nodes of one side, the edges that touch it and the far end of each marked outside"
 created = 2026-12-17 09:18:54+00:00
+
+[[tasks]]
+id = "T-2030"
+state = "backlog"
+title = "Write the graph of one side into the reference"
+description = "Changes docs/reference.md (the passage on fgraph graph: the two sides, the mark, the name of the side in the document, the edge with both ends outside dropped, a line with no side in the process, an example read with jq, the refusal of another word with exit 2) and docs/domain-model.md (the section on the graph: the same facts in short, with the side of each kind of node). To mend at the gate: src/flowgraph/graph/side.py, src/flowgraph/graph/view.py, src/flowgraph/parser/graph.py, src/flowgraph/parser/item_commands.py, src/flowgraph/parser/views.py, tests/functional/test_graph_one_side.py, tests/graph/test_graph_cut_to_side.py."
+check = "bash -c 'grep -qF \"a node outside the side holds\" docs/reference.md && grep -qF \"a node outside the side holds\" docs/domain-model.md'"
+expected_output = "changed: docs/reference.md, where the passage on fgraph graph says what the side keeps, marks and drops"
+created = 2026-12-17 09:18:57+00:00

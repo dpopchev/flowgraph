@@ -12,6 +12,11 @@ completed = 2026-12-17 01:21:02+00:00
 agent = "sonnet-b0216"
 commit = "96dc4b2f7"
 
+[verified]
+answer = "yes"
+text = "Run by sonnet-b0216 on main at 96dc4b2f7 on 2026-12-17, by the CLI in throwaway repositories. The steps of the Bug: with no src/ the run ends with nothing was read under src/: term-no-module and package-no-term list nothing, and its JSON holds src_read false; with src/shop/__init__.py it lists order-line under term-no-module (1) as before, with no such line and src_read true; exit 0 each time, as at 95cc3f1d9, before the fix, which printed no line and held no src_read. An empty src/, a src that is a file and a src/ of _x.py and .cache/ alone print the line too. fgraph shortfall --since main printed the same at both commits, text and JSON: exit 0 before the branch adds src/shop, exit 1 after."
+on = 2026-12-17 01:22:36+00:00
+
 [criterion]
 observed = "in a repository with no src/ and the term order-line, fgraph shortfall prints term-no-module (0), exit 0, the line it prints when every term has a module; with src/shop/ made it prints term-no-module (1) and order-line"
 expected = "the first run prints beside that line that no src/ was read, exit 0 as before; the second run prints as before"

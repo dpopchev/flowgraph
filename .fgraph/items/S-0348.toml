@@ -1,5 +1,5 @@
 id = "S-0348"
-state = "started"
+state = "completed"
 title = "A newcomer reads the pillars in README.md and follows the business model guide"
 parent = "F-0059"
 realizes = 1
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-17 14:33:33+00:00
 started = 2026-12-17 14:55:34+00:00
+completed = 2026-12-17 15:14:56+00:00
 agent = "sonnet-s0348"
+commit = "25e27f05f"
 
 [criterion]
 given = "an empty directory, git, and fgraph on the path"

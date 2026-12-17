@@ -1,0 +1,26 @@
+id = "S-0346"
+state = "backlog"
+title = "A developer reads a workflow as its activities in order"
+parent = "F-0058"
+realizes = 4
+about = [
+    "workflow",
+    "activity",
+    "actor",
+    "relation",
+]
+complexity = "high"
+created = 2026-12-17 08:37:03+00:00
+depends_on = [
+    "S-0345",
+]
+
+[criterion]
+given = "a record with the workflow order-to-cash, its activities place-order, pay-order and ship-order joined by followed-by, the first two related by done-by to the actor customer and the last to the actor warehouse"
+when = "fgraph about order-to-cash is run"
+invariants = [
+    "it lists place-order, pay-order and ship-order in that order, each with its actor",
+    "fgraph terms order-to-cash --format mermaid prints the same order as a diagram, with the actor of each",
+    "an activity with no actor, or joined to no other, is listed still",
+    "a workflow whose activities loop back, as pay-order followed by itself or by place-order, is taken and printed once for each activity",
+]

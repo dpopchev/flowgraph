@@ -37,3 +37,13 @@ noted = 2026-12-17 06:47:00+00:00
 about = [
     "release",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Where main and its remote have diverged, the git push a refused release names is refused as well, as it is at a landing: the words of git, which say to fetch first, stand before it. Left so by the coordinator, since telling that case takes one more step of git and a landing has the same line. Chosen beside it from the draft of sonnet-s0341 on 2026-12-17 (suite 11093 passed under its sample): what the remote lacks is read after a fetch and not from the tracking branch, which is stale once another clone pushed; a fetch that fails refuses the release before the tag; the rerun is named by --version, so the tag does not change between two runs; and it counts on a delivery.bump that changes nothing when it is run again with the same version, as a release under delivery.main does. Open for the developer: whether a diverged main gets words of its own, at a landing and a release alike."
+noted = 2026-12-17 07:33:35+00:00
+mark = "open"
+about = [
+    "release",
+    "delivery",
+]

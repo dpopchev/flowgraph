@@ -25,13 +25,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2024"
-state = "started"
+state = "completed"
 title = "Push main before the tag in a release whose remote main lacks its commits"
 description = "It changes src/flowgraph/development/release.py (the read of what the remote main lacks, the one push of main before the tag, the refusal answered, main with no upstream refused before the bump), src/flowgraph/development/delivery.py (the one place of the refusal line, beside that of a landing), tests/development/release/test_release_main_pushed.py (new: main ahead, main held by the remote already, the push of the delivery off asking the remote nothing, a bump pushing once, the refusal with a bump and without, the line of the bump kept, TF402455, --approved, no upstream with nothing made), tests/development/release/test_release_bump.py, tests/development/release/test_release_install.py, tests/development/release/test_release_note.py and tests/development/release/test_release.py (their fakes take the new steps, and the test of a refused push of main reads the answer in place of the raise), tests/functional/test_release_main_pushed.py (new, on the output and the status of the command: main ahead of its remote, the remote main then holding the tagged commit; and the printed commands read from a refusal and run, the push taken then, after which the release is made, with a bump and without), docs/reference.md and docs/domain-model.md (the passages on the bump and the push of main of a release). Read only: src/flowgraph/development/steps.py, src/flowgraph/development/record_git.py, src/flowgraph/development/release_tag.py, src/flowgraph/development/release_install.py, src/flowgraph/development/approval.py, src/flowgraph/command/release_record.py, tests/functional/fake_git.py. Out of bounds: a main that takes pull requests alone, every file of a landing, the push of the note of the install."
 check = "uv run pytest -q tests/development/release/test_release_main_pushed.py tests/development/release/test_release_bump.py"
 expected_output = "src/flowgraph/development/release.py: under the push of the delivery, and with a main that takes pushes, a release reads whether the remote main holds the head of main and, where it does not, pushes main and says pushed main to REMOTE before it tags, with a bump and without; a push refused makes no tag and runs no install, keeps the line of the bump, and ends on the error output, exit 2, with main is not pushed, TAG is not made -- run git push REMOTE refs/heads/main:REF, then run fgraph release --version TAG, with --approved where the developer approves a release, or for TF402455 with the line that names the key of how the remote main takes main; a main that tracks no branch of a remote is refused before the bump"
 created = 2026-12-17 07:33:31+00:00
 started = 2026-12-17 07:35:38+00:00
+completed = 2026-12-17 07:55:06+00:00
+commit = "a56d26d789f19d834171ff98cb21971a240b0171"
 
 [[knowledge]]
 kind = "decision"

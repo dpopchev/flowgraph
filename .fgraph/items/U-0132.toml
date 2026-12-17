@@ -1,0 +1,23 @@
+id = "U-0132"
+state = "backlog"
+title = "Cut the sentences of the business model guide a first reader read twice from five to none"
+description = "Found by the runner of S-0348 on 2026-12-17, who read both in some 6 minutes. Step 10 of the guide holds three of the five: it explains the side of a term by the 22 words of the process, which a newcomer does not need there."
+about = [
+    "term",
+    "side",
+]
+complexity = "low"
+created = 2026-12-17 15:18:08+00:00
+depends_on = [
+    "S-0349",
+]
+filed_during = "S-0348"
+
+[criterion]
+given = "docs/guides/vocabulary-and-business-model.md and the section Features of README.md"
+when = "a person who has never seen fgraph reads the two, top to bottom"
+invariants = [
+    "the reader names no sentence read twice, among them the five of the run of S-0348: the two sides of a term, the 22 words, what --side project keeps, a relation that closes a loop, the two names read as written",
+    "record, Story, Task, criterion, main and tag are each explained where they first stand, or not used",
+    "the commands of the guide and what they print are as before, and its test passes",
+]

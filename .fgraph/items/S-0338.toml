@@ -64,13 +64,14 @@ commit = "a179c2ceb35c1b62cb6e51c0f6e0cba7955cc8cf"
 
 [[tasks]]
 id = "T-1992"
-state = "started"
+state = "removed"
 title = "Rewrite the passage of docs/reference.md on a push of main refused by a policy at the merge"
 description = "It changes docs/reference.md. It replaces the text of T-1984, which shows the refusal of --message in place of that of the merge, parts the example from its sentence and claims a rerun that was not run. Run by the coordinator on real git on 2026-12-16 with a remote that holds main: the push refused at the merge; with the keys set, fgraph land S-0001 exits 2 with S-0001 cannot land, nothing is merged: fgraph record push carries the commits of the record alone: 123646c feat: say hello (S-0001, T-0001) changes hello.sh -- nothing is pushed and no record-pull-request is opened; once main was brought to the remote by a pull request of the developer, the rerun exits 2 with S-0001 cannot land through a pull request: it has no counterpart in the tracker -- run fgraph tracker push first. What the landing prints once it has its counterpart is run on the fakes before the docs say it; where it does not complete, the docs say where it stops. Read only: src/flowgraph/command/land_record.py, src/flowgraph/command/land.py, src/flowgraph/command/land_pull.py, tests/functional/land_record_setup.py, tests/functional/fake_git.py, tests/tracker/pushed.py. Out of bounds: the text on the last push; the line fgraph prints; every other file."
 check = "bash -c 'grep -q \"cannot land, nothing is merged: fgraph record push carries the commits of the record alone\" docs/reference.md && ! grep -q \"makes no commit to word\" docs/reference.md'"
 expected_output = "docs/reference.md: the example of the refused push stands right after the sentence that introduces it, then the two cases of the rerun, under development.merge = pull-request and where the merge was made on main, the second with the line nothing is merged: fgraph record push carries the commits of the record alone, and what the developer does then, each as a run printed it"
 created = 2026-12-16 21:40:08+00:00
-started = 2026-12-16 21:40:22+00:00
+removed = 2026-12-17 05:52:28+00:00
+reason = "T-2018 stands in its place with the same title, expected output and work: the check of T-1992 forbade the words makes no commit to word anywhere in docs/reference.md, and a true line on the fast-forward merge holds them, so it could not pass; the check of a started Task is not amended. Not taken: rewording the true line to fit the check. Removed on the word of the developer of 2026-12-17 (yes, replace T-1992)."
 
 [[tasks]]
 id = "T-2018"

@@ -12,3 +12,12 @@ created = 2026-12-16 13:15:27+00:00
 trigger = "the remote main lacks commits of fgraph the local main holds"
 impact = "another checkout, the sync of a lane or the pipeline reads a stale record"
 response = "a pull request of the record after each landing and verify, the pick of the developer in cal-parser"
+
+[[knowledge]]
+kind = "finding"
+text = "Nothing reads the record from the remote main in cal-parser today, so a record that lags there misleads nobody: not the pipeline, no other checkout, a team of one, and its board is fed by fgraph tracker push from the local record. A fresh clone alone would show an item completed and not yet verified. The session of cal-parser recommends to accept the lag and to carry at the next landing or at the end of a session, over a carry after each verify, which doubles the pull requests and the runs of the pipeline for no reader. Not measured: the lag after a landing and a verify on 0.64.0; on 0.63.0 a verify and a tracker push left the local main 2 commits ahead. From its run of 2026-12-17."
+noted = 2026-12-17 07:13:06+00:00
+about = [
+    "record",
+    "pull-request",
+]

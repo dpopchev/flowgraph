@@ -20,3 +20,12 @@ invariants = [
     "with no --side it prints what it printed before",
     "a side that is neither project nor process is refused with exit 2, and the line names the two",
 ]
+
+[[tasks]]
+id = "T-2029"
+state = "backlog"
+title = "Cut the graph to the side asked for"
+description = "Changes src/flowgraph/graph/side.py (new, pure: the side of a node, the cut, the knowledge lines of a side), src/flowgraph/graph/view.py (graph_text takes the side and cuts last, after the relations of the whole record are read), src/flowgraph/parser/graph.py (new, the parser of graph with its format and its side), src/flowgraph/parser/item_commands.py (the parser of graph moves out of it), src/flowgraph/parser/views.py, tests/functional/test_graph_one_side.py (new, the five invariants) and tests/graph/test_graph_cut_to_side.py (new, the cut alone: an edge with both ends outside is dropped, a node reached only through an outside node is dropped, a node of the side with no edge stays, a term of the other side that an edge reaches is kept and marked, an edge of a kind the module does not know is cut by its ends). A term and a knowledge line are of the side they hold, a line with none of the process; every other node, a file too, is of the process. A node outside holds outside true, a node inside no such key; the document names its side last. With no side asked the output is byte for byte what it was, shown by a test that compares the whole text. Read only: src/flowgraph/graph/read.py, src/flowgraph/graph/rules.py, src/flowgraph/side.py, src/flowgraph/cli.py, tests/functional/command.py. Out of bounds: the tools of fgraph mcp."
+check = "bash -c 'uv run pytest -q tests/functional/test_graph_one_side.py tests/graph/test_graph_cut_to_side.py'"
+expected_output = "created: src/flowgraph/graph/side.py, which keeps the nodes of one side, the edges that touch it and the far end of each marked outside"
+created = 2026-12-17 09:18:54+00:00

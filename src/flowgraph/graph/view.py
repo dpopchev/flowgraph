@@ -4,7 +4,8 @@ A view: it reads the record as plain data and changes nothing. A node is a Featu
 of it that a work item realizes, a work item, a Task or a term, with its id, its kind, its title
 -- the meaning of a term -- and its bucket where it has one. A Task node also holds its state, as
 status writes it; a term node and a line node hold their side, project or process, null for a
-line placed on no side. An edge has a kind and two ends, from and to: a work item is under a Feature
+line placed on no side, and a term node holds its category too where the term has one. An edge
+has a kind and two ends, from and to: a work item is under a Feature
 and realizes its criterion, a Task is of its work item, a work item depends on, was filed
 during, is superseded by or amends another, a term is a kind of or part of another or related
 to one by a relation a user declared (graph.declared), and a work item or a Feature is about a
@@ -161,7 +162,10 @@ def _term_parts(store: Store) -> tuple[list[Node], list[Edge]]:
     edges: list[Edge] = []
     for name in store.terms.find_term_names():
         term = store.terms.load_term(name)
-        nodes.append({**_node(name, "term", term.meaning), "side": term_of(name, term.side).value})
+        held = {**_node(name, "term", term.meaning), "side": term_of(name, term.side).value}
+        if term.category is not None:
+            held["category"] = term.category.value
+        nodes.append(held)
         edges += [("is a", name, each) for each in term.is_a]
         edges += [("part of", name, each) for each in term.part_of]
         edges += [(declared_kind(by), name, to) for by, to in term.relations]

@@ -1,5 +1,5 @@
 id = "B-0221"
-state = "backlog"
+state = "started"
 title = "Cut the refused pushes of the tag of a release that name no command to run from every one to none"
 about = [
     "release",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-16 22:05:00+00:00
+started = 2026-12-17 02:48:39+00:00
+agent = "haiku-b0221"
 filed_during = "S-0336"
 
 [criterion]

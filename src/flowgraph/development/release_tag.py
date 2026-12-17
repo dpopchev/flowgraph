@@ -41,6 +41,18 @@ def pushed_tag(steps: ReleaseSteps, tag: str, sha: str, config: Config) -> str:
     return f"pushed {tag} to {remote}\n"
 
 
+def pushed_or_refused(steps: ReleaseSteps, tag: str, sha: str, config: Config) -> tuple[str, str]:
+    """Push the tag as pushed_tag does; its line and the error line of a push git refuses.
+
+    A refused push is answered, not raised, so the caller keeps the lines it holds and goes on.
+    The error line is the words of pushed_tag after `fgraph: error: `, empty for a push taken.
+    """
+    try:
+        return pushed_tag(steps, tag, sha, config), ""
+    except GitError as error:
+        return "", f"fgraph: error: {error}\n"
+
+
 def tags_landing(tag: TagAt, alone: bool, closes: bool) -> bool:
     """Whether a landing tags main under that word of `delivery.tag`.
 

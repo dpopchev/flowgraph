@@ -4997,7 +4997,11 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   tracks, once it is made, and the release says `pushed <version> to
   <remote>`. A push git refuses leaves the tag made and exits 2 naming the
   git command, then `-- <version> is tagged at <sha>, it is not pushed -- run git
-  push <remote> refs/tags/<version>:refs/tags/<version>`. The
+  push <remote> refs/tags/<version>:refs/tags/<version>`; the lines said
+  before stay on the output, the install of `[delivery] install` runs as after
+  a push taken, and the note of it is committed on main and not pushed (the
+  line that says so names the push of main once the tag is pushed), the
+  refusal being the last line of the error output. The
   tags are read, made and pushed by steps of the git adapter
   (`src/flowgraph/development/tag_git.py`), bound by `open_git`.
 - A version a project keeps in a file of its own, as `pyproject.toml`, is not

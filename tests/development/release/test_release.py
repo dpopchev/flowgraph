@@ -384,10 +384,10 @@ class TestAReleaseWithThePushOfTheDeliveryOn:
 def test_a_push_refused_says_the_tag_is_made_and_not_pushed() -> None:
     tree = work_tree([], ["v0.1.0"])
     tree = replace(tree, release=replace(tree.release, push_tag=refuse))
-    with pytest.raises(
-        GitError, match=rf"^git failed: refused -- v0\.2\.0 is tagged at {HEAD}, it is not pushed$"
-    ):
-        released({"S": [row("S-0001", "c0000a1")]}, tree, None, PUSHED)
+    said = released({"S": [row("S-0001", "c0000a1")]}, tree, None, PUSHED)
+    assert said.warning == (
+        f"fgraph: error: git failed: refused -- v0.2.0 is tagged at {HEAD}, it is not pushed\n"
+    )
 
 
 SINCE = "since v0.1.0"

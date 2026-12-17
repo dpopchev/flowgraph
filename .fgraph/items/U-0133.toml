@@ -1,5 +1,5 @@
 id = "U-0133"
-state = "backlog"
+state = "started"
 title = "Cut the words the guides use before they say them from six to none"
 description = "Found by the runner of S-0350 and S-0352 on 2026-12-17, who read each page twice. Done with U-0132, which mends the guide to the vocabulary and the business model, as one pass over the guides once F-0059 lands its last."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-17 16:44:32+00:00
+started = 2026-12-17 18:38:20+00:00
+agent = "haiku-u0133"
 filed_during = "S-0352"
 
 [criterion]

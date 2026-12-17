@@ -41,13 +41,15 @@ commit = "15272c14890d4a40b9d8a9a43ea21116413df8f4"
 
 [[tasks]]
 id = "T-2049"
-state = "started"
+state = "completed"
 title = "List the activities of a workflow in fgraph about"
 description = "Changes src/flowgraph/about/links.py, src/flowgraph/about/view.py (read for a term of the category workflow alone), src/flowgraph/about/text.py (under activities and their number, each with its place, its name, by whom or by no actor, then the ones it leads to and back to the ones listed before it or itself), src/flowgraph/about/document.py (the key activities, in order, each with its name, its actors, then and back_to; an empty list for a workflow with none, no such key on any other term) and tests/functional/test_workflow_read.py (new). A test on each output, text and JSON, of the Given, and on each odd input: no activity, an activity with no actor and one with two, one joined to none, one followed by itself, a loop from pay-order to place-order listed from place-order, several starts, one followed by two, an activity renamed, which keeps its place, a followed-by taken back, the category of an activity and that of the workflow taken back, a workflow in the workflow, an activity of two workflows, cancels and approved-by read as neither. A record with no workflow prints byte for byte as before, and an activity, an actor and a relation print no such list. Read only: src/flowgraph/term/workflow.py, src/flowgraph/about/said.py, src/flowgraph/across/term_item.py, tests/functional/command.py. Out of bounds: src/flowgraph/about/term.py, what fgraph show prints, the tools of fgraph mcp."
 check = "bash -c 'uv run pytest -q tests/functional/test_workflow_read.py'"
 expected_output = "changed: src/flowgraph/about/text.py, where fgraph about of a workflow lists its activities in order, each with who does it and what it leads to"
 created = 2026-12-17 12:28:06+00:00
 started = 2026-12-17 12:32:26+00:00
+completed = 2026-12-17 12:40:32+00:00
+commit = "f2f9569919110b509afda79e80e733c1e7f5615b"
 
 [[tasks]]
 id = "T-2050"

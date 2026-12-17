@@ -1,0 +1,26 @@
+id = "S-0350"
+state = "backlog"
+title = "A newcomer follows the guide to a record in sync with the code"
+parent = "F-0059"
+realizes = 3
+about = [
+    "term",
+    "model",
+    "graph",
+]
+complexity = "medium"
+created = 2026-12-17 14:34:11+00:00
+depends_on = [
+    "S-0348",
+    "S-0349",
+]
+
+[criterion]
+given = "an empty directory, git, and fgraph on the path"
+when = "a newcomer follows the link of the pillar in sync with the code in README.md and types the commands of the guide in order in one shell"
+invariants = [
+    "the guide says the problem it solves, when to use it and when not, before its first command",
+    "each command exits as the guide says and prints the lines written under it, and a test runs them as written",
+    "fgraph shortfall names a term no module is named after, and names it no more once the guide adds the module",
+    "fgraph about of the term prints the types of its module, and fgraph shortfall --since main names a gap that a branch adds",
+]

@@ -13,6 +13,11 @@ agent = "haiku-b0226"
 commit = "178e3b193"
 filed_during = "S-0341"
 
+[verified]
+answer = "yes"
+text = "4 runs in throwaway repositories on main at 178e3b193. Two Stories whose Tasks both name delivery.push: fgraph start S-0002 prints started S-0002 and its branch line, exit 0. Both name hello.sh too: exit 2, its Tasks name hello.sh, which the Tasks of S-0001, started, name too, and delivery.push is not in the line. A guard Task that names no file and reads delivery.push is completed at an empty commit, exit 0. The first run on the code of v0.65.0: exit 2, its Tasks name delivery.push, so the run shows the defect."
+on = 2026-12-17 08:49:20+00:00
+
 [criterion]
 observed = "fgraph start S-0002 exits 2 with S-0002 cannot start: its Tasks name delivery.push, which the Tasks of S-0001, started, name too: land S-0001 first, though the two Tasks share no file"
 expected = "it prints started S-0002 and its branch line, exit 0; two Tasks that both name a file, as hello.sh, are refused as today"

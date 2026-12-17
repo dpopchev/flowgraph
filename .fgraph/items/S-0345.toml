@@ -111,3 +111,19 @@ about = [
     "term",
     "graph",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A relation a user declares is a term of the category relation, and nothing fgraph reads as its own can take its place: is-a and part-of take no such category, by an amend or by a rename, since fgraph relate would read the word as its own kind and the declared relation could never be taken back. With it: an edge of one has the kind relation in fgraph graph and its name under a key of its own, so one named about or under is no edge of that kind; it is printed whole from each of its three terms; it may close a loop; fgraph about --through does not walk it; and no term it names is removed, nor its category taken, while it stands. Not taken: the name as the kind of the edge, and a made-up word for the reverse. By the coordinator on 2026-12-17 under F-0058#1, the rename found at the review of S-0345."
+noted = 2026-12-17 12:09:00+00:00
+mark = "standing"
+about = [
+    "relation",
+    "term",
+    "graph",
+]
+governs = [
+    "src/flowgraph/term/declared.py",
+    "src/flowgraph/across/term_declared.py",
+    "src/flowgraph/graph/declared.py",
+]

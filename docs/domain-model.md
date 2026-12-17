@@ -4872,11 +4872,12 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   again`. The last push refused, once the work item is completed, leaves the
   landing as it is, the reading of the agent for S-0090: `main` merged, the
   work item completed and committed, the worktree and the branch removed, the
-  next work item started with its branch. It exits 2 naming the git command
+  next work item started with its branch. It keeps the lines of the landing on
+  the output and exits 2 naming the git command
   and its error, then `-- <id> is landed at <sha>, main is not pushed -- run git push
   <remote> refs/heads/main:<ref>`, the remote and ref `main` tracks; the push is
   left to the developer. A last push the policy of the remote refuses (TF402455)
-  keeps the lines of the landing and exits 2 with `-- <id> is landed at <sha>,
+  exits 2 with `-- <id> is landed at <sha>,
   main is not pushed` on its line, then a line of its own: the remote takes
   changes of `main` by pull request alone, the key `delivery.main` set to
   `pull-request` with `fgraph config set`, then `fgraph record push`; no git

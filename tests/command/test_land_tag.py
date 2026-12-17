@@ -261,11 +261,11 @@ def test_a_push_of_the_tag_git_refuses_says_the_tag_is_made_and_not_pushed() -> 
 
 def test_a_push_of_main_git_refuses_says_the_work_item_is_landed_and_main_not_pushed() -> None:
     refused = refusing_the_second_push(work_tree([]))
-    with pytest.raises(GitError) as error:
-        land(refused, TAGGED_AND_PUSHED)
-    assert str(error.value) == (
-        f"git failed: refused -- S-0001 is landed at {MERGE}, main is not pushed"
-        " -- run git push origin refs/heads/main:refs/heads/main"
+    said = land(refused, TAGGED_AND_PUSHED)
+    assert (said.status, said.warning) == (
+        2,
+        f"fgraph: error: git failed: refused -- S-0001 is landed at {MERGE}, main is not pushed"
+        " -- run git push origin refs/heads/main:refs/heads/main\n",
     )
 
 

@@ -22,12 +22,15 @@ seen_on = "0.63.0"
 
 [[tasks]]
 id = "T-2008"
-state = "backlog"
+state = "completed"
 title = "Keep the lines of a landing whose last push of main git refuses"
 description = "It changes src/flowgraph/command/land.py (the raise of a refusal that is no policy of the remote goes, so each refusal of the last push takes the one way S-0338 made), tests/functional/test_land_last_push_lines.py (new: the lines kept, the error after them, the install line kept, exit 2), these tests that pin the raise, each reading the answer of the landing in its place: tests/command/test_land.py (the three on a second push git refuses), tests/command/test_land_tag.py (the one on a push of main git refuses), tests/development/land/test_policy_last_push.py (the one on another refusal of the last push), and docs/reference.md and docs/domain-model.md (the passages on the last push refused). Read only: src/flowgraph/development/delivery.py, src/flowgraph/command/land_install.py, src/flowgraph/command/land_record.py, tests/functional/test_land_last_push_refused.py, tests/functional/land_setup.py, tests/functional/fake_git.py. Out of bounds: a refusal before the completion of the landing, whose rerun resumes; the tag of a landing, which is B-0220; src/flowgraph/command/record_pull_request.py and every file of a release."
 check = "uv run pytest -q tests/functional/test_land_last_push_lines.py tests/command/test_land.py tests/command/test_land_tag.py tests/development/land/test_policy_last_push.py"
 expected_output = "src/flowgraph/command/land.py: a last push of main that git refuses for any reason leaves the lines of the landing on the output (landed, run, pushed, installed) and ends on the error output with the words of git and the line of today, S-0001 is landed at SHA, main is not pushed -- run git push REMOTE refs/heads/main:REF, exit 2"
 created = 2026-12-17 01:59:08+00:00
+started = 2026-12-17 06:00:03+00:00
+completed = 2026-12-17 06:41:05+00:00
+commit = "a62c9c5ecf0702fc11eaf404a6c10f50a3234e97"
 
 [[knowledge]]
 kind = "finding"

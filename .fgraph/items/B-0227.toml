@@ -1,5 +1,5 @@
 id = "B-0227"
-state = "started"
+state = "completed"
 title = "Cut the landings under a blocking build that wait for a merge nothing makes from every one to none"
 about = [
     "landing",
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-17 08:07:27+00:00
 started = 2026-12-17 08:48:09+00:00
+completed = 2026-12-17 09:47:08+00:00
 agent = "sonnet-b0227"
+commit = "576423ba8"
 
 [criterion]
 observed = "fgraph land B-0002 on a host whose main has a blocking build policy prints opened its pull request: URL, approved its pull request, its completion was refused by a policy of the repository: cal-parser build policy must succeed to update main. and B-0002 is not completed: it waits for the merge of its pull request -- run fgraph land B-0002 again once it is merged, exit 0 after 33 s; the build passes in 22 s and nothing merges the pull request, which stays open until fgraph land is run again; that second run passes the gate once more, completes the pull request and lands, 133 s"

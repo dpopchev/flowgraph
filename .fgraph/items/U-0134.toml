@@ -43,3 +43,12 @@ description = "Changes docs/guides/working-with-ai-agents.md and tests/functiona
 check = "bash -c 'uv run pytest -q tests/functional/test_agent_guide.py -k test_each_word_is_said_where_it_first_stands'"
 expected_output = "changed: docs/guides/working-with-ai-agents.md says fgraph complete, fgraph land, main and Feature where each first stands and no more says open Task; tests/functional/test_agent_guide.py holds test_each_word_is_said_where_it_first_stands"
 created = 2026-12-17 18:38:08+00:00
+
+[[tasks]]
+id = "T-2073"
+state = "backlog"
+title = "Say the words of the vocabulary guide where it first uses them"
+description = "Changes docs/guides/vocabulary-and-business-model.md and tests/functional/test_vocabulary_guide.py (a test parametrized over term, category, workflow, relation; term and category pass on main and pin their first standing). A tried sample is the vocabulary part of /tmp/claude-1000/s/986183282182/scratchpad/U-0133.patch. Prose only: no line inside an sh fence changes. To mend at the gate: docs/guides/knowledge-and-decisions.md, docs/guides/teams-and-releases.md, docs/guides/working-with-ai-agents.md, tests/functional/test_knowledge_guide.py, tests/functional/test_release_guide.py, tests/functional/test_agent_guide.py, as the earlier Tasks. Out of bounds: README.md, docs/reference.md, the guides of U-0133."
+check = "bash -c 'uv run pytest -q tests/functional/test_vocabulary_guide.py -k test_each_word_is_said_where_it_first_stands'"
+expected_output = "changed: docs/guides/vocabulary-and-business-model.md says workflow and relation where each first stands; tests/functional/test_vocabulary_guide.py holds test_each_word_is_said_where_it_first_stands"
+created = 2026-12-17 18:38:15+00:00

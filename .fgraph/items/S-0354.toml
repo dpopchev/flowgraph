@@ -1,0 +1,26 @@
+id = "S-0354"
+state = "backlog"
+title = "A newcomer follows the guide to teams and releases"
+parent = "F-0059"
+realizes = 7
+about = [
+    "release",
+    "tracker",
+    "pull-request",
+]
+complexity = "medium"
+created = 2026-12-17 14:34:20+00:00
+depends_on = [
+    "S-0348",
+    "S-0349",
+]
+
+[criterion]
+given = "an empty directory, git, and fgraph on the path"
+when = "a newcomer follows the link of the pillar teams and releases in README.md and types the commands of the guide in order in one shell"
+invariants = [
+    "the guide says the problem it solves, when to use it and when not, before its first command",
+    "each command that needs no host exits as the guide says and prints the lines written under it, and a test runs them as written against a local bare remote alone",
+    "a landed Story is released as the next minor, its tag on the local remote",
+    "what needs Azure DevOps is marked so, names no real organization, and says the token is kept out of the record",
+]

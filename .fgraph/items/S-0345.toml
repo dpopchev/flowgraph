@@ -87,6 +87,15 @@ started = 2026-12-17 11:45:37+00:00
 completed = 2026-12-17 11:58:15+00:00
 commit = "6c304f664bd762cac7b32417693a18063435ad0c"
 
+[[tasks]]
+id = "T-2047"
+state = "backlog"
+title = "Refuse a rename of a term of the category relation to is-a or part-of"
+description = "Changes src/flowgraph/across/term_rename.py, tests/functional/test_declared_relation_name.py (new) and docs/reference.md (the refusal, beside that of the category relation given to is-a). Seen by the coordinator in a throwaway record: fgraph amend paid-by --name is-a exits 0 while order paid-by customer stands, the file of order then holds is-a under its declared relations, and fgraph relate order is-a customer --remove takes back only the relation of fgraph itself, so the declared one is held for good. The rename is refused with exit 2 and the words the amend of the category uses, for is-a and for part-of, with a relation that stands and with none, and no file changes, a test on each. A term with no category, or of another one, is renamed as before, a test too. To mend at the gate: src/flowgraph/across/term_amend.py, src/flowgraph/term/declared.py, tests/functional/test_declared_relation_held.py. Read only: src/flowgraph/term/model.py."
+check = "bash -c 'uv run pytest -q tests/functional/test_declared_relation_name.py'"
+expected_output = "changed: src/flowgraph/across/term_rename.py, where a term of the category relation takes neither is-a nor part-of as its new name"
+created = 2026-12-17 11:59:51+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Choices made by the coordinator where S-0345 says nothing, for the review of the developer. A relation is printed whole, order paid-by customer, from each of its three terms, so no word for the reverse is made up. Either end may be any term, of the process too. A relation of a term to itself and a loop are written, since a workflow may loop. An edge in fgraph graph has the kind relation and its name under a key of its own, so a relation may be named about or under with no mix-up. The category of a relation in use is not taken away, and nothing is dropped in silence. Once a record holds a declared relation, an fgraph with no such key refuses the record whole, as it does for a category. Not done: the node of a term in fgraph graph holds no category, and a file edited by hand whose relation is a term of another category is read and not refused. From the draft of opus-s0345 on 2026-12-17, tried whole: 11425 tests passed."

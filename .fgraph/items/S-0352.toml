@@ -19,6 +19,11 @@ depends_on = [
     "S-0349",
 ]
 
+[verified]
+answer = "yes"
+text = "Runs on main at f88573d40. The 38 commands of docs/guides/plan-and-deliver.md typed in order in an empty folder with no remote: each exits as the page says, the refused start and the refused commit with 2, and prints its lines; the Feature ends completed with its Story and its Upkeep landed and verified, the Upkeep blocked and unblocked on the way; the problem, the table of the five kinds and the use and non-use above the first command. By runs of its own: a Task of a blocked item cannot start, and the landing of the last item completes the Feature."
+on = 2026-12-17 16:44:27+00:00
+
 [criterion]
 given = "an empty directory, git, and fgraph on the path"
 when = "a newcomer follows the link of the pillar plan and deliver in README.md and types the commands of the guide in order in one shell"

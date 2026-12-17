@@ -29,10 +29,11 @@ the tag, as releases/TAG.toml, committed on main and pushed under the push
 (flowgraph.development.release_install).
 
 `[delivery] push` pushes the tag to the remote main tracks once it is made: a push that fails
-leaves the tag as it is, since a tag is never deleted. When the bump made a commit, main is
-pushed before the tag, so the remote holds the commit the tag names. Under `[delivery] main =
-"pull-request"` the caller gives the tail of the release that carries the bump by a
-record-pull-request in place of that push (tag_release).
+leaves the tag as it is, since a tag is never deleted. Main is pushed before the tag, so the
+remote holds the commit the tag names: at once when the bump made a commit, else when it holds
+commits the remote main lacks, read after a fetch (_main_pushed); a refusal there makes no tag.
+Under `[delivery] main = "pull-request"` the caller gives the tail of the release that carries
+the bump by a record-pull-request in place of that push (tag_release).
 
 A landing tags main too: flowgraph.development.release_tag.
 """
@@ -44,6 +45,7 @@ from flowgraph.development.approval import release_held
 from flowgraph.development.branch import MAIN
 from flowgraph.development.bump import BumpError, Committed, bump_release, bump_said, no_step
 from flowgraph.development.commit import OpenGit, ReleaseSteps, Said, WorkTree
+from flowgraph.development.delivery import release_unpushed
 from flowgraph.development.gate import RunGate
 from flowgraph.development.git import GitError
 from flowgraph.development.on_main import check_on_main
@@ -106,24 +108,42 @@ def _commits_alone(
     return steps.commits_since(version_text(last)) > 0
 
 
-def _bumped(work_tree: WorkTree, tag: str, config: Config, run_step: RunGate) -> str:
-    """Run the bump of the delivery and, when it made a commit, push main; the lines it says.
-
-    Raises ReleaseError for a bump refused, and GitError saying the version is bumped and main
-    is not pushed, no tag made, when git refuses the push.
-    """
+def _bumped(work_tree: WorkTree, tag: str, config: Config, run_step: RunGate) -> tuple[str, bool]:
+    """Run the bump of the delivery; the line it says, and whether it made a commit."""
     try:
         bumped = bump_release(config.delivery.bump, work_tree, tag, run_step)
     except BumpError as error:
         raise ReleaseError(str(error)) from error
-    said = bump_said(bumped)
-    if not (config.delivery.push and isinstance(bumped, Committed)):
-        return said
+    return bump_said(bumped), isinstance(bumped, Committed)
+
+
+def _check_tracked(work_tree: WorkTree, tag: str, config: Config) -> None:
+    """Under the push, before the bump, check main tracks a remote; raises GitError if not."""
+    if not config.delivery.push:
+        return
     try:
+        work_tree.landing.upstream(MAIN)
+    except GitError as error:
+        raise release_unpushed(tag, error, work_tree, config) from error
+
+
+def _main_pushed(work_tree: WorkTree, tag: str, config: Config, committed: bool) -> str:
+    """Push main before the tag under the push of the delivery; the line that says so.
+
+    A bump that made a commit pushes it at once. Otherwise the remote main is fetched and main is
+    pushed only when it holds commits the remote lacks, so a main the remote holds says nothing
+    and a main behind it is tagged as it is. Raises GitError (release_unpushed) saying main is
+    not pushed and the tag is not made, when main tracks no branch or git refuses the push.
+    """
+    if not config.delivery.push:
+        return ""
+    try:
+        if not committed and not work_tree.landing.ahead(MAIN):
+            return ""
         remote = work_tree.landing.push(MAIN)
     except GitError as error:
-        raise GitError(f"{error} -- {MAIN} is not pushed, {tag} is not made") from error
-    return f"{said}pushed {MAIN} to {remote}\n"
+        raise release_unpushed(tag, error, work_tree, config) from error
+    return f"pushed {MAIN} to {remote}\n"
 
 
 # What makes a release once its tag is computed, given the tag, the lines of the work items it
@@ -145,7 +165,12 @@ def released_by_push(
 
     A push of the tag git refuses is the error line, after the install, with the status 2.
     """
-    bumped = _bumped(work_tree, tag, config, run_step)
+    _check_tracked(work_tree, tag, config)
+    bumped, committed = _bumped(work_tree, tag, config, run_step)
+    try:
+        bumped += _main_pushed(work_tree, tag, config, committed)
+    except GitError as error:
+        return Said(bumped, f"fgraph: error: {error}\n", NOT_PUSHED)
     steps = work_tree.release
     sha = steps.make_tag(tag, f"release {tag}", MAIN)
     pushed, refused = pushed_or_refused(steps, tag, sha, config)

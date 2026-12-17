@@ -12,6 +12,7 @@ from flowgraph.development import GitError
 from flowgraph.development.commit import ReleaseSteps, Said, WorkTree
 from flowgraph.development.release import ReleaseError, UnverifiedError, release_trunk
 from flowgraph.development.scope import NotOnMainError
+from flowgraph.development.steps import NO_LANDING
 from flowgraph.development.version import Bump, VersionError
 from flowgraph.record import Config, make_config
 from flowgraph.store.store import Store
@@ -114,6 +115,11 @@ def work_tree(
         find_branches=never,
         find_worktree=never,
         find_worktrees=never,
+        landing=replace(
+            NO_LANDING,
+            upstream=lambda _: ("origin", "refs/heads/main"),
+            ahead=lambda _: [],
+        ),
         release=ReleaseSteps(
             find_tags=lambda _: list(tags),
             holds_commit=lambda _, commit: (commit in held) if commit.startswith("c") else None,

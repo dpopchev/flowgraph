@@ -9,11 +9,12 @@ A landing through a pull request pushes the branch of the work item instead, by 
 
 from collections.abc import Callable
 
+from flowgraph.development.approval import release_held
 from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import WorkTree
 from flowgraph.development.git import GitError
 from flowgraph.development.way import LandError
-from flowgraph.record import DELIVERY_PUSH
+from flowgraph.record import DELIVERY_PUSH, Config
 from flowgraph.record.config_key import DELIVERY_MAIN
 
 # The marker in the words of the remote when its policy refuses a push of main (Azure DevOps).
@@ -64,6 +65,28 @@ def pushed_at_merge(item: str, sha: str, work_tree: WorkTree) -> str:
         line = _policy_line(item, error, work_tree)
         raise GitError(f"{error} -- {MAIN} is not pushed -- {_merged(item, sha)}{line}") from error
     return f"pushed {MAIN} to {remote}\n"
+
+
+def release_unpushed(tag: str, error: GitError, work_tree: WorkTree, config: Config) -> GitError:
+    """The refusal of a release whose main git would not push before its tag: the words of git,
+    that main is not pushed and the tag is not made, then the way back.
+
+    A policy refusal ends on a line of its own that names the key, since the push by hand is
+    refused too; any other ends on the command that pushes main. Both end on the command that
+    takes the release up again, with --approved where the developer approves a release.
+    """
+    again = f"fgraph release --version {tag}{' --approved' if release_held(config) else ''}"
+    said = f"{error} -- {MAIN} is not pushed, {tag} is not made"
+    try:
+        remote, _ = work_tree.landing.upstream(MAIN)
+    except GitError:
+        return GitError(
+            f"{said} -- run git push --set-upstream <remote> {MAIN}, or fgraph config set "
+            f"{DELIVERY_PUSH} false, then run {again}"
+        )
+    if policy_refused(error):
+        return GitError(f"{said}\n{_policy_key(remote)}, then run {again}")
+    return GitError(f"{said} -- {_push_by_hand(work_tree)}, then run {again}")
 
 
 def policy_refused(error: GitError) -> bool:

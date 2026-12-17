@@ -34,13 +34,15 @@ commit = "1fefac2815951cf3f2fc0562d5aaeaffcbd7447c"
 
 [[tasks]]
 id = "T-2056"
-state = "started"
+state = "completed"
 title = "Move the passages on knowledge, vocabulary, code and agents under a heading for each command"
 description = "Changes docs/reference.md, as the Task before: passages moved whole, each under the command it tells of, the sentences a move breaks mended, no line lost. Read only: tests/functional/page_commands.py, tests/functional/test_mcp_workflow.py, tests/across/test_keys_in_docs.py. Out of bounds: README.md, docs/quickstart.md, docs/agents.md, docs/domain-model.md, src/."
 check = "bash -c 'for c in note place verify knowledge show about terms relate graph shortfall brief hand scope goal context mcp; do grep -qxF \"### fgraph $c\" docs/reference.md && grep -qF \"(#fgraph-$c)\" docs/reference.md || exit 1; done'"
 expected_output = "changed: docs/reference.md, where the groups Knowledge and decisions, Vocabulary and business model, In sync with the code and Working with AI agents hold their commands, each under its heading"
 created = 2026-12-17 15:15:35+00:00
 started = 2026-12-17 15:35:39+00:00
+completed = 2026-12-17 15:37:05+00:00
+commit = "28d77ccc46f53da2b4fc2f344e68795898034dff"
 
 [[tasks]]
 id = "T-2057"

@@ -237,6 +237,17 @@ class FakeGit:
         origin.heads["main"] = sha
         return sha
 
+    def squash_on_origin(self, branch: str, message: str) -> str:
+        """Squash the branch into main on the origin, as a host does: one commit of main alone
+        that holds the work of the branch and none of its commits; the sha."""
+        origin = self.remote()
+        ours, theirs = self.commits[origin.heads["main"]], self.commits[origin.heads[branch]]
+        tree = self.merged_tree(ours, theirs, branch)
+        sha = hashlib.sha1(f"{len(self.commits)} {message}".encode()).hexdigest()
+        self.commits[sha] = Commit(sha, message, tree, (ours.sha,), ours.after | {ours.sha})
+        origin.heads["main"] = sha
+        return sha
+
     def commit_on_origin(self, name: str, content: str, message: str) -> str:
         """Commit the file on main on the origin, as another developer does; the sha."""
         origin = self.remote()

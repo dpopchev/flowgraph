@@ -15,7 +15,7 @@ from flowgraph.tracker.port import PullRequestAsked
 from tests.functional.command import Outcome
 from tests.functional.fake_git import FakeGit
 from tests.functional.land_record_setup import PULLS, RECORD, merging, takes_pull_requests
-from tests.tracker.landing import LAND, fgraph
+from tests.tracker.landing import BRANCH, LAND, fgraph
 from tests.tracker.pushed import FakeTracker
 
 pytestmark = pytest.mark.functional
@@ -84,7 +84,7 @@ class TestRefused:
         assert (landed.status, lines[4].startswith("landed S-0001 at "), lines[5:]) == (
             2,
             True,
-            ["run: an action -> another"],
+            ["run: an action -> another", f"deleted {BRANCH} from origin"],
         )
 
     def test_the_error_says_it_is_landed_and_names_fgraph_record_push(

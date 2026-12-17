@@ -28,6 +28,7 @@ HEAD = (
     f"pushed {BRANCH} to origin\nopened its pull request: {URL}\napproved its pull request\n"
     "its completion was refused by a policy of the repository: build must succeed\n"
 )
+DELETED = f"deleted {BRANCH} from origin\n"
 BUILD = "S-0001 is not completed: the build the repository requires of its pull request"
 STILL = f"{BUILD} has not succeeded yet -- run fgraph land S-0001 again once it has succeeded\n"
 FAILED = f"{BUILD} failed -- run fgraph land S-0001 again once it has succeeded\n"
@@ -116,7 +117,7 @@ class TestTheBuildSucceedsWhileTheLandingWaits:
         self, outcome: Outcome, repo: FakeGit
     ) -> None:
         at = repo.remote().heads["main"][:7]
-        said = f"{HEAD}{COMPLETED}landed S-0001 at {at}\nrun: an action -> another\n"
+        said = f"{HEAD}{COMPLETED}landed S-0001 at {at}\nrun: an action -> another\n{DELETED}"
         assert outcome == Outcome(0, said, "")
 
     def test_it_reads_the_pull_request_every_10_s(self, outcome: Outcome, clock: Clock) -> None:
@@ -129,7 +130,7 @@ def test_a_build_that_passes_between_the_refusal_and_the_next_ask_lands_in_the_s
     clock = Clock(then=tracker.refuses.clear)
     outcome = landing(tmp_path, repo, tracker, Policy.BUILD_PENDING, clock)
     at = repo.remote().heads["main"][:7]
-    said = f"{HEAD}{COMPLETED}landed S-0001 at {at}\nrun: an action -> another\n"
+    said = f"{HEAD}{COMPLETED}landed S-0001 at {at}\nrun: an action -> another\n{DELETED}"
     assert (outcome, clock.waits) == (Outcome(0, said, ""), [10])
 
 
@@ -142,7 +143,7 @@ def test_a_pull_request_merged_meanwhile_is_not_said_completed_by_the_run(
     clock = Clock(then=merged)
     outcome = landing(tmp_path, repo, tracker, Policy.BUILD_PENDING, clock)
     at = repo.remote().heads["main"][:7]
-    said = f"{HEAD}landed S-0001 at {at}\nrun: an action -> another\n"
+    said = f"{HEAD}landed S-0001 at {at}\nrun: an action -> another\n{DELETED}"
     assert (outcome, clock.waits) == (Outcome(0, said, ""), [10])
 
 

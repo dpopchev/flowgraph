@@ -52,7 +52,7 @@ def test_a_rerun_approves_completes_and_lands(
     assert outcome == Outcome(
         0,
         f"approved its pull request\ncompleted its pull request\n"
-        f"landed S-0001 at {at}\nrun: an action -> another\n",
+        f"landed S-0001 at {at}\nrun: an action -> another\ndeleted {BRANCH} from origin\n",
         "",
     )
 

@@ -41,7 +41,7 @@ from dataclasses import replace
 from functools import partial
 from pathlib import Path
 
-from flowgraph.command import land_governed, land_pull, land_record
+from flowgraph.command import land_governed, land_pull, land_record, land_remote
 from flowgraph.command.land_checks import (
     Landing,
     branch_to_land,
@@ -228,8 +228,10 @@ def land_item(
     said = f"landed {text} at {sha}\n{run}{governed}{with_it}"
     if written.branch is not None:
         said += branch_started(written.branch, work_tree)
+    cut = land_remote.cut(way, text, branch, pull, work_tree)
     installed = installed_at_end(text, work_tree, run_gate, store, now, record, config)
-    out = opened + said + at_merge + installed.out
+    installed = replace(installed, warning=cut.warning + installed.warning)
+    out = opened + said + cut.out + at_merge + installed.out
     if pushes:
         try:
             delivery.pushed(text, sha, work_tree)

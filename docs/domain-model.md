@@ -4845,6 +4845,24 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   Run again while the pull request is open, under agent it is neither
   published nor opened again but approved and completed under the gate
   (S-0283#1); under developer it only waits.
+  Once the work item is completed and its local branch removed, the landing cuts
+  the branch it published from the remote `main` tracks
+  (`src/flowgraph/command/land_remote.py`), with a tracker or without, under either
+  approver (S-0342). It reads the commit the branch is at there (`git ls-remote`),
+  and deletes it with one `git push --force-with-lease=refs/heads/<branch>:<commit>
+  :refs/heads/<branch>` when that commit is the last of the source branch the
+  tracker holds for the merged pull request, as after a squash or a rebase of the
+  host, or when `main` holds it; so a branch pushed to after the merge, or moved
+  between the read and the push, is refused by git as stale and stays with its
+  new commit. The landing says `deleted <branch> from <remote>`, or `left <branch>
+  on <remote>: it holds a commit main lacks` (also where the tracker gave no
+  source commit after a squash), or `left <branch> on <remote>: it moved while it
+  was read`; a branch gone already, as where the host deletes it at the merge, is
+  silent. Only the branch `wi/<id>-...` of this very work item is ever
+  deleted, never `main`, `fgraph/record` or the branch of another work item. A
+  read or a deletion git refuses is a warning on the error output with the push
+  that deletes the branch at that commit alone, and the exit status of the
+  landing is as it was.
 - The gate of the record, when `[development] gate` names one, is a step of
   every way, run on the merge held once the work item is checked to
   complete: before the commit of a `merge-commit` or a `squash`, and before

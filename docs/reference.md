@@ -2478,8 +2478,30 @@ fgraph land S-0001
 # completed its pull request
 # landed S-0001 at 3e9ae5c
 # run: a Story is added -> fgraph status lists it under Backlog
+# deleted wi/S-0001-raise-the-stories-fgraph from origin
 # carried 1 commit of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 at 5d1e0a2
 ```
+
+A landing through a pull request, with a tracker or without, cuts the branch it
+published from the remote once the work item is completed and its local branch
+removed: the line `deleted <branch> from <remote>` follows the lines of the
+work item. The branch is deleted where it is at the last commit of the source
+branch the tracker holds for the merged pull request, as after a squash or a
+rebase of the host, or where `main` holds it; one that holds a commit `main`
+lacks, as when it was pushed to after the merge, stays, and `left <branch> on
+<remote>: it holds a commit main lacks` says so; one that moved between the read
+and the push stays too, as `it moved while it was read`. A branch the host
+deleted at the merge is no error and says nothing. A deletion the remote refuses
+leaves the landing whole with its exit status, and one warning names the push
+that deletes it at that commit alone:
+
+```sh
+# fgraph: warning: git push --quiet --force-with-lease=refs/heads/wi/S-0001-raise-the-stories-fgraph:3e9ae5c... origin :refs/heads/wi/S-0001-raise-the-stories-fgraph failed: ... -- wi/S-0001-raise-the-stories-fgraph stays on origin, delete it with: git push origin --force-with-lease=refs/heads/wi/S-0001-raise-the-stories-fgraph:3e9ae5c... :refs/heads/wi/S-0001-raise-the-stories-fgraph
+```
+
+Only the branch `wi/<id>-...` of that work item is ever deleted: never `main`,
+`fgraph/record` or the branch of another work item. The branches left by earlier
+landings are not touched.
 
 Under `delivery.tag = "close"` or `"feature-close"` the tag of the landing waits
 for that carry: it is made on the head of `main`, which the remote `main` holds

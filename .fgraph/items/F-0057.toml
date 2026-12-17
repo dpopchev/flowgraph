@@ -128,3 +128,17 @@ about = [
 supersedes = [
     "F-0057#8",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A landing, a verify and fgraph record push work on a real host that refuses direct pushes of main: in cal-parser on Azure DevOps, with a blocking build as its one policy, fgraph 0.64.0 landed a work item with its completion on the remote main, carried 5 record-pull-requests of 1 to 6 commits in 74 to 88 s each, every one with a merge commit the policy took, and answered a read through fgraph mcp in under 4 s while the landing ran; after a verify the remote lacked 1 commit, after the push none. Run by the session of cal-parser on 2026-12-17 (inbox note cal-parser-pull-request-mode). The landing took two runs and not one: filed as a Bug on the landings under a blocking build. A landing there costs two pull requests and four runs of the pipeline, which a path filter of the build policy on the record would lower, the developer's to set. Not known still: a policy that asks for a reviewer or limits the merge types, an open record-pull-request whose branch moves, and the push of a tag. Open for the developer: whether fgraph deletes the branch wi/ of a landed work item from the remote, where 25 had to be deleted by hand, and fgraph/record, which each carry takes up again."
+noted = 2026-12-17 08:07:31+00:00
+mark = "open"
+about = [
+    "record-pull-request",
+    "landing",
+    "delivery",
+]
+supersedes = [
+    "F-0057#9",
+]

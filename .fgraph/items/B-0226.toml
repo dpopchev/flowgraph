@@ -1,5 +1,5 @@
 id = "B-0226"
-state = "backlog"
+state = "started"
 title = "Cut the starts refused for a key of the configuration two Tasks name from every one to none"
 about = [
     "task",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-17 07:34:36+00:00
+started = 2026-12-17 08:22:01+00:00
+agent = "haiku-b0226"
 filed_during = "S-0341"
 
 [criterion]

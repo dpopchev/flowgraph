@@ -1,4 +1,4 @@
-"""The checks of a landing and the tag it makes at the merge, before the write that completes.
+"""The checks of a landing and the tag it makes, at the merge or after the carry of its record.
 
 Split from `flowgraph.command.land`, which takes the steps of a landing in order.
 """
@@ -11,8 +11,11 @@ from flowgraph import work_item
 from flowgraph.command.complete import completed_with
 from flowgraph.criterion import Decision, make_commit
 from flowgraph.development import delivery
-from flowgraph.development.commit import WorkTree
-from flowgraph.development.release_tag import release_landing, tags_landing
+from flowgraph.development.approval import release_held
+from flowgraph.development.branch import MAIN
+from flowgraph.development.commit import Said, WorkTree
+from flowgraph.development.git_command import GitError
+from flowgraph.development.release_tag import landing_version, release_landing, tags_landing
 from flowgraph.development.way import Check, LandError
 from flowgraph.feature import CompletedFeature
 from flowgraph.item.commands import ToBranch
@@ -21,6 +24,9 @@ from flowgraph.parent import Standalone
 from flowgraph.record import Config, Now
 from flowgraph.store.store import Store
 from flowgraph.work_item import WorkItemId, work_item_id_text
+
+# The status of a landing whose tag or its push is refused after its completion.
+NOT_TAGGED = 2
 
 # A commit that stands for the merge commit while the complete is only checked.
 UNMERGED = make_commit("0000000")
@@ -75,20 +81,56 @@ def check_completes(item_id: WorkItemId, decision: Decision | None, landing: Lan
     completed_feature(item_id, decision, landing)
 
 
-def tag_at_merge(
-    item_id: WorkItemId, sha: str, decision: Decision | None, landing: Landing, config: Config
-) -> str:
-    """The lines of the tag a landing makes once merged, before the write that completes.
+def tag_asked(
+    item_id: WorkItemId, decision: Decision | None, landing: Landing, config: Config
+) -> bool:
+    """Whether the landing tags main: under `delivery.tag` feature-close the completion that will
+    complete a Feature, under close a work item standing alone too (`tags_landing`).
 
-    What it tags is `tags_landing`: under `delivery.tag` feature-close the completion that will
-    complete a Feature, under close a work item standing alone too; no line is said otherwise.
+    Asked before the write that completes, since it reads the work item as the merge brought it.
     """
     closes = completed_feature(item_id, decision, landing) is not None
     alone = isinstance(landing.store.load_work_item(item_id).parent, Standalone)
-    if not tags_landing(config.delivery.tag, alone, closes):
-        return ""
+    return tags_landing(config.delivery.tag, alone, closes)
+
+
+def tag_made(item_id: WorkItemId, sha: str, landing: Landing, config: Config) -> str:
+    """Tag main for the landing of the work item at that commit and push the tag under the push
+    of the delivery; the lines it says. Raises GitError, saying the work item is merged and not
+    completed when it is called before the write that completes."""
     tag = partial(release_landing, item_id.kind, sha, landing.store, landing.work_tree.release)
     return delivery.tagged_at_merge(work_item_id_text(item_id), sha, partial(tag, config))
+
+
+def tagged_after_carry(
+    item_id: WorkItemId,
+    sha: str,
+    landing: Landing,
+    config: Config,
+    after_carry: bool,
+    on_remote: bool,
+) -> Said:
+    """The tag of a landing on a main that takes pull requests alone, made once its record is
+    carried (`after_carry`; no line otherwise): on the head of main, which the remote main holds
+    (`on_remote`), then pushed.
+
+    With the remote main lacking commits of main, as a record-pull-request left open or a carry
+    refused leaves it, nothing is tagged: one line says the tag and the release that makes it.
+    A tag or its push git refuses is said on the error output with the status 2, the work item
+    landed.
+    """
+    text = work_item_id_text(item_id)
+    if not after_carry:
+        return Said("")
+    if not on_remote:
+        tag = landing_version(item_id.kind, landing.store, landing.work_tree.release)
+        held = f"{tag} is not tagged: {MAIN} holds commits its remote lacks"
+        approved = " --approved" if release_held(config) else ""
+        return Said(f"{held} -- run fgraph release --version {tag}{approved}\n")
+    try:
+        return Said(tag_made(item_id, sha, landing, config))
+    except GitError as error:
+        return Said("", f"fgraph: error: {error} -- {text} is landed at {sha}\n", NOT_TAGGED)
 
 
 def check_lands(completes: Check, passes: Check) -> None:

@@ -70,6 +70,14 @@ def tags_landing(tag: TagAt, alone: bool, closes: bool) -> bool:
             assert_never(unreachable)
 
 
+def landing_version(kind: Kind, store: Store, steps: ReleaseSteps) -> str:
+    """The tag a landing of a work item of that kind makes: the next version after the last v* tag,
+    counting the kinds completed since it and the kind landed."""
+    last = last_version(steps.find_tags(RELEASE_TAGS))
+    bump = bump_of([*kinds_since(store, last, steps), kind])
+    return version_text(next_version(last, bump or Bump.PATCH))
+
+
 def release_landing(kind: Kind, sha: str, store: Store, steps: ReleaseSteps, config: Config) -> str:
     """Tag main for the landing of a work item of that kind at that commit; the lines it says.
 
@@ -83,8 +91,7 @@ def release_landing(kind: Kind, sha: str, store: Store, steps: ReleaseSteps, con
     if last is not None and steps.holds_commit(version_text(last), sha):
         tag, at = version_text(last), sha
     else:
-        bump = bump_of([*kinds_since(store, last, steps), kind])
-        tag = version_text(next_version(last, bump or Bump.PATCH))
+        tag = landing_version(kind, store, steps)
         try:
             at = steps.make_tag(tag, f"release {tag}", MAIN)
         except GitError as error:

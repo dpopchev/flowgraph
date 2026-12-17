@@ -12,12 +12,15 @@ start of the next work item, the progress line of the install) by `carry` of
 `flowgraph.command.record_pull_request`. With `push` off nothing is carried, and the record waits
 for fgraph record push. A carry that fails after the completion keeps the lines of the landing,
 says the work item is landed and names fgraph record push, with the status 2.
+The tag of the landing waits for the carry (`flowgraph.command.land_checks`): the remote main
+holds the head of main once the record is carried, and a carry left open or refused tags nothing.
 """
 
 from pathlib import Path
 
 from flowgraph.command.record_pull_request import (
     COMMAND,
+    LeftOpen,
     OutsideRecordError,
     carried_lines,
     carry,
@@ -91,19 +94,20 @@ def carried_at_end(
     open_tracker: OpenTracker,
     now: Now,
     wait: Wait,
-) -> Said:
+) -> tuple[Said, bool]:
     """Carry the record of the landing of that item at that sha to the remote main by its
-    record-pull-request; the line that says it.
+    record-pull-request; the line that says it, and whether the remote main then holds main.
 
     Under the approver developer `carry` opens the record-pull-request, or takes up the open one,
     and leaves it open with the lines that ask for its merge; nothing is approved, completed or
     waited for. A carry refused, by git, the tracker, a key, a token or a commit outside the
     record, is said on the error output with the status 2, the work item landed and fgraph record
-    push named; nothing is raised, so the lines of the landing are kept.
+    push named; nothing is raised, so the lines of the landing are kept. A record-pull-request
+    left open and a carry refused leave the remote main lacking commits of main.
     """
     try:
         done = carry(work_tree, record, config, open_tracker, now, wait)
     except (GitError, TrackerError, OutsideRecordError, ConfigError, TokenMissingError) as error:
         landed = f"{item} is landed at {sha}, its record is not carried -- run {COMMAND}"
-        return Said("", f"fgraph: error: {error} -- {landed}\n", NOT_CARRIED)
-    return Said(carried_lines(done))
+        return Said("", f"fgraph: error: {error} -- {landed}\n", NOT_CARRIED), False
+    return Said(carried_lines(done)), not isinstance(done, LeftOpen)

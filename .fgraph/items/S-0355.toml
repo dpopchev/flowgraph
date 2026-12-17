@@ -47,10 +47,12 @@ commit = "2d54c7afaa52fd0a7ea60a9b977848029f03f81e"
 
 [[tasks]]
 id = "T-2074"
-state = "started"
+state = "completed"
 title = "Correct the opening sentences and list lines that say less than their command takes"
 description = "Changes docs/reference.md and tests/functional/test_reference_headings.py. A review on 2026-12-17 found 18 of the 78 texts T-2066 and T-2067 wrote false or misleading; the corrections and their evidence are in /tmp/claude-1000/s/986183282182/scratchpad/S-0355-corrections.md. The new test has one case per corrected sentence, each with a phrase the true sentence holds (amend --deviation, remove a Task, block a work item, land pull-request approves, land tag feature-close, relate a term of the category relation, and so on), failing on the branch as it is. Each sentence is checked against fgraph X --help before it is written. No heading, anchor or fenced block changes. Read only: src/flowgraph/command. Out of bounds: README.md, docs/guides."
 check = "bash -c 'uv run pytest -q tests/functional/test_reference_headings.py -k \"names_what_its_command_takes or names_its_command or says_in_words\"'"
 expected_output = "changed: docs/reference.md, the opening sentences of amend, remove, start, block, unblock, add spike, relate, land, land merge, land pull-request and land tag and the list lines of amend, remove, start, block, unblock, relate and about say what each command takes; tests/functional/test_reference_headings.py holds test_an_opening_sentence_names_what_its_command_takes"
 created = 2026-12-17 19:13:40+00:00
 started = 2026-12-17 19:14:15+00:00
+completed = 2026-12-17 19:27:34+00:00
+commit = "18797d38ef34c33b6b1717fc6f1f94ccd314225d"

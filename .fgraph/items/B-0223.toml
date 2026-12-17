@@ -1,0 +1,15 @@
+id = "B-0223"
+state = "backlog"
+title = "Cut the conflicts of fgraph sync that name a file with an accent in the octal quoting of git from every one to none"
+about = [
+    "worktree",
+    "development",
+]
+created = 2026-12-17 00:09:50+00:00
+filed_during = "B-0214"
+
+[criterion]
+observed = "fgraph sync exits 2 with main does not merge into wi/S-0001-say-hello: conflict in \"caf\\303\\251.txt\" -- nothing is merged, the branch is as it was"
+expected = "the same line and exit with the name as the disk spells it: conflict in café.txt, as fgraph brief --not-named prints it"
+steps = "git init -b main r; cd r; git commit --allow-empty -m 'chore: start'; fgraph init; fgraph config set development.enabled true; fgraph add story 'Say hello' --given g --when w --then t; fgraph add task 'Write it' --parent S-0001 --output 'café.txt holds it' --check 'test -f café.txt'; fgraph start S-0001; echo A > café.txt; git add -A; git commit -m 'feat: a'; cd ../r.worktrees/S-0001-say-hello; echo B > café.txt; git add -A; git commit -m 'feat: b'; fgraph sync"
+seen_on = "0.63.0"

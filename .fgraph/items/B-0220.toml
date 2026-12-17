@@ -28,3 +28,13 @@ description = "It changes src/flowgraph/command/land.py (no tag at the merge und
 check = "uv run pytest -q tests/functional/test_land_record_tag.py"
 expected_output = "src/flowgraph/command/land.py: under delivery.main = \"pull-request\" with delivery.push true, a landing that delivery.tag asks a tag of carries the record first and then tags the head of main, which the remote main holds, and pushes the tag; with the record-pull-request left open or the carry refused it makes no tag and ends on v0.1.0 is not tagged: main holds commits its remote lacks -- run fgraph release --version v0.1.0, with the exit status of today"
 created = 2026-12-17 01:59:10+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph release with delivery.main not set can push a tag for a commit the remote main lacks: it tags the head of main and pushes the tag alone. Shown by sonnet-b0220 on 2026-12-17 on real git with a local bare remote whose hook refuses main with TF402455: tagged v0.1.0 at f89ede0, pushed v0.1.0 to origin, exit 0, while main of the remote was 8 commits behind and no branch of it held the tag. It is the case S-0338#1 leaves out. Open for the developer: whether a release should then tag nothing and name delivery.main, push main first, or stay as it is. Open beside it: the line of B-0220 names fgraph release --version and not fgraph verify, which the release asks for first."
+noted = 2026-12-17 01:59:13+00:00
+mark = "open"
+about = [
+    "release",
+    "delivery",
+]

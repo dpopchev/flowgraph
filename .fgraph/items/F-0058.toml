@@ -33,3 +33,11 @@ supersedes = [
     "Q-0019#2",
     "Q-0019#3",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "F-0058 is worked before the rest of the Backlog, beside B-0227, wherever its work items share no file with one that is started; S-0342 comes after it or beside it on the same rule, with no question between two items. Decided by the developer on 2026-12-17."
+noted = 2026-12-17 09:05:03+00:00
+about = [
+    "feature",
+]

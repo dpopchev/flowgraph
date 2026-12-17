@@ -21,3 +21,8 @@ invariants = [
 kind = "finding"
 text = "The guide to findings and decisions has three more words a first reader met before they were said (runner of S-0351, 2026-12-17): supersedes, used before step 7 says it; live, used before step 9 says --live; AI agent, never said. Its drafter weighs them with the six of the criterion."
 noted = 2026-12-17 16:58:11+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The guide to teams and releases uses words a first reader met unsaid (runner of S-0354, 2026-12-17): pull request, branch, Bug and cycle time; checkout is said after its first use. Its drafter weighs them with the others."
+noted = 2026-12-17 17:18:54+00:00

@@ -25,10 +25,12 @@ invariants = [
 
 [[tasks]]
 id = "T-2052"
-state = "started"
+state = "completed"
 title = "Write the category of a term on its node in fgraph graph"
 description = "Changes src/flowgraph/graph/view.py (the node and the docstring that lists its keys), tests/functional/test_graph_term_category.py (new), tests/functional/test_declared_relation_listed.py (its paid-by is a term of the category relation, so its node now says so), docs/reference.md and docs/domain-model.md (the keys of a node of fgraph graph). A test on each: the categories workflow, activity, actor and relation on their nodes, no such key on a term with none, on a Story, a Feature, a Task and a knowledge line, the same categories with --side project, the category on a node that --side process marks outside, one taken back gone from its node after it was there, and the whole text of fgraph graph of a record with no category equal to a text written in the test, taken from the code before the change. Read only: src/flowgraph/graph/side.py, src/flowgraph/term/category.py, tests/functional/command.py. Out of bounds: src/flowgraph/graph/read.py, the tracker, fgraph shortfall."
 check = "bash -c 'uv run pytest -q tests/functional/test_graph_term_category.py'"
 expected_output = "changed: src/flowgraph/graph/view.py, where the node of a term holds the key category after its side, only where the term has one"
 created = 2026-12-17 14:34:36+00:00
 started = 2026-12-17 14:37:08+00:00
+completed = 2026-12-17 14:43:36+00:00
+commit = "0476d8bf1226d01be7f2555a3c5c1f93452737c0"

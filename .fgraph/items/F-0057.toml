@@ -1,5 +1,5 @@
 id = "F-0057"
-state = "started"
+state = "completed"
 title = "Raise the commits of the record that fgraph itself brings to a main which takes pull requests alone from none to every one"
 description = "Asked by the coordinator of cal-parser on 2026-12-16 on the word of the developer (inbox note cal-parser-protected-main). A blocking build policy on main in Azure Repos refuses every direct push with TF402455, and fgraph 0.61.0 writes the record as commits on main and pushes main at a landing, so S-0004 of cal-parser merged and could not complete, about 25 tool calls of diagnosis, and three pull requests of the record were made by hand. Decided there by the developer (record-pr): the record reaches main by a pull request of its own, over granting the bypass of the policy and over pushing nothing. Constraints: the policy stays blocking; history goes forward only, with merge commits; a pull request of the record holds .fgraph/ alone, and a record commit beside a change of any other file is refused; one for each batch. Proposed there: a key as delivery.main = \"pull-request\", a command as fgraph record push, and the line: carried N record commits to main by PR ID at SHA. Left out: the policy of the repository and the triggers of its pipeline, which are the developer's. Not planned yet: its work items are drafted once the developer orders it."
 about = [
@@ -11,6 +11,8 @@ about = [
 ]
 created = 2026-12-16 13:15:11+00:00
 started = 2026-12-16 19:43:33+00:00
+completed = 2026-12-17 05:59:02+00:00
+commit = "0e4a78470"
 criteria = [
     "A team whose main refuses every direct push lands a work item with fgraph land, exit 0, and the remote main holds its completion through one pull request of the record",
     "A developer brings the moves made since, as a verify, a tracker push or a filing, to the remote main with one command and one pull request, never one for each move",

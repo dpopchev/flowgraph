@@ -4,6 +4,7 @@ title = "Cut the keys fgraph config show lists that the key list of docs/domain-
 about = [
     "configuration",
 ]
+complexity = "low"
 created = 2026-12-16 20:28:02+00:00
 filed_during = "S-0334"
 

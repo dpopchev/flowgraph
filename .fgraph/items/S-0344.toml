@@ -56,3 +56,13 @@ description = "Changes src/flowgraph/mcp/planning.py (the tool amend), src/flowg
 check = "bash -c 'uv run pytest -q tests/mcp/tools/test_category_tools.py tests/mcp/tools/test_listed_size.py && grep -qF \"fgraph amend customer --category actor\" docs/reference.md && grep -qF \"S-0344\" docs/domain-model.md'"
 expected_output = "changed: src/flowgraph/mcp/planning.py, where the tool amend takes the category, as the tool terms does in src/flowgraph/mcp/terms.py, and docs/reference.md says both"
 created = 2026-12-17 09:32:46+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Once one term of a record has a category, every fgraph older than the release that brings it refuses the whole record with exit 2, category is no key of the file, as it does for a key of the configuration it does not know (run on 0.65.0 by the drafter sonnet-s0344 on 2026-12-17): each fgraph mcp and fgraph watch of that repository is restarted on the new version before the first category is written. Choices made by the coordinator where the Story says nothing, for the review of the developer: a category is for a term of the project alone; fgraph add term takes none, so it is given by an amend after it; fgraph show and fgraph about of a term print it; a term of the business that nothing is about is still named by fgraph shortfall, as the nudge to tie it to work."
+noted = 2026-12-17 09:32:52+00:00
+mark = "open"
+about = [
+    "term",
+    "category",
+]

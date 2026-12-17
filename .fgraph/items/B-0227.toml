@@ -50,3 +50,14 @@ about = [
     "landing",
     "pull-request",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Whether a landing on a real host sees a required build as one to come is not shown: the address of the evaluations, their six statuses and the type ids of the build, the required reviewers and the approval count are those of the public documentation of Azure DevOps, read on 2026-12-17, which shows no sample answer. Not known: how soon after the pull request is opened its evaluations are listed, whether the vote just given is in them, and the answer in full; a list with nothing unmet is therefore asked again and not given up. To be shown by a landing in cal-parser once a release holds B-0227. Open for the developer beside it, from the draft of sonnet-b0227: a landing held by a failed build exits 0 as every wait does; fgraph record push still waits 5 minutes on a review or a failed build; a second run passes the whole gate again though the head that passed it is the same."
+noted = 2026-12-17 08:48:02+00:00
+mark = "open"
+about = [
+    "landing",
+    "pull-request",
+    "tracker",
+]

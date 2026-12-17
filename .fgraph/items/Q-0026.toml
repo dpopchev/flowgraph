@@ -13,3 +13,13 @@ filed_during = "S-0334"
 
 [criterion]
 hypothesis = "if main-takes means how the remote main takes the commits of main, by a push or by pull requests alone, merge-kind means how a completion merges a pull request, by the default of the repository or with a merge commit, and bump-commit means the commit delivery.bump makes before a release tags, then S-0334, S-0336, their files and the docs use each word with that one meaning, and a reader needs it beside the terms delivery, pull-request, record-pull-request and release"
+
+[[tasks]]
+id = "T-2005"
+state = "backlog"
+title = "Note the proposed answer on the three words main-takes, merge-kind and bump-commit"
+description = "Read every use of the three words, and of the same ideas under other words, in the code, the tests, the docs and the record, and compare each with the meaning the hypothesis gives. Say for each word whether a reader of the docs or of what a command prints meets it, and whether the present terms delivery, pull-request, record-pull-request and release say it already. Out of bounds: adding a term, and any change of a file outside the record."
+check = "fgraph show Q-0026 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
+guard = true
+expected_output = "a progress note on Q-0026 with the proposed answer, yes or no, the proposed decision for each of the three words with its meaning and relation where it is a term, and the uses read that show it"
+created = 2026-12-17 01:03:06+00:00

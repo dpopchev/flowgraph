@@ -50,6 +50,20 @@ def check_side_alone(args: argparse.Namespace) -> None:
         raise NoSuchPartError(f"{args.id} has no {listed(beside)}: --side is given alone")
 
 
+def check_category_alone(args: argparse.Namespace) -> None:
+    """Raise NoSuchPartError for a --category on the id of an item or given beside another part."""
+    if not is_term_id(args.id):
+        raise NoSuchPartError(f"{args.id} has no category: only a term is given one by it")
+    beside = (
+        *(("--means",) if args.means is not None else ()),
+        *(("--side",) if args.side is not None else ()),
+        *means_beside(args),
+    )
+    beside = tuple(each for each in beside if each != "--category")
+    if beside:
+        raise NoSuchPartError(f"{args.id} has no {listed(beside)}: --category is given alone")
+
+
 def check_command(
     args: argparse.Namespace,
     store: Store,
@@ -118,7 +132,9 @@ def check_command(
         raise NoSuchPartError(f"{args.id} has no means: only a term is amended by it")
     if args.command == "amend" and args.name is not None and not is_term_id(args.id):
         raise NoSuchPartError(f"{args.id} has no name: only a term is renamed by it")
-    if args.command == "amend" and args.side is not None:
+    if args.command == "amend" and args.category is not None:
+        check_category_alone(args)
+    elif args.command == "amend" and args.side is not None:
         check_side_alone(args)
     if args.command == "hand":
         check_agent_taken(args.id, args.agent, config.development.enabled, record / CONFIG)

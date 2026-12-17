@@ -11,6 +11,7 @@ from flowgraph.about.modelled import ModelFile
 from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.brief.model import TermLine
 from flowgraph.knowledge import KnowledgeRow
+from flowgraph.term.category import Category
 
 
 @dataclass(frozen=True)
@@ -94,6 +95,7 @@ class TermLinks:
     files: list[CarriedFile] = field(default_factory=list[CarriedFile])
     model: list[ModelFile] = field(default_factory=list[ModelFile])
     unread: list[str] = field(default_factory=list[str])
+    category: Category | None = None
 
 
 @dataclass(frozen=True)

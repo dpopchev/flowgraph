@@ -71,12 +71,13 @@ def _docs_no_line(
 
 
 def _project_terms(store: Store) -> list[tuple[str, str]]:
-    """The project terms as (name, meaning); the terms of the process are left out."""
+    """The project terms as (name, meaning); those of the process and those with a category, which
+    name the business and no module, are left out."""
     held = [store.terms.load_term(name) for name in sorted(store.terms.find_term_names())]
     return [
         (term.name, term.meaning)
         for term in held
-        if term_of(term.name, term.side) is TermOf.PROJECT
+        if term_of(term.name, term.side) is TermOf.PROJECT and term.category is None
     ]
 
 

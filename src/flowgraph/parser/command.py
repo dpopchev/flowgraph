@@ -103,7 +103,10 @@ def _written(
             return item_added(args, store, now)
         case "amend" if is_term_id(args.id):
             side = None if args.side is None else TermOf(args.side)
-            return amend_term_item(args.id, args.means, means_beside(args), store, args.name, side)
+            beside = means_beside(args)
+            return amend_term_item(
+                args.id, args.means, beside, store, args.name, side, args.category
+            )
         case "amend":
             amend_description_checked(args)
             amended = None if is_feature_id(args.id) else args.id

@@ -20,6 +20,7 @@ from flowgraph.criterion import EmptyPartError, said
 from flowgraph.held import HeldTime, NoOffsetError, write_checked
 from flowgraph.held.file_refusal import file_refusal
 from flowgraph.record.parse_memo import Parse
+from flowgraph.term.category import Category
 from flowgraph.term.process import TermOf
 
 # The directory of every term inside a record, one file per term, named by its name.
@@ -62,7 +63,8 @@ class Term:
     """A term of the project: its name, what it means, the time it was added and its relations.
 
     `is_a` names the terms it is a kind of and `part_of` those it is part of, each once, in order.
-    `side` is the side its file says; term_of gives the side it is read on.
+    `side` is the side its file says; term_of gives the side it is read on. `category` is the sort
+    of thing of the business it names, None when its file says none.
     """
 
     name: str
@@ -71,6 +73,7 @@ class Term:
     is_a: tuple[str, ...] = ()
     part_of: tuple[str, ...] = ()
     side: TermOf = TermOf.PROJECT
+    category: Category | None = None
 
 
 def make_term(name: str, meaning: str, added: datetime) -> Term:
@@ -138,6 +141,7 @@ class _TermFile(BaseModel):
     is_a: list[str] = []
     part_of: list[str] = []
     side: TermOf = TermOf.PROJECT
+    category: Category | None = None
 
 
 def term_file(record: Path, name: str) -> Path:
@@ -154,7 +158,13 @@ def parse_term(text: str, source: object, parse: Parse = tomllib.loads) -> Term:
     try:
         held = _TermFile.model_validate(parse(text))
         made = make_term(held.name, held.meaning, held.added)
-        return replace(made, is_a=tuple(held.is_a), part_of=tuple(held.part_of), side=held.side)
+        return replace(
+            made,
+            is_a=tuple(held.is_a),
+            part_of=tuple(held.part_of),
+            side=held.side,
+            category=held.category,
+        )
     except ValidationError as error:
         raise TermFileError(f"{source} holds no term: {file_refusal(error)}") from error
     except (
@@ -209,6 +219,8 @@ def write_term(record: Path, term: Term) -> None:
         primitives["part_of"] = list(term.part_of)
     if term.side is TermOf.PROCESS:
         primitives["side"] = term.side.value
+    if term.category is not None:
+        primitives["category"] = term.category.value
     write_checked(
         path,
         primitives,

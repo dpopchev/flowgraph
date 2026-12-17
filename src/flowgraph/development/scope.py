@@ -167,11 +167,14 @@ def within(store: Store, find_scope: FindScope, find_worktree: FindItemWorktree)
             held = term.name in store.terms.find_term_names()
             changed = held and store.terms.load_term(term.name).meaning != term.meaning
             sided = held and store.terms.load_term(term.name).side is not term.side
+            kept = held and store.terms.load_term(term.name).category is not term.category
             what = (
                 "amended"
                 if changed
                 else "put on a side"
                 if sided
+                else "given a category"
+                if kept
                 else "related"
                 if held
                 else "added"

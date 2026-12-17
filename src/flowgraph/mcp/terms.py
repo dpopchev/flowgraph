@@ -28,12 +28,16 @@ class TermsArguments(ToolArguments):
     names: list[str] = Field(
         default_factory=list, description="the terms to list; every term for none"
     )
+    category: str | None = Field(
+        default=None, description="only this category: workflow, activity, actor or relation"
+    )
 
 
 def _terms(given: TermsArguments) -> list[str]:
+    kept = [] if given.category is None else [f"--category={given.category}"]
     if not given.names:
-        return ["terms", "--format", "json"]
-    return ["terms", "--format", "json", "--", *given.names]
+        return ["terms", "--format", "json", *kept]
+    return ["terms", "--format", "json", *kept, "--", *given.names]
 
 
 def _relate(given: RelateArguments) -> list[str]:

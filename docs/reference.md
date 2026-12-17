@@ -23,6 +23,8 @@ name, means, is_a, part_of and side. is_a and part_of hold the terms it is a kin
 [] for none. side is "project" or "process": "process" for the 22 names the process of fgraph
 holds and for a term put there with `fgraph amend TERM --side process`, "project" for every other
 term. A record with no term prints [].
+A term that has a category has one more key, category, "workflow", "activity", "actor" or
+"relation"; a term with none has no such key.
 
 `fgraph terms --format mermaid` draws the same terms as a Mermaid flowchart. For the three terms
 invoice, credit-note (a kind of invoice) and invoice-line (part of invoice) it prints:
@@ -41,6 +43,17 @@ name in quotes. Each relation is one edge labelled `is-a` or `part-of`. The node
 the edge lines by source, then kind (`is-a` before `part-of`), then target. The names given narrow
 the diagram as they narrow the list, and an edge to a term not drawn is left out. A record with no
 term prints `flowchart TD` alone. The output is checked by its lines; no Mermaid renderer is run.
+The node of a term that has a category ends in `:::` and the category, as `t_customer["customer"]:::actor`;
+no style is declared for the class.
+
+A term that has a category prints it in brackets after its meaning, `  customer  the one who buys  (actor)`
+in the text, and a term with none prints as before. `fgraph terms --category actor` lists the terms of
+that category alone, in the same groups, order and formats, beside the names given too, and prints
+`no terms of the category actor in the record` when none has it (`[]` in JSON, `flowchart TD` alone in
+Mermaid), exit 0; a word that is none of `workflow`, `activity`, `actor` and `relation` is refused by
+argparse, exit 2, naming them. `fgraph show` and `fgraph about` of a term print the category on a line
+of its own after the meaning, and the JSON of `fgraph show` holds the key category, each only where the
+term has one.
 
 `fgraph terms NAME...` lists only the terms named, in the same groups, order and JSON shape as the
 whole list; a name given twice is listed once, and a name that is no term is refused as `fgraph
@@ -58,7 +71,7 @@ ref (`S-0001#2`) and its text, with no bucket (S-0245). The fourth kind,
 `standing-line-path-gone`, lists each live standing line, whatever the bucket of its item, whose governed path is gone, and beside a path git moved, read from the history, prints `moved to` and the new path;
 a path is gone when no file or folder of that name is there, a trailing `/` ignored, from the top of the git work tree of the record; one finding per path, by its ref and the path, with no bucket (S-0246). The fifth kind, `doc-no-standing-line`, lists each doc that no live standing line
 governs, the docs being `README.md` and every `docs/**/*.md`, by its path and its first heading,
-with no bucket (S-0267). The sixth kind, `term-no-module`, lists each project term that no module
+with no bucket (S-0267). The sixth kind, `term-no-module`, lists each project term with no category that no module
 is named after, by name with its meaning and no bucket, and the seventh, `package-no-term`, each
 package named after no term of the project or of the process, by name; the modules are read from the disk under `src/`
 (each folder directly under a folder of `src/` is a package; every file stem and folder name at
@@ -182,6 +195,31 @@ writing nothing for a term of the process, old or new, a term the record lacks, 
 record holds already or that is no term name, a started or blocked work item or Feature about the
 term or holding a line about it (its file on its branch would conflict at the landing), another
 option beside `--name` and `--name` on the id of a work item, a Feature or a Task.
+
+A term of the project is given a category, and takes it back, with `fgraph amend` and `--category`:
+
+```sh
+fgraph amend customer --category actor
+fgraph amend customer --category none
+```
+
+The first prints `gave customer the category actor` and the second `took back the category of
+customer`. The category is one of `workflow`, `activity`, `actor` and `relation`, kept in the file of
+the term as `category = "actor"`, written when it is set alone, so the file of a term with none is as
+it was; the commit says `give term customer the category actor` or `amend term customer`. A term
+with a category is no project term with no module: `fgraph shortfall` and `fgraph shortfall --since REF`
+leave it out of `term-no-module`, and a term that nothing is about is still named. A rename keeps the
+category. `fgraph add term` takes none. It is written on `main` alone, and exits 2 writing nothing,
+with one line each: `gate cannot take a category: it is a term of the process` for a term of the
+process on either side; `customer is of the category actor already`; `customer has no category` for
+`none` on a term with none; `customer has the category actor: take it back with --category none` for
+`--side process` on a term with one; `customer has no --means: --category is given alone` for another
+part of the amend beside it; `S-0001 has no category: only a term is given one by it` for the id of
+an item; the argparse line, naming the four words and `none`, for a word outside them; and
+`customer is not given a category here: the branch wi/S-0001-the-title writes S-0001 alone` on the
+branch of a work item. A record read by an fgraph older than this one is refused whole, as `PATH holds
+no term: category is no key of the file`, once a term of it has a category: restart each `fgraph mcp`
+and `fgraph watch` of that repository on the new version before the first category is written.
 
 A term of the project is put on the side of the process, and back, with `fgraph amend` and
 `--side`:
@@ -992,7 +1030,7 @@ config_set refuses development.approver, development.gate, delivery.push, delive
 The tool complete refuses the answer accepted of a Risk (S-0323), the one answer the developer alone gives: it runs nothing and answers the tool error ``refused: the answer accepted is the developer's to give; run `fgraph complete R-0001 --answer accepted --decision TEXT` yourself``, and the developer types that command. It reads the id of the call, so an item that is no Risk keeps the word, since an option of a Spike may be named so. The other answers of a Risk, resolved, mitigated and occurred, the tool gives to the command with the decision.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, or with remove takes that relation back, on main
-alone; a term itself is added with the tool add_term, and its meaning is changed in place with the tool amend, which takes means on a term as fgraph amend TERM --means does. It takes name on a term as fgraph amend TERM --name does: the name of a term is changed, everything about it following. It takes side on a term, project or process, as fgraph amend TERM --side does. The tool terms takes names, a list of text that is empty by default: with names it answers the JSON of only those terms, as fgraph terms --format json NAME... prints it, and a name that is no term is a tool error.
+alone; a term itself is added with the tool add_term, and its meaning is changed in place with the tool amend, which takes means on a term as fgraph amend TERM --means does. It takes name on a term as fgraph amend TERM --name does: the name of a term is changed, everything about it following. It takes side on a term, project or process, as fgraph amend TERM --side does. It takes category on a term, one of workflow, activity, actor and relation or none, as fgraph amend TERM --category does. The tool terms gives the key category of a term that has one, and takes category, one of the four words, as fgraph terms --category does. The tool terms takes names, a list of text that is empty by default: with names it answers the JSON of only those terms, as fgraph terms --format json NAME... prints it, and a name that is no term is a tool error.
 
 ```sh
 claude mcp add fgraph -- fgraph mcp

@@ -113,6 +113,7 @@ def _term(links: TermLinks) -> Part:
         ],
         "files": [{"path": each.path, "items": each.items} for each in links.files],
         "model": [_modelled(each) for each in links.model],
+        **({} if links.category is None else {"category": links.category.value}),
     }
 
 

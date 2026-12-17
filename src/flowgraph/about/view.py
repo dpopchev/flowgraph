@@ -168,6 +168,7 @@ def _term_links(
         term_files_here(name, store, directory, open_git, record),
         model,
         unread,
+        term.category,
     )
 
 

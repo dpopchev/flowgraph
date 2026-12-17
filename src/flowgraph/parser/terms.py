@@ -4,6 +4,7 @@ import argparse
 
 from flowgraph.across.term_document import TermsFormat
 from flowgraph.parser.base import Commands, new_command
+from flowgraph.term.category import CATEGORIES
 
 
 def terms_command(commands: Commands) -> argparse.ArgumentParser:
@@ -23,5 +24,10 @@ def terms_command(commands: Commands) -> argparse.ArgumentParser:
             f"the format it prints: {TermsFormat.TEXT}, the default, {TermsFormat.JSON} "
             f"or {TermsFormat.MERMAID}"
         ),
+    )
+    terms.add_argument(
+        "--category",
+        choices=CATEGORIES,
+        help="list the terms of that category alone: " + ", ".join(CATEGORIES),
     )
     return terms

@@ -14,7 +14,8 @@ from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.id import id_spelled
 from flowgraph.store.store import Store
 from flowgraph.term import TermError, is_term_name
-from flowgraph.term.process import PROCESS, TermOf
+from flowgraph.term.category import TAKEN_BACK, Category
+from flowgraph.term.process import PROCESS, TermOf, term_of
 from flowgraph.work_item import NoPartError, NoSuchPartError
 from flowgraph.work_item.amend_criterion import listed
 
@@ -36,10 +37,38 @@ def put_term_side(name: str, side: TermOf, store: Store) -> Written:
         raise ProcessTermError(f"{name} cannot be put on a side: it is a term of the process")
     if term.side is side:
         raise TermError(f"{name} is of the {side.value} already")
+    if side is TermOf.PROCESS and term.category is not None:
+        raise TermError(
+            f"{name} has the category {term.category.value}: take it back with --category none"
+        )
     store.terms.save_term(replace(term, side=side))
     return Written(
         f"put {name} on the side of the {side.value}\n",
         MESSAGE.format(f"put term {name} on the side of the {side.value}"),
+    )
+
+
+def put_term_category(name: str, category: Category | None, store: Store) -> Written:
+    """Give the term of that name that category, or take its category back with None; saved.
+
+    Raises TermNotFoundError when the record holds no such term, ProcessTermError for a term of
+    the process, on either side, that is given one, and TermError for a term that has the category
+    already or has none to take back; nothing is saved.
+    """
+    term = store.terms.load_term(name)
+    if category is None:
+        if term.category is None:
+            raise TermError(f"{name} has no category")
+        store.terms.save_term(replace(term, category=None))
+        return Written(f"took back the category of {name}\n", MESSAGE.format(f"amend term {name}"))
+    if term_of(name, term.side) is TermOf.PROCESS:
+        raise ProcessTermError(f"{name} cannot take a category: it is a term of the process")
+    if term.category is category:
+        raise TermError(f"{name} is of the category {category.value} already")
+    store.terms.save_term(replace(term, category=category))
+    return Written(
+        f"gave {name} the category {category.value}\n",
+        MESSAGE.format(f"give term {name} the category {category.value}"),
     )
 
 
@@ -50,6 +79,7 @@ def amend_term_item(
     store: Store,
     new: str | None = None,
     side: TermOf | None = None,
+    category: str | None = None,
 ) -> Written:
     """Change the meaning of the term of that name to means, rename it to new or put it on a side.
 
@@ -58,8 +88,13 @@ def amend_term_item(
     record holds no such term and ProcessTermError for a term of the process renamed or put on a
     side; nothing is saved.
     A new name renames the term (`rename_term_item`), and --means or any option beside it is
-    refused. A side puts the term on it (`put_term_side`), the other parts left as they were.
+    refused. A side puts the term on it (`put_term_side`), the other parts left as they were; a
+    category, one of its four words or none, gives it that one (`put_term_category`).
     """
+    if category is not None:
+        return put_term_category(
+            name, None if category == TAKEN_BACK else Category(category), store
+        )
     if side is not None:
         return put_term_side(name, side, store)
     if new is not None:

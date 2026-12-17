@@ -102,6 +102,7 @@ def rename_term_item(old: str, new: str, beside: Sequence[str], store: Store) ->
         is_a=term.is_a,
         part_of=term.part_of,
         side=term.side,
+        category=term.category,
     )
     if id_spelled(new) != new:
         raise TermError(f"{new!r} reads as the id {id_spelled(new)}: a term name is no id")

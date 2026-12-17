@@ -1,0 +1,18 @@
+id = "U-0133"
+state = "backlog"
+title = "Cut the words the guides use before they say them from six to none"
+description = "Found by the runner of S-0350 and S-0352 on 2026-12-17, who read each page twice. Done with U-0132, which mends the guide to the vocabulary and the business model, as one pass over the guides once F-0059 lands its last."
+about = [
+    "record",
+]
+complexity = "low"
+created = 2026-12-17 16:44:32+00:00
+filed_during = "S-0352"
+
+[criterion]
+given = "docs/guides/in-sync-with-the-code.md and docs/guides/plan-and-deliver.md on main"
+when = "a person who has never seen fgraph reads each from README.md, top to bottom"
+invariants = [
+    "each word is said where it first stands or not used: in in-sync-with-the-code.md the line model of fgraph about, dataclass and fields, work item and the development turned on; in plan-and-deliver.md criteria and verify",
+    "the commands of both guides and what they print are as before, and their tests pass",
+]

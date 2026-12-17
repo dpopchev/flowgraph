@@ -19,13 +19,15 @@ seen_on = "0.63.0"
 
 [[tasks]]
 id = "T-2001"
-state = "started"
+state = "completed"
 title = "List a renamed file by both its paths in the files of a commit"
 description = "It changes src/flowgraph/development/git.py (--no-renames in changed_files, and its docstring), tests/development/named_files/test_complete_renamed_file.py (new), docs/reference.md (the passage on the files a commit changed: a renamed file counts by its old and its new path) and docs/domain-model.md (the same; and the passage on fgraph brief --not-named that still says a staged rename is listed by its new path, while both are listed since B-0062). Read only: src/flowgraph/development/named_files.py, src/flowgraph/development/named_sha.py, src/flowgraph/development/task_lint.py, src/flowgraph/development/commit_held.py, src/flowgraph/development/uncommitted_git.py, tests/parser/seed_run.py, tests/development/commit/test_changed_files.py. Out of bounds: src/flowgraph/development/since_git.py; src/flowgraph/development/git_command.py and src/flowgraph/entry.py, which B-0214 changes; src/flowgraph/command/land.py, src/flowgraph/development/delivery.py."
 check = "uv run pytest -q tests/development/named_files/test_complete_renamed_file.py"
 expected_output = "src/flowgraph/development/git.py: fgraph complete T-0001 --commit SHA of a commit that renames src/old.sh, which the brief does not name, exits 2 with T-0001 cannot complete: the commit SHA changed what its brief does not name: src/old.sh, and the Task stays started; a brief that names both paths completes"
 created = 2026-12-17 00:09:58+00:00
 started = 2026-12-17 00:11:07+00:00
+completed = 2026-12-17 00:12:24+00:00
+commit = "a171b6419e4cb76c1fb7746391db996993d2145e"
 
 [[tasks]]
 id = "T-2002"

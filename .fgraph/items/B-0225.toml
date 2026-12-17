@@ -19,13 +19,15 @@ seen_on = "6ea2e48e6"
 
 [[tasks]]
 id = "T-2016"
-state = "started"
+state = "completed"
 title = "Run the install of a release whose tag push git refuses"
 description = "It changes src/flowgraph/development/release.py (the tail of a release answers the refused push in place of raising it), src/flowgraph/development/release_tag.py (the push of a tag that answers its line or its error line), src/flowgraph/development/release_install.py (main is not pushed with the note while the tag is not, since a push of main takes the tag along where git holds push.followTags), tests/development/release/test_release_tag_refused.py (new: the lines kept, the install run, an install that fails, no install set, a bump, the note committed and main not pushed, exit 2), tests/development/release/test_release.py (test_a_push_refused_says_the_tag_is_made_and_not_pushed alone, which pins the raise), docs/reference.md and docs/domain-model.md (the passages on the refused push of the tag of a release). Read only: src/flowgraph/development/tag_git.py, src/flowgraph/development/commit.py, tests/development/release/test_release_install.py, tests/functional/fake_git.py. Out of bounds: src/flowgraph/command/release_record.py, the push of main before the tag, every file of a landing."
 check = "uv run pytest -q tests/development/release/test_release_tag_refused.py tests/development/release/test_release.py"
 expected_output = "src/flowgraph/development/release.py: with delivery.main not set, a release whose tag git refuses to push runs delivery.install as after a push taken and keeps its lines on the output (bumped, tagged, verified, installed), says that the note of the install of v0.1.0 waits on main: push main once v0.1.0 is pushed, and ends on the error output with the words of today, the command of B-0221 included, exit 2"
 created = 2026-12-17 03:20:01+00:00
 started = 2026-12-17 03:20:40+00:00
+completed = 2026-12-17 03:35:18+00:00
+commit = "9fdc4179b13bf33b0041367580d7b51a12519ca0"
 
 [[tasks]]
 id = "T-2017"

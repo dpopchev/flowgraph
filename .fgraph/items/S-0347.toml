@@ -1,5 +1,5 @@
 id = "S-0347"
-state = "started"
+state = "completed"
 title = "A developer reads the category of a term from the graph"
 description = "An agent that reads the graph of the business alone cannot tell an actor from an activity or a workflow: a term is told apart by its edges and nothing else, seen in the criterion run of S-0346 on 2026-12-17. Agreed by the developer at the close of F-0058."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-17 14:26:25+00:00
 started = 2026-12-17 14:34:39+00:00
+completed = 2026-12-17 14:48:36+00:00
 agent = "haiku-s0347"
+commit = "1e41284dc"
 filed_during = "S-0345"
 
 [criterion]

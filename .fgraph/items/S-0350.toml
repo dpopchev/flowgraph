@@ -1,5 +1,5 @@
 id = "S-0350"
-state = "started"
+state = "completed"
 title = "A newcomer follows the guide to a record in sync with the code"
 parent = "F-0059"
 realizes = 3
@@ -11,6 +11,9 @@ about = [
 complexity = "medium"
 created = 2026-12-17 14:34:11+00:00
 started = 2026-12-17 15:55:53+00:00
+completed = 2026-12-17 16:26:05+00:00
+agent = "sonnet-s0350"
+commit = "e445a4eed"
 depends_on = [
     "S-0348",
     "S-0349",
@@ -28,12 +31,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2060"
-state = "backlog"
+state = "completed"
 title = "Write the guide to a record in sync with the code and link its pillar to it"
 description = "Changes docs/guides/in-sync-with-the-code.md (new), tests/functional/test_sync_guide.py (new, the text alone, no process) and README.md (the line of the pillar in sync with the code, and one line in the list of Documentation, nothing else). The page as the sample holds it, but for What fgraph compares: fgraph lists a term with no module or package of its name and a package with no term, and does not list a single module that no term names; the page says so, and the line of the pillar in README.md says packages where it says modules now. A test on each: the term listed and, after the module, listed no more; the model of the term with its fields; the gap of the branch with its status (exit 1) and the term that closes it; the gate set to fgraph shortfall --since main; that only names are compared, that types are read from Python alone and that a module no term names is not listed; no id of a work item; the pillar and the list of README.md lead to the guide. Read only: docs/guides/vocabulary-and-business-model.md, docs/quickstart.md, docs/reference.md, src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/since.py, tests/functional/test_guides.py, tests/functional/page_commands.py, tests/functional/page_links.py, tests/functional/test_readme.py. Out of bounds: tests/conftest.py, every other file of src/."
 check = "bash -c 'uv run pytest -q tests/functional/test_sync_guide.py tests/functional/test_guides.py tests/functional/test_page_links.py'"
 expected_output = "created: docs/guides/in-sync-with-the-code.md, from a term no module is named after to no gap left, with the gate that keeps a new gap out of main"
 created = 2026-12-17 15:37:59+00:00
+started = 2026-12-17 15:57:49+00:00
+completed = 2026-12-17 16:20:46+00:00
+commit = "9bba555251de621756a55612b3b646e6351c7156"
 
 [[knowledge]]
 kind = "finding"

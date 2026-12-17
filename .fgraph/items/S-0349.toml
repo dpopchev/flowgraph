@@ -13,6 +13,11 @@ completed = 2026-12-17 15:55:52+00:00
 agent = "sonnet-s0349"
 commit = "0a77750fc"
 
+[verified]
+answer = "yes"
+text = "4 runs on an archive of main at 0a77750fc. By a script on fgraph --help: 52 commands and parts, each with one heading and a link in the list; 73 links of the page, none dead. The tests fail, naming it, on a heading dropped, on a dead link in README.md and on one in the guide. Against the page before: 272 fenced blocks, none missing; of 5572 lines 28 are not there as written, 2 headings, the opening, and sentences mended with their sense kept. Ten things looked up by the list alone: 7 answered by the opening of the section, 3 further down in it (a decision replaced, the gaps of a branch, a workflow read), filed as a Story of its own."
+on = 2026-12-17 16:00:56+00:00
+
 [criterion]
 given = "docs/reference.md with its passages on the commands under two headings"
 when = "a reader looks for a command in docs/reference.md"

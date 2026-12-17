@@ -30,10 +30,10 @@ other targets are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 fgraph does six things. Each line says what you can do and links to where it is shown.
 
-- [Plan and deliver](#plan-a-story-and-its-task): plan a Story in Tasks with a check each, work it on a branch of its own, land it and verify it.
+- [Plan and deliver](docs/guides/plan-and-deliver.md): plan a Feature in work items and Tasks with a check each, work them on a branch of their own, land them and verify them.
 - [Knowledge and decisions](docs/guides/knowledge-and-decisions.md): keep a finding or a decision on a work item and see it again with each file it governs.
 - [Vocabulary and business model](docs/guides/vocabulary-and-business-model.md): name the words of a business, write a workflow with who does each step, and read it back in order.
-- [In sync with the code](docs/reference.md#fgraph-shortfall): list the words of the record that no module is named after, and the modules that no word names.
+- [In sync with the code](docs/guides/in-sync-with-the-code.md): list the words of the record that no module is named after, and the packages that no word names.
 - [Working with AI agents](docs/agents.md): hand a work item to an agent as a brief, and give it fgraph as tools.
 - [Teams and releases](#verify-it-and-compute-the-next-release): compute the next version of `main` from the work completed, and tag it.
 
@@ -251,8 +251,10 @@ fgraph tracker push
 
 ## Documentation
 
-- [docs/guides/vocabulary-and-business-model.md](docs/guides/vocabulary-and-business-model.md): name the words of a business and write a workflow, from an empty directory to a workflow read in order.
+- [docs/guides/plan-and-deliver.md](docs/guides/plan-and-deliver.md): plan a Feature of two work items, work them, land them and verify them, from an empty directory to the Feature completed.
 - [docs/guides/knowledge-and-decisions.md](docs/guides/knowledge-and-decisions.md): keep a finding or a decision beside the file it governs, from an empty directory to a decision replaced.
+- [docs/guides/vocabulary-and-business-model.md](docs/guides/vocabulary-and-business-model.md): name the words of a business and write a workflow, from an empty directory to a workflow read in order.
+- [docs/guides/in-sync-with-the-code.md](docs/guides/in-sync-with-the-code.md): list the words the code lacks and the packages no word names, from a gap to no gap left.
 - [docs/quickstart.md](docs/quickstart.md): from an empty directory to a work item landed and verified.
 - [docs/agents.md](docs/agents.md): give `fgraph mcp` to an agent session and the tools it serves.
 - [docs/reference.md](docs/reference.md): every command of fgraph, with its examples.

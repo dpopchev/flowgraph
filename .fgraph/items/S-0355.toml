@@ -1,0 +1,20 @@
+id = "S-0355"
+state = "backlog"
+title = "Raise the things a reader finds at once in the reference from 7 of 10 to 10 of 10"
+description = "Found by the runner of S-0349 on 2026-12-17: the sections of fgraph add, add term, show, status, terms, land merge, land gate, land push, land tag, tracker plan, record push and config show open with a setting, a rule or a definition, and the list names commands alone."
+about = [
+    "record",
+]
+complexity = "medium"
+created = 2026-12-17 16:01:02+00:00
+filed_during = "S-0349"
+
+[criterion]
+given = "docs/reference.md with a heading for each command and the list Find a command"
+when = "a reader looks up by the list alone how to replace a decision, block a Task, set the gate, undo a setting, tag a patch, list the gaps of a branch, hand an item over, order the Backlog, read a workflow and push to a tracker"
+invariants = [
+    "each line of the list says in a few words what its command is for, those of fgraph note, fgraph shortfall and fgraph about naming --supersedes, --since and a workflow",
+    "each section opens with one sentence that says what its command does, before any setting, rule or definition",
+    "a test refuses a command of the list with no such words",
+    "no rule and no example the page held before is lost",
+]

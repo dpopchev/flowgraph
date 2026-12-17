@@ -1,5 +1,5 @@
 id = "S-0354"
-state = "backlog"
+state = "started"
 title = "A newcomer follows the guide to teams and releases"
 parent = "F-0059"
 realizes = 7
@@ -10,6 +10,7 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-17 14:34:20+00:00
+started = 2026-12-17 16:32:34+00:00
 depends_on = [
     "S-0348",
     "S-0349",
@@ -24,3 +25,18 @@ invariants = [
     "a landed Story is released as the next minor, its tag on the local remote",
     "what needs Azure DevOps is marked so, names no real organization, and says the token is kept out of the record",
 ]
+
+[[tasks]]
+id = "T-2063"
+state = "backlog"
+title = "Write the guide to teams and releases and link its pillar to it"
+description = "Changes docs/guides/teams-and-releases.md (new), tests/functional/test_release_guide.py (new, the text alone, no process) and README.md (the line of the pillar teams and releases leads to the guide and names the team, and one line in the list of Documentation, nothing else). The page as the sample holds it, but for When not to use it: the versions, the tags, the pushes and the record a clone reads work with any git host; the pull request fgraph opens and the cards of a tracker are of Azure DevOps alone; say it so, so that a reader on another host is not turned away. A test on each: the first command makes and enters a new folder; every remote of a block that is run is a local path; no tracker, record push or pull-request command in a block that is run; each block fenced bash is marked by the sentence above it; the minor of a Story, the patch of an Upkeep, the tag on the remote and the second clone that reads it; no organization but my-org; the line on other hosts; only the ids the record of the reader makes; the pillar and the list of README.md lead to the guide. Read only: docs/guides/vocabulary-and-business-model.md, docs/reference.md, tests/functional/test_guides.py, tests/functional/page_commands.py, tests/functional/page_links.py, tests/functional/test_readme.py. Out of bounds: src/, tests/conftest.py."
+check = "bash -c 'uv run pytest -q tests/functional/test_release_guide.py tests/functional/test_guides.py tests/functional/test_page_links.py'"
+expected_output = "created: docs/guides/teams-and-releases.md, from the configuration to a version tagged on a remote and read by a second clone, with what needs a host told apart"
+created = 2026-12-17 16:16:57+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The choices of the guide to teams and releases, agreed by the coordinator for the review at the close of F-0059: 40 commands against a bare repository the guide makes in a new folder; the refusals of a release (no answer yet, a tag that exists, the approver) are told and not run, to stay at 40; the Upkeep is left untagged; fgraph watch, record push and the tracker are blocks not run. Every command that pushes or tags ran by drafter sonnet-s0354 on 2026-12-17 against local bare folders alone, with no tracker command and no token read."
+noted = 2026-12-17 16:17:11+00:00
+mark = "open"

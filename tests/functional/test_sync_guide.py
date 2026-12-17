@@ -187,3 +187,22 @@ def test_the_readme_pillar_in_sync_with_the_code_links_to_the_guide() -> None:
 def test_the_documentation_of_the_readme_lists_the_guide() -> None:
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     assert [x for x in section(text, "Documentation").splitlines() if LINK in x] != []
+
+
+# each word of the page and the sentence that says it where the word first stands, fences included
+FIRST = {
+    r"\bmodel\b": "prints the model of the term",
+    r"\bfields\b": "fields (the named values an invoice holds)",
+    r"\bdataclass\b": "a dataclass (a Python class that holds named fields)",
+    r"\bwork item\b": "for a work item (one unit of work that the record keeps)",
+    r"\bdevelopment\b": "With the development turned on (the setting development.enabled",
+}
+
+
+@pytest.mark.parametrize("word", FIRST)
+def test_each_word_is_said_where_it_first_stands(word: str) -> None:
+    text = " ".join(page().split())
+    first = re.search(word, text)
+    said = FIRST[word]
+    assert first is not None and said in text
+    assert text.index(said) <= first.start() < text.index(said) + len(said)

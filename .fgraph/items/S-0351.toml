@@ -18,6 +18,11 @@ depends_on = [
     "S-0349",
 ]
 
+[verified]
+answer = "yes"
+text = "Runs on main at 605d35f5a. The commands of docs/guides/knowledge-and-decisions.md typed in order in an empty folder: each exits 0 and prints the lines the page shows; the problem, its use and non-use above the first command. By commands of its own in that record: before the file changed, fgraph about of the file and the brief of S-0002 both gave the decision S-0001#3; after --supersedes, knowledge --live leaves it out, knowledge lists it, fgraph show of it ends (superseded by S-0002#2); the file ends LEAD_DAYS = 1, as the live decision says. Read in some 10 minutes; supersedes and live are used before they are said, and AI agent is not said: kept for U-0133."
+on = 2026-12-17 16:58:04+00:00
+
 [criterion]
 given = "an empty directory, git, and fgraph on the path"
 when = "a newcomer follows the link of the pillar knowledge and decisions in README.md and types the commands of the guide in order in one shell"

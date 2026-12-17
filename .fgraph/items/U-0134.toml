@@ -45,12 +45,13 @@ commit = "34cebc451"
 
 [[tasks]]
 id = "T-2072"
-state = "backlog"
+state = "started"
 title = "Say the words of the agents guide where it first uses them"
 description = "Changes docs/guides/working-with-ai-agents.md and tests/functional/test_agent_guide.py. A tried sample is the agents part of /tmp/claude-1000/s/986183282182/scratchpad/U-0133.patch; \"In a test of this\" names the test that runs it, test_a_plain_git_commit_is_not_stopped_and_fgraph_complete_and_land_catch_it_later of tests/functional/test_agent_guide.py, if that is where the run is, else says the run plainly; the sentences \"`fgraph complete` refuses\" and \"`fgraph land` refuses\" stay word for word. Prose only: no line inside an sh fence changes. Out of bounds: README.md, docs/reference.md, the guides of U-0133."
 check = "bash -c 'uv run pytest -q tests/functional/test_agent_guide.py -k test_each_word_is_said_where_it_first_stands'"
 expected_output = "changed: docs/guides/working-with-ai-agents.md says fgraph complete, fgraph land, main and Feature where each first stands and no more says open Task; tests/functional/test_agent_guide.py holds test_each_word_is_said_where_it_first_stands"
 created = 2026-12-17 18:38:08+00:00
+started = 2026-12-17 19:22:52+00:00
 
 [[tasks]]
 id = "T-2073"

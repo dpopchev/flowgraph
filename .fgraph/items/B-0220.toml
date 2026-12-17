@@ -36,12 +36,13 @@ commit = "4804a2d9e7c247aa0b2e6b02ac5e3d562fbe1469"
 
 [[tasks]]
 id = "T-2023"
-state = "backlog"
+state = "started"
 title = "Say a tag refused after the carry of a landing as one of a landed work item"
 description = "It changes src/flowgraph/command/land_checks.py (the tag after the carry goes not through tagged_at_merge, whose words are those of a work item merged and not completed), src/flowgraph/development/release_tag.py (the tag and its push answered apart, so the line of a tag made is kept when its push is refused; pushed_or_refused does so for a release), tests/functional/test_land_record_tag_refused.py (new: the push refused, its output, its error output and its status; the printed git push read and run, after which the remote holds the tag; the tag refused; delivery.approver = developer; and an install that fails beside a record-pull-request left open, whose warning, lines and status stay), docs/reference.md and docs/domain-model.md (the passage on the tag after the carry). A failure of the gate in a file of T-2009 is mended here: src/flowgraph/command/land.py, src/flowgraph/command/land_record.py, tests/functional/test_land_record_tag.py. Read only: src/flowgraph/development/delivery.py, src/flowgraph/development/tag_git.py, src/flowgraph/development/approval.py, tests/functional/fake_git.py, tests/functional/land_record_setup.py, tests/functional/test_release_record_tag_refused.py. Out of bounds: the tag at the merge and its words, whose rerun resumes; every file of a release."
 check = "uv run pytest -q tests/functional/test_land_record_tag_refused.py"
 expected_output = "src/flowgraph/command/land_checks.py: a tag whose push git refuses after the carry leaves every line of the landing on the output, tagged v0.1.0 at SHA the last, and ends on the error output with the words of git and v0.1.0 is tagged at SHA, it is not pushed -- run git push REMOTE refs/tags/v0.1.0:refs/tags/v0.1.0, exit 2; a tag git refuses to make ends there with main is not tagged v0.1.0 -- run fgraph release --version v0.1.0, with --approved where delivery.approver = developer, exit 2; neither says that the work item is not completed or that fgraph land is run again"
 created = 2026-12-17 07:30:32+00:00
+started = 2026-12-17 07:31:06+00:00
 
 [[knowledge]]
 kind = "finding"

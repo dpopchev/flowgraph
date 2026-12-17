@@ -27,12 +27,13 @@ invariants = [
 
 [[tasks]]
 id = "T-2053"
-state = "backlog"
+state = "started"
 title = "Write the guide to the vocabulary and the business model"
 description = "Changes docs/guides/vocabulary-and-business-model.md (new), tests/functional/test_guides.py (new), tests/functional/test_vocabulary_guide.py (new), tests/conftest.py (tests/functional/test_guides.py joins PROCESS_TESTS). tests/functional/test_guides.py is the one test that runs a guide, for every file of docs/guides/ with no list to keep, so that a later guide changes neither it nor tests/conftest.py: the sh blocks run in order in one shell in an empty directory, each command exits 0 and prints the lines under it, the headings The problem, When to use it and When not to use it stand above the first command, and the page is plain ASCII; a guide is run once in a run of the suite, also with several workers, so what needs the run is one test for each guide. tests/functional/test_vocabulary_guide.py reads the text alone and starts no process: the last commands are the workflow read by fgraph about, its diagram and the graph of the project side; the warning of an fgraph before 0.66.0 stands above the first command; the loop and the activity by no actor are shown. The text of the guide: the use case tells of the gap the example then shows, a step nobody was said to do; step 1 says to check that the version is 0.66.0 or later; step 8 shows by fgraph brief S-0001 that whoever is handed the Story is handed the term and its meaning; what is said of the two sides of a term is true of a term named gate as well. Read only: README.md, docs/quickstart.md, docs/agents.md, docs/reference.md, tests/functional/page_commands.py, tests/functional/test_quickstart.py. Out of bounds: src/, the pages that exist."
 check = "bash -c 'uv run pytest -q tests/functional/test_guides.py tests/functional/test_vocabulary_guide.py'"
 expected_output = "created: docs/guides/vocabulary-and-business-model.md, from an empty directory to a workflow read in order, its diagram and the graph of the project side"
 created = 2026-12-17 14:55:28+00:00
+started = 2026-12-17 14:56:10+00:00
 
 [[tasks]]
 id = "T-2054"

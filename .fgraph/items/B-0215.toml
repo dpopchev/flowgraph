@@ -54,3 +54,8 @@ governs = [
     "src/flowgraph/feature/realizes.py",
     "src/flowgraph/command/amend.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The helper never() of tests/command/test_feature_amend.py still says the amend of a Feature reads and writes its own file alone; since B-0215 it also reads the rows of its work items. A message of a failing test and no behavior: mended by the next item that changes that file. Seen by haiku-b0215 on 2026-12-17."
+noted = 2026-12-17 01:03:03+00:00

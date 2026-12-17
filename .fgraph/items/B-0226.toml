@@ -23,3 +23,13 @@ description = "Changes src/flowgraph/record/config_file.py (dotted_keys, the dot
 check = "bash -c 'uv run pytest -q tests/record/config/test_config_dotted_keys.py tests/work_item/test_names_path.py tests/work_item/test_overlap_files.py'"
 expected_output = "changed: src/flowgraph/work_item/paths.py, names_path reads a dotted key of the configuration as no path"
 created = 2026-12-17 08:21:52+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "Other dotted words are read as a file still once a key of the configuration is not: example.com, flowgraph.cli, os.path, Task.start and v2.beta by names_path, so two Tasks that name one of them hold each other's start. The warning of a Task whose check cannot fail first has a rule of its own, a slash or a dot (src/flowgraph/parser/unguarded.py), so a key, a version or a host in a brief takes that warning away; run on 0.65.0 by the drafter haiku-b0226 on 2026-12-17. Left out of B-0226, which is about the keys alone. Open for the developer: whether that warning takes the rule of names_path, and whether a dotted word with no file of that name in the repository is a file at all."
+noted = 2026-12-17 08:21:55+00:00
+mark = "open"
+about = [
+    "configuration",
+    "task",
+]

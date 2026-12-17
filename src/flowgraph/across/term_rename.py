@@ -18,7 +18,8 @@ from flowgraph.item.id import id_spelled
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.parent import feature_id_text, parse_feature_id
 from flowgraph.store.store import HELD_KINDS, Store
-from flowgraph.term import Term, TermError, make_term
+from flowgraph.term import KINDS, Term, TermError, make_term
+from flowgraph.term.category import Category
 from flowgraph.term.declared import followed
 from flowgraph.term.process import TermOf, term_of
 from flowgraph.work_item import (
@@ -87,8 +88,9 @@ def rename_term_item(old: str, new: str, beside: Sequence[str], store: Store) ->
     The options given beside --name are named by beside. Raises NoSuchPartError for one of them,
     TermNotFoundError when the record holds no term old, ProcessTermError for a term of the
     process, old or new, TermExistsError when it holds new, TermError when new is no term name
-    or reads as an id and TermAboutStartedError for a started or blocked work item or Feature
-    about old or with a line about it; nothing is saved.
+    or reads as an id, or when old is of the category relation and new is is-a or part-of, and
+    TermAboutStartedError for a started or blocked work item or Feature about old or with a line
+    about it; nothing is saved.
     """
     if beside:
         raise NoSuchPartError(f"{old} has no {listed(tuple(beside))}: --name renames a term alone")
@@ -96,6 +98,8 @@ def rename_term_item(old: str, new: str, beside: Sequence[str], store: Store) ->
     for name in (old, new):
         if term_of(name) is TermOf.PROCESS:
             raise ProcessTermError(f"{name} cannot be renamed: it is a term of the process")
+    if term.category is Category.RELATION and new in KINDS:
+        raise TermError(f"{new} cannot take the category relation: fgraph keeps {new} itself")
     names = store.terms.find_term_names()
     if new in names:
         raise TermExistsError(f"the record holds the term {new!r} already")

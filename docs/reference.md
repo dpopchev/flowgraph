@@ -213,7 +213,9 @@ of any of them, and `--category` taking the category relation from `paid-by` (no
 word), is refused while it stands, naming it: `customer cannot be removed: order paid-by customer
 stands, taken back with fgraph relate order paid-by customer --remove` and `paid-by keeps the
 category relation: order paid-by customer stands, ...`. `is-a` and `part-of` cannot take the
-category relation: `is-a cannot take the category relation: fgraph keeps is-a itself`. A file
+category relation: `is-a cannot take the category relation: fgraph keeps is-a itself`, and a term
+of the category relation is refused the name `is-a` or `part-of` by `fgraph amend paid-by --name
+is-a` with the same words, whether a relation by it stands or none, nothing written. A file
 edited by hand that relates a term to no term, or by a word that is no term, is refused at every
 read, as `PATH: relation names nobody, which is not in the record`; a loop is read. A record read
 by an fgraph older than this one is refused whole, as `PATH holds no term:

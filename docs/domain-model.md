@@ -1509,7 +1509,9 @@ three lists.
   the path as the line keeps it, once however many lines govern it, its `bucket` `null`;
   a superseded line governs none. The criterion a work item realizes is a node of kind
   criterion, its `id` the Feature, a colon and the place (`F-0001:1`), its title the text,
-  its `bucket` `null`, only where a work item realizes it (S-0214, S-0265).
+  its `bucket` `null`, only where a work item realizes it (S-0214, S-0265). A `realizes`
+  edge is written only to such a node, so a work item whose criterion its Feature no longer
+  holds has none (B-0228).
 - `edges`: each has `kind`, `from` and `to`. The kinds are `under` (a work item to its
   Feature), `realizes` (a work item to its criterion), `task of` (a Task to its work item),
   `depends on`, `filed during`, `superseded by`, `supersedes` and `amends` (a work item or

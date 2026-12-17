@@ -20,13 +20,15 @@ seen_on = "0.63.0"
 
 [[tasks]]
 id = "T-2011"
-state = "started"
+state = "completed"
 title = "Keep the text two calls write on a stream apart"
 description = "It changes src/flowgraph/mcp/streams.py (new) and tests/mcp/stdio/test_streams.py (new: two threads held by a barrier and never by a sleep, the streams put back when the first to enter leaves last, a thread of no call writing to the stream as it was). Read only: src/flowgraph/mcp/stdio.py, tests/mcp/stdio/test_called.py. Out of bounds: every tool of src/flowgraph/mcp/, src/flowgraph/command/land.py, src/flowgraph/development/delivery.py."
 check = "uv run pytest -q tests/mcp/stdio/test_streams.py"
 expected_output = "src/flowgraph/mcp/streams.py: taking(out, err) gives each thread its own text of what it writes on sys.stdout and sys.stderr while a call runs, and puts the streams back when the last call leaves, in whatever order they leave"
 created = 2026-12-17 02:15:58+00:00
 started = 2026-12-17 02:17:08+00:00
+completed = 2026-12-17 02:17:53+00:00
+commit = "80309be1d32ebb6166fb558fd5cc0b563b38dbdd"
 
 [[tasks]]
 id = "T-2012"

@@ -42,3 +42,12 @@ description = "Changes src/flowgraph/across/term_item.py (the head of a term pri
 check = "bash -c 'uv run pytest -q tests/functional/test_declared_relation_read.py'"
 expected_output = "changed: src/flowgraph/about/document.py, where the JSON of fgraph about holds each declared relation that names the term, as its text and fgraph show print it"
 created = 2026-12-17 11:16:13+00:00
+
+[[tasks]]
+id = "T-2044"
+state = "backlog"
+title = "List a declared relation in fgraph terms and fgraph graph"
+description = "Changes src/flowgraph/graph/declared.py (new), src/flowgraph/graph/view.py (the edges of the declared relations, in a fixed order beside those of the fixed kinds), src/flowgraph/across/term_item.py (a line under the term the relation starts from), src/flowgraph/across/term_document.py (the key relations on that term alone), src/flowgraph/across/term_mermaid.py (an edge with the name of the relation, none to a term not drawn) and tests/functional/test_declared_relation_listed.py (new). An edge of a declared relation has the kind relation whatever its name, so one named about or under is not read as the edge of that kind, shown through fgraph shortfall. A test on each output: fgraph terms in text, JSON and Mermaid, with names given too, fgraph graph whole, with --side project, and with --side process where one end is a term of the process. A record with none prints each of them as before, byte for byte. Read only: src/flowgraph/graph/side.py, src/flowgraph/shortfall/terms.py, src/flowgraph/shortfall/items.py, src/flowgraph/term/declared.py. Out of bounds: src/flowgraph/graph/read.py, the tools of fgraph mcp."
+check = "bash -c 'uv run pytest -q tests/functional/test_declared_relation_listed.py'"
+expected_output = "created: src/flowgraph/graph/declared.py, the edge of a declared relation, of the kind relation with its name under the key relation"
+created = 2026-12-17 11:16:15+00:00

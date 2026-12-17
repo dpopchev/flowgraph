@@ -43,12 +43,13 @@ commit = "b3b40b0cfe8f98509bf6cb03438c9f7deebc2a9b"
 
 [[tasks]]
 id = "T-2028"
-state = "backlog"
+state = "started"
 title = "Wait for the required build in a landing through a pull request"
 description = "Changes src/flowgraph/command/land_pull.py, src/flowgraph/command/land_settle.py, tests/functional/test_land_tracker_build.py (new), tests/functional/test_land_tracker_policy.py (the two cases that expect a wait for a merge after a refusal), docs/reference.md (the refusals of a landing through a pull request, and the sentence that a landing waits 10 s alone) and docs/domain-model.md (the landing under approver agent). A build to come: the completion is asked again and the pull request read every 10 s, at most 30 reads and 300 s, and the landing goes on in the same run, with completed its pull request printed once the completion was taken. Past the bound one line says the build has not succeeded yet and to run fgraph land again once it has. A build failed, a review and another policy are said at once with no wait, each with a condition that comes true, exit 0 as today; a build that fails during the wait ends it at once. A run cut short in the wait is taken up by the next one, which opens no second pull request. Under approver developer nothing changes. The 10 s after a completion the host took and queued stay. To mend at the gate: src/flowgraph/tracker/azure_policy.py, src/flowgraph/tracker/azure_pull.py, src/flowgraph/tracker/port_pull.py, src/flowgraph/tracker/port.py, src/flowgraph/command/record_pull_request.py, tests/tracker/test_azure_policy.py. Read only: tests/tracker/pushed.py, tests/tracker/landing.py, tests/functional/fake_git.py, tests/functional/land_setup.py. Out of bounds: the gate of a second run, and the wait of fgraph record push."
 check = "bash -c 'uv run pytest -q tests/functional/test_land_tracker_build.py tests/functional/test_land_tracker_policy.py && grep -qF \"once it has succeeded\" docs/reference.md'"
 expected_output = "changed: src/flowgraph/command/land_pull.py, where a landing whose completion waits for a build asks it again within the bound of the record push and lands in the same run"
 created = 2026-12-17 08:47:59+00:00
+started = 2026-12-17 09:11:54+00:00
 
 [[knowledge]]
 kind = "decision"

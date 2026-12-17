@@ -14,6 +14,11 @@ completed = 2026-12-17 10:51:17+00:00
 agent = "sonnet-s0344"
 commit = "fc826ee76"
 
+[verified]
+answer = "yes"
+text = "5 runs on main at fc826ee76. fgraph amend customer --category actor: exit 0, the category in fgraph terms as text, JSON and Mermaid, and in fgraph show and fgraph about as text and JSON; fgraph shortfall named customer as a term with no module before it and not after. --category actor lists customer alone in each format, --category workflow none, exit 0. A word outside the four, a term of the process and --category beside --means: exit 2 each, the four words named for the first, no file changed. --category none gives the file back byte for byte; a new meaning, a relate and a rename keep the category. On the record of this repository, read alone, fgraph terms in its three formats and fgraph shortfall as JSON print byte for byte what v0.65.0 prints."
+on = 2026-12-17 10:54:30+00:00
+
 [criterion]
 given = "a record with the term customer, which no module of the code is named after"
 when = "fgraph amend customer --category actor is run"

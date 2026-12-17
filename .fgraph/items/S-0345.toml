@@ -1,5 +1,5 @@
 id = "S-0345"
-state = "started"
+state = "completed"
 title = "A developer relates two terms by a relation of their own"
 parent = "F-0058"
 realizes = 3
@@ -11,7 +11,9 @@ about = [
 complexity = "high"
 created = 2026-12-17 08:36:41+00:00
 started = 2026-12-17 11:16:26+00:00
+completed = 2026-12-17 12:08:37+00:00
 agent = "opus-s0345"
+commit = "d8e174a17"
 depends_on = [
     "S-0344",
 ]

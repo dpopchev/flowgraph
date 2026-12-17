@@ -46,13 +46,15 @@ commit = "28d77ccc46f53da2b4fc2f344e68795898034dff"
 
 [[tasks]]
 id = "T-2057"
-state = "started"
+state = "completed"
 title = "Add the test that each command has a heading and each link of the docs leads somewhere"
 description = "Changes docs/reference.md (the groups Teams and releases, Setting up and Every command; the two old headings are dropped), tests/functional/test_reference_headings.py (new), tests/functional/page_links.py and tests/functional/test_page_links.py (widened from the section Features and the guides to the whole of README.md, docs/reference.md, docs/quickstart.md and docs/agents.md, with the number a host adds to the anchor of a heading that stands twice), README.md and docs/guides/vocabulary-and-business-model.md (the links that led to an old heading lead to the heading of the command). A test on each: every command fgraph --help lists, read from the parser and not from a list, has one heading, and the parts of add, config, tracker and record have theirs; the list at the top links to each; no two headings of the reference share an anchor; a dead link is refused naming the page and the link; a link to another site is not read. To mend at the gate: docs/reference.md as the Tasks before left it. Read only: docs/quickstart.md, docs/agents.md, tests/functional/page_commands.py, tests/across/test_keys_in_docs.py, src/flowgraph/parser/arguments.py. Out of bounds: docs/domain-model.md, src/."
 check = "bash -c 'uv run pytest -q tests/functional/test_reference_headings.py tests/functional/test_page_links.py'"
 expected_output = "created: tests/functional/test_reference_headings.py, green on docs/reference.md once its last passages are moved and the two old headings are gone"
 created = 2026-12-17 15:15:38+00:00
 started = 2026-12-17 15:37:07+00:00
+completed = 2026-12-17 15:50:53+00:00
+commit = "7207031fc8c571a11d23d5ba9fe35b5b6a733432"
 
 [[knowledge]]
 kind = "finding"

@@ -1,8 +1,8 @@
 """The pull request of a landing or a carry, approved, completed and read again until merged.
 
 Two waits share `settled`: the short one of a landing after a completion the tracker accepted and
-queues, a read each second for 10 s (B-0172#1), and the long one of fgraph record push, a read
-every 10 s for about 5 minutes (F-0057#2).
+queues, a read each second for 10 s (B-0172#1), and the long one, a read every 10 s for about 5
+minutes (F-0057#2), of fgraph record push and of a landing held by a required build (B-0227#1).
 """
 
 from collections.abc import Callable

@@ -31,9 +31,10 @@ commit = "a171b6419e4cb76c1fb7746391db996993d2145e"
 
 [[tasks]]
 id = "T-2002"
-state = "backlog"
+state = "started"
 title = "List a renamed file by both its paths in the files of many commits"
 description = "It changes src/flowgraph/development/changed_git.py (--no-renames in the log, and its docstring) and tests/development/commit/test_changed_files_renamed.py (new: a rename, a rename that also changes the file and a copy, read for one commit and for many). As the last Task of B-0222 it may also mend what the gate finds in src/flowgraph/development/git.py, tests/development/named_files/test_complete_renamed_file.py, docs/reference.md and docs/domain-model.md. Read only: src/flowgraph/about/file.py, src/flowgraph/about/carried.py, tests/development/commit/test_changed_files.py. Out of bounds: src/flowgraph/development/since_git.py; src/flowgraph/development/git_command.py and src/flowgraph/entry.py, which B-0214 changes."
 check = "uv run pytest -q tests/development/commit/test_changed_files_renamed.py"
 expected_output = "src/flowgraph/development/changed_git.py: changed_files_of lists the old and the new path of a file a commit renamed, so fgraph about src/old.sh lists the Task that renamed it and fgraph about of its term lists both paths; a copy is listed by its new path alone"
 created = 2026-12-17 00:10:00+00:00
+started = 2026-12-17 00:12:32+00:00

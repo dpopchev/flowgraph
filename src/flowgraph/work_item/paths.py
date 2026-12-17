@@ -6,6 +6,8 @@ status that lists them read the same words as the scope of a commit does.
 
 import re
 
+from flowgraph.record.config_file import dotted_keys
+
 # The words that end what a text names: a text is read up to the first of them, alone (B-0053).
 OUT_OF_BOUNDS = "Out of bounds:"
 # The words that end what a text names the same way: the files after them are read, never changed.
@@ -17,6 +19,8 @@ _GLOB = re.compile(r"[*?[]")
 # One name with an extension of two characters or more, as a.py: its stem starts with a letter or
 # underscore and holds no dot, so 0.x and 1.2.beta name no file.
 _EXTENSION = re.compile(r"[A-Za-z_][^.]*\.[A-Za-z][A-Za-z0-9]+")
+# The dotted keys of the configuration, as delivery.push: a word that is one names no file (B-0226).
+_CONFIG_KEYS = dotted_keys()
 
 
 def path_words(text: str) -> frozenset[str]:
@@ -38,8 +42,9 @@ def path_words(text: str) -> frozenset[str]:
 def names_path(word: str) -> bool:
     """Whether a word names a path: a word with a slash and no URL, or one name with an extension.
 
-    A word holding :// is a URL and names no path; a dotted version such as 0.x names none either.
+    A word holding :// is a URL and names no path; a dotted version such as 0.x names none either,
+    nor a dotted key of the configuration such as delivery.push (B-0226).
     """
-    if "://" in word:
+    if "://" in word or word in _CONFIG_KEYS:
         return False
     return "/" in word or _EXTENSION.fullmatch(word) is not None

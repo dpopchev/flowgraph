@@ -147,3 +147,22 @@ class ConfigFile(_Table):
     watch: WatchTable = WatchTable()
     time: TimeTable = TimeTable()
     tracker: TrackerTable = TrackerTable()
+
+
+def dotted_keys() -> frozenset[str]:
+    """The dotted name of every key the file may hold: its table, then its key or alias.
+
+    Read from the fields of ConfigFile, so a key added there is named here with no second edit.
+    """
+    return frozenset(
+        f"{table}.{key.alias or name}"
+        for table, layer in ConfigFile.model_fields.items()
+        for name, key in _table_model(layer.annotation).model_fields.items()
+    )
+
+
+def _table_model(annotation: object) -> type[BaseModel]:
+    """The model of a table of the file; raises TypeError for a field that is no table."""
+    if isinstance(annotation, type) and issubclass(annotation, BaseModel):
+        return annotation
+    raise TypeError(f"not a table of the file: {annotation!r}")

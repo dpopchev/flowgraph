@@ -76,3 +76,16 @@ about = [
     "graph",
     "side",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The graph of one side keeps every edge that touches a node of the side and marks the end that is of the other side as outside, so a decision of the development can be followed to the word of the business it is about; a term and a knowledge line are of the side they hold, and every other node, with a line placed on no side, is of the process. The cut is made last, by the ends of an edge and never by its kind, so a relation a user declares needs no change here. Not taken: dropping the edges that cross, which would leave the development with no link to the business. Agreed by the developer on 2026-12-17 with the tree of F-0058 (all), the sides of the other nodes chosen by the coordinator (S-0343#1)."
+noted = 2026-12-17 09:58:25+00:00
+mark = "standing"
+about = [
+    "graph",
+    "side",
+]
+governs = [
+    "src/flowgraph/graph/side.py",
+]

@@ -1,11 +1,13 @@
 id = "B-0217"
-state = "backlog"
+state = "started"
 title = "Cut the keys fgraph config show lists that the key list of docs/domain-model.md leaves out from two to none"
 about = [
     "configuration",
 ]
 complexity = "low"
 created = 2026-12-16 20:28:02+00:00
+started = 2026-12-17 01:31:33+00:00
+agent = "haiku-b0217"
 filed_during = "S-0334"
 
 [criterion]

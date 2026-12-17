@@ -20,3 +20,12 @@ invariants = [
     "a deletion the remote refuses leaves the landing whole with its exit status, and one line names the git push that deletes the branch",
     "the branch fgraph/record stays, and no branch of another work item is touched",
 ]
+
+[[tasks]]
+id = "T-2037"
+state = "backlog"
+title = "Read the source commit of a merged pull request from the tracker"
+description = "Changes src/flowgraph/tracker/port_pull.py (the source commit of a merged pull request, empty by default and not compared), src/flowgraph/tracker/azure_pull.py (read from the last merge source commit of the answer; absent or no text leaves it empty and is no error) and tests/tracker/test_azure_pull_source.py (new). Nothing printed changes. Read only: tests/tracker/test_azure_policy_project.py."
+check = "bash -c 'uv run pytest -q tests/tracker/test_azure_pull_source.py'"
+expected_output = "changed: src/flowgraph/tracker/port_pull.py, where a merged pull request holds the full sha of the last commit of its source branch, empty when the answer gave none"
+created = 2026-12-17 10:01:06+00:00

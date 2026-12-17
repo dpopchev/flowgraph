@@ -33,13 +33,15 @@ commit = "498eeedf2"
 
 [[tasks]]
 id = "T-2071"
-state = "started"
+state = "completed"
 title = "Say the words of the teams guide where it first uses them"
 description = "Changes docs/guides/teams-and-releases.md and tests/functional/test_release_guide.py (a test parametrized over branch, pull request, checkout, Bug, cycle time). A tried sample is the teams part of /tmp/claude-1000/s/986183282182/scratchpad/U-0133.patch; the Bug gloss stands before the sentence on a minor version, which an existing test reads word for word; cycle time as docs/reference.md under fgraph flow says it. Prose only: no line inside an sh fence changes. Read only: docs/reference.md. Out of bounds: README.md, the guides of U-0133."
 check = "bash -c 'uv run pytest -q tests/functional/test_release_guide.py -k test_each_word_is_said_where_it_first_stands'"
 expected_output = "changed: docs/guides/teams-and-releases.md says branch, pull request, checkout, Bug and cycle time where each first stands; tests/functional/test_release_guide.py holds test_each_word_is_said_where_it_first_stands"
 created = 2026-12-17 18:38:06+00:00
 started = 2026-12-17 19:13:49+00:00
+completed = 2026-12-17 19:22:27+00:00
+commit = "34cebc451"
 
 [[tasks]]
 id = "T-2072"

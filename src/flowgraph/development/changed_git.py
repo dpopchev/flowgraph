@@ -13,8 +13,9 @@ def changed_files_of(work_tree: Path, commits: Iterable[str]) -> dict[str, list[
     """Adapter: the files each commit changed, as `changed_files` answers for one, by the commit.
 
     The commits are read together: one command names those git knows as a commit, one log lists
-    their files. A merge answers with what it brought to its first parent, a sha git does not
-    know as a commit with None; an empty text is no commit and is not answered.
+    their files. A merge answers with what it brought to its first parent; a renamed file is
+    listed by both its paths (B-0222). A sha git does not know as a commit answers with None; an
+    empty text is no commit and is not answered.
     """
     asked = list(dict.fromkeys(commit for commit in commits if commit))
     if not asked:
@@ -38,6 +39,7 @@ def changed_files_of(work_tree: Path, commits: Iterable[str]) -> dict[str, list[
         "-m",
         "--first-parent",
         "--name-only",
+        "--no-renames",
         f"--format={_MARK}%H",
         "-z",
         stdin="".join(f"{sha}\n" for sha in dict.fromkeys(whole.values())),

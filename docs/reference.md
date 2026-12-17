@@ -1376,8 +1376,9 @@ is read up to the words `Out of bounds:` alone, so what a Task puts out of bound
 names no file (B-0053), and `fgraph commit` and `fgraph brief --not-named` read the same.
 The words `Read only:` end a text the same way, for a file a Task cites and does not
 change: a start beside a work item that changes it is not refused, and a commit that
-changes it is (B-0195). The files of the record are never asked; with the development
-off nothing is asked:
+changes it is (B-0195). A file the commit renamed counts by its old path and by its new one,
+so a rename of a file the brief names by its new path alone is refused for the old (B-0222). The
+files of the record are never asked; with the development off nothing is asked:
 
 ```sh
 fgraph complete T-0001 --commit 3e9ae5c

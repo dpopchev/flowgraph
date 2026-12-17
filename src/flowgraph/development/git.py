@@ -38,14 +38,23 @@ def ignores(work_tree: Path, path: Path) -> bool:
 def changed_files(work_tree: Path, commit: str) -> list[str] | None:
     """Adapter: the files the commit changed, as paths from the top of the work tree.
 
-    A merge commit answers with what it brought to its first parent. A sha git does not know as
-    a commit answers with None.
+    A merge commit answers with what it brought to its first parent. A renamed file is listed by
+    both its paths (B-0222). A sha git does not know as a commit answers with None.
     """
     try:
         run_git(work_tree, "rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}")
     except GitError:
         return None
-    shown = run_git(work_tree, "show", "--first-parent", "--name-only", "--format=", "-z", commit)
+    shown = run_git(
+        work_tree,
+        "show",
+        "--first-parent",
+        "--name-only",
+        "--no-renames",
+        "--format=",
+        "-z",
+        commit,
+    )
     return [name for name in shown.split("\0") if name]
 
 

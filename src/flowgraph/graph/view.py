@@ -13,17 +13,19 @@ supersedes the lines it names. A live line governs its files, each a node, and a
 file as the brief reads it (rule_parts). The knowledge lines are a list of their own, each with
 its ref. The nodes are in the order of their ids, the edges in the order of their kinds as listed
 here and then of their ends, the lines by item and time, so two runs on one record print the same
-bytes.
+bytes. Given a side, the document is cut to it last (graph.side), after the relations of the whole
+record are read: a node outside the side holds outside true, and the document names the side.
 """
 
 import json
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 
 from flowgraph.across.knowledge_list import KnowledgeEntry, collected
 from flowgraph.across.relation_depends import record_standing
 from flowgraph.feature import feature_bucket
 from flowgraph.feature.realizes import criterion_at
 from flowgraph.graph.rules import rule_parts
+from flowgraph.graph.side import cut_to_side, lines_of_side
 from flowgraph.parent import feature_id_text, parse_feature_id
 from flowgraph.status import rows_by_id
 from flowgraph.status.buckets import BUCKETS
@@ -193,10 +195,12 @@ def nodes_and_edges(store: Store) -> tuple[list[Node], list[Edge]]:
     ]
 
 
-def graph_text(format_: str, store: Store) -> str:
+def graph_text(format_: str, store: Store, side: str | None = None) -> str:
     """The text fgraph graph gives: the nodes, the edges and the knowledge lines, as JSON.
 
-    Raises FormatError when the format is not json. Nothing is written.
+    Raises FormatError when the format is not json. Nothing is written. Given a side, the nodes of
+    that side alone, the edges that touch it and the lines of it, each node outside it marked, and
+    the document names the side; the relations of the whole record are checked before.
     """
     chosen_format(format_)
     nodes, edges = nodes_and_edges(store)
@@ -204,10 +208,16 @@ def graph_text(format_: str, store: Store) -> str:
     line_nodes, line_edges = rule_parts(entries, held_rows_by_id(store))
     nodes += line_nodes
     edges += line_edges
+    shown: Sequence[Mapping[str, object]] = [*nodes]
+    if side:
+        shown, edges = cut_to_side(nodes, list(edges), side)
+        entries = lines_of_side(entries, side)
     lines = sorted(entries, key=lambda entry: (entry.item, entry.noted))
-    document = {
-        "nodes": sorted(nodes, key=lambda node: str(node["id"])),
+    document: dict[str, object] = {
+        "nodes": sorted(shown, key=lambda node: str(node["id"])),
         "edges": _edges_in_order(edges),
         "knowledge": [_line(entry) for entry in lines],
     }
+    if side:
+        document["side"] = side
     return json.dumps(document, indent=2) + "\n"

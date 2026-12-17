@@ -55,7 +55,7 @@ commit = "392008d0da948af8726c33f6c90dc6563df8b001"
 
 [[tasks]]
 id = "T-2031"
-state = "started"
+state = "completed"
 title = "Cover the read of the project of a pull request down to the evaluations asked"
 description = "Changes tests/tracker/test_azure_policy_project.py (new, through the callables of the adapter with a fake send alone: a pull request found, and one opened, whose answer holds the id of its project under its repository; its completion refused; the next request is the GET of the evaluations with that id in its artifact, and the refusal says a build to come, or a build failed, by the answer; an answer with no project asks no evaluations and the refusal says another policy; a refused token or an error at the evaluations leaves the refusal of the completion as it was) and src/flowgraph/command/land_settle.py (its first docstring, which gives the long wait to the record push alone while a landing held by a build takes it too). To mend at the gate: src/flowgraph/tracker/azure_pull.py, src/flowgraph/tracker/azure_policy.py. Read only: tests/tracker/test_azure_policy.py, tests/tracker/test_azure_approve.py."
 check = "bash -c 'uv run pytest -q tests/tracker/test_azure_policy_project.py'"
@@ -63,6 +63,8 @@ guard = true
 expected_output = "created: tests/tracker/test_azure_policy_project.py, where a pull request found or opened through the adapter has its completion refused and the evaluations are asked under the id of its project"
 created = 2026-12-17 09:28:59+00:00
 started = 2026-12-17 09:29:57+00:00
+completed = 2026-12-17 09:40:28+00:00
+commit = "056cbbf6920fbdb6a195954df4af729d3902f482"
 
 [[knowledge]]
 kind = "decision"

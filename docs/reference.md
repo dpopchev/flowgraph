@@ -1770,6 +1770,17 @@ file beside it:
 # fgraph: error: /src/project/.fgraph/items/S-0003.toml: 'a t\udcfftle' cannot be written as UTF-8
 ```
 
+A file name that is no UTF-8, as an old archive leaves it, is read as the disk spells it and
+printed with each such byte as `\udcXX`, on stdout, on stderr and in `--format json` alike,
+never in a traceback. `fgraph brief S-0001 --not-named` lists it, and `fgraph commit` and
+`fgraph complete` refuse it as a file the brief does not name, since no text of a Task holds
+such a name; a directory word of two segments or more, `src/sub/`, names the files under it.
+`fgraph shortfall` prints the package of such a folder the same way. The list of the brief:
+
+```sh
+# src/caf\udce9.txt
+```
+
 A work item can name the one it was found during: `--filed-during ID` of
 `fgraph add`, of every kind of work item, once. The other work item has no
 say in it, and `fgraph show` lists it from both sides, the second read from the

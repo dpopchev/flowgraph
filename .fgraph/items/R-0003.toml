@@ -1,5 +1,5 @@
 id = "R-0003"
-state = "backlog"
+state = "completed"
 title = "A Story whose criterion is a release cannot be released once its landing completes it in one run"
 description = "A remark of the coordinator of ~/.claude of 2026-12-16 (inbox note claude-release-fix-before-landing-fix), inferred there from the two notes of cal-parser and not run. Whether the window stays open under approver developer is likely and not tried."
 parent = "F-0057"
@@ -8,6 +8,7 @@ about = [
     "landing",
 ]
 created = 2026-12-16 13:15:28+00:00
+completed = 2026-12-17 06:39:32+00:00
 depends_on = [
     "S-0333",
 ]
@@ -16,3 +17,14 @@ depends_on = [
 trigger = "fgraph release prints not verified: no release on a Story whose When is fgraph release, right after its landing"
 impact = "the release waits for a second fix, since the window between the merge and the completion, which the workaround of today uses, is gone"
 response = "S-0333 is released before F-0057 or with it"
+decision = "A Story whose When is fgraph release is let through by the release that answers it, so its landing in one run no longer blocks that release: S-0333 landed and was released in v0.63.0, before F-0057 in v0.64.0, which is the response R-0003 asked for. Not taken: keeping it open until it is met on a host, since the check reads the record alone. Decided by the developer on 2026-12-17 at the close of F-0057 (close f57 with the r3)."
+answer = "mitigated"
+
+[[knowledge]]
+kind = "decision"
+text = "A Story whose When is fgraph release is let through by the release that answers it, so its landing in one run no longer blocks that release: S-0333 landed and was released in v0.63.0, before F-0057 in v0.64.0, which is the response R-0003 asked for. Not taken: keeping it open until it is met on a host, since the check reads the record alone. Decided by the developer on 2026-12-17 at the close of F-0057 (close f57 with the r3). (answer mitigated)"
+noted = 2026-12-17 06:39:32+00:00
+about = [
+    "release",
+    "landing",
+]

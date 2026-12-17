@@ -20,6 +20,7 @@ pytestmark = pytest.mark.functional
 REFERENCE = Path(__file__).parents[2] / "docs" / "reference.md"
 LIST = "Find a command"
 WITH_PARTS = ("add", "config", "tracker", "record")
+LAND_PARTS = ("merge", "gate", "push", "pull-request", "tag")
 BULLET = re.compile(r"^ *- \[(fgraph [^\]]+)\]\(#[^)]*\)(.*)$")
 PARTS = re.compile(r" \((\[[^\]]+\]\(#[^)]*\)(, )?)+\)")
 WORDS_AFTER_NAME = re.compile(r"^ -- \S+( \S+){2,}")
@@ -70,3 +71,26 @@ def list_lines() -> dict[str, str]:
 @pytest.mark.parametrize("heading", [h for h in command_headings() if len(h.split()) == 2])
 def test_the_list_says_in_words_what_a_command_is_for(heading: str) -> None:
     assert WORDS_AFTER_NAME.match(list_lines()[heading]) is not None
+
+
+def opening_sentence(heading: str) -> str:
+    """The first sentence under a heading: its paragraph up to the first full stop or colon."""
+    lines = reference().splitlines()
+    marks = (f"### {heading}", f"#### {heading}")
+    start = max(i for i, line in enumerate(lines) if line in marks) + 1
+    paragraph: list[str] = []
+    for line in lines[start:]:
+        if line.strip() == "" and not paragraph:
+            continue
+        if line.strip() == "" or line.startswith("```"):
+            break
+        paragraph.append(line.strip())
+    return re.split(r"(?<=[.:;]) ", " ".join(paragraph))[0]
+
+
+@pytest.mark.parametrize(
+    "heading",
+    command_headings() + [f"fgraph land {part}" for part in LAND_PARTS],
+)
+def test_a_section_opens_with_a_sentence_that_names_its_command(heading: str) -> None:
+    assert opening_sentence(heading).startswith(f"`{heading}` ")

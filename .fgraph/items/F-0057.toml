@@ -92,3 +92,16 @@ supersedes = [
     "S-0337#4",
     "S-0338#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Of the three words the lanes of F-0057 proposed, bump-commit is a term and main-takes and merge-kind are none, as Q-0026 answered. It settles S-0334#3 and S-0336#4. Decided by the developer on 2026-12-17 at the close of F-0057 (go with suggestions)."
+noted = 2026-12-17 06:39:27+00:00
+about = [
+    "bump-commit",
+    "record-pull-request",
+]
+supersedes = [
+    "S-0334#3",
+    "S-0336#4",
+]

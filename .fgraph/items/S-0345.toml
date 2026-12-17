@@ -65,13 +65,15 @@ commit = "a5ec3cc8018443368ca3346fc988e55b12719196"
 
 [[tasks]]
 id = "T-2045"
-state = "started"
+state = "completed"
 title = "Hold a declared relation through a rename, a removal and an amend of its category"
 description = "Changes src/flowgraph/across/term_rename.py, src/flowgraph/across/term_remove.py (a term a declared relation names, at either end or as the relation, is not removed, the line naming the relation and the command that takes it back), src/flowgraph/across/term_amend.py (the category relation is not taken from a term whose relation is in use, by none or by another word; is-a and part-of take no category relation), src/flowgraph/graph/read.py (a record whose declared relation names no term is refused at a read, as for the other edges; a loop is not) and tests/functional/test_declared_relation_held.py (new: each of the three renames, a relation of a term to itself renamed, each of the three removals refused and allowed after --remove, the category refused and then taken back after --remove, a file edited by hand that names no term). Read only: src/flowgraph/across/term_declared.py, src/flowgraph/term/declared.py, src/flowgraph/graph/declared.py, src/flowgraph/cli.py. Out of bounds: src/flowgraph/development/scope.py."
 check = "bash -c 'uv run pytest -q tests/functional/test_declared_relation_held.py'"
 expected_output = "changed: src/flowgraph/across/term_rename.py, where a rename of any of the three terms of a declared relation carries it"
 created = 2026-12-17 11:16:17+00:00
 started = 2026-12-17 11:38:35+00:00
+completed = 2026-12-17 11:45:34+00:00
+commit = "dad9e779d18d9004999272924a3111243740f165"
 
 [[tasks]]
 id = "T-2046"

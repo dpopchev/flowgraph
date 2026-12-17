@@ -14,10 +14,14 @@ from typing import assert_never
 
 from flowgraph.command.land_checks import Landing
 from flowgraph.command.land_settle import (
+    COMPLETED,
     SETTLE_BOUND,
     SETTLE_INTERVAL,
     SETTLE_READS,
+    UNTIL,
+    Held,
     approved,
+    held_build,
     settled,
 )
 from flowgraph.command.land_settle import found as found_in
@@ -37,6 +41,7 @@ from flowgraph.tracker.port import (
     ExternalName,
     MergeKind,
     OpenTracker,
+    Policy,
     PullRequest,
     PullRequestAsked,
 )
@@ -153,6 +158,21 @@ def _published(text: str, branch: str, landing: Landing) -> str:
         raise GitError(f"{error} -- {branch} is not pushed, {text} is not landed") from error
 
 
+def _after_build(
+    text: str, active: Active, lines: str, held: Held
+) -> tuple[str, PullRequest | None]:
+    """The lines of a landing and its pull request after the wait for a build: the completion
+    this run took is said once, and what the last refusal waits for when the pull request is
+    not merged."""
+    taken = COMPLETED if held.taken else ""
+    if isinstance(held.pull, Completed):
+        return lines + taken, held.pull
+    if held.taken:
+        unmerged = f"its completion is not yet merged: the pull request {active.url} is open\n"
+        return lines + taken + unmerged + WAITS.format(id=text), held.pull
+    return lines + UNTIL[held.policy].format(id=text), held.pull
+
+
 def requested(
     text: str,
     branch: str,
@@ -181,10 +201,13 @@ def requested(
         lines = f"pushed {branch} to {remote}\nopened its pull request: {active.url}\n"
     if not tracked.approves:
         return lines + WAITS.format(id=text), None
-    said, done = approved(active, tracked, MergeKind.REPOSITORY_DEFAULT)
-    lines += said
-    if not done:
-        return lines + WAITS.format(id=text), None
+    approval = approved(active, tracked, MergeKind.REPOSITORY_DEFAULT)
+    lines += approval.said
+    if approval.policy is Policy.BUILD_PENDING:  # the build comes by itself: wait for it
+        held = held_build(branch, tracked, active, now, wait, MergeKind.REPOSITORY_DEFAULT)
+        return _after_build(text, active, lines, held)
+    if approval.policy is not None:
+        return lines + UNTIL[approval.policy].format(id=text), None
     pull = settled(branch, tracked, now, wait, SETTLE_BOUND, SETTLE_INTERVAL, SETTLE_READS)
     if isinstance(pull, Completed):
         return lines, pull

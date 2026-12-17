@@ -193,7 +193,7 @@ def carry(
     active = held if isinstance(held, Active) else _opened(tracked)
     if not tracked.approves:  # the merge of the developer is the approval: nothing is waited for
         return LeftOpen(written(commits), active.url, FOR_THE_DEVELOPER.format(url=active.url))
-    said, done = approved(active, tracked, MergeKind.MERGE_COMMIT)
+    said, done, _ = approved(active, tracked, MergeKind.MERGE_COMMIT)
 
     def again() -> bool:
         approved(active, tracked, MergeKind.MERGE_COMMIT)

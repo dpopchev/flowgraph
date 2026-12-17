@@ -25,13 +25,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2032"
-state = "started"
+state = "completed"
 title = "Keep the category of a term in its file"
 description = "Changes src/flowgraph/term/category.py (new: an Enum of workflow, activity, actor and relation), src/flowgraph/term/model.py (the category of a term, none by default, read from its file and written only when set), src/flowgraph/across/term_amend.py (--category given alone, as --side is; none takes it back, and is refused on a term with none), src/flowgraph/across/term_rename.py (a rename keeps it), src/flowgraph/development/scope.py (refused on a wi branch), src/flowgraph/parser/amend.py, src/flowgraph/parser/checks.py, src/flowgraph/parser/command.py, tests/functional/test_term_category.py (new) and tests/term/test_category_file.py (new). A category is for a term of the project alone: a term of the process refuses it, one of the 22 names or put there by its side, and a term with a category refuses the side of the process, naming the way to take the category back. A word outside the four exits 2 and names the four. A term with no category keeps its file byte for byte. fgraph add term takes no category, as it takes no side. Read only: src/flowgraph/term/process.py, src/flowgraph/parser/add.py."
 check = "bash -c 'uv run pytest -q tests/functional/test_term_category.py tests/term/test_category_file.py'"
 expected_output = "created: src/flowgraph/term/category.py, the closed set of the four categories, which fgraph amend writes to the file of a term and takes back"
 created = 2026-12-17 09:32:21+00:00
 started = 2026-12-17 09:53:57+00:00
+completed = 2026-12-17 10:01:19+00:00
+commit = "ed28a6b9f37b8d3d48a4f8cf07c39a192253a52f"
 
 [[tasks]]
 id = "T-2033"

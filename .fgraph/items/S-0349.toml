@@ -44,3 +44,9 @@ description = "Changes docs/reference.md (the groups Teams and releases, Setting
 check = "bash -c 'uv run pytest -q tests/functional/test_reference_headings.py tests/functional/test_page_links.py'"
 expected_output = "created: tests/functional/test_reference_headings.py, green on docs/reference.md once its last passages are moved and the two old headings are gone"
 created = 2026-12-17 15:15:38+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The choices of the new order of docs/reference.md, agreed by the coordinator for the review at the close of F-0059: it stays one file of some 344 KB; its groups are the six pillars, then Setting up and Every command; show and about stand under knowledge, graph under vocabulary, sync and commit under plan and deliver, scope under agents; fgraph land is cut in merge, gate, push, pull-request and tag, which fgraph --help does not name. That no line was lost is shown by a script at the review and by no test, since a test on the text would break at the next edit of the page. Three Tasks in place of the nine of the draft, whose passages were sorted by their first line, so that fgraph place held the rule of --supersedes, which is of fgraph note (drafter sonnet-s0349, 2026-12-17)."
+noted = 2026-12-17 15:15:40+00:00
+mark = "open"

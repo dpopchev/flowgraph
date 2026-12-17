@@ -12,6 +12,7 @@ from flowgraph.across.term_item import TermShown, terms_held, terms_text
 from flowgraph.across.term_mermaid import terms_mermaid
 from flowgraph.knowledge import knowledge_fields
 from flowgraph.store.store import Store
+from flowgraph.term.category import Category
 from flowgraph.term.process import term_of
 
 
@@ -43,16 +44,19 @@ def term_json(shown: TermShown) -> str:
         "name": shown.name,
         "part_of": list(shown.part_of),
         "parts": list(shown.parts),
+        **({} if shown.category is None else {"category": shown.category.value}),
     }
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
 
 
-def terms_json(store: Store, names: Sequence[str] = ()) -> str:
+def terms_json(store: Store, names: Sequence[str] = (), category: Category | None = None) -> str:
     """The terms of the record as a JSON list by name: name, means, is_a, part_of and side of each.
 
     The names alone, when given; every term of the record for none. The side is that of the term.
+    A term with a category has the key category, and one with none has no such key; with a
+    category given, the terms of it alone.
     """
-    terms = terms_held(store, names)
+    terms = terms_held(store, names, category)
     document = [
         {
             "is_a": list(term.is_a),
@@ -60,25 +64,30 @@ def terms_json(store: Store, names: Sequence[str] = ()) -> str:
             "name": term.name,
             "part_of": list(term.part_of),
             "side": term_of(term.name, term.side).value,
+            **({} if term.category is None else {"category": term.category.value}),
         }
         for term in terms
     ]
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
 
 
-def terms_output(format_: str, store: Store, names: Sequence[str] = ()) -> str:
+def terms_output(
+    format_: str, store: Store, names: Sequence[str] = (), category: str | None = None
+) -> str:
     """What fgraph terms prints in that format; the format is chosen before the record is read.
 
-    The names alone, when given. Raises TermsFormatError naming the word and the three formats when
-    it is none of them.
+    The names alone, when given, and the terms of the category alone when it is given (one of the
+    four words, which the parser has checked). Raises TermsFormatError naming the word and the
+    three formats when it is none of them.
     """
+    asked = None if category is None else Category(category)
     match format_:
         case TermsFormat.TEXT:
-            return terms_text(store, names)
+            return terms_text(store, names, asked)
         case TermsFormat.JSON:
-            return terms_json(store, names)
+            return terms_json(store, names, asked)
         case TermsFormat.MERMAID:
-            return terms_mermaid(store, names)
+            return terms_mermaid(store, names, asked)
     raise TermsFormatError(
         f"--format {format_!r} is not {TermsFormat.TEXT}, {TermsFormat.JSON} or "
         f"{TermsFormat.MERMAID}, the three formats of terms"

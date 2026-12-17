@@ -10,6 +10,7 @@ from collections.abc import Sequence
 from flowgraph.across.term_item import terms_held
 from flowgraph.store.store import Store
 from flowgraph.term import Term
+from flowgraph.term.category import Category
 
 HEADER = "flowchart TD"
 
@@ -19,15 +20,18 @@ def node_id(name: str) -> str:
     return "t_" + name.replace("-", "_")
 
 
-def terms_mermaid(store: Store, names: Sequence[str] = ()) -> str:
+def terms_mermaid(store: Store, names: Sequence[str] = (), category: Category | None = None) -> str:
     """The flowchart of the terms of the record, or of the names given, one line each and a newline.
+
+    The node of a term with a category ends in `:::` and the category, a class no style is
+    declared for; with a category given, the terms of it alone.
 
     Raises TermNotFoundError for a name the record holds no term of.
     """
-    terms = terms_held(store, names)
+    terms = terms_held(store, names, category)
     drawn = {term.name for term in terms}
     lines = [HEADER]
-    lines += [f'  {node_id(term.name)}["{term.name}"]' for term in sorted(terms, key=_name)]
+    lines += [_node(term) for term in sorted(terms, key=_name)]
     edges = sorted(
         (term.name, kind, target)
         for term in terms
@@ -39,6 +43,12 @@ def terms_mermaid(store: Store, names: Sequence[str] = ()) -> str:
         f"  {node_id(source)} -->|{kind}| {node_id(target)}" for source, kind, target in edges
     ]
     return "\n".join(lines) + "\n"
+
+
+def _node(term: Term) -> str:
+    """The line of the node of a term, with its category as the class when it has one."""
+    kept = "" if term.category is None else f":::{term.category.value}"
+    return f'  {node_id(term.name)}["{term.name}"]{kept}'
 
 
 def _name(term: Term) -> str:

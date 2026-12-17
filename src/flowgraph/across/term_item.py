@@ -16,6 +16,7 @@ from flowgraph.parent import parse_feature_id
 from flowgraph.record import Now
 from flowgraph.relation import Standing, closes_cycle
 from flowgraph.store.store import HELD_KINDS, Store
+from flowgraph.term.category import Category
 from flowgraph.term.model import Term, TermError, make_term, named_by, relate, unrelate
 from flowgraph.term.process import TermOf, term_of
 from flowgraph.work_item import parse_work_item_id
@@ -79,6 +80,7 @@ class TermShown:
     parts: tuple[str, ...]
     items: tuple[str, ...] = ()
     knowledge: tuple[KnowledgeEntry, ...] = ()
+    category: Category | None = None
 
 
 def _head_of(name: str, store: Store) -> TermShown:
@@ -93,6 +95,7 @@ def _head_of(name: str, store: Store) -> TermShown:
         tuple(term.part_of),
         tuple(each.name for each in others if name in each.is_a),
         tuple(each.name for each in others if name in each.part_of),
+        category=term.category,
     )
 
 
@@ -118,7 +121,8 @@ def _head_text(shown: TermShown, zone: tzinfo = UTC) -> str:
     ]
     lines = "".join(f"  {label}  {named}\n" for label, named in relations if named)
     added = zoned_day(shown.added, zone)
-    return f"{shown.name}\n  means  {shown.meaning}\n{lines}  added  {added}\n"
+    kept = "" if shown.category is None else f"  category  {shown.category.value}\n"
+    return f"{shown.name}\n  means  {shown.meaning}\n{kept}{lines}  added  {added}\n"
 
 
 def term_text(shown: TermShown, zone: tzinfo = UTC) -> str:
@@ -141,32 +145,44 @@ def term_text(shown: TermShown, zone: tzinfo = UTC) -> str:
     )
 
 
-def terms_held(store: Store, names: Sequence[str] = ()) -> list[Term]:
+def terms_held(
+    store: Store, names: Sequence[str] = (), category: Category | None = None
+) -> list[Term]:
     """The terms of the names given, by name once each; every term of the record for none.
 
-    Raises TermNotFoundError for a name the record holds no term of.
+    With a category, only the terms that have it. Raises TermNotFoundError for a name the record
+    holds no term of.
     """
-    if not names:
-        return [store.terms.load_term(name) for name in sorted(store.terms.find_term_names())]
-    return [store.terms.load_term(name) for name in sorted(set(names))]
+    held = sorted(set(names) or store.terms.find_term_names())
+    terms = [store.terms.load_term(name) for name in held]
+    return [term for term in terms if category is None or term.category is category]
 
 
-def terms_text(store: Store, names: Sequence[str] = ()) -> str:
+def _line(term: Term) -> str:
+    """One line of fgraph terms: the name, the meaning, then the category in brackets when set."""
+    kept = "" if term.category is None else f"  ({term.category.value})"
+    return f"  {term.name}  {term.meaning}{kept}\n"
+
+
+def terms_text(store: Store, names: Sequence[str] = (), category: Category | None = None) -> str:
     """The lines fgraph terms writes: the terms of the project, then those of the process.
 
     Each group is under 'project (N)' or 'process (N)', each term two columns in by name with its
     meaning; a group with no term is left out, and one line says so for none. The side of a term
-    is term_of its name and the side its file says. The names alone, when given.
+    is term_of its name and the side its file says. The names alone, when given; a category in
+    brackets after the meaning of a term that has one, and the terms of that category alone when
+    it is given.
     """
-    terms = terms_held(store, names)
+    terms = terms_held(store, names, category)
     if not terms:
-        return "no terms in the record\n"
+        what = "" if category is None else f" of the category {category.value}"
+        return f"no terms{what} in the record\n"
     groups = (
         (side, [term for term in terms if term_of(term.name, term.side) is side])
         for side in (TermOf.PROJECT, TermOf.PROCESS)
     )
     return "".join(
-        f"{side.value} ({len(held)})\n" + "".join(f"  {t.name}  {t.meaning}\n" for t in held)
+        f"{side.value} ({len(held)})\n" + "".join(_line(t) for t in held)
         for side, held in groups
         if held
     )

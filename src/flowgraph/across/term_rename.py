@@ -1,8 +1,9 @@
 """A term renamed: it and every item, line and relation that names it follow to the new name.
 
-The term is saved under the new name with its meaning, day and relations, the other terms and
-every work item and Feature in any state are rewritten to name it, and the old one is deleted,
-all before the one commit its write is. Git keeps the old name. It runs on the store of a record,
+The term is saved under the new name with its meaning, day and relations, those a user declared
+too, whether it starts one, ends one or names one; the other terms and every work item and
+Feature in any state are rewritten to name it, and the old one is deleted, all before the one
+commit its write is. Git keeps the old name. It runs on the store of a record,
 as the commands of a work item do. Nothing is saved when any part is refused.
 """
 
@@ -18,6 +19,7 @@ from flowgraph.knowledge import KnowledgeLine
 from flowgraph.parent import feature_id_text, parse_feature_id
 from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term import Term, TermError, make_term
+from flowgraph.term.declared import followed
 from flowgraph.term.process import TermOf, term_of
 from flowgraph.work_item import (
     NoSuchPartError,
@@ -103,6 +105,7 @@ def rename_term_item(old: str, new: str, beside: Sequence[str], store: Store) ->
         part_of=term.part_of,
         side=term.side,
         category=term.category,
+        relations=followed(term.relations, old, new),
     )
     if id_spelled(new) != new:
         raise TermError(f"{new!r} reads as the id {id_spelled(new)}: a term name is no id")
@@ -111,12 +114,14 @@ def rename_term_item(old: str, new: str, beside: Sequence[str], store: Store) ->
     store.terms.save_term(renamed)
     for name in names:
         other: Term = store.terms.load_term(name)
-        if name != old and (old in other.is_a or old in other.part_of):
+        declared = any(old in pair for pair in other.relations)
+        if name != old and (old in other.is_a or old in other.part_of or declared):
             store.terms.save_term(
                 replace(
                     other,
                     is_a=_followed(other.is_a, old, new),
                     part_of=_followed(other.part_of, old, new),
+                    relations=followed(other.relations, old, new),
                 )
             )
     for item in held:

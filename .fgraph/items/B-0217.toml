@@ -18,9 +18,10 @@ seen_on = "068008c5d"
 
 [[tasks]]
 id = "T-2006"
-state = "backlog"
+state = "started"
 title = "Mend the key list of docs/domain-model.md"
 description = "It changes docs/domain-model.md (that item alone: the two keys after delivery.main, and five to six twice, since a Risk is the sixth kind) and tests/across/test_keys_in_docs.py (new: the keys the item names, its three families of tracker keys written out, and the keys of the first column of the table of fgraph config set, each held against KEYS in its order; the second holds already). Read only: src/flowgraph/across/record_setting.py, src/flowgraph/record/config_key.py, docs/reference.md, tests/across/test_every_key_listed.py. Out of bounds: every file under src/, any other passage of the docs."
 check = "uv run pytest -q tests/across/test_keys_in_docs.py"
 expected_output = "docs/domain-model.md: the item that opens with The keys built are the ones names every key fgraph config show lists, limits.started and limits.agent among them, in its order, and says six tracker.type-KIND and six tracker.tag-KIND; tests/across/test_keys_in_docs.py fails once a key is missing from it or from the table of the reference"
 created = 2026-12-17 01:31:28+00:00
+started = 2026-12-17 01:32:26+00:00

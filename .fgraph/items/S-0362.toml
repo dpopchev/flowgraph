@@ -44,10 +44,12 @@ commit = "4882963a73103d8170fc50b47a5c92f664e0c3fe"
 
 [[tasks]]
 id = "T-2118"
-state = "started"
+state = "completed"
 title = "Reword the outside item as an item of the tracker"
 description = "Changes docs/reference.md, src/flowgraph/tracker/outside_item.py and src/flowgraph/command/tracker_pull.py: words alone, no behavior. A counterpart is the item of the tracker that mirrors one item of the record, so an outside item is no counterpart, and the paragraph and the docstrings T-2116 and T-2117 added say the opposite. docs/reference.md, the paragraph before the sample line, reads: \"An item of the tracker that no item of the record names is an outside item. `fgraph tracker pull` lists each one in the state `tracker.state-in-progress` names, after the new items: its external name, `outside`, its type, its state and its title, as the tracker gives them, tab-separated. fgraph maps neither the type nor the state and writes nothing for it. One in any other state is not listed, and one tagged `tracker.tag-new` is listed by its add line, as above:\" wrapped as the lines around it. The module docstring and the docstring of outside_items_of in src/flowgraph/tracker/outside_item.py, and the sentence added to the docstring of pull_said in src/flowgraph/command/tracker_pull.py, say item of the tracker where they say counterpart of an outside item. Read only: tests/tracker/test_outside_item.py, tests/tracker/test_pull_outside.py. Out of bounds: every other sentence of the page and the names of the tests."
 check = "grep -q \"An item of the tracker that no item of the record names is an outside item\" docs/reference.md"
 expected_output = "docs/reference.md, src/flowgraph/tracker/outside_item.py and src/flowgraph/command/tracker_pull.py call an outside item an item of the tracker that no item of the record names, never a counterpart"
 created = 2026-12-18 22:05:56+00:00
 started = 2026-12-18 22:06:13+00:00
+completed = 2026-12-18 22:19:35+00:00
+commit = "b0a64a32cd857371f64981e99fe025c8031bf298"

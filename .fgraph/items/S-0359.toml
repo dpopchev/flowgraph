@@ -40,12 +40,13 @@ commit = "9c828fd3efbb88a0224a1ccb0d6a4b81760ce4d3"
 
 [[tasks]]
 id = "T-2089"
-state = "backlog"
+state = "started"
 title = "Write the work item section of docs/lifecycle.md"
 description = "Changes docs/lifecycle.md, tests/functional/test_lifecycle_page.py and tests/functional/lifecycle_code.py (the reader of a work item). The tests come first, as for the Feature. The section says what differs with the development off, in trunk mode and in branch mode, and that fgraph verify is no move of a state. Test names hold work_item here and in no other Task. Read only: src/flowgraph/work_item/model.py, src/flowgraph/work_item/moves.py, src/flowgraph/work_item/block.py, src/flowgraph/work_item/removal.py, src/flowgraph/item/risk_complete.py, src/flowgraph/item/risk_close.py"
 check = "uv run pytest -q tests/functional/test_lifecycle_page.py -k work_item && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "docs/lifecycle.md shows for a work item the diagram of its states, the table of its moves, with the close of a Risk from the Backlog marked, and the table of its attributes by state, each held to the code by a test of tests/functional/test_lifecycle_page.py"
 created = 2026-12-18 12:55:01+00:00
+started = 2026-12-18 13:06:27+00:00
 
 [[tasks]]
 id = "T-2090"

@@ -3284,6 +3284,12 @@ Written to a pipe or a file, `fgraph status | less` or `fgraph status > f`,
 every line is whole. Only status is cut, and the frames of `fgraph watch`
 with it; `fgraph show` writes as before.
 
+A reader that closes the pipe, as `head` does in `fgraph knowledge | head`, stops only the
+printing: the command goes on, so one that writes has written all of it, and its warnings on
+stderr and a status of its own that is not 0 are kept. A run that ended 0 ends 141, as `git log`
+does, with nothing of fgraph's on stderr. `fgraph watch` ends at its next wait. `fgraph mcp` is
+not changed.
+
 The headings of status, of a frame and of `fgraph context` are the words
 Backlog, In Progress, Completed and Removed (S-0200, the developer's request of 2026-12-01).
 The JSON of status names the buckets backlog, in-progress, completed and removed, and so
@@ -3554,7 +3560,8 @@ its last line naming the lines it left out (`... 5 more lines`); written to a
 pipe or a file the frames follow each other, every line whole, each one
 reaching the pipe as it is written, so `fgraph watch | cat` shows a frame
 every interval. Ctrl-C ends
-it, with exit 0:
+it, with exit 0; a reader that closes the pipe ends it at the next wait, with exit 141
+and nothing on stderr (see `fgraph status`):
 
 ```sh
 fgraph watch            # a frame every 5 seconds, until Ctrl-C

@@ -161,6 +161,7 @@ PROCESS_TESTS = (
     "tests/functional/test_agents.py",
     "tests/functional/test_starts_at_one_time.py::TestTwoStartsAtOneTimeAsProcesses",
     "tests/status/watch/test_pipe.py",
+    "tests/functional/test_reader_gone.py::test_fgraph_into_a_reader_that_has_closed_exits_141_and_writes_nothing_on_stderr",
 )
 
 

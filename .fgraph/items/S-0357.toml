@@ -1,5 +1,5 @@
 id = "S-0357"
-state = "started"
+state = "completed"
 title = "Backlog, Completed, Removed, Risks and Inbox each list 5 lines unless the configuration says otherwise"
 description = "Today the default of status.backlog is 1, Completed and Removed are 5 already, and Risks and Inbox are listed whole with no key. New keys: status.risks and status.inbox. The rule of S-0204#4 that the block Inbox lists every note is replaced at the landing."
 parent = "F-0060"
@@ -13,7 +13,9 @@ about = [
 complexity = "medium"
 created = 2026-12-18 07:14:01+00:00
 started = 2026-12-18 08:26:45+00:00
+completed = 2026-12-18 09:15:20+00:00
 agent = "sonnet-s0357"
+commit = "b2e20a2cc"
 
 [criterion]
 given = "A record with no status key configured that holds 7 items in Backlog, 7 completed, 7 removed, 7 open Risks and 7 notes in local/inbox/"

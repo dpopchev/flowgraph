@@ -3,13 +3,21 @@
 A command that writes straight to the pipe of fgraph is ended by SIGPIPE once the reader of that
 pipe has closed. Its streams that are no terminal are read here and written on by the guarded
 writes of the run, which drop what a closed reader refuses, so the command ends by its own
-status. A terminal is not read: the command keeps it, with its color and its pace.
+status. A terminal is not read: the command keeps it, with its color and its pace. The reading
+ends with the command, the shell of the check, and not with the last process that holds its
+pipes: what a process it left behind prints later is not read (B-0239).
+
+Linux or POSIX alone: the count of bytes a pipe holds is asked with the FIONREAD ioctl.
 """
 
 import codecs
+import fcntl
 import os
 import selectors
+import struct
 import subprocess
+import termios
+import threading
 from collections.abc import Callable
 from pathlib import Path
 
@@ -17,6 +25,8 @@ from flowgraph.reader_gone import Write
 
 CHUNK = 65536
 STDOUT, STDERR = 1, 2
+
+Decoder = codecs.IncrementalDecoder
 
 IsTerminal = Callable[[int], bool]
 SameFile = Callable[[int, int], bool]
@@ -62,7 +72,7 @@ def run_relayed(
     if child.stderr is not None:
         sinks[child.stderr.fileno()] = write_error
     try:
-        _relay(sinks)
+        _relay(child, sinks)
     except BaseException:
         child.kill()
         raise
@@ -73,19 +83,68 @@ def run_relayed(
     return child.wait()
 
 
-def _relay(sinks: dict[int, Write]) -> None:
-    """Read each file of sinks until it ends, giving every chunk to its writer as text."""
+def _relay(child: subprocess.Popen[bytes], sinks: dict[int, Write]) -> None:
+    """Adapter: read each file of sinks, every chunk to its writer as text, until the child ends.
+
+    A file that ends first is done. Once the child has ended, what its pipes hold then is read
+    and no more: a process the command left behind may keep them open, and is not waited for.
+    The thread that waits for the child is joined and its pipe closed before this returns.
+    """
     decoders = {
         number: codecs.getincrementaldecoder("utf-8")("backslashreplace") for number in sinks
     }
+    woken, wake = os.pipe()
+    waiter = threading.Thread(target=_wake_at_end, args=(child, wake), daemon=True)
+    waiter.start()
+    try:
+        _read_until_end(woken, sinks, decoders)
+    except BaseException:
+        child.kill()
+        raise
+    finally:
+        waiter.join()
+        os.close(woken)
+        os.close(wake)
+
+
+def _read_until_end(woken: int, sinks: dict[int, Write], decoders: dict[int, Decoder]) -> None:
+    """Read the sinks until they end or woken has a byte, then what the open ones hold."""
     with selectors.DefaultSelector() as selector:
-        for number in sinks:
+        for number in (*sinks, woken):
             selector.register(number, selectors.EVENT_READ)
-        while selector.get_map():
+        while len(selector.get_map()) > 1 and woken in selector.get_map():
             for key, _ in selector.select():
+                if key.fd == woken:
+                    selector.unregister(woken)
+                    continue
                 data = os.read(key.fd, CHUNK)
                 text = decoders[key.fd].decode(data, final=not data)
                 if text:
                     sinks[key.fd](text)
                 if not data:
                     selector.unregister(key.fd)
+        for number in sinks:
+            if number in selector.get_map():
+                _read_held(number, decoders[number], sinks[number])
+
+
+def _wake_at_end(child: subprocess.Popen[bytes], wake: int) -> None:
+    """Adapter: wait for the child, then write a byte to wake: the reading takes it as the end."""
+    child.wait()
+    os.write(wake, b"x")
+
+
+def _read_held(number: int, decoder: Decoder, write: Write) -> None:
+    """Read the bytes the pipe holds now, which no process that has ended can add to."""
+    held = struct.unpack("i", fcntl.ioctl(number, termios.FIONREAD, struct.pack("i", 0)))[0]
+    while held > 0:
+        data = os.read(number, min(held, CHUNK))
+        if not data:
+            break
+        held -= len(data)
+        text = decoder.decode(data)
+        if text:
+            write(text)
+    tail = decoder.decode(b"", final=True)
+    if tail:
+        write(tail)

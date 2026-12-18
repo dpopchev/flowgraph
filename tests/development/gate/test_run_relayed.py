@@ -102,3 +102,36 @@ def test_a_terminal_is_not_read_and_the_command_keeps_it(
     written: list[str] = []
     run_relayed("echo checked; echo broken >&2", tmp_path, written.append, written.append, terminal)
     assert (written, capfd.readouterr()) == ([], ("checked\n", "broken\n"))
+
+
+def test_the_call_returns_when_the_command_ends_not_when_a_process_it_left_ends(
+    tmp_path: Path,
+) -> None:
+    out: list[str] = []
+    ended: list[int] = []
+    release = tmp_path / "release"
+    command = f"(while [ ! -e {release} ]; do sleep 0.05; done) & echo before; echo mid >&2; true"
+
+    def run() -> None:
+        ended.append(run_relayed(command, tmp_path, out.append, out.append, pipes, apart))
+
+    runner = threading.Thread(target=run, daemon=True)
+    runner.start()
+    runner.join(timeout=10)
+    returned = not runner.is_alive()
+    release.touch()
+    runner.join(timeout=30)
+    assert (returned, ended, sorted("".join(out).split())) == (True, [0], ["before", "mid"])
+
+
+def test_a_large_output_that_ends_with_the_command_is_whole(tmp_path: Path) -> None:
+    out: list[str] = []
+    status = run_relayed("seq 1 300000", tmp_path, out.append, str, pipes, apart)
+    assert (status, "".join(out)) == (0, "".join(f"{n}\n" for n in range(1, 300001)))
+
+
+def test_a_large_output_before_the_end_is_whole_with_a_process_left_behind(tmp_path: Path) -> None:
+    out: list[str] = []
+    command = "(sleep 3 &); seq 1 300000"
+    status = run_relayed(command, tmp_path, out.append, str, pipes, apart)
+    assert (status, "".join(out)) == (0, "".join(f"{n}\n" for n in range(1, 300001)))

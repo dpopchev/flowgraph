@@ -77,3 +77,14 @@ description = "Changes README.md, docs/quickstart.md, docs/reference.md and test
 check = "uv run pytest -q tests/functional/test_lifecycle_page.py -k links && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "README.md lists the page under Documentation, docs/quickstart.md ends with a section Read next that links to it and docs/reference.md links to it in its head, each held by a test of tests/functional/test_lifecycle_page.py"
 created = 2026-12-18 12:55:22+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The states, moves and attributes of a Feature, a work item and a Task can be held to the code by a test with no new table under src: the states from the union of each, the attributes from the fields of its dataclasses, the legal moves by calling each move function on a value of each state. Not held by reading: the refusals a command adds (no Task, a dependency, a limit, a blocked Feature, the development on or off), which only a run shows. Agreed by the coordinator as the plan of T-2088 to T-2093, on the word of the developer of F-0060#3. From the draft of drafter sonnet-s0359 on 2026-12-18, which ran the moves in throwaway records and not the whole suite."
+noted = 2026-12-18 12:55:34+00:00
+side = "process"
+about = [
+    "work-item",
+    "feature",
+    "task",
+]

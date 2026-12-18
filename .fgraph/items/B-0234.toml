@@ -20,9 +20,10 @@ seen_on = "fgraph 0.67.0"
 
 [[tasks]]
 id = "T-2099"
-state = "backlog"
+state = "started"
 title = "End the reading of fgraph mcp at a reply its client refuses"
 description = "Changes src/flowgraph/mcp/stdio.py, tests/mcp/stdio/test_closed_reader.py, tests/functional/test_mcp_closed_reader.py, tests/conftest.py (one entry of PROCESS_TESTS), docs/reference.md and docs/domain-model.md (the one line of each that says when fgraph mcp ends). The tests come first: on injected streams, no call is started once a reply is refused, and a call in flight finishes its change before the loop returns 0; as a process, the steps of B-0234 with the read end closed. serve_lines marks the reader gone at a BrokenPipeError of its write and stops reading; the write of serve_stdio points the descriptor of its stream at os.devnull on that error, so the flush at the exit of the interpreter is quiet. Both parts are needed, as the draft showed by leaving each out. It stands apart from the guard of B-0232, whose status 141 is that of a command and not of a server. The process test gives git its identity by the environment of its runs, never by git config. A client that closes its output and holds its input open is ended at its next line, and docs/reference.md does not say more than that. Out of bounds: a stdin closed at the start."
 check = "uv run pytest -q tests/mcp/stdio/test_closed_reader.py tests/functional/test_mcp_closed_reader.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/mcp/stdio.py starts no call once a reply is refused, lets the call in flight finish its change of the record and ends with 0 and nothing on stderr, held by tests/mcp/stdio/test_closed_reader.py and tests/functional/test_mcp_closed_reader.py"
 created = 2026-12-18 14:45:24+00:00
+started = 2026-12-18 15:12:29+00:00

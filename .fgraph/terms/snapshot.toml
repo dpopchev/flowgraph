@@ -1,3 +1,6 @@
 name = "snapshot"
 meaning = "The file outside git in which fgraph tracker pull keeps the outside items it read in progress, with the time it read them, from which status shows them."
 added = 2026-12-18 21:25:05.693894+00:00
+part_of = [
+    "tracker",
+]

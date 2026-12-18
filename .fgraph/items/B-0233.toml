@@ -33,13 +33,15 @@ commit = "fa0734dae00b83e74ac532fe681478cabe959f3d"
 
 [[tasks]]
 id = "T-2105"
-state = "started"
+state = "completed"
 title = "Say in the three pages that the Task of a Spike takes no check"
 description = "Changes docs/lifecycle.md (the sentence \"A Spike holds one Task, and that Task may take a check or none\"), docs/reference.md (the clause \"a --check given on the first Task of a Spike is taken as it is\" becomes the refusal with its exact line, and the section of fgraph mcp says that add_task refuses a check for a Spike) and docs/domain-model.md (the exception S-0311 says the refusal, which comes before the one of a check with the development off). The words are those the command prints after the first Task of B-0233. The tests that read the pages are run before the commit. Read only: tests/functional/test_lifecycle_page.py, tests/functional/lifecycle_code.py"
 check = "for f in docs/lifecycle.md docs/reference.md docs/domain-model.md; do tr -s '\\n ' ' ' < $f | grep -qE 'Task of a Spike takes no .?--check' || exit 1; done; ! tr -s '\\n ' ' ' < docs/lifecycle.md | grep -q 'may take a check or none' && ! tr -s '\\n ' ' ' < docs/reference.md | grep -q 'given on the first Task of a Spike is taken as it is'"
 expected_output = "docs/lifecycle.md, docs/reference.md and docs/domain-model.md each say that the Task of a Spike takes no --check, since fgraph writes it, and that one given is refused"
 created = 2026-12-18 16:26:14+00:00
 started = 2026-12-18 16:33:15+00:00
+completed = 2026-12-18 16:44:20+00:00
+commit = "f020306df6a3bcec4ab30150c713e86263ef87e2"
 
 [[knowledge]]
 kind = "finding"

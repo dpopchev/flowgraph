@@ -22,12 +22,13 @@ seen_on = "1374ff955"
 
 [[tasks]]
 id = "T-2113"
-state = "backlog"
+state = "started"
 title = "Cut the wait of the relay for a process a check leaves behind"
 description = "Changes src/flowgraph/development/relay.py, tests/development/gate/test_run_relayed.py, docs/reference.md and docs/domain-model.md. The relay learns that the command has ended without polling: a thread waits for it and wakes the selector through a pipe of its own; the pipes of the command still open are then read for what they hold at that moment, the count asked of each pipe, the decoder flushed, and the call returns. Pipes that end first behave as before. An error ends the command, and the thread and its pipe are closed either way. The tests: test_the_call_returns_when_the_command_ends_not_when_a_process_it_left_ends, measured against the process left behind, which waits for a file the test makes after the call returned, never by a sleep of the test; and two that hold already and are kept as they are, a large output whole with nothing left behind and with a process left behind. The pages: one sentence in docs/reference.md after the sentence on the check of a Task and the gate of a landing, and one clause in docs/domain-model.md where run_relayed is said, that they end with the command and that what a process left behind prints later is not read. Read only: tests/functional/test_reader_gone_check.py, src/flowgraph/entry.py, src/flowgraph/reader_gone.py. Out of bounds: fgraph mcp and src/flowgraph/development/gate.py."
 check = "uv run pytest tests/development/gate/test_run_relayed.py -k returns_when_the_command_ends -q"
 expected_output = "run_relayed in src/flowgraph/development/relay.py returns once the command has ended, with all it printed until then, and not when a process it left behind ends"
 created = 2026-12-18 20:10:09+00:00
+started = 2026-12-18 20:11:14+00:00
 
 [[tasks]]
 id = "T-2114"

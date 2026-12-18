@@ -4380,8 +4380,11 @@ development too.
 - The gate is a value or none in the model (`Gate`, a `Gated` command or
   `Ungated`, `src/flowgraph/record/layers.py`), never an empty text with a meaning.
   Running it is an effect (`src/flowgraph/development/gate.py`): `run()` takes it as a
-  callable, `RunGate`, and `main()` binds the adapter `run_gate`, which runs
-  the command line through the shell. The default of `run()` runs no gate: a
+  callable, `RunGate`, and `main()` binds the adapter `run_relayed`
+  (`src/flowgraph/development/relay.py`), which runs the command line through
+  the shell and prints its output on through the writes of the run, so a
+  reader that has closed does not end it; a stream that is a terminal is left
+  to the command. `fgraph mcp` keeps `run_gate`. The default of `run()` runs no gate: a
   run that lands under one is given its runner.
 - `[delivery] push` pushes `main` at a landing, twice, `true` or `false`. It is
   `false` by default, as S-0090 states it: a record that names
@@ -4415,7 +4418,8 @@ development too.
   holds no check. The complete of a work item or of a Feature and `fgraph land`
   run no check of a Task. Running it is an effect
   (`src/flowgraph/development/task_run.py`): `run()` takes the runner as a
-  callable, `RunGate`, `run_check`, and `main()` binds `run_gate` to it; the
+  callable, `RunGate`, `run_check`, and `main()` binds `run_relayed` to it, as
+  it does for the gate (`fgraph mcp` binds `run_gate`); the
   decision from its status is the core's (`check_task_passes`,
   `src/flowgraph/development/task_check.py`). The default of `run()` runs no
   check: a run that completes a Task that holds one is given its runner, and

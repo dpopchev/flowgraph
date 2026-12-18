@@ -3294,6 +3294,10 @@ stderr and a status of its own that is not 0 are kept. A run that ended 0 ends 1
 does, with nothing of fgraph's on stderr. `fgraph watch` ends at its next wait. `fgraph mcp` ends
 0 instead, with nothing on stderr, once its reader has closed (see its section).
 
+The same holds for the check of a Task and the gate of a landing: fgraph reads their output and
+prints it on as it comes, so a reader that closes does not end them with SIGPIPE, and a check
+that passes still passes. On a terminal they keep the terminal, with its color.
+
 Started with stdin, stdout or stderr closed, fgraph opens the null device on that file, as git
 does, so what it writes there is dropped and the command does its work and ends with the status
 it has with the file open.

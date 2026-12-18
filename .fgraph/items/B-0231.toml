@@ -1,5 +1,5 @@
 id = "B-0231"
-state = "backlog"
+state = "started"
 title = "A running fgraph watch follows a change of the configuration"
 about = [
     "frame",
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-18 07:41:10+00:00
+started = 2026-12-18 14:31:25+00:00
+agent = "haiku-b0231"
 filed_during = "B-0230"
 
 [criterion]

@@ -53,3 +53,12 @@ about = [
     "frame",
     "worktree",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "src/flowgraph/cli.py holds 250 lines since B-0230, the most the lines gate takes, so the next work item that adds a line to it has to move something out of it first. Found by lane sonnet-b0230 on 2026-12-18, whose first commit was refused at 254 lines; it moved the viewing of the store into src/flowgraph/watch_shell.py. Not filed as an Upkeep: a split with no change that needs it brings nothing yet."
+noted = 2026-12-18 07:38:28+00:00
+side = "project"
+about = [
+    "gate",
+]

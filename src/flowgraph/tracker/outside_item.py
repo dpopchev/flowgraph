@@ -1,8 +1,9 @@
-"""The outside items of the tracker: a counterpart under the area in progress that no item of the
-record names and that no tag of a new item lists, read by fgraph tracker pull and kept nowhere.
+"""The outside items of the tracker: an item of the tracker under the area in progress that no
+item of the record names and that no tag of a new item lists, read by fgraph tracker pull and
+kept nowhere.
 
-Pure: the counterparts read, the rows of the record and the tracker table are given, the items
-come back as data and as text; nothing is read or written here.
+Pure: the items of the tracker read, the rows of the record and the tracker table are given, the
+items come back as data and as text; nothing is read or written here.
 """
 
 from collections.abc import Iterable
@@ -32,8 +33,8 @@ def _tags(tags: str) -> list[str]:
 def outside_items_of(
     seen: Iterable[Seen], rows: Iterable[DriftRow], tracker: Tracker
 ) -> tuple[OutsideItem, ...]:
-    """The counterparts in the state tracker.states names in progress that no row names and that
-    tracker.tag_new does not list, in the order seen."""
+    """The items of the tracker in the state tracker.states names in progress that no row names
+    and that tracker.tag_new does not list, in the order seen."""
     in_progress = tracker.states.get("in-progress")
     named = {row.name for row in rows}
     return tuple(

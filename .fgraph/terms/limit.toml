@@ -1,3 +1,6 @@
 name = "limit"
 meaning = "The most work items started at once, set by limits.started."
 added = 2026-12-18 07:13:28.719416+00:00
+part_of = [
+    "configuration",
+]

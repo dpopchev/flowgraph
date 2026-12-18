@@ -1,5 +1,5 @@
 id = "S-0362"
-state = "backlog"
+state = "started"
 title = "fgraph tracker pull lists the outside items in progress"
 description = "The first Story of the tree of Q-0028, agreed by the developer on 2026-12-18. An outside item is an item under the area that no item of the record names and that is not in the removed state, tagged or not; its type and state are printed as the tracker gives them, since fgraph maps neither. fgraph sends no write to the tracker for it, which a test holds. The add line of an item tagged as B-0164#3 says is printed as today. Its criterion is run against a tracker, read only, on the word of the developer. Adjacent scope left out: the snapshot and the block of fgraph status, which are the next Story, and an outside item shown under its parent."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-18 21:34:32+00:00
+started = 2026-12-18 21:43:31+00:00
+agent = "haiku-s0362"
 filed_during = "Q-0028"
 
 [criterion]

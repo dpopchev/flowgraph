@@ -18,12 +18,13 @@ seen_on = "fgraph 0.67.0"
 
 [[tasks]]
 id = "T-2096"
-state = "backlog"
+state = "started"
 title = "Add the guard of a reader that is gone"
 description = "Changes src/flowgraph/reader_gone.py and tests/test_reader_gone.py, both new. The tests come first, one for each of the three functions and their edges, on an injected write that raises BrokenPipeError; no process is started. Nothing is wired yet. Not taken: putting the signal SIGPIPE back to its default, which also ends 141 with nothing on stderr and in fewer lines, but loses the warnings and the status of a command that has written, and may kill fgraph mcp in the middle of the write of another call. Read only: src/flowgraph/entry.py, src/flowgraph/cli.py, src/flowgraph/watch_shell.py"
 check = "uv run pytest -q tests/test_reader_gone.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/reader_gone.py drops a write its reader refuses and every write after it, ends the wait of a watch whose reader is gone, and gives 141 for a run that ended 0 and the status of the run for any other, held by tests/test_reader_gone.py"
 created = 2026-12-18 14:18:29+00:00
+started = 2026-12-18 14:45:12+00:00
 
 [[tasks]]
 id = "T-2097"

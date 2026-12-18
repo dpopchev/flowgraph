@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from typing import NewType, assert_never
 
 from flowgraph.parent import FeatureId, feature_id_text
-from flowgraph.record.layers import Development, Driver, Limit, Parallel, Unlimited
+from flowgraph.record.layers import UNLIMITED, Development, Driver, Limit, Parallel, Unlimited
 from flowgraph.work_item import WorkItemId, work_item_id_text
 
 Hours = NewType("Hours", int)
@@ -66,23 +66,34 @@ def _joined(ids: Sequence[str]) -> str:
     return f"{', '.join(first)} and {last}" if first else last
 
 
-def _at_once(limit: Limit) -> str:
-    """How many work items run at once under the limit."""
-    match limit:
-        case Parallel(most):
+def _at_once(limit: Limit, started: Limit) -> str:
+    """How many work items run at once under the smaller of the two limits, its key named.
+
+    development.parallel is named when both are as small.
+    """
+    match limit, started:
+        case Parallel(most), Parallel(held) if held < most:
+            return f"at most {held} at once as limits.started says"
+        case Parallel(most), _:
             return f"at most {most} at once as development.parallel says"
-        case Unlimited():
+        case Unlimited(), Parallel(held):
+            return f"at most {held} at once as limits.started says"
+        case Unlimited(), Unlimited():
             return "as many at once as can start, development.parallel setting no limit"
         case _:
-            assert_never(limit)
+            assert_never((limit, started))
 
 
 def goal_line(
-    features: Sequence[tuple[FeatureId, Sequence[WorkItemId]]], limit: Limit, hours: Hours
+    features: Sequence[tuple[FeatureId, Sequence[WorkItemId]]],
+    limit: Limit,
+    hours: Hours,
+    started: Limit = UNLIMITED,
 ) -> str:
     """The /goal line that develops the work items of the Features in at most that many hours.
 
-    Each Feature is listed under its own fgraph show, in the order given.
+    Each Feature is listed under its own fgraph show, in the order given. The limit is
+    development.parallel and `started` is limits.started: the smaller is the most at once.
     """
     named = _joined([feature_id_text(feature) for feature, _ in features])
     lists = _joined(
@@ -95,7 +106,7 @@ def goal_line(
     return (
         f"/goal Develop {named} until {lists}, "
         f"or stop after {hours} hours. This session is the coordinator: it hands each whole "
-        f"work item to one subagent, {_at_once(limit)}. The goal is met as well when this "
+        f"work item to one subagent, {_at_once(limit, started)}. The goal is met as well when this "
         "session prints [HALT] <id>: <the decision needed> on a change to a criterion, a Task "
         "or the scope of a work item, or a removal, that the developer has not agreed."
     )

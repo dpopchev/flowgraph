@@ -27,8 +27,27 @@ def items(*ids: str) -> list[WorkItemId]:
 THREE = Parallel(3)
 
 
-def line(*ids: str, limit: Limit = THREE, hours: int = 8) -> str:
-    return goal_line([(FEATURE, items(*ids))], limit, Hours(hours))
+def line(*ids: str, limit: Limit = THREE, hours: int = 8, started: Limit = UNLIMITED) -> str:
+    return goal_line([(FEATURE, items(*ids))], limit, Hours(hours), started)
+
+
+def test_a_smaller_limits_started_says_at_most_that_many_at_once_as_limits_started_says() -> None:
+    assert "at most 2 at once as limits.started says." in line("S-0001", started=Parallel(2))
+
+
+def test_limits_started_alone_says_at_most_that_many_at_once_as_limits_started_says() -> None:
+    said = line("S-0001", limit=UNLIMITED, started=Parallel(3))
+    assert "at most 3 at once as limits.started says." in said
+
+
+def test_a_smaller_parallel_than_limits_started_says_development_parallel() -> None:
+    said = line("S-0001", limit=Parallel(2), started=Parallel(3))
+    assert "at most 2 at once as development.parallel says." in said
+
+
+def test_neither_parallel_nor_limits_started_says_the_words_of_today() -> None:
+    said = line("S-0001", limit=UNLIMITED, started=UNLIMITED)
+    assert "as many at once as can start, development.parallel setting no limit." in said
 
 
 def test_the_line_of_three_work_items_with_parallel_3_and_8_hours_is_the_whole_line() -> None:

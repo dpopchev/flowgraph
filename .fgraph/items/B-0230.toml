@@ -25,3 +25,14 @@ description = "The test first, seen failing on the missing => line: in tests/fun
 check = "uv run pytest tests/functional/test_watch_worktree.py -k made_after_its_first_frame -q"
 expected_output = "tests/functional/test_watch_worktree.py holds test_a_watch_marks_the_task_started_in_a_worktree_made_after_its_first_frame, which passes: the second frame lists => T-0004 under S-0004, started in a new worktree after the first frame"
 created = 2026-12-18 07:23:31+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "A running fgraph watch seems to keep the configuration it read at its start, so a fgraph config set made while it runs would show only once it is restarted. Why: src/flowgraph/cli.py calls load_config before the loop of the frames, and the sizes of the buckets, the buckets shown and the limit come from that one read. Read from the code alone by drafter sonnet-b0230 on 2026-12-18 and not run; to be run at the landing of B-0230, and filed as a Bug if it shows. Noted by the coordinator on 2026-12-18."
+noted = 2026-12-18 07:23:34+00:00
+mark = "open"
+side = "project"
+about = [
+    "frame",
+    "configuration",
+]

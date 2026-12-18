@@ -1,0 +1,24 @@
+id = "S-0356"
+state = "backlog"
+title = "A Feature in progress lists every work item it holds in fgraph status and fgraph watch"
+description = "Today a work item of the Backlog under a Feature in progress is listed only when it can start next; the others are counted in n/m W alone."
+parent = "F-0060"
+realizes = 2
+about = [
+    "feature",
+    "in-progress",
+    "task",
+]
+complexity = "medium"
+created = 2026-12-18 07:14:00+00:00
+
+[criterion]
+given = "A Feature in progress that holds a started work item with a completed, a started and a Backlog Task, two work items in Backlog that cannot start yet, a completed one and a removed one"
+when = "The developer runs fgraph status"
+invariants = [
+    "Under the Feature the started work item comes first, then the two of the Backlog in their order, then the completed one",
+    "Under the started work item its started Task alone is listed, marked =>, and neither its completed nor its Backlog Task; a blocked Task is listed marked ! as before",
+    "A work item of the Backlog and a completed one each take one line with no Task under it",
+    "The removed work item is on no line under the Feature",
+    "A frame of fgraph watch lists the Feature in the same lines",
+]

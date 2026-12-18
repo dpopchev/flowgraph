@@ -1,5 +1,5 @@
 id = "S-0360"
-state = "started"
+state = "completed"
 title = "Cut the wait of a write through fgraph mcp behind the gate of another directory from the whole gate to none"
 description = "From the decision Q-0029#1: one thread of writes for each directory a call names, by its real path, in place of the one thread of B-0224#2; the read that waits 2 seconds is kept. The sample of lane sonnet-q0029 changes serve_lines alone, 53 lines of diff, with tests/mcp passing. Its draft shows first that nothing a write uses is of the whole process -- the working directory, the environment, the streams a call takes -- since two writes now run at one time. At its landing B-0224#2 is superseded by a line that governs the same two files. Seen in the Spike and settled here: a commit in a worktree while a landing runs its gate on main prints the warning that the checkout of main holds changes not committed, which is the merge the landing holds. Adjacent scope left out: the gate of a landing, which still holds the other writes of main."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-18 18:39:46+00:00
 started = 2026-12-18 18:51:27+00:00
+completed = 2026-12-18 19:11:50+00:00
 agent = "sonnet-s0360"
+commit = "15810e65b"
 filed_during = "Q-0029"
 amends = "B-0224"
 

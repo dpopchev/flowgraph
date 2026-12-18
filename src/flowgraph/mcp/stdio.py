@@ -16,6 +16,7 @@ import threading
 import time
 from collections.abc import Callable, Iterable, Sequence
 from concurrent.futures import Future, ThreadPoolExecutor, wait
+from contextlib import ExitStack
 from functools import partial
 from pathlib import Path
 from typing import Any, Protocol, TextIO
@@ -95,6 +96,18 @@ def tool_called(line: str) -> str | None:
     return name if isinstance(name, str) else None
 
 
+def tool_directory(line: str) -> str:
+    """The real path of the directory a call names, or "" when it names none that a path is.
+
+    Two spellings of one directory, relative, through a link or with a slash at the end, are one.
+    """
+    try:
+        arguments = json.loads(line)["params"]["arguments"]
+        return os.path.realpath(arguments["directory"])
+    except KeyError, TypeError, ValueError:
+        return ""
+
+
 def serve_lines(
     lines: Iterable[str],
     write: Write,
@@ -109,11 +122,13 @@ def serve_lines(
     """Write the reply of each line read; 0 once the lines end and every call is answered.
 
     With no read_waits, one line after the other, each answered before the next is read. Given
-    read_waits, a call of a tool that is no read runs on a thread of its own, one at a time in the
-    order read, so the line after it is read at once. A call of a read waits for the writes sent
-    before it until the write it waits for is read_waits seconds old, counted from when that write
-    was read, and is then answered before it: a read behind a quick move sees the move, one behind
-    a gate is answered within read_waits seconds (B-0224).
+    read_waits, a call of a tool that is no read runs on a thread for the real path of the directory
+    it names, one at a time in the order read in each directory, so the line after it is read at
+    once and the writes of two directories run side by side; the calls that name no usable directory
+    share one thread of their own (S-0360). A call of a read waits for the writes sent before it,
+    in every directory, until the write it waits for is read_waits seconds old, counted from when
+    that write was read, and is then answered before it: a read behind a quick move sees the move,
+    one behind a gate is answered within read_waits seconds (B-0224).
     """
     replying = threading.Lock()
     writes = {tool.name for tool in tools} - {tool.name for tool in READ_TOOLS}
@@ -136,7 +151,14 @@ def serve_lines(
                 answer(line)
         return 0
     sent: list[tuple[float, Future[None]]] = []
-    with ThreadPoolExecutor(max_workers=1) as writing:
+    with ExitStack() as stack:
+        writing_in: dict[str, ThreadPoolExecutor] = {}
+
+        def writing_for(directory: str) -> ThreadPoolExecutor:
+            if directory not in writing_in:
+                writing_in[directory] = stack.enter_context(ThreadPoolExecutor(max_workers=1))
+            return writing_in[directory]
+
         for line in lines:
             if gone.is_set():
                 break
@@ -144,7 +166,7 @@ def serve_lines(
                 continue
             name = tool_called(line)
             if name in writes:
-                sent.append((clock(), writing.submit(answer, line)))
+                sent.append((clock(), writing_for(tool_directory(line)).submit(answer, line)))
                 continue
             if name is not None:
                 sent = [each for each in sent if not each[1].done() or each[1].exception()]

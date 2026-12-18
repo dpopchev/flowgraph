@@ -3196,7 +3196,9 @@ fgraph complete T-0001 --commit 3e9ae5c
 
 A commit made in the worktree of a work item also reads the checkout of main: each file changed
 and not committed there, never a path git ignores and never a file of the record, is named by
-one warning line on the error output, exit 0, the commit made as before. Under the trunk the
+one warning line on the error output, exit 0, the commit made as before. A landing that runs its gate on main holds its merge there, so a commit
+made in a worktree meanwhile may print this warning for the files of that merge;
+fgraph does not tell it from an edit of a person. Under the trunk the
 checkout is the tree of the commit and nothing is said.
 
 ```sh
@@ -5142,8 +5144,10 @@ fgraph context --budget 10
 server of the Model Context Protocol: the session starts it, lists its tools
 and calls them; each call is a run of fgraph in the directory it names,
 the checkout of main or the worktree of a work item, and is given what the command
-prints; a refusal comes back as its one line. The calls of the tools that write run one after the other,
-in the order read. A read is answered while a write runs once that write is 2 seconds old, before the
+prints; a refusal comes back as its one line. The calls of the tools that write
+run on a thread for each directory they name, by its real path: the calls of one directory run one
+after the other, in the order read, and those of two directories side by side, so a write on main is
+not held by the gate of a commit in a worktree. A read is answered while a write runs once that write is 2 seconds old, before the
 reply of the write; a read sent behind a quicker write waits for it, so a move and the read sent with
 it stay in order (B-0224). The server writes nothing itself
 its reply to initialize gives one sentence of instructions that names the tool context, the

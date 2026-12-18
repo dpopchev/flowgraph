@@ -1309,7 +1309,9 @@ its Tasks are written in its worktree, <worktree>`. The command is `commit_task`
 main: the files it holds changed and not committed, those under the directory of the record left
 out, are named by one warning line, `fgraph: warning: the checkout of main holds changes not
 committed: <files> -- the commit of T-0001 leaves them where they are`, exit 0 and the commit
-made; a path git ignores is never named. The read is `dirty_checkout` of
+made; a path git ignores is never named. A landing that runs its gate on main holds its merge
+there, so a commit made in a worktree meanwhile may print this warning for the files of that merge;
+fgraph does not tell it from an edit of a person. The read is `dirty_checkout` of
 `src/flowgraph/development/checkout_dirty.py`, the files `uncommitted_files` lists in the work
 tree on main; it is asked only off main (B-0049).
 
@@ -1754,8 +1756,10 @@ session (B-0118), whatever the record holds. `mcp` writes nothing itself and is 
 while it serves and each write takes its own as the command line does; it needs no record; it
 exits 0 when stdin closes, or once the first reply that is refused shows the reader of its output
 has closed: the calls it has read by then still run, and the exit comes at the next line read or at
-the end of stdin. The calls of the tools that write run one after the other, in the order
-read, on a thread of their own; a read is answered while a write runs once that write is 2 seconds
+the end of stdin. The calls of the tools that write
+run on a thread for each directory they name, by its real path: the calls of one directory run one
+after the other, in the order read, and those of two directories side by side, so a write on main is
+not held by the gate of a commit in a worktree. A read is answered while a write runs once that write is 2 seconds
 old, before the reply of the write, and one behind a quicker write waits for it, so a move and the
 read sent with it stay in order (B-0224). The tool of S-0157 is `status`, its one argument `directory`, returning
 what `fgraph status --format json --short` prints there since S-0170, the short document of Status

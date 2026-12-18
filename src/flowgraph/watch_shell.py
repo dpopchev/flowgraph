@@ -13,6 +13,7 @@ from flowgraph.status.tops import tops_asked, tops_of
 from flowgraph.status.view import watch_item
 from flowgraph.status.watch import Wait, framed, make_pace, watch
 from flowgraph.store.store import Store
+from flowgraph.store_views import viewed
 
 # Write text to a stream; what it returns is ignored, so a stream's write and a list's append fit.
 Write = Callable[[str], object]
@@ -20,7 +21,7 @@ Write = Callable[[str], object]
 
 def watch_frames(
     args: argparse.Namespace,
-    store: Store,
+    compose: Callable[[], Store],
     write: Write,
     wait: Wait,
     width: Width,
@@ -31,6 +32,7 @@ def watch_frames(
 ) -> None:
     """Write the frames of watch on the record: each its head, then what status lists then.
 
+    The store of each frame is the one compose gives then, viewed, so a frame asks git anew.
     A frame opens with the progress of the record, its time the clock now gives and the record
     it reads, the directory of `.fgraph/` the run holds.
 
@@ -46,6 +48,7 @@ def watch_frames(
 
     def read_frame() -> str:
         columns = width()
+        store = viewed(compose(), args, config, now)
         frame = watch_item(
             store, tops, limit, shown, now(), record, args.board, columns, config.time.zone
         )

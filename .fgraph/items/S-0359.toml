@@ -88,3 +88,14 @@ about = [
     "feature",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The term blocked means a started work item or Feature, though a Task is blocked too, by fgraph block T-nnnn, so its meaning leaves one of the three out. Not taken: an amend of the meaning on the spot, since the meaning of a term is the developer's to agree. Found by drafter sonnet-s0359 on 2026-12-18 while reading the moves of a Task, noted by the coordinator."
+noted = 2026-12-18 12:55:40+00:00
+mark = "open"
+side = "process"
+about = [
+    "blocked",
+    "task",
+]

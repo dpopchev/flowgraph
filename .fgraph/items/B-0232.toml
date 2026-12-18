@@ -31,3 +31,15 @@ description = "Changes src/flowgraph/entry.py, tests/functional/test_reader_gone
 check = "uv run pytest -q tests/functional/test_reader_gone.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/entry.py gives run a write and a wait that go through src/flowgraph/reader_gone.py, so fgraph whose reader closes the pipe ends with 141 and nothing of its own on stderr, with its work done, held by tests/functional/test_reader_gone.py"
 created = 2026-12-18 14:18:55+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "A check or a gate that prints more than its reader takes fails for that reason alone: with fgraph commit piped into head -c 10, the check seq 1 300000 && test -f a ends with status 141 and the commit is refused, though the check passes by itself. Why: the check and the gate print straight to the stdout of fgraph (src/flowgraph/development/gate.py:51), so a reader that closes stops them, whatever fgraph does of its own. Nothing is half written. Open: whether fgraph reads their output and prints it on, which would hold the gate apart from the reader and cost the color and the pace of a terminal. Seen by drafter sonnet-b0232 on 2026-12-18 on fgraph 0.67.0 and with its sample edit alike; noted by the coordinator."
+noted = 2026-12-18 14:19:00+00:00
+mark = "open"
+side = "project"
+about = [
+    "output",
+    "check",
+    "gate",
+]

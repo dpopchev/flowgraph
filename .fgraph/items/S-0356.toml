@@ -1,5 +1,5 @@
 id = "S-0356"
-state = "started"
+state = "completed"
 title = "A Feature in progress lists every work item it holds in fgraph status and fgraph watch"
 description = "Today a work item of the Backlog under a Feature in progress is listed only when it can start next; the others are counted in n/m W alone."
 parent = "F-0060"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-18 07:14:00+00:00
 started = 2026-12-18 07:48:59+00:00
+completed = 2026-12-18 08:15:00+00:00
 agent = "sonnet-s0356"
+commit = "5fce576ac"
 
 [criterion]
 given = "A Feature in progress that holds a started work item with a completed, a started and a Backlog Task, two work items in Backlog that cannot start yet, a completed one and a removed one"

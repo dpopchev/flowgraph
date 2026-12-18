@@ -12,7 +12,13 @@ from datetime import datetime
 from typing import Any, get_args
 
 from flowgraph.bug import BUG
-from flowgraph.criterion import make_decision, make_hazard, make_scenario
+from flowgraph.criterion import (
+    Reply,
+    RiskAnswer,
+    make_decision,
+    make_hazard,
+    make_scenario,
+)
 from flowgraph.criterion.evidence import NO_COMMIT
 from flowgraph.feature.moves import (
     blocked_feature,
@@ -53,6 +59,7 @@ from flowgraph.work_item import (
     unblocked_work_item,
 )
 from flowgraph.work_item import state_name as work_item_state_name
+from flowgraph.work_item.verification import Verdict
 
 NOW = datetime(2026, 1, 1, 12, 0, 0)
 REQUIRED = "required"
@@ -176,6 +183,30 @@ def code_forms() -> frozenset[tuple[str, str]]:
 def filed_form(criterion: Mapping[str, object]) -> str:
     """The key of the form a filed criterion has: the one key of FORM_KEYS that holds a value."""
     return next(key for key in FORM_KEYS.values() if criterion.get(key) is not None)
+
+
+def kinds_ending() -> list[tuple[str, bool]]:
+    """Each kind of work item in order, with whether its work ends in a decision with an answer."""
+    answered = {"Hypothesis", "Comparison", "Hazard"}
+    return [
+        (kind.noun, all(form.__name__ in answered for form in kind.takes))
+        for kind in (STORY, UPKEEP, BUG, SPIKE, RISK)
+    ]
+
+
+def risk_answers() -> frozenset[str]:
+    """The four answers a Risk ends in."""
+    return frozenset(answer.value for answer in RiskAnswer)
+
+
+def spike_answers() -> tuple[str, ...]:
+    """The answers of the hypothesis of a Spike, in the order the code lists them."""
+    return get_args(Reply)
+
+
+def verify_answers() -> tuple[str, ...]:
+    """The answers `fgraph verify` is given, in the order the code lists them."""
+    return get_args(Verdict)
 
 
 def task_attempts() -> list[Tried]:

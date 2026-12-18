@@ -329,3 +329,39 @@ run as written by a test of this page, in an empty repository after `fgraph init
 A Bug is also read from older files in a third form, a defect with no steps and no test, which
 no `fgraph add` writes. `--seen-on` takes a version, as `0.58.0`, or the sha of a commit, 7 to 40
 hex digits.
+
+## How a work item ends
+
+Every kind of work item ends in the state `completed`, and each ends in something of its own.
+A Story, a Bug and an Upkeep end in work that runs; a Spike and a Risk end in a decision.
+
+| Kind | Ends in | Command | Kept |
+|---|---|---|---|
+| Story | a landed behavior | `fgraph land ID`, then `fgraph verify ID` | the commit and the answer of the verify |
+| Upkeep | a behavior proven unchanged | `fgraph land ID`, then `fgraph verify ID` | the commit and the answer of the verify |
+| Bug | the fixed behavior | `fgraph land ID`, then `fgraph verify ID` | the commit and the answer of the verify |
+| Spike | a decision with its answer | `fgraph complete ID --decision TEXT --answer WORD` | the decision, as a standing line |
+| Risk | a decision with one of four answers | `fgraph complete ID --decision TEXT --answer WORD` | the decision, and no commit |
+
+With the development off or in trunk mode, `fgraph complete` takes the place of `fgraph land`, as
+the section on a work item says. The commands are [fgraph land](reference.md#fgraph-land),
+[fgraph complete](reference.md#fgraph-complete) and [fgraph verify](reference.md#fgraph-verify).
+
+- A Spike with a hypothesis is answered yes or no. A Spike with options is answered by one of
+  its options. A Spike is refused without its decision and its answer.
+- `fgraph verify` is given `--yes` or `--no`, with the text that the run of the criterion
+  printed. A yes is kept as the answer; a no is kept too, and files a Bug that amends the work
+  item. The answer is written once, and a second one is refused.
+- fgraph verify takes a completed Story, Bug or Upkeep: a Spike and a Risk are refused.
+
+A Risk is completed with its decision and one of four answers, each of which asks for something:
+
+- `resolved`: the cause of the Risk is gone. Nothing else is asked.
+- `mitigated`: what handles the Risk is done. It asks a Task of the Risk completed, or, for a
+  Risk with no Task, an item it depends on completed.
+- `accepted`: the Risk is kept as it is, and the reason is in the decision. The decision is
+  kept as a standing line; that of each other answer is not.
+- `occurred`: the Risk happened. It asks a Bug or a Story filed during the Risk, which is not
+  removed.
+
+A Risk is completed with no `--commit`.

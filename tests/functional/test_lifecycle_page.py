@@ -16,6 +16,7 @@ import pytest
 from flowgraph.feature.state import FeatureState
 from flowgraph.task import StateName, TaskState
 from flowgraph.work_item import WorkItemState
+from flowgraph.work_item.verification import TAKES
 from tests.functional.command import fgraph
 from tests.functional.lifecycle_code import (
     ABSENT,
@@ -25,10 +26,14 @@ from tests.functional.lifecycle_code import (
     code_forms,
     feature_attempts,
     filed_form,
+    kinds_ending,
     legal,
     refusal_words,
     refused_in,
+    risk_answers,
+    spike_answers,
     task_attempts,
+    verify_answers,
     work_item_attempts,
 )
 from tests.functional.page_commands import blocks
@@ -310,6 +315,43 @@ def filed(tmp_path_factory: pytest.TempPathFactory) -> Filed:
     shown_items = [json.loads(fgraph(["show", i, "--format", "json"], base).out) for i in ids]
     forms = frozenset((item["kind"], filed_form(item["criterion"])) for item in shown_items)
     return Filed(statuses, forms)
+
+
+def ends() -> str:
+    return " ".join(section(page(), "How a work item ends").split())
+
+
+def ends_rows() -> list[list[str]]:
+    """The rows of the table of the ends: the kind, what it ends in, the command, what is kept."""
+    return table(section(page(), "How a work item ends"), "Kind")
+
+
+def test_the_ends_table_has_a_row_for_each_kind_in_the_order_of_the_code() -> None:
+    assert [r[0] for r in ends_rows()] == [noun for noun, _ in kinds_ending()]
+
+
+def test_the_ends_table_gives_a_decision_and_an_answer_to_the_kinds_that_end_in_one() -> None:
+    held = {r[0]: "--decision" in r[2] and "--answer" in r[2] for r in ends_rows()}
+    assert held == dict(kinds_ending())
+
+
+def test_the_ends_table_closes_the_other_kinds_with_a_verify() -> None:
+    held = {r[0]: "fgraph verify" in r[2] for r in ends_rows()}
+    assert held == {noun: not decided for noun, decided in kinds_ending()}
+
+
+def test_the_ends_section_lists_the_four_answers_of_a_risk_each_with_what_it_needs() -> None:
+    said = re.findall(r"^- `(\w+)`:", section(page(), "How a work item ends"), re.MULTILINE)
+    assert set(said) == risk_answers()
+
+
+def test_the_ends_section_gives_the_answers_of_a_spike_and_of_a_verify() -> None:
+    said = (" or ".join(spike_answers()), *(f"--{word}" for word in verify_answers()))
+    assert [w for w in said if w not in ends()] == []
+
+
+def test_the_ends_section_says_that_a_verify_is_refused_for_a_spike_and_a_risk() -> None:
+    assert f"{TAKES}: a Spike and a Risk are refused" in ends()
 
 
 def test_the_forms_table_has_one_row_for_each_of_the_eleven_commands() -> None:

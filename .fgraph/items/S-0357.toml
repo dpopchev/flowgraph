@@ -39,13 +39,15 @@ commit = "745e671f3a604ef8022a8b316e540702cbc96676"
 
 [[tasks]]
 id = "T-2081"
-state = "started"
+state = "completed"
 title = "Add the keys status.risks and status.inbox to the configuration"
 description = "The tests first, in the new tests/record/config/test_status_risks_inbox.py. The two keys take what status.backlog takes, are refused with its words, exit 2 and nothing written, and are listed after status.removed by fgraph config show and in the config.toml fgraph init writes: src/flowgraph/record/listing.py, src/flowgraph/across/record_setting.py and src/flowgraph/record/config_text.py. No listing reads them yet. A config.toml written before is read as it was. Documents: docs/reference.md (the two listings of the keys, the sentence on the four keys of the status table, two rows of the table of keys) and docs/domain-model.md (the list of the keys). The expected text alone is corrected in tests/across/test_show_config.py, tests/record/config/test_listing.py, tests/status/test_tops.py, tests/functional/test_init_config.py, tests/functional/test_config_command.py, tests/functional/test_config_equal_to_main.py and tests/functional/test_status_configured.py. Read only: src/flowgraph/status/tops.py, tests/across/test_keys_in_docs.py."
 check = "uv run pytest -q tests/record/config/test_status_risks_inbox.py tests/across/test_keys_in_docs.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/record/listing.py holds the keys status.risks and status.inbox, 5 by default, and tests/record/config/test_status_risks_inbox.py pins the default, a count, all and the refusal of 0"
 created = 2026-12-18 08:26:40+00:00
 started = 2026-12-18 08:46:05+00:00
+completed = 2026-12-18 08:52:35+00:00
+commit = "26924f08a3feaa5a4d0e1b0468544ca8dbfb8fec"
 
 [[tasks]]
 id = "T-2082"

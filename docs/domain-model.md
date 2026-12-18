@@ -666,7 +666,7 @@ of work item. The developer said so on 2026-11-21.
   holds, counted from the rows status lists so a Feature counts its own and
   a removed one is not held, then the time of the frame as the clock of the
   run gives it, then `record: <path>`, the .fgraph the run reads (S-0201); under it what `fgraph status` lists, read anew from the
-  record each time, for the buckets the configuration names (S-0136). The
+  record each time with the configuration it holds then, for the buckets that configuration names (S-0136). The
   head is computed in `src/flowgraph/status/frame.py` from the rows and a
   time given to it, the clock an effect `run()` takes as a callable, as the
   width is. Watch writes a frame, waits

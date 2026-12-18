@@ -3545,7 +3545,9 @@ in a worktree of a work item. Then it lists what `fgraph status` lists: the bloc
 Risks, `Risks (n)`, whatever `watch.buckets` says (S-0325), then the buckets
 `watch.buckets` names; the line is cut to the width and counts toward the
 height as any other, so on a short terminal the block is kept before the Backlog. Watch writes a frame, waits 5 seconds and writes the
-next, each frame read anew from the record. On a terminal a frame replaces
+next, each frame read anew from the record and its configuration, so a setting changed while
+it runs shows in the next frame; a configuration broken while it runs ends it with exit 2,
+naming the file. On a terminal a frame replaces
 the one before it, each line cut to the width the terminal has then, and a
 frame as tall as the terminal or taller is cut to one line under its height,
 its last line naming the lines it left out (`... 5 more lines`); written to a
@@ -6202,6 +6204,7 @@ the whole Backlog alone.
 `in-progress`, `completed` and `removed`, in the order of the flow whatever the
 order written; left out it names the four, and `fgraph status` lists every
 bucket whatever it says. It names no Risk: the block of the open Risks is in every frame.
+A running `fgraph watch` reads it anew at every frame, so a change of it shows in the next one.
 
 `time.zone` names the zone every time `fgraph` prints in text is shown in, an
 IANA name as `Europe/Sofia`; left out it is none, and every time is in UTC.

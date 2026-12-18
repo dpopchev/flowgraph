@@ -1,5 +1,5 @@
 id = "U-0137"
-state = "started"
+state = "completed"
 title = "docs/reference.md says when fgraph mcp ends as it was seen to end"
 description = "From the runs of runner haiku-b0234 on 2026-12-18 on main at c45764be6: three calls of add_story sent at once were all written though the reply of the first was refused, and with the input held open a call sent 2 seconds after the client had gone was run. Finishing what the client asked is kept: not taken is a server that drops the calls it has read."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-18 15:27:34+00:00
 started = 2026-12-18 16:03:43+00:00
+completed = 2026-12-18 16:25:56+00:00
 agent = "haiku-u0137"
+commit = "0a67ab3b8"
 filed_during = "B-0234"
 amends = "B-0234"
 

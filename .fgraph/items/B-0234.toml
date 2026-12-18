@@ -1,0 +1,17 @@
+id = "B-0234"
+state = "backlog"
+title = "fgraph mcp ends quietly when its client goes away"
+description = "Found by drafter sonnet-b0232 and run by the coordinator on 2026-12-18. Left out of B-0232, since fgraph mcp writes its protocol through a stream of its own in src/flowgraph/mcp/stdio.py. Beside it: fgraph mcp started with its stdin closed (fgraph mcp <&-) exits 1 with a traceback of OSError, Bad file descriptor, from the same file."
+about = [
+    "mcp-server",
+    "output",
+]
+complexity = "low"
+created = 2026-12-18 14:19:04+00:00
+filed_during = "B-0232"
+
+[criterion]
+observed = "The last command prints \"0 1 0\", and mcp.err holds a Python traceback that ends \"BrokenPipeError: [Errno 32] Broken pipe\", then \"Exception ignored while finalizing file <_io.TextIOWrapper name=4 mode='w' encoding='utf-8'>:\" and the same error again."
+expected = "The last command prints \"0 0 0\" and mcp.err is empty, as fgraph mcp ends with 0 and prints nothing when its input ends; a call in flight has written all of its change to the record."
+steps = "git commit --allow-empty -m init\nfgraph init\nprintf '%s\\n' '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"p\",\"version\":\"1\"}}}' > request.json\nbash -c '(sleep 1; cat request.json) | fgraph mcp 2> mcp.err | true; echo \"${PIPESTATUS[@]}\"'\ncat mcp.err"
+seen_on = "fgraph 0.67.0"

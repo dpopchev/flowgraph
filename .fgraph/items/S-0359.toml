@@ -1,5 +1,5 @@
 id = "S-0359"
-state = "started"
+state = "completed"
 title = "One page shows the life of a Feature, a work item and a Task: the states, what each holds and the forms of a criterion"
 description = "Asked by the developer on 2026-12-18. Who meets it: a developer who looks for what a state requires or which forms a Story takes reads it today across fgraph add, start, block, complete, land and remove of docs/reference.md, and in docs/domain-model.md, a page of 412 KB that mixes the model with its history. The page links to the commands in docs/reference.md and does not copy their examples. Left out: shortening docs/domain-model.md."
 about = [
@@ -13,7 +13,9 @@ about = [
 complexity = "medium"
 created = 2026-12-18 07:16:58+00:00
 started = 2026-12-18 12:55:47+00:00
+completed = 2026-12-18 14:30:43+00:00
 agent = "sonnet-s0359"
+commit = "ded197f62"
 
 [criterion]
 given = "A reader who knows no state of an item and has docs/ open, with docs/lifecycle.md linked from README.md, docs/quickstart.md and the head of docs/reference.md"

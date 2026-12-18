@@ -151,7 +151,8 @@ def starts_fgraph(argv: object) -> bool:
 
 # The tests that may start fgraph as a process (U-0091#2), by module or by `module::Class`: the
 # smoke test of the installed script, the pages of the docs and the usage of the README, the race
-# of two starts at one time on real git (B-0036) and the pipe of fgraph watch.
+# of two starts at one time on real git (B-0036), the pipe of fgraph watch and the reader of fgraph
+# mcp that has closed (B-0234).
 # tests/mcp/stdio/test_protocol_streams.py starts `python -c`, not fgraph, so it is no entry.
 PROCESS_TESTS = (
     "tests/functional/test_smoke_process.py",
@@ -162,6 +163,7 @@ PROCESS_TESTS = (
     "tests/functional/test_starts_at_one_time.py::TestTwoStartsAtOneTimeAsProcesses",
     "tests/status/watch/test_pipe.py",
     "tests/functional/test_reader_gone.py::test_fgraph_into_a_reader_that_has_closed_exits_141_and_writes_nothing_on_stderr",
+    "tests/functional/test_mcp_closed_reader.py::test_fgraph_mcp_whose_reader_has_closed_exits_0_and_writes_nothing_to_stderr",
 )
 
 

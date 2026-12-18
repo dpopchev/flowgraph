@@ -112,7 +112,7 @@ class StatusTable(BaseModel):
 
     model_config = ConfigDict(extra="forbid", strict=True)
 
-    backlog: int | str = 1
+    backlog: int | str = 5
     in_progress: int | str = Field(default=ALL, alias="in-progress")
     completed: int | str = 5
     removed: int | str = 5

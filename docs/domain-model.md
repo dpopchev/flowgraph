@@ -521,14 +521,14 @@ of work item. The developer said so on 2026-11-21.
   2026-11-21. The tops are those of the configuration, the developer's decision
   of 2026-11-23 on S-0136: `status.backlog`, `status.in-progress`,
   `status.completed` and `status.removed` each take a count of lines of 1 or
-  more, or `all`, and left out they are 1, `all`, 5 and 5; a flag of the command
+  more, or `all`, and left out they are 5, `all`, 5 and 5; a flag of the command
   wins over a key for that run. With no key InProgress has no top: it lists
   every item of InProgress (S-0132, the developer's frame of 2026-11-23), each
   started work item under its Feature when it has one, with the Task being
   worked below it. Completed and Removed keep the first five, in the order each
   is listed in, then one line `... N more` for the N it does not list. The
-  Backlog lists its first line alone, the developer's decision of 2026-11-23
-  (S-0130), then the lines `... N more`, `M can start` and `next ID` (S-0202), N the lines
+  Backlog lists its first five lines (S-0357; its first line alone until then, the
+  developer's decision of 2026-11-23, S-0130), then the lines `... N more`, `M can start` and `next ID` (S-0202), N the lines
   it does not list, M the items of the whole Backlog that can start, shown or not, and ID the
   first of them, the next to start (S-0195). The count beside the heading stays that of
   all its items, and a heading with no more than its top has no such line.

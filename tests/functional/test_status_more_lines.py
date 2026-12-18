@@ -10,12 +10,14 @@ from pathlib import Path
 
 import pytest
 
+from flowgraph.cli import read_config
 from tests.functional.command import runs
 
 pytestmark = pytest.mark.functional
 
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 FIVE = [["add", "story", f"title {number}", *CRITERION] for number in range(1, 6)]
+CUT_AT_ONE = ["config", "set", "status.backlog", "1"]
 STATUS = ["status"]
 WATCH = ["watch", "--count", "1"]
 JSON_STATUS = ["status", "--format", "json"]
@@ -30,7 +32,7 @@ def apart(out: str) -> list[str]:
 
 @pytest.mark.parametrize("argv", [STATUS, WATCH], ids=["status", "watch"])
 def test_the_lines_under_a_cut_backlog_are_apart(tmp_path: Path, argv: list[str]) -> None:
-    out = runs(tmp_path, *FIVE, argv).out
+    out = runs(tmp_path, *FIVE, CUT_AT_ONE, argv, load_config=read_config).out
     assert apart(out) == ["  ... 4 more", "  1 can start", "  next S-0001"]
 
 

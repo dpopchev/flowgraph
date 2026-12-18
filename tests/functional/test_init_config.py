@@ -119,14 +119,14 @@ class TestAfterSet:
     def test_the_file_is_the_text_of_init_with_the_key_uncommented(
         self, text: str, after_set: tuple[str, list[str]]
     ) -> None:
-        expected = text.replace("# [status]", "[status]").replace("# backlog = 1", "backlog = 3")
+        expected = text.replace("# [status]", "[status]").replace("# backlog = 5", "backlog = 3")
         assert after_set[0] == expected
 
     def test_show_differs_from_the_defaults_in_the_one_line(
         self, shown: list[str], after_set: tuple[str, list[str]]
     ) -> None:
         changed = [(a, b) for a, b in zip(shown, after_set[1], strict=True) if a != b]
-        assert changed == [("status.backlog = 1", "status.backlog = 3")]
+        assert changed == [("status.backlog = 5", "status.backlog = 3")]
 
 
 class TestAfterUnset:

@@ -32,7 +32,7 @@ def test_the_lines_the_configuration_sets_are_the_tops() -> None:
 
 
 def test_the_defaults_of_the_configuration_are_one_all_five_and_five() -> None:
-    assert tops_of(make_config("").status) == Tops(1, None, 5, 5)
+    assert tops_of(make_config("").status) == Tops(5, None, 5, 5)
 
 
 def test_no_flag_asks_the_tops_the_configuration_sets() -> None:

@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from flowgraph.cli import read_config
 from tests.functional.command import runs
 
 pytestmark = pytest.mark.functional
@@ -33,6 +34,7 @@ ALL_WAIT = (
     ["amend", "S-0002", "--depends-on", "S-0001"],
 )
 STATUS = ["status", "--backlog"]
+CUT_AT_ONE = ["config", "set", "status.backlog", "1"]
 
 
 def can_start(cwd: Path, *argvs: Sequence[str]) -> list[str]:
@@ -52,7 +54,7 @@ def test_status_names_the_second_item_as_the_next_to_start(tmp_path: Path) -> No
 def test_status_counts_the_next_to_start_in_the_more_line_when_the_top_leaves_it_out(
     tmp_path: Path,
 ) -> None:
-    out = runs(tmp_path, *SEVEN, ["status"]).out
+    out = runs(tmp_path, *SEVEN, CUT_AT_ONE, ["status"], load_config=read_config).out
     assert out.splitlines()[3:6] == [
         "  ... 6 more",
         "  1 can start",

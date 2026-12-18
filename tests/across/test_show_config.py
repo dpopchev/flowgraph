@@ -48,7 +48,7 @@ def test_a_configuration_without_a_key_written_lists_every_key_at_its_default() 
         "limits.started = none\n"
         "limits.agent = none\n"
         "archive.board = none\n"
-        "status.backlog = 1\n"
+        "status.backlog = 5\n"
         'status.in-progress = "all"\n'
         "status.completed = 5\n"
         "status.removed = 5\n"

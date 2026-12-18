@@ -3221,8 +3221,8 @@ fgraph status
 `fgraph status` lists the headings in the order above, and then how many more
 the heading holds: unless the configuration says otherwise (`status.backlog`,
 `status.in-progress`, `status.completed` and `status.removed`), every item of
-InProgress, the top 5 of Completed and Removed, and the first line of the Backlog
-alone, then `... N more`, `M can start` and `next ID` on lines of their own, M the items of the whole Backlog that can start and ID the next one to start, shown or hidden. A Feature counts as one item, as a work
+InProgress, and the top 5 of the Backlog, Completed and Removed, then `... N more`
+and, under the Backlog, `M can start` and `next ID` on lines of their own, M the items of the whole Backlog that can start and ID the next one to start, shown or hidden. A Feature counts as one item, as a work
 item does. The count beside the heading stays that of all its items:
 
 ```sh
@@ -3240,14 +3240,18 @@ fgraph status
 
 Above the first heading it lists the notes of local/inbox above the Backlog: `Inbox (n)`, then the name of each note, one a line, sorted; nothing when there is none. The folder is the one beside the `.fgraph` the run reads: the record of main on main, that worktree's own in a worktree of a work item. A frame of `fgraph watch` and `fgraph context` list them the same; the JSON holds no such key (S-0204).
 
-A Backlog of five under a plain `fgraph status` lists its first line:
+A Backlog of seven under a plain `fgraph status` lists its first five lines:
 
 ```sh
 fgraph status
-# Backlog (5)
+# Backlog (7)
 #   S-0001  [1 T]  Add the show command
-#   ... 4 more
-#   1 can start
+#   S-0002  [1 T]  Add the list command
+#   S-0003  [2 T]  Add the move command
+#   S-0004  [1 T]  Add the find command
+#   S-0005  [1 T]  Add the sort command
+#   ... 2 more
+#   7 can start
 #   next S-0001
 # In Progress (0)
 # Completed (0)
@@ -6131,7 +6135,7 @@ fgraph config show
 # limits.started = none
 # limits.agent = none
 # archive.board = none
-# status.backlog = 1
+# status.backlog = 5
 # status.in-progress = "all"
 # status.completed = 5
 # status.removed = 5
@@ -6228,7 +6232,7 @@ fgraph config show
 # limits.started = none
 # limits.agent = none
 # archive.board = none
-# status.backlog = 1
+# status.backlog = 5
 # status.in-progress = "all"
 # status.completed = 5
 # status.removed = 5

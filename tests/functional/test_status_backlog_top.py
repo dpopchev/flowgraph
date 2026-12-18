@@ -14,6 +14,7 @@ from pathlib import Path
 
 import pytest
 
+from flowgraph.cli import read_config
 from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
@@ -70,13 +71,20 @@ def head(cwd: Path) -> str:
 
 def unwaiting(argv: Sequence[str], cwd: Path, at: datetime) -> Outcome:
     """Run the command at that time in cwd, a watch that never waits."""
-    return fgraph(argv, cwd, at, wait=lambda _: None)
+    return fgraph(argv, cwd, at, wait=lambda _: None, load_config=read_config)
 
 
-def after(cwd: Path, argvs: Sequence[Sequence[str]], last: Sequence[str]) -> Outcome:
-    """Run each command in cwd a second after the one before, then the last; its outcome."""
+def after(
+    cwd: Path, argvs: Sequence[Sequence[str]], last: Sequence[str], cut_at_one: bool = False
+) -> Outcome:
+    """Run each command in cwd a second after the one before, then the last; its outcome.
+
+    With cut_at_one the Backlog lists one line, as it did before its default was five.
+    """
     for seconds, argv in enumerate(argvs):
         unwaiting(argv, cwd, START + timedelta(seconds=seconds))
+    if cut_at_one:
+        (cwd / ".fgraph" / "config.toml").write_text("[status]\nbacklog = 1\n")
     return unwaiting(last, cwd, START + timedelta(seconds=len(argvs)))
 
 
@@ -86,17 +94,18 @@ def pair(listed: Outcome) -> tuple[int, str]:
 
 
 def test_status_lists_the_first_line_of_the_backlog_alone(tmp_path: Path) -> None:
-    assert pair(after(tmp_path, FIVE, ["status"])) == (0, SHORT)
+    assert pair(after(tmp_path, FIVE, ["status"], cut_at_one=True)) == (0, SHORT)
 
 
 def test_watch_lists_the_first_line_of_the_backlog_alone(tmp_path: Path) -> None:
-    assert pair(after(tmp_path, FIVE, ["watch", "--count", "1"])) == (0, head(tmp_path) + SHORT)
+    listed = after(tmp_path, FIVE, ["watch", "--count", "1"], cut_at_one=True)
+    assert pair(listed) == (0, head(tmp_path) + SHORT)
 
 
 def test_status_counts_the_next_to_start_the_top_leaves_out_and_does_not_list_it(
     tmp_path: Path,
 ) -> None:
-    listed = after(tmp_path, WAITING, ["status"])
+    listed = after(tmp_path, WAITING, ["status"], cut_at_one=True)
     assert listed.out.splitlines()[1:6] == [
         "~ S-0001  []  title 1",
         "  -- depends on S-0002",

@@ -24,7 +24,7 @@ EVERY_BUCKET = (Bucket.BACKLOG, Bucket.IN_PROGRESS, Bucket.COMPLETED, Bucket.REM
 
 
 def test_a_configuration_without_the_tables_lists_one_all_five_and_five_lines() -> None:
-    assert make_config("").status == StatusLists(Lines(1), ALL_LINES, Lines(5), Lines(5))
+    assert make_config("").status == StatusLists(Lines(5), ALL_LINES, Lines(5), Lines(5))
 
 
 def test_a_configuration_without_the_tables_shows_every_bucket() -> None:

@@ -102,7 +102,7 @@ class TestConfigShow:
     def test_config_show_lists_the_status_watch_time_and_tracker_keys(self, tmp_path: Path) -> None:
         shown = after(tmp_path, [], None, ["config", "show"])
         assert shown.out.splitlines()[-32:] == [
-            "status.backlog = 1",
+            "status.backlog = 5",
             'status.in-progress = "all"',
             "status.completed = 5",
             "status.removed = 5",
@@ -278,14 +278,15 @@ class TestWatchShows:
 
 
 class TestNoConfiguration:
-    def test_status_lists_one_line_of_the_backlog_then_its_more_line(self, tmp_path: Path) -> None:
+    def test_status_lists_the_three_lines_of_the_backlog_and_no_more_line(
+        self, tmp_path: Path
+    ) -> None:
         listed = after(tmp_path, BUILT, None, ["status"])
         assert from_heading(listed.out, "Backlog (3)", "In Progress (1)") == [
             "Backlog (3)",
             "  S-0005  []  title 5",
-            "  ... 2 more",
-            "  1 can start",
-            "  next S-0005",
+            "  S-0006  []  title 6",
+            "  S-0007  []  title 7",
         ]
 
     def test_status_lists_the_four_lines_of_completed(self, tmp_path: Path) -> None:

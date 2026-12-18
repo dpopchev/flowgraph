@@ -335,6 +335,11 @@ def test_the_ends_table_gives_a_decision_and_an_answer_to_the_kinds_that_end_in_
     assert held == dict(kinds_ending())
 
 
+def test_the_ends_table_lands_a_spike_with_its_decision_and_its_answer() -> None:
+    row = next(r for r in ends_rows() if r[0] == "Spike")
+    assert row[2].startswith("`fgraph land ID --decision")
+
+
 def test_the_ends_table_closes_the_other_kinds_with_a_verify() -> None:
     held = {r[0]: "fgraph verify" in r[2] for r in ends_rows()}
     assert held == {noun: not decided for noun, decided in kinds_ending()}

@@ -22,10 +22,10 @@ item in-progress that cannot go on. The bucket is worked out from the state and 
 
 The sections on a Feature, a work item and a Task each have a diagram of the states, a table of
 the moves, and a table of the attributes by state; two sections follow them, on the forms of a
-criterion and on how each kind of work item ends. In a table of the moves, the last column lists the states that refuse the
-move; what else refuses a command is listed under the table. In a table of the attributes,
-required means the state always holds it, optional that it may hold it, and absent that it
-never does.
+criterion and on how each kind of work item ends. In a table of the moves, the last column
+lists the states that refuse the move; what else refuses a command is listed under the table.
+In a table of the attributes, required means the state always holds it, optional that it may
+hold it, and absent that it never does.
 
 ## A Feature
 
@@ -100,10 +100,18 @@ A command refuses more than the state does:
 
 ## A work item
 
-A work item is the level that holds the Tasks. It is a Story, a Bug, a Spike, an Upkeep or a
-Risk, and it stands alone or under one Feature. Its kind says how its work ends, never its size;
-how each kind ends is in the table of the ends below. A work item with no Task cannot start, so
-it holds at least one Task before it moves.
+A work item is the level that holds the Tasks, and it stands alone or under one Feature. It is
+of one of five kinds:
+
+- A Story is a behavior the user can run and sees what was not there before.
+- An Upkeep restructures what already runs and leaves its behavior unchanged.
+- A Bug is a behavior that is wrong, and its work is to fix it.
+- A Spike is a question or a comparison of options, and its work ends in a decision.
+- A Risk is what may go wrong and has not, and it ends in a decision too.
+
+Its kind says how its work ends, never its size; how each kind ends is in the table of the ends
+below. A work item needs a Task before it is started. A Risk with no Task is closed from the
+backlog, and a work item with no Task may be removed.
 
 ```mermaid
 stateDiagram-v2
@@ -213,9 +221,8 @@ that amends it. It is refused for a Spike and a Risk, and a second answer is ref
 ## A Task
 
 A Task is the bottom level: one deliverable of one work item, with its expected output named
-and, when the development is on, the check that tells it is done. A Task holds nothing and has
-exactly one work item above it, which holds at most one started Task at a time. A Task is added
-with [fgraph add task](reference.md#fgraph-add-task).
+and, when the development is on, the check that tells it is done. No item sits below a Task, and it has exactly one work item above it, which holds at most
+one started Task at a time. A Task is added with [fgraph add task](reference.md#fgraph-add-task).
 
 ```mermaid
 stateDiagram-v2
@@ -341,12 +348,29 @@ A Story, a Bug and an Upkeep end in work that runs; a Spike and a Risk end in a 
 | Story | a landed behavior | `fgraph land ID`, then `fgraph verify ID` | the commit and the answer of the verify |
 | Upkeep | a behavior proven unchanged | `fgraph land ID`, then `fgraph verify ID` | the commit and the answer of the verify |
 | Bug | the fixed behavior | `fgraph land ID`, then `fgraph verify ID` | the commit and the answer of the verify |
-| Spike | a decision with its answer | `fgraph complete ID --decision TEXT --answer WORD` | the decision, as a standing line |
+| Spike | a decision with its answer | `fgraph land ID --decision TEXT --answer WORD` | the decision, as a standing line |
 | Risk | a decision with one of four answers | `fgraph complete ID --decision TEXT --answer WORD` | the decision, and no commit |
 
-With the development off or in trunk mode, `fgraph complete` takes the place of `fgraph land`, as
-the section on a work item says. The commands are [fgraph land](reference.md#fgraph-land),
-[fgraph complete](reference.md#fgraph-complete) and [fgraph verify](reference.md#fgraph-verify).
+The command in the table is the one of the development on in branch mode, for a Risk that holds
+no Task it is the one in every mode. Which command ends a Spike or a Risk, as each was run:
+
+- In branch mode, a Spike or a Risk with Tasks ends on main with
+  `fgraph land ID --decision TEXT --answer WORD --message TEXT`, once its Tasks are completed.
+  `fgraph complete ID` is refused from its worktree ("completes on main") and on main ("is
+  completed with --commit"). A Risk that is landed takes the answer mitigated alone: any other
+  is refused ("lands with the answer mitigated alone"). `--message` is needed while the merge
+  is a merge commit.
+- In trunk mode, it ends with `fgraph complete ID --decision TEXT --answer WORD --commit SHA`,
+  and without `--commit` it is refused. `fgraph land` is refused: there is no branch to land.
+- With the development off, it ends with `fgraph complete ID --decision TEXT --answer WORD`, and
+  `fgraph land` is refused.
+- A Risk that holds no Task is closed from the backlog by `fgraph complete ID --decision TEXT
+  --answer WORD`, with no commit.
+
+With the development off or in trunk mode, `fgraph complete` takes the place of `fgraph land` for
+a Story, a Bug and an Upkeep too, as the section on a work item says. The commands are
+[fgraph land](reference.md#fgraph-land), [fgraph complete](reference.md#fgraph-complete) and
+[fgraph verify](reference.md#fgraph-verify).
 
 - A Spike with a hypothesis is answered yes or no. A Spike with options is answered by one of
   its options. A Spike is refused without its decision and its answer.

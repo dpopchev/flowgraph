@@ -64,12 +64,13 @@ commit = "5da8ad366cc74ee3614929e5ce7791153b02cbb8"
 
 [[tasks]]
 id = "T-2091"
-state = "backlog"
+state = "started"
 title = "Write the table of the forms of a criterion in docs/lifecycle.md"
 description = "Changes docs/lifecycle.md, tests/functional/test_lifecycle_page.py and tests/functional/lifecycle_code.py (the reader of the kinds and their forms). The test comes first: it runs each command of the table in order in an empty git repository after fgraph init, each exits 0, and the forms filed for each kind are those the code lets the kind take, less the one of a Bug that no fgraph add writes. Each row is a command of its own, Upkeep included, so 11 rows. Test names hold the word forms here and in no other Task. Read only: tests/functional/test_guides.py, tests/functional/page_commands.py, tests/functional/test_quickstart.py, src/flowgraph/criterion/model.py, src/flowgraph/story/model.py, src/flowgraph/upkeep/model.py, src/flowgraph/bug/model.py, src/flowgraph/spike/model.py, src/flowgraph/risk/model.py"
 check = "uv run pytest -q tests/functional/test_lifecycle_page.py -k forms && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "docs/lifecycle.md holds one row for each form a Story, an Upkeep, a Bug, a Spike and a Risk may take, each with one fgraph add command that a test of tests/functional/test_lifecycle_page.py runs as written"
 created = 2026-12-18 12:55:11+00:00
+started = 2026-12-18 13:25:51+00:00
 
 [[tasks]]
 id = "T-2092"

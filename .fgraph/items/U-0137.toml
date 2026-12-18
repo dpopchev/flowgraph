@@ -22,10 +22,12 @@ invariants = [
 
 [[tasks]]
 id = "T-2103"
-state = "started"
+state = "completed"
 title = "Correct when fgraph mcp ends in the two pages"
 description = "Changes docs/reference.md (the sentence on when the server ends in the section of fgraph mcp, and the one beside \"A reader that closes the pipe\" if it says more than was seen) and docs/domain-model.md (the line that says when mcp exits 0). Seen on main: three calls sent at once are all run though the first reply is refused; with the input held open, a call sent after the client has gone is run, its reply is the one refused, and the server ends at the next line or at the end of the input. Lines that this edit touches are wrapped as those around them. No test quotes the two sentences; the tests that read the pages are run before the commit. Read only: src/flowgraph/mcp/stdio.py"
 check = "! tr '\\n' ' ' < docs/reference.md | grep -q \"no call is started once a reply is refused\" && tr '\\n' ' ' < docs/reference.md | grep -q \"the first reply that is refused\" && tr '\\n' ' ' < docs/domain-model.md | grep -q \"the first reply that is refused\""
 expected_output = "docs/reference.md and docs/domain-model.md say that fgraph mcp learns that its client is gone from the first reply that is refused, still runs the calls it has read by then, and ends with 0 at the next line or at the end of its input"
 created = 2026-12-18 15:27:41+00:00
 started = 2026-12-18 16:04:23+00:00
+completed = 2026-12-18 16:12:10+00:00
+commit = "304d8cd91e745dfa4e1deb4580c6365eebff986e"

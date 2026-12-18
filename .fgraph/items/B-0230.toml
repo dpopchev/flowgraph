@@ -21,12 +21,13 @@ seen_on = "fgraph 0.67.0"
 
 [[tasks]]
 id = "T-2076"
-state = "backlog"
+state = "started"
 title = "Compose the store of fgraph watch at each frame"
 description = "The test first, seen failing on the missing => line: in tests/functional/test_watch_worktree.py add Story 4 and its Task on main, run watch with --count 2 -n 1 through fgraph_on_fake with a wait that runs start S-0004 in the checkout and then start T-0004 in its new worktree, and assert the line \"    => T-0004  a task title\" in the text of the second frame. Then the change: src/flowgraph/cli.py hands watch_frames a callable that composes and views the store (viewed(composed(...), args, config, now)) in place of the built store, and src/flowgraph/watch_shell.py calls it inside read_frame, so each frame asks git anew and, within a frame, once per question. The docstring of src/flowgraph/development/remembered_git.py says a watch composes its stores at each frame. Every other command composes once, as before. Not taken: a way to forget the kept answers, which would widen three interfaces. Read only: src/flowgraph/store_views.py, src/flowgraph/status/watch.py, tests/functional/command.py. Out of bounds: the configuration read once by a watch (open finding of B-0230)."
 check = "uv run pytest tests/functional/test_watch_worktree.py -k made_after_its_first_frame -q"
 expected_output = "tests/functional/test_watch_worktree.py holds test_a_watch_marks_the_task_started_in_a_worktree_made_after_its_first_frame, which passes: the second frame lists => T-0004 under S-0004, started in a new worktree after the first frame"
 created = 2026-12-18 07:23:31+00:00
+started = 2026-12-18 07:24:08+00:00
 
 [[knowledge]]
 kind = "finding"

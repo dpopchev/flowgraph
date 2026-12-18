@@ -24,12 +24,13 @@ then = "After In Progress, which is headed (1/3), a block Outside in progress (7
 
 [[tasks]]
 id = "T-2121"
-state = "backlog"
+state = "started"
 title = "Add the key status.outside"
 description = "Changes src/flowgraph/record/listing.py, src/flowgraph/status/tops.py (Tops takes outside as its last field), src/flowgraph/across/record_setting.py, src/flowgraph/record/config_text.py, docs/reference.md (the table of the keys and the two commented templates), docs/domain-model.md (the list of the keys), tests/record/config/test_status_outside.py (new), tests/status/test_tops.py, tests/status/text/test_status_top.py, tests/record/config/test_listing.py, tests/across/test_show_config.py, tests/functional/test_config_command.py and tests/functional/test_status_configured.py. The key is written, read, refused and shown as status.inbox and status.risks are; the tests that stand change only where they count the keys or build a Tops. Read only: src/flowgraph/status/risks.py, src/flowgraph/record/config.py. Out of bounds: the block itself and fgraph status."
 check = "uv run pytest tests/record/config/test_status_outside.py tests/across/test_keys_in_docs.py -q"
 expected_output = "src/flowgraph/record/listing.py and src/flowgraph/status/tops.py hold the key status.outside, 5 by default, a count or all and never 0, listed by fgraph config show after status.inbox"
 created = 2026-12-18 23:38:22+00:00
+started = 2026-12-18 23:39:57+00:00
 
 [[tasks]]
 id = "T-2122"

@@ -1,0 +1,60 @@
+"""The outside items of the tracker: a counterpart under the area in progress that no item of the
+record names and no new item's tag lists, and their text, one line each."""
+
+import pytest
+
+from flowgraph.record.tracker import Tracker
+from flowgraph.tracker.drift import DriftRow
+from flowgraph.tracker.outside_item import OutsideItem, outside_items_of, outside_text
+from flowgraph.tracker.port import ExternalName, Seen
+from tests.tracker.moved import WHEN
+
+pytestmark = pytest.mark.view
+
+TRACKER = Tracker(
+    name=None,
+    types={"story": "Issue"},
+    states={"backlog": "To Do", "in-progress": "Doing", "completed": "Done", "removed": "Removed"},
+    tags={"story": "story"},
+    tag_blocked="blocked",
+    area="Proj",
+    iteration=None,
+)
+NAMED = DriftRow("S-0001", "AB#2", "first", "", "in-progress")
+
+
+def counterpart(name: str = "AB#7", state: str = "Doing", tags: str = "") -> Seen:
+    """A counterpart of a type the mapping does not hold, last changed by Ada."""
+    return Seen(
+        ExternalName(name), "Impediment", "Outside work", "", state, tags, "Proj", "Ada", WHEN
+    )
+
+
+def test_an_in_progress_counterpart_no_item_names_is_an_outside_item() -> None:
+    found = outside_items_of([counterpart()], [NAMED], TRACKER)
+    assert found == (OutsideItem("AB#7", "Impediment", "Doing", "Outside work"),)
+
+
+def test_a_counterpart_an_item_names_is_not_an_outside_item() -> None:
+    assert outside_items_of([counterpart("AB#2")], [NAMED], TRACKER) == ()
+
+
+def test_a_counterpart_not_in_progress_is_not_an_outside_item() -> None:
+    assert outside_items_of([counterpart(state="To Do")], [NAMED], TRACKER) == ()
+
+
+def test_a_counterpart_in_the_removed_state_is_not_an_outside_item() -> None:
+    assert outside_items_of([counterpart(state="Removed")], [NAMED], TRACKER) == ()
+
+
+def test_a_tagged_counterpart_is_left_to_its_add_line() -> None:
+    assert outside_items_of([counterpart(tags="fgraph; story")], [NAMED], TRACKER) == ()
+
+
+def test_each_outside_item_is_one_line_of_its_name_outside_type_state_and_title() -> None:
+    found = outside_items_of([counterpart()], [NAMED], TRACKER)
+    assert outside_text(found) == "AB#7\toutside\tImpediment\tDoing\tOutside work\n"
+
+
+def test_no_outside_item_is_no_text() -> None:
+    assert outside_text(()) == ""

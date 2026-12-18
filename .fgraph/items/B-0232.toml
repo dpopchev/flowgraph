@@ -1,0 +1,12 @@
+id = "B-0232"
+state = "backlog"
+title = "fgraph ends quietly when the reader of its output closes the pipe"
+description = "From a note of a session of ~/.claude in local/inbox/ of 2026-12-18: two drafter sessions met it while piping fgraph knowledge into head. Wanted there: a quiet end, no traceback on stderr, for the agent session or the developer who pipes a listing into head. It left two questions open, both answered by a reproduction of haiku-inbox on 2026-12-18: every listing whose output is larger than the pipe does it, and fgraph itself exits 1 or 120. A command that writes the record is not to lose a write by it."
+complexity = "medium"
+created = 2026-12-18 12:35:00+00:00
+
+[criterion]
+observed = "The last command prints on stderr a Python traceback that ends \"BrokenPipeError: [Errno 32] Broken pipe\", then \"Exception ignored while flushing sys.stdout:\" and the same error again; the statuses printed are 120 0. fgraph show, terms, graph, watch and --help end the same way, with the status 1 or 120 (5 of 5 runs)."
+expected = "The last command prints nothing on stderr and the statuses printed are 141 0, as git log ends when head closes its pipe; every command of fgraph that prints ends so."
+steps = "git commit --allow-empty -m init\nfgraph init\nfgraph add story \"A long one\" --given g --when w --then t\nfgraph note S-0001 --finding \"$(printf 'x%.0s' $(seq 100000))\"\nbash -c 'fgraph knowledge --unplaced --format json | head -c 400 > ../head.out; echo \"${PIPESTATUS[@]}\"'"
+seen_on = "fgraph 0.67.0"

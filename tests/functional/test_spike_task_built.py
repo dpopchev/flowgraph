@@ -70,7 +70,7 @@ def test_a_spike_task_added_with_no_check_is_a_guard_with_the_built_check(repo: 
 def test_a_second_task_of_a_spike_is_refused_and_nothing_is_added(repo: FakeGit) -> None:
     checkout = turned_on(repo)
     fgraph(ADD_SPIKE, checkout, repo)
-    fgraph([*ADD_TASK, *OUTPUT, "--check", "true"], checkout, repo)
+    fgraph([*ADD_TASK, *OUTPUT], checkout, repo)
     refused = fgraph([*ADD_TASK, *OUTPUT], checkout, repo)
     spike = json.loads(fgraph(["show", "Q-0001", "--format", "json"], checkout, repo).out)
     assert (refused.status, refused.err.splitlines()[-1:], len(spike["tasks"])) == (2, [SECOND], 1)
@@ -95,4 +95,25 @@ def test_a_story_task_added_with_no_check_is_refused_as_today(repo: FakeGit) -> 
     assert (refused.status, refused.err.splitlines()[-1:]) == (
         2,
         ["fgraph: error: the development is on, so a Task is added with --check COMMAND"],
+    )
+
+
+NO_CHECK = (
+    "fgraph: error: the Task of a Spike takes no --check:"
+    " fgraph writes its check, which reads its proposed answer"
+)
+
+
+@pytest.mark.parametrize("development", [True, False])
+def test_a_check_given_to_a_spike_task_is_refused_and_no_task_is_written(
+    repo: FakeGit, development: bool
+) -> None:
+    checkout = turned_on(repo) if development else repo.checkout
+    fgraph(ADD_SPIKE, checkout, repo)
+    refused = fgraph([*ADD_TASK, *OUTPUT, "--check", "true"], checkout, repo)
+    spike = json.loads(fgraph(["show", "Q-0001", "--format", "json"], checkout, repo).out)
+    assert (refused.status, refused.err.splitlines()[-1:], len(spike["tasks"])) == (
+        2,
+        [NO_CHECK],
+        0,
     )

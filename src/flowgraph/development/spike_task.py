@@ -17,10 +17,14 @@ BUILT = (
 )
 # The refusal of a second Task on a Spike.
 HOLDS = "{spike} holds its one Task, {task}: a Spike holds one Task"
+# The refusal of a check given to the Task of a Spike, with the development on or off.
+NO_CHECK = (
+    "the Task of a Spike takes no --check: fgraph writes its check, which reads its proposed answer"
+)
 
 
 class SpikeTaskError(ValueError):
-    """A Task added to a Spike that holds a Task not removed."""
+    """A Task added to a Spike that holds a Task not removed, or given a check."""
 
 
 def spike_task_check(spike: str) -> str:
@@ -36,6 +40,16 @@ def spike_task_asked(parent: str, check: str | None, enabled: bool) -> bool:
 def task_check_given(parent: str, check: str | None, enabled: bool) -> str | None:
     """The check the add of a Task carries: the built one when it is asked for, else the given."""
     return spike_task_check(parent) if spike_task_asked(parent, check, enabled) else check
+
+
+def check_spike_task_unchecked(parent: str, check: str | None) -> None:
+    """Refuse a check given to the Task of a Spike, whatever the development.
+
+    Raises SpikeTaskError saying that the Task of a Spike takes no --check; a Story as parent, or
+    no check given, reads nothing.
+    """
+    if check is not None and is_spike_id(parent):
+        raise SpikeTaskError(NO_CHECK)
 
 
 def check_one_task(parent: str, enabled: bool, store: Store) -> None:

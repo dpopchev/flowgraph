@@ -76,7 +76,9 @@ def landed(repo: FakeGit, add: Sequence[str], *closing: str) -> Outcome:
     checkout = repo.checkout
     item = fgraph(add, checkout, repo).out.split()[1]
     add_task = ["add", "task", "a task title", "--parent", item, "--output", f"{item}.txt"]
-    task = fgraph([*add_task, "--check", "make test"], checkout, repo).out.split()[1]
+    task = fgraph(
+        [*add_task, *([] if item.startswith("Q-") else ["--check", "make test"])], checkout, repo
+    ).out.split()[1]
     started = fgraph(["start", item], checkout, repo).out.splitlines()[-1]
     worktree = Path(started.split(" in ", 1)[1])
     fgraph(["start", task], worktree, repo)

@@ -12,6 +12,11 @@ completed = 2026-12-18 14:56:52+00:00
 agent = "sonnet-b0232"
 commit = "e13a577fe"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0232 in throwaway repositories. The steps as written on the installed 0.67.0 print 120 0 and a traceback of 804 bytes, 5 of 5; on main at e13a577fe they print 141 0 and nothing on stderr, 5 of 5. On main show, terms, graph, status, knowledge, watch and --help into a reader that closes at once each print 141 0 and nothing on stderr; into head -c 5 the long ones do too, and the short ones, taken whole, end 0. fgraph add story, fgraph start and fgraph land into a closed reader end 141 and leave the log, the branches, the worktrees, git status and the files as the same runs with no pipe do. The warning of an add is kept on stderr, and the refusal of fgraph show S-9999 keeps its 2."
+on = 2026-12-18 15:00:22+00:00
+
 [criterion]
 observed = "The last command prints on stderr a Python traceback that ends \"BrokenPipeError: [Errno 32] Broken pipe\", then \"Exception ignored while flushing sys.stdout:\" and the same error again; the statuses printed are 120 0. fgraph show, terms, graph, watch and --help end the same way, with the status 1 or 120 (5 of 5 runs)."
 expected = "The last command prints nothing on stderr and the statuses printed are 141 0, as git log ends when head closes its pipe. Every command of fgraph whose output its reader does not take whole ends so, fgraph mcp left out; one that writes has written all of it, still prints its warnings on stderr, and keeps a status of its own that is not 0."

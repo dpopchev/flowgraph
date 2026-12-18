@@ -15,6 +15,11 @@ agent = "haiku-b0233"
 commit = "42604532c"
 filed_during = "S-0359"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0233 in new repositories of real git. The steps as written on the installed 0.68.0 print \"added T-0001 to Q-0001\", exit 0, and the Task holds check = \"test -f a\"; on main at 42604532c they exit 2 with the usage line of every refusal and \"fgraph: error: the Task of a Spike takes no --check: fgraph writes its check, which reads its proposed answer\", and the item file holds no Task, 3 of 3. Beside them on main: the same refusal with the development off, with --guard beside --check, and in the worktree of a started Spike, whose one Task stays as it was; with no --check the Task is added with the check fgraph writes, exit 0; a Task of a Story is added with its --check as before, exit 0. Through the tool add_task the refusal was seen by lane haiku-b0233 in its worktree."
+on = 2026-12-18 16:51:49+00:00
+
 [criterion]
 observed = "The last command prints \"added T-0001 to Q-0001\" and exits 0, and .fgraph/items/Q-0001.toml holds check = \"test -f a\" for the Task, while fgraph add task --help says of --check \"needed with the development on, refused off, not for the Task of a Spike\"."
 expected = "The last command exits 2, its error says that the Task of a Spike takes no --check, and no Task is written, as the help says."

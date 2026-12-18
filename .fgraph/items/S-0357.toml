@@ -78,3 +78,23 @@ about = [
 kind = "deviation"
 text = "T-2082 names tests/status/text/test_status_top.py too, whose constructor of the tops needs the two new fields, and no longer tests/status/test_document_short.py, which needed no change. The draft of sonnet-s0357 had missed the one and named the other; found by lane sonnet-s0357 on 2026-12-18, 14 errors of collection in the whole suite. Its check and its output are unchanged."
 noted = 2026-12-18 09:03:18+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The blocks Inbox (n) and Risks (n) above the Backlog list their first 5 lines, then ... N more, in fgraph status, a frame of fgraph watch and fgraph context, as status.inbox and status.risks say; their headings count all, and fgraph status --all lists every one. The notes stay sorted by name and the Risks in the order filed, and the JSON of fgraph status has no key for the inbox and holds every open Risk. Why: the developer wants every list of the status short by default, and one rule for all of them. In place of S-0204#4, whose rule that the block lists every note no longer holds; its rest is kept here. Not taken: one key for the two blocks. Decided by the developer on 2026-12-18 (I want the default bucket size of backlog, completed, removed and risks be 5, inbox as well)."
+noted = 2026-12-18 09:16:00+00:00
+mark = "standing"
+side = "project"
+about = [
+    "inbox",
+    "risk",
+    "frame",
+]
+governs = [
+    "src/flowgraph/status/text.py",
+    "src/flowgraph/status/risks.py",
+    "src/flowgraph/status/tops.py",
+]
+supersedes = [
+    "S-0204#4",
+]

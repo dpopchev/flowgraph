@@ -1,0 +1,17 @@
+id = "U-0139"
+state = "backlog"
+title = "The meaning of the term development names its two modes"
+description = "Left to the developer by the decision Q-0027#1, which made neither mode a term; agreed by the developer on 2026-12-18 (put those in the backlog). The meaning stays one defining sentence, and no rule goes into it. No command changes what it does. Adjacent scope left out: a term for a mode."
+about = [
+    "development",
+    "configuration",
+    "term",
+]
+complexity = "low"
+created = 2026-12-18 18:09:01+00:00
+filed_during = "Q-0027"
+
+[criterion]
+given = "The term development means \"The layer of a record beside the source code, turned on by development.enabled: the branch and the worktree of a start, the scoping of a branch and the landing.\", which says nothing of development.mode, and docs/lifecycle.md says branch mode and trunk mode"
+when = "The developer reads the term with fgraph show development"
+then = "Its meaning says in one sentence that development.mode is branch, a branch and a worktree for each started work item, or trunk, the work committed on main itself, and each page that quotes the meaning says the same"

@@ -3296,7 +3296,10 @@ does, with nothing of fgraph's on stderr. `fgraph watch` ends at its next wait. 
 
 The same holds for the check of a Task and the gate of a landing: fgraph reads their output and
 prints it on as it comes, so a reader that closes does not end them with SIGPIPE, and a check
-that passes still passes. On a terminal they keep the terminal, with its color.
+that passes still passes. They end with the command: fgraph does not wait for a process they
+leave behind. A terminal or a file is left to them, a terminal with its color. When fgraph is
+read through a pipe, a process they leave behind gets a broken pipe when it prints later, so it
+must write to a file of its own.
 
 Started with stdin, stdout or stderr closed, fgraph opens the null device on that file, as git
 does, so what it writes there is dropped and the command does its work and ends with the status

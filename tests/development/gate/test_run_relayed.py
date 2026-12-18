@@ -4,6 +4,7 @@ Against real commands in a temporary directory, with the writes of fgraph inject
 keeps what it is given, and a write that refuses as a pipe does once its reader has closed.
 """
 
+import os
 import threading
 from pathlib import Path
 
@@ -96,9 +97,67 @@ def test_bytes_that_are_no_utf8_are_written_escaped(tmp_path: Path) -> None:
     assert "".join(out) == "a\\xffb"
 
 
-def test_a_terminal_is_not_read_and_the_command_keeps_it(
+def test_a_file_is_left_to_the_command_with_a_process_it_leaves_writing_there_later(
+    tmp_path: Path,
+) -> None:
+    go, done = tmp_path / "go", tmp_path / "done"
+    os.mkfifo(go)
+    os.mkfifo(done)
+    target = tmp_path / "out.txt"
+    written: list[str] = []
+    command = f"(trap '' PIPE; read ready < {go}; echo late; echo ended > {done}) & echo checked"
+    saved = os.dup(1), os.dup(2)
+    with target.open("wb") as file:
+        os.dup2(file.fileno(), 1)
+        os.dup2(file.fileno(), 2)
+        try:
+            status = run_relayed(command, tmp_path, written.append, written.append)
+            go.write_text("go")
+            done.read_text()
+        finally:
+            os.dup2(saved[0], 1)
+            os.dup2(saved[1], 2)
+            os.close(saved[0])
+            os.close(saved[1])
+    assert (status, written, target.read_text()) == (0, [], "checked\nlate\n")
+
+
+def test_a_terminal_is_left_to_the_command_and_not_read(
     tmp_path: Path, capfd: pytest.CaptureFixture[str]
 ) -> None:
     written: list[str] = []
     run_relayed("echo checked; echo broken >&2", tmp_path, written.append, written.append, terminal)
     assert (written, capfd.readouterr()) == ([], ("checked\n", "broken\n"))
+
+
+def test_the_call_returns_when_the_command_ends_not_when_a_process_it_left_ends(
+    tmp_path: Path,
+) -> None:
+    out: list[str] = []
+    ended: list[int] = []
+    release = tmp_path / "release"
+    command = f"(while [ ! -e {release} ]; do sleep 0.05; done) & echo before; echo mid >&2; true"
+
+    def run() -> None:
+        ended.append(run_relayed(command, tmp_path, out.append, out.append, pipes, apart))
+
+    runner = threading.Thread(target=run, daemon=True)
+    runner.start()
+    runner.join(timeout=10)
+    returned = not runner.is_alive()
+    release.touch()
+    runner.join(timeout=30)
+    assert (returned, ended, sorted("".join(out).split())) == (True, [0], ["before", "mid"])
+
+
+def test_a_large_output_that_ends_with_the_command_is_whole(tmp_path: Path) -> None:
+    out: list[str] = []
+    status = run_relayed("seq 1 300000", tmp_path, out.append, str, pipes, apart)
+    assert (status, "".join(out)) == (0, "".join(f"{n}\n" for n in range(1, 300001)))
+
+
+def test_a_large_output_before_the_end_is_whole_with_a_process_left_behind(tmp_path: Path) -> None:
+    out: list[str] = []
+    command = "(sleep 3 &); seq 1 300000"
+    status = run_relayed(command, tmp_path, out.append, str, pipes, apart)
+    assert (status, "".join(out)) == (0, "".join(f"{n}\n" for n in range(1, 300001)))

@@ -22,21 +22,39 @@ seen_on = "1374ff955"
 
 [[tasks]]
 id = "T-2113"
-state = "backlog"
+state = "completed"
 title = "Cut the wait of the relay for a process a check leaves behind"
 description = "Changes src/flowgraph/development/relay.py, tests/development/gate/test_run_relayed.py, docs/reference.md and docs/domain-model.md. The relay learns that the command has ended without polling: a thread waits for it and wakes the selector through a pipe of its own; the pipes of the command still open are then read for what they hold at that moment, the count asked of each pipe, the decoder flushed, and the call returns. Pipes that end first behave as before. An error ends the command, and the thread and its pipe are closed either way. The tests: test_the_call_returns_when_the_command_ends_not_when_a_process_it_left_ends, measured against the process left behind, which waits for a file the test makes after the call returned, never by a sleep of the test; and two that hold already and are kept as they are, a large output whole with nothing left behind and with a process left behind. The pages: one sentence in docs/reference.md after the sentence on the check of a Task and the gate of a landing, and one clause in docs/domain-model.md where run_relayed is said, that they end with the command and that what a process left behind prints later is not read. Read only: tests/functional/test_reader_gone_check.py, src/flowgraph/entry.py, src/flowgraph/reader_gone.py. Out of bounds: fgraph mcp and src/flowgraph/development/gate.py."
 check = "uv run pytest tests/development/gate/test_run_relayed.py -k returns_when_the_command_ends -q"
 expected_output = "run_relayed in src/flowgraph/development/relay.py returns once the command has ended, with all it printed until then, and not when a process it left behind ends"
 created = 2026-12-18 20:10:09+00:00
+started = 2026-12-18 20:11:14+00:00
+completed = 2026-12-18 20:17:42+00:00
+commit = "1d3f8bfd0ecb74088030e8b14447b9f48ac6924a"
 
 [[tasks]]
 id = "T-2114"
-state = "backlog"
+state = "completed"
 title = "Relay only the streams of a check that a reader can close"
 description = "Changes src/flowgraph/development/relay.py, tests/development/gate/test_run_relayed.py, docs/reference.md and docs/domain-model.md. The test of a stream that run_relayed takes as an argument says whether a reader can close it, a pipe or a socket by the kind of its open file, in place of whether it is a terminal; every other stream is the command's own, as a terminal is today. The tests, each named with the words is_left_to_the_command: a stream that is a file is left to the command, shown on a real file under tmp_path that the command writes itself while the writer of the test is given nothing, and a process left behind that writes to it after the call returned still writes there; the test of the terminal is renamed to the same words and keeps what it asserts. The tests of the pipe stay as they are. The pages: the sentence of docs/reference.md that ends with the terminal and its color says a terminal or a file, and that a process a check leaves behind writes to a file of its own when fgraph is read through a pipe, since the pipe it held is closed once the check ends; docs/domain-model.md says the same of run_relayed in one clause. Read only: src/flowgraph/entry.py, src/flowgraph/reader_gone.py, tests/functional/test_reader_gone_check.py. Out of bounds: fgraph mcp and src/flowgraph/development/gate.py."
 check = "uv run pytest tests/development/gate/test_run_relayed.py -k is_left_to_the_command -q"
 expected_output = "run_relayed in src/flowgraph/development/relay.py reads a stream of fgraph only when it is a pipe or a socket; a file, a device and a terminal are left to the command"
 created = 2026-12-18 20:10:13+00:00
+started = 2026-12-18 20:17:51+00:00
+completed = 2026-12-18 20:48:55+00:00
+commit = "669f9bb942a023634aa1c868678ceb730d576e09"
+
+[[tasks]]
+id = "T-2115"
+state = "completed"
+title = "Reword the sentences on a process a check leaves behind"
+description = "Changes docs/reference.md and docs/domain-model.md, the sentences T-2113 and T-2114 added, which read as if fgraph sent the output of a process left behind to a file. docs/reference.md says, in this order and in these plain words: the check of a Task and the gate of a landing end with the command, and fgraph does not wait for a process they leave behind; a terminal or a file is left to them, a terminal with its color; when fgraph is read through a pipe, a process they leave behind gets a broken pipe when it prints later, so it must write to a file of its own. docs/domain-model.md says the same of run_relayed in its clause. Read only: src/flowgraph/development/relay.py. Out of bounds: every other sentence of the two pages."
+check = "grep -q \"gets a broken pipe\" docs/reference.md && grep -q \"gets a broken pipe\" docs/domain-model.md"
+expected_output = "docs/reference.md and docs/domain-model.md say that through a pipe a process a check leaves behind gets a broken pipe when it prints later, and so must write to a file of its own"
+created = 2026-12-18 20:50:11+00:00
+started = 2026-12-18 20:50:40+00:00
+completed = 2026-12-18 21:04:15+00:00
+commit = "77b776d950a91b62a8e7ac148e89bbe188a7b519"
 
 [[knowledge]]
 kind = "decision"

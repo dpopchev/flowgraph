@@ -11,6 +11,7 @@ from dataclasses import MISSING, dataclass, fields
 from datetime import datetime
 from typing import Any, get_args
 
+from flowgraph.criterion import make_decision, make_hazard, make_scenario
 from flowgraph.criterion.evidence import NO_COMMIT
 from flowgraph.feature.moves import (
     blocked_feature,
@@ -21,7 +22,22 @@ from flowgraph.feature.moves import (
 )
 from flowgraph.feature.state import FeatureState, make_feature, state_name
 from flowgraph.parent import make_feature_id
-from flowgraph.task import Move, StateName
+from flowgraph.risk import make_risk_id
+from flowgraph.story import make_story_id
+from flowgraph.task import Move, StateName, make_task, make_task_id
+from flowgraph.work_item import (
+    WorkItemState,
+    append_task,
+    blocked_work_item,
+    completed_task,
+    completed_work_item,
+    make_work_item,
+    removed_work_item,
+    started_task,
+    started_work_item,
+    unblocked_work_item,
+)
+from flowgraph.work_item import state_name as work_item_state_name
 
 NOW = datetime(2026, 1, 1, 12, 0, 0)
 REQUIRED = "required"
@@ -116,3 +132,40 @@ def feature_attempts() -> list[Tried]:
         Move.REMOVE: lambda f: removed_feature(f, "reason", NOW),
     }
     return tried(states, calls, state_name, "F-0001")
+
+
+def work_item_attempts(risk: bool = False) -> list[Tried]:
+    """Each move of a work item tried on a Story in each of its five states; a Risk when asked.
+
+    A started value holds its one Task completed, so that its completion is the move the state
+    takes; a Risk is completed with its decision, and its Backlog value holds no Task, the one a
+    Risk is completed from.
+    """
+    task = make_task(make_task_id(1), "title", "output", "description", NOW)
+    if risk:
+        bare = make_work_item(make_risk_id(1), "title", make_hazard("trigger", "impact"), "", NOW)
+    else:
+        bare = make_work_item(
+            make_story_id(1), "title", make_scenario("given", "when", "then"), "", NOW
+        )
+    backlog = bare if risk else append_task(bare, task)
+    held = append_task(bare, task)
+    started = completed_task(
+        started_task(started_work_item(held, NOW), task.id, NOW), task.id, NOW, NO_COMMIT
+    )
+    decision = make_decision("reason", "accepted") if risk else None
+    states: dict[StateName, WorkItemState] = {
+        StateName.BACKLOG: backlog,
+        StateName.STARTED: started,
+        StateName.BLOCKED: blocked_work_item(started, "reason", "owner", NOW),
+        StateName.COMPLETED: completed_work_item(started, NOW, NO_COMMIT, decision),
+        StateName.REMOVED: removed_work_item(held, "reason", NOW),
+    }
+    calls: dict[Move, Callable[[WorkItemState], WorkItemState]] = {
+        Move.START: lambda i: started_work_item(i, NOW),
+        Move.BLOCK: lambda i: blocked_work_item(i, "reason", "owner", NOW),
+        Move.UNBLOCK: unblocked_work_item,
+        Move.COMPLETE: lambda i: completed_work_item(i, NOW, NO_COMMIT, decision),
+        Move.REMOVE: lambda i: removed_work_item(i, "reason", NOW),
+    }
+    return tried(states, calls, work_item_state_name, "S-0001" if not risk else "R-0001")

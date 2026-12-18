@@ -12,6 +12,7 @@ import pytest
 
 from flowgraph.feature.state import FeatureState
 from flowgraph.task import StateName
+from flowgraph.work_item import WorkItemState
 from tests.functional.lifecycle_code import (
     ABSENT,
     OPTIONAL,
@@ -21,6 +22,7 @@ from tests.functional.lifecycle_code import (
     legal,
     refusal_words,
     refused_in,
+    work_item_attempts,
 )
 from tests.functional.page_commands import blocks
 from tests.functional.test_readme import section
@@ -97,6 +99,27 @@ def feature() -> str:
     return section(page(), "A Feature")
 
 
+def work_item() -> str:
+    return section(page(), "A work item")
+
+
+def work_item_moves() -> dict[tuple[str, str, str], frozenset[str]]:
+    """Each move a work item makes with the states that refuse it, a Risk's own beside a Story's.
+
+    The move that only a Risk makes, a completion from Backlog, is refused where a Risk refuses.
+    """
+    story, risk = work_item_attempts(), work_item_attempts(risk=True)
+    found = {
+        (f.value, t.value, m.value): frozenset(s.value for s in refused_in(story)[m])
+        for f, t, m in legal(story)
+    }
+    for f, t, m in legal(risk):
+        found.setdefault(
+            (f.value, t.value, m.value), frozenset(s.value for s in refused_in(risk)[m])
+        )
+    return found
+
+
 def test_the_opening_before_the_feature_says_what_a_state_a_move_and_an_attribute_are() -> None:
     assert [w for w in ("A state is", "A move is", "An attribute is") if w not in opening()] == []
 
@@ -140,4 +163,49 @@ def test_the_feature_attributes_table_says_where_each_is_required_optional_or_ab
 
 def test_the_feature_section_holds_no_table_of_more_than_four_columns() -> None:
     rows = [r for r in feature().splitlines() if r.startswith("|")]
+    assert [r for r in rows if len(r.strip("|").split("|")) > 4] == []
+
+
+def test_the_work_item_diagram_draws_the_moves_the_code_allows() -> None:
+    allowed = frozenset(work_item_moves())
+    assert edges(work_item()) == allowed
+
+
+def test_the_work_item_moves_table_has_a_row_for_each_move_with_the_states_that_refuse_it() -> None:
+    said = {
+        (r[0], r[1], VERB.search(r[2]).group(1)): states_in(r[3])  # type: ignore[union-attr]
+        for r in moves_rows(work_item())
+    }
+    assert said == {k: frozenset(StateName(s) for s in v) for k, v in work_item_moves().items()}
+
+
+def test_the_work_item_moves_table_marks_the_close_of_a_risk_from_the_backlog() -> None:
+    rows = [r for r in moves_rows(work_item()) if r[:2] == ["backlog", "completed"]]
+    assert ["Risk" in r[2] for r in rows] == [True]
+
+
+def test_the_work_item_page_gives_each_refusal_of_a_state_in_the_words_of_the_code() -> None:
+    held = [w for w in refusal_words(work_item_attempts()) if w not in work_item()]
+    assert held == []
+
+
+def test_the_work_item_attributes_table_names_the_attributes_of_its_states() -> None:
+    assert set(attribute_cells(work_item())) == set(attribute_kinds(WorkItemState))
+
+
+def test_the_work_item_attributes_table_says_where_each_is_required_optional_or_absent() -> None:
+    assert attribute_cells(work_item()) == attribute_kinds(WorkItemState)
+
+
+def test_the_work_item_section_says_what_differs_with_the_development_off_and_on() -> None:
+    said = ("development is off", "trunk mode", "branch mode", "fgraph land")
+    assert [w for w in said if w not in " ".join(work_item().split())] == []
+
+
+def test_the_work_item_section_says_that_verify_is_no_move_of_a_state() -> None:
+    assert "(reference.md#fgraph-verify) is no move of a state" in " ".join(work_item().split())
+
+
+def test_the_work_item_section_holds_no_table_of_more_than_four_columns() -> None:
+    rows = [r for r in work_item().splitlines() if r.startswith("|")]
     assert [r for r in rows if len(r.strip("|").split("|")) > 4] == []

@@ -96,3 +96,115 @@ A command refuses more than the state does:
   no work item was completed.
 - `knowledge` holds the findings and decisions noted on the Feature, `about` the terms it is about,
   and `external name` the name its counterpart has in a tracker, none before it has one.
+
+## A work item
+
+A work item is the level that holds the Tasks. It is a Story, a Bug, a Spike, an Upkeep or a
+Risk, and it stands alone or under one Feature. Its kind says how its work ends, never its size;
+how each kind ends is in the table of the ends below. A work item with no Task cannot start, so
+it holds at least one Task before it moves.
+
+```mermaid
+stateDiagram-v2
+    [*] --> backlog
+    backlog --> started: start
+    started --> blocked: block
+    blocked --> started: unblock
+    started --> completed: complete
+    backlog --> completed: complete
+    backlog --> removed: remove
+    started --> removed: remove
+    blocked --> removed: remove
+```
+
+A blocked work item is not completed: it is unblocked first. The one move from the backlog to
+completed is that of a Risk with no Task, which is closed with its decision and one of its four
+answers and holds no commit.
+
+| From | To | Command | Refused in |
+|---|---|---|---|
+| backlog | started | `fgraph start ID` | started, blocked, completed, removed |
+| started | blocked | `fgraph block ID` | backlog, blocked, completed, removed |
+| blocked | started | `fgraph unblock ID` | backlog, started, completed, removed |
+| started | completed | `fgraph complete ID` or `fgraph land ID` | backlog, blocked, completed, removed |
+| backlog | completed | `fgraph complete ID` of a Risk | blocked, completed, removed |
+| backlog | removed | `fgraph remove ID` | completed, removed |
+| started | removed | `fgraph remove ID` | completed, removed |
+| blocked | removed | `fgraph remove ID` | completed, removed |
+
+The commands are [fgraph start](reference.md#fgraph-start), [fgraph block](reference.md#fgraph-block),
+[fgraph unblock](reference.md#fgraph-unblock), [fgraph complete](reference.md#fgraph-complete),
+[fgraph land](reference.md#fgraph-land) and [fgraph remove](reference.md#fgraph-remove). A start takes the id of
+the work item, or the id of a Feature, which starts its first work item; a Risk is started by its
+own id alone. A block takes a reason and what it waits on, and a remove takes a reason or the id of
+the work item that supersedes it.
+
+A state refuses a move in these words, with the id of the work item in front:
+
+- `ID is started already`, for a start of a started one.
+- `ID is in Backlog: start it first`, for a block or a completion of one in the backlog.
+- `ID is blocked already`, for a block of a blocked one.
+- `ID is blocked: unblock it first`, for a start or a completion of a blocked one.
+- `ID is not blocked`, for an unblock of one in any other state.
+- `ID is completed already`, for any move of a completed one.
+- `ID is removed already`, for any move of a removed one.
+
+A command refuses more than the state does:
+
+- A start refuses a work item with no Task, one that depends on a work item not yet completed,
+  one under a Feature that is blocked, and one that would pass the limit of started work items.
+- A completion refuses a work item one of whose Tasks is neither completed nor removed, and a
+  blocked one.
+- A Spike is completed with its decision and an answer, yes or no or one of its options, and a
+  Risk with its decision and one of resolved, mitigated, accepted or occurred; each is refused
+  without them. The answer mitigated needs a Task completed, or an item the Risk depends on
+  completed, and occurred needs a Bug or a Story filed during the Risk.
+- A Risk with Tasks in the backlog is closed too, with resolved, accepted or occurred: its open
+  Tasks are removed with the reason that it is closed.
+- A removal needs a reason or a work item that supersedes it, and refuses a blank reason. The
+  Tasks of a started or blocked work item that are completed stay, and its other Tasks are
+  removed with it.
+- While a work item is blocked, none of its Tasks starts, completes or is unblocked; it still
+  takes a new Task and a note.
+
+What a completion is depends on the development, the setting that says whether fgraph keeps
+a branch and a commit for each piece of work:
+
+- With the development off, there is no branch and no commit is kept: `fgraph complete ID`
+  completes a work item, and the commit is optional. `fgraph land` is refused: the development
+  is off.
+- With the development on in branch mode, a start makes a branch and a worktree beside the
+  checkout. `fgraph land ID` on main completes the work item and merges the branch. Run from the
+  worktree, `fgraph land` and `fgraph complete` are both refused: the work item completes on main.
+- With the development on in trunk mode, a start makes no branch, and one work item is started
+  at a time. `fgraph complete ID --commit SHA` completes it, and `fgraph land` is refused: there
+  is no branch to land.
+
+[fgraph verify](reference.md#fgraph-verify) is no move of a state. It runs on a completed Story,
+Bug or Upkeep, writes its answer once, yes or no, and leaves the item completed; a no files a Bug
+that amends it. It is refused for a Spike and a Risk, and a second answer is refused.
+
+| Attribute | Required in | Optional in | Absent from |
+|---|---|---|---|
+| id, title, criterion, description, created, tasks | all | none | none |
+| parent, realizes, complexity, knowledge, relations, about, progress, external name | none | all | none |
+| started | started, blocked, completed | none | backlog, removed |
+| agent | none | started, blocked, completed | backlog, removed |
+| reason | blocked, removed | none | backlog, started, completed |
+| since, waiting on | blocked | none | backlog, started, completed, removed |
+| completed, commit | completed | none | backlog, started, blocked, removed |
+| verified | none | completed | backlog, started, blocked, removed |
+| removed | removed | none | backlog, started, blocked, completed |
+| superseded by | none | removed | backlog, started, blocked, completed |
+
+- `reason` is why the work item is blocked or why it was removed, and it may be empty for a
+  removed one that names `superseded by`; `since` is when it was blocked and `waiting on` is who
+  or what the block waits on.
+- `commit` is the commit that holds the work, and holds none with the development off and for a
+  Risk. A Risk closed from the backlog holds no started time, as it was never started.
+- `criterion` holds the decision and the answer once a Spike or a Risk is completed.
+- `agent` is the agent that holds the work item while it is started; `verified` is the answer of
+  `fgraph verify`, and stays empty for a Spike and a Risk.
+- `parent` is the Feature above the work item, `realizes` the criterion of that Feature it
+  realizes, `relations` its dependencies and the items it was filed during or amends, and
+  `progress` the notes of its progress.

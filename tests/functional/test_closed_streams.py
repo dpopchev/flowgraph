@@ -1,4 +1,4 @@
-"""The criterion of B-0235: fgraph works as usual when it is started with a standard stream closed.
+"""The criteria of B-0235 and B-0236: fgraph works as usual with a standard stream closed.
 
 The processes are started by sh with the file closed in its own redirection (2>&-, >&-, <&-), since
 only a child can start with a file closed; their node ids are entries of PROCESS_TESTS
@@ -113,6 +113,20 @@ def test_a_complete_with_stderr_closed_and_a_check_printing_to_it_ends_0_as_a_pr
         check=False,
     )
     assert (set_up.returncode, done.stdout.splitlines()[-1], done.stderr) == (0, "0", "")
+
+
+def test_fgraph_mcp_with_stdin_closed_exits_0_and_writes_nothing_to_stderr_as_a_process(
+    record: Path,
+) -> None:
+    done = shell(f"{FGRAPH} mcp <&- ; echo $?", record)
+    assert (done.stdout, done.stderr) == ("0\n", "")
+
+
+def test_fgraph_mcp_with_stdout_closed_exits_0_and_writes_nothing_to_stderr_as_a_process(
+    record: Path,
+) -> None:
+    done = shell(f"{FGRAPH} mcp >&- < /dev/null; echo $?", record)
+    assert (done.stdout, done.stderr) == ("0\n", "")
 
 
 class Files:

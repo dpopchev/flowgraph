@@ -171,6 +171,8 @@ PROCESS_TESTS = (
     "tests/functional/test_closed_streams.py::test_a_success_with_all_three_closed_exits_0_as_a_process",
     "tests/functional/test_closed_streams.py::test_a_file_opened_after_a_start_with_stderr_closed_does_not_take_number_2_as_a_process",
     "tests/functional/test_closed_streams.py::test_a_complete_with_stderr_closed_and_a_check_printing_to_it_ends_0_as_a_process",
+    "tests/functional/test_closed_streams.py::test_fgraph_mcp_with_stdin_closed_exits_0_and_writes_nothing_to_stderr_as_a_process",
+    "tests/functional/test_closed_streams.py::test_fgraph_mcp_with_stdout_closed_exits_0_and_writes_nothing_to_stderr_as_a_process",
 )
 
 

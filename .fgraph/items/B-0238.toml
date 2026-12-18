@@ -34,3 +34,14 @@ description = "Changes src/flowgraph/entry.py: the reader and the guarded writes
 check = "uv run pytest -q tests/functional/test_reader_gone_check.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/entry.py runs the check and the gate of a command through run_relayed with the guarded writes, so fgraph commit into a reader that closes during its check makes the commit and exits 141 with nothing on stderr, held by tests/functional/test_reader_gone_check.py"
 created = 2026-12-18 18:55:00+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "B-0238 is worked as two Tasks from the draft of sonnet-b0238 on main at 2abc481f6: fgraph reads the stdout and the stderr of a check or a gate that are no terminal and prints them on through the guarded writes of B-0232, and a stream that is a terminal stays the command's own. Why: with it the steps end 141 with the commit made, the gate at the last commit and at fgraph land alike, the output still comes as it is printed (two chunks 2 seconds apart, as on main) and a command on a terminal still sees a terminal, so its color and its pace are kept. Not taken: the null device for the command once the reader is known gone, run once and still refused with status 141, since nothing is written before the check and the reader is not yet known gone; the same always, which shows no output at all; and a probe of the pipe at the start, which the reader closing later defeats. The install and the bump of a landing or a release run on the same adapter and were not run with a closed reader. fgraph mcp is not changed. Decided by the coordinator on 2026-12-18 under F-0060#3, for the review of the developer."
+noted = 2026-12-18 18:55:03+00:00
+side = "project"
+about = [
+    "output",
+    "check",
+    "gate",
+]

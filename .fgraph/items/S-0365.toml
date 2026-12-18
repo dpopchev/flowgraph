@@ -28,13 +28,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2119"
-state = "started"
+state = "completed"
 title = "Add the snapshot of the outside items with its file adapters"
 description = "Changes src/flowgraph/snapshot.py (new), src/flowgraph/tracker/snapshot_file.py (new), src/flowgraph/tracker/outside_item.py, tests/tracker/test_snapshot.py (new) and tests/tracker/test_outside_item.py. src/flowgraph/snapshot.py is pure: the frozen dataclass Snapshot, the time of the read and its outside items, the type OutsideItem moved here from src/flowgraph/tracker/outside_item.py with one more field, who changed the item last, and the functions between a Snapshot and the table of its file; it stands at the top of the package since the tracker package imports the status package, which will read it. src/flowgraph/tracker/outside_item.py imports the type and fills the new field from what the pull read; outside_text and the line the pull prints do not change, which a test holds. src/flowgraph/tracker/snapshot_file.py holds the named adapters: write_snapshot writes the file whole as TOML, reads it again and puts the earlier content back, or removes the file where there was none, when what it reads differs, raising an error that names the file; read_snapshot gives none for no file and raises an error that names the file for one it cannot read. The file is local/outside.toml beside the directory of the record. The adapters are tested on tmp_path, the put-back with a re-read made to fail. Read only: src/flowgraph/tracker/port.py, src/flowgraph/record/config.py, src/flowgraph/tracker/last.py. Out of bounds: src/flowgraph/status and the key of the configuration."
 check = "uv run pytest tests/tracker/test_snapshot.py tests/tracker/test_outside_item.py -q"
 expected_output = "src/flowgraph/snapshot.py holds the types Snapshot and OutsideItem and their table, and src/flowgraph/tracker/snapshot_file.py reads and writes the file of the snapshot under local/"
 created = 2026-12-18 22:55:19+00:00
 started = 2026-12-18 22:56:36+00:00
+completed = 2026-12-18 23:01:29+00:00
+commit = "4258bbfd00a7bd39647a34bd3e1c93c742a7dccf"
 
 [[tasks]]
 id = "T-2120"

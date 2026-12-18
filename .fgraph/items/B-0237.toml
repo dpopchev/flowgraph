@@ -18,6 +18,11 @@ depends_on = [
 ]
 filed_during = "B-0233"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0237 in new repositories of real git. The steps as written on the installed 0.68.0 print \"amended T-0001 of Q-0001\", exit 0, and the Task holds check = \"test -f a\"; on main at 0635fb014 they exit 2 with the usage line of every refusal and \"fgraph: error: the Task of a Spike takes no --check: fgraph writes its check, which reads its proposed answer\", and the Task keeps the check fgraph wrote, 3 of 3. Beside them on main, the item file the same byte for byte after each refusal: in the worktree of a started Spike with its Task in Backlog, with the development off, with --output beside --check, and through the tool amend (isError true, the same line). A check of its own that 0.68.0 wrote is kept, and --output alone is amended, exit 0; the Task of a Story takes a new --check as before, exit 0."
+on = 2026-12-18 17:47:35+00:00
+
 [criterion]
 observed = "The last command prints \"amended T-0001 of Q-0001\" and exits 0, and .fgraph/items/Q-0001.toml holds check = \"test -f a\" for the Task, in place of the check fgraph wrote, which reads its proposed answer."
 expected = "The last command exits 2, its error says that the Task of a Spike takes no --check, as fgraph add task says it, and the Task keeps the check fgraph wrote; the same for a Task in Backlog of a started Spike, amended in the worktree of the Spike."

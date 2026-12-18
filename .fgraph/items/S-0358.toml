@@ -13,11 +13,12 @@ complexity = "medium"
 created = 2026-12-18 07:14:03+00:00
 
 [criterion]
-given = "A record with no limits key configured that holds 3 started work items and one in Backlog"
+given = "A record with neither a limits key nor development.parallel configured that holds 3 started work items and one in Backlog"
 when = "The developer runs fgraph start of the fourth, then fgraph status"
 invariants = [
     "The start is refused with exit 2, naming limits.started = 3 and the three started work items, and nothing is written",
     "fgraph status heads In Progress with (3/3) and lists all three, and a frame of fgraph watch does the same",
     "With limits.started set to all the fourth is started, and In Progress is headed with its count alone",
     "With limits.started set to 5 the fourth is started, and In Progress is headed (4/5)",
+    "With development.parallel set to 5 and limits.started left out the fourth is started, and In Progress is headed with its count alone, as before",
 ]

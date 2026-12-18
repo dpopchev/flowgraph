@@ -16,6 +16,11 @@ commit = "15810e65b"
 filed_during = "Q-0029"
 amends = "B-0224"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0360 in new repositories of real git with development.gate = \"sleep 20\", one fgraph mcp each, the load of the machine 3.7 to 5. Invariant 1, on main at 15810e65b, 3 of 3: the commit of the Task in the worktree answered after 20.13, 20.17 and 20.24 seconds, the add_story on main sent 1 second later after 0.07, 0.06 and 0.15; both records whole, git status clean in both. The same on the installed 0.68.0: 20.16 and 19.26 seconds. Invariant 2: three add_story on main sent together answered S-0002, S-0003, S-0004 with their commits in the order sent, none lost. Invariant 3: a status sent right after an add_story lists that Story. Invariant 4, the gate held: a write with no directory, one naming a folder that is not there and one naming a directory with no record are each refused at once with the line of before, and a write on main after them is answered in 0.10 seconds."
+on = 2026-12-18 19:17:36+00:00
+
 [criterion]
 given = "One fgraph mcp serves a session on main and a lane in the worktree of a started work item, and a commit of the lane runs a gate of 20 seconds"
 when = "A tool that writes is called for main while that gate runs"

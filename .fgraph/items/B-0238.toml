@@ -21,13 +21,15 @@ seen_on = "fgraph 0.68.0"
 
 [[tasks]]
 id = "T-2111"
-state = "started"
+state = "completed"
 title = "Add the relay of the output of a check and a gate"
 description = "Adds src/flowgraph/development/relay.py: run_relayed(command, directory, write, write_error) with its effects injected, reading as the output comes, one joined pipe when stdout and stderr are one file so the order of the lines is kept, a stream that is a terminal left to the command itself with its color and its pace, and the reading going on to the end of the command once a write is refused. Adds tests/development/gate/test_run_relayed.py, first: a command that prints more than a pipe holds and then makes a file, with a writer that refuses, still makes the file and ends 0; stdout and stderr apart and joined; the status and the directory; a chunk given on as it comes; bytes that are no UTF-8 escaped; a terminal not read. Read only: src/flowgraph/reader_gone.py, src/flowgraph/development/gate.py"
 check = "uv run pytest -q tests/development/gate/test_run_relayed.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/development/relay.py holds run_relayed, which reads the stdout and the stderr of a command that are no terminal and writes them on through the writers given, so a writer that refuses ends no command, held by tests/development/gate/test_run_relayed.py"
 created = 2026-12-18 18:54:54+00:00
 started = 2026-12-18 19:13:01+00:00
+completed = 2026-12-18 19:14:06+00:00
+commit = "a3a55ed1f26109fb42e7c52808bbee528acd5813"
 
 [[tasks]]
 id = "T-2112"

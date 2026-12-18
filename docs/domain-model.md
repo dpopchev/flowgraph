@@ -507,8 +507,9 @@ of work item. The developer said so on 2026-11-21.
   removed Feature are on no line either, and its show lists them Completed
   (Persistence).
 - `fgraph status` and `fgraph context` list the open Risks in a block, Risks (n), above the
-  Backlog and below the Inbox, as filed and whole, no top of a heading cutting it (S-0318, the
-  decision F-0055#1). An open Risk stays in the backlog bucket and is no line of the Backlog:
+  Backlog and below the Inbox, as filed, the first 5 then `... N more`, `status.risks` setting
+  the count and `--all` lifting it, the JSON keeping every open Risk (S-0318, the decision
+  F-0055#1; the cut S-0357). An open Risk stays in the backlog bucket and is no line of the Backlog:
   it is read from the store apart from the rows the buckets list, so it is in no count, no
   `can_start` and no next to start, and `fgraph start` with no id never takes it. A removed
   Risk is a row of Removed, and a completed one a row of Completed with its answer in the place
@@ -521,14 +522,14 @@ of work item. The developer said so on 2026-11-21.
   2026-11-21. The tops are those of the configuration, the developer's decision
   of 2026-11-23 on S-0136: `status.backlog`, `status.in-progress`,
   `status.completed` and `status.removed` each take a count of lines of 1 or
-  more, or `all`, and left out they are 1, `all`, 5 and 5; a flag of the command
+  more, or `all`, and left out they are 5, `all`, 5 and 5; a flag of the command
   wins over a key for that run. With no key InProgress has no top: it lists
   every item of InProgress (S-0132, the developer's frame of 2026-11-23), each
   started work item under its Feature when it has one, with the Task being
   worked below it. Completed and Removed keep the first five, in the order each
   is listed in, then one line `... N more` for the N it does not list. The
-  Backlog lists its first line alone, the developer's decision of 2026-11-23
-  (S-0130), then the lines `... N more`, `M can start` and `next ID` (S-0202), N the lines
+  Backlog lists its first five lines (S-0357; its first line alone until then, the
+  developer's decision of 2026-11-23, S-0130), then the lines `... N more`, `M can start` and `next ID` (S-0202), N the lines
   it does not list, M the items of the whole Backlog that can start, shown or not, and ID the
   first of them, the next to start (S-0195). The count beside the heading stays that of
   all its items, and a heading with no more than its top has no such line.
@@ -690,7 +691,8 @@ of work item. The developer said so on 2026-11-21.
   line.
 - The notes of local/inbox above the Backlog (S-0204, the developer's request of
   2026-12-01): `fgraph status`, a frame of `fgraph watch` and `fgraph context` list
-  `Inbox (n)` and then the name of each note, sorted, above the first bucket; the
+  `Inbox (n)` and then the name of each note, sorted, the first 5 then `... N more`
+  (`status.inbox`, S-0357, replacing the rule that it lists every note), above the first bucket; the
   folder is the one beside the `.fgraph` the run reads (the record of main on main,
   that worktree's own in a worktree of a work item). Nothing shows when it is absent
   or empty, and the JSON of status holds no such key.
@@ -4469,7 +4471,7 @@ development too.
   `development.mode`, `development.branch_max`, `development.approver`,
   `development.test_paths`, `development.shared_paths`, `development.lint`,
   `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `delivery.install_at`, `delivery.main`, `delivery.approver`, `limits.started`, `limits.agent`, `archive.board`, `status.backlog`,
-  `status.in-progress`, `status.completed`, `status.removed`,
+  `status.in-progress`, `status.completed`, `status.removed`, `status.risks`, `status.inbox`,
   `watch.buckets`, `time.zone`, `tracker.name` and the six `tracker.type-KIND`, the four `tracker.state-BUCKET`, the six `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, `tracker.resolution-text` (by default `ask`), `tracker.team`, each named dotted, its
   table and its key. The record of flowgraph holds
   `[development] enabled = true`, no `parallel`, no `merge` and no `gate`.

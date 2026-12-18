@@ -59,7 +59,7 @@ def held(tmp_path: Path) -> Path:
 
 
 BLOCK = "Risks (2)\n  R-0001  Risk one may happen\n  R-0002  Risk two may happen\n"
-BACKLOG = "Backlog (2)\n  S-0001  []  Story one\n  ... 1 more\n  1 can start\n  next S-0001\n"
+BACKLOG = "Backlog (2)\n  S-0001  []  Story one\n  S-0002  []  Story two\n"
 REST = "In Progress (0)\nCompleted (0)\n"
 REMOVED = "Removed (1)\n  R-0003  Risk three may happen\n  it cannot happen\n"
 

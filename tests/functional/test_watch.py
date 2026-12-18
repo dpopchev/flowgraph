@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 
+from flowgraph.cli import read_config
 from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
@@ -140,7 +141,15 @@ def test_watch_written_to_no_terminal_lists_a_line_whole(tmp_path: Path) -> None
 def test_watch_lists_the_first_line_of_the_backlog_then_how_many_more(
     six_in_backlog: Path,
 ) -> None:
-    watched = watching(["watch", "--count", "1"], six_in_backlog)
+    (six_in_backlog / ".fgraph" / "config.toml").write_text("[status]\nbacklog = 1\n")
+    watched = fgraph(
+        ["watch", "--count", "1"],
+        six_in_backlog,
+        wait=no_wait,
+        width=lambda: None,
+        height=lambda: None,
+        load_config=read_config,
+    )
     assert watched.out.splitlines()[3:7] == [
         "  S-0001  []  a title",
         "  ... 5 more",

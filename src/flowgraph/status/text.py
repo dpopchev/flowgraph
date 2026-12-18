@@ -32,9 +32,10 @@ def status_text(
     """The items by bucket, in the order of the flow: a heading word with its count, then its items.
 
     The heading of a bucket is its word, Backlog, In Progress, Completed or Removed, see heading.
-    The notes of the inbox, when there are any, open the text under Inbox (n), one name a line.
-    The open Risks, when there are any, are the block Risks (n) above the Backlog, as filed and
-    whole, no top cutting them; the buckets named in `buckets` do not hold them.
+    The notes of the inbox, when there are any, open the text under Inbox (n), one name a line,
+    the first ones up to tops.inbox, then `... N more`. The open Risks, when there are any, are
+    the block Risks (n) above the Backlog, as filed, the first ones up to tops.risks, then
+    `... N more`; the buckets named in `buckets` do not hold them.
 
     A completed item is listed with its commit when it holds one, a removed one with its reason.
     Removed stands apart from the flow: its heading is listed only when an item is removed. A
@@ -53,8 +54,8 @@ def status_text(
     lines: list[str] = []
     if inbox:
         lines.append(f"Inbox ({len(inbox)})\n")
-        lines.extend(f"  {name}\n" for name in inbox)
-    lines.append(risks_text(risks))
+        lines.extend(_top_of([f"  {name}\n" for name in inbox], tops.inbox))
+    lines.append(risks_text(risks, tops.risks))
     for bucket, states in BUCKETS:
         if buckets is not None and bucket not in buckets:
             continue

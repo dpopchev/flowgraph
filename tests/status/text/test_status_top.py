@@ -18,7 +18,9 @@ COMPLETED = [
     WorkItemRow(f"S-000{n}", f"title {n}", "completed", created=CREATED, commit="abc1234")
     for n in (1, 2, 3)
 ]
-BACKLOG_ONLY = Tops(backlog=1, in_progress=None, completed=None, removed=None)
+BACKLOG_ONLY = Tops(
+    backlog=1, in_progress=None, completed=None, removed=None, risks=None, inbox=None
+)
 
 
 def test_a_heading_lists_its_top_then_how_many_more() -> None:

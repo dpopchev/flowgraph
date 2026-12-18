@@ -53,7 +53,9 @@ from flowgraph.record.listing import (
     STATUS_BACKLOG,
     STATUS_COMPLETED,
     STATUS_IN_PROGRESS,
+    STATUS_INBOX,
     STATUS_REMOVED,
+    STATUS_RISKS,
     WATCH_BUCKETS,
     buckets_text,
     listed_text,
@@ -129,6 +131,8 @@ KEYS = (
     Key(STATUS_IN_PROGRESS, Takes.COUNT, lambda config: listed_text(config.status.in_progress)),
     Key(STATUS_COMPLETED, Takes.COUNT, lambda config: listed_text(config.status.completed)),
     Key(STATUS_REMOVED, Takes.COUNT, lambda config: listed_text(config.status.removed)),
+    Key(STATUS_RISKS, Takes.COUNT, lambda config: listed_text(config.status.risks)),
+    Key(STATUS_INBOX, Takes.COUNT, lambda config: listed_text(config.status.inbox)),
     Key(WATCH_BUCKETS, Takes.TEXT, lambda config: buckets_text(config.watch)),
     Key(TIME_ZONE, Takes.TEXT, lambda config: config.time.name),
     *(

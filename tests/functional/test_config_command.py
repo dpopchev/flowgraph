@@ -83,10 +83,12 @@ def test_show_lists_every_key_at_its_default_on_a_record_without_a_config_file(
         "limits.started = none\n"
         "limits.agent = none\n"
         "archive.board = none\n"
-        "status.backlog = 1\n"
+        "status.backlog = 5\n"
         'status.in-progress = "all"\n'
         "status.completed = 5\n"
         "status.removed = 5\n"
+        "status.risks = 5\n"
+        "status.inbox = 5\n"
         'watch.buckets = "backlog, in-progress, completed, removed"\n'
         "time.zone = none\n"
         "tracker.name = none\n"

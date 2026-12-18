@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 
+from flowgraph.cli import read_config
 from tests.functional.command import Outcome, fgraph
 
 pytestmark = pytest.mark.functional
@@ -19,11 +20,14 @@ START = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 
 
+CUT_AT_ONE = ["config", "set", "status.backlog", "1"]
+
+
 def after(cwd: Path, argvs: Sequence[Sequence[str]], last: Sequence[str]) -> Outcome:
     """Run each command in cwd a second after the one before, then the last; its outcome."""
     for seconds, argv in enumerate(argvs):
-        fgraph(argv, cwd, START + timedelta(seconds=seconds))
-    return fgraph(last, cwd, START + timedelta(seconds=len(argvs)))
+        fgraph(argv, cwd, START + timedelta(seconds=seconds), load_config=read_config)
+    return fgraph(last, cwd, START + timedelta(seconds=len(argvs)), load_config=read_config)
 
 
 def story(number: int) -> list[str]:
@@ -65,7 +69,7 @@ def test_status_backlog_lists_the_count_of_tasks_in_brackets(tmp_path: Path) -> 
 
 
 def test_a_plain_status_lists_the_count_of_tasks_in_brackets(tmp_path: Path) -> None:
-    listed = after(tmp_path, HELD, ["status"])
+    listed = after(tmp_path, [*HELD, CUT_AT_ONE], ["status"])
     assert listed.out.splitlines()[1:5] == [
         "  S-0001  [3 T]  title 1",
         "  ... 1 more",

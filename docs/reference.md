@@ -3221,8 +3221,8 @@ fgraph status
 `fgraph status` lists the headings in the order above, and then how many more
 the heading holds: unless the configuration says otherwise (`status.backlog`,
 `status.in-progress`, `status.completed` and `status.removed`), every item of
-InProgress, the top 5 of Completed and Removed, and the first line of the Backlog
-alone, then `... N more`, `M can start` and `next ID` on lines of their own, M the items of the whole Backlog that can start and ID the next one to start, shown or hidden. A Feature counts as one item, as a work
+InProgress, and the top 5 of the Backlog, Completed and Removed, then `... N more`
+and, under the Backlog, `M can start` and `next ID` on lines of their own, M the items of the whole Backlog that can start and ID the next one to start, shown or hidden. A Feature counts as one item, as a work
 item does. The count beside the heading stays that of all its items:
 
 ```sh
@@ -3238,16 +3238,20 @@ fgraph status
 #   ... 2 more
 ```
 
-Above the first heading it lists the notes of local/inbox above the Backlog: `Inbox (n)`, then the name of each note, one a line, sorted; nothing when there is none. The folder is the one beside the `.fgraph` the run reads: the record of main on main, that worktree's own in a worktree of a work item. A frame of `fgraph watch` and `fgraph context` list them the same; the JSON holds no such key (S-0204).
+Above the first heading it lists the notes of local/inbox above the Backlog: `Inbox (n)`, then the name of each note, one a line, sorted, the first 5 and then `... N more` (`status.inbox` sets the count or `all`, and `--all` lists every one); nothing when there is none. The folder is the one beside the `.fgraph` the run reads: the record of main on main, that worktree's own in a worktree of a work item. A frame of `fgraph watch` and `fgraph context` list them the same; the JSON holds no such key (S-0204).
 
-A Backlog of five under a plain `fgraph status` lists its first line:
+A Backlog of seven under a plain `fgraph status` lists its first five lines:
 
 ```sh
 fgraph status
-# Backlog (5)
+# Backlog (7)
 #   S-0001  [1 T]  Add the show command
-#   ... 4 more
-#   1 can start
+#   S-0002  [1 T]  Add the list command
+#   S-0003  [2 T]  Add the move command
+#   S-0004  [1 T]  Add the find command
+#   S-0005  [1 T]  Add the sort command
+#   ... 2 more
+#   7 can start
 #   next S-0001
 # In Progress (0)
 # Completed (0)
@@ -3340,7 +3344,7 @@ fgraph status   # limits.started = 3, S-0001 started three days ago, S-0002 one 
 #   S-0002  0/1 T  1d  a second title
 ```
 
-`fgraph status --board` prints Backlog, In Progress and Completed side by side as three columns, one line per item, `id  title` cut to the column with `...`, each headed as `fgraph status` heads its bucket. Removed and the Inbox are left out; each column holds the first lines the `status.*` cuts allow and ends with `... N more` (`--all` and `--backlog` work as they do for the list). A column is `(width - 6) // 3` wide and the board needs 66 columns, 80 when there is no terminal; on a narrower terminal the list `fgraph status` prints follows one line that says why. `fgraph watch --board` shows the same text under the head line of its frame. No key of the JSON or of the configuration changes. Features nested, marks and the Inbox are not in the board yet (S-0218).
+`fgraph status --board` prints Backlog, In Progress and Completed side by side as three columns, one line per item, `id  title` cut to the column with `...`, each headed as `fgraph status` heads its bucket. Removed and the Inbox are left out; each column holds the first lines the `status.*` cuts allow and ends with `... N more` (`--all` and `--backlog` work as they do for the list); the block Risks above the columns is cut at `status.risks`. A column is `(width - 6) // 3` wide and the board needs 66 columns, 80 when there is no terminal; on a narrower terminal the list `fgraph status` prints follows one line that says why. `fgraph watch --board` shows the same text under the head line of its frame. No key of the JSON or of the configuration changes. Features nested, marks and the Inbox are not in the board yet (S-0218).
 
 ```sh
 fgraph status --board   # 80 columns
@@ -3461,14 +3465,16 @@ fgraph status
 # Completed (0)
 ```
 
-The block lists every open Risk whatever `--all`, `--backlog` and the `status.*` cuts, which cut the
-buckets alone, and it is the same under `--times`, where a Risk holds no times. A Risk under a
+The block lists the first 5 open Risks, the first filed, then `... N more`, its heading counting
+all of them; `status.risks` sets the count or `all`, and `--all` lists every one. `--backlog` leaves
+the cut as it is, and it is the same under `--times`, where a Risk holds no times. A Risk under a
 Feature is listed in the block and, with its bucket, in the block of `fgraph show` of the Feature
 (S-0322, under fgraph add risk). An open Risk is no line of the Backlog: it is not in its count, the lines
 `... N more`, `M can start` and `next ID` do not hold it, and `fgraph start` with no id never takes it, whatever
-its complexity. `fgraph status --board` prints the block above its three columns; `fgraph watch`
-still leaves the Risks out and warns of them. The JSON of status holds the open Risks under
-`risks` (see Status as JSON of `docs/domain-model.md`). A Risk removed is a line of Removed with its
+its complexity. `fgraph status --board` prints the block above its three columns, cut at
+`status.risks`; a frame of `fgraph watch` holds the block as `fgraph status` prints it (S-0325).
+The JSON of status holds every open Risk under `risks`, whatever the cut (see Status as JSON of
+`docs/domain-model.md`). A Risk removed is a line of Removed with its
 reason, one item of the cut `status.removed` as any other, and not in the block; one removed with
 its Feature is on no line of its own, as the work items removed with it.
 
@@ -6131,10 +6137,12 @@ fgraph config show
 # limits.started = none
 # limits.agent = none
 # archive.board = none
-# status.backlog = 1
+# status.backlog = 5
 # status.in-progress = "all"
 # status.completed = 5
 # status.removed = 5
+# status.risks = 5
+# status.inbox = 5
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
 # tracker.name = none
@@ -6178,10 +6186,12 @@ complexity exits 2 with `S-0002 has no complexity to start with: set it with
 fgraph amend S-0002 --complexity low, medium or high`, and `fgraph status`
 marks no such work item.
 
-The four keys of `[status]` say how many lines `fgraph status` and `fgraph watch`
-list under each bucket, the first ones, `all` for every one; left out they are 1,
-`all`, 5 and 5, the frame of F-0017. A flag wins over a key for that run: `--all`
-lists every line of every bucket and `--backlog` the whole Backlog.
+The six keys of `[status]` say how many lines `fgraph status` and `fgraph watch`
+list under each bucket and under the blocks Risks and Inbox, the first ones, `all`
+for every one; left out they are 5, `all`, 5, 5, 5 and 5 (`backlog`, `in-progress`,
+`completed`, `removed`, `risks`, `inbox`), the frame of F-0017. A flag wins over a
+key for that run: `--all` lists every line of every bucket and block and `--backlog`
+the whole Backlog alone.
 `fgraph status --format json` lists every item whatever they say.
 `watch.buckets` names the buckets a frame of `fgraph watch` shows, `backlog`,
 `in-progress`, `completed` and `removed`, in the order of the flow whatever the
@@ -6228,10 +6238,12 @@ fgraph config show
 # limits.started = none
 # limits.agent = none
 # archive.board = none
-# status.backlog = 1
+# status.backlog = 5
 # status.in-progress = "all"
 # status.completed = 5
 # status.removed = 5
+# status.risks = 5
+# status.inbox = 5
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
 # tracker.name = none
@@ -6293,6 +6305,8 @@ so `fgraph config set development.gate true` names the command `true`:
 | `status.in-progress`   | a whole number of 1 or more, or `all`                      | `fgraph config set status.in-progress all`        |
 | `status.completed`     | a whole number of 1 or more, or `all`                      | `fgraph config set status.completed 10`           |
 | `status.removed`       | a whole number of 1 or more, or `all`                      | `fgraph config set status.removed 5`              |
+| `status.risks`         | a whole number of 1 or more, or `all`                      | `fgraph config set status.risks 3`                |
+| `status.inbox`         | a whole number of 1 or more, or `all`                      | `fgraph config set status.inbox 3`                |
 | `watch.buckets`        | the buckets to show, separated by commas                   | `fgraph config set watch.buckets "backlog, in-progress"` |
 | `time.zone`            | an IANA time zone name, as `Europe/Sofia`                  | `fgraph config set time.zone Europe/Sofia`        |
 | `tracker.name`         | `azure-devops`                                             | `fgraph config set tracker.name azure-devops`     |

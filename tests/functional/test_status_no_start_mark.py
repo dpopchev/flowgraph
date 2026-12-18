@@ -25,6 +25,7 @@ START = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 BLOCK = ["block", "S-0004", "--reason", "no key", "--waiting-on", "developer"]
 THREE_AT_ONCE = "[development]\nenabled = true\nparallel = 3\n"
+CUT_AT_ONE = THREE_AT_ONCE + "\n[status]\nbacklog = 1\n"
 
 
 def story(number: int) -> list[str]:
@@ -78,11 +79,16 @@ def after(cwd: Path, argvs: Sequence[Sequence[str]], last: Sequence[str]) -> Out
     return fgraph(last, cwd, START + timedelta(seconds=len(argvs)))
 
 
-def after_on(repo: FakeGit, argvs: Sequence[Sequence[str]], last: Sequence[str]) -> Outcome:
+def after_on(
+    repo: FakeGit,
+    argvs: Sequence[Sequence[str]],
+    last: Sequence[str],
+    config: str = THREE_AT_ONCE,
+) -> Outcome:
     """Like `after`, on the fake git repository with the development on, parallel 3."""
     cwd = repo.checkout
     (cwd / ".fgraph").mkdir()
-    (cwd / ".fgraph" / "config.toml").write_text(THREE_AT_ONCE, encoding="utf-8")
+    (cwd / ".fgraph" / "config.toml").write_text(config, encoding="utf-8")
     repo.commit_all(cwd, "chore: start three work items at once")
     outcome = Outcome(0, "", "")
     for argv in [*argvs, last]:
@@ -166,7 +172,7 @@ class TestTheMarksThatStay:
 
 class TestTheMoreLineAndTheJson:
     def test_the_more_line_still_counts_what_can_start(self, repo: FakeGit) -> None:
-        listed = after_on(repo, THREE, ["status"])
+        listed = after_on(repo, THREE, ["status"], CUT_AT_ONE)
         assert listed.out.splitlines()[2:5] == [
             "  ... 2 more",
             "  3 can start",

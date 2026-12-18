@@ -27,30 +27,39 @@ invariants = [
 
 [[tasks]]
 id = "T-2080"
-state = "backlog"
+state = "completed"
 title = "Raise the default of status.backlog to 5"
 description = "The tests first, in the new tests/functional/test_status_five_lines.py, with nothing configured: 7 items in Backlog, 7 completed and 7 removed each list 5, then ... 2 more, the heading counting 7, the Backlog with its lines of what can start and the next as today; the same in a frame of fgraph watch on the fake clock. Then the one default in src/flowgraph/record/listing.py. Documents: docs/reference.md (the sentence that the first line of the Backlog alone is listed, its example, the defaults left out, the commented default in the two listings of the keys) and docs/domain-model.md where it names the default. The expected text alone is corrected in tests/across/test_show_config.py, tests/record/config/test_listing.py, tests/status/test_tops.py, tests/functional/test_config_command.py, tests/functional/test_config_equal_to_main.py, tests/functional/test_init_config.py, tests/functional/test_mcp_status_short.py, tests/functional/test_risks_block.py, tests/functional/test_status_backlog_top.py, tests/functional/test_status_configured.py, tests/functional/test_status_more_lines.py, tests/functional/test_status_next.py, tests/functional/test_status_next_line.py, tests/functional/test_status_no_start_mark.py, tests/functional/test_status_task_count.py and tests/functional/test_watch.py; a test whose point is the cut at 1 sets status.backlog to 1 and keeps its assertion. Read only: src/flowgraph/status/text.py, src/flowgraph/status/tops.py."
 check = "uv run pytest -q tests/functional/test_status_five_lines.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/record/listing.py holds 5 as the default of the Backlog, and tests/functional/test_status_five_lines.py pins it: a Backlog of 7 lists 5 items, then ... 2 more, in fgraph status and in a frame of fgraph watch"
 created = 2026-12-18 08:26:39+00:00
+started = 2026-12-18 08:27:03+00:00
+completed = 2026-12-18 08:46:04+00:00
+commit = "745e671f3a604ef8022a8b316e540702cbc96676"
 
 [[tasks]]
 id = "T-2081"
-state = "backlog"
+state = "completed"
 title = "Add the keys status.risks and status.inbox to the configuration"
 description = "The tests first, in the new tests/record/config/test_status_risks_inbox.py. The two keys take what status.backlog takes, are refused with its words, exit 2 and nothing written, and are listed after status.removed by fgraph config show and in the config.toml fgraph init writes: src/flowgraph/record/listing.py, src/flowgraph/across/record_setting.py and src/flowgraph/record/config_text.py. No listing reads them yet. A config.toml written before is read as it was. Documents: docs/reference.md (the two listings of the keys, the sentence on the four keys of the status table, two rows of the table of keys) and docs/domain-model.md (the list of the keys). The expected text alone is corrected in tests/across/test_show_config.py, tests/record/config/test_listing.py, tests/status/test_tops.py, tests/functional/test_init_config.py, tests/functional/test_config_command.py, tests/functional/test_config_equal_to_main.py and tests/functional/test_status_configured.py. Read only: src/flowgraph/status/tops.py, tests/across/test_keys_in_docs.py."
 check = "uv run pytest -q tests/record/config/test_status_risks_inbox.py tests/across/test_keys_in_docs.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/record/listing.py holds the keys status.risks and status.inbox, 5 by default, and tests/record/config/test_status_risks_inbox.py pins the default, a count, all and the refusal of 0"
 created = 2026-12-18 08:26:40+00:00
+started = 2026-12-18 08:46:05+00:00
+completed = 2026-12-18 08:52:35+00:00
+commit = "26924f08a3feaa5a4d0e1b0468544ca8dbfb8fec"
 
 [[tasks]]
 id = "T-2082"
-state = "backlog"
+state = "completed"
 title = "Cut the blocks Risks and Inbox at status.risks and status.inbox"
-description = "The tests first, in the new tests/functional/test_status_risks_inbox_cut.py: 7 open Risks and 7 notes list 5 each by default, then ... 2 more, the headings counting 7; 3 each then ... 4 more when set to 3; every one when set to all and under fgraph status --all; the same cut under --backlog; the same in a frame of fgraph watch on the fake clock, in fgraph context and, for the Risks, above the columns of fgraph status --board. Then src/flowgraph/status/tops.py gains the two tops, required, src/flowgraph/status/text.py and src/flowgraph/status/risks.py cut by them with the words the buckets use, and src/flowgraph/status/board.py passes the one of the Risks; the docstrings that say whole, no top cutting them, are rewritten. The first filed come first, as today. The JSON is unchanged: its key risks holds every open Risk. Documents: docs/reference.md (the block Inbox, the block Risks, the board, and its sentence that fgraph watch leaves the Risks out and warns of them, which is wrong since S-0325) and docs/domain-model.md (the two blocks). The constructors of the tops are corrected in tests/status/test_tops.py and tests/status/test_document_short.py. Read only: src/flowgraph/parser/command.py, src/flowgraph/parser/views.py, src/flowgraph/watch_shell.py, src/flowgraph/status/view.py."
+description = "The tests first, in the new tests/functional/test_status_risks_inbox_cut.py: 7 open Risks and 7 notes list 5 each by default, then ... 2 more, the headings counting 7; 3 each then ... 4 more when set to 3; every one when set to all and under fgraph status --all; the same cut under --backlog; the same in a frame of fgraph watch on the fake clock, in fgraph context and, for the Risks, above the columns of fgraph status --board. Then src/flowgraph/status/tops.py gains the two tops, required, src/flowgraph/status/text.py and src/flowgraph/status/risks.py cut by them with the words the buckets use, and src/flowgraph/status/board.py passes the one of the Risks; the docstrings that say whole, no top cutting them, are rewritten. The first filed come first, as today. The JSON is unchanged: its key risks holds every open Risk. Documents: docs/reference.md (the block Inbox, the block Risks, the board, and its sentence that fgraph watch leaves the Risks out and warns of them, which is wrong since S-0325) and docs/domain-model.md (the two blocks). The constructors of the tops are corrected in tests/status/test_tops.py and tests/status/text/test_status_top.py. Read only: src/flowgraph/parser/command.py, src/flowgraph/parser/views.py, src/flowgraph/watch_shell.py, src/flowgraph/status/view.py, tests/status/test_document_short.py."
 check = "uv run pytest -q tests/functional/test_status_risks_inbox_cut.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/status/text.py, src/flowgraph/status/risks.py and src/flowgraph/status/tops.py cut the two blocks at their keys, and tests/functional/test_status_risks_inbox_cut.py pins it: 7 of each list 5, then ... 2 more"
 created = 2026-12-18 08:26:42+00:00
+started = 2026-12-18 08:52:36+00:00
+completed = 2026-12-18 09:10:14+00:00
+commit = "e4b6d5ab986f4fb2adc4298a1a82ac8d84884a10"
 
 [[knowledge]]
 kind = "decision"
@@ -62,3 +71,8 @@ about = [
     "inbox",
     "configuration",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "T-2082 names tests/status/text/test_status_top.py too, whose constructor of the tops needs the two new fields, and no longer tests/status/test_document_short.py, which needed no change. The draft of sonnet-s0357 had missed the one and named the other; found by lane sonnet-s0357 on 2026-12-18, 14 errors of collection in the whole suite. Its check and its output are unchanged."
+noted = 2026-12-18 09:03:18+00:00

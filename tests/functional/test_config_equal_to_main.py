@@ -136,7 +136,7 @@ def test_an_unset_back_to_the_committed_file_over_a_hand_edit_prints_the_unset(
     fgraph(UNSET_BACKLOG, checkout)
     hand_edit(checkout, HAND_EDITED)
     outcome = fgraph(UNSET_BACKLOG, checkout)
-    assert "unset status.backlog = 1" in outcome.out
+    assert "unset status.backlog = 5" in outcome.out
 
 
 def test_an_unset_back_to_the_committed_file_over_a_hand_edit_leaves_the_status_clean(

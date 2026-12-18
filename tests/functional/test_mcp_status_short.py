@@ -12,6 +12,7 @@ from typing import Any
 
 import pytest
 
+from flowgraph.cli import read_config
 from tests.functional.command import Outcome, fgraph, mcp_session
 
 pytestmark = pytest.mark.functional
@@ -42,6 +43,7 @@ def script() -> list[list[str]]:
     # a Feature the queue does not place is listed last: put it first, so a top of 1 names it
     commands += [["reorder", "F-0001", "--before", "S-0003"]]
     commands += [["start", f"S-{STORIES + 3:04d}"]]
+    commands += [["config", "set", "status.backlog", "1"]]
     return commands
 
 
@@ -79,17 +81,17 @@ def record(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 @pytest.fixture(scope="module")
 def whole(record: Path) -> Outcome:
-    return fgraph(["status", "--format", "json"], record)
+    return fgraph(["status", "--format", "json"], record, load_config=read_config)
 
 
 @pytest.fixture(scope="module")
 def short(record: Path) -> Outcome:
-    return fgraph(["status", "--format", "json", "--short"], record)
+    return fgraph(["status", "--format", "json", "--short"], record, load_config=read_config)
 
 
 @pytest.fixture(scope="module")
 def session(record: Path) -> Outcome:
-    return mcp_session(messages(record), record)
+    return mcp_session(messages(record), record, load_config=read_config)
 
 
 @pytest.fixture(scope="module")

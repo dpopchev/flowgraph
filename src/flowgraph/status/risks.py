@@ -50,8 +50,15 @@ def risks_with_buckets_text(risks: Sequence[WorkItemRow]) -> str:
     return f"{RISKS_HEADING} ({len(risks)})\n{lines}"
 
 
-def risks_text(risks: Sequence[WorkItemRow]) -> str:
-    """The block of the open Risks: `Risks (n)` and a line `id  title` each; none for no Risk."""
+def risks_text(risks: Sequence[WorkItemRow], top: int | None = None) -> str:
+    """The block of the open Risks: `Risks (n)` and a line `id  title` each; none for no Risk.
+
+    The heading counts every Risk; the lines are the first `top` as filed, then `  ... N more`
+    for the N left out; with no top every Risk is listed.
+    """
     if not risks:
         return ""
-    return f"{RISKS_HEADING} ({len(risks)})\n" + "".join(f"  {r.id}  {r.title}\n" for r in risks)
+    shown = risks if top is None else risks[:top]
+    lines = "".join(f"  {r.id}  {r.title}\n" for r in shown)
+    more = f"  ... {len(risks) - len(shown)} more\n" if len(shown) < len(risks) else ""
+    return f"{RISKS_HEADING} ({len(risks)})\n{lines}{more}"

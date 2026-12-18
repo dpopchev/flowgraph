@@ -1,0 +1,21 @@
+id = "U-0136"
+state = "backlog"
+title = "Cut the words docs/lifecycle.md uses before it says them from eight to none"
+description = "From the reading of runner sonnet-s0359 on 2026-12-18, at ded197f62. With it, in the same file: the one line of the section on a Task that runs past the others is wrapped, the refusal of a start with no Task is given in the words fgraph prints, and one sentence says that fgraph add warns of an item about no term, which the 11 commands of the page do. Counted by one reading; U-0133#5 says that each new reading of a page finds a few more, so the eight are the measure and not a new reading."
+about = [
+    "feature",
+    "work-item",
+    "task",
+]
+complexity = "low"
+created = 2026-12-18 14:34:44+00:00
+filed_during = "S-0359"
+amends = "S-0359"
+
+[criterion]
+given = "docs/lifecycle.md as S-0359 left it, where criterion, decision, closed, development, standing line, worktree, branch mode and trunk mode stand before they are said, or are never said"
+when = "A reader who knows none of the words of fgraph reads docs/lifecycle.md from its first line"
+invariants = [
+    "Each of the eight words is said in one sentence where it first stands, or above it, and a test of the page holds the order",
+    "The states, moves, attributes, forms and ends the page shows are those of before, and every test of tests/functional/test_lifecycle_page.py that stood passes unchanged",
+]

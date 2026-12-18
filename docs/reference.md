@@ -817,8 +817,10 @@ Task; without it the add exits 2 naming `--check`, and a blank command is
 refused. A Spike holds one Task: added to a Spike with no `--check`, it is a
 guard whose check fgraph builds, `fgraph show Q-0001 --format json | jq -e
 '.progress[] | select(.text | startswith("Proposed answer: "))'`, which needs
-`jq` on the machine that completes it; a `--check` given on the first Task of
-a Spike is taken as it is; a second Task of a Spike, a removed one not
+`jq` on the machine that completes it; the Task of a Spike takes no `--check`, so a
+`--check` given to it exits 2 with `fgraph: error: the Task of a Spike takes no --check:
+fgraph writes its check, which reads its proposed answer`, with the development on or off,
+and no Task is written; a second Task of a Spike, a removed one not
 counted, exits 2 with `fgraph: error: Q-0001 holds its one Task, T-0001: a Spike holds one Task`.
 A check in the form of board 1, a command then `->` and an expected
 result, is refused at `fgraph add task --check` and at `fgraph amend --check`
@@ -5190,6 +5192,7 @@ The tools brief, about, shortfall, knowledge and show answer a Risk as their com
 The tool add_task takes guard, true for a Task whose check is meant to pass on its first run, as fgraph add task --guard does (S-0206).
 The tool add_task follows the add of a Task as it is: its check is left out for a Spike, whose one Task
 fgraph makes a guard with its built check, and a second Task of a Spike is refused (S-0311).
+The tool add_task refuses a check given to the Task of a Spike as fgraph add task does: the same line, and no Task written.
 The tool amend takes guard too, true to make the check of a Task in Backlog a guard, as fgraph amend --guard does (S-0288).
 The tool amend takes trigger, impact and response of a Risk as fgraph amend does (B-0204): a blank response clears it, and a Story refuses each with the text of the command.
 A session closes and configures a record with no shell: release tags the head of main with its next

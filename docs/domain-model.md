@@ -154,7 +154,10 @@ is refused, naming `development.enabled`. The one Task of a Spike is the
 exception (S-0311): with no `--check` fgraph gives it the check that reads a
 progress entry of that Spike that starts with "Proposed answer: ", built by
 `spike_task_check` of `src/flowgraph/development/spike_task.py`, and it is a
-guard; a Spike holds no second Task, one removed not counted. A blank one is refused where the Task
+guard; a Spike holds no second Task, one removed not counted. The Task of a Spike takes no
+`--check`: a check given to it is refused, exit 2, with the line `fgraph: error: the Task of a
+Spike takes no --check: fgraph writes its check, which reads its proposed answer`, before the
+refusal of a check with the development off. A blank one is refused where the Task
 is built. A check whose shell words hold a bare `->` is refused, exit 2, with its
 line, the shell reads a bare -> as a redirection into a file (B-0046, the decision
 of the developer of 2026-11-30: refused at the write of

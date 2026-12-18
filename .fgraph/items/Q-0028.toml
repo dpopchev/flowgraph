@@ -20,10 +20,11 @@ hypothesis = "If fgraph keeps each item of the tracker that no item of the recor
 
 [[tasks]]
 id = "T-2107"
-state = "backlog"
+state = "started"
 title = "Compare the ways to treat tracker items of outside origin"
 description = "The proposal of the developer is the leading way; beside it the record as it is today and a way that reads the outside items from the tracker when asked and keeps nothing. The count of outside items in the live area is read with one call that writes nothing, or said as not read. The note ends with the observation that would change the proposal. The Spike is not landed by its lane: the answer goes to the developer first."
 check = "fgraph show Q-0028 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
 guard = true
 expected_output = "a progress note on the Spike with the proposed answer and decision, the eight points of its description each settled with what was read or run, the terms it adds, the standing lines it replaces and the tree of Stories it leads to"
 created = 2026-12-18 18:09:20+00:00
+started = 2026-12-18 19:49:18+00:00

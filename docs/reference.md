@@ -260,7 +260,7 @@ fgraph add story "Raise the Stories fgraph lists under Backlog from 0 to 1" \
 fgraph status
 # Backlog (1)
 #   S-0001  []  Raise the Stories fgraph lists under Backlog from 0 to 1
-# In Progress (0)
+# In Progress (0/3)
 # Completed (0)
 ```
 
@@ -375,7 +375,7 @@ fgraph add upkeep "Cut the lines of the largest module of src/flowgraph from 106
 fgraph status
 # Backlog (1)
 #   U-0001  []  Cut the lines of the largest module of src/flowgraph from 1068 to 400
-# In Progress (0)
+# In Progress (0/3)
 # Completed (0)
 ```
 
@@ -1223,7 +1223,7 @@ fgraph remove S-0002 --reason "superseded by S-0003"
 
 fgraph status
 # Backlog (0)
-# In Progress (0)
+# In Progress (0/3)
 # Completed (0)
 # Removed (1)
 #   S-0002  Raise the kinds of work item fgraph adds from 1 to 2
@@ -1381,7 +1381,7 @@ fgraph remove F-0001 --reason "dropped from the plan"
 
 fgraph status
 # Backlog (0)
-# In Progress (0)
+# In Progress (0/3)
 # Completed (0)
 # Removed (2)
 #   F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
@@ -1474,7 +1474,7 @@ fgraph status --backlog
 # Backlog (2)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
 #   U-0002  []  Cut the lines one kind of work item holds from 885 to 250
-# In Progress (0)
+# In Progress (0/3)
 # Completed (0)
 
 fgraph reorder U-0002 --before S-0002
@@ -1484,7 +1484,7 @@ fgraph status --backlog
 # Backlog (2)
 #   U-0002  []  Cut the lines one kind of work item holds from 885 to 250
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (0)
+# In Progress (0/3)
 # Completed (0)
 ```
 
@@ -1501,7 +1501,7 @@ fgraph status --backlog
 # Backlog (2)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
 #   F-0001  [2 W]  Raise the kinds of work a project tracks with fgraph from 1 to 5
-# In Progress (0)
+# In Progress (0/3)
 # Completed (0)
 
 fgraph reorder F-0001 --before S-0002
@@ -1511,7 +1511,7 @@ fgraph status --backlog
 # Backlog (2)
 #   F-0001  [2 W]  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (0)
+# In Progress (0/3)
 # Completed (0)
 ```
 
@@ -1592,8 +1592,8 @@ fgraph start T-0001
 
 fgraph status
 # Backlog (0)
-# In Progress (1)
-#   S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+# In Progress (1/3)
+#   S-0001  0/1 T  0d  Raise the Stories fgraph lists under Backlog from 0 to 1
 #     => T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
 # Completed (0)
 ```
@@ -1686,9 +1686,9 @@ Feature. The mark is read from the Tasks at each listing and kept in no file:
 ```sh
 fgraph status
 # Backlog (0)
-# In Progress (2)
-# @ S-0001  1/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
-#   S-0002  1/2 T  Add the show command to src/flowgraph/cli.py
+# In Progress (2/3)
+# @ S-0001  1/1 T  0d  Raise the Stories fgraph lists under Backlog from 0 to 1
+#   S-0002  1/2 T  0d  Add the show command to src/flowgraph/cli.py
 # Completed (0)
 ```
 
@@ -1700,8 +1700,8 @@ refusal: nothing is held back for an old branch.
 ```sh
 fgraph status
 # Backlog (0)
-# In Progress (1)
-#   S-0001  1/2 T  Raise the Stories fgraph lists
+# In Progress (1/3)
+#   S-0001  1/2 T  2d  Raise the Stories fgraph lists
 #   its branch is older than 1d
 # Completed (0)
 ```
@@ -1813,8 +1813,8 @@ fgraph start T-0001
 cd /src/project
 fgraph status
 # Backlog (0)
-# In Progress (1)
-#   S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+# In Progress (1/3)
+#   S-0001  0/1 T  0d  Raise the Stories fgraph lists under Backlog from 0 to 1
 #     => T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
 # Completed (0)
 
@@ -1926,8 +1926,13 @@ fgraph start S-0003
 Two keys of `[limits]` refuse a start or a hand the same way, with exit 2 and
 nothing written: `limits.started` is the most work items started at once, a
 blocked one not counted, whether the development is on or off, and
-`limits.agent` is the most work items in progress one agent holds. Neither has
-a default.
+`limits.agent` is the most work items in progress one agent holds.
+`limits.started` is 3 when it is left out and `development.parallel` is not
+set, and `all` lifts it; `limits.agent` has no default. The two keys go
+together as follows: `limits.started` is the limit of the work in progress and
+counts no blocked work item; `development.parallel` is an optional, stricter
+limit of the development that counts them, and where it is set the key
+`limits.started` left out limits nothing.
 
 ```sh
 fgraph start S-0003
@@ -1969,8 +1974,8 @@ below it, beginning under its id:
 ```sh
 fgraph status
 # Backlog (0)
-# In Progress (1)
-#   S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+# In Progress (1/3)
+#   S-0001  0/1 T  0d  Raise the Stories fgraph lists under Backlog from 0 to 1
 #     !  T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
 #        waiting on the reviewer: the review is not back
 # Completed (0)
@@ -1996,8 +2001,8 @@ fgraph block S-0001 --reason "no key" --waiting-on "developer"
 
 fgraph status
 # Backlog (0)
-# In Progress (1)
-# ! S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+# In Progress (0/3)
+# ! S-0001  0/1 T  0d  Raise the Stories fgraph lists under Backlog from 0 to 1
 #   waiting on developer: no key
 # Completed (0)
 
@@ -2036,10 +2041,10 @@ fgraph block T-0001 --reason "the review is not back" --waiting-on "the reviewer
 fgraph status
 # Backlog (1)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (1)
+# In Progress (1/3)
 # ! F-0001  0/1 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #   waiting on the reviewer: the review is not back
-#     S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+#     S-0001  0/1 T  0d  Raise the Stories fgraph lists under Backlog from 0 to 1
 #       !  T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
 #          waiting on the reviewer: the review is not back
 # Completed (0)
@@ -2072,10 +2077,10 @@ fgraph block F-0001 --reason "the budget is not agreed" --waiting-on "the sponso
 fgraph status
 # Backlog (1)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (1)
+# In Progress (1/3)
 # ! F-0001  0/2 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #   waiting on the sponsor: the budget is not agreed
-#     S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+#     S-0001  0/1 T  0d  Raise the Stories fgraph lists under Backlog from 0 to 1
 # Completed (0)
 
 fgraph show F-0001
@@ -2178,7 +2183,7 @@ fgraph complete S-0001 --commit 677f9b0
 
 fgraph status
 # Backlog (0)
-# In Progress (0)
+# In Progress (0/3)
 # Completed (1)
 #   S-0001  677f9b0  Raise the Stories fgraph lists under Backlog from 0 to 1
 ```
@@ -2217,7 +2222,7 @@ fgraph complete S-0001
 
 fgraph status
 # Backlog (0)
-# In Progress (0)
+# In Progress (0/3)
 # Completed (1)
 #   S-0001  Raise the Stories fgraph lists under Backlog from 0 to 1
 
@@ -2271,7 +2276,7 @@ fgraph complete R-0001 --decision "the host retries the push" --answer accepted
 
 fgraph status
 # Backlog (0)
-# In Progress (0)
+# In Progress (0/3)
 # Completed (1)
 #   R-0001  accepted  The push of main is refused by the host
 ```
@@ -2340,9 +2345,9 @@ fgraph complete S-0001 --commit 677f9b0
 fgraph status
 # Backlog (1)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (1)
+# In Progress (1/3)
 #   F-0001  1/2 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#     S-0003  0/1 T  Raise the Stories fgraph lists under Completed from 0 to 1
+#     S-0003  0/1 T  0d  Raise the Stories fgraph lists under Completed from 0 to 1
 #     S-0001  1/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
 # Completed (0)
 ```
@@ -2397,7 +2402,7 @@ fgraph complete S-0001 --commit 677f9b0
 fgraph status
 # Backlog (1)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (0)
+# In Progress (0/3)
 # Completed (1)
 #   F-0001  677f9b0  Raise the kinds of work a project tracks with fgraph from 1 to 5
 
@@ -3209,9 +3214,9 @@ Completed by the one completed last:
 ```sh
 fgraph status
 # Backlog (0)
-# In Progress (2)
-#   B-0001  0/2 T  Cut the tracebacks fgraph --dir prints for a file from 1 to 0
-#   S-0003  1/3 T  Raise the kinds of work item fgraph adds from 2 to 3
+# In Progress (2/3)
+#   B-0001  0/2 T  0d  Cut the tracebacks fgraph --dir prints for a file from 1 to 0
+#   S-0003  1/3 T  0d  Raise the kinds of work item fgraph adds from 2 to 3
 # Completed (3)
 #   U-0002  757fbaf  Cut the lines one kind of work item holds from 885 to 250
 #   F-0001  Raise the kinds of work a project tracks with fgraph from 1 to 5
@@ -3228,7 +3233,7 @@ item does. The count beside the heading stays that of all its items:
 ```sh
 fgraph status
 # Backlog (0)
-# In Progress (0)
+# In Progress (0/3)
 # Completed (7)
 #   S-0007  e82af5a  Raise the kinds of work item fgraph takes to Completed from 3 to 4
 #   S-0006  c29f1b7  Raise the kinds of work item fgraph takes to Completed from 2 to 3
@@ -3253,7 +3258,7 @@ fgraph status
 #   ... 2 more
 #   7 can start
 #   next S-0001
-# In Progress (0)
+# In Progress (0/3)
 # Completed (0)
 ```
 
@@ -3268,7 +3273,7 @@ keeps it:
 ```sh
 fgraph status        # on a terminal 60 columns wide
 # Backlog (0)
-# In Progress (0)
+# In Progress (0/3)
 # Completed (7)
 #   S-0007  e82af5a  Raise the kinds of work item fgraph ta...
 #   S-0006  c29f1b7  Raise the kinds of work item fgraph ta...
@@ -3331,11 +3336,11 @@ fgraph status --backlog   # parallel = 3, S-0001 started, S-0002 waits for S-000
 #   S-0003  []  a third title
 #   S-0004  []  a fourth title
 #   S-0005  []  a fifth title
-# In Progress (1)
-#   S-0001  0/1 T  a first title
+# In Progress (1/3)
+#   S-0001  0/1 T  0d  a first title
 ```
 
-With `limits.started` set, `fgraph status` and `fgraph watch` head In Progress with the work items started against the limit, `In Progress (2/3)`, a blocked work item not counted, as the refusal of a start counts. Each work item of the bucket shows the whole days since its start, `3d`, `0d` on the day it started, after its Tasks count. With the limit unset nothing is shown: the heading is its count and no line holds an age. The JSON and the keys of the configuration are unchanged, and `fgraph context` shows neither (S-0217).
+Under `limits.started`, 3 when it is left out and `development.parallel` is not set, `fgraph status` and `fgraph watch` head In Progress with the work items started against the limit, `In Progress (2/3)`, a blocked work item not counted, as the refusal of a start counts. Each work item of the bucket shows the whole days since its start, `3d`, `0d` on the day it started, after its Tasks count. With the limit lifted by `all`, or left to `development.parallel`, nothing is shown: the heading is its count and no line holds an age. The JSON and the keys of the configuration are unchanged, and `fgraph context` shows neither (S-0217).
 
 ```sh
 fgraph status   # limits.started = 3, S-0001 started three days ago, S-0002 one day ago
@@ -3348,7 +3353,7 @@ fgraph status   # limits.started = 3, S-0001 started three days ago, S-0002 one 
 
 ```sh
 fgraph status --board   # 80 columns
-# Backlog (1)              | In Progress (1)          | Completed (1)
+# Backlog (1)              | In Progress (1/3)        | Completed (1)
 # S-0003  title 3          | S-0002  title 2          | S-0001  title 1
 fgraph status --board   # 50 columns
 # board needs 66 columns, has 50: as a list
@@ -3396,8 +3401,8 @@ the read writes nothing.
 ```sh
 fgraph status --times
 # Backlog (0)
-# In Progress (1)
-#   S-0001  1/2 T  Raise the Stories fgraph lists
+# In Progress (1/3)
+#   S-0001  1/2 T  3d  Raise the Stories fgraph lists
 #   lead 4d, cycle 3d, held 25%
 # Completed (0)
 ```
@@ -3461,7 +3466,7 @@ fgraph status
 #   R-0002  The record of a worktree is read as that of main
 # Backlog (1)
 #   S-0001  []  Add the show command
-# In Progress (0)
+# In Progress (0/3)
 # Completed (0)
 ```
 
@@ -3488,7 +3493,7 @@ fgraph status --backlog
 # Backlog (2)
 #   F-0001  [1 W]  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (0)
+# In Progress (0/3)
 # Completed (0)
 ```
 
@@ -3519,9 +3524,9 @@ under its line, indented, with its progress and its Task being worked:
 fgraph status
 # Backlog (1)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
-# In Progress (1)
+# In Progress (1/3)
 #   F-0001  0/2 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
-#     S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
+#     S-0001  0/1 T  0d  Raise the Stories fgraph lists under Backlog from 0 to 1
 #       => T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
 #   ~ S-0003  []  Raise the Stories fgraph lists under Backlog from 1 to 2
 # Completed (0)
@@ -6134,7 +6139,7 @@ fgraph config show
 # delivery.install_at = "landing-and-release"
 # delivery.main = "push"
 # delivery.approver = "agent"
-# limits.started = none
+# limits.started = 3
 # limits.agent = none
 # archive.board = none
 # status.backlog = 5
@@ -6235,7 +6240,7 @@ fgraph config show
 # delivery.install_at = "landing-and-release"
 # delivery.main = "push"
 # delivery.approver = "agent"
-# limits.started = none
+# limits.started = 3
 # limits.agent = none
 # archive.board = none
 # status.backlog = 5
@@ -6298,7 +6303,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `delivery.install_at`  | `landing-and-release` or `release`                         | `fgraph config set delivery.install_at release`   |
 | `delivery.main`        | `push` or `pull-request`                                   | `fgraph config set delivery.main pull-request`    |
 | `delivery.approver`    | `agent` or `developer`                                     | `fgraph config set delivery.approver developer`   |
-| `limits.started`       | a whole number of 1 or more                                | `fgraph config set limits.started 2`              |
+| `limits.started`       | a whole number of 1 or more, or `all`                      | `fgraph config set limits.started 2`              |
 | `limits.agent`         | a whole number of 1 or more                                | `fgraph config set limits.agent 1`                |
 | `archive.board`        | the path of the `.board/` of board 1                       | `fgraph config set archive.board .board`          |
 | `status.backlog`       | a whole number of 1 or more, or `all`                      | `fgraph config set status.backlog 3`              |

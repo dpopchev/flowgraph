@@ -14,6 +14,11 @@ agent = "haiku-b0234"
 commit = "c45764be6"
 filed_during = "B-0232"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0234 in throwaway repositories. The steps as written on the installed 0.67.0 print 0 1 0 and a traceback of 1579 bytes; on main at c45764be6 they print 0 0 0 and mcp.err is empty, 5 of 5. Beside them on main, each ending 0 with nothing on stderr: one add_story whose client leaves at once is written with its commit; three sent at once are all written, each with its commit, and git status is clean; a normal session gets its replies whole. With the client gone and the input held open, a call sent 2 seconds later still ran and the server ended when its input closed: it learns that the client is gone from the first reply that is refused. docs/reference.md says this wrongly, which is filed apart."
+on = 2026-12-18 15:27:32+00:00
+
 [criterion]
 observed = "The last command prints \"0 1 0\", and mcp.err holds a Python traceback that ends \"BrokenPipeError: [Errno 32] Broken pipe\", then \"Exception ignored while finalizing file <_io.TextIOWrapper name=4 mode='w' encoding='utf-8'>:\" and the same error again."
 expected = "The last command prints \"0 0 0\" and mcp.err is empty, as fgraph mcp ends with 0 and prints nothing when its input ends; a call in flight has written all of its change to the record."

@@ -184,7 +184,7 @@ def make_config(text: str) -> Config:
         development=development,
         delivery=delivery,
         archive=make_archive(held.archive),
-        limits=make_limits(held.limits),
+        limits=make_limits(held.limits, development.parallel),
         status=make_status_lists(held.status),
         watch=make_watch_shows(held.watch),
         time=make_time_zone(held.time),

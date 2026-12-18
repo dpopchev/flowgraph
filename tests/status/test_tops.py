@@ -31,7 +31,7 @@ def test_the_lines_the_configuration_sets_are_the_tops() -> None:
     assert tops_of(lists) == Tops(2, None, 3, 5, 5, 5)
 
 
-def test_the_defaults_of_the_configuration_are_one_all_five_and_five() -> None:
+def test_the_defaults_of_the_configuration_are_five_all_five_and_five() -> None:
     assert tops_of(make_config("").status) == Tops(5, None, 5, 5, 5, 5)
 
 

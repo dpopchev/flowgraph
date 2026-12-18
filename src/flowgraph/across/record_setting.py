@@ -48,7 +48,7 @@ from flowgraph.record.config import (
 )
 from flowgraph.record.config_text import settings_text
 from flowgraph.record.layers import age_text
-from flowgraph.record.limits import LIMITS_AGENT, LIMITS_STARTED
+from flowgraph.record.limits import ALL, LIMITS_AGENT, LIMITS_STARTED
 from flowgraph.record.listing import (
     STATUS_BACKLOG,
     STATUS_COMPLETED,
@@ -124,7 +124,7 @@ KEYS = (
     Key(DELIVERY_INSTALL_AT, Takes.TEXT, lambda config: config.delivery.install_at.value),
     Key(DELIVERY_MAIN, Takes.TEXT, lambda config: config.delivery.main.value),
     Key(DELIVERY_APPROVER, Takes.TEXT, lambda config: config.delivery.approver.value),
-    Key(LIMITS_STARTED, Takes.COUNT, lambda config: most(config.limits.started)),
+    Key(LIMITS_STARTED, Takes.COUNT, lambda config: most(config.limits.started) or ALL),
     Key(LIMITS_AGENT, Takes.COUNT, lambda config: most(config.limits.agent)),
     Key(ARCHIVE_BOARD, Takes.TEXT, lambda config: board(config.archive)),
     Key(STATUS_BACKLOG, Takes.COUNT, lambda config: listed_text(config.status.backlog)),

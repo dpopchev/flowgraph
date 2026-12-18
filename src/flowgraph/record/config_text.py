@@ -36,7 +36,7 @@ PURPOSE: Mapping[str, str] = {
     "delivery.main": "How the remote main takes main: push, or pull-request (fgraph record push).",
     "delivery.approver": "Who approves a release: agent, or developer (fgraph release --approved).",
     "delivery.tag": "Tag main with its version at feature-close, close, or never (none).",
-    "limits.started": f"The most work items started{_UNSET}.",
+    "limits.started": "The most work items started at once, or all: 3 where parallel is not set.",
     "limits.agent": f"The most work items an agent holds{_UNSET}.",
     "archive.board": f"The path of the .board/ of board 1 the record points at{_UNSET}.",
     "status.backlog": "How many lines status lists of the backlog, or all.",

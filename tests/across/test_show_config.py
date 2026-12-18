@@ -45,7 +45,7 @@ def test_a_configuration_without_a_key_written_lists_every_key_at_its_default() 
         'delivery.install_at = "landing-and-release"\n'
         'delivery.main = "push"\n'
         'delivery.approver = "agent"\n'
-        "limits.started = none\n"
+        "limits.started = 3\n"
         "limits.agent = none\n"
         "archive.board = none\n"
         "status.backlog = 5\n"

@@ -67,3 +67,16 @@ side = "project"
 about = [
     "gate",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed: the gap of B-0230#1, a running fgraph watch keeping the configuration it read at its start, is the Bug B-0231 and is no longer open here. Shown by runner sonnet-b0230 on 2026-12-18 on main at a35317716: after fgraph config set status.backlog 3 the last frame of the watch lists 1 item of the Backlog and fgraph status lists 3. Noted by the coordinator on 2026-12-18."
+noted = 2026-12-18 07:41:18+00:00
+side = "project"
+about = [
+    "frame",
+    "configuration",
+]
+supersedes = [
+    "B-0230#1",
+]

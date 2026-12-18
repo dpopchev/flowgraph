@@ -1747,7 +1747,7 @@ differs from the `serverInfo` version of the running server, the answer, a resul
 or the message of a -32603, ends with a text naming both versions and asking to reconnect the
 session (B-0118), whatever the record holds. `mcp` writes nothing itself and is of `READS`, so the server holds no lock
 while it serves and each write takes its own as the command line does; it needs no record; it
-exits 0 when stdin closes. The calls of the tools that write run one after the other, in the order
+exits 0 when stdin closes, or once the reader of its output has closed. The calls of the tools that write run one after the other, in the order
 read, on a thread of their own; a read is answered while a write runs once that write is 2 seconds
 old, before the reply of the write, and one behind a quicker write waits for it, so a move and the
 read sent with it stay in order (B-0224). The tool of S-0157 is `status`, its one argument `directory`, returning

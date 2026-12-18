@@ -3287,8 +3287,8 @@ with it; `fgraph show` writes as before.
 A reader that closes the pipe, as `head` does in `fgraph knowledge | head`, stops only the
 printing: the command goes on, so one that writes has written all of it, and its warnings on
 stderr and a status of its own that is not 0 are kept. A run that ended 0 ends 141, as `git log`
-does, with nothing of fgraph's on stderr. `fgraph watch` ends at its next wait. `fgraph mcp` is
-not changed.
+does, with nothing of fgraph's on stderr. `fgraph watch` ends at its next wait. `fgraph mcp` ends 0 instead, with nothing on
+stderr, once its reader has closed (see its section).
 
 The headings of status, of a frame and of `fgraph context` are the words
 Backlog, In Progress, Completed and Removed (S-0200, the developer's request of 2026-12-01).
@@ -5143,7 +5143,9 @@ it stay in order (B-0224). The server writes nothing itself
 its reply to initialize gives one sentence of instructions that names the tool context, the
 read a session calls first, and says an id is as S-0001, T-0001 or R-0001, which no tool of the moves
 lists in its arguments. The server writes nothing itself
-and ends when the session closes its input; the seven reads of fgraph mcp are
+and ends when the session closes its input, or once the reader of its output has closed: no call
+is started once a reply is refused, a call in flight finishes its change to the record, and the
+status is 0; the seven reads of fgraph mcp are
 status, brief, show, knowledge, about, context and shortfall, the six given the JSON its command prints
 with `--format json`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
 kind, about, search, live,

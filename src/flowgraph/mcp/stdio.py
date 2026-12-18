@@ -117,21 +117,29 @@ def serve_lines(
     """
     replying = threading.Lock()
     writes = {tool.name for tool in tools} - {tool.name for tool in READ_TOOLS}
+    gone = threading.Event()
 
     def answer(line: str) -> None:
         reply = replied(line, tools, run_command, version, installed)
         if reply is not None:
             with replying:
-                write(reply + "\n")
+                try:
+                    write(reply + "\n")
+                except BrokenPipeError:
+                    gone.set()
 
     if read_waits is None:
         for line in lines:
+            if gone.is_set():
+                break
             if line.strip():
                 answer(line)
         return 0
     sent: list[tuple[float, Future[None]]] = []
     with ThreadPoolExecutor(max_workers=1) as writing:
         for line in lines:
+            if gone.is_set():
+                break
             if not line.strip():
                 continue
             name = tool_called(line)
@@ -180,6 +188,13 @@ def protocol_streams() -> tuple[TextIO, TextIO]:
     return protocol_in, protocol_out
 
 
+def silence(stream: TextIO) -> None:
+    """Adapter: point a stream's descriptor at the null device, so its exit flush is quiet."""
+    nothing = os.open(os.devnull, os.O_WRONLY)
+    os.dup2(nothing, stream.fileno())
+    os.close(nothing)
+
+
 def serve_stdio(fgraph: Fgraph) -> int:
     """Serve SERVED on the streams of the protocol, each call a run of fgraph, until stdin closes.
 
@@ -189,8 +204,12 @@ def serve_stdio(fgraph: Fgraph) -> int:
     protocol_in, protocol_out = protocol_streams()
 
     def write(text: str) -> None:
-        protocol_out.write(text)
-        protocol_out.flush()
+        try:
+            protocol_out.write(text)
+            protocol_out.flush()
+        except BrokenPipeError:
+            silence(protocol_out)
+            raise
 
     running = importlib.metadata.version("flowgraph")
     return serve_lines(

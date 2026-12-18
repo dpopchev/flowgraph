@@ -58,3 +58,17 @@ about = [
     "check",
     "gate",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed: that a check or a gate fails when the reader of fgraph closes early is the Bug B-0238, reproduced on fgraph 0.68.0, and is no longer open here. Filed on the word of the developer of 2026-12-18 (put those in the backlog)."
+noted = 2026-12-18 18:13:33+00:00
+side = "project"
+about = [
+    "output",
+    "check",
+    "gate",
+]
+supersedes = [
+    "B-0232#1",
+]

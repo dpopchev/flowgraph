@@ -36,3 +36,16 @@ about = [
     "backlog",
     "feature",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The Backlog is worked one item at a time in its order, S-0358, S-0359, then B-0231, with no question between two items, and once it is empty the notes of local/inbox/ are filed in it as their senders wrote them and worked the same way. Why: the developer wants the flow to go on by itself past the plan of F-0060. In place of F-0060#2, whose order it keeps and whose limits hold: a tag or a release, the start of a Risk and the standing halts stay the developer's. Decided by the developer on 2026-12-18 (continue with the backlog one by one and on completion pick the inbox elements)."
+noted = 2026-12-18 09:56:37+00:00
+side = "process"
+about = [
+    "backlog",
+    "inbox",
+]
+supersedes = [
+    "F-0060#2",
+]

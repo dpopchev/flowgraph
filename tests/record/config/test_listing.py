@@ -25,7 +25,7 @@ EVERY_BUCKET = (Bucket.BACKLOG, Bucket.IN_PROGRESS, Bucket.COMPLETED, Bucket.REM
 
 def test_a_configuration_without_the_tables_lists_five_all_five_and_five_lines() -> None:
     assert make_config("").status == StatusLists(
-        Lines(5), ALL_LINES, Lines(5), Lines(5), Lines(5), Lines(5)
+        Lines(5), ALL_LINES, Lines(5), Lines(5), Lines(5), Lines(5), Lines(5)
     )
 
 
@@ -35,16 +35,16 @@ def test_a_configuration_without_the_tables_shows_every_bucket() -> None:
 
 def test_each_key_of_status_is_read_as_a_count() -> None:
     text = "[status]\nbacklog = 2\nin-progress = 3\ncompleted = 4\nremoved = 6\n"
-    text += "risks = 7\ninbox = 8\n"
+    text += "risks = 7\ninbox = 8\noutside = 9\n"
     assert make_config(text).status == StatusLists(
-        Lines(2), Lines(3), Lines(4), Lines(6), Lines(7), Lines(8)
+        Lines(2), Lines(3), Lines(4), Lines(6), Lines(7), Lines(8), Lines(9)
     )
 
 
 def test_each_key_of_status_is_read_as_all() -> None:
-    keys = ("backlog", "in-progress", "completed", "removed", "risks", "inbox")
+    keys = ("backlog", "in-progress", "completed", "removed", "risks", "inbox", "outside")
     text = "[status]\n" + "".join(f'{key} = "all"\n' for key in keys)
-    assert make_config(text).status == StatusLists(*[ALL_LINES] * 6)
+    assert make_config(text).status == StatusLists(*[ALL_LINES] * 7)
 
 
 @pytest.mark.parametrize(

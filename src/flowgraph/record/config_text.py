@@ -45,6 +45,7 @@ PURPOSE: Mapping[str, str] = {
     "status.removed": "How many lines status lists of the removed bucket, or all.",
     "status.risks": "How many lines status lists of the open risks, or all.",
     "status.inbox": "How many lines status lists of the notes of the inbox, or all.",
+    "status.outside": "How many lines status lists of the outside items in progress, or all.",
     "watch.buckets": "The buckets a frame of watch shows, separated by commas.",
     "tracker.name": f"The tracker the record mirrors its items in: azure-devops{_UNSET}.",
     "tracker.type-feature": f"The type of the counterpart of a Feature{_UNSET}.",

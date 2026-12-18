@@ -19,7 +19,7 @@ COMPLETED = [
     for n in (1, 2, 3)
 ]
 BACKLOG_ONLY = Tops(
-    backlog=1, in_progress=None, completed=None, removed=None, risks=None, inbox=None
+    backlog=1, in_progress=None, completed=None, removed=None, risks=None, inbox=None, outside=None
 )
 
 

@@ -6193,6 +6193,7 @@ fgraph config show
 # status.removed = 5
 # status.risks = 5
 # status.inbox = 5
+# status.outside = 5
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
 # tracker.name = none
@@ -6295,6 +6296,7 @@ fgraph config show
 # status.removed = 5
 # status.risks = 5
 # status.inbox = 5
+# status.outside = 5
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
 # tracker.name = none
@@ -6358,6 +6360,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `status.removed`       | a whole number of 1 or more, or `all`                      | `fgraph config set status.removed 5`              |
 | `status.risks`         | a whole number of 1 or more, or `all`                      | `fgraph config set status.risks 3`                |
 | `status.inbox`         | a whole number of 1 or more, or `all`                      | `fgraph config set status.inbox 3`                |
+| `status.outside`       | a whole number of 1 or more, or `all`                      | `fgraph config set status.outside 3`              |
 | `watch.buckets`        | the buckets to show, separated by commas                   | `fgraph config set watch.buckets "backlog, in-progress"` |
 | `time.zone`            | an IANA time zone name, as `Europe/Sofia`                  | `fgraph config set time.zone Europe/Sofia`        |
 | `tracker.name`         | `azure-devops`                                             | `fgraph config set tracker.name azure-devops`     |

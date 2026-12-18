@@ -22,11 +22,12 @@ class Tops:
     removed: int | None
     risks: int | None
     inbox: int | None
+    outside: int | None
 
 
 def same_top(top: int | None) -> Tops:
-    """That top for every bucket and for the blocks Risks and Inbox."""
-    return Tops(top, top, top, top, top, top)
+    """That top for every bucket and for the blocks Risks, Inbox and Outside."""
+    return Tops(top, top, top, top, top, top, top)
 
 
 WHOLE = same_top(None)
@@ -52,14 +53,15 @@ def tops_of(lists: StatusLists) -> Tops:
         _top(lists.removed),
         _top(lists.risks),
         _top(lists.inbox),
+        _top(lists.outside),
     )
 
 
 def tops_asked(configured: Tops, *, every: bool, backlog: bool) -> Tops:
     """The tops a command asks for: every item when every, else those the configuration sets.
 
-    The Backlog alone is listed whole when backlog is set; every lifts the blocks Risks and Inbox
-    too. A flag of a command wins over a key of the configuration for that run (the Decision of
+    The Backlog alone is listed whole when backlog is set; every lifts the blocks Risks, Inbox
+    and Outside too. A flag of a command wins over a key of the configuration for that run (the Decision of
     2026-11-23 on S-0136).
     """
     if every:

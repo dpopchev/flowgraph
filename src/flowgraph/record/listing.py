@@ -19,6 +19,7 @@ STATUS_COMPLETED = "status.completed"
 STATUS_REMOVED = "status.removed"
 STATUS_RISKS = "status.risks"
 STATUS_INBOX = "status.inbox"
+STATUS_OUTSIDE = "status.outside"
 WATCH_BUCKETS = "watch.buckets"
 
 # The word of every line of a bucket.
@@ -38,6 +39,7 @@ TAKES = {
     STATUS_REMOVED: LINES_TAKEN,
     STATUS_RISKS: LINES_TAKEN,
     STATUS_INBOX: LINES_TAKEN,
+    STATUS_OUTSIDE: LINES_TAKEN,
     WATCH_BUCKETS: BUCKETS_TAKEN,
 }
 
@@ -80,6 +82,7 @@ class StatusLists:
     removed: Listed
     risks: Listed
     inbox: Listed
+    outside: Listed
 
 
 @dataclass(frozen=True)
@@ -124,9 +127,10 @@ class StatusTable(BaseModel):
     removed: int | str = 5
     risks: int | str = 5
     inbox: int | str = 5
+    outside: int | str = 5
 
     @field_validator(
-        "backlog", "in_progress", "completed", "removed", "risks", "inbox", mode="plain"
+        "backlog", "in_progress", "completed", "removed", "risks", "inbox", "outside", mode="plain"
     )
     @classmethod
     def _checked(cls, value: object) -> int | str:
@@ -161,6 +165,7 @@ def make_status_lists(table: StatusTable) -> StatusLists:
         _listed(table.removed),
         _listed(table.risks),
         _listed(table.inbox),
+        _listed(table.outside),
     )
 
 

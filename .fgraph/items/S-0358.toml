@@ -1,5 +1,5 @@
 id = "S-0358"
-state = "backlog"
+state = "started"
 title = "At most 3 work items are started at once unless the configuration says otherwise"
 description = "limits.started has no default today. development.parallel keeps having none and stays an optional stricter limit. In Progress takes no size of its own: status.in-progress stays all. With a limit by default the days since the start (S-0217) are listed in every record that does not lift it."
 parent = "F-0060"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-18 07:14:03+00:00
+started = 2026-12-18 09:45:35+00:00
+agent = "sonnet-s0358"
 
 [criterion]
 given = "A record with neither a limits key nor development.parallel configured that holds 3 started work items and one in Backlog"

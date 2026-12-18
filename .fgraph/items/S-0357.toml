@@ -51,12 +51,13 @@ commit = "26924f08a3feaa5a4d0e1b0468544ca8dbfb8fec"
 
 [[tasks]]
 id = "T-2082"
-state = "backlog"
+state = "started"
 title = "Cut the blocks Risks and Inbox at status.risks and status.inbox"
 description = "The tests first, in the new tests/functional/test_status_risks_inbox_cut.py: 7 open Risks and 7 notes list 5 each by default, then ... 2 more, the headings counting 7; 3 each then ... 4 more when set to 3; every one when set to all and under fgraph status --all; the same cut under --backlog; the same in a frame of fgraph watch on the fake clock, in fgraph context and, for the Risks, above the columns of fgraph status --board. Then src/flowgraph/status/tops.py gains the two tops, required, src/flowgraph/status/text.py and src/flowgraph/status/risks.py cut by them with the words the buckets use, and src/flowgraph/status/board.py passes the one of the Risks; the docstrings that say whole, no top cutting them, are rewritten. The first filed come first, as today. The JSON is unchanged: its key risks holds every open Risk. Documents: docs/reference.md (the block Inbox, the block Risks, the board, and its sentence that fgraph watch leaves the Risks out and warns of them, which is wrong since S-0325) and docs/domain-model.md (the two blocks). The constructors of the tops are corrected in tests/status/test_tops.py and tests/status/test_document_short.py. Read only: src/flowgraph/parser/command.py, src/flowgraph/parser/views.py, src/flowgraph/watch_shell.py, src/flowgraph/status/view.py."
 check = "uv run pytest -q tests/functional/test_status_risks_inbox_cut.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/status/text.py, src/flowgraph/status/risks.py and src/flowgraph/status/tops.py cut the two blocks at their keys, and tests/functional/test_status_risks_inbox_cut.py pins it: 7 of each list 5, then ... 2 more"
 created = 2026-12-18 08:26:42+00:00
+started = 2026-12-18 08:52:36+00:00
 
 [[knowledge]]
 kind = "decision"

@@ -102,3 +102,17 @@ about = [
     "gate",
     "lane",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed: that a write through fgraph mcp waits for the gate of a lane's commit is the Spike Q-0029 and is no longer open here. Filed on the word of the developer of 2026-12-18 (put those in the backlog)."
+noted = 2026-12-18 18:09:32+00:00
+side = "project"
+about = [
+    "mcp-server",
+    "gate",
+    "lane",
+]
+supersedes = [
+    "B-0224#4",
+]

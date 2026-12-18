@@ -50,6 +50,15 @@ since = 2026-12-18 08:02:55+00:00
 reason = "gate make check fails on E501 in files of T-2077 (src/flowgraph/status/feature_lines.py, tests/item/test_status_features.py), which the brief of T-2078 does not name; the fix is in the worktree uncommitted, with docs/reference.md; needs a Task naming those two files, or the brief of T-2078 amended"
 waiting_on = "coordinator"
 
+[[tasks]]
+id = "T-2079"
+state = "backlog"
+title = "Correct the lint and the stale test names left by the list of a Feature"
+description = "Changes the output of T-2077, which is completed: the two lines over the width ruff takes (E501) in src/flowgraph/status/feature_lines.py and tests/item/test_status_features.py are wrapped, and test_a_work_item_not_able_to_start_is_not_listed_under_its_feature of tests/status/text/test_status_start_now_feature.py and test_a_removed_and_a_backlog_work_item_of_a_feature_are_on_no_line of tests/status/text/test_status_completed_under.py are renamed after what they now assert, their bodies unchanged. Worked before T-2078 is committed, whose commit runs the gate. Out of bounds: any change of behavior."
+check = "uv run ruff check src tests && ! grep -qE \"not_able_to_start_is_not_listed_under_its_feature|backlog_work_item_of_a_feature_are_on_no_line\" tests/status/text/test_status_start_now_feature.py tests/status/text/test_status_completed_under.py"
+expected_output = "src/flowgraph/status/feature_lines.py and tests/item/test_status_features.py pass ruff, and the two tests of tests/status/text/test_status_start_now_feature.py and tests/status/text/test_status_completed_under.py that named the old behavior are named after the new one"
+created = 2026-12-18 08:03:46+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "A work item of the Backlog under a Feature in progress takes one line in fgraph status and a frame of fgraph watch, marked ~ when it waits, with no line -- depends on below it; fgraph show says what it waits on, and the bucket Backlog keeps its second line. Why: the developer asked for every work item at once and all but the active Task collapsed, and a second line would double the height of a Feature whose work items wait on one another. The Tasks are the draft of sonnet-s0356 of 2026-12-18 on main at ec34dbca9 (its sample edit: 14 tests of 9 files fail on their expected text, 12000 passed), agreed with this change. Not taken: the second line, as the draft had it. Decided by the coordinator on 2026-12-18 under F-0060#2."

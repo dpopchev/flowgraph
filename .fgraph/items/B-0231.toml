@@ -19,12 +19,15 @@ seen_on = "a35317716"
 
 [[tasks]]
 id = "T-2094"
-state = "backlog"
+state = "completed"
 title = "Read the configuration at each frame of fgraph watch"
 description = "Changes src/flowgraph/watch_shell.py, src/flowgraph/cli.py, tests/functional/test_watch_worktree.py, docs/reference.md and docs/domain-model.md. The tests come first: test_a_watch_lists_the_backlog_at_the_count_set_after_its_first_frame, and test_a_watch_ends_with_2_when_the_configuration_breaks_after_its_first_frame. watch_frames takes load_config in place of config, and read_frame builds the sizes, the limit and the buckets shown from what it reads, so these, the zone and the development follow a change; the interval and the count come from the command line and do not. The read before the loop stays and refuses a bad configuration before any frame. A configuration that holds none while a watch runs ends it with exit 2 and names the file, as an unreadable item file does today. Seen first, since a frame now reads the file while another command may write it: fgraph config set replaces config.toml whole, with no moment in which a reader finds it empty or half written; if it does not, the Task is blocked and that is handed back. src/flowgraph/cli.py stays within the 250 lines of the gate. The section of fgraph watch and the keys of the configuration in docs/reference.md say that a running watch follows a change. Read only: src/flowgraph/record/config.py, tests/functional/command.py, tests/functional/fake_git.py"
 check = "uv run pytest -q tests/functional/test_watch_worktree.py -k \"count_set_after or configuration_breaks\" && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/watch_shell.py reads the configuration through load_config for each frame, so a setting changed while a watch runs shows in its next frame, held by two new tests of tests/functional/test_watch_worktree.py"
 created = 2026-12-18 13:20:08+00:00
+started = 2026-12-18 14:32:46+00:00
+completed = 2026-12-18 14:40:04+00:00
+commit = "8cddb5a77885d5bcde43c7c2f180e9a2399dbeba"
 
 [[knowledge]]
 kind = "finding"

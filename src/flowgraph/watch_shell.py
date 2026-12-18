@@ -4,7 +4,7 @@ import argparse
 from collections.abc import Callable
 from pathlib import Path
 
-from flowgraph.record import Config
+from flowgraph.record import LoadConfig
 from flowgraph.record.location import Now
 from flowgraph.status.buckets import shown_buckets
 from flowgraph.status.next import start_limit_of
@@ -26,13 +26,16 @@ def watch_frames(
     wait: Wait,
     width: Width,
     height: Height,
-    config: Config,
+    load_config: LoadConfig,
     now: Now,
     record: Path,
 ) -> None:
     """Write the frames of watch on the record: each its head, then what status lists then.
 
-    The store of each frame is the one compose gives then, viewed, so a frame asks git anew.
+    The store of each frame is the one compose gives then, viewed, so a frame asks git anew, and
+    its configuration is the one load_config reads then from the record: a change of it shows in
+    the next frame, and one that holds no configuration ends the watch as a refusal, as an item
+    file that holds no item does.
     A frame opens with the progress of the record, its time the clock now gives and the record
     it reads, the directory of `.fgraph/` the run holds.
 
@@ -42,11 +45,12 @@ def watch_frames(
     the seconds or the count asked for are no positive number; no frame is written then.
     """
     pace = make_pace(args.seconds, args.count)
-    tops = tops_asked(tops_of(config.status), every=args.all, backlog=args.backlog)
-    limit = start_limit_of(config)
-    shown = shown_buckets(config.watch)
 
     def read_frame() -> str:
+        config = load_config(record)
+        tops = tops_asked(tops_of(config.status), every=args.all, backlog=args.backlog)
+        limit = start_limit_of(config)
+        shown = shown_buckets(config.watch)
         columns = width()
         store = viewed(compose(), args, config, now)
         frame = watch_item(

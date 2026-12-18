@@ -175,3 +175,36 @@ def test_a_watch_marks_the_task_started_in_a_worktree_made_after_its_first_frame
     )
     shown = watched.out
     assert "    => T-0004  a task title" in shown.splitlines()
+
+
+def test_a_watch_lists_the_backlog_at_the_count_set_after_its_first_frame(
+    checkout: Path, repo: FakeGit, fgraph: Callable[..., Outcome]
+) -> None:
+    for number in (4, 5, 6):
+        fgraph(story(number), checkout)
+    fgraph(["config", "set", "status.backlog", "1"], checkout)
+
+    def widen_in_between(seconds: float) -> None:
+        fgraph(["config", "set", "status.backlog", "3"], checkout)
+
+    watched = fgraph_on_fake(
+        ["watch", "--count", "2", "-n", "1"], checkout, repo, wait=widen_in_between
+    )
+    first, second = watched.out.split("record: ")[1:]
+    assert "  S-0005  []  title 5" not in first.splitlines()
+    assert "  S-0005  []  title 5" in second.splitlines()
+    assert "  ... 1 more" in second.splitlines()
+
+
+def test_a_watch_ends_with_2_when_the_configuration_breaks_after_its_first_frame(
+    checkout: Path, repo: FakeGit
+) -> None:
+    def break_in_between(seconds: float) -> None:
+        (checkout / ".fgraph" / "config.toml").write_text("[status\n", encoding="utf-8")
+
+    watched = fgraph_on_fake(
+        ["watch", "--count", "3", "-n", "1"], checkout, repo, wait=break_in_between
+    )
+    assert watched.status == 2
+    assert watched.out == head(checkout) + FRAME
+    assert "config.toml" in watched.err

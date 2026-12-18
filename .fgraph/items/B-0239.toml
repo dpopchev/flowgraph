@@ -46,13 +46,15 @@ commit = "669f9bb942a023634aa1c868678ceb730d576e09"
 
 [[tasks]]
 id = "T-2115"
-state = "started"
+state = "completed"
 title = "Reword the sentences on a process a check leaves behind"
 description = "Changes docs/reference.md and docs/domain-model.md, the sentences T-2113 and T-2114 added, which read as if fgraph sent the output of a process left behind to a file. docs/reference.md says, in this order and in these plain words: the check of a Task and the gate of a landing end with the command, and fgraph does not wait for a process they leave behind; a terminal or a file is left to them, a terminal with its color; when fgraph is read through a pipe, a process they leave behind gets a broken pipe when it prints later, so it must write to a file of its own. docs/domain-model.md says the same of run_relayed in its clause. Read only: src/flowgraph/development/relay.py. Out of bounds: every other sentence of the two pages."
 check = "grep -q \"gets a broken pipe\" docs/reference.md && grep -q \"gets a broken pipe\" docs/domain-model.md"
 expected_output = "docs/reference.md and docs/domain-model.md say that through a pipe a process a check leaves behind gets a broken pipe when it prints later, and so must write to a file of its own"
 created = 2026-12-18 20:50:11+00:00
 started = 2026-12-18 20:50:40+00:00
+completed = 2026-12-18 21:04:15+00:00
+commit = "77b776d950a91b62a8e7ac148e89bbe188a7b519"
 
 [[knowledge]]
 kind = "decision"

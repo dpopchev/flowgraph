@@ -35,3 +35,14 @@ created = 2026-12-18 14:44:51+00:00
 started = 2026-12-18 14:57:58+00:00
 completed = 2026-12-18 15:06:49+00:00
 commit = "e7a59c43a9f2b365369984f054a1b65e196147a4"
+
+[[knowledge]]
+kind = "finding"
+text = "Four words docs/lifecycle.md says are no terms of the record: decision -- what was decided, and why; standing line -- a line that holds until a later one replaces it; branch mode -- the development with a branch and a worktree for each started work item; trunk mode -- the development with no branch, its work committed on main itself. Why it is open: the page uses each as a word of fgraph, and the vocabulary holds only knowledge-line, mark and development near them; Q-0027 is filed to decide it. Left out of the words of lane haiku-u0136: criterion, development and worktree, which are terms, and closed, which the term closing is near. Noted by the coordinator on 2026-12-18."
+noted = 2026-12-18 15:12:03+00:00
+mark = "open"
+side = "process"
+about = [
+    "knowledge-line",
+    "development",
+]

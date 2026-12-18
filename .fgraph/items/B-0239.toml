@@ -1,0 +1,19 @@
+id = "B-0239"
+state = "backlog"
+title = "Cut the wait of fgraph for a process its check leaves behind from the life of that process to none"
+description = "A regression of B-0238, on main and in no release: run_relayed of src/flowgraph/development/relay.py reads the output of a check or a gate until every process that holds its pipe has ended, where the command before it inherited the file of fgraph and fgraph waited for the shell alone. Timed by haiku-b0238 on 2026-12-18, 4 runs: main 18.29 and 17.94 seconds, 0.68.0 2.41 and 0.96. It holds for the gate too, and for a check that starts a server; on a terminal nothing is read and nothing waits (0.67 seconds). What B-0238 fixed is kept: its steps still end 141 with the commit made. Open for its draft: how the last output of the command is still read once it has ended, without waiting for the process left behind. Adjacent scope left out: fgraph mcp, whose gate is read whole already."
+about = [
+    "output",
+    "check",
+    "gate",
+]
+complexity = "medium"
+created = 2026-12-18 19:55:21+00:00
+filed_during = "B-0238"
+amends = "B-0238"
+
+[criterion]
+observed = "The last command prints its real time as about 18 seconds and exits 0 with the commit \"feat: add a\" made: fgraph waits until the sleep 15 the check left behind has ended. With stdout to a file and stderr left as it is the same, 17.94 seconds. fgraph 0.68.0 takes 0.96 to 2.41 seconds for the same commands."
+expected = "The last command prints a real time under 5 seconds and exits 0 with the commit \"feat: add a\" made and \"hi\" in ../out.txt: fgraph goes on once the check itself has ended, with what the check printed until then, and does not wait for a process it left behind."
+steps = "git init -q -b main\ngit commit -q --allow-empty -m init\nfgraph init\nfgraph config set development.enabled true\nfgraph add story \"A file a exists\" --given \"no file a\" --when \"the file is added\" --then \"a exists\"\nfgraph add task \"Add the file a\" --parent S-0001 --output \"file a\" --check \"(sleep 15 &) ; echo hi; test -f a\"\nfgraph start S-0001\ncd \"$(git worktree list --porcelain | sed -n 's/^worktree //p' | tail -n 1)\"\nfgraph start T-0001\necho a > a\ntime fgraph commit T-0001 --message \"feat: add a\" > ../out.txt 2> ../err.txt"
+seen_on = "1374ff955"

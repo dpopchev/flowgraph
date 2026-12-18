@@ -98,3 +98,8 @@ fgraph status
 # Completed (1)
 #   S-0001  <sha>  Raise the greetings hello.sh prints from none to one
 ```
+
+## Read next
+
+The states a Feature, a work item and a Task pass through, what each holds in each state and the
+forms a work item may take are on one page: [docs/lifecycle.md](lifecycle.md).

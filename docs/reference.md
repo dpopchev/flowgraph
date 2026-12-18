@@ -1,7 +1,7 @@
 # Reference of fgraph
 
 This page is the reference of fgraph: every command with its examples, each under a heading of its own, `fgraph NAME`; find one in the list Find a command below;
-the model of the record is docs/domain-model.md.
+the model of the record is docs/domain-model.md, and the states, moves and attributes of a Feature, a work item and a Task are in [docs/lifecycle.md](lifecycle.md).
 
 ## Find a command
 

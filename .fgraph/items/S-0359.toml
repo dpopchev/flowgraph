@@ -28,57 +28,87 @@ invariants = [
 
 [[tasks]]
 id = "T-2088"
-state = "backlog"
+state = "completed"
 title = "Write the Feature section of docs/lifecycle.md"
 description = "Changes docs/lifecycle.md, tests/functional/test_lifecycle_page.py, tests/functional/lifecycle_code.py (the readers of the code: the states of a union, the attributes by state from dataclasses.fields, the legal moves by calling each move function on a value of each state) and tests/functional/test_page_links.py, whose PAGES takes the page. The tests come first. They compare the edges of the diagram, the rows of the moves table (from, to, the verb of the command) and the cells of the attributes table (required, optional, absent) with what the code gives, both ways, so a state, a move or an attribute that one side lacks fails. The diagram is a mermaid fence of stateDiagram-v2 with ASCII labels on one line. The opening also says how the five states of the record stand in the four buckets of fgraph status. No table is added under src for the test. No other document shows a line that changes. Test names hold the word feature here and in no later Task. Read only: src/flowgraph/feature/state.py, src/flowgraph/feature/moves.py, src/flowgraph/task/refusal.py, src/flowgraph/task/model.py, tests/functional/page_links.py, tests/functional/page_commands.py"
 check = "uv run pytest -q tests/functional/test_lifecycle_page.py -k feature && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "docs/lifecycle.md opens by saying what a state, a move and an attribute are, then shows for a Feature the diagram of its states, the table of its moves and the table of its attributes by state, each held to the code by a test of tests/functional/test_lifecycle_page.py"
 created = 2026-12-18 12:54:54+00:00
+started = 2026-12-18 12:56:40+00:00
+completed = 2026-12-18 13:06:21+00:00
+commit = "9c828fd3efbb88a0224a1ccb0d6a4b81760ce4d3"
 
 [[tasks]]
 id = "T-2089"
-state = "backlog"
+state = "completed"
 title = "Write the work item section of docs/lifecycle.md"
 description = "Changes docs/lifecycle.md, tests/functional/test_lifecycle_page.py and tests/functional/lifecycle_code.py (the reader of a work item). The tests come first, as for the Feature. The section says what differs with the development off, in trunk mode and in branch mode, and that fgraph verify is no move of a state. Test names hold work_item here and in no other Task. Read only: src/flowgraph/work_item/model.py, src/flowgraph/work_item/moves.py, src/flowgraph/work_item/block.py, src/flowgraph/work_item/removal.py, src/flowgraph/item/risk_complete.py, src/flowgraph/item/risk_close.py"
 check = "uv run pytest -q tests/functional/test_lifecycle_page.py -k work_item && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "docs/lifecycle.md shows for a work item the diagram of its states, the table of its moves, with the close of a Risk from the Backlog marked, and the table of its attributes by state, each held to the code by a test of tests/functional/test_lifecycle_page.py"
 created = 2026-12-18 12:55:01+00:00
+started = 2026-12-18 13:06:27+00:00
+completed = 2026-12-18 13:15:31+00:00
+commit = "61e6ed4f5010cb3df2c5caaf5e5131b507712141"
 
 [[tasks]]
 id = "T-2090"
-state = "backlog"
+state = "completed"
 title = "Write the Task section of docs/lifecycle.md"
 description = "Changes docs/lifecycle.md, tests/functional/test_lifecycle_page.py and tests/functional/lifecycle_code.py (the reader of a Task). The tests come first, as for the Feature. The refusals of a completion that the draft read in the code and did not run, the check that passes before the first work commit and the commit that changes no named file, are run once in a throwaway repository before the page says them, and so is a Task of a Spike with the development on. Test names hold the word task here and in no other Task. Read only: src/flowgraph/task/model.py, src/flowgraph/task/moves.py, src/flowgraph/development/task_red.py, src/flowgraph/development/named_files.py"
 check = "uv run pytest -q tests/functional/test_lifecycle_page.py -k task && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "docs/lifecycle.md shows for a Task the diagram of its states, the table of its moves and the table of its attributes by state, each held to the code by a test of tests/functional/test_lifecycle_page.py, and says when a Task takes a check"
 created = 2026-12-18 12:55:07+00:00
+started = 2026-12-18 13:15:36+00:00
+completed = 2026-12-18 13:25:45+00:00
+commit = "5da8ad366cc74ee3614929e5ce7791153b02cbb8"
 
 [[tasks]]
 id = "T-2091"
-state = "backlog"
+state = "completed"
 title = "Write the table of the forms of a criterion in docs/lifecycle.md"
 description = "Changes docs/lifecycle.md, tests/functional/test_lifecycle_page.py and tests/functional/lifecycle_code.py (the reader of the kinds and their forms). The test comes first: it runs each command of the table in order in an empty git repository after fgraph init, each exits 0, and the forms filed for each kind are those the code lets the kind take, less the one of a Bug that no fgraph add writes. Each row is a command of its own, Upkeep included, so 11 rows. Test names hold the word forms here and in no other Task. Read only: tests/functional/test_guides.py, tests/functional/page_commands.py, tests/functional/test_quickstart.py, src/flowgraph/criterion/model.py, src/flowgraph/story/model.py, src/flowgraph/upkeep/model.py, src/flowgraph/bug/model.py, src/flowgraph/spike/model.py, src/flowgraph/risk/model.py"
 check = "uv run pytest -q tests/functional/test_lifecycle_page.py -k forms && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "docs/lifecycle.md holds one row for each form a Story, an Upkeep, a Bug, a Spike and a Risk may take, each with one fgraph add command that a test of tests/functional/test_lifecycle_page.py runs as written"
 created = 2026-12-18 12:55:11+00:00
+started = 2026-12-18 13:25:51+00:00
+completed = 2026-12-18 13:36:30+00:00
+commit = "d1db8fabfc2875ac337c39b6d619375162b47d6a"
 
 [[tasks]]
 id = "T-2092"
-state = "backlog"
+state = "completed"
 title = "Write the table of how each kind ends in docs/lifecycle.md"
 description = "Changes docs/lifecycle.md, tests/functional/test_lifecycle_page.py and tests/functional/lifecycle_code.py (the reader of the answers). The test comes first. The table says that fgraph verify refuses a Spike and a Risk, and what each of the four answers of a Risk needs. Test names hold the word ends here and in no other Task. Read only: src/flowgraph/criterion/hazard.py, src/flowgraph/criterion/model.py, src/flowgraph/work_item/verification.py"
 check = "uv run pytest -q tests/functional/test_lifecycle_page.py -k ends && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "docs/lifecycle.md holds one row for each kind of work item with what it ends in, the command that ends it and what is kept, held by a test of tests/functional/test_lifecycle_page.py to the kinds, the four answers of a Risk and the answers of a Spike and of a verify in the code"
 created = 2026-12-18 12:55:18+00:00
+started = 2026-12-18 13:36:37+00:00
+completed = 2026-12-18 13:42:02+00:00
+commit = "a3fb87c64b80c9f20d1b23f1bcd7f189b7702884"
 
 [[tasks]]
 id = "T-2093"
-state = "backlog"
+state = "completed"
 title = "Link docs/lifecycle.md from README.md, docs/quickstart.md and docs/reference.md"
 description = "Changes README.md, docs/quickstart.md, docs/reference.md and tests/functional/test_lifecycle_page.py. The tests come first: the three links exist, the page is plain ASCII, and each mermaid fence of it is a stateDiagram-v2. The page is read once more as a newcomer reads it: each word is said before it is used, and a thing that is a term of the record is called by that term. The files of the earlier Tasks, for a fault the gate finds in them: docs/lifecycle.md, tests/functional/lifecycle_code.py, tests/functional/test_page_links.py. Test names hold the word links here and in no other Task. Read only: tests/functional/test_readme.py, tests/functional/test_reference_headings.py"
 check = "uv run pytest -q tests/functional/test_lifecycle_page.py -k links && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "README.md lists the page under Documentation, docs/quickstart.md ends with a section Read next that links to it and docs/reference.md links to it in its head, each held by a test of tests/functional/test_lifecycle_page.py"
 created = 2026-12-18 12:55:22+00:00
+started = 2026-12-18 13:42:07+00:00
+completed = 2026-12-18 13:58:18+00:00
+commit = "92638955650b00dfffff831efb03fd3101bb2f2e"
+
+[[tasks]]
+id = "T-2095"
+state = "completed"
+title = "Correct how a Spike and a Risk end in docs/lifecycle.md"
+description = "Changes the output of T-2089 and T-2092, which are completed, in docs/lifecycle.md and tests/functional/test_lifecycle_page.py. The table of the ends gives fgraph complete for a Spike, though the section on a work item says that command is refused in branch mode, where a Spike lands with its decision and its answer. Run in a throwaway repository in branch mode before it is written: a Spike ended by fgraph complete on main, by fgraph complete in its worktree and by fgraph land on main; and a Risk with a completed Task ended by each, with the answers a landing takes. The page then says which command ends each kind in branch mode, in trunk mode and with the development off. The sentence that a work item holds a Task before it moves is wrong for a Risk closed with none and for a work item removed with none: a Task is needed before a start. The kinds are named in the section on a work item with one sentence each, what it is for. A test of the ends holds the row of a Spike to fgraph land. Read only: docs/reference.md"
+check = "grep -qE \"^\\| Spike \\|.*fgraph land\" docs/lifecycle.md && ! grep -q \"before it moves\" docs/lifecycle.md && uv run pytest -q tests/functional/test_lifecycle_page.py && uv run ruff check src tests && uv run ruff format --check src tests"
+expected_output = "docs/lifecycle.md names for a Spike, and for a Risk that holds Tasks, the command that ends it in each mode of the development, says in one sentence each what the five kinds of work item are before it uses them, and no longer says that a work item holds a Task before it moves"
+created = 2026-12-18 13:59:38+00:00
+started = 2026-12-18 14:00:13+00:00
+completed = 2026-12-18 14:18:49+00:00
+commit = "c8d5422244732136258a5dabb4a22c938f3e2c0b"
 
 [[knowledge]]
 kind = "finding"

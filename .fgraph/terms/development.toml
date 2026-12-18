@@ -1,5 +1,5 @@
 name = "development"
-meaning = "The layer of a record beside the source code, turned on by development.enabled: the branch and the worktree of a start, the scoping of a branch and the landing."
+meaning = "The layer of a record beside the source code, turned on by development.enabled: the branch and the worktree of a start, the scoping of a branch and the landing when development.mode is branch, or the work committed on main itself, one started work item at a time, when it is trunk."
 added = 2026-11-23 12:07:03.314640+00:00
 part_of = [
     "record",

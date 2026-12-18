@@ -1,0 +1,19 @@
+id = "U-0137"
+state = "backlog"
+title = "docs/reference.md says when fgraph mcp ends as it was seen to end"
+description = "From the runs of runner haiku-b0234 on 2026-12-18 on main at c45764be6: three calls of add_story sent at once were all written though the reply of the first was refused, and with the input held open a call sent 2 seconds after the client had gone was run. Finishing what the client asked is kept: not taken is a server that drops the calls it has read."
+about = [
+    "mcp-server",
+]
+complexity = "low"
+created = 2026-12-18 15:27:34+00:00
+filed_during = "B-0234"
+amends = "B-0234"
+
+[criterion]
+given = "docs/reference.md and docs/domain-model.md as B-0234 left them: the first says that no call is started once a reply is refused, the second that fgraph mcp exits 0 once the reader of its output has closed"
+when = "A reader looks up what fgraph mcp does when its client goes away"
+invariants = [
+    "The two pages say that the server learns it from the first reply that is refused, that the calls it has read by then are still run, and that it ends with 0 at the next line or at the end of its input",
+    "fgraph mcp runs as before: no file under src is changed",
+]

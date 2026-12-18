@@ -13,6 +13,11 @@ agent = "haiku-b0231"
 commit = "0bc442a22"
 filed_during = "B-0230"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0231 in throwaway repositories. The steps as written on the installed 0.67.0 show the defect: after fgraph config set status.backlog 3 the last frame still lists 1 item, then ... 3 more. On main at 0bc442a22, twice: the last frame lists S-0001, S-0002, S-0003, then ... 1 more, as fgraph status does. Beside them on main, each set while a watch -n 1 ran: limits.started 1 gives In Progress (0/1); watch.buckets completed leaves Completed (0) alone; time.zone Asia/Tokyo gives the time of the frame at +09:00; development.enabled true shows the Backlog as fgraph status then does. A config.toml overwritten with \"[status\" ends the watch with exit 2 and names the file. 20 fgraph config set in a row end no watch: 12 frames, stderr empty."
+on = 2026-12-18 14:47:59+00:00
+
 [criterion]
 observed = "Every frame drawn after fgraph config set status.backlog 3 lists 1 item of the Backlog, then ... 3 more, for as long as the watch runs."
 expected = "The first frame drawn after fgraph config set status.backlog 3 lists 3 items of the Backlog, then ... 1 more, as fgraph status run at that moment does."

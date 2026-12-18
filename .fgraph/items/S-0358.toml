@@ -102,3 +102,13 @@ about = [
     "limit",
     "configuration",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Two fgraph start took about 2 minutes together once, in a throwaway repository of 4 Stories with the development off, and exited 0; every other start of the same run was not seen slow. The cause is not known: the runner did not look, and another agent was running fgraph on the machine at the time, through the same uv project. Not filed as a Bug, since it is not reproduced; filed when a slow start is met with nothing beside it, with its time taken. Seen by runner sonnet-s0358 on 2026-12-18 on main at 7ccc6470c, noted by the coordinator."
+noted = 2026-12-18 12:41:49+00:00
+mark = "open"
+side = "project"
+about = [
+    "output",
+]

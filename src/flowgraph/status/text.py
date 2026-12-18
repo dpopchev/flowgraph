@@ -7,7 +7,13 @@ from collections.abc import Collection, Iterable, Sequence
 from typing import assert_never
 
 from flowgraph.feature import FeatureRow
-from flowgraph.status.buckets import APART, BACKLOG_BUCKET, BUCKETS, is_listed_in
+from flowgraph.status.buckets import (
+    APART,
+    BACKLOG_BUCKET,
+    BUCKETS,
+    IN_PROGRESS_BUCKET,
+    is_listed_in,
+)
 from flowgraph.status.feature_lines import feature_lines
 from flowgraph.status.headed import Limited, headed, started_count
 from flowgraph.status.next import start_now_ids
@@ -28,6 +34,7 @@ def status_text(
     inbox: Sequence[str] = (),
     started_most: int | None = None,
     risks: Sequence[WorkItemRow] = (),
+    outside: str = "",
 ) -> str:
     """The items by bucket, in the order of the flow: a heading word with its count, then its items.
 
@@ -48,6 +55,8 @@ def status_text(
     one when parallel is left out, and ID is the first of them. Only the buckets named in
     `buckets` are listed, heading and items; none lists every bucket. Under started_most, the
     limit of limits.started, In Progress is headed with the started work items against it.
+    The text `outside`, the block of the outside items in progress, stands after the items of In
+    Progress and is no part of its count; with In Progress left out of `buckets` it is too.
     """
     listed = list(rows)
     limited = None if started_most is None else Limited(started_count(listed), started_most)
@@ -72,6 +81,8 @@ def status_text(
             lines.extend(_top_of_backlog(held, top, start_now_ids(in_bucket)))
         else:
             lines.extend(_top_of(held, top, pinned))
+        if bucket == IN_PROGRESS_BUCKET:
+            lines.append(outside)
     return "".join(lines)
 
 

@@ -1668,7 +1668,11 @@ that holds nothing is `null`, never an empty text; a list that holds nothing is 
   a work item of a bucket, in the order they were filed, whole under `--short` too but with no
   `tasks`, `[]` for none (S-0318). A Risk is in none of the four buckets while it is open, and
   `can_start`, `next_to_start` and `ready_for_review` never name it; one removed is an item of
-  the bucket `removed`, its `kind` `risk`.
+  the bucket `removed`, its `kind` `risk`. `outside` is `null` with no snapshot of the last
+  `fgraph tracker pull`, else an object: `seen_at`, the time of that read; `count`, the outside
+  items in progress it read; `items`, each an object `name`, `type`, `state`, `title` and
+  `changed_by`, as the tracker gave them, every one in the full document and the first as many as
+  `status.outside` says under `--short` (S-0363).
 - Bucket: `name`; `count`, the number of its items; `items`, every one of them, in the
   order the text lists them.
 - Work item (an item of kind `story`, `upkeep`, `bug`, `spike` or `risk`): `id`; `kind`; `title`;

@@ -25,7 +25,10 @@ the Feature lists them. `can_start` lists the ids of every line that can start n
 order, and `next_to_start` is the first of them. `ready_for_review` lists the ids of the work
 items marked `@` in the text, in the order it lists them. `risks` lists the open Risks, whole and in
 the order filed, each shaped as a work item of a bucket and none of them in a bucket, a count or
-`can_start`; it is `[]` with none.
+`can_start`; it is `[]` with none. `outside` is null with no snapshot of the last pull, else
+its `seen_at` time, its `count` and its `items`, each the `name`, `type`, `state`, `title` and
+`changed_by` of an outside item in progress; the short document lists the first of them as
+its top says.
 """
 
 import json
@@ -33,8 +36,10 @@ from collections.abc import Iterable
 from typing import Any, assert_never
 
 from flowgraph.feature import FeatureRow
+from flowgraph.snapshot import Snapshot
 from flowgraph.status.buckets import BUCKETS, is_listed_in
 from flowgraph.status.next import start_now_ids
+from flowgraph.status.outside import outside_json
 from flowgraph.status.review import counted, review_ids
 from flowgraph.status.tops import Tops, top_of
 from flowgraph.store.store import HELD_KINDS
@@ -68,25 +73,34 @@ def chosen_format(format_: str) -> str:
     return format_
 
 
-def status_json(rows: Iterable[Row], risks: Iterable[WorkItemRow] = ()) -> str:
+def status_json(
+    rows: Iterable[Row], risks: Iterable[WorkItemRow] = (), outside: Snapshot | None = None
+) -> str:
     """The document of the rows given: every bucket with its count and every item, as JSON.
 
     The keys are sorted and the text ends with a newline, so two runs on one record print the
     same bytes.
     """
-    return _document(list(rows), None, list(risks))
+    return _document(list(rows), None, list(risks), outside)
 
 
-def status_short_json(rows: Iterable[Row], tops: Tops, risks: Iterable[WorkItemRow] = ()) -> str:
+def status_short_json(
+    rows: Iterable[Row],
+    tops: Tops,
+    risks: Iterable[WorkItemRow] = (),
+    outside: Snapshot | None = None,
+) -> str:
     """The short document of the rows: each bucket cut to its top, no work item holding its Tasks.
 
     A bucket lists its first items, as many as its top says (every one for None) and counts all
     of them; `can_start`, `next_to_start` and `ready_for_review` are read over every row.
     """
-    return _document(list(rows), tops, list(risks))
+    return _document(list(rows), tops, list(risks), outside)
 
 
-def _document(listed: list[Row], tops: Tops | None, risks: list[WorkItemRow]) -> str:
+def _document(
+    listed: list[Row], tops: Tops | None, risks: list[WorkItemRow], outside: Snapshot | None
+) -> str:
     """The document of the rows; cut to those tops without Tasks when given, whole when None."""
     buckets = [
         {
@@ -104,6 +118,7 @@ def _document(listed: list[Row], tops: Tops | None, risks: list[WorkItemRow]) ->
         "next_to_start": can_start[0] if can_start else None,
         "ready_for_review": review_ids(listed),
         "risks": [_work_item(row, short=tops is not None) for row in risks],
+        "outside": outside_json(outside, None if tops is None else tops.outside),
     }
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
 

@@ -1,5 +1,5 @@
 id = "Q-0029"
-state = "backlog"
+state = "started"
 title = "Whether the writes of two copies of the record may run side by side in fgraph mcp is decided"
 description = "For the open finding B-0224#4: on 2026-12-18 a write on main through fgraph mcp took more than 2 minutes and was committed 7 seconds after the commit of a lane in another worktree, whose gate had been running; a session and its lanes share one server. Seen again the same day: the gate of a landing ran as a child of that server. First shown: that the wait is the one thread and not the lock of the record, by two calls timed against a slow gate in a throwaway repository. Then one sample edit in a clone. The other ways are named with what each costs: the gate run outside the order of the writes, and leaving it as it is.\nfalsified by: the write on main does not wait once timed alone, or two writes side by side leave a record, a branch or the order of a move and its read wrong\nbudget: 1 hour, one sample edit in a clone, no full suite"
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-18 18:08:52+00:00
+started = 2026-12-18 18:13:28+00:00
+agent = "sonnet-q0029"
 filed_during = "B-0224"
 
 [criterion]

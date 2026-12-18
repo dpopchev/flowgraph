@@ -1,0 +1,16 @@
+id = "B-0236"
+state = "backlog"
+title = "fgraph mcp started with its stdin closed ends as at the end of its input"
+description = "Run by the coordinator and by drafter haiku-b0234 on 2026-12-18. The cause is os.dup(0) in protocol_streams of src/flowgraph/mcp/stdio.py; a trial of the draft that reads an empty input on that error gave 0 and an empty stderr, and was taken back."
+about = [
+    "mcp-server",
+]
+complexity = "low"
+created = 2026-12-18 14:45:26+00:00
+filed_during = "B-0234"
+
+[criterion]
+observed = "The command before the last prints 1, and mcp.err holds a Python traceback that ends \"OSError: [Errno 9] Bad file descriptor\"."
+expected = "The command before the last prints 0 and mcp.err is empty, as with its input at its end (fgraph mcp < /dev/null)."
+steps = "git commit --allow-empty -m init\nfgraph init\nbash -c 'fgraph mcp <&- 2> mcp.err; echo $?'\ncat mcp.err"
+seen_on = "fgraph 0.67.0"

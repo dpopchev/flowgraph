@@ -1,0 +1,25 @@
+id = "S-0359"
+state = "backlog"
+title = "One page shows the life of a Feature, a work item and a Task: the states, what each holds and the forms of a criterion"
+description = "Asked by the developer on 2026-12-18. Who meets it: a developer who looks for what a state requires or which forms a Story takes reads it today across fgraph add, start, block, complete, land and remove of docs/reference.md, and in docs/domain-model.md, a page of 412 KB that mixes the model with its history. The page links to the commands in docs/reference.md and does not copy their examples. Left out: shortening docs/domain-model.md."
+about = [
+    "feature",
+    "work-item",
+    "task",
+    "bucket",
+    "form",
+    "criterion",
+]
+complexity = "medium"
+created = 2026-12-18 07:16:58+00:00
+
+[criterion]
+given = "A reader who knows no state of an item and has docs/ open, with docs/lifecycle.md linked from README.md, docs/quickstart.md and the head of docs/reference.md"
+when = "The reader opens docs/lifecycle.md"
+invariants = [
+    "A Feature, a work item and a Task each have a section with a diagram of their states and a table of their moves: from, to, the command that makes the move, and what refuses it",
+    "Each of the three sections has a table of attributes by state: for every attribute, the states it is required in, optional in, or absent from, among them the reason and who is waited on when blocked, the commit when completed and the reason when removed",
+    "A table lists each kind of work item with every form its criterion takes and one fgraph add command per form: a Story and an Upkeep with a Given, a When and a Then as one state, as invariants or as cases; a Bug with steps or a test; a Spike with a hypothesis or with options and measures; a Risk with a trigger, an impact and a response",
+    "Each kind of work item says how it ends, the five answers-or-results apart: a landed behavior, a fixed behavior, a behavior proven unchanged, a decision with its answer, and the four answers of a Risk",
+    "A test fails when a state, a move or an attribute of the code is missing from the page or the page names one the code does not have, and the fgraph add commands of the page run as written",
+]

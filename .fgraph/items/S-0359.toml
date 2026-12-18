@@ -17,6 +17,11 @@ completed = 2026-12-18 14:30:43+00:00
 agent = "sonnet-s0359"
 commit = "ded197f62"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0359 on main at ded197f62. Read as its reader: the page is linked from README.md, docs/quickstart.md and the head of docs/reference.md; a Feature, a work item and a Task each have a diagram, a table of moves with what refuses each and a table of attributes by state, the reason, who is waited on and the commit among them; the table of forms has 11 rows, one fgraph add command each; the table of ends has one row for each of the five kinds. The test: 43 passed on the page as it is, and each of six edits of a clone's page failed at least one test: an edge dropped, a row of moves dropped, an attribute dropped, an attribute colour added, a move from completed to started added, a command broken. Beside it: the 11 commands exit 0 as written in an empty repository, and the refusals run exit 2 in the words of the page."
+on = 2026-12-18 14:34:36+00:00
+
 [criterion]
 given = "A reader who knows no state of an item and has docs/ open, with docs/lifecycle.md linked from README.md, docs/quickstart.md and the head of docs/reference.md"
 when = "The reader opens docs/lifecycle.md"

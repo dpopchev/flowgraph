@@ -1,5 +1,5 @@
 id = "B-0237"
-state = "backlog"
+state = "started"
 title = "fgraph amend refuses a check for the Task of a Spike, as fgraph add task does"
 description = "Decided by the developer on 2026-12-18 (yes), for the open finding of B-0233 on the amend, after B-0233#2 ruled fgraph add task alone. Seen by drafter sonnet-b0233 on main and in the worktree of a started Spike, the Task in Backlog both times, and run again on main by the coordinator with these steps; a Task that is started itself is refused already, since its check is amended in Backlog alone (drafter sonnet-b0237). The other parts of such a Task are still amended, and a Task that already holds a check of its own keeps it. The help of fgraph amend --check names the refusal. Adjacent scope left out: --guard on the Task of a Spike."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-18 16:32:45+00:00
+started = 2026-12-18 17:02:38+00:00
+agent = "haiku-b0237"
 depends_on = [
     "B-0233",
 ]

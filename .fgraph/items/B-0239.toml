@@ -1,5 +1,5 @@
 id = "B-0239"
-state = "backlog"
+state = "started"
 title = "Cut the wait of fgraph for a process its check leaves behind from the life of that process to none"
 description = "A regression of B-0238, on main and in no release: run_relayed of src/flowgraph/development/relay.py reads the output of a check or a gate until every process that holds its pipe has ended, where the command before it inherited the file of fgraph and fgraph waited for the shell alone. Timed by haiku-b0238 on 2026-12-18, 4 runs: main 18.29 and 17.94 seconds, 0.68.0 2.41 and 0.96. It holds for the gate too, and for a check that starts a server; on a terminal nothing is read and nothing waits (0.67 seconds). What B-0238 fixed is kept: its steps still end 141 with the commit made. Open for its draft: how the last output of the command is still read once it has ended, without waiting for the process left behind. Adjacent scope left out: fgraph mcp, whose gate is read whole already."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-18 19:55:21+00:00
+started = 2026-12-18 20:10:21+00:00
+agent = "sonnet-b0239"
 filed_during = "B-0238"
 amends = "B-0238"
 

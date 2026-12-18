@@ -1,5 +1,5 @@
 id = "U-0138"
-state = "backlog"
+state = "removed"
 title = "The meaning of the term blocked names a Task beside a work item and a Feature"
 description = "For the open finding S-0359#2. Proposed: \"A started work item, Feature or Task that cannot go on, with its reason and who or what it waits on.\" Agreed by the developer on 2026-12-18 (put those in the backlog). No command changes what it does. Adjacent scope left out: the other terms."
 about = [
@@ -9,9 +9,20 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-18 18:08:56+00:00
+removed = 2026-12-18 18:22:29+00:00
+reason = "Not workable as a work item, and done without one: the meaning of a term is amended on main alone, since fgraph amend TERM --means is refused in a wi/ worktree, and no page, test or source file quotes the meaning, so a Task would name no file (the draft of haiku-u0138 on 2026-12-18 on fgraph 0.68.0). The meaning of blocked was amended on main by the coordinator on 2026-12-18 to \"A started work item, Feature or Task that cannot go on, with its reason and who or what it waits on.\" Not taken: keeping the Upkeep in Backlog, where it can never be started. Removed on the word of the developer of 2026-12-18 (amend)."
 filed_during = "S-0359"
 
 [criterion]
 given = "The term blocked means \"A started work item or Feature that cannot go on, with its reason and who or what it waits on.\", while fgraph block T-nnnn blocks a started Task too"
 when = "The developer reads the term with fgraph show blocked"
 then = "Its meaning names the three that are blocked, a started work item, Feature or Task, in one sentence, and each page that quotes the meaning says the same"
+
+[[knowledge]]
+kind = "decision"
+text = "Not workable as a work item, and done without one: the meaning of a term is amended on main alone, since fgraph amend TERM --means is refused in a wi/ worktree, and no page, test or source file quotes the meaning, so a Task would name no file (the draft of haiku-u0138 on 2026-12-18 on fgraph 0.68.0). The meaning of blocked was amended on main by the coordinator on 2026-12-18 to \"A started work item, Feature or Task that cannot go on, with its reason and who or what it waits on.\" Not taken: keeping the Upkeep in Backlog, where it can never be started. Removed on the word of the developer of 2026-12-18 (amend)."
+noted = 2026-12-18 18:22:29+00:00
+about = [
+    "blocked",
+    "term",
+]

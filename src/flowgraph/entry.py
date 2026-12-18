@@ -13,9 +13,21 @@ from flowgraph.cli import open_files, open_git, read_config, record_named, run, 
 from flowgraph.command.seed import Edges, init_repository, listed, seeded
 from flowgraph.development.gate import run_gate_tail
 from flowgraph.mcp.stdio import serve_stdio
+from flowgraph.reader_gone import (
+    READER_GONE,
+    Reader,
+    ending_waits,
+    kept_writing,
+    status_after,
+)
 from flowgraph.record.lock import lock_files
 from flowgraph.status.terminal import terminal_height, terminal_width
 from flowgraph.tracker.azure_send import open_azure
+
+
+def silence_stdout() -> None:
+    """Adapter: point stdout at the null device, so the flush at exit prints nothing."""
+    os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
 
 
 def main() -> None:
@@ -47,18 +59,25 @@ def main() -> None:
         version=partial(importlib.metadata.version, "flowgraph"),
         open_tracker=open_azure,
     )
-    sys.exit(
-        fgraph(
+    reader = Reader()
+    try:
+        status = fgraph(
             sys.argv[1:],
             Path.cwd(),
-            write=partial(print, end="", flush=True),
+            write=kept_writing(reader, partial(print, end="", flush=True)),
+            wait=ending_waits(reader, time.sleep),
             write_error=sys.stderr.write,
             width=terminal_width,
             height=terminal_height,
             serve=partial(serve_stdio, partial(fgraph, run_gate=run_gate_tail)),
             seed=partial(seeded, fgraph, Edges(listed, init_repository), os.environ),
         )
-    )
+    except BrokenPipeError:
+        silence_stdout()
+        sys.exit(READER_GONE)
+    if reader.gone:
+        silence_stdout()
+    sys.exit(status_after(status, reader))
 
 
 if __name__ == "__main__":

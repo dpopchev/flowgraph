@@ -18,21 +18,27 @@ seen_on = "fgraph 0.67.0"
 
 [[tasks]]
 id = "T-2096"
-state = "backlog"
+state = "completed"
 title = "Add the guard of a reader that is gone"
 description = "Changes src/flowgraph/reader_gone.py and tests/test_reader_gone.py, both new. The tests come first, one for each of the three functions and their edges, on an injected write that raises BrokenPipeError; no process is started. Nothing is wired yet. Not taken: putting the signal SIGPIPE back to its default, which also ends 141 with nothing on stderr and in fewer lines, but loses the warnings and the status of a command that has written, and may kill fgraph mcp in the middle of the write of another call. Read only: src/flowgraph/entry.py, src/flowgraph/cli.py, src/flowgraph/watch_shell.py"
 check = "uv run pytest -q tests/test_reader_gone.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/reader_gone.py drops a write its reader refuses and every write after it, ends the wait of a watch whose reader is gone, and gives 141 for a run that ended 0 and the status of the run for any other, held by tests/test_reader_gone.py"
 created = 2026-12-18 14:18:29+00:00
+started = 2026-12-18 14:45:12+00:00
+completed = 2026-12-18 14:45:56+00:00
+commit = "5ea1dd0944df2fa02cda768c360b584d895e0334"
 
 [[tasks]]
 id = "T-2097"
-state = "backlog"
+state = "completed"
 title = "Run fgraph through the guard of a reader that is gone"
 description = "Changes src/flowgraph/entry.py, tests/functional/test_reader_gone.py, tests/conftest.py (one entry of PROCESS_TESTS, by its exact node id) and docs/reference.md, where the passages on a pipe and on fgraph watch say how a command ends whose reader closes. The files of the first Task, for a fault the gate finds in them: src/flowgraph/reader_gone.py, tests/test_reader_gone.py. The tests come first: one starts a real fgraph whose output is larger than the pipe and closes the read end, and expects 141 and an empty stderr; one runs fgraph add in process on a write that refuses, and expects the item file written, its warning kept and 141. A refusal keeps its 2. The last flush of the interpreter prints nothing. The stream of fgraph mcp is its own and is not changed. Read only: src/flowgraph/cli.py, src/flowgraph/watch_shell.py, src/flowgraph/mcp/stdio.py"
 check = "uv run pytest -q tests/functional/test_reader_gone.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/entry.py gives run a write and a wait that go through src/flowgraph/reader_gone.py, so fgraph whose reader closes the pipe ends with 141 and nothing of its own on stderr, with its work done, held by tests/functional/test_reader_gone.py"
 created = 2026-12-18 14:18:55+00:00
+started = 2026-12-18 14:45:58+00:00
+completed = 2026-12-18 14:52:14+00:00
+commit = "ff650e4058fd2a670a2ad91d1a8faced37ebcb9a"
 
 [[knowledge]]
 kind = "finding"

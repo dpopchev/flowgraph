@@ -52,13 +52,15 @@ commit = "61e6ed4f5010cb3df2c5caaf5e5131b507712141"
 
 [[tasks]]
 id = "T-2090"
-state = "started"
+state = "completed"
 title = "Write the Task section of docs/lifecycle.md"
 description = "Changes docs/lifecycle.md, tests/functional/test_lifecycle_page.py and tests/functional/lifecycle_code.py (the reader of a Task). The tests come first, as for the Feature. The refusals of a completion that the draft read in the code and did not run, the check that passes before the first work commit and the commit that changes no named file, are run once in a throwaway repository before the page says them, and so is a Task of a Spike with the development on. Test names hold the word task here and in no other Task. Read only: src/flowgraph/task/model.py, src/flowgraph/task/moves.py, src/flowgraph/development/task_red.py, src/flowgraph/development/named_files.py"
 check = "uv run pytest -q tests/functional/test_lifecycle_page.py -k task && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "docs/lifecycle.md shows for a Task the diagram of its states, the table of its moves and the table of its attributes by state, each held to the code by a test of tests/functional/test_lifecycle_page.py, and says when a Task takes a check"
 created = 2026-12-18 12:55:07+00:00
 started = 2026-12-18 13:15:36+00:00
+completed = 2026-12-18 13:25:45+00:00
+commit = "5da8ad366cc74ee3614929e5ce7791153b02cbb8"
 
 [[tasks]]
 id = "T-2091"

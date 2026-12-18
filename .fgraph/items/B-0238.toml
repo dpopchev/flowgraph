@@ -15,6 +15,11 @@ agent = "sonnet-b0238"
 commit = "1374ff955"
 filed_during = "B-0232"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0238 in new repositories of real git, the status of fgraph read with PIPESTATUS. The steps as written on the installed 0.68.0 exit 2 with the usage line and \"T-0001 cannot commit ... exited with status 141\" on stderr, no commit, git status --short \"?? a\"; on main at 1374ff955 they exit 141 with the commit \"feat: add a\" made, git status --short empty and stderr empty, 3 of 3. Beside them on main: with no pipe 0, the output whole and its last line the committed line; into a file the same 6 lines in order; a check that fails, piped into head -c 10, is refused with status 2 and no commit, as with no pipe; a check that prints a line, sleeps 3 and prints another, piped into cat, gives the two lines 3.00 seconds apart. Not settled: whether fgraph waits for a process a check leaves behind when its output is a pipe, since the timing took the reader in (16.05 seconds on main, 15.53 on 0.68.0, 0.67 under a terminal on main); it is measured apart."
+on = 2026-12-18 19:52:40+00:00
+
 [criterion]
 observed = "The last command prints the first 10 bytes of the output of the check, and fgraph exits 2 with two lines on stderr: the usage line and \"fgraph: error: T-0001 cannot commit: its check \"seq 1 300000 && test -f a\" exited with status 141\". No commit is made: git log holds no \"feat: add a\" and git status --short prints \"?? a\". The same command with no pipe exits 0, prints \"committed T-0001 of S-0001 at SHA\" and makes the commit."
 expected = "The last command makes the commit \"feat: add a\" as it does with no pipe, git status --short prints nothing, nothing of fgraph is on stderr, and fgraph exits 141, as a run that ended 0 does once its reader has closed."

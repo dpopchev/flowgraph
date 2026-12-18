@@ -16,7 +16,7 @@ from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
-GATED: Effects = {"run_gate": run_gate, "run_check": run_gate}
+GATED: Effects = {"run_gate": run_gate, "run_check": lambda command, directory: 0}
 
 ON = "[development]\nenabled = true\n"
 WORKTREE = Path("project.worktrees") / "Q-0001-settle-the-probe"
@@ -61,7 +61,7 @@ def add_guard(checkout: Path, repo: FakeGit, output: str) -> Outcome:
     """The add of T-0001, a guard Task of the Spike Q-0001, with the output given."""
     fgraph(ADD_SPIKE, checkout, repo)
     argv = ["add", "task", "Write the progress note of the probe", "--parent", "Q-0001"]
-    return fgraph([*argv, "--output", output, "--check", "true", "--guard"], checkout, repo)
+    return fgraph([*argv, "--output", output, "--guard"], checkout, repo)
 
 
 def started(repo: FakeGit, output: str) -> tuple[Path, str]:

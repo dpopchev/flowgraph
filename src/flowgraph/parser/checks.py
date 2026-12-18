@@ -25,7 +25,11 @@ from flowgraph.development.overlap import check_files_free
 from flowgraph.development.parallel import check_parallel
 from flowgraph.development.remove_started import check_remove_on_main
 from flowgraph.development.risk_branch import check_branch_clean
-from flowgraph.development.spike_task import check_one_task, task_check_given
+from flowgraph.development.spike_task import (
+    check_one_task,
+    check_spike_task_unchecked,
+    task_check_given,
+)
 from flowgraph.development.task_check import check_task_amended, check_task_checked
 from flowgraph.development.task_lint import check_task_lint
 from flowgraph.development.task_red import check_task_red
@@ -123,6 +127,7 @@ def check_command(
         check_branch_free(args.id, args.slug, store, record, open_git, config)
     if args.command == "add" and args.kind == "task":
         enabled = config.development.enabled
+        check_spike_task_unchecked(args.parent, args.check)
         check_one_task(args.parent, enabled, store)
         built = task_check_given(args.parent, args.check, enabled)
         check_task_checked(built, enabled, record / CONFIG)

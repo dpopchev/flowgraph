@@ -281,7 +281,8 @@ A Task takes a check by the state of the development:
 
 - With the development on, a Task is added with `--check COMMAND`, and the command is refused
   without it. `fgraph complete` runs it, and the Task is completed only when it exits with
-  status 0. A Spike holds one Task, and that Task may take a check or none.
+  status 0. A Spike holds one Task, and the Task of a Spike takes no `--check`: fgraph writes
+  its check, and a `--check` given to it is refused, with the development on or off.
 - The check is meant to fail first. With the development on, `fgraph complete ID --commit SHA`
   runs it at the parent of the first commit of the Task, and refuses the Task when it exits 0
   there: the check "exits 0 before its first work commit". A Task added with `--guard` is the

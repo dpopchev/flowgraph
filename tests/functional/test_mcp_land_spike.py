@@ -49,7 +49,7 @@ def repository(base: Path) -> tuple[FakeGit, Path]:
     spike += ["--hypothesis", "Is the decision of a Spike kept by its landing?"]
     spike += ["--description", "falsified by: x\nbudget: one run"]
     task = ["add", "task", "a task title", "--parent", "Q-0001"]
-    task += ["--output", "changed: work.txt", "--check", "test -f work.txt"]
+    task += ["--output", "changed: work.txt"]
     worktree = path.parent / f"{path.name}.worktrees" / LEAF
     for argv in (spike, task, ["start", "Q-0001"]):
         assert cli(repo, *argv, cwd=path).status == 0

@@ -16,6 +16,11 @@ commit = "5c8519873"
 filed_during = "B-0238"
 amends = "B-0238"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0239 in new repositories of real git, only the fgraph commit timed. The steps as written on main at 5c8519873, 3 of 3: 0.956, 1.233 and 0.980 seconds, exit 0, the commit \"feat: add a\" made, hi then the committed line in ../out.txt, ../err.txt empty; the installed 0.68.0 takes 0.978 seconds for the same. Before the fix main took 18.29 and 17.94 seconds. Beside them on main: stdout into cat 0.854 seconds and into head -c 10 0.927 seconds, both exit 0 with the commit made; the steps of B-0238 still end 141 with the commit made and nothing on stderr; a check that prints 300000 lines into a file leaves them whole and in order, then the committed line; a check that leaves a process printing 2 seconds later, with the output to a file, has that line in the file after 3 seconds. The check each repository holds was read back by the coordinator: \"(sleep 15 &) ; echo hi; test -f a\" for the steps. Not run here: the process left behind when fgraph is read through a pipe, which the lane ran before the landing: it is ended by a broken pipe when it prints later, as the pages now say."
+on = 2026-12-18 21:13:48+00:00
+
 [criterion]
 observed = "The last command prints its real time as about 18 seconds and exits 0 with the commit \"feat: add a\" made: fgraph waits until the sleep 15 the check left behind has ended. With stdout to a file and stderr left as it is the same, 17.94 seconds. fgraph 0.68.0 takes 0.96 to 2.41 seconds for the same commands."
 expected = "The last command prints a real time under 5 seconds and exits 0 with the commit \"feat: add a\" made and \"hi\" in ../out.txt: fgraph goes on once the check itself has ended, with what the check printed until then, and does not wait for a process it left behind."

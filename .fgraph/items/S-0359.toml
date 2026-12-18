@@ -68,3 +68,12 @@ description = "Changes docs/lifecycle.md, tests/functional/test_lifecycle_page.p
 check = "uv run pytest -q tests/functional/test_lifecycle_page.py -k ends && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "docs/lifecycle.md holds one row for each kind of work item with what it ends in, the command that ends it and what is kept, held by a test of tests/functional/test_lifecycle_page.py to the kinds, the four answers of a Risk and the answers of a Spike and of a verify in the code"
 created = 2026-12-18 12:55:18+00:00
+
+[[tasks]]
+id = "T-2093"
+state = "backlog"
+title = "Link docs/lifecycle.md from README.md, docs/quickstart.md and docs/reference.md"
+description = "Changes README.md, docs/quickstart.md, docs/reference.md and tests/functional/test_lifecycle_page.py. The tests come first: the three links exist, the page is plain ASCII, and each mermaid fence of it is a stateDiagram-v2. The page is read once more as a newcomer reads it: each word is said before it is used, and a thing that is a term of the record is called by that term. The files of the earlier Tasks, for a fault the gate finds in them: docs/lifecycle.md, tests/functional/lifecycle_code.py, tests/functional/test_page_links.py. Test names hold the word links here and in no other Task. Read only: tests/functional/test_readme.py, tests/functional/test_reference_headings.py"
+check = "uv run pytest -q tests/functional/test_lifecycle_page.py -k links && uv run ruff check src tests && uv run ruff format --check src tests"
+expected_output = "README.md lists the page under Documentation, docs/quickstart.md ends with a section Read next that links to it and docs/reference.md links to it in its head, each held by a test of tests/functional/test_lifecycle_page.py"
+created = 2026-12-18 12:55:22+00:00

@@ -39,3 +39,15 @@ description = "Changes docs/agents.md, docs/reference.md and docs/domain-model.m
 check = "for f in docs/agents.md docs/reference.md docs/domain-model.md; do grep -qF \"on a thread for each directory they name\" $f || exit 1; done; for f in docs/reference.md docs/domain-model.md; do grep -qF \"does not tell it from an edit of a person\" $f || exit 1; done"
 expected_output = "docs/agents.md, docs/reference.md and docs/domain-model.md each say that the calls that write run on a thread for each directory they name, those of one directory in the order read and those of two side by side; docs/reference.md and docs/domain-model.md say that a commit in a worktree may print the warning of uncommitted changes on main while a landing holds its merge there"
 created = 2026-12-18 18:51:16+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "A commit in a worktree warns that the checkout of main holds changes not committed while a landing holds its merge there, and fgraph cannot tell that merge from an edit of a person: the warning reads git diff --name-only HEAD of main (src/flowgraph/development/checkout_dirty.py), where a merge made with --no-commit shows as staged files. Why it is open: with the writes of two directories side by side (S-0360) a lane meets it at every landing of its session, and telling the two apart needs a new read on the port of the work tree, its adapter and its fake, more than S-0360 holds; S-0360 says it in the docs alone. Two ways, neither tried: no warning while main holds a merge in progress, which silences a merge of a person too; or the warning lists only the files that are not staged while it does. Seen once by lane sonnet-q0029 on 2026-12-18 with its sample, read in the code by drafter sonnet-s0360; noted by the coordinator."
+noted = 2026-12-18 18:51:20+00:00
+mark = "open"
+side = "project"
+about = [
+    "landing",
+    "gate",
+    "lane",
+]

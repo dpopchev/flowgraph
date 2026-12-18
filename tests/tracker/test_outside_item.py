@@ -32,7 +32,7 @@ def counterpart(name: str = "AB#7", state: str = "Doing", tags: str = "") -> See
 
 def test_an_in_progress_counterpart_no_item_names_is_an_outside_item() -> None:
     found = outside_items_of([counterpart()], [NAMED], TRACKER)
-    assert found == (OutsideItem("AB#7", "Impediment", "Doing", "Outside work"),)
+    assert found == (OutsideItem("AB#7", "Impediment", "Doing", "Outside work", "Ada"),)
 
 
 def test_a_counterpart_an_item_names_is_not_an_outside_item() -> None:
@@ -53,6 +53,11 @@ def test_a_tagged_counterpart_is_left_to_its_add_line() -> None:
 
 def test_each_outside_item_is_one_line_of_its_name_outside_type_state_and_title() -> None:
     found = outside_items_of([counterpart()], [NAMED], TRACKER)
+    assert outside_text(found) == "AB#7\toutside\tImpediment\tDoing\tOutside work\n"
+
+
+def test_who_changed_the_item_last_is_not_in_its_line_of_the_pull() -> None:
+    found = (OutsideItem("AB#7", "Impediment", "Doing", "Outside work", "Ada"),)
     assert outside_text(found) == "AB#7\toutside\tImpediment\tDoing\tOutside work\n"
 
 

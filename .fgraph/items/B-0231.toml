@@ -1,0 +1,16 @@
+id = "B-0231"
+state = "backlog"
+title = "A running fgraph watch follows a change of the configuration"
+about = [
+    "frame",
+    "configuration",
+]
+complexity = "low"
+created = 2026-12-18 07:41:10+00:00
+filed_during = "B-0230"
+
+[criterion]
+observed = "Every frame drawn after fgraph config set status.backlog 3 lists 1 item of the Backlog, then ... 3 more, for as long as the watch runs."
+expected = "The first frame drawn after fgraph config set status.backlog 3 lists 3 items of the Backlog, then ... 1 more, as fgraph status run at that moment does."
+steps = "git commit --allow-empty -m init\nfgraph init\nfgraph add story \"A works\" --given g --when w --then t\nfgraph add story \"B works\" --given g --when w --then t\nfgraph add story \"C works\" --given g --when w --then t\nfgraph add story \"D works\" --given g --when w --then t\nfgraph config set status.backlog 1\nfgraph watch -n 1 > ../watch2.out & sleep 3\nfgraph config set status.backlog 3\nsleep 3; kill %1\nfgraph status\ntail -n 10 ../watch2.out"
+seen_on = "a35317716"

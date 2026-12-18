@@ -22,3 +22,12 @@ invariants = [
     "The removed work item is on no line under the Feature",
     "A frame of fgraph watch lists the Feature in the same lines",
 ]
+
+[[tasks]]
+id = "T-2077"
+state = "backlog"
+title = "List the Backlog work items of a Feature in progress under it"
+description = "The tests first, in the new tests/status/text/test_status_feature_backlog.py, one per behavior, seen failing where the behavior is new: the order started, Backlog, completed; two Backlog work items whose order in the Backlog differs from that of their ids; a started work item with only its started Task, and a blocked Task marked !; a Backlog work item on one line alone, [n T] or [], and one that waits on another marked ~ with no line -- depends on under it; a removed one on no line; a Feature in Backlog and a completed one as today; the same lines in a frame of fgraph watch. Then in src/flowgraph/status/feature_lines.py the rows next_to_start become every Backlog row of feature.work_items when the bucket of the Feature is in-progress, each written as the first line work_item_lines gives it, and the docstring of feature_lines says so. The lines of the bucket Backlog itself keep their line -- depends on. The expected text is corrected, nothing else, in tests/status/text/test_status_completed_under.py, tests/status/text/test_status_start_now_feature.py, tests/item/test_status_features.py, tests/functional/test_block_feature.py, tests/functional/test_start_feature.py, tests/functional/test_start_next.py, tests/functional/test_start_next_branch.py, tests/functional/test_status_feature_progress.py and tests/functional/test_unblock_feature.py. Read only: src/flowgraph/status/work_item_lines.py, src/flowgraph/status/text.py, src/flowgraph/status/watch.py. Out of bounds: the JSON of fgraph status, the block Risks."
+check = "uv run pytest -q tests/status/text/test_status_feature_backlog.py"
+expected_output = "src/flowgraph/status/feature_lines.py lists each Backlog work item of a Feature in progress on one line under it, after the started ones and before the completed ones, and tests/status/text/test_status_feature_backlog.py pins it"
+created = 2026-12-18 07:48:51+00:00

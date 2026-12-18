@@ -1,5 +1,5 @@
 id = "F-0060"
-state = "started"
+state = "completed"
 title = "fgraph status and fgraph watch show all the work in progress, as it is now"
 description = "Asked by the developer on 2026-12-18. Left out: a mark for the moment between two Tasks, when none is started; any change to development.parallel, which stays unset by default; the JSON of fgraph status."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 created = 2026-12-18 07:13:30+00:00
 started = 2026-12-18 07:23:45+00:00
+completed = 2026-12-18 12:34:12+00:00
+commit = "7ccc6470c"
 criteria = [
     "A running fgraph watch marks with => the started Task of every started work item, one started after the watch included",
     "A Feature in progress lists every work item it holds that is not removed, with only the started or blocked Task under each",

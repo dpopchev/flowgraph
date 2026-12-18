@@ -3287,8 +3287,12 @@ with it; `fgraph show` writes as before.
 A reader that closes the pipe, as `head` does in `fgraph knowledge | head`, stops only the
 printing: the command goes on, so one that writes has written all of it, and its warnings on
 stderr and a status of its own that is not 0 are kept. A run that ended 0 ends 141, as `git log`
-does, with nothing of fgraph's on stderr. `fgraph watch` ends at its next wait. `fgraph mcp` ends 0 instead, with nothing on
-stderr, once its reader has closed (see its section).
+does, with nothing of fgraph's on stderr. `fgraph watch` ends at its next wait. `fgraph mcp` ends
+0 instead, with nothing on stderr, once its reader has closed (see its section).
+
+Started with stdin, stdout or stderr closed, fgraph opens the null device on that file, as git
+does, so what it writes there is dropped and the command does its work and ends with the status
+it has with the file open.
 
 The headings of status, of a frame and of `fgraph context` are the words
 Backlog, In Progress, Completed and Removed (S-0200, the developer's request of 2026-12-01).

@@ -24,10 +24,12 @@ invariants = [
 
 [[tasks]]
 id = "T-2098"
-state = "started"
+state = "completed"
 title = "Say each word of docs/lifecycle.md where it first stands"
 description = "Changes docs/lifecycle.md and tests/functional/test_lifecycle_page.py. The test comes first and fails for each of the eight words on the page as it is. The words are said in the plain words of a newcomer: the development is the part of fgraph that gives each started work item a branch and lands it, turned on by development.enabled; a decision is what was decided, and why; a standing line is a line that holds until a later one replaces it; closed is completed with a decision and an answer; a worktree is the checkout of a branch in a folder of its own; in trunk mode the work is committed on main itself, run once before it is said. With it: the long line of the section on a Task is wrapped, the start of a work item with no Task is refused in the words fgraph prints, and one sentence after the table of the forms says that fgraph add warns of an item about no term and exits 0. No state, move, attribute, form or end of the page changes. Read only: tests/functional/test_plan_guide.py"
 check = "uv run pytest -q tests/functional/test_lifecycle_page.py -k test_each_word_is_said_where_it_first_stands && uv run pytest -q tests/functional/test_lifecycle_page.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "docs/lifecycle.md says criterion, decision, closed, development, standing line, worktree, branch mode and trunk mode in one sentence each where the word first stands, held by the test test_each_word_is_said_where_it_first_stands of tests/functional/test_lifecycle_page.py"
 created = 2026-12-18 14:44:51+00:00
 started = 2026-12-18 14:57:58+00:00
+completed = 2026-12-18 15:06:49+00:00
+commit = "e7a59c43a9f2b365369984f054a1b65e196147a4"

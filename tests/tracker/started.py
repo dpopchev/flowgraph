@@ -41,9 +41,11 @@ def started(tmp_path: Path) -> FakeGit:
     """The repository at tmp_path / "project", F-0001 and S-0001 started, nothing pushed yet.
 
     The configuration, committed on main before the first add, turns the development on and
-    maps the tracker, its token in a file outside the checkout.
+    maps the tracker, its token in a file outside the checkout. The folder local/ is ignored, as
+    a repository of fgraph ignores it: the snapshot of a pull is kept there.
     """
     repo = FakeGit(tmp_path / "project")
+    repo.ignore("local/")
     record = repo.checkout / ".fgraph"
     record.mkdir()
     development = "[development]\nenabled = true\n"

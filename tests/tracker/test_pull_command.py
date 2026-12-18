@@ -75,6 +75,7 @@ def mapped(repo: FakeGit, resolution: str | None) -> None:
 def pushed(tmp_path: Path, resolution: str | None) -> FakeGit:
     """A record with a Feature, a started Story, a removed Bug and a Story in Backlog, pushed."""
     repo = FakeGit(tmp_path / "project")
+    repo.ignore("local/")
     for argv in (*SETUP, ["add", "story", "Later", *CRITERION]):
         run(list(argv), repo, FakeTracker())
     mapped(repo, resolution)

@@ -28,18 +28,24 @@ invariants = [
 
 [[tasks]]
 id = "T-2119"
-state = "backlog"
+state = "completed"
 title = "Add the snapshot of the outside items with its file adapters"
 description = "Changes src/flowgraph/snapshot.py (new), src/flowgraph/tracker/snapshot_file.py (new), src/flowgraph/tracker/outside_item.py, tests/tracker/test_snapshot.py (new) and tests/tracker/test_outside_item.py. src/flowgraph/snapshot.py is pure: the frozen dataclass Snapshot, the time of the read and its outside items, the type OutsideItem moved here from src/flowgraph/tracker/outside_item.py with one more field, who changed the item last, and the functions between a Snapshot and the table of its file; it stands at the top of the package since the tracker package imports the status package, which will read it. src/flowgraph/tracker/outside_item.py imports the type and fills the new field from what the pull read; outside_text and the line the pull prints do not change, which a test holds. src/flowgraph/tracker/snapshot_file.py holds the named adapters: write_snapshot writes the file whole as TOML, reads it again and puts the earlier content back, or removes the file where there was none, when what it reads differs, raising an error that names the file; read_snapshot gives none for no file and raises an error that names the file for one it cannot read. The file is local/outside.toml beside the directory of the record. The adapters are tested on tmp_path, the put-back with a re-read made to fail. Read only: src/flowgraph/tracker/port.py, src/flowgraph/record/config.py, src/flowgraph/tracker/last.py. Out of bounds: src/flowgraph/status and the key of the configuration."
 check = "uv run pytest tests/tracker/test_snapshot.py tests/tracker/test_outside_item.py -q"
 expected_output = "src/flowgraph/snapshot.py holds the types Snapshot and OutsideItem and their table, and src/flowgraph/tracker/snapshot_file.py reads and writes the file of the snapshot under local/"
 created = 2026-12-18 22:55:19+00:00
+started = 2026-12-18 22:56:36+00:00
+completed = 2026-12-18 23:01:29+00:00
+commit = "4258bbfd00a7bd39647a34bd3e1c93c742a7dccf"
 
 [[tasks]]
 id = "T-2120"
-state = "backlog"
+state = "completed"
 title = "Write the snapshot at each fgraph tracker pull"
 description = "Changes src/flowgraph/command/tracker_pull.py, docs/reference.md, tests/functional/test_tracker_pull_snapshot.py (new), tests/tracker/test_pull_snapshot.py (new), tests/tracker/outside_items.py (new, a helper of the tests), tests/tracker/started.py and tests/tracker/test_pull_command.py, and may change src/flowgraph/snapshot.py, src/flowgraph/tracker/snapshot_file.py, src/flowgraph/tracker/outside_item.py, tests/tracker/test_snapshot.py and tests/tracker/test_outside_item.py of the Task before where the gate asks it. The pull, once it has read the tracker, writes the snapshot with the time of the read, taken from the clock the command is given, and the outside items in progress; a refused read raises before it, so the snapshot stays. Nothing new is printed. The two test files that stand tell the fake of git that local/ is ignored, as a repository of fgraph has it, so their tests that nothing is left uncommitted still hold. The criterion test in tests/functional is the Given, the When and the four invariants of the Story on the fake of tests/tracker/pushed.py. src/flowgraph/command/tracker_pull.py stays at 250 lines or under. docs/reference.md, the paragraph on an outside item in the section of fgraph tracker pull: fgraph writes nothing to the tracker or the record for it, and keeps those in progress in local/outside.toml, a file outside git, with the time of the read. Read only: tests/tracker/moved.py, tests/tracker/pushed.py, tests/tracker/pulled.py. Out of bounds: src/flowgraph/status, fgraph status and the key of the configuration."
 check = "uv run pytest tests/functional/test_tracker_pull_snapshot.py tests/tracker/test_pull_snapshot.py tests/tracker/test_pull_command.py -q"
 expected_output = "src/flowgraph/command/tracker_pull.py writes the snapshot at each pull that read the tracker, under every resolution, before any write of the record, and commits nothing for it"
 created = 2026-12-18 22:55:23+00:00
+started = 2026-12-18 23:01:33+00:00
+completed = 2026-12-18 23:25:27+00:00
+commit = "0ff83e337fd53734f53177e560c56d9c10d52fe5"

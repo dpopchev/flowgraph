@@ -27,6 +27,7 @@ from flowgraph.knowledge import DEVIATION, make_knowledge_line
 from flowgraph.record import Config, Now
 from flowgraph.record.config_file import Resolution
 from flowgraph.record.listing import Bucket
+from flowgraph.snapshot import Snapshot
 from flowgraph.store.store import HELD_KINDS, OpenStore, Store, open_files
 from flowgraph.tracker import push_rows
 from flowgraph.tracker.drift import Drift, DriftRow, New, drifts_of, shown_at
@@ -46,6 +47,7 @@ from flowgraph.tracker.pull import Pulled, Taken, pull_text, pulled
 from flowgraph.tracker.pull_moves import Blocking, moves_last, moves_lines, moves_of, with_moves
 from flowgraph.tracker.push import access_of, token_refused
 from flowgraph.tracker.said import drift_rows, drift_said, push_said
+from flowgraph.tracker.snapshot_file import write_snapshot
 from flowgraph.tracker.team import area_under
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item import Amendment
@@ -169,7 +171,7 @@ def pull_said(
     other state or tag drift is put back under record and asked otherwise (pull_moves).
     The counterparts are read under tracker.area, else the area of tracker.team, read once.
     An item of the tracker in progress that no item of the record names and no tracker.tag-new
-    lists is printed as an outside item after the new items, and nothing is written for it.
+    lists is printed as an outside item after the new items and kept in local/outside.toml.
     Off main it raises NotOnMainError; an unset key (tracker.area when neither it nor the team
     gives one), a refused token and a TrackerError of the read are raised before any write.
     """
@@ -189,7 +191,9 @@ def pull_said(
     pull = with_moves(answered(texts, rows, seen, resolution, answer.ids), moves)
     zone = config.time.zone
     listed = new_text(found, config.tracker, removed_names(seen, config.tracker))
-    listed += outside_text(outside_items_of(seen, rows, config.tracker))
+    outside = outside_items_of(seen, rows, config.tracker)
+    write_snapshot(record, Snapshot(now(), outside))
+    listed += outside_text(outside)
     if not (pull.taken or pull.put_back or moves.removed or moves.blocks or moves.put_back):
         return Said(pull_text(pull, zone, listed=listed))
     ids = {*(each.id for each in pull.taken), *(each.id for each in moves.blocks)}

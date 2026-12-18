@@ -28,3 +28,18 @@ about = [
     "task",
     "check",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph add task refuses a --check given to the Task of a Spike, as its help says, and writes no Task. Why: the one Task of a Spike is proved by its proposed answer, which fgraph checks itself (Q-0021#1) and which another check does not read. Not taken: to keep taking such a check and correct the help, which would keep a record that gives one today working. Decided by the developer on 2026-12-18 (go with your pick)."
+noted = 2026-12-18 16:07:09+00:00
+mark = "standing"
+side = "process"
+about = [
+    "spike",
+    "task",
+    "check",
+]
+supersedes = [
+    "B-0233#1",
+]

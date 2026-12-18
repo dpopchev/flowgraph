@@ -1,5 +1,5 @@
 id = "Q-0027"
-state = "backlog"
+state = "started"
 title = "Whether decision, standing line, branch mode and trunk mode become terms is decided"
 description = "For the open finding of U-0136 on the four words. The answer is given for each word: a term with its meaning and its relation, or none and which term covers it.\nfalsified by: a word used in a second meaning in the help, the documents or the standing lines, or covered by a term already there\nbudget: 1 reading of the help, the documents and the standing lines, 30 minutes"
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-18 15:07:51+00:00
+started = 2026-12-18 15:54:19+00:00
+agent = "haiku-q0027"
 filed_during = "U-0136"
 
 [criterion]

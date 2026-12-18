@@ -1,0 +1,15 @@
+id = "Q-0029"
+state = "backlog"
+title = "Whether the writes of two copies of the record may run side by side in fgraph mcp is decided"
+description = "For the open finding B-0224#4: on 2026-12-18 a write on main through fgraph mcp took more than 2 minutes and was committed 7 seconds after the commit of a lane in another worktree, whose gate had been running; a session and its lanes share one server. Seen again the same day: the gate of a landing ran as a child of that server. First shown: that the wait is the one thread and not the lock of the record, by two calls timed against a slow gate in a throwaway repository. Then one sample edit in a clone. The other ways are named with what each costs: the gate run outside the order of the writes, and leaving it as it is.\nfalsified by: the write on main does not wait once timed alone, or two writes side by side leave a record, a branch or the order of a move and its read wrong\nbudget: 1 hour, one sample edit in a clone, no full suite"
+about = [
+    "mcp-server",
+    "gate",
+    "lane",
+]
+complexity = "medium"
+created = 2026-12-18 18:08:52+00:00
+filed_during = "B-0224"
+
+[criterion]
+hypothesis = "If the one thread that runs the writes of fgraph mcp in the order read (B-0224#2) is what makes a write on main wait for the whole commit of a lane, its gate included, then do the writes of two directories run side by side, each directory in its own order, with every record whole and a move and the read sent with it still in order?"

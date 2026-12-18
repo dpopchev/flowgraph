@@ -40,6 +40,7 @@ from flowgraph.tracker.last import (
     write_last,
 )
 from flowgraph.tracker.new_lines import new_text, removed_names
+from flowgraph.tracker.outside_item import outside_items_of, outside_text
 from flowgraph.tracker.port import OpenTracker, Seen, TokenRefusedError
 from flowgraph.tracker.pull import Pulled, Taken, pull_text, pulled
 from flowgraph.tracker.pull_moves import Blocking, moves_last, moves_lines, moves_of, with_moves
@@ -167,6 +168,8 @@ def pull_said(
     and the blocked tag blocks or unblocks a started work item where its Tasks are written; any
     other state or tag drift is put back under record and asked otherwise (pull_moves).
     The counterparts are read under tracker.area, else the area of tracker.team, read once.
+    A counterpart in progress that no item names and no tracker.tag-new lists is printed as an
+    outside item after the new items, and nothing is written for it.
     Off main it raises NotOnMainError; an unset key (tracker.area when neither it nor the team
     gives one), a refused token and a TrackerError of the read are raised before any write.
     """
@@ -186,6 +189,7 @@ def pull_said(
     pull = with_moves(answered(texts, rows, seen, resolution, answer.ids), moves)
     zone = config.time.zone
     listed = new_text(found, config.tracker, removed_names(seen, config.tracker))
+    listed += outside_text(outside_items_of(seen, rows, config.tracker))
     if not (pull.taken or pull.put_back or moves.removed or moves.blocks or moves.put_back):
         return Said(pull_text(pull, zone, listed=listed))
     ids = {*(each.id for each in pull.taken), *(each.id for each in moves.blocks)}

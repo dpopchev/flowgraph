@@ -5874,6 +5874,18 @@ line is run; `fgraph add spike` refuses the line until then.
 Once that line is run, the item names the counterpart, so the next pull lists
 nothing for it and the next push creates no second counterpart.
 
+A counterpart in the state `tracker.state-in-progress` names, that no item names
+and that no `tracker.tag-new` tag lists, is an outside item. Its line follows the
+new items: its external name, `outside`, its type, its state and its title, as
+the tracker gives them, tab-separated. fgraph maps neither the type nor the state,
+and writes nothing for it; a counterpart in any other state is not listed, and a
+counterpart tagged `tracker.tag-new` is listed by its add line, as above:
+
+```sh
+fgraph tracker pull
+# AB#7	outside	Impediment	Doing	Outside work
+```
+
 A counterpart moved to the state `tracker.state-removed` names removes its item
 under every resolution, on `main`, as `fgraph remove` does, in the same commit
 as `.fgraph/tracker-last.toml`: an item in Backlog, a started work item, whose

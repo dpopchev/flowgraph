@@ -16,6 +16,11 @@ commit = "6b7a83076"
 filed_during = "S-0359"
 amends = "S-0359"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-u0136 on main at 6b7a83076. Each of the eight words is said in the sentence where it first stands in docs/lifecycle.md: criterion (line 25), decision (99), closed (115), development (182), trunk mode (183), worktree and branch mode (189), standing line (355); with the sentence of standing line taken out of a clone's page, test_each_word_is_said_where_it_first_stands fails for that word. Against the page of ded197f62 the 79 rows of its tables and its 3 diagrams are the same, and the 43 tests of that version pass on the new page; the 51 of now pass too."
+on = 2026-12-18 15:13:32+00:00
+
 [criterion]
 given = "docs/lifecycle.md as S-0359 left it, where criterion, decision, closed, development, standing line, worktree, branch mode and trunk mode stand before they are said, or are never said"
 when = "A reader who knows none of the words of fgraph reads docs/lifecycle.md from its first line"

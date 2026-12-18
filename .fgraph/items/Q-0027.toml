@@ -13,3 +13,13 @@ filed_during = "U-0136"
 
 [criterion]
 hypothesis = "If decision, standing line, branch mode and trunk mode mean what docs/lifecycle.md says of them, then do the record, the help of fgraph and the documents use each in that one meaning, and no term already holds it?"
+
+[[tasks]]
+id = "T-2102"
+state = "backlog"
+title = "Compare the uses of the four words with the terms of the record"
+description = "For decision, standing line, branch mode and trunk mode: every meaning the help of fgraph, the documents and the live standing lines use it in, with one example each, and the term that is nearest. The proposal says for each word whether it becomes a term, with its meaning in one sentence and its relation, or which term covers it."
+check = "fgraph show Q-0027 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
+guard = true
+expected_output = "a progress note on the Spike with the proposed answer and decision for each of the four words, and the uses that show it"
+created = 2026-12-18 15:12:04+00:00

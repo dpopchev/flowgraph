@@ -39,7 +39,7 @@ commit = "a06d70b6bcc526b5806add88d1eee3f2be5bd405"
 
 [[tasks]]
 id = "T-2084"
-state = "started"
+state = "completed"
 title = "Correct the tests that print In Progress with no limit"
 description = "The expected text alone is corrected in tests/functional/test_status_configured.py, tests/functional/test_status_backlog_top.py, tests/functional/test_status_board.py, tests/functional/test_status_started_age.py, tests/functional/test_archive_board.py, tests/functional/test_status_task_count.py and tests/functional/test_complete_without_commit.py. A test whose point is a record with no limit sets limits.started to all and keeps its assertion. No file under src/ changes. Read only: tests/functional/command.py, src/flowgraph/status/started_days.py."
 check = "uv run pytest -q tests/functional/test_status_configured.py tests/functional/test_status_backlog_top.py tests/functional/test_status_board.py tests/functional/test_status_started_age.py tests/functional/test_archive_board.py tests/functional/test_status_task_count.py tests/functional/test_complete_without_commit.py && uv run ruff check src tests && uv run ruff format --check src tests"
@@ -47,6 +47,8 @@ guard = true
 expected_output = "tests/functional/test_status_configured.py and the six other files the description names expect the heading, the days and the refusal the default gives"
 created = 2026-12-18 09:45:09+00:00
 started = 2026-12-18 10:16:44+00:00
+completed = 2026-12-18 10:25:44+00:00
+commit = "0e55e675ccc4fd2e06a16b3e595ce36fa8f4e998"
 
 [[tasks]]
 id = "T-2085"

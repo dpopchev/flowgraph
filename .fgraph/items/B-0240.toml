@@ -1,0 +1,17 @@
+id = "B-0240"
+state = "backlog"
+title = "fgraph status in a worktree and its page agree on the inbox it lists"
+description = "Found by drafter sonnet-s0363 on 2026-12-19 while drafting S-0363, run through the code of main at 7545809a8 with steps like these; the steps as written here were not run by the coordinator. The page: docs/reference.md near line 3250. Open, for the developer when it is ordered: which of the two is right. The expected takes the command as right and the page as wrong, the pick of the coordinator, since a note left for the session lies in the checkout of main and the snapshot of S-0363 is read the same way; the other way is that status in a worktree lists the inbox of that worktree, and then the code changes and the snapshot with it."
+about = [
+    "inbox",
+    "worktree",
+]
+complexity = "low"
+created = 2026-12-18 22:54:55+00:00
+filed_during = "S-0363"
+
+[criterion]
+observed = "The last command exits 0 and prints the block Inbox (1) with the note that lies in local/inbox of the checkout of main, while docs/reference.md says of the inbox folder that it is that worktree's own in a worktree of a work item."
+expected = "The last command and docs/reference.md agree: the page says that fgraph status in a worktree of a work item lists the inbox of the checkout of main, and the command exits 0 and prints the block Inbox (1) with that note as it does today."
+steps = "git init -q -b main\ngit commit -q --allow-empty -m init\nfgraph init\nfgraph config set development.enabled true\necho local/ > .gitignore\ngit add .gitignore\ngit commit -q -m ignore\nfgraph add story \"A file a exists\" --given \"no file a\" --when \"the file is added\" --then \"a exists\"\nfgraph add task \"Add the file a\" --parent S-0001 --output \"file a\" --check \"test -f a\"\nfgraph start S-0001\nmkdir -p local/inbox\necho \"a note\" > local/inbox/2026-01-01-note.md\ncd \"$(git worktree list --porcelain | sed -n 's/^worktree //p' | tail -n 1)\"\nfgraph status"
+seen_on = "7545809a8"

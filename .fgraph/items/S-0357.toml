@@ -49,3 +49,14 @@ description = "The tests first, in the new tests/functional/test_status_risks_in
 check = "uv run pytest -q tests/functional/test_status_risks_inbox_cut.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/status/text.py, src/flowgraph/status/risks.py and src/flowgraph/status/tops.py cut the two blocks at their keys, and tests/functional/test_status_risks_inbox_cut.py pins it: 7 of each list 5, then ... 2 more"
 created = 2026-12-18 08:26:42+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The sizes status.risks and status.inbox cut the text alone, and the JSON of fgraph status keeps every open Risk under its key risks and no key for the inbox. Why: F-0060 leaves the JSON out, and an agent that reads it counts the Risks from it. With it: --all lifts both cuts and --backlog neither; the Risks filed first are the ones listed; a started or blocked Risk is in In Progress and is never cut by it; an fgraph older than the release that brings the keys refuses a config.toml that sets one, as it does any key it does not know. The Tasks are the draft of sonnet-s0357 of 2026-12-18 on main at 3e99ef33f (its sample edit: 31 tests fail on their expected text, 12005 passed), three in place of four. Not taken: its fourth Task, whose check the second already meets, and a cut of the key risks in the short JSON. Decided by the coordinator on 2026-12-18 under F-0060#2."
+noted = 2026-12-18 08:26:43+00:00
+side = "project"
+about = [
+    "risk",
+    "inbox",
+    "configuration",
+]

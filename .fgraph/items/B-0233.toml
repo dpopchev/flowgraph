@@ -61,3 +61,15 @@ about = [
 supersedes = [
     "B-0233#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph amend T-nnnn --check still replaces the check of the Task of a Spike, in Backlog on main and once started in its worktree, exit 0 both. Why it is open: B-0233#2 rules fgraph add task alone, and the same reason, that the Task is proved by its proposed answer, speaks against the amend too. Not taken: widening B-0233 to the amend with no word of the developer. Run by drafter sonnet-b0233 on 2026-12-18 on fgraph 0.68.0; noted by the coordinator on 2026-12-18."
+noted = 2026-12-18 16:26:21+00:00
+mark = "open"
+side = "process"
+about = [
+    "spike",
+    "task",
+    "check",
+]

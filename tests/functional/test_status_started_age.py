@@ -24,6 +24,7 @@ ADD_TASK = ["add", "task", "a task title", "--output", "an output"]
 ADD_FEATURE = ["add", "feature", "a feature title", "--criterion", "a criterion"]
 UNDER_FEATURE = ["--parent", "F-0001"]
 LIMIT = ["config", "set", "limits.started", "3"]
+LIFTED = ["config", "set", "limits.started", "all"]
 BLOCK = ["block", "S-0002", "--reason", "no key", "--waiting-on", "developer"]
 COMMANDS = [["status"], ["watch", "--count", "1"]]
 AGE = re.compile(r"[0-9]+d  ")
@@ -63,7 +64,7 @@ def record(
 
 def two_started(cwd: Path, limited: bool = True) -> Path:
     """S-0001 started at START and S-0002 two days later, the limit set or not."""
-    argvs = [*([LIMIT] if limited else []), *story(1), *story(2), ["start", "S-0001"]]
+    argvs = [LIMIT if limited else LIFTED, *story(1), *story(2), ["start", "S-0001"]]
     record(cwd, argvs)
     at_moment(["start", "S-0002"], cwd, START + 2 * DAY)
     return cwd

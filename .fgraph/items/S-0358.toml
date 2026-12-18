@@ -76,12 +76,13 @@ commit = "8d9d9d611a34f42bd1dd295b2d080886f9fbf4b7"
 
 [[tasks]]
 id = "T-2087"
-state = "backlog"
+state = "started"
 title = "Correct the example and the words on development.parallel in the reference"
 description = "Changes the output of T-2086, which is completed, in docs/reference.md alone. The example under fgraph status --backlog that says parallel = 3, S-0001 started, S-0002 waits for S-0001 sets development.parallel and leaves limits.started out, so its heading is In Progress (1) and its line of S-0001 has no days, as before T-2086. The sentence on how the two keys go together calls development.parallel an optional limit of the development, not a stricter one, since it may be the larger number; the rest of the sentence stays. Every other example of the page that sets development.parallel, or a configuration with it, is read once more for the same fault."
 check = "! grep -q \"optional, stricter\" docs/reference.md && grep -A 12 \"parallel = 3, S-0001 started, S-0002 waits for\" docs/reference.md | grep -qx \"# In Progress (1)\""
 expected_output = "docs/reference.md heads the example whose record sets parallel = 3 with In Progress (1), its started line with no days, and no longer calls development.parallel a stricter limit"
 created = 2026-12-18 12:08:36+00:00
+started = 2026-12-18 12:09:04+00:00
 
 [[knowledge]]
 kind = "decision"

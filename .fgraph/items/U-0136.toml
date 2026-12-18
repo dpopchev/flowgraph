@@ -1,5 +1,5 @@
 id = "U-0136"
-state = "backlog"
+state = "started"
 title = "Cut the words docs/lifecycle.md uses before it says them from eight to none"
 description = "From the reading of runner sonnet-s0359 on 2026-12-18, at ded197f62. With it, in the same file: the one line of the section on a Task that runs past the others is wrapped, the refusal of a start with no Task is given in the words fgraph prints, and one sentence says that fgraph add warns of an item about no term, which the 11 commands of the page do. Counted by one reading; U-0133#5 says that each new reading of a page finds a few more, so the eight are the measure and not a new reading."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-18 14:34:44+00:00
+started = 2026-12-18 14:57:11+00:00
+agent = "haiku-u0136"
 filed_during = "S-0359"
 amends = "S-0359"
 

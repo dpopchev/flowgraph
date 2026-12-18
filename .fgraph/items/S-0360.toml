@@ -26,13 +26,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2109"
-state = "started"
+state = "completed"
 title = "Run the writes of fgraph mcp on one thread for each record they name"
 description = "Changes src/flowgraph/mcp/stdio.py: a function tool_directory gives the key of a call, and serve_lines keeps one single-thread executor for each key in place of the one of today; a directory that is no text, is blank or holds a NUL byte gives the key of no directory and crashes nothing; the docstring of serve_lines says it. The key is the record the directory locates, the nearest folder above it that holds .fgraph, found as the commands find it, else its real path: a call naming the checkout and one naming a folder under it share one order, as they do today, and do not meet at the lock of the record, which gives up after 10 seconds. That part was not tried by the draft: if it needs more than a small function, it is left out and said in the hand-back. Adds tests/mcp/stdio/test_directory_threads.py -- the four invariants of S-0360 on serve_lines with run_command, the clock and events injected, no sleep and no process, the spellings of one directory (relative, a trailing slash, a symlink, a folder under it), the six calls with no usable directory, the end of the input and the client gone with two directories in flight -- and tests/mcp/stdio/test_writes_own_output.py: two writes at one time each get their own text of sys.stdout and sys.stderr. Seen failing first: the write on main held by the write of the worktree, the calls with no usable directory, the client gone and the own output; the tests of the order of one directory and of the read hold on main already and are shown red by breaking the code once. Read only: src/flowgraph/mcp/streams.py, src/flowgraph/mcp/protocol.py, src/flowgraph/mcp/tools.py, tests/mcp/stdio/test_concurrent_calls.py, tests/mcp/stdio/test_closed_reader.py"
 check = "uv run pytest -q tests/mcp/stdio/test_directory_threads.py tests/mcp/stdio/test_writes_own_output.py"
 expected_output = "src/flowgraph/mcp/stdio.py: serve_lines runs a write on one thread for each directory its call names, by its real path, two paths into one record sharing one thread, a call with no usable directory on a thread of its own, and every thread ended when the input ends or the client is gone; tests/mcp/stdio/test_directory_threads.py and tests/mcp/stdio/test_writes_own_output.py hold it"
 created = 2026-12-18 18:51:11+00:00
 started = 2026-12-18 18:52:08+00:00
+completed = 2026-12-18 18:58:36+00:00
+commit = "206c3e0545a397d0024bb305e16d7f3d749b37c8"
 
 [[tasks]]
 id = "T-2110"

@@ -17,6 +17,11 @@ completed = 2026-12-18 09:15:20+00:00
 agent = "sonnet-s0357"
 commit = "b2e20a2cc"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0357 on main at b2e20a2cc in one throwaway repository of real git that holds 7 in Backlog, 7 completed, 7 removed, 7 open Risks and 7 notes, no status key set. (1) Inbox (7), Risks (7), Backlog (7), Completed (7) and Removed (7) each list 5, then ... 2 more. (2) With status.risks and status.inbox at 3 the two list 3, then ... 4 more, the others unchanged; at all, every one. (3) fgraph config set status.inbox 0 and status.backlog 0 each exit 2 with \"is 0: it takes a count of lines of 1 or more, or all\"; config.toml, git log and git status are the same before and after. (4) fgraph watch --count 1 printed the same text under its two head lines in each step, compared with cmp. Beside it: --all lists every item of the five, --backlog the Backlog alone."
+on = 2026-12-18 09:19:14+00:00
+
 [criterion]
 given = "A record with no status key configured that holds 7 items in Backlog, 7 completed, 7 removed, 7 open Risks and 7 notes in local/inbox/"
 when = "The developer runs fgraph status"

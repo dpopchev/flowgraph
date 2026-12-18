@@ -14,6 +14,11 @@ commit = "0a67ab3b8"
 filed_during = "B-0234"
 amends = "B-0234"
 
+[verified]
+answer = "yes"
+text = "Read by the coordinator on main at 0a67ab3b8. docs/reference.md, in the section of fgraph mcp, and docs/domain-model.md both say that the first reply that is refused shows that the reader has closed, that the calls read by then still run, and that the server ends at the next line or at the end of its input, the reference with the status 0 and the model with exits 0; the words \"no call is started once a reply is refused\" are gone. The landing changes these two pages and no file under src or tests. The behavior they describe is the one runner haiku-b0234 saw on main at c45764be6."
+on = 2026-12-18 16:27:17+00:00
+
 [criterion]
 given = "docs/reference.md and docs/domain-model.md as B-0234 left them: the first says that no call is started once a reply is refused, the second that fgraph mcp exits 0 once the reader of its output has closed"
 when = "A reader looks up what fgraph mcp does when its client goes away"

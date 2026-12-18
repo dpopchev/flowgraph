@@ -163,6 +163,7 @@ PROCESS_TESTS = (
     "tests/functional/test_starts_at_one_time.py::TestTwoStartsAtOneTimeAsProcesses",
     "tests/status/watch/test_pipe.py",
     "tests/functional/test_reader_gone.py::test_fgraph_into_a_reader_that_has_closed_exits_141_and_writes_nothing_on_stderr",
+    "tests/functional/test_reader_gone_check.py::test_a_commit_into_a_reader_that_closes_during_its_check_is_made_and_exits_141",
     "tests/functional/test_mcp_closed_reader.py::test_fgraph_mcp_whose_reader_has_closed_exits_0_and_writes_nothing_to_stderr",
     "tests/functional/test_closed_streams.py::test_a_success_with_stderr_closed_exits_0_as_a_process",
     "tests/functional/test_closed_streams.py::test_a_refusal_with_stderr_closed_exits_2_as_a_process",

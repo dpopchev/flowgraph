@@ -14,6 +14,7 @@ from pathlib import Path
 from flowgraph.cli import open_files, open_git, read_config, record_named, run, run_gate, run_quiet
 from flowgraph.command.seed import Edges, init_repository, listed, seeded
 from flowgraph.development.gate import run_gate_tail
+from flowgraph.development.relay import run_relayed
 from flowgraph.mcp.stdio import serve_stdio
 from flowgraph.reader_gone import (
     READER_GONE,
@@ -77,6 +78,19 @@ def open_closed_streams(
             set_stream(name, make_stream(number, mode))
 
 
+def flush_stderr(text: str) -> None:
+    """Adapter: write the text to stderr and flush it, so a partial line of a check is seen.
+
+    A refusal of the pipe points stderr at the null device, so the flush at exit prints nothing.
+    """
+    try:
+        sys.stderr.write(text)
+        sys.stderr.flush()
+    except BrokenPipeError:
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stderr.fileno())
+        raise
+
+
 def main() -> None:
     """Run the command in the working directory of the process, on its arguments and streams.
 
@@ -90,6 +104,9 @@ def main() -> None:
     for stream in (sys.stdout, sys.stderr):
         if isinstance(stream, io.TextIOWrapper):
             stream.reconfigure(errors="backslashreplace")
+    reader = Reader()
+    write = kept_writing(reader, partial(print, end="", flush=True))
+    relay = partial(run_relayed, write=write, write_error=kept_writing(Reader(), flush_stderr))
     fgraph = partial(
         run,
         is_dir=Path.is_dir,
@@ -98,8 +115,8 @@ def main() -> None:
         now=lambda: datetime.now(UTC),
         wait=time.sleep,
         load_config=read_config,
-        run_gate=run_gate,
-        run_check=run_gate,
+        run_gate=relay,
+        run_check=relay,
         run_red=run_quiet,
         make_dir=Path.mkdir,
         remove_dir=Path.rmdir,
@@ -108,17 +125,16 @@ def main() -> None:
         version=partial(importlib.metadata.version, "flowgraph"),
         open_tracker=open_azure,
     )
-    reader = Reader()
     try:
         status = fgraph(
             sys.argv[1:],
             Path.cwd(),
-            write=kept_writing(reader, partial(print, end="", flush=True)),
+            write=write,
             wait=ending_waits(reader, time.sleep),
             write_error=sys.stderr.write,
             width=terminal_width,
             height=terminal_height,
-            serve=partial(serve_stdio, partial(fgraph, run_gate=run_gate_tail)),
+            serve=partial(serve_stdio, partial(fgraph, run_gate=run_gate_tail, run_check=run_gate)),
             seed=partial(seeded, fgraph, Edges(listed, init_repository), os.environ),
         )
     except BrokenPipeError:

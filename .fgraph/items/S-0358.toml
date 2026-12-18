@@ -52,13 +52,15 @@ commit = "0e55e675ccc4fd2e06a16b3e595ce36fa8f4e998"
 
 [[tasks]]
 id = "T-2085"
-state = "started"
+state = "completed"
 title = "Name limits.started in the line of fgraph goal"
 description = "With development.parallel left out the line says that as many are started at once as can start, development.parallel setting no limit, which the default of limits.started makes false. The tests first, each with limits_started in its name, in tests/goal/test_line.py and tests/functional/test_goal.py: the smaller of the two limits is printed with the name of its key; with neither, the words of today. Then src/flowgraph/goal/model.py, src/flowgraph/goal/read.py and the one caller in src/flowgraph/parser/views.py. With development.parallel alone set the line is as today. Read only: src/flowgraph/record/limits.py."
 check = "uv run pytest -q tests/goal/test_line.py tests/functional/test_goal.py -k limits_started && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/goal/model.py says at most 3 at once as limits.started says where development.parallel is not set"
 created = 2026-12-18 09:45:15+00:00
 started = 2026-12-18 10:25:52+00:00
+completed = 2026-12-18 10:33:22+00:00
+commit = "2b10e6cdfbc5ad730d350ca1ca26623c6959e74e"
 
 [[tasks]]
 id = "T-2086"

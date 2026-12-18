@@ -52,6 +52,8 @@ def test_a_configuration_without_a_key_written_lists_every_key_at_its_default() 
         'status.in-progress = "all"\n'
         "status.completed = 5\n"
         "status.removed = 5\n"
+        "status.risks = 5\n"
+        "status.inbox = 5\n"
         'watch.buckets = "backlog, in-progress, completed, removed"\n'
         "time.zone = none\n"
         "tracker.name = none\n"
@@ -111,6 +113,8 @@ def test_a_configuration_with_every_key_written_lists_each_as_the_file_writes_it
         "status.in-progress = 2\n"
         'status.completed = "all"\n'
         "status.removed = 1\n"
+        "status.risks = 5\n"
+        "status.inbox = 5\n"
         'watch.buckets = "backlog, completed"\n'
         "time.zone = none\n"
         "tracker.name = none\n"

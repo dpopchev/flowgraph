@@ -6139,6 +6139,8 @@ fgraph config show
 # status.in-progress = "all"
 # status.completed = 5
 # status.removed = 5
+# status.risks = 5
+# status.inbox = 5
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
 # tracker.name = none
@@ -6182,10 +6184,12 @@ complexity exits 2 with `S-0002 has no complexity to start with: set it with
 fgraph amend S-0002 --complexity low, medium or high`, and `fgraph status`
 marks no such work item.
 
-The four keys of `[status]` say how many lines `fgraph status` and `fgraph watch`
-list under each bucket, the first ones, `all` for every one; left out they are 1,
-`all`, 5 and 5, the frame of F-0017. A flag wins over a key for that run: `--all`
-lists every line of every bucket and `--backlog` the whole Backlog.
+The six keys of `[status]` say how many lines `fgraph status` and `fgraph watch`
+list under each bucket and under the blocks Risks and Inbox, the first ones, `all`
+for every one; left out they are 5, `all`, 5, 5, 5 and 5 (`backlog`, `in-progress`,
+`completed`, `removed`, `risks`, `inbox`), the frame of F-0017. A flag wins over a
+key for that run: `--all` lists every line of every bucket and block and `--backlog`
+the whole Backlog alone.
 `fgraph status --format json` lists every item whatever they say.
 `watch.buckets` names the buckets a frame of `fgraph watch` shows, `backlog`,
 `in-progress`, `completed` and `removed`, in the order of the flow whatever the
@@ -6236,6 +6240,8 @@ fgraph config show
 # status.in-progress = "all"
 # status.completed = 5
 # status.removed = 5
+# status.risks = 5
+# status.inbox = 5
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
 # tracker.name = none
@@ -6297,6 +6303,8 @@ so `fgraph config set development.gate true` names the command `true`:
 | `status.in-progress`   | a whole number of 1 or more, or `all`                      | `fgraph config set status.in-progress all`        |
 | `status.completed`     | a whole number of 1 or more, or `all`                      | `fgraph config set status.completed 10`           |
 | `status.removed`       | a whole number of 1 or more, or `all`                      | `fgraph config set status.removed 5`              |
+| `status.risks`         | a whole number of 1 or more, or `all`                      | `fgraph config set status.risks 3`                |
+| `status.inbox`         | a whole number of 1 or more, or `all`                      | `fgraph config set status.inbox 3`                |
 | `watch.buckets`        | the buckets to show, separated by commas                   | `fgraph config set watch.buckets "backlog, in-progress"` |
 | `time.zone`            | an IANA time zone name, as `Europe/Sofia`                  | `fgraph config set time.zone Europe/Sofia`        |
 | `tracker.name`         | `azure-devops`                                             | `fgraph config set tracker.name azure-devops`     |

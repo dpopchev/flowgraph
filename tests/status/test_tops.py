@@ -27,7 +27,7 @@ CONFIGURED = Tops(2, 4, 3, 5)
 
 
 def test_the_lines_the_configuration_sets_are_the_tops() -> None:
-    lists = StatusLists(Lines(2), ALL_LINES, Lines(3), Lines(5))
+    lists = StatusLists(Lines(2), ALL_LINES, Lines(3), Lines(5), Lines(5), Lines(5))
     assert tops_of(lists) == Tops(2, None, 3, 5)
 
 

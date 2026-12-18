@@ -36,3 +36,13 @@ about = [
     "frame",
     "configuration",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The one Task of B-0230 is the draft of sonnet-b0230 of 2026-12-18 on main at 9170e8d7a, agreed by the coordinator: the store of a watch is composed at each frame, so the answers of git are kept for one frame alone. With the sample edit the whole suite gave 12008 passed and 2 skipped, and the new test failed without it on the missing => line. The steps of B-0230 run as written on fgraph 0.67.0 show the observed. Changed from the draft: the docstring of src/flowgraph/development/remembered_git.py is in the Task. Not taken: forgetting the kept answers at each frame, which would pass a handle through three interfaces."
+noted = 2026-12-18 07:23:36+00:00
+side = "project"
+about = [
+    "frame",
+    "worktree",
+]

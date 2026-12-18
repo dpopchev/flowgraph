@@ -32,9 +32,10 @@ commit = "39f0d5fd5ac0f95cac95bf844f9b12189359e69c"
 
 [[tasks]]
 id = "T-2117"
-state = "backlog"
+state = "started"
 title = "Print the outside items in progress in fgraph tracker pull"
 description = "Changes src/flowgraph/command/tracker_pull.py, docs/reference.md, tests/tracker/test_pull_outside.py (new) and tests/functional/test_tracker_pull_outside.py (new), and may change src/flowgraph/tracker/outside_item.py and tests/tracker/test_outside_item.py of the Task before where the gate asks it. The pull lists the outside lines after the new lines and the drifts asked; the line that says the record and the tracker are in step is still printed only when nothing is listed. The tests: an outside item in progress is a line; it comes after the drifts asked; one not in progress, one removed and a tagged one printed once by its add line stay as they are; the pull writes nothing for an outside item, counted on the fake of the port and on the head of main. The criterion test in tests/functional uses the fake of tests/tracker/pushed.py: the Given, the When and the Then of the Story. docs/reference.md, the section of fgraph tracker pull: one short paragraph and a sample line, saying what an outside item is, that fgraph writes nothing to it, and that a tagged one is listed by its add line instead. Read only: src/flowgraph/tracker/drift.py, src/flowgraph/tracker/pull.py, src/flowgraph/tracker/new_lines.py, tests/tracker/moved.py, tests/tracker/pulled.py, tests/tracker/pushed.py. Out of bounds: the snapshot, fgraph status and docs/guides."
 check = "uv run pytest tests/functional/test_tracker_pull_outside.py tests/tracker/test_pull_outside.py -q"
 expected_output = "src/flowgraph/command/tracker_pull.py prints, after the new lines and the drifts asked, one line for each outside item in progress and nothing when there is none, with the record and the tracker unchanged"
 created = 2026-12-18 21:43:22+00:00
+started = 2026-12-18 21:47:20+00:00

@@ -27,13 +27,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2080"
-state = "started"
+state = "completed"
 title = "Raise the default of status.backlog to 5"
 description = "The tests first, in the new tests/functional/test_status_five_lines.py, with nothing configured: 7 items in Backlog, 7 completed and 7 removed each list 5, then ... 2 more, the heading counting 7, the Backlog with its lines of what can start and the next as today; the same in a frame of fgraph watch on the fake clock. Then the one default in src/flowgraph/record/listing.py. Documents: docs/reference.md (the sentence that the first line of the Backlog alone is listed, its example, the defaults left out, the commented default in the two listings of the keys) and docs/domain-model.md where it names the default. The expected text alone is corrected in tests/across/test_show_config.py, tests/record/config/test_listing.py, tests/status/test_tops.py, tests/functional/test_config_command.py, tests/functional/test_config_equal_to_main.py, tests/functional/test_init_config.py, tests/functional/test_mcp_status_short.py, tests/functional/test_risks_block.py, tests/functional/test_status_backlog_top.py, tests/functional/test_status_configured.py, tests/functional/test_status_more_lines.py, tests/functional/test_status_next.py, tests/functional/test_status_next_line.py, tests/functional/test_status_no_start_mark.py, tests/functional/test_status_task_count.py and tests/functional/test_watch.py; a test whose point is the cut at 1 sets status.backlog to 1 and keeps its assertion. Read only: src/flowgraph/status/text.py, src/flowgraph/status/tops.py."
 check = "uv run pytest -q tests/functional/test_status_five_lines.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/record/listing.py holds 5 as the default of the Backlog, and tests/functional/test_status_five_lines.py pins it: a Backlog of 7 lists 5 items, then ... 2 more, in fgraph status and in a frame of fgraph watch"
 created = 2026-12-18 08:26:39+00:00
 started = 2026-12-18 08:27:03+00:00
+completed = 2026-12-18 08:46:04+00:00
+commit = "745e671f3a604ef8022a8b316e540702cbc96676"
 
 [[tasks]]
 id = "T-2081"

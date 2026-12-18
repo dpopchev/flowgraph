@@ -1,0 +1,23 @@
+id = "S-0360"
+state = "backlog"
+title = "Cut the wait of a write through fgraph mcp behind the gate of another directory from the whole gate to none"
+description = "From the decision Q-0029#1: one thread of writes for each directory a call names, by its real path, in place of the one thread of B-0224#2; the read that waits 2 seconds is kept. The sample of lane sonnet-q0029 changes serve_lines alone, 53 lines of diff, with tests/mcp passing. Its draft shows first that nothing a write uses is of the whole process -- the working directory, the environment, the streams a call takes -- since two writes now run at one time. At its landing B-0224#2 is superseded by a line that governs the same two files. Seen in the Spike and settled here: a commit in a worktree while a landing runs its gate on main prints the warning that the checkout of main holds changes not committed, which is the merge the landing holds. Adjacent scope left out: the gate of a landing, which still holds the other writes of main."
+about = [
+    "mcp-server",
+    "gate",
+    "lane",
+]
+complexity = "medium"
+created = 2026-12-18 18:39:46+00:00
+filed_during = "Q-0029"
+amends = "B-0224"
+
+[criterion]
+given = "One fgraph mcp serves a session on main and a lane in the worktree of a started work item, and a commit of the lane runs a gate of 20 seconds"
+when = "A tool that writes is called for main while that gate runs"
+invariants = [
+    "The write on main is answered before the gate of the worktree ends, and both records are whole",
+    "Two writes that name one directory are run in the order read, the second after the first has ended",
+    "A read sent after a move of its directory is answered with that move in it, as before",
+    "A write that names no directory, or one that is no record, is answered as before and holds no other write",
+]

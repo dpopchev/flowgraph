@@ -59,3 +59,13 @@ description = "docs/reference.md: the section on the two keys of limits, which s
 check = "grep -q \"In Progress (1/3)\" docs/guides/plan-and-deliver.md && uv run pytest -q tests/functional/test_quickstart.py tests/functional/test_guides.py tests/across/test_keys_in_docs.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "docs/reference.md says that limits.started is 3 when left out, lifted by all and left to development.parallel where that is set, and docs/guides/plan-and-deliver.md heads In Progress (1/3)"
 created = 2026-12-18 09:45:20+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "limits.started left out is 3 only where development.parallel is not set; where it is set, trunk mode included, no default applies and the repository starts as many as before. Why: the developer agreed to a default on the word that only a repository with no limit today would see a fourth start refused, and one that sets development.parallel to 5 limits itself already. With it: such a repository has no (n/m) in its heading until it sets limits.started; a blocked work item unblocked over the limit is not refused, as before; fgraph goal names the key of the limit it prints. The Given of S-0358 says so and a fifth invariant is added, before its start. The Tasks are the draft of sonnet-s0358 of 2026-12-18 on main at ed616f79f (its sample edit: 153 tests of 77 files fail, 37 with the limit lifted in the test helper), four in place of five. Not taken: the number of development.parallel as the default, which would mix two ways of counting a blocked work item. Decided by the coordinator on 2026-12-18 under F-0060#2."
+noted = 2026-12-18 09:45:27+00:00
+side = "project"
+about = [
+    "limit",
+    "configuration",
+]

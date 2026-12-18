@@ -165,7 +165,8 @@ def test_a_feature_placed_in_the_queue_that_left_the_backlog_is_listed_once_unde
 def test_a_started_feature_is_listed_under_in_progress_though_no_work_item_of_it_is_begun() -> None:
     rows = [story(1, "backlog", "F-0001")]
     assert status_item(store(rows, [started_feature(feature(1), DAY[2])])) == (
-        "Backlog (0)\nIn Progress (1)\n  F-0001  0/1 W  feature 1\n    S-0001  []  title 1\nCompleted (0)\n"
+        "Backlog (0)\nIn Progress (1)\n  F-0001  0/1 W  feature 1\n"
+        "    S-0001  []  title 1\nCompleted (0)\n"
     )
 
 

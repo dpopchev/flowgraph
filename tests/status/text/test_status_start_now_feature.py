@@ -53,7 +53,7 @@ def test_each_work_item_that_can_start_is_listed_under_its_feature_after_the_sta
     ]
 
 
-def test_a_work_item_not_able_to_start_is_not_listed_under_its_feature() -> None:
+def test_a_work_item_not_able_to_start_is_listed_after_the_started_ones_under_its_feature() -> None:
     plain = feature(1, [FIRST, story(2)], [FIRST])
     assert progress([plain])[1:] == [
         "    S-0001  0/0 T  a title",

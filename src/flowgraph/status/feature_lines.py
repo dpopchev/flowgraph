@@ -31,12 +31,12 @@ def feature_lines(feature: FeatureRow) -> str:
     bucket, marked `~` when it waits, with no line `-- depends on` below it; under a Feature in
     another bucket only those that can start are listed, whole. A completed work item of a
     Feature in progress stays listed under it, after those, with no descent to its Tasks. A
-    blocked one is marked `!` before its id, with what it waits on and why on a line of its own below it, under its id
-    (S-0135). So is one whose work item is blocked or holds a blocked Task, with what the first
-    such says, as the line of it does: read from the rows at each listing, and kept nowhere. The
-    block of the Feature itself comes first, then that of a work item, then that of a Task. A
-    removed one is listed as a removed work item is, its reason on a line of its own below it,
-    under its id, without the progress: its work items have no line.
+    blocked one is marked `!` before its id, with what it waits on and why on a line of its own
+    below it, under its id (S-0135). So is one whose work item is blocked or holds a blocked
+    Task, with what the first such says, as the line of it does: read from the rows at each
+    listing, and kept nowhere. The block of the Feature itself comes first, then that of a work
+    item, then that of a Task. A removed one is listed as a removed work item is, its reason on
+    a line of its own below it, under its id, without the progress: its work items have no line.
     """
     if feature.reason:
         return f"{added_below(f'  {feature.id}  {feature.title}', feature.reason)}\n"

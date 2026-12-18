@@ -1,0 +1,21 @@
+id = "S-0363"
+state = "backlog"
+title = "fgraph status shows the outside items in progress that the last pull saw"
+description = "The second Story of the tree of Q-0028, agreed by the developer on 2026-12-18. fgraph tracker pull writes the outside items it read in progress to the snapshot, one file outside git under local/, with the time of the read; status reads that file as it reads the inbox and makes no call. Each line holds the external name, the type, the state, the title and who changed it last. The block takes 5 lines by default, by a key of its own as S-0357#3 rules for Inbox and Risks, and fgraph status --all lists every one; the JSON of status takes a key for them. With no snapshot the block is absent. An outside item is no row of the store, so the limit, the order of the Backlog, a start and a release never see it. Open for its draft: the name of the key, and whether status in a worktree shows the block. Adjacent scope left out: a count of asked drifts in status, and telling which outside items moved since the last pull."
+about = [
+    "tracker",
+    "outside-item",
+    "snapshot",
+    "limit",
+]
+complexity = "medium"
+created = 2026-12-18 21:35:04+00:00
+depends_on = [
+    "S-0362",
+]
+filed_during = "Q-0028"
+
+[criterion]
+given = "A record with 1 started work item whose last fgraph tracker pull read 7 outside items in progress"
+when = "fgraph status is run, then one frame of fgraph watch"
+then = "After In Progress, which is headed (1/3), a block Outside in progress (7) with the age of that pull lists 5 lines and then the line for 2 more, and no call is made to the tracker"

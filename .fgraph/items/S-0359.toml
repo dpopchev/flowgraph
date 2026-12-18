@@ -138,3 +138,16 @@ about = [
     "blocked",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed: that the meaning of the term blocked leaves a Task out is the Upkeep U-0138 and is no longer open here. Filed on the word of the developer of 2026-12-18 (put those in the backlog)."
+noted = 2026-12-18 18:09:39+00:00
+side = "process"
+about = [
+    "blocked",
+    "task",
+]
+supersedes = [
+    "S-0359#2",
+]

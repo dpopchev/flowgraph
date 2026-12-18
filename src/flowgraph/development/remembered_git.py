@@ -1,6 +1,7 @@
 """open_git remembered for one run: git is asked once for what it answers again (U-0124).
 
-The memo lives as long as the open_git it wraps is held, one run of the composition of the stores.
+The memo lives as long as the open_git it wraps is held, one run of the composition of the stores;
+a watch composes its stores at each frame, so its answers last one frame.
 It keeps the work tree of a directory, none included, and the answers of current_branch,
 find_worktree, find_worktrees and ignores, once per arguments; find_branches is answered from
 one listing of every branch, filtered by the pattern, when git would match it as fnmatch does.

@@ -203,7 +203,8 @@ def run(
                     store = viewed(store, args, config, now)
                     check_relations(path, store, held)
                     if args.command == "watch":
-                        watch_frames(args, store, write, wait, width, height, config, now, path)
+                        compose = partial(composed, path, open_git, open_store)
+                        watch_frames(args, compose, write, wait, width, height, config, now, path)
                         return 0
                     if args.command == "flow":
                         write(flow_said(args, store, now(), path, cwd, open_git, config))

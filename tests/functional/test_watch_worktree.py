@@ -158,3 +158,20 @@ class TestWorktreesListTheRecordOfMain:
         assert (
             "  S-0003  [1 T]  title 3" in fgraph(["status"], tmp_path / worktree).out.splitlines()
         )
+
+
+def test_a_watch_marks_the_task_started_in_a_worktree_made_after_its_first_frame(
+    checkout: Path, tmp_path: Path, repo: FakeGit, fgraph: Callable[..., Outcome]
+) -> None:
+    fgraph(story(4), checkout)
+    fgraph(task("S-0004"), checkout)
+
+    def start_in_between(seconds: float) -> None:
+        fgraph(["start", "S-0004"], checkout)
+        fgraph(["start", "T-0004"], tmp_path / "project.worktrees" / "S-0004-title-4")
+
+    watched = fgraph_on_fake(
+        ["watch", "--count", "2", "-n", "1"], checkout, repo, wait=start_in_between
+    )
+    shown = watched.out
+    assert "    => T-0004  a task title" in shown.splitlines()

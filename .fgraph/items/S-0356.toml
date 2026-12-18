@@ -39,16 +39,13 @@ commit = "adc89860f63bebe434755ca61a1c58ec86549540"
 
 [[tasks]]
 id = "T-2078"
-state = "blocked"
+state = "started"
 title = "Describe the work items under a Feature in progress in the reference"
 description = "In docs/reference.md, under fgraph status: the sentence that its work items in Backlog are listed on no line of their own is replaced by one that holds, on one line of the file, the words: lists every work item in Backlog it holds; it says each takes one line, after the started ones and before the completed ones, marked ~ when it waits, whether or not it can start, and that fgraph show says what it waits on. The example below it gains such a line, copied from a run. docs/guides/plan-and-deliver.md is changed the same way where one of its blocks prints a Feature in progress that holds a work item in Backlog, and left alone where none does. Read only: README.md, src/flowgraph/status/feature_lines.py."
 check = "grep -q \"lists every work item in Backlog it holds\" docs/reference.md"
 expected_output = "docs/reference.md says that a Feature in progress lists every work item in Backlog it holds, and its example of fgraph status shows one"
 created = 2026-12-18 07:48:53+00:00
 started = 2026-12-18 07:56:45+00:00
-since = 2026-12-18 08:02:55+00:00
-reason = "gate make check fails on E501 in files of T-2077 (src/flowgraph/status/feature_lines.py, tests/item/test_status_features.py), which the brief of T-2078 does not name; the fix is in the worktree uncommitted, with docs/reference.md; needs a Task naming those two files, or the brief of T-2078 amended"
-waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-2079"

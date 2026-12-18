@@ -23,7 +23,7 @@ seen_on = "fgraph 0.67.0"
 
 [[tasks]]
 id = "T-2101"
-state = "started"
+state = "completed"
 title = "Test fgraph mcp started with its stdin or its stdout closed"
 description = "Changes tests/functional/test_closed_streams.py and tests/conftest.py (its entries of PROCESS_TESTS). A guard: the start that B-0235 gives main() opens the null device on a closed stream before fgraph mcp reads it, so the test is expected to pass on its first run. If one of the two fails, the Task is blocked and handed back, and the fix becomes a Task of its own in src/flowgraph/mcp/stdio.py, whose sample guard on os.dup(0) is kept in the draft of haiku-b0236. With stdout closed, fgraph mcp ended 1 with a traceback of OSError on 0.67.0 too, seen by that draft. Read only: src/flowgraph/entry.py, src/flowgraph/mcp/stdio.py"
 check = "uv run pytest -q tests/functional/test_closed_streams.py -k mcp && uv run ruff check src tests && uv run ruff format --check src tests"
@@ -31,3 +31,5 @@ guard = true
 expected_output = "tests/functional/test_closed_streams.py holds that fgraph mcp started with its stdin closed, and with its stdout closed and its input at its end, ends 0 with nothing on stderr"
 created = 2026-12-18 15:06:52+00:00
 started = 2026-12-18 15:43:24+00:00
+completed = 2026-12-18 15:48:57+00:00
+commit = "6611a0f886d98b74ce42c872cdebef49927690f1"

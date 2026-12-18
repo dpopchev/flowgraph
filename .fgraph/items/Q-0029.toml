@@ -18,10 +18,11 @@ hypothesis = "If the one thread that runs the writes of fgraph mcp in the order 
 
 [[tasks]]
 id = "T-2108"
-state = "backlog"
+state = "started"
 title = "Time a write on main against the gate of a lane"
 description = "Two calls through one server of the tool, in a throwaway repository with a slow gate: a commit in a worktree and a write on main sent while its gate runs. Then the same with the sample edit. The other ways are named with what each costs. The note ends with the observation that would change the proposal."
 check = "fgraph show Q-0029 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
 guard = true
 expected_output = "a progress note on the Spike with the proposed answer and decision, the two timed calls that show what the write waits for, and what the sample edit in a clone did to the wait and to the order of a move and its read"
 created = 2026-12-18 18:09:26+00:00
+started = 2026-12-18 18:14:35+00:00

@@ -1,5 +1,5 @@
 id = "B-0238"
-state = "started"
+state = "completed"
 title = "A check that passes is not failed by a reader of fgraph that closes early"
 description = "For the open finding B-0232#1, run again on 2026-12-18 by haiku-b0232 on fgraph 0.68.0, piped and with no pipe, 2 runs each. The check and the gate print straight to the stdout of fgraph, so a reader that closes stops them, whatever fgraph does of its own; the same holds for a gate at the last commit of a work item and at a landing, not run here. Open for its draft: whether fgraph reads their output and prints it on, which holds them apart from the reader and may cost the color and the pace of a terminal. Filed on the word of the developer of 2026-12-18 (put those in the backlog). Adjacent scope left out: fgraph mcp, whose calls take their own two streams."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-18 18:13:08+00:00
 started = 2026-12-18 19:12:23+00:00
+completed = 2026-12-18 19:48:14+00:00
 agent = "sonnet-b0238"
+commit = "1374ff955"
 filed_during = "B-0232"
 
 [criterion]

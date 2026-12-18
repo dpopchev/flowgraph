@@ -1930,7 +1930,7 @@ blocked one not counted, whether the development is on or off, and
 `limits.started` is 3 when it is left out and `development.parallel` is not
 set, and `all` lifts it; `limits.agent` has no default. The two keys go
 together as follows: `limits.started` is the limit of the work in progress and
-counts no blocked work item; `development.parallel` is an optional, stricter
+counts no blocked work item; `development.parallel` is an optional
 limit of the development that counts them, and where it is set the key
 `limits.started` left out limits nothing.
 
@@ -3336,8 +3336,8 @@ fgraph status --backlog   # parallel = 3, S-0001 started, S-0002 waits for S-000
 #   S-0003  []  a third title
 #   S-0004  []  a fourth title
 #   S-0005  []  a fifth title
-# In Progress (1/3)
-#   S-0001  0/1 T  0d  a first title
+# In Progress (1)
+#   S-0001  0/1 T  a first title
 ```
 
 Under `limits.started`, 3 when it is left out and `development.parallel` is not set, `fgraph status` and `fgraph watch` head In Progress with the work items started against the limit, `In Progress (2/3)`, a blocked work item not counted, as the refusal of a start counts. Each work item of the bucket shows the whole days since its start, `3d`, `0d` on the day it started, after its Tasks count. With the limit lifted by `all`, or left to `development.parallel`, nothing is shown: the heading is its count and no line holds an age. The JSON and the keys of the configuration are unchanged, and `fgraph context` shows neither (S-0217).

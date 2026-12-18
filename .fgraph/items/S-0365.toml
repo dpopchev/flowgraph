@@ -1,5 +1,5 @@
 id = "S-0365"
-state = "backlog"
+state = "started"
 title = "fgraph tracker pull keeps the outside items in progress it read in the snapshot"
 description = "An interim leaf of S-0363, whose criterion is too big for one iteration: the draft of sonnet-s0363 on main at 7545809a8 changes 15 files of src, so the pull keeps the snapshot first and status shows it next, each part running. Filed by the coordinator on 2026-12-19 from that draft, for the review of the developer. The snapshot is the file of Q-0028#1: outside git, written whole at each pull that read the tracker, read again before the pull goes on, the earlier content put back when that fails. The line the pull prints for an outside item, of S-0362, does not change. Adjacent scope left out: the block of fgraph status and its key, which stay S-0363, and a repository that does not ignore local/."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-18 22:54:48+00:00
+started = 2026-12-18 22:55:35+00:00
+agent = "sonnet-s0365"
 depends_on = [
     "S-0362",
 ]

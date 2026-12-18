@@ -13,6 +13,11 @@ agent = "sonnet-b0235"
 commit = "a59f051b1"
 filed_during = "B-0232"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0235 in new repositories of real git, with fgraph called by its path in .venv, since uv run hides a closed stream. The steps as written on the installed 0.67.0 print 1 1 1 1, a traceback and write no term; on main at a59f051b1 they print 0 2 0 0, no traceback, and the term customer is there, 3 of 3. Beside them on main: add story, add task, start, commit, complete and land, with a check and a gate that print to both streams, run with stdin, with stdout, with stderr and with all three closed each end 0 and leave the log, the branches, the worktrees, git status and the record of the open run, times and shas apart. A warning with stderr closed is in no file of the repository. fgraph status, and into head -c 5, print as before."
+on = 2026-12-18 15:49:16+00:00
+
 [criterion]
 observed = "The last four commands print 1, 1, 1 and 1. With stderr closed every command ends before it does anything, a success and a refusal alike, and fgraph add term writes no term. With stdout closed fgraph status prints a traceback that ends \"AttributeError: 'NoneType' object has no attribute 'isatty'\"."
 expected = "The last four commands print 0, 2, 0 and 0, the term customer is added, and no traceback is printed: what is written to a closed stream is dropped, and the command does its work and ends with the status it has with the stream open, as git does."

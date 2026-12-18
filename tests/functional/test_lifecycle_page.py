@@ -409,3 +409,37 @@ def test_each_command_of_the_forms_table_exits_0_as_written(filed: Filed) -> Non
 
 def test_the_forms_table_files_each_form_the_code_lets_a_kind_take(filed: Filed) -> None:
     assert filed.forms == code_forms()
+
+
+# each word of the page and the sentence that says it where the word first stands
+FIRST = {
+    r"\bcriterion\b": (
+        "a criterion, which is what an item states must be true once it is completed"
+    ),
+    r"\bdecision\b": "a decision being what was decided on it and why",
+    r"\bclosed\b": (
+        "is closed from the backlog, which is to say completed with a decision and an answer"
+    ),
+    r"\bdevelopment\b": (
+        "the development, the part of fgraph that gives each started work item a branch"
+    ),
+    r"\bstanding line\b": (
+        "is kept as a standing line: a line that holds until a later one replaces it"
+    ),
+    r"\bworktree\b": (
+        "a worktree, which is the checkout of that branch in a folder beside the checkout of main"
+    ),
+    r"\bbranch mode\b": (
+        "in branch mode, a start makes a branch and a worktree, which is the checkout"
+    ),
+    r"\btrunk mode\b": "in trunk mode there is no branch, and the work is committed on main itself",
+}
+
+
+@pytest.mark.parametrize("word", FIRST)
+def test_each_word_is_said_where_it_first_stands(word: str) -> None:
+    text = " ".join(page().split())
+    first = re.search(word, text)
+    said = FIRST[word]
+    assert first is not None and said in text
+    assert text.index(said) <= first.start() < text.index(said) + len(said)

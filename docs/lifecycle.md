@@ -22,7 +22,8 @@ item in-progress that cannot go on. The bucket is worked out from the state and 
 
 The sections on a Feature, a work item and a Task each have a diagram of the states, a table of
 the moves, and a table of the attributes by state; two sections follow them, on the forms of a
-criterion and on how each kind of work item ends. In a table of the moves, the last column
+criterion, which is what an item states must be true once it is completed, and on how each
+kind of work item ends. In a table of the moves, the last column
 lists the states that refuse the move; what else refuses a command is listed under the table.
 In a table of the attributes, required means the state always holds it, optional that it may
 hold it, and absent that it never does.
@@ -95,8 +96,9 @@ A command refuses more than the state does:
   `waiting on` is who or what the block waits on.
 - `commit` is the commit of the last work item completed under the Feature, and holds none when
   no work item was completed.
-- `knowledge` holds the findings and decisions noted on the Feature, `about` the terms it is about,
-  and `external name` the name its counterpart has in a tracker, none before it has one.
+- `knowledge` holds the findings and decisions noted on the Feature, a decision being what was
+  decided on it and why, `about` the terms it is about, and `external name` the name its
+  counterpart has in a tracker, none before it has one.
 
 ## A work item
 
@@ -111,7 +113,8 @@ of one of five kinds:
 
 Its kind says how its work ends, never its size; how each kind ends is in the table of the ends
 below. A work item needs a Task before it is started. A Risk with no Task is closed from the
-backlog, and a work item with no Task may be removed.
+backlog, which is to say completed with a decision and an answer, and a work item with no Task
+may be removed.
 
 ```mermaid
 stateDiagram-v2
@@ -126,9 +129,8 @@ stateDiagram-v2
     blocked --> removed: remove
 ```
 
-A blocked work item is not completed: it is unblocked first. The one move from the backlog to
-completed is that of a Risk with no Task, which is closed with its decision and one of its four
-answers and holds no commit.
+A blocked work item is not completed: it is unblocked first, and the close of a Risk from the
+backlog holds no commit.
 
 | From | To | Command | Refused in |
 |---|---|---|---|
@@ -160,8 +162,9 @@ A state refuses a move in these words, with the id of the work item in front:
 
 A command refuses more than the state does:
 
-- A start refuses a work item with no Task, one that depends on a work item not yet completed,
-  one under a Feature that is blocked, and one that would pass the limit of started work items.
+- A start refuses a work item with no Task, which prints `ID has no Task to start with` and exits
+  2, one that depends on a work item not yet completed, one under a Feature that is blocked, and
+  one that would pass the limit of started work items.
 - A completion refuses a work item one of whose Tasks is neither completed nor removed, and a
   blocked one.
 - A Spike is completed with its decision and an answer, yes or no or one of its options, and a
@@ -176,18 +179,20 @@ A command refuses more than the state does:
 - While a work item is blocked, none of its Tasks starts, completes or is unblocked; it still
   takes a new Task and a note.
 
-What a completion is depends on the development, the setting that says whether fgraph keeps
-a branch and a commit for each piece of work:
+What a completion is depends on the development, the part of fgraph that gives each started
+work item a branch and lands it, turned on by development.enabled; in trunk mode there is no
+branch, and the work is committed on main itself:
 
 - With the development off, there is no branch and no commit is kept: `fgraph complete ID`
   completes a work item, and the commit is optional. `fgraph land` is refused: the development
   is off.
-- With the development on in branch mode, a start makes a branch and a worktree beside the
-  checkout. `fgraph land ID` on main completes the work item and merges the branch. Run from the
-  worktree, `fgraph land` and `fgraph complete` are both refused: the work item completes on main.
-- With the development on in trunk mode, a start makes no branch, and one work item is started
-  at a time. `fgraph complete ID --commit SHA` completes it, and `fgraph land` is refused: there
-  is no branch to land.
+- With the development on in branch mode, a start makes a branch and a worktree, which is the
+  checkout of that branch in a folder beside the checkout of main. `fgraph land ID` on main
+  completes the work item and merges the branch. Run from the worktree, `fgraph land` and
+  `fgraph complete` are both refused: the work item completes on main.
+- With the development on in trunk mode, one work item is started at a time.
+  `fgraph complete ID --commit SHA` completes it, and `fgraph land` is refused: there is no
+  branch to land.
 
 [fgraph verify](reference.md#fgraph-verify) is no move of a state. It runs on a completed Story,
 Bug or Upkeep, writes its answer once, yes or no, and leaves the item completed; a no files a Bug
@@ -221,8 +226,9 @@ that amends it. It is refused for a Spike and a Risk, and a second answer is ref
 ## A Task
 
 A Task is the bottom level: one deliverable of one work item, with its expected output named
-and, when the development is on, the check that tells it is done. No item sits below a Task, and it has exactly one work item above it, which holds at most
-one started Task at a time. A Task is added with [fgraph add task](reference.md#fgraph-add-task).
+and, when the development is on, the check that tells it is done. No item sits below a Task,
+and it has exactly one work item above it, which holds at most one started Task at a time. A Task
+is added with [fgraph add task](reference.md#fgraph-add-task).
 
 ```mermaid
 stateDiagram-v2
@@ -306,10 +312,10 @@ A Task takes a check by the state of the development:
 
 ## The forms of a criterion
 
-A criterion is what a work item states must be true once it is completed. A form is the way a
-criterion is stated, for the kinds that take more than one. The table gives each form with the
-command that files it; each command is a line of [fgraph add](reference.md#fgraph-add) and is
-run as written by a test of this page, in an empty repository after `fgraph init`.
+A form is the way a criterion is stated, for the kinds that take more than one. The table gives
+each form with the command that files it; each command is a line of
+[fgraph add](reference.md#fgraph-add) and is run as written by a test of this page, in an empty
+repository after `fgraph init`.
 
 - A Story and an Upkeep state a Given and a When, and a Then in one of three forms: as one state
   (`--then`), as invariants, two or more (`--invariant`, repeated), or as cases, two or more
@@ -334,6 +340,10 @@ run as written by a test of this page, in an empty repository after `fgraph init
 | Spike | options and measures | `fgraph add spike "A title" --option a --option b --measure speed --description "$(printf 'falsified by: a is not faster\nbudget: 1h')"` |
 | Risk | trigger, impact, response | `fgraph add risk "A title" --trigger "it happens" --impact "it hurts" --response "we watch it"` |
 
+The eleven commands of the table each leave their item about no term, which `fgraph add` warns of:
+it prints `fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM` and
+exits 0 all the same.
+
 A Bug is also read from older files in a third form, a defect with no steps and no test, which
 no `fgraph add` writes. `--seen-on` takes a version, as `0.58.0`, or the sha of a commit, 7 to 40
 hex digits.
@@ -341,7 +351,9 @@ hex digits.
 ## How a work item ends
 
 Every kind of work item ends in the state `completed`, and each ends in something of its own.
-A Story, a Bug and an Upkeep end in work that runs; a Spike and a Risk end in a decision.
+A Story, a Bug and an Upkeep end in work that runs; a Spike and a Risk end in a decision. A
+decision that rules a file, or the way a kind of file is written, is kept as a standing line: a
+line that holds until a later one replaces it.
 
 | Kind | Ends in | Command | Kept |
 |---|---|---|---|

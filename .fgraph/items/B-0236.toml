@@ -1,5 +1,5 @@
 id = "B-0236"
-state = "backlog"
+state = "started"
 title = "fgraph mcp started with its stdin closed ends as at the end of its input"
 description = "Run by the coordinator and by drafter haiku-b0234 on 2026-12-18. The cause is os.dup(0) in protocol_streams of src/flowgraph/mcp/stdio.py; a trial of the draft that reads an empty input on that error gave 0 and an empty stderr, and was taken back."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-18 14:45:26+00:00
+started = 2026-12-18 15:43:06+00:00
+agent = "haiku-b0236"
 depends_on = [
     "B-0234",
     "B-0235",

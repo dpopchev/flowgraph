@@ -50,3 +50,12 @@ description = "With development.parallel left out the line says that as many are
 check = "uv run pytest -q tests/goal/test_line.py tests/functional/test_goal.py -k limits_started && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/goal/model.py says at most 3 at once as limits.started says where development.parallel is not set"
 created = 2026-12-18 09:45:15+00:00
+
+[[tasks]]
+id = "T-2086"
+state = "backlog"
+title = "Document the default of limits.started"
+description = "docs/reference.md: the section on the two keys of limits, which says neither has a default; the commented default in the two listings of the keys; the row of the table of keys, which takes all; the paragraph on the heading and the days, shown unless the limit is lifted; every example whose record configures nothing, its heading In Progress with /3 and its started lines with their days; an example that sets development.parallel stays as it is. docs/domain-model.md where it says the key has no default. docs/quickstart.md, docs/guides/plan-and-deliver.md and docs/guides/working-with-ai-agents.md: their printed blocks, copied from a run. The reference says once, in plain words, how the two keys go together: limits.started is the limit of the work in progress and counts no blocked work item; development.parallel is an optional one of the development that counts them. Read only: README.md, docs/agents.md, src/flowgraph/record/limits.py."
+check = "grep -q \"In Progress (1/3)\" docs/guides/plan-and-deliver.md && uv run pytest -q tests/functional/test_quickstart.py tests/functional/test_guides.py tests/across/test_keys_in_docs.py && uv run ruff check src tests && uv run ruff format --check src tests"
+expected_output = "docs/reference.md says that limits.started is 3 when left out, lifted by all and left to development.parallel where that is set, and docs/guides/plan-and-deliver.md heads In Progress (1/3)"
+created = 2026-12-18 09:45:20+00:00

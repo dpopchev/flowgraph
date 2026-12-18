@@ -15,3 +15,12 @@ filed_during = "Q-0028"
 given = "A pushed record and, under the area of the tracker, a counterpart and an outside item, both in the state tracker.state-in-progress names, the outside item of a type the mapping does not hold"
 when = "fgraph tracker pull is run"
 then = "It prints one line for the outside item with its external name, the word outside, its type, its state and its title, prints none for the counterpart, and leaves the record and the tracker unchanged"
+
+[[tasks]]
+id = "T-2116"
+state = "backlog"
+title = "Add the outside items of the tracker as a pure module"
+description = "Changes src/flowgraph/tracker/outside_item.py (new) and tests/tracker/test_outside_item.py (new). The module is named after the term outside-item: the frozen dataclass OutsideItem holds the external name, the type, the state and the title as the tracker gives them, all text; outside_items_of is a pure function over the counterparts a pull read, the rows of the record and the table of the tracker, and keeps those no row names that are in the state the table names as in progress, not in the removed state and not tagged with tracker.tag-new, since a tagged one is listed by its add line; outside_text writes one line each, tab-separated: external name, the word outside, type, state, title. The module holds no Step and nothing of the port that writes. The tests, each seen failing first: one of a type the mapping does not hold is kept; a counterpart is not; one not in progress is not; one removed is not; a tagged one is not; the text of a line; no line for none. Read only: src/flowgraph/record/tracker.py, src/flowgraph/tracker/drift.py, src/flowgraph/tracker/new_lines.py, src/flowgraph/tracker/port.py, tests/tracker/moved.py. Out of bounds: the snapshot and fgraph status."
+check = "uv run pytest tests/tracker/test_outside_item.py -q"
+expected_output = "src/flowgraph/tracker/outside_item.py holds the type OutsideItem, the function that tells the outside items in progress among what a pull read, and the text of their lines"
+created = 2026-12-18 21:43:17+00:00

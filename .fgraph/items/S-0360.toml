@@ -38,13 +38,15 @@ commit = "206c3e0545a397d0024bb305e16d7f3d749b37c8"
 
 [[tasks]]
 id = "T-2110"
-state = "started"
+state = "completed"
 title = "Say in the three pages that fgraph mcp runs the writes of each directory in their own order"
 description = "Changes docs/agents.md, docs/reference.md and docs/domain-model.md: in each, the words that the calls of the tools that write run one after the other, in the order read, become: \"The calls of the tools that write run on a thread for each directory they name, by its real path: the calls of one directory run one after the other, in the order read, and those of two directories side by side, so a write on main is not held by the gate of a commit in a worktree.\" with no id of the record added; each phrase the check looks for stays on one line. In docs/reference.md and docs/domain-model.md, where the warning that the checkout of main holds changes not committed is said: \"A landing that runs its gate on main holds its merge there, so a commit made in a worktree meanwhile may print this warning for the files of that merge; fgraph does not tell it from an edit of a person.\" As the last Task it also names the files of the first, for a failure of the gate: src/flowgraph/mcp/stdio.py, tests/mcp/stdio/test_directory_threads.py, tests/mcp/stdio/test_writes_own_output.py. Read only: src/flowgraph/development/commit_task.py, src/flowgraph/development/checkout_dirty.py"
 check = "for f in docs/agents.md docs/reference.md docs/domain-model.md; do grep -qF \"on a thread for each directory they name\" $f || exit 1; done; for f in docs/reference.md docs/domain-model.md; do grep -qF \"does not tell it from an edit of a person\" $f || exit 1; done"
 expected_output = "docs/agents.md, docs/reference.md and docs/domain-model.md each say that the calls that write run on a thread for each directory they name, those of one directory in the order read and those of two side by side; docs/reference.md and docs/domain-model.md say that a commit in a worktree may print the warning of uncommitted changes on main while a landing holds its merge there"
 created = 2026-12-18 18:51:16+00:00
 started = 2026-12-18 18:59:59+00:00
+completed = 2026-12-18 19:06:18+00:00
+commit = "a33df81b5cd96715a248f6bd914254053ef933ba"
 
 [[knowledge]]
 kind = "finding"

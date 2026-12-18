@@ -1,5 +1,5 @@
 id = "B-0234"
-state = "started"
+state = "completed"
 title = "fgraph mcp ends quietly when its client goes away"
 description = "Found by drafter sonnet-b0232 and run by the coordinator on 2026-12-18. Left out of B-0232, since fgraph mcp writes its protocol through a stream of its own in src/flowgraph/mcp/stdio.py. Beside it: fgraph mcp started with its stdin closed (fgraph mcp <&-) exits 1 with a traceback of OSError, Bad file descriptor, from the same file."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-18 14:19:04+00:00
 started = 2026-12-18 15:12:06+00:00
+completed = 2026-12-18 15:24:29+00:00
 agent = "haiku-b0234"
+commit = "c45764be6"
 filed_during = "B-0232"
 
 [criterion]

@@ -1,5 +1,5 @@
 id = "U-0139"
-state = "backlog"
+state = "removed"
 title = "The meaning of the term development names its two modes"
 description = "Left to the developer by the decision Q-0027#1, which made neither mode a term; agreed by the developer on 2026-12-18 (put those in the backlog). The meaning stays one defining sentence, and no rule goes into it. No command changes what it does. Adjacent scope left out: a term for a mode."
 about = [
@@ -9,9 +9,20 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-18 18:09:01+00:00
+removed = 2026-12-18 18:22:35+00:00
+reason = "Not workable as a work item, and done without one: the meaning of a term is amended on main alone, since fgraph amend TERM --means is refused in a wi/ worktree, and no page, test or source file quotes the meaning, so a Task would name no file (the draft of haiku-u0138 on 2026-12-18 on fgraph 0.68.0). The meaning of development was amended on main by the coordinator on 2026-12-18 to name its two modes: the branch and the worktree of a start, the scoping of a branch and the landing when development.mode is branch, or the work committed on main itself, one started work item at a time, when it is trunk. Not taken: the sentence of the draft, which read as a branch and a landing in trunk mode too; and keeping the Upkeep in Backlog, where it can never be started. Removed on the word of the developer of 2026-12-18 (amend)."
 filed_during = "Q-0027"
 
 [criterion]
 given = "The term development means \"The layer of a record beside the source code, turned on by development.enabled: the branch and the worktree of a start, the scoping of a branch and the landing.\", which says nothing of development.mode, and docs/lifecycle.md says branch mode and trunk mode"
 when = "The developer reads the term with fgraph show development"
 then = "Its meaning says in one sentence that development.mode is branch, a branch and a worktree for each started work item, or trunk, the work committed on main itself, and each page that quotes the meaning says the same"
+
+[[knowledge]]
+kind = "decision"
+text = "Not workable as a work item, and done without one: the meaning of a term is amended on main alone, since fgraph amend TERM --means is refused in a wi/ worktree, and no page, test or source file quotes the meaning, so a Task would name no file (the draft of haiku-u0138 on 2026-12-18 on fgraph 0.68.0). The meaning of development was amended on main by the coordinator on 2026-12-18 to name its two modes: the branch and the worktree of a start, the scoping of a branch and the landing when development.mode is branch, or the work committed on main itself, one started work item at a time, when it is trunk. Not taken: the sentence of the draft, which read as a branch and a landing in trunk mode too; and keeping the Upkeep in Backlog, where it can never be started. Removed on the word of the developer of 2026-12-18 (amend)."
+noted = 2026-12-18 18:22:35+00:00
+about = [
+    "development",
+    "term",
+]

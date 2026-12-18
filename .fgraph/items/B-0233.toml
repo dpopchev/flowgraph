@@ -83,3 +83,17 @@ about = [
     "task",
     "check",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed: that fgraph amend T-nnnn --check still replaces the check of the Task of a Spike is the Bug B-0237 and is no longer open here. Filed on the word of the developer of 2026-12-18 (yes)."
+noted = 2026-12-18 16:49:36+00:00
+side = "process"
+about = [
+    "spike",
+    "task",
+    "check",
+]
+supersedes = [
+    "B-0233#3",
+]

@@ -90,3 +90,15 @@ noted = 2026-12-17 02:39:24+00:00
 about = [
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A write through fgraph mcp seems to wait until the gate of a lane's commit ends when both go through one server, though they write two copies of the record. Seen on 2026-12-18: fgraph amend of B-0232 on main took more than 2 minutes and was committed at 16:18:21, 7 seconds after the commit of T-2095 in the worktree of S-0359, whose gate had been running; the writes after it took seconds. Why it is read so: a session and its lanes share one server, and the lock of a record is one of each copy and gives up after 10 seconds (src/flowgraph/record/lock.py), so it is not the lock. Not shown: the order of the calls inside the server, which was not read. It does not explain S-0358#2, whose starts ran on the command line. Open: whether writes of two copies of the record may run side by side. Noted by the coordinator."
+noted = 2026-12-18 14:19:53+00:00
+mark = "open"
+side = "project"
+about = [
+    "mcp-server",
+    "gate",
+    "lane",
+]

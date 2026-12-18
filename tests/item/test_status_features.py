@@ -165,7 +165,7 @@ def test_a_feature_placed_in_the_queue_that_left_the_backlog_is_listed_once_unde
 def test_a_started_feature_is_listed_under_in_progress_though_no_work_item_of_it_is_begun() -> None:
     rows = [story(1, "backlog", "F-0001")]
     assert status_item(store(rows, [started_feature(feature(1), DAY[2])])) == (
-        "Backlog (0)\nIn Progress (1)\n  F-0001  0/1 W  feature 1\nCompleted (0)\n"
+        "Backlog (0)\nIn Progress (1)\n  F-0001  0/1 W  feature 1\n    S-0001  []  title 1\nCompleted (0)\n"
     )
 
 
@@ -221,6 +221,7 @@ def test_a_feature_in_progress_is_placed_by_its_last_started_work_item_listed_un
         "  F-0001  1/4 W  feature 1\n"
         "    S-0003  0/0 T  title 3\n"
         "    S-0002  0/0 T  title 2\n"
+        "    S-0004  []  title 4\n"
         "    S-0005  0/0 T  title 5\n"
         "  S-0001  0/0 T  title 1\n"
         "Completed (0)\n"
@@ -236,9 +237,10 @@ def test_a_feature_in_progress_with_no_started_work_item_is_placed_by_its_last_c
         story(3, "backlog", "F-0001"),
         story(4, "started", started=DAY[5]),
     ]
-    assert status_item(store(rows, [feature(1)])).splitlines()[2:6] == [
+    assert status_item(store(rows, [feature(1)])).splitlines()[2:7] == [
         "  S-0004  0/0 T  title 4",
         "  F-0001  1/2 W  feature 1",
+        "    S-0003  []  title 3",
         "    S-0002  0/0 T  title 2",
         "  S-0001  0/0 T  title 1",
     ]

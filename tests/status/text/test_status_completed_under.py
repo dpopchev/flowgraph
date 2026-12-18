@@ -95,7 +95,7 @@ def test_a_removed_and_a_backlog_work_item_of_a_feature_are_on_no_line() -> None
     )
     text = status_text([feature])
     named = [line for line in text.splitlines() if "S-0007" in line or "S-0008" in line]
-    assert named == []
+    assert named == ["    S-0008  []  a backlog title"]
 
 
 def test_a_feature_with_a_completed_work_item_counts_once_toward_the_top() -> None:

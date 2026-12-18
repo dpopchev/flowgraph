@@ -69,6 +69,7 @@ class TestAFeatureInBacklogWithTwoStoriesEachWithATaskStarted:
             "In Progress (1)\n"
             "  F-0001  0/2 W  a feature title\n"
             "    S-0001  0/1 T  a title\n"
+            "    S-0002  [1 T]  another title\n"
             "Completed (0)\n"
         )
 
@@ -157,6 +158,8 @@ class TestAFeatureWrittenBeforeItHadAStateThatHoldsACompletedStory:
             "Backlog (0)\n"
             "In Progress (1)\n"
             "  F-0001  1/3 W  a feature title\n"
+            "    S-0003  [1 T]  a third title\n"
+            "    S-0002  [1 T]  another title\n"
             "    S-0001  1/1 T  a title\n"
             "Completed (0)\n"
         )
@@ -183,6 +186,7 @@ class TestAFeatureWrittenBeforeItHadAStateThatHoldsACompletedStory:
             "In Progress (1)\n"
             "  F-0001  1/3 W  a feature title\n"
             "    S-0003  0/1 T  a third title\n"
+            "    S-0002  [1 T]  another title\n"
             "    S-0001  1/1 T  a title\n"
             "Completed (0)\n"
         )

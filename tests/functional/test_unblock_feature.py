@@ -104,6 +104,7 @@ class TestABlockedFeatureUnblockedWhileItsNextStoryHasNoTask:
             "Backlog (0)\n"
             "In Progress (1)\n"
             "  F-0001  1/2 W  a feature title\n"
+            "    S-0002  []  another title\n"
             "    S-0001  1/1 T  a title\n"
             "Completed (0)\n"
         )

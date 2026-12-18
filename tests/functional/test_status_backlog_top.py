@@ -55,12 +55,12 @@ WHOLE = (
     "  S-0003  []  title 3\n"
     "  S-0004  []  title 4\n"
     "  S-0005  []  title 5\n"
-    "In Progress (0)\n"
+    "In Progress (0/3)\n"
     "Completed (0)\n"
 )
 SHORT = (
     "Backlog (5)\n  S-0001  []  title 1\n  ... 4 more\n  1 can start\n  next S-0001\n"
-    "In Progress (0)\nCompleted (0)\n"
+    "In Progress (0/3)\nCompleted (0)\n"
 )
 
 
@@ -155,5 +155,5 @@ def test_status_json_lists_every_item_of_the_backlog(tmp_path: Path) -> None:
 
 def test_status_lists_a_backlog_of_one_line_with_no_more_line(tmp_path: Path) -> None:
     assert after(tmp_path, ONE, ["status"]).out == (
-        "Backlog (1)\n  S-0001  []  title 1\nIn Progress (0)\nCompleted (0)\n"
+        "Backlog (1)\n  S-0001  []  title 1\nIn Progress (0/3)\nCompleted (0)\n"
     )

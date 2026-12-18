@@ -2,8 +2,9 @@
 
 import importlib.metadata
 import json
+import tomllib
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from functools import partial
 from pathlib import Path
@@ -13,8 +14,10 @@ from flowgraph.cli import open_files, open_git, read_config, run
 from flowgraph.development.commit import OpenGit
 from flowgraph.development.gate import RunGate
 from flowgraph.mcp.stdio import SERVED, Serve, called, serve_lines
-from flowgraph.record import FindNamed, IsDir, LoadConfig, Now
+from flowgraph.record import CONFIG, Config, FindNamed, IsDir, LoadConfig, Now, make_config
 from flowgraph.record.init import MakeDir, RemoveDir
+from flowgraph.record.layers import UNLIMITED
+from flowgraph.record.limits import Limits
 from flowgraph.record.lock import LockRecord
 from flowgraph.status.terminal import Height, Width
 from flowgraph.status.watch import Wait
@@ -32,6 +35,29 @@ class Outcome:
     status: int
     out: str
     err: str
+
+
+def without_started_limit(config: Config) -> Config:
+    """The configuration with no limit on the work items started, whatever the file says."""
+    return replace(config, limits=Limits(UNLIMITED, config.limits.agent))
+
+
+def no_limit_config(record: Path) -> Config:
+    """The configuration of a run that reads no config.toml: the defaults, started unlimited."""
+    return without_started_limit(make_config(""))
+
+
+def read_config_lifted(record: Path) -> Config:
+    """read_config, with limits.started lifted when the file does not write the key itself.
+
+    The key is looked for in the text of the file, so a test that writes any number, 3 included,
+    keeps its limit.
+    """
+    config = read_config(record)
+    path = record / CONFIG
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    written = "started" in tomllib.loads(text).get("limits", {})
+    return config if written else without_started_limit(config)
 
 
 def red_fails(command: str, directory: Path) -> int:
@@ -84,6 +110,7 @@ def fgraph(
         "open_git": lambda _: None,
         "now": lambda: at,
         "run_red": red_fails,
+        "load_config": no_limit_config,
     }
     given.update(effects)
     try:
@@ -112,6 +139,7 @@ def mcp_session(
         "open_git": lambda _: None,
         "now": lambda: at,
         "run_red": red_fails,
+        "load_config": no_limit_config,
     }
     given.update(effects)
     fgraph = partial(run, is_dir=Path.is_dir, **given)
@@ -205,7 +233,7 @@ def fgraph_on_fake(
     As fgraph_on_git, given open_git=repo.open_git, each replaced by the effect of that name
     when one is given; no git process is started.
     """
-    given: Effects = {"open_git": repo.open_git}
+    given: Effects = {"open_git": repo.open_git, "load_config": read_config_lifted}
     given.update(effects)
     return fgraph_on_git(argv, cwd, at, record=record, **given)
 

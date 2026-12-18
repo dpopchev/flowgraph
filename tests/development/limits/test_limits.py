@@ -26,6 +26,7 @@ pytestmark = pytest.mark.command
 
 CREATED = datetime(2026, 1, 1, tzinfo=UTC)
 F1 = make_feature_id(1)
+ALL_STARTED = '[limits]\nstarted = "all"\n'
 ROWS = {
     STORY: [
         WorkItemRow("S-0001", "a started story", "started", created=CREATED, started=CREATED),
@@ -117,7 +118,7 @@ def test_the_limit_refuses_with_the_development_off() -> None:
 
 
 def test_a_start_with_the_key_left_out_reads_no_row() -> None:
-    assert check_started_limit("S-0002", never, make_config("")) is None
+    assert check_started_limit("S-0002", never, make_config(ALL_STARTED)) is None
 
 
 def test_a_task_started_passes() -> None:
@@ -154,7 +155,7 @@ def test_a_feature_started_beside_fewer_started_than_the_limit_passes() -> None:
 
 
 def test_a_feature_started_with_the_key_left_out_reads_no_row() -> None:
-    assert check_feature_started_limit(F1, never, make_config("")) is None
+    assert check_feature_started_limit(F1, never, make_config(ALL_STARTED)) is None
 
 
 def test_a_hand_to_an_agent_at_its_limit_names_each_it_holds_a_blocked_one_too() -> None:

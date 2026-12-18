@@ -279,8 +279,8 @@ changed it.
 
 ```sh
 fgraph status
-# In Progress (1)
-#   S-0002  0/1 T  [claude-b]  Raise the prices the bar lists from none to one
+# In Progress (1/3)
+#   S-0002  0/1 T  0d  [claude-b]  Raise the prices the bar lists from none to one
 # Completed (1)
 #   S-0001  <sha>  Raise the drinks the menu shows from none to one
 fgraph about menu.sh

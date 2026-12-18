@@ -189,10 +189,10 @@ cd "../$(basename "$PWD").worktrees/U-0001-keep-the-prices-of"
 fgraph block U-0001 --reason "the owner has not said which price is right" --waiting-on "the owner"
 # blocked U-0001
 fgraph status
-# In Progress (1)
+# In Progress (0/3)
 # ! F-0001  1/2 W  A customer reads the drinks of the bar and their prices
 #   waiting on the owner: the owner has not said which price is right
-#   ! U-0001  0/1 T  Keep the prices of the menu in a file of their own
+#   ! U-0001  0/1 T  0d  Keep the prices of the menu in a file of their own
 #     waiting on the owner: the owner has not said which price is right
 #     S-0001  1/1 T  Raise the drinks the menu shows from none to one
 fgraph start T-0002
@@ -209,7 +209,14 @@ fgraph unblock U-0001
 # unblocked U-0001
 fgraph start T-0002
 # started T-0002 of U-0001
+fgraph status
+# In Progress (1/3)
+#     U-0001  0/1 T  0d  Keep the prices of the menu in a file of their own
 ```
+
+The heading counts the work items started against `limits.started`, which is 3 when the
+configuration leaves it out: `1/3` says one is started of at most three. The `0d` is the whole days
+since that work item started.
 
 ### Step 7: a check that fails
 
@@ -256,7 +263,7 @@ The status shows the Feature completed. Its criteria are met, each by its work i
 ```sh
 fgraph status
 # Backlog (0)
-# In Progress (0)
+# In Progress (0/3)
 # Completed (1)
 #   F-0001  <sha>  A customer reads the drinks of the bar and their prices
 fgraph show F-0001

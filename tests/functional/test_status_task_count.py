@@ -99,7 +99,7 @@ def test_a_feature_of_the_backlog_lists_its_work_items_in_brackets(tmp_path: Pat
 
 def test_a_started_work_item_reads_as_before(tmp_path: Path) -> None:
     listed = after(tmp_path, MOVED, ["status"])
-    assert "  S-0001  0/1 T  title 1" in listed.out.splitlines()
+    assert "  S-0001  0/1 T  0d  title 1" in listed.out.splitlines()
 
 
 def test_a_completed_work_item_reads_as_before(tmp_path: Path) -> None:

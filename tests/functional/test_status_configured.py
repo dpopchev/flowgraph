@@ -21,7 +21,7 @@ START = datetime(2026, 1, 1, tzinfo=UTC)
 CRITERION = ("--given", "a state", "--when", "an action", "--then", "another")
 KEYS = '[status]\nbacklog = 2\ncompleted = 3\n\n[watch]\nbuckets = "backlog, in-progress"\n'
 STATUS_KEYS = "[status]\nbacklog = 2\ncompleted = 3\n"
-HEADING = re.compile(r"^[A-Za-z]+( [A-Za-z]+)? \(\d+\)$")
+HEADING = re.compile(r"^[A-Za-z]+( [A-Za-z]+)? \(\d+(/\d+)?\)$")
 
 
 def completed(number: int) -> list[list[str]]:
@@ -169,7 +169,7 @@ class TestFlagWinsOverKey:
 
     def test_status_all_lists_the_three_lines_of_the_backlog(self, tmp_path: Path) -> None:
         listed = after(tmp_path, BUILT, KEYS, ["status", "--all"])
-        assert from_heading(listed.out, "Backlog (3)", "In Progress (1)") == [
+        assert from_heading(listed.out, "Backlog (3)", "In Progress (1/3)") == [
             "Backlog (3)",
             "  S-0005  []  title 5",
             "  S-0006  []  title 6",
@@ -194,7 +194,7 @@ class TestFlagWinsOverKey:
 class TestStatusLists:
     def test_the_backlog_lists_two_lines_then_its_more_line(self, tmp_path: Path) -> None:
         listed = after(tmp_path, BUILT, KEYS, ["status"])
-        assert from_heading(listed.out, "Backlog (3)", "In Progress (1)") == [
+        assert from_heading(listed.out, "Backlog (3)", "In Progress (1/3)") == [
             "Backlog (3)",
             "  S-0005  []  title 5",
             "  S-0006  []  title 6",
@@ -217,7 +217,7 @@ class TestStatusLists:
         self, tmp_path: Path
     ) -> None:
         listed = after(tmp_path, BUILT, KEYS, ["status", "--backlog"])
-        assert from_heading(listed.out, "Backlog (3)", "In Progress (1)") == [
+        assert from_heading(listed.out, "Backlog (3)", "In Progress (1/3)") == [
             "Backlog (3)",
             "  S-0005  []  title 5",
             "  S-0006  []  title 6",
@@ -230,7 +230,7 @@ class TestStatusLists:
 
     def test_a_backlog_set_to_all_lists_its_three_lines(self, tmp_path: Path) -> None:
         listed = after(tmp_path, BUILT, '[status]\nbacklog = "all"\n', ["status"])
-        assert from_heading(listed.out, "Backlog (3)", "In Progress (1)") == [
+        assert from_heading(listed.out, "Backlog (3)", "In Progress (1/3)") == [
             "Backlog (3)",
             "  S-0005  []  title 5",
             "  S-0006  []  title 6",
@@ -241,13 +241,13 @@ class TestStatusLists:
         self, tmp_path: Path
     ) -> None:
         listed = after(tmp_path, TWO_STARTED, "[status]\nin-progress = 1\n", ["status"])
-        assert from_heading(listed.out, "In Progress (2)", "Completed (0)")[-1] == "  ... 1 more"
+        assert from_heading(listed.out, "In Progress (2/3)", "Completed (0)")[-1] == "  ... 1 more"
 
     def test_watch_under_the_status_table_alone_lists_the_backlog_as_status_does(
         self, tmp_path: Path
     ) -> None:
         framed = after(tmp_path, BUILT, STATUS_KEYS, ["watch", "--count", "1"])
-        assert from_heading(framed.out, "Backlog (3)", "In Progress (1)")[-3:] == [
+        assert from_heading(framed.out, "Backlog (3)", "In Progress (1/3)")[-3:] == [
             "  ... 1 more",
             "  1 can start",
             "  next S-0005",
@@ -259,11 +259,11 @@ class TestReadyForReview:
         self, tmp_path: Path
     ) -> None:
         listed = after(tmp_path, ONE_READY, "[status]\nin-progress = 1\n", ["status"])
-        assert from_heading(listed.out, "In Progress (2)", "Completed (0)") == [
-            "In Progress (2)",
-            "  S-0002  0/1 T  title 2",
+        assert from_heading(listed.out, "In Progress (2/3)", "Completed (0)") == [
+            "In Progress (2/3)",
+            "  S-0002  0/1 T  0d  title 2",
             "    => T-0002  a task title",
-            "@ S-0001  1/1 T  title 1",
+            "@ S-0001  1/1 T  0d  title 1",
         ]
 
 
@@ -272,11 +272,11 @@ class TestWatchShows:
         self, tmp_path: Path
     ) -> None:
         framed = after(tmp_path, BUILT, KEYS, ["watch", "--count", "1"])
-        assert headings(framed.out) == ["Backlog (3)", "In Progress (1)"]
+        assert headings(framed.out) == ["Backlog (3)", "In Progress (1/3)"]
 
     def test_all_shows_the_same_two_buckets_whole(self, tmp_path: Path) -> None:
         framed = after(tmp_path, BUILT, KEYS, ["watch", "--all", "--count", "1"])
-        assert headings(framed.out) == ["Backlog (3)", "In Progress (1)"]
+        assert headings(framed.out) == ["Backlog (3)", "In Progress (1/3)"]
 
 
 class TestNoConfiguration:
@@ -284,7 +284,7 @@ class TestNoConfiguration:
         self, tmp_path: Path
     ) -> None:
         listed = after(tmp_path, BUILT, None, ["status"])
-        assert from_heading(listed.out, "Backlog (3)", "In Progress (1)") == [
+        assert from_heading(listed.out, "Backlog (3)", "In Progress (1/3)") == [
             "Backlog (3)",
             "  S-0005  []  title 5",
             "  S-0006  []  title 6",
@@ -297,4 +297,4 @@ class TestNoConfiguration:
 
     def test_a_frame_holds_three_headings(self, tmp_path: Path) -> None:
         framed = after(tmp_path, BUILT, None, ["watch", "--count", "1"])
-        assert headings(framed.out) == ["Backlog (3)", "In Progress (1)", "Completed (4)"]
+        assert headings(framed.out) == ["Backlog (3)", "In Progress (1/3)", "Completed (4)"]

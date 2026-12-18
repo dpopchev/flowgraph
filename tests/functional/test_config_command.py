@@ -80,7 +80,7 @@ def test_show_lists_every_key_at_its_default_on_a_record_without_a_config_file(
         'delivery.install_at = "landing-and-release"\n'
         'delivery.main = "push"\n'
         'delivery.approver = "agent"\n'
-        "limits.started = none\n"
+        "limits.started = 3\n"
         "limits.agent = none\n"
         "archive.board = none\n"
         "status.backlog = 5\n"

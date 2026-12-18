@@ -11,6 +11,7 @@ from typing import Unpack
 
 import pytest
 
+from flowgraph.record import read_config
 from tests.functional.command import Effects, Outcome, fgraph_on_fake
 from tests.functional.fake_git import FakeGit
 
@@ -106,6 +107,39 @@ class TestTheGoalOfAFeature:
 
     def test_it_bounds_the_goal_by_the_hours_asked(self, driven_by_agent: FakeGit) -> None:
         assert goal(driven_by_agent, "F-0001", "--hours", "4").out == LINE.replace("8", "4", 1)
+
+
+def read_goal(repo: FakeGit) -> Outcome:
+    """The outcome of fgraph goal for F-0001, the configuration read as the file writes it."""
+    return fgraph(["goal", "F-0001"], repo.checkout, repo, load_config=read_config)
+
+
+@pytest.fixture(scope="module")
+def by_default(environment: Path) -> FakeGit:
+    """The development on, an agent driving, neither limit set."""
+    return checkout(environment, "by-default", ENABLED, DRIVER)
+
+
+@pytest.fixture(scope="module")
+def set_to_two(environment: Path) -> FakeGit:
+    """As by_default with limits.started 2 and development.parallel 3."""
+    started = ["config", "set", "limits.started", "2"]
+    return checkout(environment, "two", ENABLED, DRIVER, PARALLEL, started)
+
+
+class TestTheGoalNamesTheKeyOfTheLimit:
+    def test_limits_started_left_out_is_named_as_three_at_once(self, by_default: FakeGit) -> None:
+        assert "at most 3 at once as limits.started says." in read_goal(by_default).out
+
+    def test_the_smaller_of_parallel_and_limits_started_is_named_with_its_key(
+        self, set_to_two: FakeGit
+    ) -> None:
+        assert "at most 2 at once as limits.started says." in read_goal(set_to_two).out
+
+    def test_parallel_alone_is_named_as_before_with_limits_started_left_out(
+        self, driven_by_agent: FakeGit
+    ) -> None:
+        assert read_goal(driven_by_agent).out == LINE
 
 
 class TestTheGoalRefused:

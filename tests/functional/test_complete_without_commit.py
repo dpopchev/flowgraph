@@ -51,7 +51,7 @@ def test_complete_of_the_story_without_a_commit_exits_with_zero(tmp_path: Path) 
 def test_status_lists_the_story_under_completed(tmp_path: Path) -> None:
     completed(tmp_path)
     assert fgraph(["status"], tmp_path, **CONFIGURED).out == (
-        "Backlog (0)\nIn Progress (0)\nCompleted (1)\n  S-0001  a title\n"
+        "Backlog (0)\nIn Progress (0/3)\nCompleted (1)\n  S-0001  a title\n"
     )
 
 
@@ -128,8 +128,8 @@ def test_a_complete_refused_for_its_commit_leaves_the_task_started(developed: Pa
     runs(developed, TASK_DONE, **CONFIGURED)
     assert fgraph(["status"], developed, **CONFIGURED).out == (
         "Backlog (0)\n"
-        "In Progress (1)\n"
-        "  S-0001  0/1 T  a title\n"
+        "In Progress (1/3)\n"
+        "  S-0001  0/1 T  0d  a title\n"
         "    => T-0001  a task title\n"
         "Completed (0)\n"
     )

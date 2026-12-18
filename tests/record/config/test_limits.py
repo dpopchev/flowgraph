@@ -9,8 +9,8 @@ from flowgraph.record.layers import UNLIMITED, Parallel
 pytestmark = pytest.mark.edge
 
 
-def test_a_configuration_with_no_table_holds_no_limit_for_started() -> None:
-    assert make_config("").limits.started == UNLIMITED
+def test_a_configuration_with_no_table_holds_three_for_started() -> None:
+    assert make_config("").limits.started == Parallel(3)
 
 
 def test_a_configuration_with_no_table_holds_no_limit_for_agent() -> None:
@@ -28,7 +28,9 @@ def test_agent_is_read_as_a_count() -> None:
 def test_a_started_of_zero_is_refused_naming_the_key() -> None:
     with pytest.raises(ConfigError) as refused:
         make_config("[limits]\nstarted = 0\n")
-    assert str(refused.value) == "limits.started is 0: it takes a whole number of 1 or more"
+    assert str(refused.value) == (
+        "limits.started is 0: it takes a whole number of 1 or more, or all"
+    )
 
 
 def test_a_started_written_as_a_text_is_refused_naming_the_key() -> None:

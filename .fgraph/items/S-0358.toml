@@ -27,40 +27,64 @@ invariants = [
 
 [[tasks]]
 id = "T-2083"
-state = "backlog"
+state = "completed"
 title = "Default limits.started to 3 where development.parallel is not set"
 description = "The tests first, in the new tests/functional/test_started_default.py, which reads the configuration of its own record: the five invariants of S-0358 (the refusal and that nothing is written, (3/3) in fgraph status and a frame of fgraph watch on the fake clock, all, 5, development.parallel 5), then the same limit at fgraph start with no id, at the start a completion makes (its line not started:), at the start of a Feature and of a Risk, and an unblock not refused, as before. Then src/flowgraph/record/limits.py: started takes a whole number of 1 or more or all, 3 when left out, and no limit when left out where the effective development.parallel is set, trunk mode included; limits.agent is unchanged. src/flowgraph/record/config.py passes the parallel in, its count of lines unchanged; src/flowgraph/across/record_setting.py shows all for no limit; src/flowgraph/record/config_text.py says the purpose anew. fgraph config set limits.started 0 stays refused, exit 2, in words that name all. In tests/functional/command.py the runs that read no config.toml, and those on the fake git whose config.toml leaves limits.started out, get the limit lifted, so that a test not about it keeps its text; the key is looked for in the file itself, so a test that writes any number, 3 included, has it. The expected text is corrected in tests/record/config/test_limits.py, tests/across/test_show_config.py, tests/development/limits/test_limits.py and tests/functional/test_config_command.py. Two names left stale by S-0357 are changed, their bodies not: test_a_configuration_without_the_tables_lists_one_all_five_and_five_lines of tests/record/config/test_listing.py and test_the_defaults_of_the_configuration_are_one_all_five_and_five of tests/status/test_tops.py, each after the first default, five. Read only: src/flowgraph/development/limits.py, src/flowgraph/parser/checks.py, src/flowgraph/command/next.py, src/flowgraph/status/headed.py."
 check = "uv run pytest -q tests/functional/test_started_default.py tests/record/config/test_limits.py tests/record/config/test_listing.py tests/status/test_tops.py tests/across/test_show_config.py tests/development/limits/test_limits.py tests/functional/test_config_command.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/record/limits.py gives 3 for limits.started left out, no limit where development.parallel is set or the key is all, and tests/functional/test_started_default.py pins the five invariants of S-0358"
 created = 2026-12-18 09:45:05+00:00
+started = 2026-12-18 09:48:14+00:00
+completed = 2026-12-18 10:16:39+00:00
+commit = "a06d70b6bcc526b5806add88d1eee3f2be5bd405"
 
 [[tasks]]
 id = "T-2084"
-state = "backlog"
+state = "completed"
 title = "Correct the tests that print In Progress with no limit"
 description = "The expected text alone is corrected in tests/functional/test_status_configured.py, tests/functional/test_status_backlog_top.py, tests/functional/test_status_board.py, tests/functional/test_status_started_age.py, tests/functional/test_archive_board.py, tests/functional/test_status_task_count.py and tests/functional/test_complete_without_commit.py. A test whose point is a record with no limit sets limits.started to all and keeps its assertion. No file under src/ changes. Read only: tests/functional/command.py, src/flowgraph/status/started_days.py."
 check = "uv run pytest -q tests/functional/test_status_configured.py tests/functional/test_status_backlog_top.py tests/functional/test_status_board.py tests/functional/test_status_started_age.py tests/functional/test_archive_board.py tests/functional/test_status_task_count.py tests/functional/test_complete_without_commit.py && uv run ruff check src tests && uv run ruff format --check src tests"
 guard = true
 expected_output = "tests/functional/test_status_configured.py and the six other files the description names expect the heading, the days and the refusal the default gives"
 created = 2026-12-18 09:45:09+00:00
+started = 2026-12-18 10:16:44+00:00
+completed = 2026-12-18 10:25:44+00:00
+commit = "0e55e675ccc4fd2e06a16b3e595ce36fa8f4e998"
 
 [[tasks]]
 id = "T-2085"
-state = "backlog"
+state = "completed"
 title = "Name limits.started in the line of fgraph goal"
 description = "With development.parallel left out the line says that as many are started at once as can start, development.parallel setting no limit, which the default of limits.started makes false. The tests first, each with limits_started in its name, in tests/goal/test_line.py and tests/functional/test_goal.py: the smaller of the two limits is printed with the name of its key; with neither, the words of today. Then src/flowgraph/goal/model.py, src/flowgraph/goal/read.py and the one caller in src/flowgraph/parser/views.py. With development.parallel alone set the line is as today. Read only: src/flowgraph/record/limits.py."
 check = "uv run pytest -q tests/goal/test_line.py tests/functional/test_goal.py -k limits_started && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/goal/model.py says at most 3 at once as limits.started says where development.parallel is not set"
 created = 2026-12-18 09:45:15+00:00
+started = 2026-12-18 10:25:52+00:00
+completed = 2026-12-18 10:33:22+00:00
+commit = "2b10e6cdfbc5ad730d350ca1ca26623c6959e74e"
 
 [[tasks]]
 id = "T-2086"
-state = "backlog"
+state = "completed"
 title = "Document the default of limits.started"
 description = "docs/reference.md: the section on the two keys of limits, which says neither has a default; the commented default in the two listings of the keys; the row of the table of keys, which takes all; the paragraph on the heading and the days, shown unless the limit is lifted; every example whose record configures nothing, its heading In Progress with /3 and its started lines with their days; an example that sets development.parallel stays as it is. docs/domain-model.md where it says the key has no default. docs/quickstart.md, docs/guides/plan-and-deliver.md and docs/guides/working-with-ai-agents.md: their printed blocks, copied from a run. The reference says once, in plain words, how the two keys go together: limits.started is the limit of the work in progress and counts no blocked work item; development.parallel is an optional one of the development that counts them. Read only: README.md, docs/agents.md, src/flowgraph/record/limits.py."
 check = "grep -q \"In Progress (1/3)\" docs/guides/plan-and-deliver.md && uv run pytest -q tests/functional/test_quickstart.py tests/functional/test_guides.py tests/across/test_keys_in_docs.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "docs/reference.md says that limits.started is 3 when left out, lifted by all and left to development.parallel where that is set, and docs/guides/plan-and-deliver.md heads In Progress (1/3)"
 created = 2026-12-18 09:45:20+00:00
+started = 2026-12-18 10:33:29+00:00
+completed = 2026-12-18 12:06:32+00:00
+commit = "8d9d9d611a34f42bd1dd295b2d080886f9fbf4b7"
+
+[[tasks]]
+id = "T-2087"
+state = "completed"
+title = "Correct the example and the words on development.parallel in the reference"
+description = "Changes the output of T-2086, which is completed, in docs/reference.md alone. The example under fgraph status --backlog that says parallel = 3, S-0001 started, S-0002 waits for S-0001 sets development.parallel and leaves limits.started out, so its heading is In Progress (1) and its line of S-0001 has no days, as before T-2086. The sentence on how the two keys go together calls development.parallel an optional limit of the development, not a stricter one, since it may be the larger number; the rest of the sentence stays. Every other example of the page that sets development.parallel, or a configuration with it, is read once more for the same fault."
+check = "! grep -q \"optional, stricter\" docs/reference.md && grep -A 12 \"parallel = 3, S-0001 started, S-0002 waits for\" docs/reference.md | grep -qx \"# In Progress (1)\""
+expected_output = "docs/reference.md heads the example whose record sets parallel = 3 with In Progress (1), its started line with no days, and no longer calls development.parallel a stricter limit"
+created = 2026-12-18 12:08:36+00:00
+started = 2026-12-18 12:09:04+00:00
+completed = 2026-12-18 12:21:29+00:00
+commit = "44a401f32bb73dcf5d895f8971399cae2829a76e"
 
 [[knowledge]]
 kind = "decision"

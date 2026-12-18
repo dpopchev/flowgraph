@@ -10,15 +10,19 @@ from flowgraph.goal.model import (
     make_hours,
 )
 from flowgraph.parent import FeatureId, FeatureIdError, feature_id_text, parse_feature_id
-from flowgraph.record.layers import Development
+from flowgraph.record.layers import Development, Limit
 from flowgraph.status import backlog_as_added, rows_under
 from flowgraph.store.queue import queued
 from flowgraph.store.store import Store
 from flowgraph.work_item import WorkItemId
 
 
-def goal_output(features: Sequence[str], hours: str, store: Store, development: Development) -> str:
+def goal_output(
+    features: Sequence[str], hours: str, store: Store, development: Development, started: Limit
+) -> str:
     """The /goal line of the Features for the work items each holds in Backlog, and its newline.
+
+    `started` is limits.started, which the line names beside development.parallel.
 
     The work items of a Feature are taken in the order it starts them, the Features in the order
     named. Raises GoalDriverError when the development is off or driven by a developer,
@@ -34,7 +38,7 @@ def goal_output(features: Sequence[str], hours: str, store: Store, development: 
     ids = [parse_feature_id(each) for each in features]
     _check_named_once(ids)
     held = [(feature_id, _items_of(feature_id, store)) for feature_id in ids]
-    return goal_line(held, development.parallel, bound) + "\n"
+    return goal_line(held, development.parallel, bound, started) + "\n"
 
 
 def _check_named_once(ids: Sequence[FeatureId]) -> None:

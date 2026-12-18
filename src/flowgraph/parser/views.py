@@ -124,7 +124,9 @@ def view_said(
                 zone=config.time.zone,
             )
         case "goal":
-            return Said(goal_output(args.id, args.hours, store, config.development))
+            return Said(
+                goal_output(args.id, args.hours, store, config.development, config.limits.started)
+            )
         case "scope":
             branches = branched(config.development)
             return path_scope(args.path, cwd, store, record, open_git, branches)

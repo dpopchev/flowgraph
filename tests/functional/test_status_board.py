@@ -111,7 +111,7 @@ def three(tmp_path: Path) -> Path:
 
 
 def test_the_first_line_is_the_heading_of_each_column(every: Path) -> None:
-    heading = "Backlog (1)              | In Progress (1)          | Completed (1)"
+    heading = "Backlog (1)              | In Progress (1/3)        | Completed (1)"
     assert board(every).out.splitlines()[0] == heading
 
 
@@ -160,7 +160,7 @@ def test_a_terminal_narrower_than_the_board_gets_the_list_under_that_line(every:
 
 
 def test_a_terminal_of_66_columns_keeps_the_board(every: Path) -> None:
-    columns = ("Backlog (1)", "In Progress (1)", "Completed (1)")
+    columns = ("Backlog (1)", "In Progress (1/3)", "Completed (1)")
     assert (
         board(every, 66).out.splitlines()[0]
         == " | ".join(name.ljust(20) for name in columns).rstrip()

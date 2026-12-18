@@ -439,10 +439,11 @@ of work item. The developer said so on 2026-11-21.
   `next_to_start`, since `fgraph start` would refuse it for that file (B-0132). It is a view of
   `fgraph status` and `fgraph watch`: no `next` command exists. The view holds
   it as data on the row, beside what the row waits for.
-- With `limits.started` set, `fgraph status` and `fgraph watch` head In Progress with the work
+- Under `limits.started`, 3 when it is left out and `development.parallel` is not set,
+  `fgraph status` and `fgraph watch` head In Progress with the work
   items started against it, `In Progress (2/3)`, a blocked one not counted, and show on each work
   item of the bucket the whole days since its start, `3d`, `0d` on the day it started, after its
-  Tasks count, read from the record and the clock; with the limit unset nothing is shown. The
+  Tasks count, read from the record and the clock; with the limit lifted by `all` or left to `development.parallel` nothing is shown. The
   JSON and its keys are unchanged, and `fgraph context` shows neither (S-0217).
 - `fgraph status --board` prints Backlog, In Progress and Completed side by side, one line per item,
   `id  title` cut to the column, headed as status heads each bucket, Removed and the Inbox left out,
@@ -4226,7 +4227,9 @@ development too.
 - `[limits] started` is the most work items in the state started at once, a
   blocked one not counted, read with the development on or off; `[limits]
   agent` is the most work items in progress one agent holds, one number for
-  every agent. Neither has a default. A start is checked against both, after
+  every agent. `started` left out is 3 where `development.parallel` is not
+  set, else no limit from this key, and `all` lifts it; `agent` has no default
+  (S-0358). A start is checked against both, after
   `development.parallel`, the start of a Feature and the next work item a
   completion starts too, and a hand against `limits.agent`. The refusal is one
   line, exit 2, nothing written: `S-0003 cannot start: limits.started = 2,

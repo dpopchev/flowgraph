@@ -114,5 +114,5 @@ def board_text(
     columns = [_column(listed, bucket, tops, limited) for bucket in COLUMNS]
     each = (size - len(SEPARATOR) * (len(COLUMNS) - 1)) // len(COLUMNS)
     across = zip_longest(*([column.heading, *column.cells] for column in columns), fillvalue="")
-    block = cut_lines(risks_text(risks), size)
+    block = cut_lines(risks_text(risks, tops.risks), size)
     return block + "".join(f"{_line(cells, each)}\n" for cells in across)

@@ -3238,7 +3238,7 @@ fgraph status
 #   ... 2 more
 ```
 
-Above the first heading it lists the notes of local/inbox above the Backlog: `Inbox (n)`, then the name of each note, one a line, sorted; nothing when there is none. The folder is the one beside the `.fgraph` the run reads: the record of main on main, that worktree's own in a worktree of a work item. A frame of `fgraph watch` and `fgraph context` list them the same; the JSON holds no such key (S-0204).
+Above the first heading it lists the notes of local/inbox above the Backlog: `Inbox (n)`, then the name of each note, one a line, sorted, the first 5 and then `... N more` (`status.inbox` sets the count or `all`, and `--all` lists every one); nothing when there is none. The folder is the one beside the `.fgraph` the run reads: the record of main on main, that worktree's own in a worktree of a work item. A frame of `fgraph watch` and `fgraph context` list them the same; the JSON holds no such key (S-0204).
 
 A Backlog of seven under a plain `fgraph status` lists its first five lines:
 
@@ -3344,7 +3344,7 @@ fgraph status   # limits.started = 3, S-0001 started three days ago, S-0002 one 
 #   S-0002  0/1 T  1d  a second title
 ```
 
-`fgraph status --board` prints Backlog, In Progress and Completed side by side as three columns, one line per item, `id  title` cut to the column with `...`, each headed as `fgraph status` heads its bucket. Removed and the Inbox are left out; each column holds the first lines the `status.*` cuts allow and ends with `... N more` (`--all` and `--backlog` work as they do for the list). A column is `(width - 6) // 3` wide and the board needs 66 columns, 80 when there is no terminal; on a narrower terminal the list `fgraph status` prints follows one line that says why. `fgraph watch --board` shows the same text under the head line of its frame. No key of the JSON or of the configuration changes. Features nested, marks and the Inbox are not in the board yet (S-0218).
+`fgraph status --board` prints Backlog, In Progress and Completed side by side as three columns, one line per item, `id  title` cut to the column with `...`, each headed as `fgraph status` heads its bucket. Removed and the Inbox are left out; each column holds the first lines the `status.*` cuts allow and ends with `... N more` (`--all` and `--backlog` work as they do for the list); the block Risks above the columns is cut at `status.risks`. A column is `(width - 6) // 3` wide and the board needs 66 columns, 80 when there is no terminal; on a narrower terminal the list `fgraph status` prints follows one line that says why. `fgraph watch --board` shows the same text under the head line of its frame. No key of the JSON or of the configuration changes. Features nested, marks and the Inbox are not in the board yet (S-0218).
 
 ```sh
 fgraph status --board   # 80 columns
@@ -3465,14 +3465,16 @@ fgraph status
 # Completed (0)
 ```
 
-The block lists every open Risk whatever `--all`, `--backlog` and the `status.*` cuts, which cut the
-buckets alone, and it is the same under `--times`, where a Risk holds no times. A Risk under a
+The block lists the first 5 open Risks, the first filed, then `... N more`, its heading counting
+all of them; `status.risks` sets the count or `all`, and `--all` lists every one. `--backlog` leaves
+the cut as it is, and it is the same under `--times`, where a Risk holds no times. A Risk under a
 Feature is listed in the block and, with its bucket, in the block of `fgraph show` of the Feature
 (S-0322, under fgraph add risk). An open Risk is no line of the Backlog: it is not in its count, the lines
 `... N more`, `M can start` and `next ID` do not hold it, and `fgraph start` with no id never takes it, whatever
-its complexity. `fgraph status --board` prints the block above its three columns; `fgraph watch`
-still leaves the Risks out and warns of them. The JSON of status holds the open Risks under
-`risks` (see Status as JSON of `docs/domain-model.md`). A Risk removed is a line of Removed with its
+its complexity. `fgraph status --board` prints the block above its three columns, cut at
+`status.risks`; a frame of `fgraph watch` holds the block as `fgraph status` prints it (S-0325).
+The JSON of status holds every open Risk under `risks`, whatever the cut (see Status as JSON of
+`docs/domain-model.md`). A Risk removed is a line of Removed with its
 reason, one item of the cut `status.removed` as any other, and not in the block; one removed with
 its Feature is on no line of its own, as the work items removed with it.
 

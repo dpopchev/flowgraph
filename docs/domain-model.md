@@ -507,8 +507,9 @@ of work item. The developer said so on 2026-11-21.
   removed Feature are on no line either, and its show lists them Completed
   (Persistence).
 - `fgraph status` and `fgraph context` list the open Risks in a block, Risks (n), above the
-  Backlog and below the Inbox, as filed and whole, no top of a heading cutting it (S-0318, the
-  decision F-0055#1). An open Risk stays in the backlog bucket and is no line of the Backlog:
+  Backlog and below the Inbox, as filed, the first 5 then `... N more`, `status.risks` setting
+  the count and `--all` lifting it, the JSON keeping every open Risk (S-0318, the decision
+  F-0055#1; the cut S-0357). An open Risk stays in the backlog bucket and is no line of the Backlog:
   it is read from the store apart from the rows the buckets list, so it is in no count, no
   `can_start` and no next to start, and `fgraph start` with no id never takes it. A removed
   Risk is a row of Removed, and a completed one a row of Completed with its answer in the place
@@ -690,7 +691,8 @@ of work item. The developer said so on 2026-11-21.
   line.
 - The notes of local/inbox above the Backlog (S-0204, the developer's request of
   2026-12-01): `fgraph status`, a frame of `fgraph watch` and `fgraph context` list
-  `Inbox (n)` and then the name of each note, sorted, above the first bucket; the
+  `Inbox (n)` and then the name of each note, sorted, the first 5 then `... N more`
+  (`status.inbox`, S-0357, replacing the rule that it lists every note), above the first bucket; the
   folder is the one beside the `.fgraph` the run reads (the record of main on main,
   that worktree's own in a worktree of a work item). Nothing shows when it is absent
   or empty, and the JSON of status holds no such key.

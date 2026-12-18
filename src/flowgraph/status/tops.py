@@ -20,11 +20,13 @@ class Tops:
     in_progress: int | None
     completed: int | None
     removed: int | None
+    risks: int | None
+    inbox: int | None
 
 
 def same_top(top: int | None) -> Tops:
-    """That top for every bucket."""
-    return Tops(top, top, top, top)
+    """That top for every bucket and for the blocks Risks and Inbox."""
+    return Tops(top, top, top, top, top, top)
 
 
 WHOLE = same_top(None)
@@ -42,17 +44,23 @@ def _top(listed: Listed) -> int | None:
 
 
 def tops_of(lists: StatusLists) -> Tops:
-    """The tops a configuration sets: the count of lines of each bucket, None for every line."""
+    """The tops a configuration sets: the count of lines of each bucket and block, None for all."""
     return Tops(
-        _top(lists.backlog), _top(lists.in_progress), _top(lists.completed), _top(lists.removed)
+        _top(lists.backlog),
+        _top(lists.in_progress),
+        _top(lists.completed),
+        _top(lists.removed),
+        _top(lists.risks),
+        _top(lists.inbox),
     )
 
 
 def tops_asked(configured: Tops, *, every: bool, backlog: bool) -> Tops:
     """The tops a command asks for: every item when every, else those the configuration sets.
 
-    The Backlog is listed whole when backlog is set. A flag of a command wins over a key of the
-    configuration for that run (the Decision of 2026-11-23 on S-0136).
+    The Backlog alone is listed whole when backlog is set; every lifts the blocks Risks and Inbox
+    too. A flag of a command wins over a key of the configuration for that run (the Decision of
+    2026-11-23 on S-0136).
     """
     if every:
         return WHOLE

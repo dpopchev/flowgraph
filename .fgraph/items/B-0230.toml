@@ -15,6 +15,11 @@ completed = 2026-12-18 07:37:47+00:00
 agent = "sonnet-b0230"
 commit = "a35317716"
 
+[verified]
+answer = "yes"
+text = "The steps run twice as written by runner sonnet-b0230 on main at a35317716, each in a new repository with real git and fgraph watch -n 1 left running. Run 1: T-0002 started in the commit of 07:38:58 UTC, and the frame of 07:38:58 lists => T-0002  Write b under S-0002. Run 2: started in the commit of 07:39:29, the frame of 07:39:30 lists it, and so does every later one; the frame of 07:39:29 does not, and the times hold whole seconds, so whether it was drawn before the commit is not shown. In both runs => T-0001 stays under S-0001, and the last frame lists the same items and marks as fgraph status. The frames were read by the coordinator from the kept watch.out of each run."
+on = 2026-12-18 07:41:07+00:00
+
 [criterion]
 observed = "Every frame drawn after the start of S-0002 and T-0002 lists S-0002 with 0/1 T and no line => T-0002 under it, for as long as the watch runs; => T-0001 is listed under S-0001."
 expected = "The first frame drawn after the start of T-0002 lists => T-0002  Write b under S-0002, as fgraph status run at that moment does."

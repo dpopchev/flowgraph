@@ -20,18 +20,36 @@ then = "It prints one line for the outside item with its external name, the word
 
 [[tasks]]
 id = "T-2116"
-state = "backlog"
+state = "completed"
 title = "Add the outside items of the tracker as a pure module"
 description = "Changes src/flowgraph/tracker/outside_item.py (new) and tests/tracker/test_outside_item.py (new). The module is named after the term outside-item: the frozen dataclass OutsideItem holds the external name, the type, the state and the title as the tracker gives them, all text; outside_items_of is a pure function over the counterparts a pull read, the rows of the record and the table of the tracker, and keeps those no row names that are in the state the table names as in progress, not in the removed state and not tagged with tracker.tag-new, since a tagged one is listed by its add line; outside_text writes one line each, tab-separated: external name, the word outside, type, state, title. The module holds no Step and nothing of the port that writes. The tests, each seen failing first: one of a type the mapping does not hold is kept; a counterpart is not; one not in progress is not; one removed is not; a tagged one is not; the text of a line; no line for none. Read only: src/flowgraph/record/tracker.py, src/flowgraph/tracker/drift.py, src/flowgraph/tracker/new_lines.py, src/flowgraph/tracker/port.py, tests/tracker/moved.py. Out of bounds: the snapshot and fgraph status."
 check = "uv run pytest tests/tracker/test_outside_item.py -q"
 expected_output = "src/flowgraph/tracker/outside_item.py holds the type OutsideItem, the function that tells the outside items in progress among what a pull read, and the text of their lines"
 created = 2026-12-18 21:43:17+00:00
+started = 2026-12-18 21:44:16+00:00
+completed = 2026-12-18 21:47:09+00:00
+commit = "39f0d5fd5ac0f95cac95bf844f9b12189359e69c"
 
 [[tasks]]
 id = "T-2117"
-state = "backlog"
+state = "completed"
 title = "Print the outside items in progress in fgraph tracker pull"
 description = "Changes src/flowgraph/command/tracker_pull.py, docs/reference.md, tests/tracker/test_pull_outside.py (new) and tests/functional/test_tracker_pull_outside.py (new), and may change src/flowgraph/tracker/outside_item.py and tests/tracker/test_outside_item.py of the Task before where the gate asks it. The pull lists the outside lines after the new lines and the drifts asked; the line that says the record and the tracker are in step is still printed only when nothing is listed. The tests: an outside item in progress is a line; it comes after the drifts asked; one not in progress, one removed and a tagged one printed once by its add line stay as they are; the pull writes nothing for an outside item, counted on the fake of the port and on the head of main. The criterion test in tests/functional uses the fake of tests/tracker/pushed.py: the Given, the When and the Then of the Story. docs/reference.md, the section of fgraph tracker pull: one short paragraph and a sample line, saying what an outside item is, that fgraph writes nothing to it, and that a tagged one is listed by its add line instead. Read only: src/flowgraph/tracker/drift.py, src/flowgraph/tracker/pull.py, src/flowgraph/tracker/new_lines.py, tests/tracker/moved.py, tests/tracker/pulled.py, tests/tracker/pushed.py. Out of bounds: the snapshot, fgraph status and docs/guides."
 check = "uv run pytest tests/functional/test_tracker_pull_outside.py tests/tracker/test_pull_outside.py -q"
 expected_output = "src/flowgraph/command/tracker_pull.py prints, after the new lines and the drifts asked, one line for each outside item in progress and nothing when there is none, with the record and the tracker unchanged"
 created = 2026-12-18 21:43:22+00:00
+started = 2026-12-18 21:47:20+00:00
+completed = 2026-12-18 22:04:32+00:00
+commit = "4882963a73103d8170fc50b47a5c92f664e0c3fe"
+
+[[tasks]]
+id = "T-2118"
+state = "completed"
+title = "Reword the outside item as an item of the tracker"
+description = "Changes docs/reference.md, src/flowgraph/tracker/outside_item.py and src/flowgraph/command/tracker_pull.py: words alone, no behavior. A counterpart is the item of the tracker that mirrors one item of the record, so an outside item is no counterpart, and the paragraph and the docstrings T-2116 and T-2117 added say the opposite. docs/reference.md, the paragraph before the sample line, reads: \"An item of the tracker that no item of the record names is an outside item. `fgraph tracker pull` lists each one in the state `tracker.state-in-progress` names, after the new items: its external name, `outside`, its type, its state and its title, as the tracker gives them, tab-separated. fgraph maps neither the type nor the state and writes nothing for it. One in any other state is not listed, and one tagged `tracker.tag-new` is listed by its add line, as above:\" wrapped as the lines around it. The module docstring and the docstring of outside_items_of in src/flowgraph/tracker/outside_item.py, and the sentence added to the docstring of pull_said in src/flowgraph/command/tracker_pull.py, say item of the tracker where they say counterpart of an outside item. Read only: tests/tracker/test_outside_item.py, tests/tracker/test_pull_outside.py. Out of bounds: every other sentence of the page and the names of the tests."
+check = "grep -q \"An item of the tracker that no item of the record names is an outside item\" docs/reference.md"
+expected_output = "docs/reference.md, src/flowgraph/tracker/outside_item.py and src/flowgraph/command/tracker_pull.py call an outside item an item of the tracker that no item of the record names, never a counterpart"
+created = 2026-12-18 22:05:56+00:00
+started = 2026-12-18 22:06:13+00:00
+completed = 2026-12-18 22:19:35+00:00
+commit = "b0a64a32cd857371f64981e99fe025c8031bf298"

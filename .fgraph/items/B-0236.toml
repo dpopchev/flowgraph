@@ -17,6 +17,11 @@ depends_on = [
 ]
 filed_during = "B-0234"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0236 in new repositories of real git, with fgraph called by its path in .venv, its src that of 859ea445d. The steps as written on the installed 0.67.0 print 1 and a traceback of 1166 bytes that ends OSError: [Errno 9] Bad file descriptor; on main they print 0 and mcp.err is empty, 3 of 3. Beside them on main: with stdout closed and the input at its end 0 and nothing on stderr; with all three streams closed 0; a session of initialize, tools/list and context with stderr closed gets its 3 replies whole and ends 0. The lane did not see its two tests fail; the coordinator ran the commands of the tests, not the tests, on the src of c45764be6, before B-0235: both end 1 with the same OSError, and on the src of a59f051b1 both end 0 with an empty stderr."
+on = 2026-12-18 15:55:23+00:00
+
 [criterion]
 observed = "The command before the last prints 1, and mcp.err holds a Python traceback that ends \"OSError: [Errno 9] Bad file descriptor\"."
 expected = "The command before the last prints 0 and mcp.err is empty, as with its input at its end (fgraph mcp < /dev/null)."

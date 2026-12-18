@@ -259,6 +259,7 @@ fgraph tracker push
 - [docs/guides/teams-and-releases.md](docs/guides/teams-and-releases.md): share a record between people, compute and tag the next version, and what needs Azure DevOps.
 - [docs/agents.md](docs/agents.md): give `fgraph mcp` to an agent session and the tools it serves.
 - [docs/quickstart.md](docs/quickstart.md): from an empty directory to a work item landed and verified.
+- [docs/lifecycle.md](docs/lifecycle.md): the states, moves and attributes of a Feature, a work item and a Task, and the forms of a criterion.
 - [docs/reference.md](docs/reference.md): every command of fgraph, with its examples.
 - [docs/domain-model.md](docs/domain-model.md): the model of the record, its item types, states and rules.
 

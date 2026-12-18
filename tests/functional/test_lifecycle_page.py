@@ -354,6 +354,38 @@ def test_the_ends_section_says_that_a_verify_is_refused_for_a_spike_and_a_risk()
     assert f"{TAKES}: a Spike and a Risk are refused" in ends()
 
 
+def read(name: str) -> str:
+    """The text of a file of the repository, empty when it is not there."""
+    path = ROOT / name
+    return path.read_text(encoding="utf-8") if path.is_file() else ""
+
+
+def test_the_readme_links_the_lifecycle_page_under_documentation() -> None:
+    assert "(docs/lifecycle.md)" in section(read("README.md"), "Documentation")
+
+
+def test_the_quickstart_closes_with_a_read_next_section_that_links_the_lifecycle_page() -> None:
+    held = read("docs/quickstart.md").split("\n## ")[-1]
+    assert held.startswith("Read next") and "(lifecycle.md)" in held
+
+
+def test_the_head_of_the_reference_links_the_lifecycle_page() -> None:
+    assert "(lifecycle.md)" in "\n".join(read("docs/reference.md").splitlines()[:4])
+
+
+def test_the_page_the_readme_links_is_plain_ascii() -> None:
+    assert page().isascii() and page() != ""
+
+
+def test_the_page_the_readme_links_holds_only_state_diagrams() -> None:
+    held = [b.lines[0].strip() for b in blocks(page()) if b.fence == "mermaid"]
+    assert held == ["stateDiagram-v2"] * 3
+
+
+def test_the_page_the_readme_links_cites_no_id_of_the_record() -> None:
+    assert re.findall(r"\b[A-Z]-\d{4}\b", page()) == []
+
+
 def test_the_forms_table_has_one_row_for_each_of_the_eleven_commands() -> None:
     assert len(forms_rows()) == 11
 

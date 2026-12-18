@@ -20,8 +20,9 @@ backlog, in-progress, completed and removed. The five states stand in the four b
 removed, and both `started` and `blocked` are in the bucket in-progress. A blocked item is an
 item in-progress that cannot go on. The bucket is worked out from the state and never kept.
 
-Each section below has a diagram of the states, a table of the moves, and a table of the
-attributes by state. In a table of the moves, the last column lists the states that refuse the
+The sections on a Feature, a work item and a Task each have a diagram of the states, a table of
+the moves, and a table of the attributes by state; two sections follow them, on the forms of a
+criterion and on how each kind of work item ends. In a table of the moves, the last column lists the states that refuse the
 move; what else refuses a command is listed under the table. In a table of the attributes,
 required means the state always holds it, optional that it may hold it, and absent that it
 never does.

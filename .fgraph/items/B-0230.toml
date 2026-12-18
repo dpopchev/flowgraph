@@ -1,0 +1,18 @@
+id = "B-0230"
+state = "backlog"
+title = "A running fgraph watch marks the started Task of a work item started after it"
+parent = "F-0060"
+realizes = 1
+about = [
+    "frame",
+    "task",
+    "worktree",
+]
+complexity = "medium"
+created = 2026-12-18 07:13:59+00:00
+
+[criterion]
+observed = "Every frame drawn after the start of S-0002 and T-0002 lists S-0002 with 0/1 T and no line => T-0002 under it, for as long as the watch runs; => T-0001 is listed under S-0001."
+expected = "The first frame drawn after the start of T-0002 lists => T-0002  Write b under S-0002, as fgraph status run at that moment does."
+steps = "git commit --allow-empty -m init\nfgraph init\nfgraph config set development.enabled true\nfgraph add story \"A works\" --given g --when w --then t\nfgraph add task \"Write a\" --parent S-0001 --output \"a exists\" --check \"test -f a\" --description \"Changes a\"\nfgraph add story \"B works\" --given g --when w --then t\nfgraph add task \"Write b\" --parent S-0002 --output \"b exists\" --check \"test -f b\" --description \"Changes b\"\nfgraph start S-0001\n(cd ../\"$(basename \"$PWD\")\".worktrees/S-0001-* && fgraph start T-0001)\nfgraph watch -n 1 > ../watch.out & sleep 3\nfgraph start S-0002\n(cd ../\"$(basename \"$PWD\")\".worktrees/S-0002-* && fgraph start T-0002)\nsleep 3; kill %1\nfgraph status\ntail -n 12 ../watch.out"
+seen_on = "fgraph 0.67.0"

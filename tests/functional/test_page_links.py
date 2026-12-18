@@ -19,6 +19,7 @@ PAGES = [
     ROOT / "docs" / "reference.md",
     ROOT / "docs" / "quickstart.md",
     ROOT / "docs" / "agents.md",
+    ROOT / "docs" / "lifecycle.md",
     *GUIDES,
 ]
 PAGE = (

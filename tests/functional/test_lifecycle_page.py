@@ -1,0 +1,143 @@
+"""docs/lifecycle.md is held to the code: its states, moves and attributes, read both ways.
+
+What the page says is read from the page alone and what the code allows from
+tests/functional/lifecycle_code.py, which calls the move functions and reads the fields of the
+state classes; no process starts. The links of the page are read by test_page_links.py.
+"""
+
+import re
+from pathlib import Path
+
+import pytest
+
+from flowgraph.feature.state import FeatureState
+from flowgraph.task import StateName
+from tests.functional.lifecycle_code import (
+    ABSENT,
+    OPTIONAL,
+    REQUIRED,
+    attribute_kinds,
+    feature_attempts,
+    legal,
+    refusal_words,
+    refused_in,
+)
+from tests.functional.page_commands import blocks
+from tests.functional.test_readme import section
+
+pytestmark = pytest.mark.functional
+
+ROOT = Path(__file__).parents[2]
+PAGE = ROOT / "docs" / "lifecycle.md"
+EDGE = re.compile(r"^\s*(\w+) --> (\w+): (\w+)\s*$")
+VERB = re.compile(r"fgraph (\w+)")
+ALL = frozenset(StateName)
+
+
+def page() -> str:
+    return PAGE.read_text(encoding="utf-8") if PAGE.is_file() else ""
+
+
+def opening() -> str:
+    """The text above the first level two heading, on one line."""
+    return " ".join(page().split("\n## ", 1)[0].split())
+
+
+def edges(text: str) -> frozenset[tuple[str, str, str]]:
+    """The edges of the mermaid fences of the text, each as from, to and the word on it."""
+    held = [line for b in blocks(text) if b.fence == "mermaid" for line in b.lines]
+    return frozenset(m.groups() for m in map(EDGE.match, held) if m is not None)  # type: ignore[misc]
+
+
+def table(text: str, first: str) -> list[list[str]]:
+    """The cells of each row of the table whose head starts with that cell, the head left out."""
+    rows: list[list[str]] = []
+    inside = False
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("|") and cells[0] == first:
+            inside = True
+        elif inside and line.startswith("|"):
+            rows.append(cells)
+        elif inside:
+            break
+    return [row for row in rows if not set(row[0]) <= set("-: ")]
+
+
+def states_in(cell: str) -> frozenset[StateName]:
+    """The states a cell of an attributes table names: `all`, `none` or a list."""
+    match cell.strip("` "):
+        case "all":
+            return ALL
+        case "none":
+            return frozenset()
+        case words:
+            return frozenset(StateName(word.strip()) for word in words.split(","))
+
+
+def attribute_cells(text: str) -> dict[str, dict[StateName, str]]:
+    """Each attribute of the attributes table with its kind in each state, as the page says."""
+    found: dict[str, dict[StateName, str]] = {}
+    for row in table(text, "Attribute"):
+        for name in row[0].split(","):
+            found[name.strip()] = {
+                state: kind
+                for kind, cell in zip((REQUIRED, OPTIONAL, ABSENT), row[1:4], strict=True)
+                for state in states_in(cell)
+            }
+    return found
+
+
+def moves_rows(text: str) -> list[list[str]]:
+    """The rows of the moves table: from, to, the command and the states that refuse it."""
+    return table(text, "From")
+
+
+def feature() -> str:
+    return section(page(), "A Feature")
+
+
+def test_the_opening_before_the_feature_says_what_a_state_a_move_and_an_attribute_are() -> None:
+    assert [w for w in ("A state is", "A move is", "An attribute is") if w not in opening()] == []
+
+
+def test_the_opening_before_the_feature_puts_the_five_states_in_the_four_buckets() -> None:
+    said = ("bucket", "backlog", "in-progress", "completed", "removed", "started", "blocked")
+    assert [w for w in said if w not in opening()] == []
+
+
+def test_the_feature_diagram_draws_the_moves_the_code_allows() -> None:
+    allowed = frozenset((f.value, t.value, m.value) for f, t, m in legal(feature_attempts()))
+    assert edges(feature()) == allowed
+
+
+def test_the_feature_moves_table_has_a_row_for_each_move_the_code_allows() -> None:
+    allowed = frozenset((f.value, t.value, m.value) for f, t, m in legal(feature_attempts()))
+    rows = {(r[0], r[1], VERB.search(r[2]).group(1)) for r in moves_rows(feature())}  # type: ignore[union-attr]
+    assert rows == allowed
+
+
+def test_the_feature_moves_table_names_the_states_that_refuse_each_move() -> None:
+    said = {
+        VERB.search(r[2]).group(1): states_in(r[3])  # type: ignore[union-attr]
+        for r in moves_rows(feature())
+    }
+    assert said == {m.value: s for m, s in refused_in(feature_attempts()).items()}
+
+
+def test_the_feature_page_gives_each_refusal_of_a_state_in_the_words_of_the_code() -> None:
+    held = [w for w in refusal_words(feature_attempts()) if w not in feature()]
+    assert held == []
+
+
+def test_the_feature_attributes_table_names_the_attributes_of_its_states() -> None:
+    assert set(attribute_cells(feature())) == set(attribute_kinds(FeatureState))
+
+
+def test_the_feature_attributes_table_says_where_each_is_required_optional_or_absent() -> None:
+    assert attribute_cells(feature()) == attribute_kinds(FeatureState)
+
+
+def test_the_feature_section_holds_no_table_of_more_than_four_columns() -> None:
+    rows = [r for r in feature().splitlines() if r.startswith("|")]
+    assert [r for r in rows if len(r.strip("|").split("|")) > 4] == []

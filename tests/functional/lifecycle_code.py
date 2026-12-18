@@ -1,0 +1,118 @@
+"""The readers of the code that hold docs/lifecycle.md to it: states, attributes and moves.
+
+Nothing here is a table kept apart from the code: the states come from the union of an aggregate,
+its attributes from the fields of its dataclasses and its legal moves from calling each move
+function on a value of each state, so a state, a move or an attribute the code gains or loses
+changes what is read.
+"""
+
+from collections.abc import Callable, Mapping
+from dataclasses import MISSING, dataclass, fields
+from datetime import datetime
+from typing import Any, get_args
+
+from flowgraph.criterion.evidence import NO_COMMIT
+from flowgraph.feature.moves import (
+    blocked_feature,
+    completed_feature,
+    removed_feature,
+    started_feature,
+    unblocked_feature,
+)
+from flowgraph.feature.state import FeatureState, make_feature, state_name
+from flowgraph.parent import make_feature_id
+from flowgraph.task import Move, StateName
+
+NOW = datetime(2026, 1, 1, 12, 0, 0)
+REQUIRED = "required"
+OPTIONAL = "optional"
+ABSENT = "absent"
+ID = "ID"
+
+
+@dataclass(frozen=True)
+class Tried:
+    """One move tried on a value of one state: where it went, or the refusal that answered."""
+
+    source: StateName
+    move: Move
+    result: StateName | None
+    refusal: str
+
+
+def attribute_kinds(union: Any) -> dict[str, dict[StateName, str]]:
+    """Each attribute of a union of states, with required, optional or absent in each state.
+
+    The classes of the union stand in the order of StateName; the name has its underscores read as
+    spaces. Required is a field with no default, optional one with a default, absent no field.
+    """
+    classes = dict(zip(StateName, get_args(union), strict=True))
+    names = [f.name.replace("_", " ") for cls in classes.values() for f in fields(cls)]
+    found: dict[str, dict[StateName, str]] = {name: {} for name in names}
+    for state, cls in classes.items():
+        held = {f.name.replace("_", " "): f for f in fields(cls)}
+        for name, kinds in found.items():
+            field = held.get(name)
+            if field is None:
+                kinds[state] = ABSENT
+            elif field.default is MISSING and field.default_factory is MISSING:
+                kinds[state] = REQUIRED
+            else:
+                kinds[state] = OPTIONAL
+    return found
+
+
+def tried[S](
+    states: Mapping[StateName, S],
+    moves: Mapping[Move, Callable[[S], S]],
+    name_of: Callable[[S], StateName],
+    named: str,
+) -> list[Tried]:
+    """Every move called on a value of every state; a refusal keeps its words, the id as `ID`."""
+    found: list[Tried] = []
+    for source, value in states.items():
+        for move, call in moves.items():
+            try:
+                found.append(Tried(source, move, name_of(call(value)), ""))
+            except ValueError as refusal:
+                found.append(Tried(source, move, None, str(refusal).replace(named, ID)))
+    return found
+
+
+def legal(attempts: list[Tried]) -> frozenset[tuple[StateName, StateName, Move]]:
+    """The moves that were taken, each as the state it left, the state it reached and its word."""
+    return frozenset((t.source, t.result, t.move) for t in attempts if t.result is not None)
+
+
+def refused_in(attempts: list[Tried]) -> dict[Move, frozenset[StateName]]:
+    """For each move the states that refuse it."""
+    return {
+        move: frozenset(t.source for t in attempts if t.move is move and t.result is None)
+        for move in Move
+    }
+
+
+def refusal_words(attempts: list[Tried]) -> frozenset[str]:
+    """The words of every refusal the states give, the id of the item read as `ID`."""
+    return frozenset(t.refusal for t in attempts if t.result is None)
+
+
+def feature_attempts() -> list[Tried]:
+    """Each move of a Feature tried on a Feature in each of its five states."""
+    backlog = make_feature(make_feature_id(1), "title", ("criterion",), "description", NOW)
+    started = started_feature(backlog, NOW)
+    states: dict[StateName, FeatureState] = {
+        StateName.BACKLOG: backlog,
+        StateName.STARTED: started,
+        StateName.BLOCKED: blocked_feature(started, "reason", "owner", NOW),
+        StateName.COMPLETED: completed_feature(started, NOW, NO_COMMIT),
+        StateName.REMOVED: removed_feature(backlog, "reason", NOW),
+    }
+    calls: dict[Move, Callable[[FeatureState], FeatureState]] = {
+        Move.START: lambda f: started_feature(f, NOW),
+        Move.BLOCK: lambda f: blocked_feature(f, "reason", "owner", NOW),
+        Move.UNBLOCK: unblocked_feature,
+        Move.COMPLETE: lambda f: completed_feature(f, NOW, NO_COMMIT),
+        Move.REMOVE: lambda f: removed_feature(f, "reason", NOW),
+    }
+    return tried(states, calls, state_name, "F-0001")

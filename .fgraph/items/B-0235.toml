@@ -19,9 +19,10 @@ seen_on = "fgraph 0.67.0"
 
 [[tasks]]
 id = "T-2100"
-state = "backlog"
+state = "started"
 title = "Open the null device on each standard stream that is closed at the start of fgraph"
 description = "Changes src/flowgraph/entry.py, tests/functional/test_closed_streams.py, tests/conftest.py (entries of PROCESS_TESTS by exact node id) and docs/reference.md (one sentence beside that on a reader that closes the pipe). The tests come first, as processes, since only a child can start with a file closed: with stderr closed a success ends 0, a refusal 2 and fgraph add term writes its term; with stdout closed fgraph status ends 0 and prints no traceback; with all three closed a success still ends 0. One function of entry.py, called first in main(), takes the three files in the order 0, 1, 2: a file that os.fstat refuses with EBADF is opened on os.devnull, which takes that number since every lower one is open by then, and sys.stdout or sys.stderr that is None becomes a text stream on it. Every other OSError is raised. Not taken: a write of warnings that drops its text, which leaves the number free for the next file that is opened, and a guard for each place that reads a stream. fgraph mcp gains the same start; its test is B-0236. Read only: src/flowgraph/status/terminal.py, src/flowgraph/mcp/stdio.py, src/flowgraph/reader_gone.py"
 check = "uv run pytest -q tests/functional/test_closed_streams.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/entry.py opens the null device on file 0, 1 and 2 where it is closed, in that order, before it reads a stream, so a command does its work and ends with its own status, held by tests/functional/test_closed_streams.py"
 created = 2026-12-18 15:06:39+00:00
+started = 2026-12-18 15:25:11+00:00

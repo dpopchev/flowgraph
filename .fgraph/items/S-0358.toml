@@ -16,6 +16,11 @@ completed = 2026-12-18 12:34:12+00:00
 agent = "sonnet-s0358"
 commit = "7ccc6470c"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0358 on main at 7ccc6470c in four throwaway repositories of real git, each with 4 Stories that hold a Task. (1) With neither key set, 3 started and the development on, fgraph start S-0004 and fgraph start with no id each exit 2 with \"S-0004 cannot start: limits.started = 3, started already: S-0001, S-0002, S-0003\"; the record, git log, git branch, the worktrees and git status are the same before and after. (2) fgraph status and fgraph watch --count 1 both head In Progress (3/3) and list the three, each 0d. (3) With limits.started all the fourth is started and the heading reads In Progress (4), no days. (4) With 5 it is started and reads (4/5). (5) With development.parallel 5 and limits.started left out it is started and reads In Progress (4), no days. Beside them: fgraph config show prints limits.started = 3, and with one of the three blocked the heading reads (2/3) and the fourth is started."
+on = 2026-12-18 12:41:43+00:00
+
 [criterion]
 given = "A record with neither a limits key nor development.parallel configured that holds 3 started work items and one in Backlog"
 when = "The developer runs fgraph start of the fourth, then fgraph status"

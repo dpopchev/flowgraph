@@ -1,5 +1,5 @@
 id = "B-0235"
-state = "backlog"
+state = "started"
 title = "fgraph works as usual when it is started with its stdout or its stderr closed"
 description = "Rewritten in Backlog by the coordinator on 2026-12-18: it was filed as a refusal alone and said that a command that succeeds exits 0, which is wrong, as a run of each with fgraph 0.67.0 shows. Who meets it: a script, a service or a hook that starts fgraph with a stream closed. The cause: Python sets sys.stderr or sys.stdout to None then, and main() of src/flowgraph/entry.py reads sys.stderr.write before it runs the command. Beside it: the number of the closed stream is free, so the next file that is opened takes it."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-18 14:19:09+00:00
+started = 2026-12-18 15:24:45+00:00
+agent = "sonnet-b0235"
 filed_during = "B-0232"
 
 [criterion]

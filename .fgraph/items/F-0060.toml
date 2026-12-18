@@ -25,3 +25,13 @@ about = [
     "in-progress",
     "configuration",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The Backlog is worked one item at a time in its order, B-0230, S-0356, S-0357, S-0358, then S-0359, with no question between two items. Why: the developer agreed the plan and wants the flow to go on by itself. Not covered by it: a tag or a release, the start of a Risk, and the standing halts, which stay the developer's. Decided by the developer on 2026-12-18 (start picking them one by one from the backlog and implementing)."
+noted = 2026-12-18 07:23:43+00:00
+side = "process"
+about = [
+    "backlog",
+    "feature",
+]

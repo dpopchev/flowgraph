@@ -14,3 +14,14 @@ criteria = [
     "With nothing configured, Backlog, Completed, Removed, Risks and Inbox each list at most 5 lines, then how many more they hold",
     "With nothing configured, at most 3 work items are started at once, and In Progress lists all of them under the heading In Progress (n/3)",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The limit of the work in progress is limits.started, 3 by default and lifted by all, and In Progress has no size of its own, since it lists everything started. Why: limits.started and development.parallel both limit the work items started, and limits.started is the one the heading In Progress (n/3) is counted against and the one read with the development off. With it: Backlog, Completed, Removed, Risks and Inbox list 5 by default; the Bug of fgraph watch is worked first. Not taken: a default for development.parallel, a size for In Progress beside the limit, and a mark for the moment between two Tasks. Decided by the developer on 2026-12-18 (go)."
+noted = 2026-12-18 07:14:04+00:00
+side = "project"
+about = [
+    "limit",
+    "in-progress",
+    "configuration",
+]

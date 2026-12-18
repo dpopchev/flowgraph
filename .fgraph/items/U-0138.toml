@@ -1,0 +1,17 @@
+id = "U-0138"
+state = "backlog"
+title = "The meaning of the term blocked names a Task beside a work item and a Feature"
+description = "For the open finding S-0359#2. Proposed: \"A started work item, Feature or Task that cannot go on, with its reason and who or what it waits on.\" Agreed by the developer on 2026-12-18 (put those in the backlog). No command changes what it does. Adjacent scope left out: the other terms."
+about = [
+    "blocked",
+    "task",
+    "term",
+]
+complexity = "low"
+created = 2026-12-18 18:08:56+00:00
+filed_during = "S-0359"
+
+[criterion]
+given = "The term blocked means \"A started work item or Feature that cannot go on, with its reason and who or what it waits on.\", while fgraph block T-nnnn blocks a started Task too"
+when = "The developer reads the term with fgraph show blocked"
+then = "Its meaning names the three that are blocked, a started work item, Feature or Task, in one sentence, and each page that quotes the meaning says the same"

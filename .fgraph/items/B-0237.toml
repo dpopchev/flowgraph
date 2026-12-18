@@ -1,0 +1,21 @@
+id = "B-0237"
+state = "backlog"
+title = "fgraph amend refuses a check for the Task of a Spike, as fgraph add task does"
+description = "Decided by the developer on 2026-12-18 (yes), for the open finding of B-0233 on the amend, after B-0233#2 ruled fgraph add task alone. Seen by drafter sonnet-b0233 in Backlog and started, and run again in Backlog by the coordinator with these steps. The other parts of such a Task are still amended, and a Task that already holds a check of its own keeps it. The help of fgraph amend --check names the refusal. Adjacent scope left out: --guard on the Task of a Spike."
+about = [
+    "spike",
+    "task",
+    "check",
+]
+complexity = "low"
+created = 2026-12-18 16:32:45+00:00
+depends_on = [
+    "B-0233",
+]
+filed_during = "B-0233"
+
+[criterion]
+observed = "The last command prints \"amended T-0001 of Q-0001\" and exits 0, and .fgraph/items/Q-0001.toml holds check = \"test -f a\" for the Task, in place of the check fgraph wrote, which reads its proposed answer."
+expected = "The last command exits 2, its error says that the Task of a Spike takes no --check, as fgraph add task says it, and the Task keeps the check fgraph wrote; the same for a started one, amended in its worktree with its deviation."
+steps = "git init -q -b main\ngit commit -q --allow-empty -m init\nfgraph init\nfgraph config set development.enabled true\nfgraph add spike \"Choose a format\" --hypothesis \"is it so\" --description \"$(printf 'falsified by: it is not so\\nbudget: 1h')\"\nfgraph add task \"Read the notes\" --parent Q-0001 --output \"a note\"\nfgraph amend T-0001 --check \"test -f a\""
+seen_on = "fgraph 0.68.0"

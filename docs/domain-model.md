@@ -4384,8 +4384,10 @@ development too.
   (`src/flowgraph/development/relay.py`), which runs the command line through
   the shell and prints its output on through the writes of the run, so a
   reader that has closed does not end it, and it ends with the command, not
-  with a process left behind; a stream that is a terminal is left
-  to the command. `fgraph mcp` keeps `run_gate`. The default of `run()` runs no gate: a
+  with a process left behind; a stream that is a terminal or a file is left
+  to the command, and a process left behind writes to a file of its own when
+  fgraph is read through a pipe, which is closed once the check ends.
+  `fgraph mcp` keeps `run_gate`. The default of `run()` runs no gate: a
   run that lands under one is given its runner.
 - `[delivery] push` pushes `main` at a landing, twice, `true` or `false`. It is
   `false` by default, as S-0090 states it: a record that names

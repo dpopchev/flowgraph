@@ -4,6 +4,7 @@ Against real commands in a temporary directory, with the writes of fgraph inject
 keeps what it is given, and a write that refuses as a pipe does once its reader has closed.
 """
 
+import os
 import threading
 from pathlib import Path
 
@@ -96,7 +97,32 @@ def test_bytes_that_are_no_utf8_are_written_escaped(tmp_path: Path) -> None:
     assert "".join(out) == "a\\xffb"
 
 
-def test_a_terminal_is_not_read_and_the_command_keeps_it(
+def test_a_file_is_left_to_the_command_with_a_process_it_leaves_writing_there_later(
+    tmp_path: Path,
+) -> None:
+    go, done = tmp_path / "go", tmp_path / "done"
+    os.mkfifo(go)
+    os.mkfifo(done)
+    target = tmp_path / "out.txt"
+    written: list[str] = []
+    command = f"(trap '' PIPE; read ready < {go}; echo late; echo ended > {done}) & echo checked"
+    saved = os.dup(1), os.dup(2)
+    with target.open("wb") as file:
+        os.dup2(file.fileno(), 1)
+        os.dup2(file.fileno(), 2)
+        try:
+            status = run_relayed(command, tmp_path, written.append, written.append)
+            go.write_text("go")
+            done.read_text()
+        finally:
+            os.dup2(saved[0], 1)
+            os.dup2(saved[1], 2)
+            os.close(saved[0])
+            os.close(saved[1])
+    assert (status, written, target.read_text()) == (0, [], "checked\nlate\n")
+
+
+def test_a_terminal_is_left_to_the_command_and_not_read(
     tmp_path: Path, capfd: pytest.CaptureFixture[str]
 ) -> None:
     written: list[str] = []

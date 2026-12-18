@@ -1,0 +1,25 @@
+id = "S-0365"
+state = "backlog"
+title = "fgraph tracker pull keeps the outside items in progress it read in the snapshot"
+description = "An interim leaf of S-0363, whose criterion is too big for one iteration: the draft of sonnet-s0363 on main at 7545809a8 changes 15 files of src, so the pull keeps the snapshot first and status shows it next, each part running. Filed by the coordinator on 2026-12-19 from that draft, for the review of the developer. The snapshot is the file of Q-0028#1: outside git, written whole at each pull that read the tracker, read again before the pull goes on, the earlier content put back when that fails. The line the pull prints for an outside item, of S-0362, does not change. Adjacent scope left out: the block of fgraph status and its key, which stay S-0363, and a repository that does not ignore local/."
+about = [
+    "tracker",
+    "outside-item",
+    "snapshot",
+]
+complexity = "medium"
+created = 2026-12-18 22:54:48+00:00
+depends_on = [
+    "S-0362",
+]
+filed_during = "S-0363"
+
+[criterion]
+given = "A pushed record on main, with local/ ignored by git, and under the area of the tracker 2 outside items in progress"
+when = "fgraph tracker pull is run"
+invariants = [
+    "The snapshot, one file under local/, holds the time of the read and both outside items with their external name, type, state, title and who changed them last",
+    "The pull commits nothing more for it and the head of main does not move, under every resolution",
+    "A pull that reads no outside item in progress writes the snapshot with its time and no item",
+    "A pull whose read of the tracker is refused leaves the snapshot as it was",
+]

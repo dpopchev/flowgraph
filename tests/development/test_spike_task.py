@@ -1,5 +1,6 @@
 """The one Task of a Spike: its built check and the refusal of a second Task (S-0311)."""
 
+from dataclasses import replace
 from datetime import UTC, datetime
 from typing import Never
 
@@ -9,6 +10,7 @@ from flowgraph.criterion import make_commit, make_hypothesis
 from flowgraph.development.spike_task import (
     SpikeTaskError,
     check_one_task,
+    check_spike_task_amended,
     spike_task_asked,
     spike_task_check,
     task_check_given,
@@ -127,3 +129,16 @@ def test_a_spike_with_the_development_off_takes_a_second_task() -> None:
 
 def test_a_story_as_parent_is_not_read() -> None:
     assert check_one_task("S-0001", True, holding(spike_with_task())) is None
+
+
+def test_an_amend_with_no_check_reads_nothing() -> None:
+    assert check_spike_task_amended("T-0001", None, holding(spike_with_task())) is None
+
+
+def test_an_amend_of_an_id_that_is_no_task_reads_nothing() -> None:
+    assert check_spike_task_amended("Q-0001", "true", holding(spike_with_task())) is None
+
+
+def test_a_check_amended_into_a_task_no_spike_holds_is_not_refused() -> None:
+    no_rows = replace(holding(spike_with_task()), find_work_item_rows=lambda _: [])
+    assert check_spike_task_amended("T-0001", "true", no_rows) is None

@@ -6,9 +6,9 @@ a removed one not counted and a completed one counted.
 """
 
 from flowgraph.item.id import id_spelled
-from flowgraph.spike.model import is_spike_id, parse_spike_id, spike_id_text
+from flowgraph.spike.model import SPIKE, is_spike_id, parse_spike_id, spike_id_text
 from flowgraph.store.store import Store
-from flowgraph.task import RemovedTask, task_id_text
+from flowgraph.task import RemovedTask, TaskIdError, parse_task_id, task_id_text
 
 # The check of the Task of a Spike: a progress entry that opens with its proposed answer.
 BUILT = (
@@ -49,6 +49,22 @@ def check_spike_task_unchecked(parent: str, check: str | None) -> None:
     no check given, reads nothing.
     """
     if check is not None and is_spike_id(parent):
+        raise SpikeTaskError(NO_CHECK)
+
+
+def check_spike_task_amended(task: str, check: str | None, store: Store) -> None:
+    """Refuse a check given to amend a Task that a Spike holds, whatever the development.
+
+    Raises SpikeTaskError as the add of that Task does, so the Task keeps the check it has; no
+    check given, an id that is no Task's or a Task no Spike holds reads nothing more.
+    """
+    if check is None:
+        return
+    try:
+        named = task_id_text(parse_task_id(task))
+    except TaskIdError:
+        return
+    if any(held.id == named for row in store.find_work_item_rows(SPIKE) for held in row.tasks):
         raise SpikeTaskError(NO_CHECK)
 
 

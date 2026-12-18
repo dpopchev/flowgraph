@@ -19,7 +19,9 @@ class AmendArguments(ItemArguments):
     title: str | None = Field(default=None, description="what is true once done")
     description: str | None = Field(default=None, description="a blank clears it, not a Spike's")
     output: str | None = Field(default=None, description="the expected output, of a Task")
-    check: str | None = Field(default=None, description="the command that checks it, of a Task")
+    check: str | None = Field(
+        default=None, description="the command that checks it, of a Task, not a Spike's"
+    )
     complexity: str | None = Field(default=None, description="low, medium or high, in Backlog")
     criterion: list[str] = Field(
         default_factory=list, description="what the user experiences, of a Feature"

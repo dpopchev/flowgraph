@@ -1,0 +1,18 @@
+id = "B-0233"
+state = "backlog"
+title = "fgraph add task and its help agree on the check of the Task of a Spike"
+description = "Found by lane sonnet-s0359 while writing docs/lifecycle.md, and run again by the coordinator on 2026-12-18 with these steps. By Q-0021#1 fgraph writes the check of the one Task of a Spike when none is given; that line does not say what a given one does. docs/lifecycle.md says what the command does today, that the Task may take a check or none, so it changes with the fix."
+about = [
+    "spike",
+    "task",
+    "check",
+]
+complexity = "low"
+created = 2026-12-18 14:00:33+00:00
+filed_during = "S-0359"
+
+[criterion]
+observed = "The last command prints \"added T-0001 to Q-0001\" and exits 0, and .fgraph/items/Q-0001.toml holds check = \"test -f a\" for the Task, while fgraph add task --help says of --check \"needed with the development on, refused off, not for the Task of a Spike\"."
+expected = "The last command exits 2, its error says that the Task of a Spike takes no --check, and no Task is written, as the help says."
+steps = "git commit --allow-empty -m init\nfgraph init\nfgraph config set development.enabled true\nfgraph add spike \"Choose a format\" --hypothesis \"is it so\" --description \"$(printf 'falsified by: it is not so\\nbudget: 1h')\"\nfgraph add task \"Read the notes\" --parent Q-0001 --output \"a note\" --check \"test -f a\""
+seen_on = "fgraph 0.67.0"

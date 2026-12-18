@@ -89,13 +89,13 @@ def test_a_feature_in_backlog_lists_its_work_items_on_no_line() -> None:
     ]
 
 
-def test_a_removed_and_a_backlog_work_item_of_a_feature_are_on_no_line() -> None:
+def test_a_backlog_work_item_of_a_feature_is_on_a_line_and_a_removed_one_on_none() -> None:
     feature = FeatureRow(
         "F-0002", "a begun feature", "in-progress", 0, 2, work_items=[REMOVED, BACKLOG]
     )
     text = status_text([feature])
     named = [line for line in text.splitlines() if "S-0007" in line or "S-0008" in line]
-    assert named == []
+    assert named == ["    S-0008  []  a backlog title"]
 
 
 def test_a_feature_with_a_completed_work_item_counts_once_toward_the_top() -> None:

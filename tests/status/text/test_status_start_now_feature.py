@@ -53,16 +53,20 @@ def test_each_work_item_that_can_start_is_listed_under_its_feature_after_the_sta
     ]
 
 
-def test_a_work_item_not_able_to_start_is_not_listed_under_its_feature() -> None:
+def test_a_work_item_not_able_to_start_is_listed_after_the_started_ones_under_its_feature() -> None:
     plain = feature(1, [FIRST, story(2)], [FIRST])
-    assert progress([plain])[1:] == ["    S-0001  0/0 T  a title"]
+    assert progress([plain])[1:] == [
+        "    S-0001  0/0 T  a title",
+        "    S-0002  []  a title",
+    ]
 
 
 def test_the_feature_with_a_can_start_work_item_is_listed_after_the_top_leaves_it_out() -> None:
     plain = [feature(number, [story(number + 10)], []) for number in (2, 3)]
     lines = status_text([*plain, WITH_TWO], same_top(1)).splitlines()
-    assert lines[lines.index("In Progress (3)") + 1 :][:5] == [
+    assert lines[lines.index("In Progress (3)") + 1 :][:6] == [
         "  F-0002  0/1 W  a feature",
+        "    S-0012  []  a title",
         "  F-0001  0/3 W  a feature",
         "    S-0001  0/0 T  a title",
         "    S-0002  []  a title",

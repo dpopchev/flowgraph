@@ -3496,8 +3496,10 @@ count of its work items.
 A Feature holds a place of its own in the Backlog: it joins the end when it
 is added, after the work items and the Features `fgraph reorder` placed and
 those added before it, and `fgraph reorder` places it as a work item (under fgraph reorder).
-It is counted once, beside the heading and toward the top of it (below). Its
-work items in Backlog are listed on no line of their own. A completed one of a
+It is counted once, beside the heading and toward the top of it (below). A
+Feature in progress lists every work item in Backlog it holds: each takes one line under it, after the started
+ones and before the completed ones, marked `~` when it waits, whether or not it can start, and
+`fgraph show` says what it waits on. A Feature in the Backlog lists none of them. A completed one of a
 Feature in progress stays listed under its line, counted beside no heading; those
 of a completed or a removed Feature stay on no line. They are counted in its
 progress, and `fgraph show F-0001` lists each with its bucket. A removed one keeps its line under
@@ -3512,9 +3514,10 @@ fgraph status
 # Backlog (1)
 #   S-0002  []  Raise the kinds of work item fgraph adds from 1 to 2
 # In Progress (1)
-#   F-0001  0/1 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
+#   F-0001  0/2 W  Raise the kinds of work a project tracks with fgraph from 1 to 5
 #     S-0001  0/1 T  Raise the Stories fgraph lists under Backlog from 0 to 1
 #       => T-0001  Add the show command to src/flowgraph/cli.py, listing a Story
+#   ~ S-0003  []  Raise the Stories fgraph lists under Backlog from 1 to 2
 # Completed (0)
 ```
 

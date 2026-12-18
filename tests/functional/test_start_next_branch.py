@@ -235,7 +235,8 @@ class TestAStoryLandedWhileAsManyWorkItemsAreStartedAsParallelStarts:
     ) -> None:
         listed = fgraph(["status"], checkout, repo).out.splitlines()
         assert [line for line in listed if "F-0001" in line or "S-0002" in line] == [
-            "  F-0001  1/2 W  a feature title"
+            "  F-0001  1/2 W  a feature title",
+            "    S-0002  [1 T]  another title",
         ]
 
 

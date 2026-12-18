@@ -1,16 +1,16 @@
 id = "B-0235"
 state = "backlog"
-title = "A refusal of fgraph exits 2 with stderr closed"
-description = "Found by drafter sonnet-b0232 and run by the coordinator on 2026-12-18. A command that succeeds exits 0 with stderr closed. A script that closes stderr and branches on the status reads a refusal as a crash."
+title = "fgraph works as usual when it is started with its stdout or its stderr closed"
+description = "Rewritten in Backlog by the coordinator on 2026-12-18: it was filed as a refusal alone and said that a command that succeeds exits 0, which is wrong, as a run of each with fgraph 0.67.0 shows. Who meets it: a script, a service or a hook that starts fgraph with a stream closed. The cause: Python sets sys.stderr or sys.stdout to None then, and main() of src/flowgraph/entry.py reads sys.stderr.write before it runs the command. Beside it: the number of the closed stream is free, so the next file that is opened takes it."
 about = [
     "output",
 ]
-complexity = "low"
+complexity = "medium"
 created = 2026-12-18 14:19:09+00:00
 filed_during = "B-0232"
 
 [criterion]
-observed = "The last command prints 1 (120 in the runs of drafter sonnet-b0232), where the same refusal with stderr open exits 2."
-expected = "The last command prints 2: what a refusal exits with does not change with stderr closed."
-steps = "git commit --allow-empty -m init\nfgraph init\nbash -c 'fgraph show S-9999 2>&-; echo $?'"
+observed = "The last four commands print 1, 1, 1 and 1. With stderr closed every command ends before it does anything, a success and a refusal alike, and fgraph add term writes no term. With stdout closed fgraph status prints a traceback that ends \"AttributeError: 'NoneType' object has no attribute 'isatty'\"."
+expected = "The last four commands print 0, 2, 0 and 0, the term customer is added, and no traceback is printed: what is written to a closed stream is dropped, and the command does its work and ends with the status it has with the stream open, as git does."
+steps = "git commit --allow-empty -m init\nfgraph init\nbash -c 'fgraph status 2>&-; echo $?' | tail -n 1\nbash -c 'fgraph show S-9999 2>&-; echo $?'\nbash -c 'fgraph add term customer --means \"the one who buys\" 2>&-; echo $?' | tail -n 1\nbash -c 'fgraph status >&-; echo $? > ../status.txt'; cat ../status.txt"
 seen_on = "fgraph 0.67.0"

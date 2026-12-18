@@ -52,13 +52,15 @@ waiting_on = "coordinator"
 
 [[tasks]]
 id = "T-2079"
-state = "started"
+state = "completed"
 title = "Correct the lint and the stale test names left by the list of a Feature"
 description = "Changes the output of T-2077, which is completed: the two lines over the width ruff takes (E501) in src/flowgraph/status/feature_lines.py and tests/item/test_status_features.py are wrapped, and test_a_work_item_not_able_to_start_is_not_listed_under_its_feature of tests/status/text/test_status_start_now_feature.py and test_a_removed_and_a_backlog_work_item_of_a_feature_are_on_no_line of tests/status/text/test_status_completed_under.py are renamed after what they now assert, their bodies unchanged. Worked before T-2078 is committed, whose commit runs the gate. Out of bounds: any change of behavior."
 check = "uv run ruff check src tests && ! grep -qE \"not_able_to_start_is_not_listed_under_its_feature|backlog_work_item_of_a_feature_are_on_no_line\" tests/status/text/test_status_start_now_feature.py tests/status/text/test_status_completed_under.py"
 expected_output = "src/flowgraph/status/feature_lines.py and tests/item/test_status_features.py pass ruff, and the two tests of tests/status/text/test_status_start_now_feature.py and tests/status/text/test_status_completed_under.py that named the old behavior are named after the new one"
 created = 2026-12-18 08:03:46+00:00
 started = 2026-12-18 08:04:16+00:00
+completed = 2026-12-18 08:05:05+00:00
+commit = "0513c9f509a9b9ddbb06f402f357e400ba1b2a24"
 
 [[knowledge]]
 kind = "decision"

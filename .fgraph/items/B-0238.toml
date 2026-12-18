@@ -25,3 +25,12 @@ description = "Adds src/flowgraph/development/relay.py: run_relayed(command, dir
 check = "uv run pytest -q tests/development/gate/test_run_relayed.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/development/relay.py holds run_relayed, which reads the stdout and the stderr of a command that are no terminal and writes them on through the writers given, so a writer that refuses ends no command, held by tests/development/gate/test_run_relayed.py"
 created = 2026-12-18 18:54:54+00:00
+
+[[tasks]]
+id = "T-2112"
+state = "backlog"
+title = "Run the check and the gate of fgraph through the relay"
+description = "Changes src/flowgraph/entry.py: the reader and the guarded writes are built before the command runs, the check and the gate of a run are bound to the relay, a refused write to stderr points its descriptor at the null device so the flush at the exit is quiet, and fgraph mcp keeps the gate and the check it has. Adds tests/functional/test_reader_gone_check.py, the steps of B-0238 as a process through bash with PIPESTATUS, seen failing first, with its exact node id in PROCESS_TESTS of tests/conftest.py; beside it once each, as tests or as runs said in the hand-back: the gate at the last commit and at fgraph land, the check at fgraph complete, and the output of the check on stderr with 2>&1. Changes docs/reference.md (the paragraph \"A reader that closes the pipe\") and docs/domain-model.md (where the gate and the check are said as effects), in plain short sentences with no id of the record added. The files of the first Task, for a failure of the gate: src/flowgraph/development/relay.py, tests/development/gate/test_run_relayed.py. src/flowgraph/cli.py stays at its 249 lines. Read only: src/flowgraph/reader_gone.py, src/flowgraph/cli.py, src/flowgraph/mcp/stdio.py, src/flowgraph/development/gate.py"
+check = "uv run pytest -q tests/functional/test_reader_gone_check.py && uv run ruff check src tests && uv run ruff format --check src tests"
+expected_output = "src/flowgraph/entry.py runs the check and the gate of a command through run_relayed with the guarded writes, so fgraph commit into a reader that closes during its check makes the commit and exits 141 with nothing on stderr, held by tests/functional/test_reader_gone_check.py"
+created = 2026-12-18 18:55:00+00:00

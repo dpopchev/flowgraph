@@ -65,7 +65,8 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
     amend.add_argument(
         "--check",
         metavar="COMMAND",
-        help="the command that checks it, of a Task; refused with the development off",
+        help="the command that checks it, of a Task; refused with the development off,"
+        " and for the Task of a Spike",
     )
     amend.add_argument(
         "--guard",

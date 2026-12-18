@@ -820,8 +820,8 @@ guard whose check fgraph builds, `fgraph show Q-0001 --format json | jq -e
 `jq` on the machine that completes it; the Task of a Spike takes no `--check`, so a
 `--check` given to it exits 2 with `fgraph: error: the Task of a Spike takes no --check:
 fgraph writes its check, which reads its proposed answer`, with the development on or off,
-and no Task is written; a second Task of a Spike, a removed one not
-counted, exits 2 with `fgraph: error: Q-0001 holds its one Task, T-0001: a Spike holds one Task`.
+and no Task is written, and so is `fgraph amend T-0001 --check` on it, which keeps its check;
+a second Task of a Spike, a removed one not counted, exits 2 with `fgraph: error: Q-0001 holds its one Task, T-0001: a Spike holds one Task`.
 A check in the form of board 1, a command then `->` and an expected
 result, is refused at `fgraph add task --check` and at `fgraph amend --check`
 with `fgraph: error: a check takes no -> with an expected result: it is one
@@ -1119,7 +1119,7 @@ title, its output or its check, since its title, its output and its check are
 amended in Backlog alone. A completed
 Task is refused naming its state, and so is a part of a work item given to a
 Task. `--check` is refused with the development off, as `fgraph add task`
-refuses it:
+refuses it, and for the Task of a Spike too:
 
 ```sh
 fgraph amend T-0001 --output "fgraph status lists both kinds under Backlog"
@@ -5194,6 +5194,7 @@ The tool add_task follows the add of a Task as it is: its check is left out for 
 fgraph makes a guard with its built check, and a second Task of a Spike is refused (S-0311).
 The tool add_task refuses a check given to the Task of a Spike as fgraph add task does: the same line, and no Task written.
 The tool amend takes guard too, true to make the check of a Task in Backlog a guard, as fgraph amend --guard does (S-0288).
+The tool amend refuses a check given to the Task of a Spike as fgraph amend does: the same line, and nothing written.
 The tool amend takes trigger, impact and response of a Risk as fgraph amend does (B-0204): a blank response clears it, and a Story refuses each with the text of the command.
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the

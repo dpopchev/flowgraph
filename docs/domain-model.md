@@ -157,7 +157,8 @@ progress entry of that Spike that starts with "Proposed answer: ", built by
 guard; a Spike holds no second Task, one removed not counted. The Task of a Spike takes no
 `--check`: a check given to it is refused, exit 2, with the line `fgraph: error: the Task of a
 Spike takes no --check: fgraph writes its check, which reads its proposed answer`, before the
-refusal of a check with the development off. A blank one is refused where the Task
+refusal of a check with the development off; `fgraph amend` of that Task with a check is refused
+with the same line, and keeps the check. A blank one is refused where the Task
 is built. A check whose shell words hold a bare `->` is refused, exit 2, with its
 line, the shell reads a bare -> as a redirection into a file (B-0046, the decision
 of the developer of 2026-11-30: refused at the write of
@@ -839,7 +840,8 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
 - Its check follows the add of a Task: with the development off a check given
   is refused in the words of the add, `a Task takes no --check: the
   development is off -- set development.enabled = true in <file>`; with it on
-  a check given is kept; and none is asked of an amend that names none, since
+  a check given is kept, but a Task of a Spike refuses it with the line of the add; and none
+  is asked of an amend that names none, since
   an amend keeps the parts not given; an amend that gives a check with a bare
   `->` is refused the same way, while an amend of another part keeps the check
   the Task had. It is committed as `fgraph: amend T-0001

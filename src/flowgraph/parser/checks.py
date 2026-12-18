@@ -27,6 +27,7 @@ from flowgraph.development.remove_started import check_remove_on_main
 from flowgraph.development.risk_branch import check_branch_clean
 from flowgraph.development.spike_task import (
     check_one_task,
+    check_spike_task_amended,
     check_spike_task_unchecked,
     task_check_given,
 )
@@ -93,7 +94,8 @@ def check_command(
     the copy of main is read (B-0032); a commit then runs the check of its Task, as the complete
     does, and is refused while it fails (B-0093). A remove of a started or a blocked work item is
     made on main alone.
-    An amend of a Task that gives a check is refused with the development off (S-0144).
+    An amend of a Task that gives a check is refused with the development off (S-0144), and
+    first when a Spike holds the Task, as the add of it is (B-0237).
     A commit of the last open Task of its work item then runs the gate and is refused while it
     fails (S-0303).
     A land is held for the developer under development.approver = developer before any git step
@@ -132,6 +134,7 @@ def check_command(
         built = task_check_given(args.parent, args.check, enabled)
         check_task_checked(built, enabled, record / CONFIG)
     if args.command == "amend" and is_task_id(args.id):
+        check_spike_task_amended(args.id, args.check, store)
         check_task_amended(args.check, config.development.enabled, record / CONFIG)
     if args.command == "amend" and args.means is not None and not is_term_id(args.id):
         raise NoSuchPartError(f"{args.id} has no means: only a term is amended by it")

@@ -1,0 +1,24 @@
+id = "S-0357"
+state = "backlog"
+title = "Backlog, Completed, Removed, Risks and Inbox each list 5 lines unless the configuration says otherwise"
+description = "Today the default of status.backlog is 1, Completed and Removed are 5 already, and Risks and Inbox are listed whole with no key. New keys: status.risks and status.inbox. The rule of S-0204#4 that the block Inbox lists every note is replaced at the landing."
+parent = "F-0060"
+realizes = 3
+about = [
+    "bucket",
+    "risk",
+    "inbox",
+    "configuration",
+]
+complexity = "medium"
+created = 2026-12-18 07:14:01+00:00
+
+[criterion]
+given = "A record with no status key configured that holds 7 items in Backlog, 7 completed, 7 removed, 7 open Risks and 7 notes in local/inbox/"
+when = "The developer runs fgraph status"
+invariants = [
+    "Each of the five blocks lists its first 5 items, then a line ... 2 more, and its heading counts all 7",
+    "With status.risks and status.inbox set to 3, those two blocks list 3 items each, then ... 4 more; set to all, every one",
+    "fgraph config set status.inbox 0 is refused with exit 2, as status.backlog 0 is, and nothing is written",
+    "A frame of fgraph watch cuts the five blocks at the same numbers",
+]

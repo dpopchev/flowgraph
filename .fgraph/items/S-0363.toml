@@ -36,13 +36,15 @@ commit = "bdd5bc42c2bc8def0bef6f5811519a7af1d3f7f5"
 
 [[tasks]]
 id = "T-2122"
-state = "started"
+state = "completed"
 title = "Add the block of the outside items to the text and the JSON of status"
 description = "Changes src/flowgraph/status/outside.py (new, pure), src/flowgraph/status/text.py (takes the text of the block and puts it after the lines of In Progress), src/flowgraph/status/document.py (the JSON of status and its short form take the snapshot under the key outside: none with no snapshot, else the time of the read, the count and the items), docs/domain-model.md (Status as JSON) and tests/status/test_outside_block.py (new). The heading is \"Outside in progress (N), seen AGE ago\", the age from the time of the read and a time the function is given, never a clock it reads; one line for each item of its external name, type, state, title and who changed it last; the first lines by the count it is given, then the line for the rest as Inbox and Risks print theirs; a snapshot with no item is the heading alone; no snapshot is no text. Every new argument has a default, so no caller changes yet. Read only: src/flowgraph/snapshot.py, src/flowgraph/status/risks.py, src/flowgraph/status/tops.py, src/flowgraph/status/headed.py. Out of bounds: the adapters of the snapshot, which the status package does not import, and the commands."
 check = "uv run pytest tests/status/test_outside_block.py -q"
 expected_output = "src/flowgraph/status/outside.py gives the block of the outside items in progress with its heading, its age and its first lines, and src/flowgraph/status/text.py and src/flowgraph/status/document.py take it"
 created = 2026-12-18 23:38:26+00:00
 started = 2026-12-18 23:53:13+00:00
+completed = 2026-12-18 23:58:32+00:00
+commit = "d3fae756fd9f5899803f0263a231e8fe247f497e"
 
 [[tasks]]
 id = "T-2123"

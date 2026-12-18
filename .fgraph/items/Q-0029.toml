@@ -38,6 +38,7 @@ kind = "decision"
 text = "The writes of two directories may run side by side in fgraph mcp, each directory keeping its own order as read. Why: with a gate of 20 seconds in a worktree, a write on main through the same server was answered after 20.2 seconds and through a second server after 1.1, so the wait is the one thread of writes and not the lock of the record, which is one of each copy; with one thread for each directory in a sample the write on main took 1.1 seconds, two writes of one directory stayed in order, a read saw the move sent before it, and a landing beside a commit in a worktree left both whole. B-0224#2 holds until the Story built from this lands and replaces its one thread; its read that waits 2 seconds is kept. Not taken: the gate run outside the order of the writes, a commit in two steps and a larger change; and leaving it, where a write on main waits for every gate of every lane. Known limits: the gate of a landing still holds the other writes of main, and a lane's commit during it may print the warning that the checkout of main holds changes not committed. Decided by the coordinator on 2026-12-18 from the note of lane sonnet-q0029, for the review of the developer. (answer yes)"
 noted = 2026-12-18 18:38:48+00:00
 mark = "standing"
+side = "project"
 about = [
     "mcp-server",
     "gate",

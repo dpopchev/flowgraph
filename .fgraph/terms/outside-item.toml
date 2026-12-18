@@ -1,3 +1,6 @@
 name = "outside-item"
 meaning = "An item of the tracker under the area that no item of the record names, read by fgraph tracker pull and kept in no item of the record."
 added = 2026-12-18 21:25:03.246357+00:00
+part_of = [
+    "tracker",
+]

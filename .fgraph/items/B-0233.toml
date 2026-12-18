@@ -17,6 +17,15 @@ expected = "The last command exits 2, its error says that the Task of a Spike ta
 steps = "git commit --allow-empty -m init\nfgraph init\nfgraph config set development.enabled true\nfgraph add spike \"Choose a format\" --hypothesis \"is it so\" --description \"$(printf 'falsified by: it is not so\\nbudget: 1h')\"\nfgraph add task \"Read the notes\" --parent Q-0001 --output \"a note\" --check \"test -f a\""
 seen_on = "fgraph 0.67.0"
 
+[[tasks]]
+id = "T-2104"
+state = "backlog"
+title = "Refuse a check given to the Task of a Spike"
+description = "Changes src/flowgraph/development/spike_task.py: the text NO_CHECK and a function check_spike_task_unchecked(parent, check) that raises SpikeTaskError, which ends 2 already; the docstring of SpikeTaskError names it. Changes src/flowgraph/parser/checks.py: the branch of add task calls it first, before check_one_task, so the command line, the worktree of a started Spike and the tool add_task of fgraph mcp all meet it, and it wins over the refusal of a check with the development off. Changes tests/functional/test_spike_task_built.py: a test a_check_given_to_a_spike_task, development on and off, expects the status 2, the one line and no Task; it is seen failing first. Six test files give a check to the Task of a Spike only to set one up and drop it: tests/functional/test_spike_task_built.py, tests/functional/test_complete_guard_brief_words.py (it keeps --guard, and takes a fake run_check, since the check fgraph writes starts a process), tests/functional/test_land_run_line.py, tests/functional/test_release_verified.py, tests/functional/test_mcp_land_spike.py and tests/functional/test_spike_options_landed.py. A Task of a Spike that already holds a check of its own is read, started and completed as before. The same refusal is shown once through the tool add_task. Read only: src/flowgraph/parser/add.py, src/flowgraph/parser/refusals.py, src/flowgraph/parser/command.py, tests/development/test_spike_task.py"
+check = "uv run pytest -q tests/functional/test_spike_task_built.py -k a_check_given_to_a_spike_task && uv run ruff check src tests && uv run ruff format --check src tests"
+expected_output = "src/flowgraph/development/spike_task.py refuses a --check given to fgraph add task for a Spike, with the development on or off: exit 2, \"fgraph: error: the Task of a Spike takes no --check: fgraph writes its check, which reads its proposed answer\", and no Task is written"
+created = 2026-12-18 16:26:08+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "Whether the command or its help is wrong for a check given to the Task of a Spike is not decided: either fgraph add task refuses --check there, as its help says and as B-0233 is filed, or it keeps taking one and the help says that a check left out is written by fgraph. Why it is open: Q-0021#1 has fgraph write the check when none is given and says nothing of a given one. For the refusal: a Spike's one Task is proved by its proposed answer, which another check does not read. For the help: a record that gives such a check today goes on working. Decided by the developer when B-0233 is ordered. Noted by the coordinator on 2026-12-18."

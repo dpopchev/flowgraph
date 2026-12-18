@@ -51,3 +51,15 @@ created = 2026-12-18 22:55:23+00:00
 started = 2026-12-18 23:01:33+00:00
 completed = 2026-12-18 23:25:27+00:00
 commit = "0ff83e337fd53734f53177e560c56d9c10d52fe5"
+
+[[knowledge]]
+kind = "finding"
+text = "In a repository that does not ignore local/, each fgraph tracker pull leaves the snapshot local/outside.toml as a file git does not track, since fgraph init writes no .gitignore and the pull does not look. Read by drafter sonnet-s0363 and the coordinator on 2026-12-19 in the code landed at bb67cddc4, not run in such a repository: the tests tell the fake of git that local/ is ignored. What it would cost there is not seen: a warning of a commit in a worktree that the checkout of main holds changes not committed is likely. The inbox depends on the same ignore. Open: whether the pull says so, skips the file, or fgraph init writes the ignore."
+noted = 2026-12-18 23:38:19+00:00
+mark = "open"
+side = "project"
+about = [
+    "snapshot",
+    "tracker",
+    "repository",
+]

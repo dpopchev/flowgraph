@@ -28,12 +28,13 @@ invariants = [
 
 [[tasks]]
 id = "T-2088"
-state = "backlog"
+state = "started"
 title = "Write the Feature section of docs/lifecycle.md"
 description = "Changes docs/lifecycle.md, tests/functional/test_lifecycle_page.py, tests/functional/lifecycle_code.py (the readers of the code: the states of a union, the attributes by state from dataclasses.fields, the legal moves by calling each move function on a value of each state) and tests/functional/test_page_links.py, whose PAGES takes the page. The tests come first. They compare the edges of the diagram, the rows of the moves table (from, to, the verb of the command) and the cells of the attributes table (required, optional, absent) with what the code gives, both ways, so a state, a move or an attribute that one side lacks fails. The diagram is a mermaid fence of stateDiagram-v2 with ASCII labels on one line. The opening also says how the five states of the record stand in the four buckets of fgraph status. No table is added under src for the test. No other document shows a line that changes. Test names hold the word feature here and in no later Task. Read only: src/flowgraph/feature/state.py, src/flowgraph/feature/moves.py, src/flowgraph/task/refusal.py, src/flowgraph/task/model.py, tests/functional/page_links.py, tests/functional/page_commands.py"
 check = "uv run pytest -q tests/functional/test_lifecycle_page.py -k feature && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "docs/lifecycle.md opens by saying what a state, a move and an attribute are, then shows for a Feature the diagram of its states, the table of its moves and the table of its attributes by state, each held to the code by a test of tests/functional/test_lifecycle_page.py"
 created = 2026-12-18 12:54:54+00:00
+started = 2026-12-18 12:56:40+00:00
 
 [[tasks]]
 id = "T-2089"

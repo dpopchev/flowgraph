@@ -74,6 +74,15 @@ started = 2026-12-18 10:33:29+00:00
 completed = 2026-12-18 12:06:32+00:00
 commit = "8d9d9d611a34f42bd1dd295b2d080886f9fbf4b7"
 
+[[tasks]]
+id = "T-2087"
+state = "backlog"
+title = "Correct the example and the words on development.parallel in the reference"
+description = "Changes the output of T-2086, which is completed, in docs/reference.md alone. The example under fgraph status --backlog that says parallel = 3, S-0001 started, S-0002 waits for S-0001 sets development.parallel and leaves limits.started out, so its heading is In Progress (1) and its line of S-0001 has no days, as before T-2086. The sentence on how the two keys go together calls development.parallel an optional limit of the development, not a stricter one, since it may be the larger number; the rest of the sentence stays. Every other example of the page that sets development.parallel, or a configuration with it, is read once more for the same fault."
+check = "! grep -q \"optional, stricter\" docs/reference.md && grep -A 12 \"parallel = 3, S-0001 started, S-0002 waits for\" docs/reference.md | grep -qx \"# In Progress (1)\""
+expected_output = "docs/reference.md heads the example whose record sets parallel = 3 with In Progress (1), its started line with no days, and no longer calls development.parallel a stricter limit"
+created = 2026-12-18 12:08:36+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "limits.started left out is 3 only where development.parallel is not set; where it is set, trunk mode included, no default applies and the repository starts as many as before. Why: the developer agreed to a default on the word that only a repository with no limit today would see a fourth start refused, and one that sets development.parallel to 5 limits itself already. With it: such a repository has no (n/m) in its heading until it sets limits.started; a blocked work item unblocked over the limit is not refused, as before; fgraph goal names the key of the limit it prints. The Given of S-0358 says so and a fifth invariant is added, before its start. The Tasks are the draft of sonnet-s0358 of 2026-12-18 on main at ed616f79f (its sample edit: 153 tests of 77 files fail, 37 with the limit lifted in the test helper), four in place of five. Not taken: the number of development.parallel as the default, which would mix two ways of counting a blocked work item. Decided by the coordinator on 2026-12-18 under F-0060#2."

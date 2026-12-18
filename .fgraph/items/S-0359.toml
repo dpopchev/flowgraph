@@ -100,12 +100,13 @@ commit = "92638955650b00dfffff831efb03fd3101bb2f2e"
 
 [[tasks]]
 id = "T-2095"
-state = "backlog"
+state = "started"
 title = "Correct how a Spike and a Risk end in docs/lifecycle.md"
 description = "Changes the output of T-2089 and T-2092, which are completed, in docs/lifecycle.md and tests/functional/test_lifecycle_page.py. The table of the ends gives fgraph complete for a Spike, though the section on a work item says that command is refused in branch mode, where a Spike lands with its decision and its answer. Run in a throwaway repository in branch mode before it is written: a Spike ended by fgraph complete on main, by fgraph complete in its worktree and by fgraph land on main; and a Risk with a completed Task ended by each, with the answers a landing takes. The page then says which command ends each kind in branch mode, in trunk mode and with the development off. The sentence that a work item holds a Task before it moves is wrong for a Risk closed with none and for a work item removed with none: a Task is needed before a start. The kinds are named in the section on a work item with one sentence each, what it is for. A test of the ends holds the row of a Spike to fgraph land. Read only: docs/reference.md"
 check = "grep -qE \"^\\| Spike \\|.*fgraph land\" docs/lifecycle.md && ! grep -q \"before it moves\" docs/lifecycle.md && uv run pytest -q tests/functional/test_lifecycle_page.py && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "docs/lifecycle.md names for a Spike, and for a Risk that holds Tasks, the command that ends it in each mode of the development, says in one sentence each what the five kinds of work item are before it uses them, and no longer says that a work item holds a Task before it moves"
 created = 2026-12-18 13:59:38+00:00
+started = 2026-12-18 14:00:13+00:00
 
 [[knowledge]]
 kind = "finding"

@@ -13,3 +13,13 @@ filed_during = "B-0224"
 
 [criterion]
 hypothesis = "If the one thread that runs the writes of fgraph mcp in the order read (B-0224#2) is what makes a write on main wait for the whole commit of a lane, its gate included, then do the writes of two directories run side by side, each directory in its own order, with every record whole and a move and the read sent with it still in order?"
+
+[[tasks]]
+id = "T-2108"
+state = "backlog"
+title = "Time a write on main against the gate of a lane"
+description = "Two calls through one server of the tool, in a throwaway repository with a slow gate: a commit in a worktree and a write on main sent while its gate runs. Then the same with the sample edit. The other ways are named with what each costs. The note ends with the observation that would change the proposal."
+check = "fgraph show Q-0029 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
+guard = true
+expected_output = "a progress note on the Spike with the proposed answer and decision, the two timed calls that show what the write waits for, and what the sample edit in a clone did to the wait and to the order of a move and its read"
+created = 2026-12-18 18:09:26+00:00

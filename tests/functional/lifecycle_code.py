@@ -24,7 +24,19 @@ from flowgraph.feature.state import FeatureState, make_feature, state_name
 from flowgraph.parent import make_feature_id
 from flowgraph.risk import make_risk_id
 from flowgraph.story import make_story_id
-from flowgraph.task import Move, StateName, make_task, make_task_id
+from flowgraph.task import (
+    Move,
+    StateName,
+    TaskState,
+    make_task,
+    make_task_id,
+    task_state_name,
+)
+from flowgraph.task import blocked as task_blocked
+from flowgraph.task import completed as task_completed
+from flowgraph.task import removed as task_removed
+from flowgraph.task import started as task_started
+from flowgraph.task import unblocked as task_unblocked
 from flowgraph.work_item import (
     WorkItemState,
     append_task,
@@ -132,6 +144,27 @@ def feature_attempts() -> list[Tried]:
         Move.REMOVE: lambda f: removed_feature(f, "reason", NOW),
     }
     return tried(states, calls, state_name, "F-0001")
+
+
+def task_attempts() -> list[Tried]:
+    """Each move of a Task tried on a Task in each of its five states."""
+    backlog = make_task(make_task_id(1), "title", "output", "description", NOW)
+    started = task_started(backlog, NOW)
+    states: dict[StateName, TaskState] = {
+        StateName.BACKLOG: backlog,
+        StateName.STARTED: started,
+        StateName.BLOCKED: task_blocked(started, "reason", "owner", NOW),
+        StateName.COMPLETED: task_completed(started, NOW, NO_COMMIT),
+        StateName.REMOVED: task_removed(backlog, "reason", NOW),
+    }
+    calls: dict[Move, Callable[[TaskState], TaskState]] = {
+        Move.START: lambda t: task_started(t, NOW),
+        Move.BLOCK: lambda t: task_blocked(t, "reason", "owner", NOW),
+        Move.UNBLOCK: task_unblocked,
+        Move.COMPLETE: lambda t: task_completed(t, NOW, NO_COMMIT),
+        Move.REMOVE: lambda t: task_removed(t, "reason", NOW),
+    }
+    return tried(states, calls, task_state_name, "T-0001")
 
 
 def work_item_attempts(risk: bool = False) -> list[Tried]:

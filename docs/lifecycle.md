@@ -208,3 +208,90 @@ that amends it. It is refused for a Spike and a Risk, and a second answer is ref
 - `parent` is the Feature above the work item, `realizes` the criterion of that Feature it
   realizes, `relations` its dependencies and the items it was filed during or amends, and
   `progress` the notes of its progress.
+
+## A Task
+
+A Task is the bottom level: one deliverable of one work item, with its expected output named
+and, when the development is on, the check that tells it is done. A Task holds nothing and has
+exactly one work item above it, which holds at most one started Task at a time. A Task is added
+with [fgraph add task](reference.md#fgraph-add-task).
+
+```mermaid
+stateDiagram-v2
+    [*] --> backlog
+    backlog --> started: start
+    started --> blocked: block
+    blocked --> started: unblock
+    started --> completed: complete
+    backlog --> removed: remove
+    started --> removed: remove
+    blocked --> removed: remove
+```
+
+| From | To | Command | Refused in |
+|---|---|---|---|
+| backlog | started | `fgraph start ID` | started, blocked, completed, removed |
+| started | blocked | `fgraph block ID` | backlog, blocked, completed, removed |
+| blocked | started | `fgraph unblock ID` | backlog, started, completed, removed |
+| started | completed | `fgraph complete ID` | backlog, blocked, completed, removed |
+| backlog | removed | `fgraph remove ID` | completed, removed |
+| started | removed | `fgraph remove ID` | completed, removed |
+| blocked | removed | `fgraph remove ID` | completed, removed |
+
+The commands are [fgraph start](reference.md#fgraph-start), [fgraph block](reference.md#fgraph-block),
+[fgraph unblock](reference.md#fgraph-unblock), [fgraph complete](reference.md#fgraph-complete) and
+[fgraph remove](reference.md#fgraph-remove). A blocked Task is not completed: it is unblocked first.
+`block` takes a `--reason` and a `--waiting-on`, `remove` a `--reason`, and `complete` the
+`--commit` of its work.
+
+A state refuses a move in these words, with the id of the Task in front:
+
+- `ID is started already`, for a start of a started Task.
+- `ID is in Backlog: start it first`, for a block or a completion of one in the backlog.
+- `ID is blocked already`, for a block of a blocked one.
+- `ID is blocked: unblock it first`, for a start or a completion of a blocked one.
+- `ID is not blocked`, for an unblock of one in any other state.
+- `ID is completed already`, for any move of a completed one.
+- `ID is removed already`, for any move of a removed one.
+
+A command refuses more than the state does:
+
+- A start or an unblock is refused while another Task of the same work item is started: the
+  refusal says to complete it or block it first.
+- A start is refused while its work item is in the backlog or blocked, or completed or removed.
+  An unblock is refused while its work item is blocked.
+- A completion is refused when the check of the Task exits with a non-zero status.
+- A removal is refused when its work item is completed or removed.
+
+A Task takes a check by the state of the development:
+
+- With the development on, a Task is added with `--check COMMAND`, and the command is refused
+  without it. `fgraph complete` runs it, and the Task is completed only when it exits with
+  status 0. A Spike holds one Task, and that Task may take a check or none.
+- The check is meant to fail first. With the development on, `fgraph complete ID --commit SHA`
+  runs it at the parent of the first commit of the Task, and refuses the Task when it exits 0
+  there: the check "exits 0 before its first work commit". A Task added with `--guard` is the
+  exception: its check is meant to pass at once, and no failure is asked of it.
+- The commit given must change a file the brief of the Task names; a commit that changes none is
+  refused: it "changes none of the files its brief names".
+- The commit is asked with the development on, and `fgraph complete ID` without one is refused
+  while the development is on.
+- With the development off, a Task takes no `--check`: the development is off, and the command
+  is refused. Its completion needs no commit.
+
+| Attribute | Required in | Optional in | Absent from |
+|---|---|---|---|
+| id, title, expected output, description, created | all | none | none |
+| check | none | all | none |
+| started | started, blocked, completed | none | backlog, removed |
+| reason | blocked, removed | none | backlog, started, completed |
+| since, waiting on | blocked | none | backlog, started, completed, removed |
+| completed, commit | completed | none | backlog, started, blocked, removed |
+| removed | removed | none | backlog, started, blocked, completed |
+
+- `expected output` is the result of the Task, written once, and `check` is the command that
+  checks it, none when the Task takes none.
+- `reason` is why the Task is blocked or why it was removed; `since` is when it was blocked and
+  `waiting on` is who or what the block waits on.
+- `commit` is the commit that holds the work, and holds none when the Task is completed without
+  one.

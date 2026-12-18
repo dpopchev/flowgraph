@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from flowgraph.feature.state import FeatureState
-from flowgraph.task import StateName
+from flowgraph.task import StateName, TaskState
 from flowgraph.work_item import WorkItemState
 from tests.functional.lifecycle_code import (
     ABSENT,
@@ -22,6 +22,7 @@ from tests.functional.lifecycle_code import (
     legal,
     refusal_words,
     refused_in,
+    task_attempts,
     work_item_attempts,
 )
 from tests.functional.page_commands import blocks
@@ -101,6 +102,19 @@ def feature() -> str:
 
 def work_item() -> str:
     return section(page(), "A work item")
+
+
+def a_task() -> str:
+    return section(page(), "A Task")
+
+
+def task_moves() -> dict[tuple[str, str, str], frozenset[str]]:
+    """Each move a Task makes, with the states that refuse it."""
+    attempts = task_attempts()
+    return {
+        (f.value, t.value, m.value): frozenset(s.value for s in refused_in(attempts)[m])
+        for f, t, m in legal(attempts)
+    }
 
 
 def work_item_moves() -> dict[tuple[str, str, str], frozenset[str]]:
@@ -208,4 +222,44 @@ def test_the_work_item_section_says_that_verify_is_no_move_of_a_state() -> None:
 
 def test_the_work_item_section_holds_no_table_of_more_than_four_columns() -> None:
     rows = [r for r in work_item().splitlines() if r.startswith("|")]
+    assert [r for r in rows if len(r.strip("|").split("|")) > 4] == []
+
+
+def test_the_task_diagram_draws_the_moves_the_code_allows() -> None:
+    assert edges(a_task()) == frozenset(task_moves())
+
+
+def test_the_task_moves_table_has_a_row_for_each_move_with_the_states_that_refuse_it() -> None:
+    said = {
+        (r[0], r[1], VERB.search(r[2]).group(1)): states_in(r[3])  # type: ignore[union-attr]
+        for r in moves_rows(a_task())
+    }
+    assert said == {k: frozenset(StateName(s) for s in v) for k, v in task_moves().items()}
+
+
+def test_the_task_page_gives_each_refusal_of_a_state_in_the_words_of_the_code() -> None:
+    held = [w for w in refusal_words(task_attempts()) if w not in a_task()]
+    assert held == []
+
+
+def test_the_task_attributes_table_names_the_attributes_of_its_states() -> None:
+    assert set(attribute_cells(a_task())) == set(attribute_kinds(TaskState))
+
+
+def test_the_task_attributes_table_says_where_each_is_required_optional_or_absent() -> None:
+    assert attribute_cells(a_task()) == attribute_kinds(TaskState)
+
+
+def test_the_task_section_says_when_a_task_takes_a_check() -> None:
+    said = ("development is on", "development is off", "--check", "--guard", "Spike")
+    assert [w for w in said if w not in " ".join(a_task().split())] == []
+
+
+def test_the_task_section_says_what_refuses_a_completion_beyond_its_state() -> None:
+    said = ("exits 0 before its first work commit", "changes none of the files its brief names")
+    assert [w for w in said if w not in " ".join(a_task().split())] == []
+
+
+def test_the_task_section_holds_no_table_of_more_than_four_columns() -> None:
+    rows = [r for r in a_task().splitlines() if r.startswith("|")]
     assert [r for r in rows if len(r.strip("|").split("|")) > 4] == []

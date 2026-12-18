@@ -1,5 +1,5 @@
 id = "B-0233"
-state = "backlog"
+state = "started"
 title = "fgraph add task and its help agree on the check of the Task of a Spike"
 description = "Found by lane sonnet-s0359 while writing docs/lifecycle.md, and run again by the coordinator on 2026-12-18 with these steps. By Q-0021#1 fgraph writes the check of the one Task of a Spike when none is given; that line does not say what a given one does. docs/lifecycle.md says what the command does today, that the Task may take a check or none, so it changes with the fix."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-18 14:00:33+00:00
+started = 2026-12-18 16:26:59+00:00
+agent = "haiku-b0233"
 filed_during = "S-0359"
 
 [criterion]

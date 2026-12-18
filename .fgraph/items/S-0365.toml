@@ -40,10 +40,12 @@ commit = "4258bbfd00a7bd39647a34bd3e1c93c742a7dccf"
 
 [[tasks]]
 id = "T-2120"
-state = "started"
+state = "completed"
 title = "Write the snapshot at each fgraph tracker pull"
 description = "Changes src/flowgraph/command/tracker_pull.py, docs/reference.md, tests/functional/test_tracker_pull_snapshot.py (new), tests/tracker/test_pull_snapshot.py (new), tests/tracker/outside_items.py (new, a helper of the tests), tests/tracker/started.py and tests/tracker/test_pull_command.py, and may change src/flowgraph/snapshot.py, src/flowgraph/tracker/snapshot_file.py, src/flowgraph/tracker/outside_item.py, tests/tracker/test_snapshot.py and tests/tracker/test_outside_item.py of the Task before where the gate asks it. The pull, once it has read the tracker, writes the snapshot with the time of the read, taken from the clock the command is given, and the outside items in progress; a refused read raises before it, so the snapshot stays. Nothing new is printed. The two test files that stand tell the fake of git that local/ is ignored, as a repository of fgraph has it, so their tests that nothing is left uncommitted still hold. The criterion test in tests/functional is the Given, the When and the four invariants of the Story on the fake of tests/tracker/pushed.py. src/flowgraph/command/tracker_pull.py stays at 250 lines or under. docs/reference.md, the paragraph on an outside item in the section of fgraph tracker pull: fgraph writes nothing to the tracker or the record for it, and keeps those in progress in local/outside.toml, a file outside git, with the time of the read. Read only: tests/tracker/moved.py, tests/tracker/pushed.py, tests/tracker/pulled.py. Out of bounds: src/flowgraph/status, fgraph status and the key of the configuration."
 check = "uv run pytest tests/functional/test_tracker_pull_snapshot.py tests/tracker/test_pull_snapshot.py tests/tracker/test_pull_command.py -q"
 expected_output = "src/flowgraph/command/tracker_pull.py writes the snapshot at each pull that read the tracker, under every resolution, before any write of the record, and commits nothing for it"
 created = 2026-12-18 22:55:23+00:00
 started = 2026-12-18 23:01:33+00:00
+completed = 2026-12-18 23:25:27+00:00
+commit = "0ff83e337fd53734f53177e560c56d9c10d52fe5"

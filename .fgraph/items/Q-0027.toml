@@ -1,5 +1,5 @@
 id = "Q-0027"
-state = "started"
+state = "completed"
 title = "Whether decision, standing line, branch mode and trunk mode become terms is decided"
 description = "For the open finding of U-0136 on the four words. The answer is given for each word: a term with its meaning and its relation, or none and which term covers it.\nfalsified by: a word used in a second meaning in the help, the documents or the standing lines, or covered by a term already there\nbudget: 1 reading of the help, the documents and the standing lines, 30 minutes"
 about = [
@@ -10,11 +10,15 @@ about = [
 complexity = "low"
 created = 2026-12-18 15:07:51+00:00
 started = 2026-12-18 15:54:19+00:00
+completed = 2026-12-18 16:02:07+00:00
 agent = "haiku-q0027"
+commit = "77d06242a"
 filed_during = "U-0136"
 
 [criterion]
 hypothesis = "If decision, standing line, branch mode and trunk mode mean what docs/lifecycle.md says of them, then do the record, the help of fgraph and the documents use each in that one meaning, and no term already holds it?"
+decision = "None of decision, standing line, branch mode and trunk mode becomes a term. Why: a decision is one of the three kinds the meaning of knowledge-line names, and the decision a Spike or a Risk ends with is kept as such a line; the meaning of mark says what a standing line is; branch mode and trunk mode are the two values of the key development.mode, said where docs/lifecycle.md and docs/reference.md first use them. Not taken: a term for each word, which would say a second time what a term or a key says; and naming the two modes in the meaning of development, which names neither today and is left to the developer. Decided by the coordinator on 2026-12-18 from the note of lane haiku-q0027, for the review of the developer."
+answer = "no"
 
 [[tasks]]
 id = "T-2102"
@@ -28,6 +32,17 @@ created = 2026-12-18 15:12:04+00:00
 started = 2026-12-18 15:56:48+00:00
 completed = 2026-12-18 15:56:53+00:00
 commit = "8413e98c702e6a4ebe538970212a8b81b3f4dc95"
+
+[[knowledge]]
+kind = "decision"
+text = "None of decision, standing line, branch mode and trunk mode becomes a term. Why: a decision is one of the three kinds the meaning of knowledge-line names, and the decision a Spike or a Risk ends with is kept as such a line; the meaning of mark says what a standing line is; branch mode and trunk mode are the two values of the key development.mode, said where docs/lifecycle.md and docs/reference.md first use them. Not taken: a term for each word, which would say a second time what a term or a key says; and naming the two modes in the meaning of development, which names neither today and is left to the developer. Decided by the coordinator on 2026-12-18 from the note of lane haiku-q0027, for the review of the developer. (answer no)"
+noted = 2026-12-18 16:02:07+00:00
+mark = "standing"
+about = [
+    "knowledge-line",
+    "mark",
+    "development",
+]
 
 [[progress]]
 text = "Proposed answer: no. No term is added: decision and standing line are each held by a term already, and branch mode and trunk mode are two values of one key that no term names, so a separate amend is proposed, not done.\ndecision -- one meaning: a knowledge line of kind decision, noted by fgraph note --decision and written by a Spike or Risk completion (fgraph land --decision, complete --decision; the Spike decision is kept as a standing decision line). Held by knowledge-line, whose meaning lists the kinds: src/flowgraph/knowledge/model.py:35, docs/lifecycle.md:363, Q-0025#1 (kind decision, standing). Relation: a kind of knowledge-line. Not a term.\nstanding line -- one meaning: a knowledge line with mark standing. Held by mark, whose meaning says it: \"a standing line holds until a later line supersedes it\". Uses: docs/lifecycle.md:355-357, docs/reference.md:4037, fgraph context output \"170 more standing lines\", src/flowgraph/parser/knowledge.py:87. Relation: part of knowledge-line through mark. Not a term.\nbranch mode -- one meaning: development.mode = branch, a branch and a worktree for each started item. No term holds the mode: development means the branch and the worktree, not the key (fgraph show development). Said in docs/lifecycle.md:183-193, docs/reference.md:6110, src/flowgraph/record/layers.py:65. Relation: a value of development.mode, a key of configuration.\ntrunk mode -- one meaning: development.mode = trunk, work committed on main itself, one started item at a time. No term holds it. Said in docs/lifecycle.md:188-195, docs/reference.md:6110-6112, src/flowgraph/record/layers.py:70, src/flowgraph/record/config.py:150-159, and printed as the reason of a status step by src/flowgraph/status/done.py:75. Relation as branch mode.\ntrunk -- stands for main, one meaning, not a collision: docs/reference.md:5214 \"fgraph release tags the trunk ... on the head of main\"; src/flowgraph/development/release.py:1; src/flowgraph/development/uncommitted_git.py:24 takes the trunk branch name. The first reading's collision is withdrawn.\nSeparate proposal, not done: amend the meaning of development to name development.mode and its values branch and trunk, or add a term mode part-of configuration; the coordinator decides. Not taken: a term decision or standing line (each duplicates knowledge-line or mark); a term per mode value (two values of one key). The text of development.mode in src/flowgraph/record/config_text.py:26 is written to config.toml (src/flowgraph/across/record_setting.py:49); config show and config --help print neither the modes nor their meaning.\nFirst reading, checked: its decision (a) and (b), its standing line and its mark reading hold; its trunk collision is wrong (same meaning, main); its claim that config show shows the mode is unchecked beyond the key and value.\nNot read in full: the help of place (no trunk, standing, decision or branch word), the help of knowledge (--mark and --kind only), the README body and the other guides (grep only, no branch mode or trunk mode), the src uses beyond those named (grep: trunk mode in status/done.py:75 and seed.py:146, 175).\nFlips if: a line, help text or document gives decision, standing line, branch mode or trunk mode a second meaning, or a term already holds the mode word; or the developer wants branch and trunk as terms, which makes the answer yes."

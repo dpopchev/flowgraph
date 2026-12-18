@@ -44,6 +44,15 @@ started = 2026-12-18 20:17:51+00:00
 completed = 2026-12-18 20:48:55+00:00
 commit = "669f9bb942a023634aa1c868678ceb730d576e09"
 
+[[tasks]]
+id = "T-2115"
+state = "backlog"
+title = "Reword the sentences on a process a check leaves behind"
+description = "Changes docs/reference.md and docs/domain-model.md, the sentences T-2113 and T-2114 added, which read as if fgraph sent the output of a process left behind to a file. docs/reference.md says, in this order and in these plain words: the check of a Task and the gate of a landing end with the command, and fgraph does not wait for a process they leave behind; a terminal or a file is left to them, a terminal with its color; when fgraph is read through a pipe, a process they leave behind gets a broken pipe when it prints later, so it must write to a file of its own. docs/domain-model.md says the same of run_relayed in its clause. Read only: src/flowgraph/development/relay.py. Out of bounds: every other sentence of the two pages."
+check = "grep -q \"gets a broken pipe\" docs/reference.md && grep -q \"gets a broken pipe\" docs/domain-model.md"
+expected_output = "docs/reference.md and docs/domain-model.md say that through a pipe a process a check leaves behind gets a broken pipe when it prints later, and so must write to a file of its own"
+created = 2026-12-18 20:50:11+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "B-0239 is worked as two Tasks: the relay of B-0238#1 ends with the command, reading what its pipes hold at that moment, and it reads only a stream a reader can close, a pipe or a socket, so a file, a device and a terminal stay the command's own. Why: with the first, drafted and run by sonnet-b0239 on main at 87bf98a83, fgraph commit with a sleep 15 left behind takes 3.25 seconds against 17.49, with nothing polled (0.002 seconds of processor for a gate that sleeps 20) and 300000 lines whole in 5 of 5 runs; the second is added by the coordinator from that draft's finding and was not tried in it: a process left behind that prints after the relay has ended writes into a pipe nobody reads and gets a broken pipe, which is worse than 0.68.0, where it kept the file of fgraph, and a file has no reader that can close, so nothing is gained by reading it. What stays: with the output of fgraph in a pipe, a process a check leaves behind that prints later gets a broken pipe, and what it prints is lost; the pages say that such a process writes to a file of its own. Not taken: a selector with a timeout and a poll of the command each round, 20 wakes a second; a thread for each pipe joined for a guessed 0.1 seconds; handing the process left behind another file in place of the pipe, which needs a design of its own. Decided by the coordinator on 2026-12-18 under F-0060#3, for the review of the developer."

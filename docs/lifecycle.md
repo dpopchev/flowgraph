@@ -295,3 +295,37 @@ A Task takes a check by the state of the development:
   `waiting on` is who or what the block waits on.
 - `commit` is the commit that holds the work, and holds none when the Task is completed without
   one.
+
+## The forms of a criterion
+
+A criterion is what a work item states must be true once it is completed. A form is the way a
+criterion is stated, for the kinds that take more than one. The table gives each form with the
+command that files it; each command is a line of [fgraph add](reference.md#fgraph-add) and is
+run as written by a test of this page, in an empty repository after `fgraph init`.
+
+- A Story and an Upkeep state a Given and a When, and a Then in one of three forms: as one state
+  (`--then`), as invariants, two or more (`--invariant`, repeated), or as cases, two or more
+  (`--case INPUT=>OUTPUT`, repeated).
+- A Bug states what was observed and what was expected, and is reproduced by its steps or by the
+  id of a test that fails, and says what it was seen on, a version or a commit.
+- A Spike states a hypothesis, which is a question answered yes or no, or options compared on
+  measures. Its description holds a line `falsified by:` and a line `budget:`.
+- A Risk states a trigger, an impact and, optionally, a response.
+
+| Kind | Form | Command |
+|---|---|---|
+| Story | one state | `fgraph add story "A title" --given "a reader" --when "the reader acts" --then "the reader sees it"` |
+| Story | invariants | `fgraph add story "A title" --given "a reader" --when "the reader acts" --invariant "it holds" --invariant "it refuses a blank"` |
+| Story | cases | `fgraph add story "A title" --given "a reader" --when "the reader acts" --case "one=>1" --case "two=>2"` |
+| Upkeep | one state | `fgraph add upkeep "A title" --given "a reader" --when "the reader acts" --then "it is as before"` |
+| Upkeep | invariants | `fgraph add upkeep "A title" --given "a reader" --when "the reader acts" --invariant "it holds" --invariant "it refuses a blank"` |
+| Upkeep | cases | `fgraph add upkeep "A title" --given "a reader" --when "the reader acts" --case "one=>1" --case "two=>2"` |
+| Bug | steps | `fgraph add bug "A title" --observed "it fails" --expected "it works" --steps "run it" --seen-on 0.58.0` |
+| Bug | test | `fgraph add bug "A title" --observed "it fails" --expected "it works" --test tests/x.py::test_it --seen-on 0.58.0` |
+| Spike | hypothesis | `fgraph add spike "A title" --hypothesis "is it so" --description "$(printf 'falsified by: it is not so\nbudget: 1h')"` |
+| Spike | options and measures | `fgraph add spike "A title" --option a --option b --measure speed --description "$(printf 'falsified by: a is not faster\nbudget: 1h')"` |
+| Risk | trigger, impact, response | `fgraph add risk "A title" --trigger "it happens" --impact "it hurts" --response "we watch it"` |
+
+A Bug is also read from older files in a third form, a defect with no steps and no test, which
+no `fgraph add` writes. `--seen-on` takes a version, as `0.58.0`, or the sha of a commit, 7 to 40
+hex digits.

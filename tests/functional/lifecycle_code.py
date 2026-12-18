@@ -11,6 +11,7 @@ from dataclasses import MISSING, dataclass, fields
 from datetime import datetime
 from typing import Any, get_args
 
+from flowgraph.bug import BUG
 from flowgraph.criterion import make_decision, make_hazard, make_scenario
 from flowgraph.criterion.evidence import NO_COMMIT
 from flowgraph.feature.moves import (
@@ -22,8 +23,9 @@ from flowgraph.feature.moves import (
 )
 from flowgraph.feature.state import FeatureState, make_feature, state_name
 from flowgraph.parent import make_feature_id
-from flowgraph.risk import make_risk_id
-from flowgraph.story import make_story_id
+from flowgraph.risk import RISK, make_risk_id
+from flowgraph.spike import SPIKE
+from flowgraph.story import STORY, make_story_id
 from flowgraph.task import (
     Move,
     StateName,
@@ -37,6 +39,7 @@ from flowgraph.task import completed as task_completed
 from flowgraph.task import removed as task_removed
 from flowgraph.task import started as task_started
 from flowgraph.task import unblocked as task_unblocked
+from flowgraph.upkeep import UPKEEP
 from flowgraph.work_item import (
     WorkItemState,
     append_task,
@@ -56,6 +59,17 @@ REQUIRED = "required"
 OPTIONAL = "optional"
 ABSENT = "absent"
 ID = "ID"
+# The key of the criterion that `fgraph show --format json` fills for each form a kind takes.
+FORM_KEYS = {
+    "Scenario": "then",
+    "Invariants": "invariants",
+    "Cases": "cases",
+    "Reproduced": "steps",
+    "Failing": "test",
+    "Hypothesis": "hypothesis",
+    "Comparison": "options",
+    "Hazard": "trigger",
+}
 
 
 @dataclass(frozen=True)
@@ -144,6 +158,24 @@ def feature_attempts() -> list[Tried]:
         Move.REMOVE: lambda f: removed_feature(f, "reason", NOW),
     }
     return tried(states, calls, state_name, "F-0001")
+
+
+def code_forms() -> frozenset[tuple[str, str]]:
+    """Each form a kind of work item takes, as the kind in lower case and the key of its form.
+
+    The form of a Bug that no `fgraph add` writes, the defect it was read as, is left out.
+    """
+    return frozenset(
+        (kind.noun.lower(), FORM_KEYS[form.__name__])
+        for kind in (STORY, UPKEEP, BUG, SPIKE, RISK)
+        for form in kind.takes
+        if form.__name__ in FORM_KEYS
+    )
+
+
+def filed_form(criterion: Mapping[str, object]) -> str:
+    """The key of the form a filed criterion has: the one key of FORM_KEYS that holds a value."""
+    return next(key for key in FORM_KEYS.values() if criterion.get(key) is not None)
 
 
 def task_attempts() -> list[Tried]:

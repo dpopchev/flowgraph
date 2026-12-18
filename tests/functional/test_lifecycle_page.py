@@ -5,7 +5,10 @@ tests/functional/lifecycle_code.py, which calls the move functions and reads the
 state classes; no process starts. The links of the page are read by test_page_links.py.
 """
 
+import json
 import re
+import subprocess
+from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
@@ -13,12 +16,15 @@ import pytest
 from flowgraph.feature.state import FeatureState
 from flowgraph.task import StateName, TaskState
 from flowgraph.work_item import WorkItemState
+from tests.functional.command import fgraph
 from tests.functional.lifecycle_code import (
     ABSENT,
     OPTIONAL,
     REQUIRED,
     attribute_kinds,
+    code_forms,
     feature_attempts,
+    filed_form,
     legal,
     refusal_words,
     refused_in,
@@ -263,3 +269,64 @@ def test_the_task_section_says_what_refuses_a_completion_beyond_its_state() -> N
 def test_the_task_section_holds_no_table_of_more_than_four_columns() -> None:
     rows = [r for r in a_task().splitlines() if r.startswith("|")]
     assert [r for r in rows if len(r.strip("|").split("|")) > 4] == []
+
+
+@dataclass(frozen=True)
+class Filed:
+    """What the commands of the table of the forms did in an empty git repository."""
+
+    statuses: list[int]
+    forms: frozenset[tuple[str, str]]
+
+
+def forms_rows() -> list[list[str]]:
+    """The rows of the table of the forms: the kind, the form and the command of each."""
+    return table(section(page(), "The forms of a criterion"), "Kind")
+
+
+def forms_command(row: list[str]) -> str:
+    """The command of a row, between the backticks of its cell."""
+    return row[2].strip("` ")
+
+
+@pytest.fixture(scope="module")
+def filed(tmp_path_factory: pytest.TempPathFactory) -> Filed:
+    """Each command of the table run in order, in process, after `git init` and `fgraph init`.
+
+    The shell expands the words of a command, as it expands them for the reader, and fgraph runs
+    in process on the files of the record, since no test starts it as a process.
+    """
+    base = tmp_path_factory.mktemp("forms")
+    subprocess.run(["git", "init", "-q", "-b", "main"], cwd=base, check=True)
+    made = fgraph(["init"], base, record=False, make_dir=lambda path: path.mkdir())
+    statuses = [made.status]
+    for row in forms_rows():
+        words = forms_command(row).removeprefix("fgraph ")
+        expanded = subprocess.run(
+            ["sh", "-c", f"printf '%s\\0' {words}"], capture_output=True, text=True, check=True
+        ).stdout
+        statuses.append(fgraph(expanded.split("\0")[:-1], base).status)
+    ids = sorted(path.stem for path in (base / ".fgraph" / "items").glob("*.toml"))
+    shown_items = [json.loads(fgraph(["show", i, "--format", "json"], base).out) for i in ids]
+    forms = frozenset((item["kind"], filed_form(item["criterion"])) for item in shown_items)
+    return Filed(statuses, forms)
+
+
+def test_the_forms_table_has_one_row_for_each_of_the_eleven_commands() -> None:
+    assert len(forms_rows()) == 11
+
+
+def test_the_forms_table_names_in_each_command_the_kind_of_its_row() -> None:
+    rows = forms_rows()
+    assert [(r[0], forms_command(r).split()[2]) for r in rows] == [
+        (kind, kind.lower())
+        for kind in ("Story",) * 3 + ("Upkeep",) * 3 + ("Bug",) * 2 + ("Spike",) * 2 + ("Risk",)
+    ]
+
+
+def test_each_command_of_the_forms_table_exits_0_as_written(filed: Filed) -> None:
+    assert [s for s in filed.statuses if s != 0] == []
+
+
+def test_the_forms_table_files_each_form_the_code_lets_a_kind_take(filed: Filed) -> None:
+    assert filed.forms == code_forms()

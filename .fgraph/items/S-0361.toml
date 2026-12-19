@@ -1,5 +1,5 @@
 id = "S-0361"
-state = "started"
+state = "completed"
 title = "A counterpart that is gone from the area of the tracker is reported by fgraph tracker drift"
 description = "Found by lane opus-q0028 on 2026-12-18 while reading for Q-0028, on fgraph 0.68.0, by reading and not by a run: drifts_of compares only the rows whose name the read of the area returned (src/flowgraph/tracker/drift.py lines 122 to 124), so a counterpart that is deleted or moved out of the area is skipped with no line. Inferred from it and not run: each later move of that work item and each push then steps a counterpart the tracker no longer holds (src/flowgraph/tracker/said.py lines 188 to 225), which fails each time. It is item 4 of the tree Q-0028 proposes and waits for the decision of Q-0028: how fgraph tracker pull then treats it, asked or taken, is that decision's. Its criterion needs a run against a tracker. Adjacent scope left out: a change of the type of a counterpart, which fgraph does not compare either (point 7 of the note of Q-0028)."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-18 19:58:37+00:00
 started = 2026-12-19 08:23:15+00:00
+completed = 2026-12-19 08:57:16+00:00
 agent = "sonnet-s0361"
+commit = "919e2ba9b"
 depends_on = [
     "Q-0028",
 ]

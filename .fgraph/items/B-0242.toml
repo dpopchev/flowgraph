@@ -1,5 +1,5 @@
 id = "B-0242"
-state = "started"
+state = "completed"
 title = "fgraph context in a worktree lists the inbox fgraph status lists there"
 description = "Found by drafter haiku-b0240 on 2026-12-19 while drafting B-0240, run in a throwaway repository with these steps. The expected follows the reason of B-0240#1: a note left for the session lies in the checkout of main. It matters to a session that starts in a worktree, since it begins with fgraph context and would miss a note. Its Task also corrects the sentence on fgraph context that B-0240 writes in docs/reference.md and docs/domain-model.md, which says what the command does until then. Where in the code the two part was not traced."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-19 08:32:14+00:00
 started = 2026-12-19 22:20:32+00:00
+completed = 2026-12-19 23:08:21+00:00
 agent = "haiku-b0242"
+commit = "032c16007"
 depends_on = [
     "B-0240",
 ]

@@ -1,0 +1,21 @@
+id = "U-0140"
+state = "backlog"
+title = "A reader of the snapshot never meets it half-written"
+description = "Found by the coordinator on 2026-12-19 while reading the diff of S-0363, in the code and not in a run: write_snapshot of src/flowgraph/tracker/snapshot_file.py writes the file in place, which empties it first, while a frame of fgraph watch reads it anew each frame and fgraph status reads it at each run; a reader that meets the file empty or cut is ended with status 2, and for fgraph watch that ends the watch. The moment is short and was not met. The way is the usual one: the new content written to a file beside it, then put in place by a replace. What the pull prints and what the snapshot holds do not change. Adjacent scope left out: .fgraph/tracker-last.toml and the other files fgraph writes in place."
+about = [
+    "snapshot",
+    "tracker",
+    "frame",
+]
+complexity = "low"
+created = 2026-12-19 05:38:17+00:00
+filed_during = "S-0363"
+
+[criterion]
+given = "A record on main whose local/ holds the snapshot of an earlier pull"
+when = "fgraph tracker pull is run"
+invariants = [
+    "The snapshot holds the time of the read and the outside items in progress, as before the change",
+    "The file of the snapshot is put in place in one step, so a reader at any moment gets the earlier snapshot or the new one, never an empty or a cut file",
+    "A write that cannot be made leaves the earlier snapshot as it was and raises the error that names the file",
+]

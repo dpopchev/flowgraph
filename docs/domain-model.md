@@ -697,10 +697,10 @@ of work item. The developer said so on 2026-11-21.
   2026-12-01): `fgraph status`, a frame of `fgraph watch` and `fgraph context` list
   `Inbox (n)` and then the name of each note, sorted, the first 5 then `... N more`
   (`status.inbox`, S-0357, replacing the rule that it lists every note), above the
-  first bucket. In a worktree of a work item, `fgraph status` and a frame of
-  `fgraph watch` list the notes of local/inbox in the checkout of main;
-  `fgraph context` lists those of its own worktree. Nothing shows when it is
-  absent or empty, and the JSON of status holds no such key.
+  first bucket. In a worktree of a work item, `fgraph status`, a frame of
+  `fgraph watch` and `fgraph context` each list the notes of local/inbox in the
+  checkout of main. Nothing shows when it is absent or empty, and the JSON of
+  status holds no such key.
 
 ## Amendment
 

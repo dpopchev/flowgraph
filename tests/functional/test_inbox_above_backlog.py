@@ -5,11 +5,18 @@ Run end to end on a record in a temporary directory, through the file adapters o
 The inbox is the folder local/inbox beside the `.fgraph` directory the run reads.
 """
 
+import json
 from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Effects, fgraph, fgraph_on_fake
+from tests.functional.command import (
+    Effects,
+    fgraph,
+    fgraph_on_fake,
+    mcp_session,
+    read_config_lifted,
+)
 from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
@@ -154,3 +161,47 @@ def test_status_in_a_worktree_lists_the_note_of_the_checkout_of_main(
 ) -> None:
     lines = on_fake(["status"], worktree, repo, record=False).splitlines()
     assert lines[:2] == ["Inbox (1)", f"  {CHECKOUT_NOTE}"]
+
+
+def test_context_in_a_worktree_lists_the_note_of_the_checkout_of_main(
+    worktree: Path, repo: FakeGit
+) -> None:
+    lines = on_fake(["context"], worktree, repo, record=False).splitlines()
+    assert lines[:2] == ["Inbox (1)", f"  {CHECKOUT_NOTE}"]
+
+
+def test_the_mcp_context_in_a_worktree_lists_the_note_of_the_checkout_of_main(
+    worktree: Path, repo: FakeGit
+) -> None:
+    call = {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/call",
+        "params": {"name": "context", "arguments": {"directory": str(worktree)}},
+    }
+    initialize = {
+        "jsonrpc": "2.0",
+        "id": 0,
+        "method": "initialize",
+        "params": {
+            "protocolVersion": "2025-11-25",
+            "capabilities": {},
+            "clientInfo": {"name": "a-client", "version": "1"},
+        },
+    }
+    messages = "".join(json.dumps(line) + "\n" for line in (initialize, call))
+    session = mcp_session(
+        messages,
+        worktree,
+        open_git=repo.open_git,
+        load_config=read_config_lifted,
+    )
+    assert f"Inbox (1)\\n  {CHECKOUT_NOTE}" in session.out
+
+
+def test_context_in_a_worktree_lists_no_inbox_when_the_checkout_of_main_has_none(
+    started: Path, worktree: Path, repo: FakeGit
+) -> None:
+    (started / "local" / "inbox" / CHECKOUT_NOTE).unlink()
+    lines = on_fake(["context"], worktree, repo, record=False).splitlines()
+    assert not any(line.startswith("Inbox") for line in lines)

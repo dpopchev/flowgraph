@@ -1,6 +1,5 @@
 """The pages say which inbox a worktree of a work item lists: the notes of local/inbox in the
-checkout of main, as fgraph status and a frame of fgraph watch list them, and those of its own
-worktree for fgraph context.
+checkout of main, as fgraph status, a frame of fgraph watch and fgraph context each list them.
 
 B-0240: the sentence about the inbox read in a worktree is checked in docs/reference.md and in
 docs/domain-model.md, each read from its page with its line breaks as spaces.
@@ -15,8 +14,8 @@ pytestmark = pytest.mark.functional
 ROOT = Path(__file__).parents[2]
 PAGES = [ROOT / "docs" / "reference.md", ROOT / "docs" / "domain-model.md"]
 SENTENCE = (
-    "In a worktree of a work item, `fgraph status` and a frame of `fgraph watch` list the notes of "
-    "local/inbox in the checkout of main; `fgraph context` lists those of its own worktree."
+    "In a worktree of a work item, `fgraph status`, a frame of `fgraph watch` and `fgraph context` "
+    "each list the notes of local/inbox in the checkout of main."
 )
 
 

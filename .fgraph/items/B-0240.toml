@@ -14,6 +14,11 @@ agent = "haiku-b0240"
 commit = "1e206e47c"
 filed_during = "S-0363"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0240 on 2026-12-19, the docs and src of main those of 1e206e47c, the steps as written in an empty folder, 1 run: the last command, fgraph status in the worktree, exits 0 and prints Inbox (1) with 2026-01-01-note.md, the note of the checkout of main. After a second note in the inbox of the worktree: fgraph status prints the same; fgraph watch --count 1 exits 0, its record line the .fgraph of the checkout and its inbox the same note; fgraph context exits 0 and prints Inbox (1) with the second note alone. docs/reference.md says each: line 3250 (status and watch list the notes of the checkout of main, context those of its own worktree), line 3580 (the record of main, on main and in a worktree alike), line 5126 (context, its own worktree). That context differs is B-0242."
+on = 2026-12-19 20:39:42+00:00
+
 [criterion]
 observed = "The last command exits 0 and prints the block Inbox (1) with the note that lies in local/inbox of the checkout of main, while docs/reference.md says of the inbox folder that it is that worktree's own in a worktree of a work item."
 expected = "The last command and docs/reference.md agree: the page says that fgraph status in a worktree of a work item lists the inbox of the checkout of main, and the command exits 0 and prints the block Inbox (1) with that note as it does today."

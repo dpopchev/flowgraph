@@ -15,6 +15,11 @@ agent = "haiku-u0140"
 commit = "0ad0f2066"
 filed_during = "S-0363"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-u0140 on 2026-12-19, the src of main that of 0ad0f2066. The When needs a tracker and was not run: the write the pull makes, write_snapshot, was run alone; that the pull calls it and prints as before is held by tests/functional/test_tracker_pull_snapshot.py in the gate of the landing. Invariant 2: one process writing snapshots of 200 items and two reading the file for 20 seconds, 3 runs: 2351, 2271 and 1749 reads on main, 0 bad; with the code of b29de3291 as the control 2928, 3701 and 2228 reads, 1202, 1521 and 543 of them refused or empty. Invariant 1: every read on main held the 200 items, and fgraph status prints the block of a snapshot so written, \"Outside in progress (7), seen 5m ago\", exit 0. Invariant 3: with local/ read-only the write raises \"local/outside.toml cannot be written: Permission denied\", the earlier file has the same sha256 before and after, and no outside.toml.tmp is left."
+on = 2026-12-19 06:16:27+00:00
+
 [criterion]
 given = "A record on main whose local/ holds the snapshot of an earlier pull"
 when = "fgraph tracker pull is run"

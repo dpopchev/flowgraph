@@ -64,3 +64,26 @@ created = 2026-12-19 22:06:16+00:00
 started = 2026-12-19 22:26:57+00:00
 completed = 2026-12-19 22:56:41+00:00
 commit = "49b269f38e33bec1e9d57d6291db29e5fe260791"
+
+[[knowledge]]
+kind = "decision"
+text = "A push or a move writes the state of a counterpart only while the tracker holds a state it accepts: the state the item implies, the state last written, for a move the state the item implied before it, the mapped state of each bucket after the last-written one and before the bucket now, and the list tracker.state-BUCKET-also of each bucket whose written state is accepted. A counterpart in a state listed for the bucket the item implies now is in step: it is left in that state, its tags are written, and it is no drift. Any other state is left as it is, named by a [WARN] line for fgraph tracker pull to resolve, and is a drift; the put-back of a pull of a state drift writes always, the state of tracker.state-BUCKET. .fgraph/tracker-last.toml keeps the state fgraph wrote, not the one it left. Why: a team moves an item from Active to In Review by hand, which was a drift, and where the completion was lost while the tracker was out of reach such a counterpart would be left behind, while one still in Active was stepped on. The cost, as before: a person who moved the item by hand to a state between, before fgraph wrote it, is not told apart. Not taken: writing over a state listed for the bucket now, which takes an item of a team from In Review back to Active; the lists of every earlier bucket, which hides a person who moves a completed item back. In place of B-0212#3. Decided by the coordinator on 2026-12-20 at the landing of S-0368, from the draft and the lane of sonnet-s0368, for the review of the developer."
+noted = 2026-12-19 23:22:33+00:00
+mark = "standing"
+side = "project"
+about = [
+    "tracker",
+    "drift",
+    "counterpart",
+    "mapping",
+]
+governs = [
+    "src/flowgraph/tracker/azure_step.py",
+    "src/flowgraph/tracker/said.py",
+    "src/flowgraph/tracker/step.py",
+    "src/flowgraph/tracker/drift.py",
+    "src/flowgraph/tracker/earlier.py",
+]
+supersedes = [
+    "B-0212#3",
+]

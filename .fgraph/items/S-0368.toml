@@ -53,10 +53,12 @@ commit = "9a45694fb7d1d5bc41d1c5d6dc8529ef7ad5a028"
 
 [[tasks]]
 id = "T-2141"
-state = "started"
+state = "completed"
 title = "Read the listed states as in step in the drift and the pull"
 description = "Changes src/flowgraph/tracker/drift.py, src/flowgraph/tracker/new_lines.py, src/flowgraph/tracker/pull_moves.py, tests/tracker/test_drift_listed_state.py (new: the drift, the push and the drift again of the Story), tests/tracker/test_pull_removed_listed.py (new), docs/reference.md (the drift, the pull, the sentence that says a list is read for the outside items alone) and docs/domain-model.md (the drift and the removal). A case of its own: after a completion the tracker did not take, a counterpart moved from Active to In Review is no state drift, as one still in Active is none. Read only: tests/tracker/test_drift.py, tests/tracker/moved.py, tests/tracker/pushed.py, tests/tracker/started.py, tests/tracker/test_drift_command.py, tests/functional/test_tracker_pull_also.py, tests/across/test_keys_in_docs.py, src/flowgraph/record/tracker.py, src/flowgraph/tracker/earlier.py. Out of bounds: the category of the tracker and the states a push writes."
 check = "uv run pytest -q tests/tracker/test_drift_listed_state.py tests/tracker/test_pull_removed_listed.py tests/tracker/test_drift_command.py tests/tracker/test_drift.py tests/functional/test_tracker_pull_also.py tests/across/test_keys_in_docs.py"
 expected_output = "src/flowgraph/tracker/drift.py gives no state drift for a counterpart in a state its bucket lists, or in one listed beside the state last written, and src/flowgraph/tracker/new_lines.py and src/flowgraph/tracker/pull_moves.py read each state of the removed list as removed"
 created = 2026-12-19 22:06:16+00:00
 started = 2026-12-19 22:26:57+00:00
+completed = 2026-12-19 22:56:41+00:00
+commit = "49b269f38e33bec1e9d57d6291db29e5fe260791"

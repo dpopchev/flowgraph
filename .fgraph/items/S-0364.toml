@@ -39,10 +39,12 @@ commit = "3db20204ab2d880e70e2aea526175979b1e25001"
 
 [[tasks]]
 id = "T-2128"
-state = "started"
+state = "completed"
 title = "Say in the pages and the help that a removal made in the tracker is asked"
 description = "Changes docs/reference.md (the paragraph on a counterpart moved to the state tracker.state-removed names), docs/domain-model.md (the bullet that a drift of a state is a move of the item), src/flowgraph/parser/tracker.py (the help of pull) and src/flowgraph/command/tracker_pull.py (the docstring of pull_said alone: the file stays at 250 lines or under), and may change, where the gate asks it, src/flowgraph/tracker/pull_moves.py, tests/functional/test_tracker_pull_removal_asked.py, tests/tracker/test_pull_removed_asked.py, tests/tracker/test_pull_removed.py, tests/tracker/test_pull_subject.py and tests/tracker/test_pull_risk.py of the Task before. docs/reference.md says, in short plain sentences: such a counterpart is asked as any other state is, with the line as printed, and under ask nothing is written for it: the item stays as it is; under tracker, set in the configuration or given as --resolution tracker, it removes its item on main as fgraph remove does; under record the counterpart is stepped back; with ids given, the removal of an item not named is asked. What the page says of the reason, the commit, the branch left and a Feature is kept, and the paragraph of the blocked tag does not change. No id of the record is added to the pages. Read only: src/flowgraph/record/config_file.py. Out of bounds: docs/guides, which do not say it."
 check = "grep -q \"nothing is written for it: the item stays as it is\" docs/reference.md"
 expected_output = "docs/reference.md, docs/domain-model.md and the help of fgraph tracker pull in src/flowgraph/parser/tracker.py say that a removal made in the tracker is asked under ask, taken under tracker and put back under record"
 created = 2026-12-19 06:13:39+00:00
 started = 2026-12-19 06:29:31+00:00
+completed = 2026-12-19 07:53:59+00:00
+commit = "38a90f538ed2d57ea260d773d20449b2bd0294be"

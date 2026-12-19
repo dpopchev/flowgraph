@@ -19,6 +19,11 @@ depends_on = [
 ]
 filed_during = "Q-0030"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0368 on 2026-12-20 on the src of 8b196ec68, on the fake of the port and not on a real tracker, 1 run each; the state of in progress is Active or Doing by run, In Review being in its list in each. Invariant 1: with the counterpart moved to In Review the drift exits 0 and prints \"the record and the tracker are in step\", before and after the push. Invariant 2: the push exits 0, prints nothing, and the counterpart stays In Review with its tag. Invariant 3: moved to Done and then to Resolved, which no key maps, the drift prints one state line each, and the push exits 0, leaves the state and prints one [WARN] line each. Invariant 4: the item completed and landed steps its counterpart from In Review to Done. Beside the criterion: a landing while the tracker refused the step left it In Review, and the next push stepped it to Done with no [WARN] line."
+on = 2026-12-19 23:24:05+00:00
+
 [criterion]
 given = "A pushed record whose tracker.state-in-progress is Active and tracker.state-in-progress-also holds In Review, with a started work item whose counterpart a person moved from Active to In Review"
 when = "fgraph tracker drift is run, then fgraph tracker push"

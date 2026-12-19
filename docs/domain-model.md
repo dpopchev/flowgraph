@@ -691,16 +691,16 @@ of work item. The developer said so on 2026-11-21.
   binds it to `time.sleep`.
 - A frame of watch names the record it reads, the developer's request of
   2026-12-01 (S-0201): its second line is `record: <path>`, the `.fgraph` the
-  run reads, the record of main on main and the worktree's own `.fgraph` in a
-  worktree of a work item. `fgraph status` and `fgraph context` print no such
-  line.
+  run reads, the record of main, on main and in a worktree of a work item
+  alike. `fgraph status` and `fgraph context` print no such line.
 - The notes of local/inbox above the Backlog (S-0204, the developer's request of
   2026-12-01): `fgraph status`, a frame of `fgraph watch` and `fgraph context` list
   `Inbox (n)` and then the name of each note, sorted, the first 5 then `... N more`
-  (`status.inbox`, S-0357, replacing the rule that it lists every note), above the first bucket; the
-  folder is the one beside the `.fgraph` the run reads (the record of main on main,
-  that worktree's own in a worktree of a work item). Nothing shows when it is absent
-  or empty, and the JSON of status holds no such key.
+  (`status.inbox`, S-0357, replacing the rule that it lists every note), above the
+  first bucket. In a worktree of a work item, `fgraph status` and a frame of
+  `fgraph watch` list the notes of local/inbox in the checkout of main;
+  `fgraph context` lists those of its own worktree. Nothing shows when it is
+  absent or empty, and the JSON of status holds no such key.
 
 ## Amendment
 

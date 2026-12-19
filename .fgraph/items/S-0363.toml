@@ -48,13 +48,16 @@ commit = "d3fae756fd9f5899803f0263a231e8fe247f497e"
 
 [[tasks]]
 id = "T-2123"
-state = "started"
+state = "blocked"
 title = "List the outside items in progress in fgraph status and fgraph watch"
 description = "Changes src/flowgraph/command/status_said.py (new: the status case of the parser, moved here with the read of the snapshot), src/flowgraph/status/view.py, src/flowgraph/parser/command.py (the status case becomes the call of it), src/flowgraph/watch_shell.py (each frame reads the snapshot anew, ages it to the time of the frame and counts the block in its height), docs/reference.md (the page of fgraph status: one paragraph and an example) and tests/functional/test_status_outside.py (new), and may change, where the gate asks it, the files of the two Tasks before: src/flowgraph/record/listing.py, src/flowgraph/status/tops.py, src/flowgraph/across/record_setting.py, src/flowgraph/record/config_text.py, src/flowgraph/status/outside.py, src/flowgraph/status/text.py, src/flowgraph/status/document.py, docs/domain-model.md, tests/record/config/test_status_outside.py, tests/status/test_tops.py, tests/status/text/test_status_top.py, tests/record/config/test_listing.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py and tests/status/test_outside_block.py. The criterion test builds the Given by fgraph tracker pull over the fake of the port with 7 outside items in progress and 1 started work item, then runs fgraph status and one frame of fgraph watch with a port that fails on any call: the block Outside in progress (7) with its age, 5 lines and the line for 2 more, after In Progress headed (1/3). It also holds: fgraph status --all lists the 7; the key status.outside changes the count of lines; --short prints the same text; --board lists none; the JSON and its short form; a worktree of a work item reads the snapshot of the checkout of main; no snapshot is no block; a snapshot that cannot be read ends with status 2 naming the file. The page says that the block is what the last fgraph tracker pull saw, with its age, that it counts against no limit, and that fgraph status calls no tracker. Read only: src/flowgraph/snapshot.py, src/flowgraph/tracker/snapshot_file.py, src/flowgraph/store/store.py, src/flowgraph/store/inbox.py, tests/tracker/moved.py, tests/tracker/outside_items.py. Out of bounds: fgraph context and the tool status of fgraph mcp beyond what the same code gives them."
 check = "uv run pytest tests/functional/test_status_outside.py -q"
 expected_output = "src/flowgraph/command/status_said.py and src/flowgraph/watch_shell.py read the snapshot and give it to the status, so fgraph status and a frame of fgraph watch list the block after In Progress with no call to the tracker"
 created = 2026-12-18 23:38:32+00:00
 started = 2026-12-18 23:58:38+00:00
+since = 2026-12-19 00:23:31+00:00
+reason = "The gate (make check) fails on one test the brief does not name: tests/functional/test_risks_block.py::test_the_json_holds_the_open_risks_under_a_key_of_their_own asserts sorted(document) == [buckets, can_start, next_to_start, ready_for_review, risks]; the new key outside makes it fail. It needs \"outside\" added to that list (one word), and the file added to the brief of T-2123. All else of the suite passed (12309). Work is uncommitted in the worktree."
+waiting_on = "coordinator"
 
 [[knowledge]]
 kind = "decision"

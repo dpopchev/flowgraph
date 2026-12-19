@@ -9,7 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from tests.functional.command import Effects, fgraph
+from tests.functional.command import Effects, fgraph, fgraph_on_fake
+from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
@@ -85,3 +86,71 @@ def test_a_dot_file_beside_the_notes_is_on_no_line_of_status(two_notes: Path) ->
     (two_notes / "local" / "inbox" / ".hidden").write_text("a file")
     lines = fgraph(["status"], two_notes, **NO_TERMINAL).out.splitlines()
     assert not any(".hidden" in line for line in lines)
+
+
+CRITERION_ON_GIT = ("--given", "a state", "--when", "an action", "--then", "another")
+CHECKOUT_NOTE = "2026-01-01-checkout.md"
+WORKTREE_NOTE = "2026-01-02-worktree.md"
+UNCHECKED: Effects = {"run_check": lambda command, directory: 0}
+
+
+def on_fake(argv: list[str], cwd: Path, repo: FakeGit, *, record: bool = True) -> str:
+    """The output of the command in cwd on the fake git of the test; record makes its .fgraph."""
+    return fgraph_on_fake(argv, cwd, repo, record=record, **UNCHECKED).out
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> FakeGit:
+    """The repository of the test, its checkout of main at tmp_path / "project"."""
+    return FakeGit(tmp_path / "project")
+
+
+@pytest.fixture
+def started(repo: FakeGit) -> Path:
+    """The checkout of main, the development on, a note in its inbox and S-0001 started."""
+    path = repo.checkout
+    config = path / ".fgraph" / "config.toml"
+    config.parent.mkdir()
+    config.write_text("[development]\nenabled = true\n", encoding="utf-8")
+    repo.commit_all(path, "chore: turn the development on")
+    on_fake(["add", "story", "first title", *CRITERION_ON_GIT], path, repo)
+    on_fake(
+        [
+            "add",
+            "task",
+            "a task title",
+            "--parent",
+            "S-0001",
+            "--output",
+            "changed: src/a.py",
+            "--check",
+            "true",
+        ],
+        path,
+        repo,
+    )
+    write_notes_of_one(path, CHECKOUT_NOTE)
+    on_fake(["start", "S-0001"], path, repo)
+    return path
+
+
+@pytest.fixture
+def worktree(started: Path, tmp_path: Path) -> Path:
+    """The worktree of S-0001, holding a note of its own in local/inbox."""
+    path = tmp_path / "project.worktrees" / "S-0001-first-title"
+    write_notes_of_one(path, WORKTREE_NOTE)
+    return path
+
+
+def write_notes_of_one(cwd: Path, name: str) -> None:
+    """Write one note into local/inbox beside the `.fgraph` of cwd."""
+    folder = cwd / "local" / "inbox"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / name).write_text("a note")
+
+
+def test_status_in_a_worktree_lists_the_note_of_the_checkout_of_main(
+    worktree: Path, repo: FakeGit
+) -> None:
+    lines = on_fake(["status"], worktree, repo, record=False).splitlines()
+    assert lines[:2] == ["Inbox (1)", f"  {CHECKOUT_NOTE}"]

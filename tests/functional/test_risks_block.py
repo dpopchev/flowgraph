@@ -112,7 +112,7 @@ def test_the_json_holds_the_open_risks_under_a_key_of_their_own(held: Path) -> N
         [(r["id"], r["kind"], r["title"], r["state"]) for r in risks],
         buckets,
     ) == (
-        ["buckets", "can_start", "next_to_start", "ready_for_review", "risks"],
+        ["buckets", "can_start", "next_to_start", "outside", "ready_for_review", "risks"],
         [
             ("R-0001", "risk", "Risk one may happen", "backlog"),
             ("R-0002", "risk", "Risk two may happen", "backlog"),

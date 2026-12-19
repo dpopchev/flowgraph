@@ -12,7 +12,16 @@ from flowgraph.tracker.azure import (
     number,
     read,
 )
-from flowgraph.tracker.port import ExternalName, Step, StepCounterpart, TrackerAccess
+from flowgraph.tracker.port import (
+    ExternalName,
+    GoneError,
+    Step,
+    StepCounterpart,
+    TrackerAccess,
+)
+
+# The status Azure DevOps answers to the read of a work item that is deleted or out of reach.
+NOT_FOUND = 404
 
 # What a list of tags is joined and split on in Azure DevOps.
 SEPARATOR = ";"
@@ -52,12 +61,17 @@ def stepped_by(send: Send, access: TrackerAccess) -> StepCounterpart:
     A GET reads the state and the tags; a PATCH of System.State and/or System.Tags follows only
     when they differ, the tags compared as a set. A counterpart in a state its bucket lists keeps
     it, its tags written. One in a state outside the step's, its accepted ones and those is left
-    as it is: its state is returned and nothing is sent.
+    as it is: its state is returned and nothing is sent. A 404 to the read raises GoneError
+    with the message of any failure; a 404 to the write, a refused token and any other status
+    raise as before.
     """
 
     def step(each: Step) -> str | None:
         got = get_request(access, each.name)
-        fields = read(got, send(got)).get("fields")
+        answer = send(got)
+        if answer.status == NOT_FOUND:
+            raise GoneError(f"{got.method} {got.url} returned {answer.status}")
+        fields = read(got, answer).get("fields")
         held = fields if isinstance(fields, dict) else {}
         state = held.get("System.State")
         listed = state in each.read_as

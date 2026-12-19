@@ -37,6 +37,7 @@ __all__ = [
     "CreateCounterpart",
     "ExternalName",
     "FindPullRequest",
+    "GoneError",
     "MergeKind",
     "OpenPullRequest",
     "OpenTracker",
@@ -98,6 +99,12 @@ class TokenRefusedError(TrackerError):
     """A token the tracker refused; its message never holds the token."""
 
 
+class GoneError(TrackerError):
+    """A counterpart the tracker does not hold: its read answered not found, which is what a
+    deleted one gives and what one the token cannot read gives; its message the failure as
+    any other, so a caller that does not step over it ends as it does on any failure."""
+
+
 class PolicyRefusedError(TrackerError):
     """An approval or a completion a policy of the repository refuses; its message is the one
     the tracker gave, never the token, and its policy what it waits for (OTHER when not told)."""
@@ -134,8 +141,8 @@ class Step:
 # written still, and None is returned. With accepted set, a counterpart in a state neither the
 # step's, an accepted one nor one of read_as is read and left as it is, and that state is
 # returned; else None.
-# Raises TokenRefusedError when the tracker refuses the token, TrackerError when it refuses or
-# fails otherwise.
+# Raises TokenRefusedError when the tracker refuses the token, GoneError when it does not hold
+# the counterpart, TrackerError when it refuses or fails otherwise.
 StepCounterpart = Callable[[Step], str | None]
 
 

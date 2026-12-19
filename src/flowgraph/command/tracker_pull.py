@@ -166,9 +166,9 @@ def pull_said(
     under ask nothing is written. Under tracker and record the title and the description are kept
     as last written, in one commit with the item files, kept also when a put back fails midway,
     whose failure is then raised; a commit git refuses puts the file back as it was.
-    Under every resolution a counterpart moved to the removed state removes its item on main,
-    and the blocked tag blocks or unblocks a started work item where its Tasks are written; any
-    other state or tag drift is put back under record and asked otherwise (pull_moves).
+    Under tracker a counterpart moved to the removed state removes its item on main; under every
+    resolution the blocked tag blocks or unblocks a started work item where its Tasks are written;
+    any other state or tag drift is put back under record, else asked (pull_moves).
     The counterparts are read under tracker.area, else the area of tracker.team, read once.
     An item of the tracker in progress that no item of the record names and no tracker.tag-new
     lists is printed as an outside item after the new items and kept in local/outside.toml.

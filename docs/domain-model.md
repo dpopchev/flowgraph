@@ -3493,15 +3493,17 @@ and its merge tool.
   since `fgraph add risk` takes no `--external-name`. `fgraph tracker` no longer warns of the
   Risks it leaves out.
 - A drift of a state is a move of the item, never a text (S-0286#1): a
-  counterpart moved to the removed state removes its item under every
-  resolution, through `remove_named` on `main` as `fgraph remove` does, its
-  reason naming the counterpart, who moved it (`System.ChangedBy`) and when
-  (`System.ChangedDate`, in `time.zone`); the item is in Backlog or started, or
-  a Feature the record lets go. The pure part is `flowgraph.tracker.pull_moves`,
-  the shell `flowgraph.command.tracker_moved`. The blocked tag put on the
-  counterpart of a started work item blocks it, waiting on `the tracker`, and
-  taken off unblocks it, through `block_named` and `unblock_named` in the file
-  its worktree holds (B-0162#3); a removal wins over a block of the same item.
+  counterpart moved to the removed state is asked as any other state is, and
+  put back under `record`; under `tracker` it removes its item, through
+  `remove_named` on `main` as `fgraph remove` does, its reason naming the
+  counterpart, who moved it (`System.ChangedBy`) and when (`System.ChangedDate`,
+  in `time.zone`); the item is in Backlog or started, or a Feature the record
+  lets go. The pure part is `flowgraph.tracker.pull_moves`, the shell
+  `flowgraph.command.tracker_moved`. The blocked tag put on the counterpart of a
+  started work item blocks it under every resolution, waiting on `the tracker`,
+  and taken off unblocks it, through `block_named` and `unblock_named` in the
+  file its worktree holds (B-0162#3); under `tracker` a removal wins over a
+  block of the same item.
   Any other state, as `Done`, and the tag of any other item never move the
   item: under `record` the counterpart is put back by a step of the port, a
   `StepBack`, and its state and flag kept; under `tracker` and `ask` the drift

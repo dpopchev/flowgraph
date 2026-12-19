@@ -65,3 +65,18 @@ created = 2026-12-19 20:58:27+00:00
 started = 2026-12-19 20:59:00+00:00
 completed = 2026-12-19 21:22:03+00:00
 commit = "cca768a04fa98ffc4d79a699cfd1d776abc8ffbf"
+
+[[knowledge]]
+kind = "decision"
+text = "A state is refused as mapped twice only where a list of further states is one of the two keys; two tracker.state-BUCKET keys may name one state, and it is then read as the first of backlog, in progress, completed and removed. Why: a tracker with no removed state is mapped with completed and removed on one state, such a record works on 0.69.0, and the first form of S-0367 ended every command on it with status 2; it narrows the words of Q-0030#1 that a state mapped to two buckets is refused, and the rest of that line holds. Not taken: the refusal of two state keys on one state, with or without a warning. Decided by the coordinator on 2026-12-19 at the review of S-0367, landed at e0437b3e5, for the review of the developer."
+noted = 2026-12-19 22:02:48+00:00
+mark = "standing"
+side = "project"
+about = [
+    "tracker",
+    "mapping",
+    "configuration",
+]
+governs = [
+    "src/flowgraph/record/tracker.py",
+]

@@ -33,3 +33,12 @@ description = "Changes src/flowgraph/record/tracker.py (states_also holds the fo
 check = "uv run pytest -q tests/record/config/test_config_tracker_lists.py tests/record/config/test_config_tracker_also.py tests/across/test_show_config.py tests/across/test_keys_in_docs.py tests/functional/test_config_command.py tests/functional/test_status_configured.py"
 expected_output = "src/flowgraph/record/tracker.py reads tracker.state-backlog-also, tracker.state-completed-also and tracker.state-removed-also beside the list of in progress, refuses a state a list shares with a state key or with another list, and tells whether a state is read as a bucket"
 created = 2026-12-19 22:06:04+00:00
+
+[[tasks]]
+id = "T-2140"
+state = "backlog"
+title = "Leave a counterpart in a listed state when a step brings it in step"
+description = "Changes src/flowgraph/tracker/port.py (Step gains read_as), src/flowgraph/tracker/step.py, src/flowgraph/tracker/earlier.py, src/flowgraph/tracker/azure_step.py, src/flowgraph/tracker/said.py, tests/tracker/pushed.py (the fake keeps to read_as; Guarding moves here), tests/tracker/test_push_drifted.py, tests/tracker/test_push_after_arrival.py, tests/tracker/test_azure_step.py, tests/tracker/test_step.py, tests/tracker/test_earlier.py, tests/tracker/test_push_read_as.py (new), tests/tracker/test_move_listed_state.py (new) and docs/reference.md (the push and the move). A case of its own: a counterpart last written as Active and moved to In Review, whose item is completed while the tracker cannot be reached, is stepped on to the state of completed by the next push, with no warning, as one still in Active is. The listed states of the bucket the item implies now are never written over. Read only: tests/tracker/test_move_steps.py, src/flowgraph/tracker/__init__.py, src/flowgraph/record/tracker.py. Out of bounds: the drift and the pull."
+check = "uv run pytest -q tests/tracker/test_push_read_as.py tests/tracker/test_move_listed_state.py tests/tracker/test_azure_step.py tests/tracker/test_step.py tests/tracker/test_earlier.py tests/tracker/test_push_drifted.py tests/tracker/test_push_after_arrival.py"
+expected_output = "src/flowgraph/tracker/azure_step.py leaves the state of a counterpart that its bucket lists, writes its tags and returns no state, and src/flowgraph/tracker/step.py accepts the listed states of each bucket whose written state it accepts, so a move or a later push steps the counterpart on"
+created = 2026-12-19 22:06:11+00:00

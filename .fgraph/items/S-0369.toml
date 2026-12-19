@@ -1,0 +1,26 @@
+id = "S-0369"
+state = "backlog"
+title = "A state nobody mapped is told by the category the tracker gives it"
+description = "The later fallback of the decision of Q-0030, filed on 2026-12-19 and not to be built until an area of the Agile or the Scrum process, or a state a team added, is worked with: the mapping of S-0367 serves until then. Halt: it is not started before the developer says so. The read is a GET of workitemtypes/TYPE/states, seen on 2026-12-19 to give each state of Epic, Issue and Task a category (Q-0030). Whether a custom state can have no category is not said by the page of the vendor and was not seen."
+about = [
+    "tracker",
+    "outside-item",
+    "mapping",
+    "snapshot",
+]
+complexity = "medium"
+created = 2026-12-19 19:49:48+00:00
+depends_on = [
+    "S-0367",
+]
+filed_during = "Q-0030"
+
+[criterion]
+given = "A record with a tracker whose keys name one state for each bucket, and an area that holds an outside item in a state no key maps, of the category in progress or resolved, and one in a state with no category"
+when = "fgraph tracker pull is run"
+invariants = [
+    "The first is listed as outside with the state it holds, and the second is listed as not mapped, with its state, and never guessed",
+    "A state a key maps is read as that key says, whatever its category",
+    "The categories are read once for each work item type seen and kept outside git, so a later pull with no new type makes no further read for them",
+    "A read of the categories that fails leaves the pull as it is today, with a warning that names the types",
+]

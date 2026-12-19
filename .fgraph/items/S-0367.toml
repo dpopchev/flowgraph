@@ -1,5 +1,5 @@
 id = "S-0367"
-state = "backlog"
+state = "started"
 title = "fgraph tracker pull lists the outside items in every state mapped to in progress"
 description = "The first Story of the decision of Q-0030, agreed by the developer on 2026-12-19 (mapping). The states of Agile and Scrum beside the one fgraph writes, or a state a team added, are read as in progress. Open for its draft: whether the four keys (backlog, in-progress, completed, removed) come at once or that of in progress alone, with the others in the Story after it; how a state name that holds a comma is given; whether fgraph tracker and fgraph tracker plan show the mapping. Adjacent scope left out: the drift of a counterpart, the Story after it, and the category of the tracker. The decision is checked on the fake of the port; the area of the developer is of the Basic process, so a real run shows only that nothing changes there."
 about = [
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-19 19:48:19+00:00
+started = 2026-12-19 20:10:03+00:00
+agent = "sonnet-s0367"
 filed_during = "Q-0030"
 
 [criterion]

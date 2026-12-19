@@ -17,6 +17,11 @@ commit = "2a723e757"
 filed_during = "Q-0028"
 amends = "S-0286"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0364 on 2026-12-19 against the tracker of the developer, on their word of that day, the src of main that of 2a723e757: one throwaway item, AB#4044, created by fgraph tracker push, moved as a person would by fgraph in copies of the record, and left Removed. Invariant 1: under ask the pull printed \"S-0001 AB#4044 state Doing Removed NAME 2026-12-19 08:10\", S-0001 stayed in-progress, the logs of main and of the wi/ branch were the same before and after, and fgraph tracker drift printed the same line after it, so nothing was written to either. Invariant 2: pull S-0001 --resolution tracker printed \"S-0001 AB#4044 removed state\" and the line of the branch it left; S-0001 is removed, its reason \"AB#4044 was moved to Removed in the tracker by NAME at 2026-12-19 08:12\". Invariant 3: pull S-0001 --resolution record printed \"S-0001 AB#4044 put back state\" and drift then said the record and the tracker are in step, S-0001 still started. Invariant 4: the blocked tag put on was taken by a plain pull, \"S-0001 AB#4044 blocked blocked\", S-0001 blocked in its worktree with who and when, nothing asked. One run. Each pull also listed 4 outside items; no item but AB#4044 was changed. The item was created under the root iteration of the project, since the record the keys were read from held none."
+on = 2026-12-19 08:13:44+00:00
+
 [criterion]
 given = "A started work item whose counterpart a person moved to the removed state in the tracker, with the resolution ask"
 when = "fgraph tracker pull is run"

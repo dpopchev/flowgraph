@@ -39,11 +39,12 @@ def tracker_command(
         "pull",
         "resolve each title and description edited in the tracker since the last push by "
         "tracker.resolution-text: under tracker the item takes them, under record the "
-        "counterpart is put back, under ask the drift is listed and nothing is written; remove "
-        "each item whose counterpart was moved to the removed state, naming who moved it and "
-        "when, and list any other state as asked; block each started work item whose "
-        "counterpart was tagged blocked, naming who tagged it and when, and unblock it once "
-        "the tag is taken off; list each item tagged tracker.tag-new that no item names, with its "
+        "counterpart is put back, under ask the drift is listed and nothing is written; under "
+        "tracker remove each item whose counterpart was moved to the removed state, naming who "
+        "moved it and when, and under ask list that move, as any other state, as asked; "
+        "block each started work item whose counterpart was tagged blocked, naming who tagged "
+        "it and when, and unblock it once the tag is "
+        "taken off; list each item tagged tracker.tag-new that no item names, with its "
         "fgraph add line, nothing written; print one line per item taken, put back, removed, "
         "blocked or unblocked, then each drift asked, then each new item",
     )

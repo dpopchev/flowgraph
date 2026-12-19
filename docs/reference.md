@@ -5904,15 +5904,20 @@ fgraph tracker pull
 # AB#7	outside	Impediment	Doing	Outside work
 ```
 
-A counterpart moved to the state `tracker.state-removed` names removes its item
-under every resolution, on `main`, as `fgraph remove` does, in the same commit
-as `.fgraph/tracker-last.toml`: an item in Backlog, a started work item, whose
+A counterpart moved to the state `tracker.state-removed` names is asked, as any
+other state is, `S-0002	AB#3	state	To Do	Removed	Ada	2026-12-11 10:00`.
+Under `ask` nothing is written for it: the item stays as it is. Under `tracker`,
+set in the configuration or given as `--resolution tracker`, the pull removes
+its item on `main`, as `fgraph remove` does, in the same commit as
+`.fgraph/tracker-last.toml`: an item in Backlog, a started work item, whose
 branch then goes or is left as `fgraph remove` says it, or a Feature the record
 lets go with its work items in Backlog. Its reason names the counterpart, who
 moved it and when, `AB#3 was moved to Removed in the tracker by Ada at
 2026-12-11 10:00`, and the pull prints `S-0002	AB#3	removed	state`; a drift of
-the text of that item is dropped. With ids given, the removal of an item not
-named is listed as asked and the item stays as it is (S-0286).
+the text of that item is dropped. Under `record` the counterpart is stepped
+back to the state of its item, as below. With ids given, the removal of an item
+not named is listed as asked and the item stays as it is (S-0286), and
+`fgraph tracker pull S-0002 --resolution tracker` removes that item alone.
 
 A state the record cannot take, as a counterpart moved to `Done`, never moves
 its item, since a completion holds its commit. Under `ask` and `tracker` it is

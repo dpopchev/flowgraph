@@ -27,18 +27,24 @@ invariants = [
 
 [[tasks]]
 id = "T-2127"
-state = "backlog"
+state = "completed"
 title = "Ask a removal made in the tracker before the pull takes it"
 description = "Changes src/flowgraph/tracker/pull_moves.py, tests/functional/test_tracker_pull_removal_asked.py (new), tests/tracker/test_pull_removed_asked.py (new), tests/tracker/test_pull_removed.py, tests/tracker/test_pull_subject.py and tests/tracker/test_pull_risk.py. The function that says which moves are taken is given the resolution and takes a removal only under tracker; under ask, or for an item not named, it falls to the asked drifts, and under record to the put-back, both by the code of any other state. The blocked tag is taken under every resolution, as today; an item both removed and blocked has its block taken and its removal asked under ask. An asked removal prints the line of any other asked state. The criterion test holds the Given, the When and the four invariants of the Story on the fakes of tests/tracker, with a started work item. Eight tests that stand hold that a removal is taken under every resolution, the rule this Story replaces: six of tests/tracker/test_pull_removed.py, one of tests/tracker/test_pull_subject.py and one of tests/tracker/test_pull_risk.py; each now gives --resolution tracker and asserts what it asserted, and the one of the risk is renamed to say under tracker. Also tested, since the draft only read them: a removal of an item with Tasks under tracker, and the removed counterpart of a completed item, which is asked or put back as today. Read only: src/flowgraph/command/tracker_pull.py, src/flowgraph/tracker/pull.py, tests/tracker/moved.py, tests/tracker/pulled.py, tests/tracker/pushed.py. Out of bounds: S-0361 and src/flowgraph/status."
 check = "uv run pytest tests/functional/test_tracker_pull_removal_asked.py tests/tracker/test_pull_removed_asked.py tests/tracker/test_pull_removed.py tests/tracker/test_pull_subject.py tests/tracker/test_pull_risk.py -q"
 expected_output = "src/flowgraph/tracker/pull_moves.py takes a removal made in the tracker under the resolution tracker alone; under ask it is listed as asked and under record the counterpart is put back"
 created = 2026-12-19 06:13:31+00:00
+started = 2026-12-19 06:14:40+00:00
+completed = 2026-12-19 06:29:27+00:00
+commit = "3db20204ab2d880e70e2aea526175979b1e25001"
 
 [[tasks]]
 id = "T-2128"
-state = "backlog"
+state = "completed"
 title = "Say in the pages and the help that a removal made in the tracker is asked"
 description = "Changes docs/reference.md (the paragraph on a counterpart moved to the state tracker.state-removed names), docs/domain-model.md (the bullet that a drift of a state is a move of the item), src/flowgraph/parser/tracker.py (the help of pull) and src/flowgraph/command/tracker_pull.py (the docstring of pull_said alone: the file stays at 250 lines or under), and may change, where the gate asks it, src/flowgraph/tracker/pull_moves.py, tests/functional/test_tracker_pull_removal_asked.py, tests/tracker/test_pull_removed_asked.py, tests/tracker/test_pull_removed.py, tests/tracker/test_pull_subject.py and tests/tracker/test_pull_risk.py of the Task before. docs/reference.md says, in short plain sentences: such a counterpart is asked as any other state is, with the line as printed, and under ask nothing is written for it: the item stays as it is; under tracker, set in the configuration or given as --resolution tracker, it removes its item on main as fgraph remove does; under record the counterpart is stepped back; with ids given, the removal of an item not named is asked. What the page says of the reason, the commit, the branch left and a Feature is kept, and the paragraph of the blocked tag does not change. No id of the record is added to the pages. Read only: src/flowgraph/record/config_file.py. Out of bounds: docs/guides, which do not say it."
 check = "grep -q \"nothing is written for it: the item stays as it is\" docs/reference.md"
 expected_output = "docs/reference.md, docs/domain-model.md and the help of fgraph tracker pull in src/flowgraph/parser/tracker.py say that a removal made in the tracker is asked under ask, taken under tracker and put back under record"
 created = 2026-12-19 06:13:39+00:00
+started = 2026-12-19 06:29:31+00:00
+completed = 2026-12-19 07:53:59+00:00
+commit = "38a90f538ed2d57ea260d773d20449b2bd0294be"

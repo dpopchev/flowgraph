@@ -44,7 +44,7 @@ def test_a_pull_that_puts_text_back_says_it_put_back(repo: FakeGit) -> None:
 
 
 def test_a_pull_that_removes_an_item_names_the_removal(repo: FakeGit) -> None:
-    pull(repo, FakeTracker(seen=now(later="Removed")))
+    pull(repo, FakeTracker(seen=now(later="Removed")), "--resolution", "tracker")
     assert last_subject(repo) == "fgraph: remove S-0002 removed in the tracker"
 
 

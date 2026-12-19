@@ -20,10 +20,11 @@ seen_on = "b63005dbf"
 
 [[tasks]]
 id = "T-2138"
-state = "backlog"
+state = "started"
 title = "Leave the earlier folder of the caller out of the environment of a page"
 description = "Changes tests/functional/test_quickstart.py (the function environment leaves OLDPWD and PWD of the caller out), tests/functional/test_page_environment.py (new: with OLDPWD set by the caller to another folder, a shell run in the environment whose first cd fails and whose next command is cd - stays in the folder of the test, and the environment holds no OLDPWD) and tests/functional/test_guide_refusals.py where it hands the environment of the caller to a page by itself. Every page run by a test goes through that function: the guides, the README, the quickstart and the agents. Read only: tests/functional/test_guides.py, tests/functional/test_readme.py, tests/functional/test_agents.py, tests/functional/page_commands.py, docs/guides/plan-and-deliver.md, docs/guides/teams-and-releases.md. Out of bounds: the guides and the README themselves, and a shell that stops at its first failed command."
 check = "uv run pytest -q tests/functional/test_page_environment.py"
 guard = true
 expected_output = "tests/functional/test_quickstart.py gives the shell of a page an environment without the folder its caller was in before, so cd - never leaves the folder of the test"
 created = 2026-12-19 21:04:48+00:00
+started = 2026-12-19 21:05:45+00:00

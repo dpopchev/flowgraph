@@ -4,7 +4,7 @@ from datetime import UTC, timedelta, timezone
 
 from flowgraph.record.config_file import TrackerName
 from flowgraph.record.tracker import Tracker
-from flowgraph.tracker.drift import Drift, DriftRow, New, drift_text, drifts_of
+from flowgraph.tracker.drift import Drift, DriftRow, Found, New, drift_text, drifts_of
 from flowgraph.tracker.port import ExternalName, Seen
 
 TRACKER = Tracker(
@@ -38,7 +38,7 @@ def found(
     row: DriftRow = ROW,
     last: dict[str, dict[str, str]] | None = None,
     *seen_now: Seen,
-) -> tuple[Drift | New, ...]:
+) -> tuple[Found, ...]:
     """The drifts of one row, what was last written and what is seen."""
     return drifts_of([row], LAST if last is None else last, seen_now or (seen(),), TRACKER)
 

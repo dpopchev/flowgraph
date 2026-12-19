@@ -30,7 +30,7 @@ from flowgraph.record.listing import Bucket
 from flowgraph.snapshot import Snapshot
 from flowgraph.store.store import HELD_KINDS, OpenStore, Store, open_files
 from flowgraph.tracker import push_rows
-from flowgraph.tracker.drift import Drift, DriftRow, New, drifts_of, shown_at
+from flowgraph.tracker.drift import Drift, DriftRow, Found, New, drifts_of, shown_at
 from flowgraph.tracker.last import (
     LAST,
     Last,
@@ -40,7 +40,7 @@ from flowgraph.tracker.last import (
     restore_last,
     write_last,
 )
-from flowgraph.tracker.new_lines import new_text, removed_names
+from flowgraph.tracker.new_lines import listed_text, removed_names
 from flowgraph.tracker.outside_item import outside_items_of, outside_text
 from flowgraph.tracker.port import OpenTracker, Seen, TokenRefusedError
 from flowgraph.tracker.pull import Pulled, Taken, pull_text, pulled
@@ -129,7 +129,7 @@ def _take(each: Taken, started: bool, held: Store, now: Now, zone: tzinfo) -> No
 
 
 def answered(
-    found: Iterable[Drift | New],
+    found: Iterable[Found],
     rows: Iterable[DriftRow],
     seen: Iterable[Seen],
     resolution: Resolution,
@@ -169,7 +169,7 @@ def pull_said(
     Under tracker a counterpart moved to the removed state removes its item on main; under every
     resolution the blocked tag blocks or unblocks a started work item where its Tasks are written;
     any other state or tag drift is put back under record, else asked (pull_moves).
-    The counterparts are read under tracker.area, else the area of tracker.team, read once.
+    The counterparts are read under tracker.area, else the team's, once; one gone is listed.
     An item of the tracker in progress that no item of the record names and no tracker.tag-new
     lists is printed as an outside item after the new items and kept in local/outside.toml.
     Off main it raises NotOnMainError; an unset key (tracker.area when neither it nor the team
@@ -190,7 +190,7 @@ def pull_said(
     texts = [each for each in found if isinstance(each, New) or each.id not in gone]
     pull = with_moves(answered(texts, rows, seen, resolution, answer.ids), moves)
     zone = config.time.zone
-    listed = new_text(found, config.tracker, removed_names(seen, config.tracker))
+    listed = listed_text(found, config.tracker, removed_names(seen, config.tracker))
     outside = outside_items_of(seen, rows, config.tracker)
     write_snapshot(record, Snapshot(now(), outside))
     listed += outside_text(outside)

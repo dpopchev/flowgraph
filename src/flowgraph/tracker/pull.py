@@ -12,7 +12,7 @@ from typing import assert_never
 
 from flowgraph.record.config_file import Resolution
 from flowgraph.record.listing import Bucket
-from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, New, drift_text
+from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, Found, drift_text
 from flowgraph.tracker.plain_text import taken_text
 from flowgraph.tracker.port import Seen
 
@@ -61,7 +61,7 @@ class Pulled:
 
 
 def pulled(
-    found: Iterable[Drift | New],
+    found: Iterable[Found],
     rows: Iterable[DriftRow],
     seen: Iterable[Seen],
     resolution: Resolution,

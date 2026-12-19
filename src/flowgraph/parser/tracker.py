@@ -32,7 +32,8 @@ def tracker_command(
         "drift",
         "print one line per change made in the tracker since the last push: the item, its "
         "external name, the field, its value in the record and in the tracker, who changed it "
-        "and when, and each counterpart no item names as new; nothing is written",
+        "and when, each counterpart of an item in Backlog or started that the area no longer "
+        "returns as gone, and each counterpart no item names as new; nothing is written",
     )
     pull = new_command(
         actions,
@@ -46,7 +47,8 @@ def tracker_command(
         "it and when, and unblock it once the tag is "
         "taken off; list each item tagged tracker.tag-new that no item names, with its "
         "fgraph add line, nothing written; print one line per item taken, put back, removed, "
-        "blocked or unblocked, then each drift asked, then each new item",
+        "blocked or unblocked, then each drift asked, then each counterpart gone, then each new "
+        "item",
     )
     pull.add_argument(
         "ids",

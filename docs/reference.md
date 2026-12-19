@@ -5800,12 +5800,20 @@ line, the line `fgraph tracker pull` prints for it, only when it carries the
 tag `tracker.tag-new` names (`fgraph` unless set), matched whole as Azure DevOps
 keeps tags (`a; b`), so `fgraph2` and `FGraph` do not match; a counterpart in
 the removed state is none; a person opts an item in by tagging it, and the
-other items of a shared area are never listed:
+other items of a shared area are never listed. An item in Backlog or started
+whose counterpart the read of the area did not return is listed as its id, a
+tab, its external name, a tab and `gone`, after the drifts and before the new
+items. The read cannot tell a counterpart deleted from one moved out of the
+area, so the line says neither. A completed or removed item is not judged: a
+team may archive its counterpart, and the line would come at every run. A
+`tracker.area` changed to another area prints the line for every open item,
+since none of their counterparts is in the new area:
 
 ```sh
 fgraph tracker drift
 # S-0002	AB#2	title	Export CSV	Export the CSV	Ada	2026-12-11 12:00
 # F-0001	AB#1	state	Doing	To Do	Ada	2026-12-11 12:05
+# S-0003	AB#4	gone
 # AB#9	new	Made by hand	fgraph add story --given TODO --when TODO --then TODO --description 'what it is' --external-name 'AB#9' -- 'Made by hand'
 ```
 
@@ -5839,8 +5847,11 @@ tracker, the drifts `fgraph tracker drift` lists of those two fields, by
 the counterparts before any write, under `tracker.area` or else the area of
 `tracker.team`, and refuses as the drift does when neither gives one, then prints one tab-separated line per item
 taken or put back -- the id, the external name, `taken` or `put back`, and the
-fields -- then the line of `fgraph tracker drift` of each drift asked, or
-`the record and the tracker are in step` with none:
+fields -- then the line of `fgraph tracker drift` of each drift asked, then the
+line of each counterpart gone, as the drift prints it, or
+`the record and the tracker are in step` with none. A counterpart gone is only
+listed: under every resolution nothing is written for it, in the record or in
+the tracker, and the item stays as it is:
 
 ```sh
 fgraph config set tracker.resolution-text tracker

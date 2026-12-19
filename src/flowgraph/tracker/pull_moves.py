@@ -15,7 +15,7 @@ from typing import assert_never
 from flowgraph.record.config_file import Resolution
 from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker
-from flowgraph.tracker.drift import Drift, New, shown_at
+from flowgraph.tracker.drift import Drift, Found, shown_at
 from flowgraph.tracker.last import Last, flag
 from flowgraph.tracker.port import Step
 from flowgraph.tracker.pull import Pulled
@@ -106,7 +106,7 @@ def _taken(
 
 
 def moves_of(
-    found: Iterable[Drift | New],
+    found: Iterable[Found],
     rows: Sequence[PushRow],
     tracker: Tracker,
     resolution: Resolution,

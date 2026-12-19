@@ -8,6 +8,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, tzinfo
 
+from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker
 from flowgraph.tracker.earlier import sent_since
 from flowgraph.tracker.last import flag
@@ -15,6 +16,10 @@ from flowgraph.tracker.plain_text import taken_text
 from flowgraph.tracker.port import Seen
 
 IN_STEP = "the record and the tracker are in step\n"
+
+# The buckets whose counterpart is expected in the area: an item completed or removed keeps a
+# counterpart a team may archive or delete, and says nothing of it.
+_JUDGED = frozenset({Bucket.BACKLOG.value, Bucket.IN_PROGRESS.value})
 
 
 @dataclass(frozen=True)
@@ -54,6 +59,20 @@ class New:
     type: str = ""
     tags: str = ""
     description: str = ""
+
+
+@dataclass(frozen=True)
+class Gone:
+    """A counterpart the read of the area did not return, though the item that names it is in
+    Backlog or started: the item and its external name. Whether it was deleted or moved out of
+    the area the read does not tell."""
+
+    id: str
+    name: str
+
+
+# What a comparison of the record with the tracker finds.
+Found = Drift | New | Gone
 
 
 def plain(text: str) -> str:
@@ -105,8 +124,8 @@ def drifts_of(
     last: Mapping[str, Mapping[str, str]],
     seen: Iterable[Seen],
     tracker: Tracker,
-) -> tuple[Drift | New, ...]:
-    """The drifts of the counterparts, by item id, then the counterparts no item names.
+) -> tuple[Found, ...]:
+    """The drifts of the counterparts, by item id, then those gone, then the ones no item names.
 
     A title, a description or a state is a drift only when the tracker value differs from what
     the record implies now and from what was last written under the external name; a
@@ -114,14 +133,19 @@ def drifts_of(
     push writes none. A counterpart with nothing kept is compared with the record alone.
     Of the tags, only tracker.tag-blocked is a drift, as blocked, yes or no, its entries split on
     ";" and matched whole. A counterpart no item names is new only when its tags, split on ";",
-    hold the tag-new of the tracker whole.
+    hold the tag-new of the tracker whole. An item in Backlog or started whose name the read did
+    not return is gone, by id; a completed or removed one is not judged.
     """
     by_name = {str(each.name): each for each in seen}
     named = {row.name for row in rows}
-    drifts: list[Drift | New] = []
+    drifts: list[Found] = []
+    gone: list[Found] = []
     for row in sorted(rows, key=lambda each: each.id):
         if row.name in by_name:
             drifts.extend(_drifts_of_row(row, last.get(row.name, {}), by_name[row.name], tracker))
+        elif row.bucket in _JUDGED:
+            gone.append(Gone(row.id, row.name))
+    drifts.extend(gone)
     drifts.extend(
         New(name, each.title, each.type, each.tags, each.description)
         for name, each in by_name.items()

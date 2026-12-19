@@ -37,13 +37,20 @@ def pushed(tmp_path: Path) -> FakeGit:
     return repo
 
 
+def held(*changed: Seen) -> tuple[Seen, ...]:
+    """The counterparts of both Risks in step, each in place of the one the changed ones name."""
+    names = {each.name for each in changed}
+    in_step = (seen("AB#1", "The cache goes stale", "Doing"), seen("AB#2", "A second event"))
+    return (*changed, *(each for each in in_step if each.name not in names))
+
+
 def pull(repo: FakeGit, tracker: FakeTracker, *more: str) -> str:
     """The output of fgraph tracker pull on main, the words given after it."""
     return run(["tracker", "pull", *more], repo.checkout, repo, tracker).out
 
 
 def test_a_title_edited_in_the_tracker_is_a_drift_of_the_risk(pushed: FakeGit) -> None:
-    tracker = FakeTracker(seen=(seen("AB#2", "A second event, edited"),))
+    tracker = FakeTracker(seen=held(seen("AB#2", "A second event, edited")))
     drift = run(["tracker", "drift"], pushed.checkout, pushed, tracker)
     assert (drift.status, drift.out) == (
         0,
@@ -52,7 +59,7 @@ def test_a_title_edited_in_the_tracker_is_a_drift_of_the_risk(pushed: FakeGit) -
 
 
 def test_the_title_is_taken_under_tracker_and_the_risk_holds_it(pushed: FakeGit) -> None:
-    tracker = FakeTracker(seen=(seen("AB#2", "Edited"),))
+    tracker = FakeTracker(seen=held(seen("AB#2", "Edited")))
     taken = pull(pushed, tracker, "--resolution", "tracker")
     shown = run(["show", "R-0002"], pushed.checkout, pushed, tracker).out
     assert (taken, shown.startswith("R-0002  Edited")) == ("R-0002\tAB#2\ttaken\ttitle\n", True)
@@ -61,14 +68,14 @@ def test_the_title_is_taken_under_tracker_and_the_risk_holds_it(pushed: FakeGit)
 def test_a_risk_in_backlog_moved_to_removed_in_the_tracker_is_removed_under_tracker(
     pushed: FakeGit,
 ) -> None:
-    tracker = FakeTracker(seen=(seen("AB#2", "A second event", "Removed"),))
+    tracker = FakeTracker(seen=held(seen("AB#2", "A second event", "Removed")))
     said = pull(pushed, tracker, "--resolution", "tracker")
     shown = run(["show", "R-0002"], pushed.checkout, pushed, tracker).out
     assert (said, "bucket       removed" in shown) == ("R-0002\tAB#2\tremoved\tstate\n", True)
 
 
 def test_the_tag_blocked_on_a_started_risk_blocks_it_in_its_worktree(pushed: FakeGit) -> None:
-    tracker = FakeTracker(seen=(seen("AB#1", "The cache goes stale", "Doing", "risk; blocked"),))
+    tracker = FakeTracker(seen=held(seen("AB#1", "The cache goes stale", "Doing", "risk; blocked")))
     said = pull(pushed, tracker)
     tree = pushed.checkout.parent / "project.worktrees" / WORKTREE
     shown = run(["show", "R-0001"], tree, pushed, tracker).out
@@ -76,7 +83,7 @@ def test_the_tag_blocked_on_a_started_risk_blocks_it_in_its_worktree(pushed: Fak
 
 
 def test_a_risk_moved_to_done_in_the_tracker_is_asked_and_never_completed(pushed: FakeGit) -> None:
-    tracker = FakeTracker(seen=(seen("AB#2", "A second event", "Done"),))
+    tracker = FakeTracker(seen=held(seen("AB#2", "A second event", "Done")))
     said = pull(pushed, tracker)
     shown = run(["show", "R-0002"], pushed.checkout, pushed, tracker).out
     assert (said, "bucket       backlog" in shown) == (
@@ -88,5 +95,5 @@ def test_a_risk_moved_to_done_in_the_tracker_is_asked_and_never_completed(pushed
 def test_a_new_counterpart_of_the_type_of_the_risk_is_listed_with_no_add_line(
     pushed: FakeGit,
 ) -> None:
-    tracker = FakeTracker(seen=(seen("AB#9", "Found in the tracker", tags="fgraph; risk"),))
+    tracker = FakeTracker(seen=held(seen("AB#9", "Found in the tracker", tags="fgraph; risk")))
     assert pull(pushed, tracker) == "AB#9\tnew\tFound in the tracker\n"

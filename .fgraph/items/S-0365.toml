@@ -18,6 +18,11 @@ depends_on = [
 ]
 filed_during = "S-0363"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0362 on 2026-12-19 against the tracker of the developer, read only, on their word of that day: one fgraph tracker pull from a throwaway record on main at b00cba23b, local/ ignored. Invariant 1: local/outside.toml holds the time of the read, 2026-12-19 05:55:11 UTC, and 4 items, the 4 outside items in progress the pull listed (the Given names 2; the area held 4). Invariant 2: no commit after the pull and git status --short empty, under the resolution ask; fgraph status then prints \"Outside in progress (4), seen under 1m ago\" with 4 lines and In Progress (1/3). Invariants 2 under record and tracker, 3 (no outside item in progress) and 4 (a refused read) were not run on the real tracker, one pull being allowed: they are held by tests/functional/test_tracker_pull_snapshot.py on the fake of the port, passing in the gate of the landing."
+on = 2026-12-19 06:00:10+00:00
+
 [criterion]
 given = "A pushed record on main, with local/ ignored by git, and under the area of the tracker 2 outside items in progress"
 when = "fgraph tracker pull is run"

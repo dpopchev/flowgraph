@@ -13,3 +13,13 @@ filed_during = "Q-0028"
 
 [criterion]
 hypothesis = "If fgraph reads the category the tracker gives each state of a work item type, then can an outside item be told in progress in the Basic, the Agile and the Scrum process alike, with no key that lists the states?"
+
+[[tasks]]
+id = "T-2131"
+state = "backlog"
+title = "Compare the category of each state with the state key on the types of the area"
+description = "Read the code first: where an outside item is judged to be in progress, and the port the read of the tracker goes through. Then one read for each work item type of the area, GET alone, through the functions of fgraph that send a request and take the token by the path of its file, so that no agent reads the token; the reads are allowed by the developer on 2026-12-19 (the second decision of Q-0028). The note says, for each type, each state and its category, whether one category alone means in progress, what a state of the category Resolved would be, what the read costs a pull, and what today's one key gets wrong in the Basic process; for the Agile and the Scrum process, which the area does not have, the documentation of the vendor is cited and said to be read and not run. It proposes the answer yes or no, the decision, what was not taken (a key that lists the states), and the Stories that follow. The titles of the items of the team are not read and not written."
+check = "fgraph show Q-0030 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
+guard = true
+expected_output = "a progress note on Q-0030 with the states of each type and their categories as read, the proposed answer and decision, and the run that shows it"
+created = 2026-12-19 08:24:11+00:00

@@ -29,12 +29,13 @@ invariants = [
 
 [[tasks]]
 id = "T-2139"
-state = "backlog"
+state = "started"
 title = "Add the state lists of the other buckets to the tracker mapping"
 description = "Changes src/flowgraph/record/tracker.py (states_also holds the four buckets; reads_as, true for the state of the key of a bucket or one of its list, beside bucket_of, which still gives the first bucket; the clash judged over the lists, two state keys on one state still taken), src/flowgraph/record/config_file.py, src/flowgraph/record/config_refusal.py, src/flowgraph/record/config_text.py, src/flowgraph/across/tracker_keys.py, tests/record/config/test_config_tracker_lists.py (new), tests/record/config/test_config_tracker_also.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, docs/reference.md (the listings and the table of the keys) and docs/domain-model.md (the item that names the keys). Read only: tests/across/test_keys_in_docs.py, src/flowgraph/record/config_key.py. Out of bounds: what the drift, the push and the pull do with the lists."
 check = "uv run pytest -q tests/record/config/test_config_tracker_lists.py tests/record/config/test_config_tracker_also.py tests/across/test_show_config.py tests/across/test_keys_in_docs.py tests/functional/test_config_command.py tests/functional/test_status_configured.py"
 expected_output = "src/flowgraph/record/tracker.py reads tracker.state-backlog-also, tracker.state-completed-also and tracker.state-removed-also beside the list of in progress, refuses a state a list shares with a state key or with another list, and tells whether a state is read as a bucket"
 created = 2026-12-19 22:06:04+00:00
+started = 2026-12-19 22:08:04+00:00
 
 [[tasks]]
 id = "T-2140"

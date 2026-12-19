@@ -50,3 +50,25 @@ created = 2026-12-19 06:13:39+00:00
 started = 2026-12-19 06:29:31+00:00
 completed = 2026-12-19 07:53:59+00:00
 commit = "38a90f538ed2d57ea260d773d20449b2bd0294be"
+
+[[knowledge]]
+kind = "decision"
+text = "A removal made in the tracker is taken by fgraph tracker pull under the resolution tracker alone, with who made it and when; under ask, and for an item not named, it is listed as asked with nothing written, and under record the counterpart is put back, as any other state the record cannot take is. A block is taken under every resolution: the blocked tag is the one tag of a counterpart that is a drift, the tag (split on \";\", stripped, matched whole) differing from the record and from the blocked flag .fgraph/tracker-last.toml keeps, and it blocks or unblocks a started work item naming who and when from System.ChangedBy and System.ChangedDate. Under tracker a removal wins over a block of the same item; under ask the block is taken and the removal asked. Why: a removal is final for the item and a block is not, so the developer handles it (Q-0028#1); the kept flag tells a block made in the record from one made in the tracker (S-0286#1). It also replaces the words of S-0286#1 that removals are taken under every resolution and without a halt. Not taken: the removal under every resolution, as S-0286#2 had it; a word of its own for an asked removal, which prints the line of any other asked state; a start or a completion from the tracker. Decided by the developer on 2026-12-18 in Q-0028, ruled at the landing of S-0364 at 2a723e757 by the coordinator on 2026-12-19."
+noted = 2026-12-19 08:07:53+00:00
+mark = "standing"
+side = "project"
+about = [
+    "tracker",
+    "drift",
+    "blocked",
+    "removed",
+    "resolution",
+]
+governs = [
+    "src/flowgraph/tracker/drift.py",
+    "src/flowgraph/tracker/pull_moves.py",
+    "src/flowgraph/command/tracker_moved.py",
+]
+supersedes = [
+    "S-0286#2",
+]

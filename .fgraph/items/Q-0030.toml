@@ -1,5 +1,5 @@
 id = "Q-0030"
-state = "backlog"
+state = "started"
 title = "Which state of the tracker reads as in progress for an outside item of any process is decided"
 description = "The last item of the tree of Q-0028, agreed by the developer on 2026-12-18. Today an outside item is in progress when its state is the one tracker.state-in-progress names, which serves every type of the Basic process (To Do, Doing, Done); the states of a Task there were never read, and Agile has Active, Scrum has Committed. Assumed and not read: that the tracker gives each state of a type a category, one read per type. The other way is a key that lists the states read as in progress.\nHalt: each read of the tracker is made with the token of the developer, read only, on their word.\nfalsified by: a type whose states carry no category, or a category that does not tell in progress from the rest\nbudget: 1 hour, one read per work item type of the area, no call that writes to a tracker"
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-18 21:35:14+00:00
+started = 2026-12-19 08:58:24+00:00
+agent = "sonnet-q0030"
 filed_during = "Q-0028"
 
 [criterion]

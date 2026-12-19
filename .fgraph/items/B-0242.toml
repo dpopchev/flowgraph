@@ -18,6 +18,11 @@ depends_on = [
 ]
 filed_during = "B-0240"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0242 on 2026-12-20 on the src of 032c16007, the steps as written in a new repository of real git, 1 run: in the worktree fgraph status and fgraph context both exit 0 and start with Inbox (1) and 2026-01-01-note.md, the note of the checkout of main; 2026-01-02-second.md is in neither. With the note of the checkout of main removed, fgraph context exits 0 and prints no Inbox line."
+on = 2026-12-19 23:22:26+00:00
+
 [criterion]
 observed = "In the worktree of a work item fgraph status exits 0 and prints Inbox (1) with 2026-01-01-note.md, the note of the checkout of main, and fgraph context exits 0 and prints Inbox (1) with 2026-01-02-second.md, the note of the worktree."
 expected = "fgraph context exits 0 and prints Inbox (1) with 2026-01-01-note.md, the note of the checkout of main, as fgraph status does."

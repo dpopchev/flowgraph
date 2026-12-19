@@ -29,6 +29,7 @@ from flowgraph.command.record_push import record_push_said
 from flowgraph.command.release_record import tags_by
 from flowgraph.command.remove import remove_named
 from flowgraph.command.start import start_feature_item
+from flowgraph.command.status_said import status_said
 from flowgraph.command.tracker_pull import tracker_said
 from flowgraph.command.verify import verify_item, verify_item_no
 from flowgraph.development import RunGate
@@ -58,8 +59,7 @@ from flowgraph.parser.stated import (
 )
 from flowgraph.parser.views import view_said
 from flowgraph.record import Config, Now
-from flowgraph.status import status_output, tops_asked, tops_of
-from flowgraph.status.next import start_limit, start_limit_of
+from flowgraph.status.next import start_limit
 from flowgraph.status.terminal import Width
 from flowgraph.status.top import top_to_start
 from flowgraph.status.watch import Wait
@@ -242,8 +242,6 @@ def command_said(
         case "record":
             return record_push_said(record, open_git, config, open_tracker, now, wait)
         case "status":
-            limit = start_limit_of(config)
-            tops = tops_asked(tops_of(config.status), every=args.all, backlog=args.backlog)
-            return Said(status_output(store, tops, args.format, width(), limit, args.short))
+            return status_said(args, store, config, record, now, width)
         case _:
             return view_said(args, store, cwd, open_git, record, config)

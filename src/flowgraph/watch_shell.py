@@ -14,6 +14,7 @@ from flowgraph.status.view import watch_item
 from flowgraph.status.watch import Wait, framed, make_pace, watch
 from flowgraph.store.store import Store
 from flowgraph.store_views import viewed
+from flowgraph.tracker.snapshot_file import read_snapshot
 
 # Write text to a stream; what it returns is ignored, so a stream's write and a list's append fit.
 Write = Callable[[str], object]
@@ -54,7 +55,16 @@ def watch_frames(
         columns = width()
         store = viewed(compose(), args, config, now)
         frame = watch_item(
-            store, tops, limit, shown, now(), record, args.board, columns, config.time.zone
+            store,
+            tops,
+            limit,
+            shown,
+            now(),
+            record,
+            args.board,
+            columns,
+            config.time.zone,
+            read_snapshot(record),
         )
         return framed(frame, columns, height())
 

@@ -3249,6 +3249,22 @@ fgraph status
 
 Above the first heading it lists the notes of local/inbox above the Backlog: `Inbox (n)`, then the name of each note, one a line, sorted, the first 5 and then `... N more` (`status.inbox` sets the count or `all`, and `--all` lists every one); nothing when there is none. The folder is the one beside the `.fgraph` the run reads: the record of main on main, that worktree's own in a worktree of a work item. A frame of `fgraph watch` and `fgraph context` list them the same; the JSON holds no such key (S-0204).
 
+After In Progress it lists the outside items in progress that the last `fgraph tracker pull` saw: `Outside in progress (N), seen AGE ago`, then one line each of the external name, the type, the state, the title and who changed it last, the first 5 and then `... N more` (`status.outside` sets the count or `all`, and `--all` lists every one). `AGE` is the time since that pull, as `3h` or `2d`. `In Progress (1/3)` keeps its own count: an outside item is no item of the record, so it counts against no limit, and the order of the Backlog, a start and a release never see it. A pull that read none leaves the heading alone, `Outside in progress (0), seen 3h ago`; the block is absent until a pull has run. `fgraph status` reads the file `local/outside.toml` of the record of main, also from a worktree of a work item, and calls no tracker. `--short` prints the same text, `--board` lists none, and a frame of `fgraph watch` lists the block as `fgraph status` does, aged to the time of the frame; `fgraph context` lists none. A file that cannot be read ends `fgraph status` with status 2 naming it. The JSON holds the block under `outside` (see Status as JSON of `docs/domain-model.md`).
+
+```sh
+fgraph status
+# In Progress (1/3)
+#   S-0001  0/1 T  0d  first
+# Outside in progress (7), seen 3h ago
+#   AB#10  Impediment  Doing  Outside work 10  Ada
+#   AB#11  Impediment  Doing  Outside work 11  Ada
+#   AB#12  Impediment  Doing  Outside work 12  Ada
+#   AB#13  Impediment  Doing  Outside work 13  Ada
+#   AB#14  Impediment  Doing  Outside work 14  Ada
+#   ... 2 more
+# Completed (0)
+```
+
 A Backlog of seven under a plain `fgraph status` lists its first five lines:
 
 ```sh
@@ -6193,6 +6209,7 @@ fgraph config show
 # status.removed = 5
 # status.risks = 5
 # status.inbox = 5
+# status.outside = 5
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
 # tracker.name = none
@@ -6295,6 +6312,7 @@ fgraph config show
 # status.removed = 5
 # status.risks = 5
 # status.inbox = 5
+# status.outside = 5
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
 # tracker.name = none
@@ -6358,6 +6376,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `status.removed`       | a whole number of 1 or more, or `all`                      | `fgraph config set status.removed 5`              |
 | `status.risks`         | a whole number of 1 or more, or `all`                      | `fgraph config set status.risks 3`                |
 | `status.inbox`         | a whole number of 1 or more, or `all`                      | `fgraph config set status.inbox 3`                |
+| `status.outside`       | a whole number of 1 or more, or `all`                      | `fgraph config set status.outside 3`              |
 | `watch.buckets`        | the buckets to show, separated by commas                   | `fgraph config set watch.buckets "backlog, in-progress"` |
 | `time.zone`            | an IANA time zone name, as `Europe/Sofia`                  | `fgraph config set time.zone Europe/Sofia`        |
 | `tracker.name`         | `azure-devops`                                             | `fgraph config set tracker.name azure-devops`     |

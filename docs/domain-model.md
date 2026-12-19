@@ -1668,7 +1668,11 @@ that holds nothing is `null`, never an empty text; a list that holds nothing is 
   a work item of a bucket, in the order they were filed, whole under `--short` too but with no
   `tasks`, `[]` for none (S-0318). A Risk is in none of the four buckets while it is open, and
   `can_start`, `next_to_start` and `ready_for_review` never name it; one removed is an item of
-  the bucket `removed`, its `kind` `risk`.
+  the bucket `removed`, its `kind` `risk`. `outside` is `null` with no snapshot of the last
+  `fgraph tracker pull`, else an object: `seen_at`, the time of that read; `count`, the outside
+  items in progress it read; `items`, each an object `name`, `type`, `state`, `title` and
+  `changed_by`, as the tracker gave them, every one in the full document and the first as many as
+  `status.outside` says under `--short` (S-0363).
 - Bucket: `name`; `count`, the number of its items; `items`, every one of them, in the
   order the text lists them.
 - Work item (an item of kind `story`, `upkeep`, `bug`, `spike` or `risk`): `id`; `kind`; `title`;
@@ -4494,7 +4498,7 @@ development too.
   `development.test_paths`, `development.shared_paths`, `development.lint`,
   `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `delivery.install_at`, `delivery.main`, `delivery.approver`, `limits.started`, `limits.agent`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed`, `status.risks`, `status.inbox`,
-  `watch.buckets`, `time.zone`, `tracker.name` and the six `tracker.type-KIND`, the four `tracker.state-BUCKET`, the six `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, `tracker.resolution-text` (by default `ask`), `tracker.team`, each named dotted, its
+  `status.outside`, `watch.buckets`, `time.zone`, `tracker.name` and the six `tracker.type-KIND`, the four `tracker.state-BUCKET`, the six `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, `tracker.resolution-text` (by default `ask`), `tracker.team`, each named dotted, its
   table and its key. The record of flowgraph holds
   `[development] enabled = true`, no `parallel`, no `merge` and no `gate`.
 - The configuration is shown and set through `fgraph config`, the reading of

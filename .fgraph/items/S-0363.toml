@@ -24,30 +24,63 @@ then = "After In Progress, which is headed (1/3), a block Outside in progress (7
 
 [[tasks]]
 id = "T-2121"
-state = "backlog"
+state = "completed"
 title = "Add the key status.outside"
 description = "Changes src/flowgraph/record/listing.py, src/flowgraph/status/tops.py (Tops takes outside as its last field), src/flowgraph/across/record_setting.py, src/flowgraph/record/config_text.py, docs/reference.md (the table of the keys and the two commented templates), docs/domain-model.md (the list of the keys), tests/record/config/test_status_outside.py (new), tests/status/test_tops.py, tests/status/text/test_status_top.py, tests/record/config/test_listing.py, tests/across/test_show_config.py, tests/functional/test_config_command.py and tests/functional/test_status_configured.py. The key is written, read, refused and shown as status.inbox and status.risks are; the tests that stand change only where they count the keys or build a Tops. Read only: src/flowgraph/status/risks.py, src/flowgraph/record/config.py. Out of bounds: the block itself and fgraph status."
 check = "uv run pytest tests/record/config/test_status_outside.py tests/across/test_keys_in_docs.py -q"
 expected_output = "src/flowgraph/record/listing.py and src/flowgraph/status/tops.py hold the key status.outside, 5 by default, a count or all and never 0, listed by fgraph config show after status.inbox"
 created = 2026-12-18 23:38:22+00:00
+started = 2026-12-18 23:39:57+00:00
+completed = 2026-12-18 23:53:08+00:00
+commit = "bdd5bc42c2bc8def0bef6f5811519a7af1d3f7f5"
 
 [[tasks]]
 id = "T-2122"
-state = "backlog"
+state = "completed"
 title = "Add the block of the outside items to the text and the JSON of status"
 description = "Changes src/flowgraph/status/outside.py (new, pure), src/flowgraph/status/text.py (takes the text of the block and puts it after the lines of In Progress), src/flowgraph/status/document.py (the JSON of status and its short form take the snapshot under the key outside: none with no snapshot, else the time of the read, the count and the items), docs/domain-model.md (Status as JSON) and tests/status/test_outside_block.py (new). The heading is \"Outside in progress (N), seen AGE ago\", the age from the time of the read and a time the function is given, never a clock it reads; one line for each item of its external name, type, state, title and who changed it last; the first lines by the count it is given, then the line for the rest as Inbox and Risks print theirs; a snapshot with no item is the heading alone; no snapshot is no text. Every new argument has a default, so no caller changes yet. Read only: src/flowgraph/snapshot.py, src/flowgraph/status/risks.py, src/flowgraph/status/tops.py, src/flowgraph/status/headed.py. Out of bounds: the adapters of the snapshot, which the status package does not import, and the commands."
 check = "uv run pytest tests/status/test_outside_block.py -q"
 expected_output = "src/flowgraph/status/outside.py gives the block of the outside items in progress with its heading, its age and its first lines, and src/flowgraph/status/text.py and src/flowgraph/status/document.py take it"
 created = 2026-12-18 23:38:26+00:00
+started = 2026-12-18 23:53:13+00:00
+completed = 2026-12-18 23:58:32+00:00
+commit = "d3fae756fd9f5899803f0263a231e8fe247f497e"
 
 [[tasks]]
 id = "T-2123"
-state = "backlog"
+state = "completed"
 title = "List the outside items in progress in fgraph status and fgraph watch"
 description = "Changes src/flowgraph/command/status_said.py (new: the status case of the parser, moved here with the read of the snapshot), src/flowgraph/status/view.py, src/flowgraph/parser/command.py (the status case becomes the call of it), src/flowgraph/watch_shell.py (each frame reads the snapshot anew, ages it to the time of the frame and counts the block in its height), docs/reference.md (the page of fgraph status: one paragraph and an example) and tests/functional/test_status_outside.py (new), and may change, where the gate asks it, the files of the two Tasks before: src/flowgraph/record/listing.py, src/flowgraph/status/tops.py, src/flowgraph/across/record_setting.py, src/flowgraph/record/config_text.py, src/flowgraph/status/outside.py, src/flowgraph/status/text.py, src/flowgraph/status/document.py, docs/domain-model.md, tests/record/config/test_status_outside.py, tests/status/test_tops.py, tests/status/text/test_status_top.py, tests/record/config/test_listing.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py and tests/status/test_outside_block.py. The criterion test builds the Given by fgraph tracker pull over the fake of the port with 7 outside items in progress and 1 started work item, then runs fgraph status and one frame of fgraph watch with a port that fails on any call: the block Outside in progress (7) with its age, 5 lines and the line for 2 more, after In Progress headed (1/3). It also holds: fgraph status --all lists the 7; the key status.outside changes the count of lines; --short prints the same text; --board lists none; the JSON and its short form; a worktree of a work item reads the snapshot of the checkout of main; no snapshot is no block; a snapshot that cannot be read ends with status 2 naming the file. The page says that the block is what the last fgraph tracker pull saw, with its age, that it counts against no limit, and that fgraph status calls no tracker. Read only: src/flowgraph/snapshot.py, src/flowgraph/tracker/snapshot_file.py, src/flowgraph/store/store.py, src/flowgraph/store/inbox.py, tests/tracker/moved.py, tests/tracker/outside_items.py. Out of bounds: fgraph context and the tool status of fgraph mcp beyond what the same code gives them."
 check = "uv run pytest tests/functional/test_status_outside.py -q"
 expected_output = "src/flowgraph/command/status_said.py and src/flowgraph/watch_shell.py read the snapshot and give it to the status, so fgraph status and a frame of fgraph watch list the block after In Progress with no call to the tracker"
 created = 2026-12-18 23:38:32+00:00
+started = 2026-12-18 23:58:38+00:00
+completed = 2026-12-19 00:25:34+00:00
+commit = "d9e8ffcd868ab418abfedca7ee7403f9e52e7358"
+
+[[tasks]]
+id = "T-2124"
+state = "removed"
+title = "Name the key outside in the test of the keys of the JSON of status"
+description = "Changes tests/functional/test_risks_block.py: its test that the JSON holds the open risks under a key of their own lists every key of the document, and takes the key outside that T-2123 adds, between next_to_start and ready_for_review; nothing else of the file changes. The gate of T-2123 failed on it alone, 1 failed and 12309 passed, and the Task did not name the file. It fails once T-2123 is committed and passes with that one word. As the last Task of the work item its commit runs the gate, so it may change, where the gate asks it, the files of T-2123: src/flowgraph/command/status_said.py, src/flowgraph/status/view.py, src/flowgraph/parser/command.py, src/flowgraph/watch_shell.py, src/flowgraph/status/outside.py, src/flowgraph/status/tops.py, docs/reference.md and tests/functional/test_status_outside.py. Out of bounds: every other test of the risks."
+check = "uv run pytest tests/functional/test_risks_block.py -q"
+expected_output = "tests/functional/test_risks_block.py lists the key outside among the keys of the JSON of status"
+created = 2026-12-19 00:24:37+00:00
+removed = 2026-12-19 05:23:09+00:00
+reason = "Filed with no guard flag by the coordinator, though it only repairs a test the Task before it broke, so fgraph complete rightly finds its check passing before its commit and cannot complete it. Its work stays, the commit 917cd717b, and is completed by the guard Task added in its place. Removed on the word of the developer of 2026-12-19 (guard)."
+
+[[tasks]]
+id = "T-2125"
+state = "completed"
+title = "Name the key outside in the test of the keys of the JSON of status"
+description = "Changes tests/functional/test_risks_block.py: its test that the JSON holds the open risks under a key of their own lists every key of the document, and takes the key outside that T-2123 adds, between next_to_start and ready_for_review; nothing else of the file changes. A guard, in place of T-2124: the repaired test passes on the tree before its commit, which holds the new behavior already. Its work is the commit 917cd717b, made under T-2124 with the gate passing."
+check = "uv run pytest tests/functional/test_risks_block.py -q"
+guard = true
+expected_output = "tests/functional/test_risks_block.py lists the key outside among the keys of the JSON of status"
+created = 2026-12-19 05:23:21+00:00
+started = 2026-12-19 05:23:30+00:00
+completed = 2026-12-19 05:23:49+00:00
+commit = "917cd717b0b4f30756ff4c1213677bc5e77da60c"
 
 [[knowledge]]
 kind = "decision"
@@ -58,4 +91,15 @@ about = [
     "snapshot",
     "outside-item",
     "tracker",
+]
+
+[[knowledge]]
+kind = "finding"
+text = "A Task that only repairs a test an earlier Task of its work item broke is a guard and is added with the guard flag: fgraph complete judges the red of a Task by running its check on the tree before its first work commit with the test files of that commit laid over it (src/flowgraph/development/task_red.py and before_git.py, the rule of B-0122), and the repaired test passes on that tree, which already holds the new behavior. Seen on T-2124 of S-0363 on 2026-12-19: added by the coordinator with no guard flag, committed at 917cd717b with the gate passing, then refused by fgraph complete with \"exits 0 before its first work commit\"; the lane had seen the check fail before its edit, with the old test. Shown by sonnet-s0363 in a clone at d9e8ffcd8: the old test 1 failed and 13 passed, the test of 917cd717b laid over it 14 passed, the package imported from that same tree. Falsified with it: that the red run imported an older package. fgraph is right and the Task was filed wrong. Not taken: completing it another way, which no command gives."
+noted = 2026-12-19 00:40:58+00:00
+side = "process"
+about = [
+    "task",
+    "guard",
+    "check",
 ]

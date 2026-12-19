@@ -13,6 +13,7 @@ from pathlib import Path
 from flowgraph.feature import FeatureRow
 from flowgraph.parent import parse_feature_id
 from flowgraph.risk import is_risk_id
+from flowgraph.snapshot import Snapshot
 from flowgraph.status.board import BOARD, board_text
 from flowgraph.status.buckets import (
     BACKLOG_BUCKET,
@@ -23,6 +24,7 @@ from flowgraph.status.buckets import (
 from flowgraph.status.document import JSON, chosen_format, status_json, status_short_json
 from flowgraph.status.frame import frame_head, record_progress
 from flowgraph.status.next import NEXT_ONLY, StartLimit, with_start_now
+from flowgraph.status.outside import Outside, outside_block
 from flowgraph.status.placed import PlacedFeature, placed_features, waiting_features, with_features
 from flowgraph.status.risks import open_risks, risk_rows
 from flowgraph.status.rows import BACKLOG, COMPLETED, backlog_as_added, rows_by_id
@@ -133,19 +135,35 @@ def status_rows(
     return with_start_now(listed, limit, taken, started_count)
 
 
+def _outside_block(outside: Outside | None, tops: Tops) -> str:
+    """The block of the outside items under their top; none without a snapshot."""
+    return "" if outside is None else outside_block(outside.snapshot, tops.outside, outside.at)
+
+
 def status_item(
-    store: Store, tops: Tops = WHOLE, limit: StartLimit = NEXT_ONLY, limited: bool = False
+    store: Store,
+    tops: Tops = WHOLE,
+    limit: StartLimit = NEXT_ONLY,
+    limited: bool = False,
+    outside: Outside | None = None,
 ) -> str:
     """The text of the work items standing alone and of the Features of the record, by bucket.
 
     Under a top, each heading having its own, it lists that many, the first ones; the rows are
     those of `status_rows` under the limit. With limited, In Progress is headed with the started
-    work items against limits.started: status and watch ask for it, context does not.
+    work items against limits.started: status and watch ask for it, context does not. With
+    outside, the block of the outside items in progress of its snapshot stands after In Progress;
+    context gives none.
     """
     most = limit.started_most if limited else None
     rows = status_rows(store, limit, risks=True)
     return status_text(
-        rows, tops, inbox=store.find_inbox(), started_most=most, risks=open_risks(store)
+        rows,
+        tops,
+        inbox=store.find_inbox(),
+        started_most=most,
+        risks=open_risks(store),
+        outside=_outside_block(outside, tops),
     )
 
 
@@ -159,6 +177,7 @@ def watch_item(
     board: bool = False,
     width: int | None = None,
     zone: tzinfo = UTC,
+    snapshot: Snapshot | None = None,
 ) -> str:
     """The text of a frame of watch: its head, then the items of the buckets named.
 
@@ -166,7 +185,8 @@ def watch_item(
     reads, then the buckets the configuration names, which status does not (S-0105, S-0136,
     S-0201). The progress counts the whole record whatever the buckets shown; the rows are read
     once. With board the text is the columns of the board on that width, not the list; the
-    buckets named do not choose its columns. The time of the head is shown in the zone.
+    buckets named do not choose its columns, and it lists no outside item. The time of the head is
+    shown in the zone. The block of the snapshot, if any, is aged to the time of the frame.
     """
     rows = status_rows(store, limit, risks=True)
     inbox, risks = store.find_inbox(), open_risks(store)
@@ -174,7 +194,13 @@ def watch_item(
         board_text(rows, tops, width, limit.started_most, inbox, risks)
         if board
         else status_text(
-            rows, tops, buckets, inbox=inbox, started_most=limit.started_most, risks=risks
+            rows,
+            tops,
+            buckets,
+            inbox=inbox,
+            started_most=limit.started_most,
+            risks=risks,
+            outside=_outside_block(Outside(snapshot, at), tops),
         )
     )
     held = [row for row in rows if not is_risk_id(row.id)]
@@ -188,6 +214,7 @@ def status_output(
     width: int | None,
     limit: StartLimit,
     short: bool = False,
+    outside: Outside | None = None,
 ) -> str:
     """The status of the record in the format asked for: text cut to the width, or the document.
 
@@ -207,5 +234,8 @@ def status_output(
         )
     if chosen_format(format_) == JSON:
         rows, risks = status_rows(store, limit, risks=True), open_risks(store)
-        return status_short_json(rows, tops, risks) if short else status_json(rows, risks)
-    return cut_lines(status_item(store, tops, limit, limited=True), width)
+        held = None if outside is None else outside.snapshot
+        return (
+            status_short_json(rows, tops, risks, held) if short else status_json(rows, risks, held)
+        )
+    return cut_lines(status_item(store, tops, limit, limited=True, outside=outside), width)

@@ -25,6 +25,16 @@ check = "uv run pytest tests/functional/test_inbox_page_worktree.py -q"
 expected_output = "docs/reference.md and docs/domain-model.md say that in a worktree of a work item fgraph status and a frame of fgraph watch list the inbox of the checkout of main, and fgraph context that of its own worktree"
 created = 2026-12-19 08:32:18+00:00
 
+[[tasks]]
+id = "T-2133"
+state = "backlog"
+title = "Add the test of the inbox fgraph status lists in a worktree"
+description = "Changes tests/functional/test_inbox_above_backlog.py, and may change, where the gate asks it, the files of the Task before: docs/reference.md, docs/domain-model.md and tests/functional/test_inbox_page_worktree.py. A guard: the command does this today and no test holds it. The record is one on git with a started work item, a note in the inbox of the checkout and another in that of the worktree, made with the helpers the functional tests have for a repository of git. Read only: tests/functional/command.py, tests/functional/test_start_overlap.py."
+check = "uv run pytest tests/functional/test_inbox_above_backlog.py -q"
+guard = true
+expected_output = "tests/functional/test_inbox_above_backlog.py holds that fgraph status in a worktree of a work item lists the note of the checkout of main and not that of the worktree"
+created = 2026-12-19 08:32:23+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "fgraph status in a worktree of a work item lists the inbox of the checkout of main, and the page is corrected to say so; the command does not change. Why: a note left for the session lies in the checkout of main, and the snapshot of S-0363 is read the same way. Not taken: status in a worktree listing the inbox of that worktree, which changes the code and the snapshot with it. The choice the description left open is settled. Decided by the developer on 2026-12-19 (go with the suggestions)."

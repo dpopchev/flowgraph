@@ -23,13 +23,15 @@ then = "It prints one line with the id of the work item, its external name and t
 
 [[tasks]]
 id = "T-2129"
-state = "started"
+state = "completed"
 title = "Add the gone counterpart to what the drift finds"
 description = "Changes src/flowgraph/tracker/drift.py (the type Gone of an id and an external name, the alias Found of Drift, New and Gone, and drifts_of), src/flowgraph/tracker/pull.py, src/flowgraph/tracker/pull_moves.py, src/flowgraph/tracker/new_lines.py and src/flowgraph/command/tracker_pull.py (the annotation Found alone; the last stays at 250 lines or under), tests/tracker/test_drift_gone.py (new) and tests/tracker/test_drift.py (the return type of its helper). Judged are the items in Backlog and started, a Feature and a Risk among them; a completed or removed item is not, since a counterpart a team archived would print a line at every run for ever. Tested too: a Feature whose counterpart is gone, and a read that returned nothing, which gives one Gone for each open item. Nothing prints it yet, so no page changes here. Read only: src/flowgraph/tracker/said.py, src/flowgraph/tracker/port.py."
 check = "uv run pytest tests/tracker/test_drift_gone.py -q"
 expected_output = "src/flowgraph/tracker/drift.py returns one Gone for each item in Backlog or started whose counterpart the read of the area did not return, after the drifts and before the new items"
 created = 2026-12-19 08:23:08+00:00
 started = 2026-12-19 08:24:04+00:00
+completed = 2026-12-19 08:27:42+00:00
+commit = "03478042f16c9c6225a1d416e6edb6faf020c719"
 
 [[tasks]]
 id = "T-2130"

@@ -68,3 +68,17 @@ about = [
     "tracker",
     "repository",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed: that a repository which does not ignore local/ gets the snapshot as a file git does not track is the Story S-0366, fgraph init keeps local/ out of git, and is no longer open here. Filed on the word of the developer of 2026-12-19 (go with the suggestions)."
+noted = 2026-12-19 06:00:17+00:00
+side = "project"
+about = [
+    "snapshot",
+    "tracker",
+    "repository",
+]
+supersedes = [
+    "S-0365#1",
+]

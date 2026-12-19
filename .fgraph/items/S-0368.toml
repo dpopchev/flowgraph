@@ -1,5 +1,5 @@
 id = "S-0368"
-state = "backlog"
+state = "started"
 title = "A counterpart moved between two states mapped to the same bucket is in step"
 description = "The second Story of the decision of Q-0030, agreed by the developer on 2026-12-19 (mapping). Today a seen state is compared with the one name of its bucket, so the move of a team from Active to In Review is a drift and a push leaves it with a warning. It extends B-0212#3, which says the states a push or a move accepts: those mapped to the bucket the item implies, or implied before the move, are among them, and the first are not written over. The removed bucket too: a counterpart in any state mapped to removed is a removal made in the tracker, asked as S-0364 says, and is not listed as new. Adjacent scope left out: the category of the tracker."
 about = [
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-19 19:49:31+00:00
+started = 2026-12-19 22:06:22+00:00
+agent = "sonnet-s0368"
 depends_on = [
     "S-0367",
 ]

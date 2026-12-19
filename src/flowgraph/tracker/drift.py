@@ -64,8 +64,9 @@ class New:
 @dataclass(frozen=True)
 class Gone:
     """A counterpart the read of the area did not return, though the item that names it is in
-    Backlog or started: the item and its external name. Whether it was deleted or moved out of
-    the area the read does not tell."""
+    Backlog or started, or one a push's read of it answered not found: the item and its external
+    name. Whether it was deleted, moved out of the area or is out of reach of the token the read
+    does not tell."""
 
     id: str
     name: str

@@ -33,8 +33,12 @@ from flowgraph.tracker.new_lines import listed_text, removed_names
 from flowgraph.tracker.port import OpenTracker, TokenRefusedError, TrackerError
 from flowgraph.tracker.push import PushRow, access_of, token_refused
 from flowgraph.tracker.step import steps_of
+from flowgraph.tracker.stepping import gone_lines
 from flowgraph.tracker.team import area_under
 from flowgraph.tracker.token import read_token
+
+# The exit status of a push a failure ended after it named counterparts left or gone.
+FAILED = 2
 
 # The commands that move a work item or a Feature, after which its counterpart is stepped.
 MOVES = frozenset({"start", "block", "unblock", "complete", "land", "remove"})
@@ -95,7 +99,10 @@ def push_said(
     refusal does not take them back. Off main it raises NotOnMainError naming main, as fgraph
     release does, before the tracker is opened, so nothing is created and nothing committed.
     Where a counterpart is to be created and git has no identity, it raises GitError with the
-    line of a refused commit before any create, so nothing is created either.
+    line of a refused commit before any create, so nothing is created either. A counterpart the
+    tracker does not hold is named by a [WARN] line and the push exits 0 when every other step
+    was taken; a failure ends it as raised, or, when a counterpart was left or gone before it,
+    said with their lines and the status 2.
     """
     check_on_main("fgraph tracker push", "runs", record, open_git)
     _refuse_no_identity(store, config, record, open_git)
@@ -113,9 +120,12 @@ def push_said(
     except GitError:
         restore_last(record, last_text)
         raise
+    lines = left_lines(pushed.left) + gone_lines(pushed.gone)
+    if pushed.failure is not None and lines:
+        return Said("", f"{said.warning}{lines}fgraph: error: {pushed.failure}\n", FAILED)
     if pushed.failure is not None:
         raise pushed.failure
-    return replace(said, warning=said.warning + left_lines(pushed.left))
+    return replace(said, warning=said.warning + lines)
 
 
 def drift_rows(store: Store) -> list[DriftRow]:

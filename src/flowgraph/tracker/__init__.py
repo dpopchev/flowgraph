@@ -16,7 +16,8 @@ from flowgraph.status.buckets import BUCKETS
 from flowgraph.status.rows import held_rows_by_id
 from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.tracker.description import described
-from flowgraph.tracker.last import Last, flag, merged
+from flowgraph.tracker.drift import Gone
+from flowgraph.tracker.last import Last, merged
 from flowgraph.tracker.plan import KINDS, PlanRow, plan_text
 from flowgraph.tracker.port import ExternalName, OpenTracker, Port, TokenRefusedError, TrackerError
 from flowgraph.tracker.push import (
@@ -29,6 +30,7 @@ from flowgraph.tracker.push import (
     token_refused,
 )
 from flowgraph.tracker.step import steps_of
+from flowgraph.tracker.stepping import Left, Stepped, none_held, step_each
 from flowgraph.tracker.team import resolved
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item.external import named_work_item
@@ -124,42 +126,33 @@ def _keep_name(
 
 
 @dataclass(frozen=True)
-class Left:
-    """A counterpart a step left as it is: the item, its name, the state the tracker holds and
-    the state the record implies."""
-
-    id: str
-    name: ExternalName
-    held: str
-    implied: str
-
-
-@dataclass(frozen=True)
 class Pushed:
     """What a push wrote, the names of the counterparts it created, the failure of the
-    tracker that ended it early, none when every counterpart was created, and the counterparts
-    it left as they are."""
+    tracker that ended it early, none when every counterpart was created, the counterparts
+    it left as they are and those the tracker does not hold."""
 
     written: Written
     failure: TrackerError | None = None
     last: Last = field(default_factory=dict)
     left: tuple[Left, ...] = ()
+    gone: tuple[Gone, ...] = ()
 
 
 def _pushed(
     created: Mapping[str, ExternalName],
     last: Last,
     failure: TrackerError | None = None,
-    left: tuple[Left, ...] = (),
+    stepped: Stepped | None = None,
 ) -> Pushed:
     """The write of the names created, a line each, what was last written of each counterpart
     and the failure, naming what was kept."""
     out = "".join(f"{item}\t{name}\n" for item, name in created.items())
+    left, gone = (tuple(stepped.left), tuple(stepped.gone)) if stepped else ((), ())
     if failure is None:
-        return Pushed(Written(out, MESSAGE), None, last, left)
+        return Pushed(Written(out, MESSAGE), None, last, left, gone)
     kept = ", ".join(created) or "none"
     told = TrackerError(f"{failure} -- the names of the counterparts created are kept: {kept}")
-    return Pushed(Written(out, MESSAGE), told, last, left)
+    return Pushed(Written(out, MESSAGE), told, last, left, gone)
 
 
 def push_written(
@@ -184,8 +177,12 @@ def push_written(
     named item is brought in step through the port: its counterpart is read and written only
     where its state or its tags differ, so a second push writes nothing; a counterpart whose
     state is neither the one its item implies nor the one kept (the last written) is left as it
-    is, given back in Pushed.left with its last-written value untouched; a failure of a step
-    ends the push as a create's.
+    is, given back in Pushed.left with its last-written value untouched; a counterpart the
+    tracker does not hold is given back in Pushed.gone, not created again and its last-written
+    value untouched, and the steps after it are taken; but when two or more counterparts named
+    before the push are gone and the tracker held no other, the push ends as failed, since a
+    wrong organization or project answers so too; any other failure of a step ends the push as
+    a create's.
     """
     rows = push_rows(store)
     plan_text((PlanRow(row.id, row.kind, row.bucket) for row in rows), tracker)
@@ -226,20 +223,16 @@ def push_written(
         _keep_name(store, elsewhere, each, name)
     named = [replace(row, external_name=names.get(row.id)) for row in rows]
     ids = {str(row.external_name): row.id for row in named if row.external_name}
-    left: list[Left] = []
+    stepped = Stepped(last)
     try:
-        for each_step in steps_of(None, named, tracker, merged(kept or {}, last)):
-            held = port.step(each_step)
-            if held is not None:
-                left.append(Left(ids[each_step.name], each_step.name, held, each_step.state))
-                continue
-            written = {"state": each_step.state, "blocked": flag(each_step.blocked)}
-            last.setdefault(each_step.name, {}).update(written)
+        step_each(port, steps_of(None, named, tracker, merged(kept or {}, last)), ids, stepped)
     except TokenRefusedError as refused:
-        return _pushed(created, last, token_refused(refused, tracker), tuple(left))
+        return _pushed(created, last, token_refused(refused, tracker), stepped)
     except TrackerError as failure:
-        return _pushed(created, last, failure, tuple(left))
-    return _pushed(created, last, None, tuple(left))
+        return _pushed(created, last, failure, stepped)
+    if (none := none_held(stepped, created)) is not None:
+        return _pushed(created, last, none)
+    return _pushed(created, last, None, stepped)
 
 
 __all__ = ["KINDS", "Left", "PlanRow", "Pushed", "plan_output", "plan_text", "push_written"]

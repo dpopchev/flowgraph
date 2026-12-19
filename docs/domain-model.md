@@ -3432,6 +3432,15 @@ and its merge tool.
   commit beside the files of the items that were named. It is no key of an
   item file, so no view of a work item changes; a counterpart created before
   the file has no title kept and is compared with the title of the record.
+- A counterpart the tracker does not hold is a `GoneError` of the step, a `TrackerError` that
+  `flowgraph.tracker.azure_step` raises for a 404 to the read of the counterpart and for no
+  other answer, since Azure DevOps gives a 404 for a deleted work item and for one the token
+  cannot read. `fgraph tracker push` names each in one `[WARN]` line and takes the steps after
+  it. It creates none in its place, keeps its external name on the item and keeps what
+  `.fgraph/tracker-last.toml` held of it. The exit stays 0. Where two or more counterparts named
+  before the push are gone and the tracker held no other, the push ends as failed with exit 2,
+  since a wrong organization or project answers so too. A move and the put-back of a pull take
+  a `GoneError` as any `TrackerError`.
 - The key `tracker.team` names the Azure DevOps team whose board shows the
   counterparts (S-0290). A push with it set and `tracker.area` or
   `tracker.iteration` unset reads the team's default area and its iteration once

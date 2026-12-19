@@ -45,12 +45,13 @@ commit = "0b33ffc69dc62b48426c67aa0fc967b5ebeaa416"
 
 [[tasks]]
 id = "T-2134"
-state = "backlog"
+state = "started"
 title = "Correct the sentence on the record a frame of fgraph watch names"
 description = "Changes docs/reference.md (the sentence of the section of fgraph watch that says the record named is that worktree's own in a worktree of a work item, seen wrong on 0.69.0 by lane haiku-b0240) and docs/domain-model.md (no word: the two bullets T-2132 changed are wrapped as the lines around them), and may change, where the gate asks it, tests/functional/test_inbox_page_worktree.py and tests/functional/test_inbox_above_backlog.py. No command changes, and no id of the record is added. Read only: src/flowgraph/watch_shell.py."
 check = "tr '\\n' ' ' < docs/reference.md | grep -q \"the record of main, on main and in a worktree of a work item alike\""
 expected_output = "docs/reference.md says in its section of fgraph watch that the record named is the record of main, on main and in a worktree of a work item alike, as docs/domain-model.md does"
 created = 2026-12-19 20:02:15+00:00
+started = 2026-12-19 20:02:41+00:00
 
 [[knowledge]]
 kind = "decision"

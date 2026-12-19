@@ -59,6 +59,27 @@ def test_a_state_of_another_key_and_of_the_list_is_refused_naming_both_keys(
     )
 
 
+def test_two_state_keys_that_name_one_state_are_taken() -> None:
+    held = make_config('[tracker]\nstate-completed = "Done"\nstate-removed = "Done"\n').tracker
+    assert held.states == {"completed": "Done", "removed": "Done"}
+
+
+def test_a_state_two_state_keys_name_is_read_as_the_first_bucket_in_the_flow_order() -> None:
+    held = make_config('[tracker]\nstate-completed = "Done"\nstate-removed = "Done"\n').tracker
+    assert bucket_of(held, "Done") == "completed"
+
+
+def test_a_state_of_the_list_that_two_state_keys_name_is_refused_naming_the_list_and_one_key() -> (
+    None
+):
+    text = '[tracker]\nstate-completed = "Done"\nstate-removed = "Done"\n'
+    with pytest.raises(ConfigError) as refused:
+        make_config(text + 'state-in-progress-also = "Done"\n')
+    assert str(refused.value) == (
+        f"tracker.state-completed names Done, which {ALSO_KEY} names too: a state is one bucket"
+    )
+
+
 def test_a_state_repeated_in_the_list_is_no_clash() -> None:
     held = make_config('[tracker]\nstate-in-progress-also = "Resolved, Resolved"\n')
     assert held.tracker.states_also == {"in-progress": ("Resolved", "Resolved")}

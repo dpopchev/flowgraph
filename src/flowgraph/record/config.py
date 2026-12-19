@@ -130,8 +130,8 @@ def make_config(text: str) -> Config:
     value is of another type than the key takes, a count below 1, no way of merging, a blank
     gate, a bump without {version}, a blank install or archive path, no word of a tag or no age in
     days, and when the text is no TOML; naming both keys when it turns the development on with the
-    commits off, the trunk with a parallel above 1, or a state two tracker keys name; on the
-    trunk the parallel left out is 1, with the development off too.
+    commits off, the trunk with a parallel above 1, or a state of the tracker list a state key
+    names; on the trunk the parallel left out is 1, with the development off too.
     """
     try:
         held = ConfigFile.model_validate(tomllib.loads(text))

@@ -86,6 +86,11 @@ def test_a_state_of_another_key_in_the_list_is_refused_writing_nothing(repo: Fak
     assert (refused[0], after == before) == (2, True)
 
 
+def test_a_record_with_two_state_keys_on_one_state_still_runs_the_pull(repo: FakeGit) -> None:
+    assert setting(repo, "tracker.state-completed", "Done")[0] == 0
+    assert (setting(repo, "tracker.state-removed", "Done")[0], pull(repo, area()).status) == (0, 0)
+
+
 def test_with_the_key_unset_the_pull_lists_the_item_in_the_state_of_its_own_key_alone(
     repo: FakeGit,
 ) -> None:

@@ -5929,12 +5929,12 @@ fgraph tracker pull
 `tracker.state-in-progress` stays the one state fgraph writes for an item in
 progress. The list is read for the outside items alone today: the counterpart of an
 item of the record is compared with the one state key still. A state is compared as
-written, with its case, and is read as one bucket: `fgraph config set` refuses a
-state that another `tracker.state-*` key or the list names, and a state of the list
-that is the state of its own key, each time naming both keys and changing nothing.
-A name in the list is not blank; a name that holds a comma cannot be listed. An
-fgraph of an earlier release refuses every command in a record that holds the key,
-naming it as no key of the configuration.
+written, with its case. A state of the list that a `tracker.state-*` key names is
+refused, whichever of the two is set last, naming both keys and changing nothing;
+two `tracker.state-*` keys may name one state, and the first of backlog, in progress,
+completed and removed reads it. A name in the list is not blank; a name that holds
+a comma cannot be listed. An fgraph of an earlier release refuses every command in
+a record that holds the key, naming it as no key of the configuration.
 
 A counterpart moved to the state `tracker.state-removed` names is asked, as any
 other state is, `S-0002	AB#3	state	To Do	Removed	Ada	2026-12-11 10:00`.

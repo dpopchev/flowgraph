@@ -3247,7 +3247,7 @@ fgraph status
 #   ... 2 more
 ```
 
-Above the first heading it lists the notes of local/inbox above the Backlog: `Inbox (n)`, then the name of each note, one a line, sorted, the first 5 and then `... N more` (`status.inbox` sets the count or `all`, and `--all` lists every one); nothing when there is none. The folder is the one beside the `.fgraph` the run reads: the record of main on main, that worktree's own in a worktree of a work item. A frame of `fgraph watch` and `fgraph context` list them the same; the JSON holds no such key (S-0204).
+Above the first heading it lists the notes of local/inbox above the Backlog: `Inbox (n)`, then the name of each note, one a line, sorted, the first 5 and then `... N more` (`status.inbox` sets the count or `all`, and `--all` lists every one); nothing when there is none. In a worktree of a work item, `fgraph status` and a frame of `fgraph watch` list the notes of local/inbox in the checkout of main; `fgraph context` lists those of its own worktree. The JSON holds no such key (S-0204).
 
 After In Progress it lists the outside items in progress that the last `fgraph tracker pull` saw: `Outside in progress (N), seen AGE ago`, then one line each of the external name, the type, the state, the title and who changed it last, the first 5 and then `... N more` (`status.outside` sets the count or `all`, and `--all` lists every one). `AGE` is the time since that pull, as `3h` or `2d`. `In Progress (1/3)` keeps its own count: an outside item is no item of the record, so it counts against no limit, and the order of the Backlog, a start and a release never see it. A pull that read none leaves the heading alone, `Outside in progress (0), seen 3h ago`; the block is absent until a pull has run. `fgraph status` reads the file `local/outside.toml` of the record of main, also from a worktree of a work item, and calls no tracker. `--short` prints the same text, `--board` lists none, and a frame of `fgraph watch` lists the block as `fgraph status` does, aged to the time of the frame; `fgraph context` lists none. A file that cannot be read ends `fgraph status` with status 2 naming it. The JSON holds the block under `outside` (see Status as JSON of `docs/domain-model.md`).
 
@@ -5123,7 +5123,7 @@ fgraph goal F-0001 --hours 4
 
 `fgraph context` is the one command a SessionStart hook runs, and the tool context of fgraph mcp
 gives the same text, taking directory alone, to a session that runs no such hook (S-0239). It prints what `fgraph
-status` prints, the notes of local/inbox above the Backlog among them (S-0204), then the
+status` prints, the notes of local/inbox above the Backlog among them (S-0204; in a worktree of a work item, those of its own worktree, where status lists those of main), then the
 term names of the record: `project:` names the terms of the project and `process:` those
 of the process, each name sorted, with no meaning (`fgraph about TERM` reads it). Then the
 live standing lines, newest first, each on its line as its ref, the files it governs or

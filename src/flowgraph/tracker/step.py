@@ -6,7 +6,7 @@ Pure: the rows of the push are given, the steps come back; nothing is sent.
 from collections.abc import Sequence
 
 from flowgraph.record.tracker import Tracker
-from flowgraph.tracker.earlier import sent_since
+from flowgraph.tracker.earlier import accepted_states
 from flowgraph.tracker.last import Last
 from flowgraph.tracker.plan import PlanRow, plan_text
 from flowgraph.tracker.port import ExternalName, Step
@@ -31,11 +31,12 @@ def _changed(before: Sequence[PushRow] | None, after: Sequence[PushRow]) -> list
 
 def _accepted(row: PushRow, last: Last, tracker: Tracker) -> tuple[str, ...]:
     """The states besides its own a counterpart may hold and still be stepped: the one last
-    written and those a move can have sent since; none when it is not known."""
+    written, those a move can have sent since and the lists of their buckets; none when it is
+    not known."""
     state = last.get(str(row.external_name), {}).get("state")
     if state is None:
         return ()
-    return (state, *sent_since(state, row.bucket, tracker.states))
+    return accepted_states(state, row.bucket, tracker.states, tracker.states_also)
 
 
 def steps_of(
@@ -49,7 +50,9 @@ def steps_of(
     The Features come first, then the rest by id. With no rows before, every named item is
     stepped. Raises ConfigError as the plan does when the record names no tracker, no type for
     the kind of a changed item or no state for its bucket. Each step accepts the state last
-    written of its counterpart, as last gives it.
+    written of its counterpart, as last gives it, with the list of each bucket whose written
+    state it accepts, and leaves the counterpart in a state its
+    bucket lists as read as it.
     """
     changed = sorted(_changed(before, after), key=lambda row: (row.kind != "feature", row.id))
     plan_text((PlanRow(row.id, row.kind, row.bucket) for row in changed), tracker)
@@ -61,6 +64,7 @@ def steps_of(
             tracker.tag_blocked,
             row.blocked,
             _accepted(row, last or {}, tracker),
+            tracker.states_also.get(str(row.bucket), ()),
         )
         for row in changed
     ]

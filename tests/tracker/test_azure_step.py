@@ -26,9 +26,10 @@ def step(
     blocked: bool = False,
     kind: str | None = "story",
     accepted: tuple[str, ...] = (),
+    read_as: tuple[str, ...] = (),
 ) -> Step:
     """A step of the counterpart AB#12."""
-    return Step(NAME, state, kind, "blocked", blocked, accepted)
+    return Step(NAME, state, kind, "blocked", blocked, accepted, read_as)
 
 
 def got(state: str, tags: str | None) -> Answer:
@@ -130,3 +131,33 @@ def test_another_failure_never_names_the_token() -> None:
     with pytest.raises(TrackerError) as failure:
         run([Answer(500, b"made-up-token")], step())
     assert "made-up-token" not in str(failure.value)
+
+
+def test_a_counterpart_in_a_state_the_bucket_lists_is_read_and_never_written() -> None:
+    each = step(accepted=("Doing", "To Do"), read_as=("In Review",))
+    send = FakeSend([got("In Review", "story")])
+    left = stepped_by(send, ACCESS)(each)
+    assert (left, [(each.method, each.body) for each in send.sent]) == (None, [("GET", ())])
+
+
+def test_a_counterpart_in_a_state_the_bucket_lists_gets_its_tags_and_keeps_its_state() -> None:
+    each = step(blocked=True, accepted=("Doing",), read_as=("In Review",))
+    send = FakeSend([got("In Review", "story"), Answer(200, b"{}")])
+    left = stepped_by(send, ACCESS)(each)
+    assert (left, [(op.path, op.value) for op in send.sent[1].body]) == (
+        None,
+        [("/fields/System.Tags", "story; blocked")],
+    )
+
+
+def test_a_counterpart_in_a_state_the_bucket_lists_not_given_is_left_as_it_is() -> None:
+    each = step(accepted=("Doing", "To Do"), read_as=("In Review",))
+    send = FakeSend([got("Resolved", "story")])
+    left = stepped_by(send, ACCESS)(each)
+    assert (left, [each.method for each in send.sent]) == ("Resolved", ["GET"])
+
+
+def test_a_counterpart_in_a_state_the_earlier_bucket_listed_is_stepped_on() -> None:
+    each = step(state="Done", accepted=("Doing", "In Review"))
+    sent = run([got("In Review", "story"), Answer(200, b"{}")], each).sent[1]
+    assert [(op.path, op.value) for op in sent.body] == [("/fields/System.State", "Done")]

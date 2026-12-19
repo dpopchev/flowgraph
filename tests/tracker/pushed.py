@@ -185,11 +185,12 @@ class FakeTracker:
         return pull
 
     def step(self, each: Step) -> None:
-        """Keep the state and the tags of the name; a write is recorded only when they differ."""
+        """Keep the state and the tags of the name, a state read_as lists left as it is; a write
+        is recorded only when they differ."""
         before = self.held.get(each.name, ("", frozenset[str]()))
         tags = {tag for tag in (each.kind_tag,) if tag is not None}
         tags |= {each.blocked_tag} if each.blocked else set()
-        after = (each.state, frozenset(tags))
+        after = (before[0] if before[0] in each.read_as else each.state, frozenset(tags))
         if after != before:
             self.stepped.append(each)
             self.held[each.name] = after
@@ -198,6 +199,21 @@ class FakeTracker:
         """Keep the counterpart; its name is AB# and its place among those created."""
         self.created.append(counterpart)
         return ExternalName(f"AB#{len(self.created)}")
+
+
+@dataclass
+class Guarding(FakeTracker):
+    """A tracker that honours Step.accepted and Step.read_as, as the port of Azure DevOps does: a
+    counterpart it holds in a state neither the step's, an accepted one nor one read_as lists is
+    left as it is, its state returned."""
+
+    def step(self, each: Step) -> str | None:  # pyright: ignore[reportIncompatibleMethodOverride]
+        """Leave a held counterpart in an unaccepted state; step any other."""
+        held = self.held.get(each.name)
+        if each.accepted and held and held[0] not in (each.state, *each.accepted, *each.read_as):
+            return held[0]
+        super().step(each)
+        return None
 
 
 def pull_request_url(asked: PullRequestAsked, number: int) -> str:

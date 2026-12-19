@@ -1,34 +1,18 @@
 """A push leaves a counterpart changed in the tracker as it is, and says so."""
 
-from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
 
 from flowgraph.cli import read_config
-from flowgraph.tracker.port import Step
 from tests.functional.command import Outcome, fgraph_on_fake
 from tests.functional.fake_git import FakeGit
-from tests.tracker.pushed import AT, MAPPING, SETUP, FakeTracker, token_line
+from tests.tracker.pushed import AT, MAPPING, SETUP, FakeTracker, Guarding, token_line
 
 pytestmark = pytest.mark.command
 
 PUSH = ["tracker", "push"]
 STORY = "AB#3"
-
-
-@dataclass
-class Guarding(FakeTracker):
-    """A tracker that honours Step.accepted: a counterpart it holds in a state neither the
-    step's nor an accepted one is left as it is, its state returned."""
-
-    def step(self, each: Step) -> str | None:  # pyright: ignore[reportIncompatibleMethodOverride]
-        """Leave a held counterpart in an unaccepted state; step any other."""
-        held = self.held.get(each.name)
-        if each.accepted and held and held[0] not in (each.state, *each.accepted):
-            return held[0]
-        super().step(each)
-        return None
 
 
 def run(argv: list[str], repo: FakeGit, tracker: FakeTracker) -> Outcome:

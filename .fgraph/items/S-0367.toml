@@ -37,10 +37,12 @@ commit = "0e4a9910fcd2ca9f61990067d255e79dd084125c"
 
 [[tasks]]
 id = "T-2136"
-state = "started"
+state = "completed"
 title = "Read the listed states as in progress for the outside items"
 description = "Changes src/flowgraph/tracker/outside_item.py, tests/tracker/test_outside_item.py, tests/functional/test_tracker_pull_also.py (new, the criterion with its three invariants) and docs/reference.md (the paragraph of the outside items with an example of the Agile process; a state is read as one bucket; a name that holds a comma cannot be listed; an earlier release of fgraph refuses every command in a record that holds the key), and may change, where the gate asks it, the files of the Task before: src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config_refusal.py, src/flowgraph/record/config_text.py, src/flowgraph/record/tracker.py, src/flowgraph/record/config.py, src/flowgraph/across/tracker_keys.py, tests/record/config/test_config_tracker_also.py, tests/across/test_set_setting.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py and docs/domain-model.md. The page says that the list is read for the outside items and that a counterpart of an item of the record is compared with the one state key still. No id of the record is added to the pages. Read only: src/flowgraph/command/tracker_pull.py, tests/tracker/moved.py, tests/tracker/pushed.py, tests/tracker/started.py. Out of bounds: the drift, the push and the removed state, the Story after this one."
 check = "uv run pytest -q tests/tracker/test_outside_item.py tests/functional/test_tracker_pull_also.py tests/functional/test_tracker_pull_outside.py tests/functional/test_tracker_pull_snapshot.py"
 expected_output = "src/flowgraph/tracker/outside_item.py lists as outside each item whose state is read as in progress by the key or its list, the line and the snapshot with the state the item holds"
 created = 2026-12-19 20:09:51+00:00
 started = 2026-12-19 20:29:03+00:00
+completed = 2026-12-19 20:56:25+00:00
+commit = "7e86b089b84e95266431162734cb29ab27b46089"

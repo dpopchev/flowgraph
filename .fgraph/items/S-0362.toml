@@ -15,6 +15,11 @@ agent = "haiku-s0362"
 commit = "8f54ff5f4"
 filed_during = "Q-0028"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0362 on 2026-12-19 against the tracker of the developer, read only, on their word of that day: one fgraph tracker pull from a throwaway record with nothing pushed, fgraph on main at b00cba23b. Exit 0, stderr empty: 4 lines, each of an external name, the word outside, the type, the state and the title, for 2 Epics, 1 Issue and 1 Task in the state Doing; no other line. git status --short empty and no commit after the pull, and nothing said a write to the tracker. The Given as written holds a counterpart in progress beside the outside item, which needs a write to the area of a team and was not made: that a counterpart gets no line is held by the criterion test on the fake of the port, tests/functional/test_tracker_pull_outside.py, passing in the gate of the landing. Not measured: the seconds of the pull."
+on = 2026-12-19 06:00:04+00:00
+
 [criterion]
 given = "A pushed record and, under the area of the tracker, a counterpart and an outside item, both in the state tracker.state-in-progress names, the outside item of a type the mapping does not hold"
 when = "fgraph tracker pull is run"

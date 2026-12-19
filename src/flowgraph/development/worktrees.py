@@ -22,6 +22,7 @@ from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import OpenGit, kept_in
 from flowgraph.development.scope import scope_of, worktree_of_item
 from flowgraph.record.lock import LockRecord
+from flowgraph.store.inbox import read_inbox
 from flowgraph.store.store import HELD_KINDS, OpenStore, Store
 from flowgraph.term import Term
 from flowgraph.work_item import (
@@ -204,6 +205,11 @@ def across_worktrees(store: Store, record: Path, open_git: OpenGit, open_store: 
         main = main_store()
         return (store if main is None else main).terms.find_term_names()
 
+    def find_inbox() -> list[str]:
+        """The notes of local/inbox in the checkout of main, for a work tree of a work item."""
+        home = record_of_main(record, open_git)
+        return store.find_inbox() if home is None else read_inbox(home)
+
     terms = replace(store.terms, load_term=load_term, find_term_names=find_term_names)
     return replace(
         store,
@@ -212,4 +218,5 @@ def across_worktrees(store: Store, record: Path, open_git: OpenGit, open_store: 
         find_work_item_rows=find_work_item_rows,
         find_work_item_detail=find_work_item_detail,
         load_written=load_written,
+        find_inbox=find_inbox,
     )

@@ -24,9 +24,12 @@ seen_on = "0.69.0"
 
 [[tasks]]
 id = "T-2142"
-state = "backlog"
+state = "completed"
 title = "List the inbox of the checkout of main in fgraph context from a worktree"
 description = "Changes src/flowgraph/development/worktrees.py (the inbox is read beside the record of main for a worktree on the branch of a work item, the way the terms of main are read there; the rest of what context prints stays), tests/functional/test_inbox_above_backlog.py (two new tests: fgraph context in a worktree, and the tool context of fgraph mcp), tests/functional/test_inbox_page_worktree.py (the sentence each page holds), docs/reference.md (the sentence at the notes above the Backlog and the one at fgraph context) and docs/domain-model.md (the item of the notes above the Backlog). Read only: src/flowgraph/store/inbox.py, src/flowgraph/store/store.py, src/flowgraph/status/view.py, tests/functional/command.py. Out of bounds: the record, the Backlog and the knowledge that context reads in a worktree."
 check = "uv run pytest -q tests/functional/test_inbox_above_backlog.py tests/functional/test_inbox_page_worktree.py"
 expected_output = "src/flowgraph/development/worktrees.py gives fgraph context, run in the worktree of a work item, the notes of local/inbox in the checkout of main, as fgraph status gives them"
 created = 2026-12-19 22:20:23+00:00
+started = 2026-12-19 22:21:19+00:00
+completed = 2026-12-19 22:44:07+00:00
+commit = "9c664c0b6be83032e0397d38eff0aa3ff94e3093"

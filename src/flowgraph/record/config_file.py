@@ -91,6 +91,10 @@ class Resolution(StrEnum):
     ASK = "ask"
 
 
+# A list of names separated by commas, each with a character other than a blank or a comma.
+_NAMES = r"^[^,]*[^,\s][^,]*(,[^,]*[^,\s][^,]*)*$"
+
+
 class TrackerTable(_Table):
     """What `[tracker]` holds; a key left out is none, which is no tracker set."""
 
@@ -109,12 +113,15 @@ class TrackerTable(_Table):
     state_completed: str | None = Field(default=None, alias="state-completed", pattern=r"\S")
     state_removed: str | None = Field(default=None, alias="state-removed", pattern=r"\S")
     # State names separated by commas, each with a character other than a blank: further states of
-    # the tracker read as in progress, as the state of the key is.
+    # the tracker read as the bucket, as the state of its key is.
+    state_backlog_also: str | None = Field(default=None, alias="state-backlog-also", pattern=_NAMES)
     state_in_progress_also: str | None = Field(
-        default=None,
-        alias="state-in-progress-also",
-        pattern=r"^[^,]*[^,\s][^,]*(,[^,]*[^,\s][^,]*)*$",
+        default=None, alias="state-in-progress-also", pattern=_NAMES
     )
+    state_completed_also: str | None = Field(
+        default=None, alias="state-completed-also", pattern=_NAMES
+    )
+    state_removed_also: str | None = Field(default=None, alias="state-removed-also", pattern=_NAMES)
     # A text that holds a character other than a blank: the area and the iteration of the record.
     area: str | None = Field(default=None, pattern=r"\S")
     iteration: str | None = Field(default=None, pattern=r"\S")

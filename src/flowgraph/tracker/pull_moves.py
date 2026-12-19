@@ -1,6 +1,7 @@
-"""The moves a pull takes from the tracker: a counterpart moved to the removed state removes its
-item, the blocked tag put on or taken off blocks or unblocks its started work item; a drift of
-a state or of the tag the record cannot take is put back or asked by the resolution.
+"""The moves a pull takes from the tracker: under the resolution tracker a counterpart moved to
+the removed state removes its item, the blocked tag put on or taken off blocks or unblocks its
+started work item under every one; any other drift of a state or of the tag, a removal under ask
+or record among them, is put back or asked by the resolution.
 
 Pure: the drifts found, the rows of the push and the tracker table are given, the moves come
 back as data and as text; nothing is read or written here.
@@ -90,11 +91,13 @@ def _removable(row: PushRow, rows: Iterable[PushRow]) -> bool:
 
 
 def _taken(
-    drift: Drift, row: PushRow, rows: Sequence[PushRow], tracker: Tracker
+    drift: Drift, row: PushRow, rows: Sequence[PushRow], tracker: Tracker, resolution: Resolution
 ) -> Removal | Blocking | None:
-    """The move the record takes for the drift; none when it takes none."""
+    """The move the record takes for the drift; none when it takes none. A removal is taken
+    under the resolution tracker alone, the blocked tag under every one."""
     removed = tracker.states.get(Bucket.REMOVED.value)
-    if drift.field == "state" and drift.tracker == removed and _removable(row, rows):
+    gone = drift.field == "state" and drift.tracker == removed and _removable(row, rows)
+    if gone and resolution is Resolution.TRACKER:
         return Removal(drift.id, drift.name, drift.tracker, drift.by, drift.at)
     started = row.kind != "feature" and row.bucket == Bucket.IN_PROGRESS.value
     if drift.field == "blocked" and started:
@@ -111,9 +114,10 @@ def moves_of(
 ) -> Moves:
     """The moves of the state and blocked drifts found, one item at a time.
 
-    Given ids, the drift of an item not among them is asked. A counterpart moved to the removed
-    state removes an item the record lets go; the blocked tag blocks or unblocks a started work
-    item; every other such drift, a Feature's tag and a completed state among them, is put back
+    Given ids, the drift of an item not among them is asked. Under the resolution tracker a
+    counterpart moved to the removed state removes an item the record lets go; the blocked tag
+    blocks or unblocks a started work item under every resolution; every other such drift, a
+    removal under record or ask, a Feature's tag and a completed state among them, is put back
     under the resolution record and asked under tracker and ask. An item removed moves no more.
     """
     row_of = {row.id: row for row in rows}
@@ -125,7 +129,7 @@ def moves_of(
         if not isinstance(each, Drift) or each.field not in MOVED_FIELDS:
             continue
         named = not ids or each.id in ids
-        taken = _taken(each, row_of[each.id], rows, tracker) if named else None
+        taken = _taken(each, row_of[each.id], rows, tracker, resolution) if named else None
         match taken:
             case Removal():
                 removed.append(taken)

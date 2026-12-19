@@ -58,9 +58,11 @@ def test_the_title_is_taken_under_tracker_and_the_risk_holds_it(pushed: FakeGit)
     assert (taken, shown.startswith("R-0002  Edited")) == ("R-0002\tAB#2\ttaken\ttitle\n", True)
 
 
-def test_a_risk_in_backlog_moved_to_removed_in_the_tracker_is_removed(pushed: FakeGit) -> None:
+def test_a_risk_in_backlog_moved_to_removed_in_the_tracker_is_removed_under_tracker(
+    pushed: FakeGit,
+) -> None:
     tracker = FakeTracker(seen=(seen("AB#2", "A second event", "Removed"),))
-    said = pull(pushed, tracker)
+    said = pull(pushed, tracker, "--resolution", "tracker")
     shown = run(["show", "R-0002"], pushed.checkout, pushed, tracker).out
     assert (said, "bucket       removed" in shown) == ("R-0002\tAB#2\tremoved\tstate\n", True)
 

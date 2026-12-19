@@ -20,12 +20,13 @@ seen_on = "7545809a8"
 
 [[tasks]]
 id = "T-2132"
-state = "backlog"
+state = "started"
 title = "Correct the sentences of the pages on the inbox listed in a worktree"
 description = "Changes docs/reference.md (the paragraph above the first heading of fgraph status, and the sentence of fgraph context that says it prints what fgraph status prints), docs/domain-model.md (the bullet of the notes above the Backlog, and the bullet of the record a frame of fgraph watch names, which says the record of the worktree where the command names that of the checkout of main) and tests/functional/test_inbox_page_worktree.py (new, which reads the sentence from each page). Each page holds the sentence: In a worktree of a work item, `fgraph status` and a frame of `fgraph watch` list the notes of `local/inbox` in the checkout of main; `fgraph context` lists those of its own worktree. No command changes, and no id of the record is added to the pages. Read only: src/flowgraph/store/inbox.py, src/flowgraph/status/text.py. Out of bounds: fgraph context, whose difference is a Bug of its own."
 check = "uv run pytest tests/functional/test_inbox_page_worktree.py -q"
 expected_output = "docs/reference.md and docs/domain-model.md say that in a worktree of a work item fgraph status and a frame of fgraph watch list the inbox of the checkout of main, and fgraph context that of its own worktree"
 created = 2026-12-19 08:32:18+00:00
+started = 2026-12-19 19:34:38+00:00
 
 [[tasks]]
 id = "T-2133"

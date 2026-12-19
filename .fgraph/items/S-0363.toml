@@ -60,13 +60,14 @@ commit = "d9e8ffcd868ab418abfedca7ee7403f9e52e7358"
 
 [[tasks]]
 id = "T-2124"
-state = "started"
+state = "removed"
 title = "Name the key outside in the test of the keys of the JSON of status"
 description = "Changes tests/functional/test_risks_block.py: its test that the JSON holds the open risks under a key of their own lists every key of the document, and takes the key outside that T-2123 adds, between next_to_start and ready_for_review; nothing else of the file changes. The gate of T-2123 failed on it alone, 1 failed and 12309 passed, and the Task did not name the file. It fails once T-2123 is committed and passes with that one word. As the last Task of the work item its commit runs the gate, so it may change, where the gate asks it, the files of T-2123: src/flowgraph/command/status_said.py, src/flowgraph/status/view.py, src/flowgraph/parser/command.py, src/flowgraph/watch_shell.py, src/flowgraph/status/outside.py, src/flowgraph/status/tops.py, docs/reference.md and tests/functional/test_status_outside.py. Out of bounds: every other test of the risks."
 check = "uv run pytest tests/functional/test_risks_block.py -q"
 expected_output = "tests/functional/test_risks_block.py lists the key outside among the keys of the JSON of status"
 created = 2026-12-19 00:24:37+00:00
-started = 2026-12-19 00:25:54+00:00
+removed = 2026-12-19 05:23:09+00:00
+reason = "Filed with no guard flag by the coordinator, though it only repairs a test the Task before it broke, so fgraph complete rightly finds its check passing before its commit and cannot complete it. Its work stays, the commit 917cd717b, and is completed by the guard Task added in its place. Removed on the word of the developer of 2026-12-19 (guard)."
 
 [[knowledge]]
 kind = "decision"

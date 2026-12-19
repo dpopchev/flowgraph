@@ -18,6 +18,11 @@ depends_on = [
 ]
 filed_during = "Q-0028"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0361 on 2026-12-19 against the tracker of the developer, read only, the src of main that of 919e2ba9b. The Given was not made by a push and a deletion, so that nothing is written to the area of a team: a throwaway record names AB#999999999, an id the tracker cannot hold, AB#1, outside the area, and as the control AB#4044, in the area in the state Removed; a fourth Story names none. fgraph tracker drift exit 0: \"S-0002 AB#999999999 gone\" and \"S-0003 AB#1 gone\", tab-separated, after the title and state drifts of S-0001, which is not called gone, and nothing for S-0004. fgraph tracker pull under ask, exit 0: the same lines, then 4 outside items, and no line that the two are in step. A second drift printed the same bytes as the first. git log of the record 17 commits before and after, git status empty. That a counterpart really pushed and then deleted is told the same way rests on the read returning neither, held by tests/functional/test_tracker_drift_gone.py on the fake of the port."
+on = 2026-12-19 09:01:55+00:00
+
 [criterion]
 given = "A pushed work item whose counterpart was deleted in the tracker or moved out of the area fgraph reads"
 when = "fgraph tracker drift is run"

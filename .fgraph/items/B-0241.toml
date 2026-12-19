@@ -1,0 +1,17 @@
+id = "B-0241"
+state = "backlog"
+title = "fgraph tracker push steps every counterpart the tracker still holds, also when one is gone"
+description = "Met by drafter sonnet-s0361 on 2026-12-19 on the fakes, the stepping of src/flowgraph/tracker/ run over a fake send that answers 404; not seen on a real tracker, where what a deleted item answers is still to be confirmed. A move of the item, as fgraph start, is not stopped by it: it exits 0 with the warning that the tracker was not reached and names fgraph tracker push as the way to bring them in step, which then fails. Open for its draft: the exit status of a push that met a gone counterpart, whether that warning of a move should name the counterpart as gone, and whether a 404 alone means gone. Once S-0361 lands, fgraph tracker drift names the gone counterparts of the open items."
+about = [
+    "tracker",
+    "counterpart",
+]
+complexity = "medium"
+created = 2026-12-19 08:23:37+00:00
+filed_during = "S-0361"
+
+[criterion]
+observed = "fgraph tracker push exits 2 at the first counterpart the tracker does not hold and prints \"fgraph: error: GET .../workitems/3?api-version=7.1 returned 404 -- the names of the counterparts created are kept: none\". The counterparts after it are not stepped, .fgraph/tracker-last.toml is not written for them, and it fails the same way at every later push, also when the gone counterpart is that of a completed or a removed item."
+expected = "fgraph tracker push steps every counterpart the tracker holds and keeps what it stepped in .fgraph/tracker-last.toml; each counterpart that is gone is named in one line with the id of its item, and is not created again."
+steps = "They cannot be run from an empty repository alone, since a push needs a tracker: in a new repository with a tracker configured, fgraph add two Stories; fgraph tracker push; delete the counterpart of the first in the tracker by hand; fgraph tracker push again. Without a tracker: the same on the fakes of tests/tracker, the port of Azure DevOps over a send that answers 404 to the read of the first counterpart."
+seen_on = "2a723e757"

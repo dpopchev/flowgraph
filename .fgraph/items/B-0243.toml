@@ -1,0 +1,17 @@
+id = "B-0243"
+state = "backlog"
+title = "The commands of a page run by a test never leave the folder of the test"
+description = "Found by the coordinator on 2026-12-19 from two untracked files in the checkout. The function environment of tests/functional/test_quickstart.py hands every variable of the caller to the shell of a page, OLDPWD among them; the guides go back with cd -, so once a cd into a worktree fails the next cd - goes to the folder the caller was in before. Nothing but the two files was written that time: the reflog of main, the tags and the branches show no other change. It matters since docs/guides/teams-and-releases.md holds fgraph release --yes and a push, which in the real checkout would tag and push. Whose run it was is inferred from the content, the order and the minute of the files."
+about = [
+    "gate",
+    "repository",
+]
+complexity = "low"
+created = 2026-12-19 21:04:28+00:00
+filed_during = "S-0367"
+
+[criterion]
+observed = "The last command prints the folder the shell was in before, outside the folder of the test. On 2026-12-19 a run of tests/functional/test_guides.py in a clone, with a change under which a fgraph start of the guide failed, wrote menu.sh and prices.txt of docs/guides/plan-and-deliver.md in the checkout of main of this repository, the folder its shell had been in before, and ran there the fgraph commands that follow in the guide."
+expected = "The last command prints a folder inside that of the test, or ends with a status other than 0; no command of a page runs in a folder the test did not make."
+steps = "They need a checkout of flowgraph, since the defect is in its tests; run from it:\nmkdir -p /tmp/before /tmp/test\nOLDPWD=/tmp/before uv run python -c \"import subprocess; from pathlib import Path; from tests.functional.test_quickstart import environment; print(subprocess.run(['sh', '-c', 'cd ./missing 2>/dev/null; cd - >/dev/null; pwd'], cwd='/tmp/test', env=environment(Path('/tmp/test')), capture_output=True, text=True).stdout)\""
+seen_on = "b63005dbf"

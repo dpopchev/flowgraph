@@ -14,7 +14,7 @@ from typing import assert_never
 
 from flowgraph.record.config_file import Resolution
 from flowgraph.record.listing import Bucket
-from flowgraph.record.tracker import Tracker
+from flowgraph.record.tracker import Tracker, reads_as
 from flowgraph.tracker.drift import Drift, Found, shown_at
 from flowgraph.tracker.last import Last, flag
 from flowgraph.tracker.port import Step
@@ -95,8 +95,8 @@ def _taken(
 ) -> Removal | Blocking | None:
     """The move the record takes for the drift; none when it takes none. A removal is taken
     under the resolution tracker alone, the blocked tag under every one."""
-    removed = tracker.states.get(Bucket.REMOVED.value)
-    gone = drift.field == "state" and drift.tracker == removed and _removable(row, rows)
+    removed = reads_as(tracker, drift.tracker, Bucket.REMOVED.value)
+    gone = drift.field == "state" and removed and _removable(row, rows)
     if gone and resolution is Resolution.TRACKER:
         return Removal(drift.id, drift.name, drift.tracker, drift.by, drift.at)
     started = row.kind != "feature" and row.bucket == Bucket.IN_PROGRESS.value

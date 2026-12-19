@@ -5807,7 +5807,7 @@ is listed as `NAME`, a tab, `new`, a tab, its title, a tab and its `fgraph add`
 line, the line `fgraph tracker pull` prints for it, only when it carries the
 tag `tracker.tag-new` names (`fgraph` unless set), matched whole as Azure DevOps
 keeps tags (`a; b`), so `fgraph2` and `FGraph` do not match; a counterpart in
-the removed state is none; a person opts an item in by tagging it, and the
+a state read as removed is none; a person opts an item in by tagging it, and the
 other items of a shared area are never listed. An item in Backlog or started
 whose counterpart the read of the area did not return is listed as its id, a
 tab, its external name, a tab and `gone`, after the drifts and before the new
@@ -5828,6 +5828,12 @@ fgraph tracker drift
 A value of the tracker is a drift only when it differs from what the record
 implies now and from what `fgraph tracker push` last wrote of it
 (`.fgraph/tracker-last.toml`), so a move of the record not yet pushed is none;
+a state that `tracker.state-BUCKET-also` lists for the bucket of the item is the state
+the record implies, so a counterpart moved from Active to In Review is no drift while
+both are read as in progress, and a state of another bucket, or one no key names, is.
+The list of a bucket the push accepts is no drift either, as it is no warning of the
+push: after a completion the tracker did not take, a counterpart last written Doing and
+moved to In Review is in step;
 a description is compared as the plain text a take makes of it (its lists and
 links kept, see below). Of the tags, only
 the one `tracker.tag-blocked` names is a drift, listed as the field `blocked`,
@@ -5894,7 +5900,8 @@ line is read from the type and the tags of the counterpart: a type the mapping
 gives to one kind is that kind; a type shared by several (`Issue`) is told apart
 by exactly one kind tag held (`tracker.tag-story` and the like), else it is a
 Story; a type no kind maps gives the line with no add line. A counterpart in the
-state `tracker.state-removed` names is not listed. The parts of the criterion are
+state `tracker.state-removed` names, or in one `tracker.state-removed-also` lists, is
+not listed. The parts of the criterion are
 `TODO`, to fill before the line is run:
 
 ```sh
@@ -5935,16 +5942,18 @@ fgraph tracker pull
 ```
 
 `tracker.state-in-progress` stays the one state fgraph writes for an item in
-progress. The list is read for the outside items alone today: the counterpart of an
-item of the record is compared with the one state key still. A state is compared as
-written, with its case. A state of the list that a `tracker.state-*` key names is
+progress. A counterpart in any state of the list is read as in progress, so it is no
+drift. The other three buckets have a list of their own, `tracker.state-backlog-also`,
+`tracker.state-completed-also` and `tracker.state-removed-also`, read the same way. A
+state is compared as written, with its case. A state of a list that a `tracker.state-*` key or another list names is
 refused, whichever of the two is set last, naming both keys and changing nothing;
-two `tracker.state-*` keys may name one state, and the first of backlog, in progress,
-completed and removed reads it. A name in the list is not blank; a name that holds
+two `tracker.state-*` keys may name one state, and a counterpart in it is in step for an
+item of either bucket, a completed one or a removed one. A name in the list is not blank; a name that holds
 a comma cannot be listed. An fgraph of an earlier release refuses every command in
-a record that holds the key, naming it as no key of the configuration.
+a record that holds one of these keys, naming it as no key of the configuration.
 
-A counterpart moved to the state `tracker.state-removed` names is asked, as any
+A counterpart moved to the state `tracker.state-removed` names, or to one
+`tracker.state-removed-also` lists, is asked, as any
 other state is, `S-0002	AB#3	state	To Do	Removed	Ada	2026-12-11 10:00`.
 Under `ask` nothing is written for it: the item stays as it is. Under `tracker`,
 set in the configuration or given as `--resolution tracker`, the pull removes

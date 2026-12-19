@@ -3453,7 +3453,8 @@ and its merge tool.
 - A drift is a change made in the tracker since the record last wrote a
   counterpart: a title, a description or a state of it that differs both from
   what its item implies now and from what `.fgraph/tracker-last.toml` holds
-  (S-0284#1); a state is no drift either when it is one a move of fgraph can
+  (S-0284#1); a state is no drift either when its bucket lists it
+  (`tracker.state-BUCKET-also`), read as the bucket of the item, or when it is one a move of fgraph can
   have sent since that write, the mapped state of a bucket after the kept one
   and before the one of the item now (B-0212); of the tags, the blocked tag alone is a drift, as the field
   `blocked`, `yes` or `no`, compared with the flag of the item and the flag kept
@@ -3499,7 +3500,7 @@ and its merge tool.
   since `fgraph add risk` takes no `--external-name`. `fgraph tracker` no longer warns of the
   Risks it leaves out.
 - A drift of a state is a move of the item, never a text (S-0286#1): a
-  counterpart moved to the removed state is asked as any other state is, and
+  counterpart moved to a state read as removed (`tracker.state-removed` or its list) is asked as any other state is, and
   put back under `record`; under `tracker` it removes its item, through
   `remove_named` on `main` as `fgraph remove` does, its reason naming the
   counterpart, who moved it (`System.ChangedBy`) and when (`System.ChangedDate`,

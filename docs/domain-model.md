@@ -3453,7 +3453,8 @@ and its merge tool.
 - A drift is a change made in the tracker since the record last wrote a
   counterpart: a title, a description or a state of it that differs both from
   what its item implies now and from what `.fgraph/tracker-last.toml` holds
-  (S-0284#1); a state is no drift either when it is one a move of fgraph can
+  (S-0284#1); a state is no drift either when its bucket lists it
+  (`tracker.state-BUCKET-also`), read as the bucket of the item, or when it is one a move of fgraph can
   have sent since that write, the mapped state of a bucket after the kept one
   and before the one of the item now (B-0212); of the tags, the blocked tag alone is a drift, as the field
   `blocked`, `yes` or `no`, compared with the flag of the item and the flag kept
@@ -3499,7 +3500,7 @@ and its merge tool.
   since `fgraph add risk` takes no `--external-name`. `fgraph tracker` no longer warns of the
   Risks it leaves out.
 - A drift of a state is a move of the item, never a text (S-0286#1): a
-  counterpart moved to the removed state is asked as any other state is, and
+  counterpart moved to a state read as removed (`tracker.state-removed` or its list) is asked as any other state is, and
   put back under `record`; under `tracker` it removes its item, through
   `remove_named` on `main` as `fgraph remove` does, its reason naming the
   counterpart, who moved it (`System.ChangedBy`) and when (`System.ChangedDate`,
@@ -4506,7 +4507,7 @@ development too.
   `development.test_paths`, `development.shared_paths`, `development.lint`,
   `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `delivery.install_at`, `delivery.main`, `delivery.approver`, `limits.started`, `limits.agent`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed`, `status.risks`, `status.inbox`,
-  `status.outside`, `watch.buckets`, `time.zone`, `tracker.name` and the six `tracker.type-KIND`, the four `tracker.state-BUCKET`, `tracker.state-in-progress-also` (none unless set: the further states read as in progress), the six `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, `tracker.resolution-text` (by default `ask`), `tracker.team`, each named dotted, its
+  `status.outside`, `watch.buckets`, `time.zone`, `tracker.name` and the six `tracker.type-KIND`, the four `tracker.state-BUCKET`, `tracker.state-backlog-also`, `tracker.state-in-progress-also`, `tracker.state-completed-also` and `tracker.state-removed-also` (each none unless set: the further states read as that bucket), the six `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, `tracker.resolution-text` (by default `ask`), `tracker.team`, each named dotted, its
   table and its key. The record of flowgraph holds
   `[development] enabled = true`, no `parallel`, no `merge` and no `gate`.
 - The configuration is shown and set through `fgraph config`, the reading of

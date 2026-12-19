@@ -12,19 +12,20 @@ ACTIVE = '[tracker]\nstate-in-progress = "Active"\nstate-in-progress-also = "Res
 
 
 def test_the_list_is_read_as_its_names_stripped_in_the_order_written() -> None:
-    held = make_config(ACTIVE).tracker.states_also
-    assert held == {"in-progress": ("Resolved", "In Review")}
+    held = make_config(ACTIVE).tracker.states_also["in-progress"]
+    assert held == ("Resolved", "In Review")
 
 
 def test_blanks_around_the_commas_are_dropped() -> None:
-    held = make_config('[tracker]\nstate-in-progress-also = "  A ,B  ,   C"\n').tracker.states_also
-    assert held == {"in-progress": ("A", "B", "C")}
+    held = make_config('[tracker]\nstate-in-progress-also = "  A ,B  ,   C"\n').tracker.states_also[
+        "in-progress"
+    ]
+    assert held == ("A", "B", "C")
 
 
 def test_a_key_left_out_lists_no_state() -> None:
-    assert make_config('[tracker]\nstate-in-progress = "Active"\n').tracker.states_also == {
-        "in-progress": ()
-    }
+    held = make_config('[tracker]\nstate-in-progress = "Active"\n').tracker.states_also
+    assert held == {"backlog": (), "in-progress": (), "completed": (), "removed": ()}
 
 
 @pytest.mark.parametrize("written", ["", " ", "A,", ",A", "A, , B"])
@@ -82,7 +83,7 @@ def test_a_state_of_the_list_that_two_state_keys_name_is_refused_naming_the_list
 
 def test_a_state_repeated_in_the_list_is_no_clash() -> None:
     held = make_config('[tracker]\nstate-in-progress-also = "Resolved, Resolved"\n')
-    assert held.tracker.states_also == {"in-progress": ("Resolved", "Resolved")}
+    assert held.tracker.states_also["in-progress"] == ("Resolved", "Resolved")
 
 
 @pytest.mark.parametrize(

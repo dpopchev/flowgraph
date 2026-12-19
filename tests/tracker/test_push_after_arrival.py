@@ -2,18 +2,16 @@
 stepped, as one the record brought by a pull request completes (B-0212)."""
 
 import dataclasses
-from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
 
 from flowgraph.cli import read_config
-from flowgraph.tracker.port import Step
 from tests.functional.command import fgraph_on_fake
 from tests.functional.fake_git import FakeGit
 from tests.functional.land_setup import under_agent
 from tests.tracker.landing import LAND, fgraph, pushed
-from tests.tracker.pushed import FakeTracker
+from tests.tracker.pushed import Guarding
 
 pytestmark = pytest.mark.functional
 PUSH = ["tracker", "push"]
@@ -21,18 +19,6 @@ WARN = (
     "[WARN] S-0001 AB#1 left as it is: it is {held} in the tracker, "
     "the record implies Done -- fgraph tracker pull resolves it\n"
 )
-
-
-@dataclass
-class Guarding(FakeTracker):
-    """Honours Step.accepted, as the port of Azure DevOps does."""
-
-    def step(self, each: Step) -> str | None:  # pyright: ignore[reportIncompatibleMethodOverride]
-        held = self.held.get(each.name)
-        if each.accepted and held and held[0] not in (each.state, *each.accepted):
-            return held[0]
-        super().step(each)
-        return None
 
 
 def _untracked(*args: object, **kwargs: object):

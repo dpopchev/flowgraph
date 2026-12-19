@@ -5740,7 +5740,13 @@ exit 2 as a failed create does. A push steps a counterpart in one of three state
 one its item implies, the one the push last wrote, or one fgraph sent after that and
 before the one the item implies. An item last written To Do and now completed may so
 be in Doing, since `fgraph start` sent Doing. An item last written Done is not
-stepped from Doing: a person moved it back. Any other state is a drift, as
+stepped from Doing: a person moved it back. A counterpart in a state that the bucket
+of its item lists, as In Review under `tracker.state-in-progress-also`, is in step: the
+push leaves it in that state, writes its tags and prints nothing. `.fgraph/tracker-last.toml`
+keeps the state the push wrote, not the one it left. The list of each bucket whose state
+the push accepts is accepted as well, so a counterpart last written Doing and moved by
+a person to In Review is stepped on to Done when the item is completed, as one still in
+Doing is. The list of the bucket the item implies now is never written over. Any other state is a drift, as
 `fgraph tracker drift` lists it, a removal made in the tracker for instance. The
 counterpart is left as it is: nothing is written to it, its last-written value is
 kept so it stays a drift for `fgraph tracker pull`, and one line on the error output
@@ -5776,8 +5782,10 @@ A move steps a counterpart only while its state in the tracker is the one its it
 implies now, the one the push last wrote, the one it implied before the move, or one
 fgraph sent after the last write and before the one the item implies now. One case
 cannot be told apart from that: a person who moved the item to Doing by hand before
-fgraph wrote that state. A counterpart in any other state, a removal made in the
-tracker for instance, is left
+fgraph wrote that state. A counterpart in a state that the bucket of its item lists
+is left in it, its tags written; one in a state that the bucket of the item before the
+move lists is stepped on to the state of the bucket now. A counterpart in any other
+state, a removal made in the tracker for instance, is left
 as it is: nothing is written to it, the move stands, the exit stays 0 and one line
 names it, so `fgraph tracker pull` resolves it:
 
@@ -5799,7 +5807,7 @@ is listed as `NAME`, a tab, `new`, a tab, its title, a tab and its `fgraph add`
 line, the line `fgraph tracker pull` prints for it, only when it carries the
 tag `tracker.tag-new` names (`fgraph` unless set), matched whole as Azure DevOps
 keeps tags (`a; b`), so `fgraph2` and `FGraph` do not match; a counterpart in
-the removed state is none; a person opts an item in by tagging it, and the
+a state read as removed is none; a person opts an item in by tagging it, and the
 other items of a shared area are never listed. An item in Backlog or started
 whose counterpart the read of the area did not return is listed as its id, a
 tab, its external name, a tab and `gone`, after the drifts and before the new
@@ -5820,6 +5828,12 @@ fgraph tracker drift
 A value of the tracker is a drift only when it differs from what the record
 implies now and from what `fgraph tracker push` last wrote of it
 (`.fgraph/tracker-last.toml`), so a move of the record not yet pushed is none;
+a state that `tracker.state-BUCKET-also` lists for the bucket of the item is the state
+the record implies, so a counterpart moved from Active to In Review is no drift while
+both are read as in progress, and a state of another bucket, or one no key names, is.
+The list of a bucket the push accepts is no drift either, as it is no warning of the
+push: after a completion the tracker did not take, a counterpart last written Doing and
+moved to In Review is in step;
 a description is compared as the plain text a take makes of it (its lists and
 links kept, see below). Of the tags, only
 the one `tracker.tag-blocked` names is a drift, listed as the field `blocked`,
@@ -5886,7 +5900,8 @@ line is read from the type and the tags of the counterpart: a type the mapping
 gives to one kind is that kind; a type shared by several (`Issue`) is told apart
 by exactly one kind tag held (`tracker.tag-story` and the like), else it is a
 Story; a type no kind maps gives the line with no add line. A counterpart in the
-state `tracker.state-removed` names is not listed. The parts of the criterion are
+state `tracker.state-removed` names, or in one `tracker.state-removed-also` lists, is
+not listed. The parts of the criterion are
 `TODO`, to fill before the line is run:
 
 ```sh
@@ -5927,16 +5942,18 @@ fgraph tracker pull
 ```
 
 `tracker.state-in-progress` stays the one state fgraph writes for an item in
-progress. The list is read for the outside items alone today: the counterpart of an
-item of the record is compared with the one state key still. A state is compared as
-written, with its case. A state of the list that a `tracker.state-*` key names is
+progress. A counterpart in any state of the list is read as in progress, so it is no
+drift. The other three buckets have a list of their own, `tracker.state-backlog-also`,
+`tracker.state-completed-also` and `tracker.state-removed-also`, read the same way. A
+state is compared as written, with its case. A state of a list that a `tracker.state-*` key or another list names is
 refused, whichever of the two is set last, naming both keys and changing nothing;
-two `tracker.state-*` keys may name one state, and the first of backlog, in progress,
-completed and removed reads it. A name in the list is not blank; a name that holds
+two `tracker.state-*` keys may name one state, and a counterpart in it is in step for an
+item of either bucket, a completed one or a removed one. A name in the list is not blank; a name that holds
 a comma cannot be listed. An fgraph of an earlier release refuses every command in
-a record that holds the key, naming it as no key of the configuration.
+a record that holds one of these keys, naming it as no key of the configuration.
 
-A counterpart moved to the state `tracker.state-removed` names is asked, as any
+A counterpart moved to the state `tracker.state-removed` names, or to one
+`tracker.state-removed-also` lists, is asked, as any
 other state is, `S-0002	AB#3	state	To Do	Removed	Ada	2026-12-11 10:00`.
 Under `ask` nothing is written for it: the item stays as it is. Under `tracker`,
 set in the configuration or given as `--resolution tracker`, the pull removes
@@ -6260,7 +6277,10 @@ fgraph config show
 # tracker.state-in-progress = none
 # tracker.state-completed = none
 # tracker.state-removed = none
+# tracker.state-backlog-also = none
 # tracker.state-in-progress-also = none
+# tracker.state-completed-also = none
+# tracker.state-removed-also = none
 # tracker.tag-feature = none
 # tracker.tag-story = none
 # tracker.tag-bug = none
@@ -6364,7 +6384,10 @@ fgraph config show
 # tracker.state-in-progress = none
 # tracker.state-completed = none
 # tracker.state-removed = none
+# tracker.state-backlog-also = none
 # tracker.state-in-progress-also = none
+# tracker.state-completed-also = none
+# tracker.state-removed-also = none
 # tracker.tag-feature = none
 # tracker.tag-story = none
 # tracker.tag-bug = none
@@ -6429,7 +6452,10 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.state-in-progress` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-in-progress "To Do"` |
 | `tracker.state-completed` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-completed "To Do"` |
 | `tracker.state-removed` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-removed "To Do"` |
+| `tracker.state-backlog-also` | states of the tracker read as backlog beside `tracker.state-backlog`, separated by commas; a name that holds a comma cannot be listed | `fgraph config set tracker.state-backlog-also "New"` |
 | `tracker.state-in-progress-also` | states of the tracker read as in progress beside `tracker.state-in-progress`, separated by commas; a name that holds a comma cannot be listed | `fgraph config set tracker.state-in-progress-also "Resolved, In Review"` |
+| `tracker.state-completed-also` | states of the tracker read as completed beside `tracker.state-completed`, separated by commas; a name that holds a comma cannot be listed | `fgraph config set tracker.state-completed-also "Closed"` |
+| `tracker.state-removed-also` | states of the tracker read as removed beside `tracker.state-removed`, separated by commas; a name that holds a comma cannot be listed | `fgraph config set tracker.state-removed-also "Cut"` |
 | `tracker.tag-feature` | a tag of the tracker | `fgraph config set tracker.tag-feature feature` |
 | `tracker.tag-story` | a tag of the tracker | `fgraph config set tracker.tag-story story` |
 | `tracker.tag-bug` | a tag of the tracker | `fgraph config set tracker.tag-bug bug` |

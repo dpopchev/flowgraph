@@ -21,3 +21,21 @@ def sent_since(kept: str, bucket: str | None, states: Mapping[str, str]) -> tupl
         return ()
     between = FLOW[kept_at[0] + 1 : FLOW.index(now)]
     return tuple(states[name] for name in between if name in states)
+
+
+def accepted_states(
+    kept: str, bucket: str | None, states: Mapping[str, str], also: Mapping[str, tuple[str, ...]]
+) -> tuple[str, ...]:
+    """The states besides its own a counterpart may hold and still be stepped: the kept state and
+    those sent_since gives, then the list of each bucket one of them is mapped to.
+
+    The list of the bucket now is left out: it is read as the bucket, never written over.
+    """
+    written = (kept, *sent_since(kept, bucket, states))
+    lists = (
+        state
+        for name, held in states.items()
+        if held in written and name != bucket
+        for state in also.get(name, ())
+    )
+    return tuple(dict.fromkeys((*written, *lists)))

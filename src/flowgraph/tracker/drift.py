@@ -9,8 +9,8 @@ from dataclasses import dataclass
 from datetime import datetime, tzinfo
 
 from flowgraph.record.listing import Bucket
-from flowgraph.record.tracker import Tracker
-from flowgraph.tracker.earlier import sent_since
+from flowgraph.record.tracker import Tracker, reads_as
+from flowgraph.tracker.earlier import accepted_states
 from flowgraph.tracker.last import flag
 from flowgraph.tracker.plain_text import taken_text
 from flowgraph.tracker.port import Seen
@@ -107,8 +107,16 @@ def _drifts_of_row(
         ),
     ]
     kept = written.get("state")
-    sent = () if kept is None else sent_since(kept, row.bucket, tracker.states)
-    if state is not None and seen.state not in sent:
+    held_by_step = (
+        ()
+        if kept is None
+        else accepted_states(kept, row.bucket, tracker.states, tracker.states_also)
+    )
+    if (
+        state is not None
+        and seen.state not in held_by_step
+        and not reads_as(tracker, seen.state, str(row.bucket))
+    ):
         fields.append(("state", state, seen.state, kept))
     held = flag(tracker.tag_blocked in _tags(seen.tags))
     fields.append(("blocked", flag(row.blocked), held, written.get("blocked")))
@@ -128,7 +136,8 @@ def drifts_of(
     """The drifts of the counterparts, by item id, then those gone, then the ones no item names.
 
     A title, a description or a state is a drift only when the tracker value differs from what
-    the record implies now and from what was last written under the external name; a
+    the record implies now and from what was last written under the external name, a state
+    that its bucket lists (tracker.states_also) being the one the record implies; a
     description compares as plain text, and with none kept an empty one is no drift, since a
     push writes none. A counterpart with nothing kept is compared with the record alone.
     Of the tags, only tracker.tag-blocked is a drift, as blocked, yes or no, its entries split on

@@ -170,6 +170,13 @@ class Before:
     last: Last = field(default_factory=dict)
 
 
+def _states_of(tracker: Tracker, bucket: str | None) -> tuple[str, ...]:
+    """The state written for the bucket, then the states its list holds: those a counterpart of
+    an item in the bucket may hold."""
+    written = tracker.states.get(str(bucket))
+    return (*(() if written is None else (written,)), *tracker.states_also.get(str(bucket), ()))
+
+
 def before_move(command: str, store: Store, tracker: Tracker, record: Path) -> Before | None:
     """The rows before the move the command makes and the last-written values of the record;
     None when it is no move or no tracker is set, and then none is read."""
@@ -195,7 +202,8 @@ def followed(
     open_tracker opens. A failure, of the token, the mapping or the tracker, leaves the move as
     it stands, its status as it is, and adds one [WARN] line naming the items left behind.
     A counterpart whose state is neither the one its item implies, the last-written one nor the
-    one its item implied before the move is left as it is, named by a [WARN] line of its own.
+    one its item implied before the move, nor one the list of either bucket holds, is left as it
+    is, named by a [WARN] line of its own.
     """
     if before is None:
         return said
@@ -207,15 +215,14 @@ def followed(
         for row in after
         if row.external_name and held.get(row.id) != (row.bucket, row.blocked)
     )
-    earlier = {row.id: tracker.states.get(str(row.bucket)) for row in before.rows}
+    earlier = {row.id: _states_of(tracker, row.bucket) for row in before.rows}
     kept: list[Left] = []
     try:
         steps = steps_of(before.rows, after, tracker, before.last)
         if steps:
             port = open_tracker(access_of(tracker, read_token))
             for step in steps:
-                state = earlier.get(ids[step.name])
-                accepted = (*step.accepted, *(() if state is None else (state,)))
+                accepted = (*step.accepted, *earlier.get(ids[step.name], ()))
                 held = port.step(replace(step, accepted=tuple(dict.fromkeys(accepted))))
                 left.remove(ids[step.name])
                 if held is not None:

@@ -16,6 +16,11 @@ agent = "sonnet-s0367"
 commit = "e0437b3e5"
 filed_during = "Q-0030"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0367 on 2026-12-19, the src of main that of e0437b3e5; fgraph config set by the command in a new repository of real git, the pull on the fake of the port, 1 run each. Not run on a real tracker: the area of the developer is of the Basic process, with one state in progress. Invariant 1: with tracker.state-in-progress Active and the list \"Resolved, In Review\" the pull exits 0 and prints \"AB#10 outside Impediment Active Outside Active\" and \"AB#11 outside Impediment In Review Outside In Review\", not AB#12 in New, and local/outside.toml holds the same two with their states. Invariant 2: the list with Active, tracker.state-completed set to Resolved and tracker.state-removed set to \"In Review\" each exit 2 naming both keys, a blank name in the list exits 2 naming its own key, and .fgraph/config.toml has the same sha256 before and after each; tracker.state-completed and tracker.state-removed both Done are taken and fgraph status exits 0. Invariant 3: with the list unset the pull and the snapshot hold AB#10 alone."
+on = 2026-12-19 22:02:42+00:00
+
 [criterion]
 given = "A record whose tracker.state-in-progress is Active, and an area that holds an outside item in Active, one in In Review and one in New"
 when = "fgraph config set tracker.state-in-progress-also \"Resolved, In Review\" is run, then fgraph tracker pull"

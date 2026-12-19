@@ -32,9 +32,10 @@ commit = "ed27573c76ce82045ef65be10e602614222fa945"
 
 [[tasks]]
 id = "T-2144"
-state = "backlog"
+state = "started"
 title = "Step every counterpart a push finds held and name each one gone"
 description = "Changes src/flowgraph/tracker/stepping.py (new: the steps of a push, taken out of the package module, which is near its line limit), src/flowgraph/tracker/__init__.py, src/flowgraph/tracker/said.py, src/flowgraph/tracker/drift.py (the docstring of Gone), tests/tracker/pushed.py (the fake answers a counterpart as gone), tests/tracker/test_push_gone.py (new), docs/reference.md (the push) and docs/domain-model.md (the item on the last-written values). A gone counterpart is not created again, its item keeps its external name and its entry of the last-written values stays. A push of two or more counterparts of which the tracker holds none ends with status 2 and points at the project and the organization of the tracker, since a wrong project answers the same. Read only: src/flowgraph/tracker/step.py, src/flowgraph/tracker/port.py, src/flowgraph/tracker/azure_step.py, tests/tracker/test_azure_step.py, tests/tracker/test_drift_gone.py, tests/tracker/test_push_step.py, tests/tracker/test_push_partial.py. Out of bounds: a move that meets a gone counterpart, and taking the external name off an item."
 check = "uv run pytest -q tests/tracker/test_push_gone.py tests/tracker/test_push_step.py tests/tracker/test_push_partial.py"
 expected_output = "src/flowgraph/tracker/stepping.py takes the steps after a counterpart that is gone, and src/flowgraph/tracker/said.py prints one [WARN] line for each gone one and exits 0, or ends the push as failed when the tracker holds none of two or more counterparts"
 created = 2026-12-19 23:22:43+00:00
+started = 2026-12-19 23:27:04+00:00

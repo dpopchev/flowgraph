@@ -15,3 +15,13 @@ observed = "The last command exits 0 and prints the block Inbox (1) with the not
 expected = "The last command and docs/reference.md agree: the page says that fgraph status in a worktree of a work item lists the inbox of the checkout of main, and the command exits 0 and prints the block Inbox (1) with that note as it does today."
 steps = "git init -q -b main\ngit commit -q --allow-empty -m init\nfgraph init\nfgraph config set development.enabled true\necho local/ > .gitignore\ngit add .gitignore\ngit commit -q -m ignore\nfgraph add story \"A file a exists\" --given \"no file a\" --when \"the file is added\" --then \"a exists\"\nfgraph add task \"Add the file a\" --parent S-0001 --output \"file a\" --check \"test -f a\"\nfgraph start S-0001\nmkdir -p local/inbox\necho \"a note\" > local/inbox/2026-01-01-note.md\ncd \"$(git worktree list --porcelain | sed -n 's/^worktree //p' | tail -n 1)\"\nfgraph status"
 seen_on = "7545809a8"
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph status in a worktree of a work item lists the inbox of the checkout of main, and the page is corrected to say so; the command does not change. Why: a note left for the session lies in the checkout of main, and the snapshot of S-0363 is read the same way. Not taken: status in a worktree listing the inbox of that worktree, which changes the code and the snapshot with it. The choice the description left open is settled. Decided by the developer on 2026-12-19 (go with the suggestions)."
+noted = 2026-12-19 05:59:23+00:00
+side = "project"
+about = [
+    "inbox",
+    "worktree",
+]

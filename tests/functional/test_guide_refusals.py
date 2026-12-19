@@ -4,12 +4,12 @@ Each page is written in its test, with plain shell commands that start no fgraph
 module joins no list of tests/conftest.py.
 """
 
-import os
 from pathlib import Path
 
 import pytest
 
 from tests.functional.test_guides import failures, run
+from tests.functional.test_quickstart import environment
 
 pytestmark = pytest.mark.functional
 
@@ -21,7 +21,7 @@ def page(*lines: str) -> str:
 
 def problems(base: Path, *lines: str) -> list[str]:
     """The failures of the page's commands, run in base."""
-    return failures(run(page(*lines), base, dict(os.environ)))
+    return failures(run(page(*lines), base, environment(base.parent)))
 
 
 def test_a_refused_command_with_its_line_passes(tmp_path: Path) -> None:

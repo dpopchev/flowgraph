@@ -23,6 +23,7 @@ pytestmark = pytest.mark.functional
 
 QUICKSTART = Path(__file__).parents[2] / "docs" / "quickstart.md"
 COMMANDS = 19
+CALLER_VARIABLES = {"OLDPWD", "PWD", "GIT_DIR", "GIT_WORK_TREE", "CDPATH"}
 IDENTITY = {
     "GIT_AUTHOR_NAME": "a developer",
     "GIT_AUTHOR_EMAIL": "developer@example.com",
@@ -62,7 +63,7 @@ def environment(base: Path) -> dict[str, str]:
     bin_dir = str(Path(sys.executable).parent)
     path = os.pathsep.join([bin_dir, os.environ.get("PATH", "")])
     return {
-        **os.environ,
+        **{k: v for k, v in os.environ.items() if k not in CALLER_VARIABLES},
         **IDENTITY,
         "GIT_CONFIG_GLOBAL": str(empty),
         "GIT_CONFIG_NOSYSTEM": "1",

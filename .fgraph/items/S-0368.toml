@@ -1,0 +1,26 @@
+id = "S-0368"
+state = "backlog"
+title = "A counterpart moved between two states mapped to the same bucket is in step"
+description = "The second Story of the decision of Q-0030, agreed by the developer on 2026-12-19 (mapping). Today a seen state is compared with the one name of its bucket, so the move of a team from Active to In Review is a drift and a push leaves it with a warning. It extends B-0212#3, which says the states a push or a move accepts: those mapped to the bucket the item implies, or implied before the move, are among them, and the first are not written over. The removed bucket too: a counterpart in any state mapped to removed is a removal made in the tracker, asked as S-0364 says, and is not listed as new. Adjacent scope left out: the category of the tracker."
+about = [
+    "tracker",
+    "drift",
+    "mapping",
+    "counterpart",
+]
+complexity = "medium"
+created = 2026-12-19 19:49:31+00:00
+depends_on = [
+    "S-0367",
+]
+filed_during = "Q-0030"
+
+[criterion]
+given = "A pushed record whose tracker.state-in-progress is Active and tracker.state-in-progress-also holds In Review, with a started work item whose counterpart a person moved from Active to In Review"
+when = "fgraph tracker drift is run, then fgraph tracker push"
+invariants = [
+    "The drift prints no state line for it, and says the record and the tracker are in step when nothing else differs",
+    "The push leaves the counterpart in In Review and prints no warning for it",
+    "A counterpart moved to a state of another bucket, or to one no key maps, is a drift as today",
+    "fgraph complete of the work item, once landed, still steps the counterpart from In Review to the state of completed",
+]

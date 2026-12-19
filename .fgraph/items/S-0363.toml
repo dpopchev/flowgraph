@@ -69,6 +69,16 @@ created = 2026-12-19 00:24:37+00:00
 removed = 2026-12-19 05:23:09+00:00
 reason = "Filed with no guard flag by the coordinator, though it only repairs a test the Task before it broke, so fgraph complete rightly finds its check passing before its commit and cannot complete it. Its work stays, the commit 917cd717b, and is completed by the guard Task added in its place. Removed on the word of the developer of 2026-12-19 (guard)."
 
+[[tasks]]
+id = "T-2125"
+state = "backlog"
+title = "Name the key outside in the test of the keys of the JSON of status"
+description = "Changes tests/functional/test_risks_block.py: its test that the JSON holds the open risks under a key of their own lists every key of the document, and takes the key outside that T-2123 adds, between next_to_start and ready_for_review; nothing else of the file changes. A guard, in place of T-2124: the repaired test passes on the tree before its commit, which holds the new behavior already. Its work is the commit 917cd717b, made under T-2124 with the gate passing."
+check = "uv run pytest tests/functional/test_risks_block.py -q"
+guard = true
+expected_output = "tests/functional/test_risks_block.py lists the key outside among the keys of the JSON of status"
+created = 2026-12-19 05:23:21+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "S-0363 is worked in two landings from the draft of sonnet-s0363 on main at 7545809a8: first the interim Story in which fgraph tracker pull keeps the snapshot, then S-0363 itself with the key, the block and its place in fgraph status and fgraph watch. Why: the draft changes 15 files of src, 4 of them new, more than one iteration, and each part runs alone. Chosen in the draft and kept: the snapshot is local/outside.toml of the checkout of main, TOML with the time of the read and one table for each item, written whole, read again and put back when that fails; a pull with no outside item in progress writes it with its time and no item, so the block says none seen and when, where an absent file means no pull yet; a snapshot that cannot be read ends status with status 2 naming the file, as tracker-last.toml does, and is not taken as absent; its types live in src/flowgraph/snapshot.py, since the tracker package imports the status package and status cannot import it back; the key is status.outside, 5 by default, beside status.inbox and status.risks; the block stands after In Progress and goes with it when In Progress is left out; fgraph status --board lists none, as it lists no inbox; status in a worktree reads the snapshot of the checkout of main, as it reads the inbox. Not taken: one landing; the key landed before its block, a key that nothing reads. Open: src/flowgraph/command/tracker_pull.py reaches its limit of 250 lines with this, so the next change of it moves code out. Decided by the coordinator on 2026-12-19 under F-0060#3, for the review of the developer."

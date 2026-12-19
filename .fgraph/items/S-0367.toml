@@ -25,13 +25,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2135"
-state = "started"
+state = "completed"
 title = "Add the key that lists the further states read as in progress"
 description = "The key is `tracker.state-in-progress-also`, names separated by commas as the two keys of the paths are given, compared exactly. Changes src/flowgraph/record/config_file.py (the field and its pattern), src/flowgraph/record/config_key.py, src/flowgraph/record/config_refusal.py, src/flowgraph/record/config_text.py, src/flowgraph/record/tracker.py (the lists by bucket, the bucket of a state, the clash of two keys), src/flowgraph/record/config.py (the clash raises the error of the configuration; the file stays at 250 lines or under), src/flowgraph/across/tracker_keys.py, tests/record/config/test_config_tracker_also.py (new), tests/across/test_set_setting.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, docs/reference.md (the row of the key, the two listings of the keys) and docs/domain-model.md (the list of the keys). Refused, naming both keys: a state the key of another bucket names, also when the one state key is the second to be set, and the state of its own bucket repeated in the list. A configuration edited by hand into a clash is refused by every command as any other wrong key is. What fgraph writes to the tracker does not change. Only this key is added: those of the other buckets come with the Story that reads them. Read only: tests/across/test_keys_in_docs.py, README.md."
 check = "uv run pytest -q tests/record/config/test_config_tracker_also.py tests/across/test_set_setting.py tests/across/test_show_config.py tests/across/test_keys_in_docs.py tests/functional/test_config_command.py tests/functional/test_status_configured.py"
 expected_output = "src/flowgraph/record/tracker.py reads a state of the tracker as its bucket from the keys of the configuration, and fgraph config set keeps the list and refuses a blank name and a state two keys name, writing nothing"
 created = 2026-12-19 20:09:43+00:00
 started = 2026-12-19 20:11:15+00:00
+completed = 2026-12-19 20:28:53+00:00
+commit = "0e4a9910fcd2ca9f61990067d255e79dd084125c"
 
 [[tasks]]
 id = "T-2136"

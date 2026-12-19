@@ -78,3 +78,14 @@ about = [
     "outside-item",
     "tracker",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A Task that only repairs a test an earlier Task of its work item broke is a guard and is added with the guard flag: fgraph complete judges the red of a Task by running its check on the tree before its first work commit with the test files of that commit laid over it (src/flowgraph/development/task_red.py and before_git.py, the rule of B-0122), and the repaired test passes on that tree, which already holds the new behavior. Seen on T-2124 of S-0363 on 2026-12-19: added by the coordinator with no guard flag, committed at 917cd717b with the gate passing, then refused by fgraph complete with \"exits 0 before its first work commit\"; the lane had seen the check fail before its edit, with the old test. Shown by sonnet-s0363 in a clone at d9e8ffcd8: the old test 1 failed and 13 passed, the test of 917cd717b laid over it 14 passed, the package imported from that same tree. Falsified with it: that the red run imported an older package. fgraph is right and the Task was filed wrong. Not taken: completing it another way, which no command gives."
+noted = 2026-12-19 00:40:58+00:00
+side = "process"
+about = [
+    "task",
+    "guard",
+    "check",
+]

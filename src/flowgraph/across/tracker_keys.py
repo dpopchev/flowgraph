@@ -19,6 +19,7 @@ from flowgraph.record.config_key import (
     TRACKER_TEAM,
     TRACKER_TOKEN_FILE,
     tracker_state,
+    tracker_state_also,
     tracker_tag,
     tracker_type,
 )
@@ -34,6 +35,10 @@ TRACKER_SETTINGS: tuple[tuple[str, Held], ...] = (
     *(
         (tracker_state(bucket), lambda t, bucket=bucket: t.states.get(bucket))
         for bucket in TRACKER_BUCKETS
+    ),
+    (
+        tracker_state_also("in-progress"),
+        lambda t: ", ".join(t.states_also["in-progress"]) or None,
     ),
     *((tracker_tag(kind), lambda t, kind=kind: t.tags.get(kind)) for kind in TRACKER_KINDS),
     (TRACKER_TAG_BLOCKED, lambda tracker: tracker.tag_blocked),

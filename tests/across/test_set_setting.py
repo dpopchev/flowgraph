@@ -43,3 +43,34 @@ def test_a_set_refused_saves_nothing() -> None:
     with pytest.raises(ConfigError):
         set_setting("development.parallel", "0", lambda: ENABLED, saved.append)
     assert saved == []
+
+
+def test_a_set_of_a_state_another_key_names_is_refused_naming_both_keys_and_saves_nothing() -> None:
+    saved: list[Settings] = []
+    held = {"tracker": {"state-in-progress-also": "Resolved, In Review"}}
+    with pytest.raises(ConfigError) as refused:
+        set_setting("tracker.state-completed", "Resolved", lambda: held, saved.append)
+    assert (str(refused.value), saved) == (
+        "tracker.state-completed names Resolved, which tracker.state-in-progress-also names too:"
+        " a state is one bucket",
+        [],
+    )
+
+
+def test_a_set_of_a_list_with_the_state_of_its_own_key_is_refused_saving_nothing() -> None:
+    saved: list[Settings] = []
+    held = {"tracker": {"state-in-progress": "Active"}}
+    with pytest.raises(ConfigError) as refused:
+        set_setting(
+            "tracker.state-in-progress-also", "Resolved, Active", lambda: held, saved.append
+        )
+    assert (str(refused.value), saved) == (
+        "tracker.state-in-progress-also names Active, which tracker.state-in-progress names too:"
+        " a state is one bucket",
+        [],
+    )
+
+
+def test_a_set_of_the_list_says_it_as_the_file_writes_it() -> None:
+    done = set_setting("tracker.state-in-progress-also", "Resolved,In Review", dict, lambda _: None)
+    assert done.written.out == 'set tracker.state-in-progress-also = "Resolved, In Review"\n'

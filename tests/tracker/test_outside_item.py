@@ -1,6 +1,8 @@
 """The outside items of the tracker: a counterpart under the area in progress that no item of the
 record names and no new item's tag lists, and their text, one line each."""
 
+from dataclasses import replace
+
 import pytest
 
 from flowgraph.record.tracker import Tracker
@@ -20,6 +22,7 @@ TRACKER = Tracker(
     area="Proj",
     iteration=None,
 )
+ALSO = replace(TRACKER, states_also={"in-progress": ("Resolved", "In Review")})
 NAMED = DriftRow("S-0001", "AB#2", "first", "", "in-progress")
 
 
@@ -45,6 +48,37 @@ def test_a_counterpart_not_in_progress_is_not_an_outside_item() -> None:
 
 def test_a_counterpart_in_the_removed_state_is_not_an_outside_item() -> None:
     assert outside_items_of([counterpart(state="Removed")], [NAMED], TRACKER) == ()
+
+
+@pytest.mark.parametrize("state", ["Doing", "Resolved", "In Review"])
+def test_a_counterpart_in_a_state_the_list_reads_as_in_progress_is_an_outside_item(
+    state: str,
+) -> None:
+    found = outside_items_of([counterpart(state=state)], [NAMED], ALSO)
+    assert [each.state for each in found] == [state]
+
+
+def test_a_counterpart_in_a_state_the_list_does_not_name_is_not_an_outside_item() -> None:
+    assert outside_items_of([counterpart(state="New")], [NAMED], ALSO) == ()
+
+
+def test_a_state_of_the_list_is_compared_with_its_case() -> None:
+    assert outside_items_of([counterpart(state="in review")], [NAMED], ALSO) == ()
+
+
+def test_a_state_of_the_list_is_no_outside_item_without_the_list() -> None:
+    assert outside_items_of([counterpart(state="Resolved")], [NAMED], TRACKER) == ()
+
+
+def test_the_list_alone_lists_its_states_with_the_key_of_in_progress_unset() -> None:
+    alone = replace(ALSO, states={"completed": "Done"})
+    found = outside_items_of([counterpart(state="Resolved"), counterpart("AB#8")], [NAMED], alone)
+    assert [each.name for each in found] == ["AB#7"]
+
+
+def test_the_line_of_an_item_in_a_listed_state_keeps_the_state_it_holds() -> None:
+    found = outside_items_of([counterpart(state="In Review")], [NAMED], ALSO)
+    assert outside_text(found) == "AB#7\toutside\tImpediment\tIn Review\tOutside work\n"
 
 
 def test_a_tagged_counterpart_is_left_to_its_add_line() -> None:

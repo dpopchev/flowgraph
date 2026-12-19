@@ -8,7 +8,8 @@ items come back as data and as text; nothing is read or written here.
 
 from collections.abc import Iterable
 
-from flowgraph.record.tracker import Tracker
+from flowgraph.record.listing import Bucket
+from flowgraph.record.tracker import Tracker, bucket_of
 from flowgraph.snapshot import OutsideItem
 from flowgraph.tracker.drift import DriftRow
 from flowgraph.tracker.port import Seen
@@ -22,15 +23,14 @@ def _tags(tags: str) -> list[str]:
 def outside_items_of(
     seen: Iterable[Seen], rows: Iterable[DriftRow], tracker: Tracker
 ) -> tuple[OutsideItem, ...]:
-    """The items of the tracker in the state tracker.states names in progress that no row names
+    """The items of the tracker in a state read as in progress (bucket_of) that no row names
     and that tracker.tag_new does not list, in the order seen."""
-    in_progress = tracker.states.get("in-progress")
     named = {row.name for row in rows}
     return tuple(
         OutsideItem(str(each.name), each.type, each.state, each.title, each.changed_by)
         for each in seen
         if str(each.name) not in named
-        and each.state == in_progress
+        and bucket_of(tracker, each.state) == Bucket.IN_PROGRESS.value
         and tracker.tag_new not in _tags(each.tags)
     )
 

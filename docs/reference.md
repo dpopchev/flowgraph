@@ -5903,7 +5903,8 @@ nothing for it and the next push creates no second counterpart.
 
 An item of the tracker that no item of the record names is an outside item.
 `fgraph tracker pull` lists each one in the state `tracker.state-in-progress`
-names, after the new items: its external name, `outside`, its type, its state and
+names or in a state `tracker.state-in-progress-also` lists, after the new items:
+its external name, `outside`, its type, its state and
 its title, as the tracker gives them, tab-separated. fgraph maps neither the type
 nor the state and writes nothing to the tracker or the record for it. It keeps each
 one it read in progress in `local/outside.toml`, a file outside git, with the time of
@@ -5914,6 +5915,26 @@ listed, and one tagged `tracker.tag-new` is listed by its add line, as above:
 fgraph tracker pull
 # AB#7	outside	Impediment	Doing	Outside work
 ```
+
+A team whose process has more than one state for work in progress, as Agile with
+`Active` and `Resolved`, lists the others beside the one fgraph writes:
+
+```sh
+fgraph config set tracker.state-in-progress Active
+fgraph config set tracker.state-in-progress-also "Resolved, In Review"
+fgraph tracker pull
+# AB#7	outside	Issue	In Review	Outside work
+```
+
+`tracker.state-in-progress` stays the one state fgraph writes for an item in
+progress. The list is read for the outside items alone today: the counterpart of an
+item of the record is compared with the one state key still. A state is compared as
+written, with its case. A state of the list that a `tracker.state-*` key names is
+refused, whichever of the two is set last, naming both keys and changing nothing;
+two `tracker.state-*` keys may name one state, and the first of backlog, in progress,
+completed and removed reads it. A name in the list is not blank; a name that holds
+a comma cannot be listed. An fgraph of an earlier release refuses every command in
+a record that holds the key, naming it as no key of the configuration.
 
 A counterpart moved to the state `tracker.state-removed` names is asked, as any
 other state is, `S-0002	AB#3	state	To Do	Removed	Ada	2026-12-11 10:00`.
@@ -6239,6 +6260,7 @@ fgraph config show
 # tracker.state-in-progress = none
 # tracker.state-completed = none
 # tracker.state-removed = none
+# tracker.state-in-progress-also = none
 # tracker.tag-feature = none
 # tracker.tag-story = none
 # tracker.tag-bug = none
@@ -6342,6 +6364,7 @@ fgraph config show
 # tracker.state-in-progress = none
 # tracker.state-completed = none
 # tracker.state-removed = none
+# tracker.state-in-progress-also = none
 # tracker.tag-feature = none
 # tracker.tag-story = none
 # tracker.tag-bug = none
@@ -6406,6 +6429,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.state-in-progress` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-in-progress "To Do"` |
 | `tracker.state-completed` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-completed "To Do"` |
 | `tracker.state-removed` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-removed "To Do"` |
+| `tracker.state-in-progress-also` | states of the tracker read as in progress beside `tracker.state-in-progress`, separated by commas; a name that holds a comma cannot be listed | `fgraph config set tracker.state-in-progress-also "Resolved, In Review"` |
 | `tracker.tag-feature` | a tag of the tracker | `fgraph config set tracker.tag-feature feature` |
 | `tracker.tag-story` | a tag of the tracker | `fgraph config set tracker.tag-story story` |
 | `tracker.tag-bug` | a tag of the tracker | `fgraph config set tracker.tag-bug bug` |

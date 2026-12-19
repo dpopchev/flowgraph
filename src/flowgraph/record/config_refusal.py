@@ -57,6 +57,7 @@ _PATH = "a path"
 # What the tracker keys take, whether their value is no text or a blank one.
 _TYPE = "a type name"
 _STATE = "a state name"
+_STATES = "state names separated by commas"
 _TAG = "a tag"
 _AREA = "an area path"
 _ITERATION = "an iteration path"
@@ -84,6 +85,7 @@ _TAKES_BY_KEY = {
     "tracker.state-in-progress": _STATE,
     "tracker.state-completed": _STATE,
     "tracker.state-removed": _STATE,
+    "tracker.state-in-progress-also": _STATES,
     "tracker.tag-feature": _TAG,
     "tracker.tag-story": _TAG,
     "tracker.tag-bug": _TAG,

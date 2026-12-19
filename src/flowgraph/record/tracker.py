@@ -4,9 +4,10 @@ Split from `flowgraph.record.config`, which builds the configuration and holds i
 """
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from flowgraph.record.config_file import Resolution, TrackerName, TrackerTable
+from flowgraph.record.config_key import tracker_state, tracker_state_also
 
 
 @dataclass(frozen=True)
@@ -26,6 +27,50 @@ class Tracker:
     tag_new: str = "fgraph"
     resolution_text: Resolution = Resolution.ASK
     team: str | None = None
+    # The further states read as each bucket; the state of `states` is the one written.
+    states_also: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
+
+
+def bucket_of(tracker: Tracker, state: str) -> str | None:
+    """The bucket a state seen in the tracker is read as, None when no key maps it.
+
+    The READ side of the mapping: the state of `states` and each of `states_also` of a bucket,
+    compared exactly, case kept. `states` alone is the state written for a bucket. Where two
+    state keys name one state, the first bucket in the order backlog, in progress, completed,
+    removed is given.
+    """
+    for bucket in (*tracker.states, *tracker.states_also):
+        if state == tracker.states.get(bucket) or state in tracker.states_also.get(bucket, ()):
+            return bucket
+    return None
+
+
+def _split(text: str | None) -> tuple[str, ...]:
+    """The names of a list of states: split on commas, each stripped; none for none."""
+    return () if text is None else tuple(each.strip() for each in text.split(","))
+
+
+def mapping_clash(table: TrackerTable) -> str | None:
+    """The line that says one state is named under two keys, None when none is.
+
+    Only the list is judged: a state of it that a state key names, the key of its own bucket
+    included, is refused naming both keys. Two state keys may name one state, as a record of
+    an earlier release may hold, and a state repeated in the list is no clash.
+    """
+    keys = {
+        tracker_state("backlog"): table.state_backlog,
+        tracker_state("in-progress"): table.state_in_progress,
+        tracker_state_also("in-progress"): None,
+        tracker_state("completed"): table.state_completed,
+        tracker_state("removed"): table.state_removed,
+    }
+    also = tracker_state_also("in-progress")
+    for state in _split(table.state_in_progress_also):
+        clash = [key for key, held in keys.items() if held == state]
+        if clash:
+            first, second = sorted((also, clash[0]), key=list(keys).index)
+            return f"{second} names {state}, which {first} names too: a state is one bucket"
+    return None
 
 
 def make_tracker(table: TrackerTable) -> Tracker:
@@ -66,4 +111,5 @@ def make_tracker(table: TrackerTable) -> Tracker:
         tag_new=table.tag_new,
         resolution_text=table.resolution_text,
         team=table.team,
+        states_also={"in-progress": _split(table.state_in_progress_also)},
     )

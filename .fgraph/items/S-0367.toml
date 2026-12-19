@@ -25,18 +25,36 @@ invariants = [
 
 [[tasks]]
 id = "T-2135"
-state = "backlog"
+state = "completed"
 title = "Add the key that lists the further states read as in progress"
 description = "The key is `tracker.state-in-progress-also`, names separated by commas as the two keys of the paths are given, compared exactly. Changes src/flowgraph/record/config_file.py (the field and its pattern), src/flowgraph/record/config_key.py, src/flowgraph/record/config_refusal.py, src/flowgraph/record/config_text.py, src/flowgraph/record/tracker.py (the lists by bucket, the bucket of a state, the clash of two keys), src/flowgraph/record/config.py (the clash raises the error of the configuration; the file stays at 250 lines or under), src/flowgraph/across/tracker_keys.py, tests/record/config/test_config_tracker_also.py (new), tests/across/test_set_setting.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, docs/reference.md (the row of the key, the two listings of the keys) and docs/domain-model.md (the list of the keys). Refused, naming both keys: a state the key of another bucket names, also when the one state key is the second to be set, and the state of its own bucket repeated in the list. A configuration edited by hand into a clash is refused by every command as any other wrong key is. What fgraph writes to the tracker does not change. Only this key is added: those of the other buckets come with the Story that reads them. Read only: tests/across/test_keys_in_docs.py, README.md."
 check = "uv run pytest -q tests/record/config/test_config_tracker_also.py tests/across/test_set_setting.py tests/across/test_show_config.py tests/across/test_keys_in_docs.py tests/functional/test_config_command.py tests/functional/test_status_configured.py"
 expected_output = "src/flowgraph/record/tracker.py reads a state of the tracker as its bucket from the keys of the configuration, and fgraph config set keeps the list and refuses a blank name and a state two keys name, writing nothing"
 created = 2026-12-19 20:09:43+00:00
+started = 2026-12-19 20:11:15+00:00
+completed = 2026-12-19 20:28:53+00:00
+commit = "0e4a9910fcd2ca9f61990067d255e79dd084125c"
 
 [[tasks]]
 id = "T-2136"
-state = "backlog"
+state = "completed"
 title = "Read the listed states as in progress for the outside items"
 description = "Changes src/flowgraph/tracker/outside_item.py, tests/tracker/test_outside_item.py, tests/functional/test_tracker_pull_also.py (new, the criterion with its three invariants) and docs/reference.md (the paragraph of the outside items with an example of the Agile process; a state is read as one bucket; a name that holds a comma cannot be listed; an earlier release of fgraph refuses every command in a record that holds the key), and may change, where the gate asks it, the files of the Task before: src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config_refusal.py, src/flowgraph/record/config_text.py, src/flowgraph/record/tracker.py, src/flowgraph/record/config.py, src/flowgraph/across/tracker_keys.py, tests/record/config/test_config_tracker_also.py, tests/across/test_set_setting.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py and docs/domain-model.md. The page says that the list is read for the outside items and that a counterpart of an item of the record is compared with the one state key still. No id of the record is added to the pages. Read only: src/flowgraph/command/tracker_pull.py, tests/tracker/moved.py, tests/tracker/pushed.py, tests/tracker/started.py. Out of bounds: the drift, the push and the removed state, the Story after this one."
 check = "uv run pytest -q tests/tracker/test_outside_item.py tests/functional/test_tracker_pull_also.py tests/functional/test_tracker_pull_outside.py tests/functional/test_tracker_pull_snapshot.py"
 expected_output = "src/flowgraph/tracker/outside_item.py lists as outside each item whose state is read as in progress by the key or its list, the line and the snapshot with the state the item holds"
 created = 2026-12-19 20:09:51+00:00
+started = 2026-12-19 20:29:03+00:00
+completed = 2026-12-19 20:56:25+00:00
+commit = "7e86b089b84e95266431162734cb29ab27b46089"
+
+[[tasks]]
+id = "T-2137"
+state = "completed"
+title = "Keep two state keys that name one state accepted"
+description = "A record whose `tracker.state-completed` and `tracker.state-removed` are both Done works on 0.69.0, and the clash of T-2135 ends every command on it with status 2 (run by the coordinator on 2026-12-19). Changes src/flowgraph/record/tracker.py (the clash is judged only where the list is one of the two keys), tests/record/config/test_config_tracker_also.py (two state keys with one state are taken; a state of the list that any state key names is refused, whichever key is set last), tests/functional/test_tracker_pull_also.py (a record that held two keys on one state before still runs the pull), tests/across/test_set_setting.py (where a test of T-2135 holds the refusal of two state keys), src/flowgraph/record/config.py (its docstring; 250 lines or under) and docs/reference.md (the sentence on what is refused), and may change, where the gate asks it, the files of the two Tasks before: src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config_refusal.py, src/flowgraph/record/config_text.py, src/flowgraph/across/tracker_keys.py, src/flowgraph/tracker/outside_item.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, tests/tracker/test_outside_item.py and docs/domain-model.md. Where two state keys name one state, the function that reads a state gives the first bucket in the order backlog, in progress, completed, removed; its docstring and a test say so. Read only: tests/functional/test_readme.py."
+check = "uv run pytest -q tests/record/config/test_config_tracker_also.py tests/functional/test_tracker_pull_also.py"
+expected_output = "src/flowgraph/record/tracker.py refuses a state of the list that a state key names too, and takes two state keys that name the same state, as a record of today may hold"
+created = 2026-12-19 20:58:27+00:00
+started = 2026-12-19 20:59:00+00:00
+completed = 2026-12-19 21:22:03+00:00
+commit = "cca768a04fa98ffc4d79a699cfd1d776abc8ffbf"

@@ -32,13 +32,14 @@ commit = "0fa93d35aac103b0349de4a18483352c02be8a35"
 
 [[tasks]]
 id = "T-2133"
-state = "backlog"
+state = "started"
 title = "Add the test of the inbox fgraph status lists in a worktree"
 description = "Changes tests/functional/test_inbox_above_backlog.py, and may change, where the gate asks it, the files of the Task before: docs/reference.md, docs/domain-model.md and tests/functional/test_inbox_page_worktree.py. A guard: the command does this today and no test holds it. The record is one on git with a started work item, a note in the inbox of the checkout and another in that of the worktree, made with the helpers the functional tests have for a repository of git. Read only: tests/functional/command.py, tests/functional/test_start_overlap.py."
 check = "uv run pytest tests/functional/test_inbox_above_backlog.py -q"
 guard = true
 expected_output = "tests/functional/test_inbox_above_backlog.py holds that fgraph status in a worktree of a work item lists the note of the checkout of main and not that of the worktree"
 created = 2026-12-19 08:32:23+00:00
+started = 2026-12-19 19:39:18+00:00
 
 [[knowledge]]
 kind = "decision"

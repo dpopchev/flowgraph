@@ -6239,6 +6239,7 @@ fgraph config show
 # tracker.state-in-progress = none
 # tracker.state-completed = none
 # tracker.state-removed = none
+# tracker.state-in-progress-also = none
 # tracker.tag-feature = none
 # tracker.tag-story = none
 # tracker.tag-bug = none
@@ -6342,6 +6343,7 @@ fgraph config show
 # tracker.state-in-progress = none
 # tracker.state-completed = none
 # tracker.state-removed = none
+# tracker.state-in-progress-also = none
 # tracker.tag-feature = none
 # tracker.tag-story = none
 # tracker.tag-bug = none
@@ -6406,6 +6408,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `tracker.state-in-progress` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-in-progress "To Do"` |
 | `tracker.state-completed` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-completed "To Do"` |
 | `tracker.state-removed` | a state of the tracker, as `To Do` | `fgraph config set tracker.state-removed "To Do"` |
+| `tracker.state-in-progress-also` | states of the tracker read as in progress beside `tracker.state-in-progress`, separated by commas; a name that holds a comma cannot be listed | `fgraph config set tracker.state-in-progress-also "Resolved, In Review"` |
 | `tracker.tag-feature` | a tag of the tracker | `fgraph config set tracker.tag-feature feature` |
 | `tracker.tag-story` | a tag of the tracker | `fgraph config set tracker.tag-story story` |
 | `tracker.tag-bug` | a tag of the tracker | `fgraph config set tracker.tag-bug bug` |

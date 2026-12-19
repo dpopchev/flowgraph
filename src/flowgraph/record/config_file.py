@@ -108,6 +108,13 @@ class TrackerTable(_Table):
     state_in_progress: str | None = Field(default=None, alias="state-in-progress", pattern=r"\S")
     state_completed: str | None = Field(default=None, alias="state-completed", pattern=r"\S")
     state_removed: str | None = Field(default=None, alias="state-removed", pattern=r"\S")
+    # State names separated by commas, each with a character other than a blank: further states of
+    # the tracker read as in progress, as the state of the key is.
+    state_in_progress_also: str | None = Field(
+        default=None,
+        alias="state-in-progress-also",
+        pattern=r"^[^,]*[^,\s][^,]*(,[^,]*[^,\s][^,]*)*$",
+    )
     # A text that holds a character other than a blank: the area and the iteration of the record.
     area: str | None = Field(default=None, pattern=r"\S")
     iteration: str | None = Field(default=None, pattern=r"\S")

@@ -58,6 +58,7 @@ PURPOSE: Mapping[str, str] = {
     "tracker.state-in-progress": f"The state of the counterpart of an item in-progress{_UNSET}.",
     "tracker.state-completed": f"The state of the counterpart of a completed item{_UNSET}.",
     "tracker.state-removed": f"The state of the counterpart of a removed item{_UNSET}.",
+    "tracker.state-in-progress-also": f"Further states read as in progress, by commas{_UNSET}.",
     "tracker.tag-feature": f"The tag of the counterpart of a Feature{_UNSET}.",
     "tracker.tag-story": f"The tag of the counterpart of a Story{_UNSET}.",
     "tracker.tag-bug": f"The tag of the counterpart of a Bug{_UNSET}.",

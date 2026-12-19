@@ -63,7 +63,7 @@ from flowgraph.record.listing import (
     make_watch_shows,
 )
 from flowgraph.record.time_zone import TimeZone, make_time_zone
-from flowgraph.record.tracker import Tracker, make_tracker
+from flowgraph.record.tracker import Tracker, make_tracker, mapping_clash
 
 # The dotted names of the keys, offered here as the importers name them; defined in config_key.
 DELIVERY_APPROVER = config_key.DELIVERY_APPROVER
@@ -130,8 +130,8 @@ def make_config(text: str) -> Config:
     value is of another type than the key takes, a count below 1, no way of merging, a blank
     gate, a bump without {version}, a blank install or archive path, no word of a tag or no age in
     days, and when the text is no TOML; naming both keys when it turns the development on with the
-    commits off, or the trunk with a parallel above 1; on the trunk the parallel left out is 1, with
-    the development off too.
+    commits off, the trunk with a parallel above 1, or a state two tracker keys name; on the
+    trunk the parallel left out is 1, with the development off too.
     """
     try:
         held = ConfigFile.model_validate(tomllib.loads(text))
@@ -144,6 +144,8 @@ def make_config(text: str) -> Config:
             f"{DEVELOPMENT_ENABLED} is true while {GIT_COMMIT} is false:"
             " the development needs the commits of the record"
         )
+    if (clash := mapping_clash(held.tracker)) is not None:
+        raise ConfigError(clash)
     most = held.development.parallel
     command = held.development.gate
     mode = held.development.mode
@@ -178,9 +180,8 @@ def make_config(text: str) -> Config:
         main=held.delivery.main,
         approver=held.delivery.approver,
     )
-    git = Git(commit=held.git.commit)
     return Config(
-        git=git,
+        git=Git(commit=held.git.commit),
         development=development,
         delivery=delivery,
         archive=make_archive(held.archive),

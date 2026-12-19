@@ -90,6 +90,11 @@ def tracker_state(bucket: str) -> str:
     return f"tracker.state-{bucket}"
 
 
+def tracker_state_also(bucket: str) -> str:
+    """The key that lists further states of the tracker read as that bucket."""
+    return f"{tracker_state(bucket)}-also"
+
+
 # The key that turns the commits of the record off, as a refusal names it.
 GIT_COMMIT = "git.commit"
 

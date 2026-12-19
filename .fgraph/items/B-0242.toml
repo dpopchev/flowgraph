@@ -19,3 +19,12 @@ observed = "In the worktree of a work item fgraph status exits 0 and prints Inbo
 expected = "fgraph context exits 0 and prints Inbox (1) with 2026-01-01-note.md, the note of the checkout of main, as fgraph status does."
 steps = "git init -q -b main\ngit commit -q --allow-empty -m init\nfgraph init\nfgraph config set development.enabled true\necho local/ > .gitignore\ngit add .gitignore\ngit commit -q -m ignore\nfgraph add story \"A file a exists\" --given \"no file a\" --when \"the file is added\" --then \"a exists\"\nfgraph add task \"Add the file a\" --parent S-0001 --output \"file a\" --check \"test -f a\"\nfgraph start S-0001\nmkdir -p local/inbox\necho \"a note\" > local/inbox/2026-01-01-note.md\ncd \"$(git worktree list --porcelain | sed -n 's/^worktree //p' | tail -n 1)\"\nmkdir -p local/inbox\necho \"a second note\" > local/inbox/2026-01-02-second.md\nfgraph status\nfgraph context"
 seen_on = "0.69.0"
+
+[[tasks]]
+id = "T-2142"
+state = "backlog"
+title = "List the inbox of the checkout of main in fgraph context from a worktree"
+description = "Changes src/flowgraph/development/worktrees.py (the inbox is read beside the record of main for a worktree on the branch of a work item, the way the terms of main are read there; the rest of what context prints stays), tests/functional/test_inbox_above_backlog.py (two new tests: fgraph context in a worktree, and the tool context of fgraph mcp), tests/functional/test_inbox_page_worktree.py (the sentence each page holds), docs/reference.md (the sentence at the notes above the Backlog and the one at fgraph context) and docs/domain-model.md (the item of the notes above the Backlog). Read only: src/flowgraph/store/inbox.py, src/flowgraph/store/store.py, src/flowgraph/status/view.py, tests/functional/command.py. Out of bounds: the record, the Backlog and the knowledge that context reads in a worktree."
+check = "uv run pytest -q tests/functional/test_inbox_above_backlog.py tests/functional/test_inbox_page_worktree.py"
+expected_output = "src/flowgraph/development/worktrees.py gives fgraph context, run in the worktree of a work item, the notes of local/inbox in the checkout of main, as fgraph status gives them"
+created = 2026-12-19 22:20:23+00:00

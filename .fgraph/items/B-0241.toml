@@ -1,5 +1,5 @@
 id = "B-0241"
-state = "backlog"
+state = "started"
 title = "fgraph tracker push steps every counterpart the tracker still holds, also when one is gone"
 description = "Met by drafter sonnet-s0361 on 2026-12-19 on the fakes, the stepping of src/flowgraph/tracker/ run over a fake send that answers 404; not seen on a real tracker, where what a deleted item answers is still to be confirmed. A move of the item, as fgraph start, is not stopped by it: it exits 0 with the warning that the tracker was not reached and names fgraph tracker push as the way to bring them in step, which then fails. Open for its draft: the exit status of a push that met a gone counterpart, whether that warning of a move should name the counterpart as gone, and whether a 404 alone means gone. Once S-0361 lands, fgraph tracker drift names the gone counterparts of the open items."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-19 08:23:37+00:00
+started = 2026-12-19 23:22:51+00:00
+agent = "sonnet-b0241"
 filed_during = "S-0361"
 
 [criterion]

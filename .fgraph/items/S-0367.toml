@@ -49,10 +49,12 @@ commit = "7e86b089b84e95266431162734cb29ab27b46089"
 
 [[tasks]]
 id = "T-2137"
-state = "started"
+state = "completed"
 title = "Keep two state keys that name one state accepted"
 description = "A record whose `tracker.state-completed` and `tracker.state-removed` are both Done works on 0.69.0, and the clash of T-2135 ends every command on it with status 2 (run by the coordinator on 2026-12-19). Changes src/flowgraph/record/tracker.py (the clash is judged only where the list is one of the two keys), tests/record/config/test_config_tracker_also.py (two state keys with one state are taken; a state of the list that any state key names is refused, whichever key is set last), tests/functional/test_tracker_pull_also.py (a record that held two keys on one state before still runs the pull), tests/across/test_set_setting.py (where a test of T-2135 holds the refusal of two state keys), src/flowgraph/record/config.py (its docstring; 250 lines or under) and docs/reference.md (the sentence on what is refused), and may change, where the gate asks it, the files of the two Tasks before: src/flowgraph/record/config_file.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config_refusal.py, src/flowgraph/record/config_text.py, src/flowgraph/across/tracker_keys.py, src/flowgraph/tracker/outside_item.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, tests/tracker/test_outside_item.py and docs/domain-model.md. Where two state keys name one state, the function that reads a state gives the first bucket in the order backlog, in progress, completed, removed; its docstring and a test say so. Read only: tests/functional/test_readme.py."
 check = "uv run pytest -q tests/record/config/test_config_tracker_also.py tests/functional/test_tracker_pull_also.py"
 expected_output = "src/flowgraph/record/tracker.py refuses a state of the list that a state key names too, and takes two state keys that name the same state, as a record of today may hold"
 created = 2026-12-19 20:58:27+00:00
 started = 2026-12-19 20:59:00+00:00
+completed = 2026-12-19 21:22:03+00:00
+commit = "cca768a04fa98ffc4d79a699cfd1d776abc8ffbf"

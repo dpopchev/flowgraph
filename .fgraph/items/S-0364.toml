@@ -1,5 +1,5 @@
 id = "S-0364"
-state = "backlog"
+state = "started"
 title = "A removal made in the tracker is asked before fgraph takes it"
 description = "The third Story of the tree of Q-0028, agreed by the developer on 2026-12-18: it replaces the part of S-0286#2, agreed on 2026-12-11, by which a removal made in the tracker is taken with no question. Kept of S-0286#2: the blocked tag is the one tag that is a drift, a block and an unblock are taken under every resolution with who and when, and any other state is asked or put back. Under the resolution tracker the removal is taken as today, under record it is put back. At its landing S-0286#2 is superseded by the line that says so, and the sentence of S-0286#1 on a removal with it. Its criterion is run against a tracker and writes to counterparts of its own throwaway items alone, on the word of the developer. Adjacent scope left out: a counterpart deleted or moved out of the area, which is S-0361."
 about = [
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-18 21:35:11+00:00
+started = 2026-12-19 06:13:48+00:00
+agent = "sonnet-s0364"
 filed_during = "Q-0028"
 amends = "S-0286"
 

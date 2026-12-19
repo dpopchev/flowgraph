@@ -24,9 +24,12 @@ invariants = [
 
 [[tasks]]
 id = "T-2126"
-state = "backlog"
+state = "completed"
 title = "Write the snapshot beside its file and put it in place by one replace"
 description = "Changes src/flowgraph/tracker/snapshot_file.py and tests/tracker/test_snapshot.py. write_snapshot writes the new content to a file beside the snapshot in the same folder, reads that file again as a snapshot, and only then replaces the snapshot with it in one step; the put-back of today and the read of the earlier content go, since a content that is no snapshot never reaches the path. A write, a re-read or a replace that fails removes the file beside it, leaves the earlier snapshot byte for byte and raises the error that names the file; an error of the system is raised as that error too. read_snapshot and the re-read share one parse. The tests: a reader called at the replace, the one call that touches the path, gets the earlier snapshot; a write that fails leaves the earlier file byte for byte; it leaves no file beside it; the two tests of a re-read that is refused keep what they hold, the first renamed from puts_the_earlier_file_back to leaves_the_earlier_file_byte_for_byte, their seam moved to where the new re-read is made. Read only: src/flowgraph/snapshot.py, tests/tracker/test_pull_snapshot.py, tests/functional/test_tracker_pull_snapshot.py, tests/functional/test_status_outside.py, which pass unchanged. Out of bounds: the pages, which do not say how the file is written, and the other files fgraph writes in place."
 check = "uv run pytest -q tests/tracker/test_snapshot.py::test_a_reader_at_the_replace_gets_the_earlier_snapshot tests/tracker/test_snapshot.py::test_a_write_that_fails_leaves_the_earlier_file_byte_for_byte tests/tracker/test_snapshot.py::test_a_write_that_fails_leaves_no_file_beside_it"
 expected_output = "src/flowgraph/tracker/snapshot_file.py writes the snapshot to a file beside local/outside.toml, reads that file again, then puts it in place by one replace, so a reader gets the earlier snapshot or the new one"
 created = 2026-12-19 05:43:37+00:00
+started = 2026-12-19 05:44:32+00:00
+completed = 2026-12-19 05:59:57+00:00
+commit = "51e32e8241d3be72ea5e5dcf0c1f31098a2a5b60"

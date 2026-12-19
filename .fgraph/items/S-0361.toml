@@ -35,10 +35,12 @@ commit = "03478042f16c9c6225a1d416e6edb6faf020c719"
 
 [[tasks]]
 id = "T-2130"
-state = "started"
+state = "completed"
 title = "Print the gone counterparts in fgraph tracker drift and fgraph tracker pull"
 description = "Changes src/flowgraph/tracker/new_lines.py (the text of the gone and the text of the gone and the new together), src/flowgraph/tracker/said.py, src/flowgraph/command/tracker_pull.py (250 lines or under), src/flowgraph/parser/tracker.py (the help of drift and pull), docs/reference.md, docs/domain-model.md, tests/functional/test_tracker_drift_gone.py (new, the criterion), tests/tracker/test_pull_gone.py (new), tests/tracker/test_new_lines.py and tests/tracker/test_pull_risk.py, and may change, where the gate asks it, the files of the Task before: src/flowgraph/tracker/drift.py, src/flowgraph/tracker/pull.py, src/flowgraph/tracker/pull_moves.py, tests/tracker/test_drift_gone.py and tests/tracker/test_drift.py. The line is the id, a tab, the external name, a tab and gone, after the drifts and before the new items. The pull lists it under ask, record and tracker, with ids given and beside a drift it takes; nothing is written to the record or the tracker for it, the exit status is 0, and the line that the record and the tracker are in step is not printed beside it. Six tests of tests/tracker/test_pull_risk.py hold one counterpart of two Risks in their read, so the other now reads as gone: their reads are given both counterparts and their asserts stay as they are. docs/reference.md says which items are judged, that the read cannot tell a counterpart deleted from one moved out of the area, and that a tracker.area changed to another area prints the line for every open item; no id of the record is added to the pages. Read only: src/flowgraph/record/listing.py. Out of bounds: a push or a move that meets a gone counterpart."
 check = "uv run pytest tests/functional/test_tracker_drift_gone.py tests/tracker/test_pull_gone.py tests/tracker/test_new_lines.py tests/tracker/test_pull_risk.py -q && grep -qF \"whose counterpart the read of the area did not return\" docs/reference.md"
 expected_output = "fgraph tracker drift, through src/flowgraph/tracker/said.py, prints the id, the external name and the word gone for each counterpart that is gone, and fgraph tracker pull lists the same line, with nothing written for it by either"
 created = 2026-12-19 08:23:12+00:00
 started = 2026-12-19 08:27:45+00:00
+completed = 2026-12-19 08:46:31+00:00
+commit = "e7b9a27ca7a0968c17b4dd014ad38a1ebbf846b2"

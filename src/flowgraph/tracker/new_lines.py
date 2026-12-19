@@ -1,6 +1,8 @@
-"""The line of a counterpart no item of the record names: its kind read back, its add line.
+"""The lines of a counterpart gone from the area, and of one no item of the record names: its
+kind read back, its add line.
 
-Pure: the new items and the tracker table are given, the text comes back; nothing is written.
+Pure: the gone and the new items and the tracker table are given, the text comes back;
+nothing is written.
 """
 
 import shlex
@@ -8,7 +10,7 @@ from collections.abc import Container, Iterable
 
 from flowgraph.record.tracker import Tracker
 from flowgraph.spike.description import missing_lines
-from flowgraph.tracker.drift import Found, New
+from flowgraph.tracker.drift import Found, Gone, New
 from flowgraph.tracker.plain_text import taken_text
 from flowgraph.tracker.port import Seen
 
@@ -85,3 +87,15 @@ def new_text(found: Iterable[Found], tracker: Tracker, removed: Container[str] =
         line = line if kind in (None, "risk") else [*line, add_line(kind, each)]
         lines.append("\t".join(line) + "\n")
     return "".join(lines)
+
+
+def gone_text(found: Iterable[Found]) -> str:
+    """One line per counterpart gone among the drifts found: the item's id, its external name
+    and the word gone, tab-separated."""
+    return "".join(f"{each.id}\t{each.name}\tgone\n" for each in found if isinstance(each, Gone))
+
+
+def listed_text(found: Iterable[Found], tracker: Tracker, removed: Container[str] = ()) -> str:
+    """The lines a read lists besides the drifts: the counterparts gone, then the new items."""
+    found = list(found)
+    return gone_text(found) + new_text(found, tracker, removed)

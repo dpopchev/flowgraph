@@ -4,8 +4,8 @@ import pytest
 
 from flowgraph.record.config_file import TrackerName
 from flowgraph.record.tracker import Tracker
-from flowgraph.tracker.drift import Drift, New
-from flowgraph.tracker.new_lines import add_line, kind_of, new_text
+from flowgraph.tracker.drift import Drift, Gone, New
+from flowgraph.tracker.new_lines import add_line, gone_text, kind_of, listed_text, new_text
 
 TRACKER = Tracker(
     TrackerName.AZURE_DEVOPS,
@@ -132,3 +132,26 @@ def test_a_new_item_of_an_unmapped_type_is_a_line_with_no_add_line() -> None:
 def test_a_drift_is_no_new_line() -> None:
     drift = Drift("S-0001", "AB#7", "title", "a", "b", "Ada", "2026-12-11T10:00:00Z")
     assert new_text((drift,), TRACKER) == ""
+
+
+def test_a_gone_counterpart_is_no_new_line() -> None:
+    assert new_text((Gone("S-0001", "AB#7"),), TRACKER) == ""
+
+
+def test_a_gone_counterpart_is_one_line_with_its_id_its_name_and_the_word_gone() -> None:
+    assert gone_text([Gone("S-0001", "AB#7"), Gone("S-0002", "AB#8")]) == (
+        "S-0001\tAB#7\tgone\nS-0002\tAB#8\tgone\n"
+    )
+
+
+def test_a_drift_and_a_new_item_are_no_gone_line() -> None:
+    drift = Drift("S-0001", "AB#7", "title", "A", "B", "Ada", "2026-12-11T10:00:00Z")
+    assert gone_text([drift, New("AB#9", "Made", "Issue", "fgraph", "")]) == ""
+
+
+def test_the_gone_are_listed_before_the_new_items() -> None:
+    found = [New("AB#9", "Made by hand", "Issue", "fgraph", ""), Gone("S-0001", "AB#7")]
+    assert [line.split("\t")[:2] for line in listed_text(found, TRACKER).splitlines()] == [
+        ["S-0001", "AB#7"],
+        ["AB#9", "new"],
+    ]

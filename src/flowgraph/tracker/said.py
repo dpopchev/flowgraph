@@ -29,7 +29,7 @@ from flowgraph.tracker.last import (
     restore_last,
     write_last,
 )
-from flowgraph.tracker.new_lines import new_text, removed_names
+from flowgraph.tracker.new_lines import listed_text, removed_names
 from flowgraph.tracker.port import OpenTracker, TokenRefusedError, TrackerError
 from flowgraph.tracker.push import PushRow, access_of, token_refused
 from flowgraph.tracker.step import steps_of
@@ -141,7 +141,8 @@ def drift_said(
 
     Reads the counterparts under tracker.area, else the area of tracker.team (read once),
     through the tracker open_tracker opens and
-    compares them with the items that name them and with what the push last kept. It writes
+    compares them with the items that name them and with what the push last kept; an item in
+    Backlog or started whose counterpart is not among them is printed as gone. It writes
     nothing and takes no lock. Off main it raises NotOnMainError, as the push does. Raises
     ConfigError naming tracker.area (and the team) when neither gives one, or another key
     unset, TokenMissingError for a token file missing,
@@ -156,7 +157,7 @@ def drift_said(
         raise token_refused(refused, config.tracker) from refused
     found = drifts_of(drift_rows(store), kept, seen, config.tracker)
     drifts = [each for each in found if isinstance(each, Drift)]
-    listed = new_text(found, config.tracker, removed_names(seen, config.tracker))
+    listed = listed_text(found, config.tracker, removed_names(seen, config.tracker))
     text = (drift_text(drifts, config.time.zone) if drifts else "") + listed
     return Said(text or IN_STEP)
 

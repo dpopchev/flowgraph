@@ -3461,6 +3461,12 @@ and its merge tool.
   the area that no item names and that carries the tag `tracker.tag-new` names
   (by default `fgraph`, matched whole) as new, and writes nothing; a person
   opts an item in by tagging it (B-0164#2).
+- A counterpart is gone when the item in Backlog or started that names it has
+  none among the counterparts the read of the area returned: it was deleted or
+  moved out of the area, and the read cannot tell which. `fgraph tracker drift`
+  lists it as the id, the external name and `gone`, after the drifts, and
+  `fgraph tracker pull` lists it too, under every resolution, and writes nothing
+  for it. A completed or removed item is not judged.
 - A drift of a title or a description is resolved by `fgraph tracker pull`
   under the resolution `tracker.resolution-text` names (S-0285#1): `tracker`,
   the item takes the text of its counterpart, a started one with a deviation, a

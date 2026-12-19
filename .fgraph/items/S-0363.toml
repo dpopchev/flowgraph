@@ -71,13 +71,14 @@ reason = "Filed with no guard flag by the coordinator, though it only repairs a 
 
 [[tasks]]
 id = "T-2125"
-state = "backlog"
+state = "started"
 title = "Name the key outside in the test of the keys of the JSON of status"
 description = "Changes tests/functional/test_risks_block.py: its test that the JSON holds the open risks under a key of their own lists every key of the document, and takes the key outside that T-2123 adds, between next_to_start and ready_for_review; nothing else of the file changes. A guard, in place of T-2124: the repaired test passes on the tree before its commit, which holds the new behavior already. Its work is the commit 917cd717b, made under T-2124 with the gate passing."
 check = "uv run pytest tests/functional/test_risks_block.py -q"
 guard = true
 expected_output = "tests/functional/test_risks_block.py lists the key outside among the keys of the JSON of status"
 created = 2026-12-19 05:23:21+00:00
+started = 2026-12-19 05:23:30+00:00
 
 [[knowledge]]
 kind = "decision"

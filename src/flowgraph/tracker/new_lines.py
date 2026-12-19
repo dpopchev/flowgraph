@@ -8,7 +8,7 @@ from collections.abc import Container, Iterable
 
 from flowgraph.record.tracker import Tracker
 from flowgraph.spike.description import missing_lines
-from flowgraph.tracker.drift import Drift, New
+from flowgraph.tracker.drift import Found, New
 from flowgraph.tracker.plain_text import taken_text
 from flowgraph.tracker.port import Seen
 
@@ -72,7 +72,7 @@ def removed_names(seen: Iterable[Seen], tracker: Tracker) -> frozenset[str]:
     )
 
 
-def new_text(found: Iterable[Drift | New], tracker: Tracker, removed: Container[str] = ()) -> str:
+def new_text(found: Iterable[Found], tracker: Tracker, removed: Container[str] = ()) -> str:
     """One line per new item among the drifts found, but a counterpart in the removed state:
     its name, new, its title and its add line, tab-separated; an unmapped type gives the line
     with no add line."""

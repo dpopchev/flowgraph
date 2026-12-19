@@ -30,7 +30,7 @@ from flowgraph.record.listing import Bucket
 from flowgraph.snapshot import Snapshot
 from flowgraph.store.store import HELD_KINDS, OpenStore, Store, open_files
 from flowgraph.tracker import push_rows
-from flowgraph.tracker.drift import Drift, DriftRow, New, drifts_of, shown_at
+from flowgraph.tracker.drift import Drift, DriftRow, Found, New, drifts_of, shown_at
 from flowgraph.tracker.last import (
     LAST,
     Last,
@@ -129,7 +129,7 @@ def _take(each: Taken, started: bool, held: Store, now: Now, zone: tzinfo) -> No
 
 
 def answered(
-    found: Iterable[Drift | New],
+    found: Iterable[Found],
     rows: Iterable[DriftRow],
     seen: Iterable[Seen],
     resolution: Resolution,

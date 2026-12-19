@@ -3577,8 +3577,8 @@ nor toward the top of the heading.
 `fgraph watch` follows the record live: a frame opens with one line of its
 own, the work items of the record completed of those it holds and
 the time of the frame, and a second, `record: <path>`, the record it reads:
-the `.fgraph` the run reads, the record of main on main and that worktree's own
-in a worktree of a work item. Then it lists what `fgraph status` lists: the block of the open
+the `.fgraph` the run reads, the record of main, on main and in a worktree of a work item alike.
+Then it lists what `fgraph status` lists: the block of the open
 Risks, `Risks (n)`, whatever `watch.buckets` says (S-0325), then the buckets
 `watch.buckets` names; the line is cut to the width and counts toward the
 height as any other, so on a short terminal the block is kept before the Backlog. Watch writes a frame, waits 5 seconds and writes the

@@ -4,6 +4,7 @@ Pure: the snapshot of the last pull, the top and the time of the run are given; 
 and no clock, so the block is the same bytes at one time.
 """
 
+from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any
 
@@ -11,6 +12,15 @@ from flowgraph.snapshot import Snapshot, snapshot_table
 
 # The heading of the block; the key of the JSON that holds the same items is `outside`.
 OUTSIDE_HEADING = "Outside in progress"
+
+
+@dataclass(frozen=True)
+class Outside:
+    """The snapshot of the last pull, none when no pull kept one, and the time of the run its age
+    runs to."""
+
+    snapshot: Snapshot | None
+    at: datetime
 
 
 def age_text(elapsed: timedelta) -> str:

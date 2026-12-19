@@ -61,8 +61,8 @@ def tops_asked(configured: Tops, *, every: bool, backlog: bool) -> Tops:
     """The tops a command asks for: every item when every, else those the configuration sets.
 
     The Backlog alone is listed whole when backlog is set; every lifts the blocks Risks, Inbox
-    and Outside too. A flag of a command wins over a key of the configuration for that run (the Decision of
-    2026-11-23 on S-0136).
+    and Outside too. A flag of a command wins over a key of the configuration for that run (the
+    Decision of 2026-11-23 on S-0136).
     """
     if every:
         return WHOLE

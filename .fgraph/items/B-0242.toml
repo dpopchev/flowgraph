@@ -1,0 +1,21 @@
+id = "B-0242"
+state = "backlog"
+title = "fgraph context in a worktree lists the inbox fgraph status lists there"
+description = "Found by drafter haiku-b0240 on 2026-12-19 while drafting B-0240, run in a throwaway repository with these steps. The expected follows the reason of B-0240#1: a note left for the session lies in the checkout of main. It matters to a session that starts in a worktree, since it begins with fgraph context and would miss a note. Its Task also corrects the sentence on fgraph context that B-0240 writes in docs/reference.md and docs/domain-model.md, which says what the command does until then. Where in the code the two part was not traced."
+about = [
+    "inbox",
+    "worktree",
+    "context",
+]
+complexity = "low"
+created = 2026-12-19 08:32:14+00:00
+depends_on = [
+    "B-0240",
+]
+filed_during = "B-0240"
+
+[criterion]
+observed = "In the worktree of a work item fgraph status exits 0 and prints Inbox (1) with 2026-01-01-note.md, the note of the checkout of main, and fgraph context exits 0 and prints Inbox (1) with 2026-01-02-second.md, the note of the worktree."
+expected = "fgraph context exits 0 and prints Inbox (1) with 2026-01-01-note.md, the note of the checkout of main, as fgraph status does."
+steps = "git init -q -b main\ngit commit -q --allow-empty -m init\nfgraph init\nfgraph config set development.enabled true\necho local/ > .gitignore\ngit add .gitignore\ngit commit -q -m ignore\nfgraph add story \"A file a exists\" --given \"no file a\" --when \"the file is added\" --then \"a exists\"\nfgraph add task \"Add the file a\" --parent S-0001 --output \"file a\" --check \"test -f a\"\nfgraph start S-0001\nmkdir -p local/inbox\necho \"a note\" > local/inbox/2026-01-01-note.md\ncd \"$(git worktree list --porcelain | sed -n 's/^worktree //p' | tail -n 1)\"\nmkdir -p local/inbox\necho \"a second note\" > local/inbox/2026-01-02-second.md\nfgraph status\nfgraph context"
+seen_on = "0.69.0"

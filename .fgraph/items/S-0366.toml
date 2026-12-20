@@ -20,3 +20,14 @@ invariants = [
     "Every other line of a .gitignore that exists is kept as it was",
     "A second fgraph init adds no second line",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The line that keeps local/ out of git goes into the one .gitignore of the repository, at its root; fgraph writes no second .gitignore. Why: the developer wants one file that says what git ignores. Not taken: a small local/.gitignore written by fgraph over its own files, which would leave the file of the person alone and reach a repository made before. Decided by the developer on 2026-12-20."
+noted = 2026-12-20 00:05:37+00:00
+side = "project"
+about = [
+    "repository",
+    "snapshot",
+    "inbox",
+]

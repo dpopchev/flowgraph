@@ -54,14 +54,17 @@ def beside_link(folder: Path) -> Path:
 
 
 def shared_ignores(work_tree: Path, folder: Path) -> bool:
-    """Adapter: True when a .gitignore of the work tree ignores a file under the folder.
+    """Adapter: True when a .gitignore of the work tree ignores the folder, or a file under it.
 
-    Read by `git check-ignore -v -z --no-index --stdin` with the global ignore file turned off,
-    the path given and the answer read as bytes; the rule git answers by must come from a file
-    named .gitignore and must not be a re-include, as `!local/`, which git prints and exits 0
-    for. Raises GitError naming the command when git cannot tell.
+    A folder that is a symbolic link is asked by its own path, which git can answer for; any
+    other folder by a file under it, which need not exist. Read by `git check-ignore -v -z
+    --no-index --stdin` with the global ignore file turned off, the path given and the answer
+    read as bytes; the rule git answers by must come from a file named .gitignore and must not
+    be a re-include, as `!local/`, which git prints and exits 0 for. Raises GitError naming the
+    command when git cannot tell.
     """
-    probe = beside_link(folder) / PROBE
+    place = beside_link(folder)
+    probe = place if folder.is_symlink() else place / PROBE
     command = [
         "git",
         "-c",
@@ -106,21 +109,21 @@ def restore(path: Path, old: bytes | None) -> None:
 def ignore_folder(work_tree: Path, folder: Path) -> IgnoreChange | None:
     """Adapter: add the line of the folder to the .gitignore of the top; None when ignored.
 
-    Nothing is written when the rules the repository shares ignore the folder already. A file
-    that is a symbolic link, which git does not read, or that cannot be read or written is left
-    as it is, `written` False, and so is a folder that is itself a symbolic link, which git
-    cannot look beyond. Only the path above the folder is resolved. Raises GitError when git
-    cannot tell what it ignores.
+    Nothing is written when the rules the repository shares ignore the folder already, a link
+    included, and nothing is said. A file that is a symbolic link, which git does not read, or
+    that cannot be read or written is left as it is, `written` False; so is a folder that is
+    itself a symbolic link the rules do not ignore. Only the path above the folder is resolved.
+    Raises GitError when git cannot tell what it ignores.
     """
     top = work_tree.resolve()
     path = top / GITIGNORE
     place = beside_link(folder)
     line = "/" + escaped(place.relative_to(top).as_posix()) + "/"
+    if shared_ignores(work_tree, folder):
+        return None
     if folder.is_symlink():
         why = f"{folder.name} is a symbolic link"
         return IgnoreChange(path, line, False, False, why, lambda: None)
-    if shared_ignores(work_tree, folder):
-        return None
     if path.is_symlink():
         return IgnoreChange(path, line, False, False, "it is a symbolic link", lambda: None)
     status = run_git(top, "status", "--porcelain", "-z", "--untracked-files=all", "--", GITIGNORE)

@@ -236,3 +236,48 @@ class TestIgnoreFolder:
         (checkout / "a1").mkdir()
         ignore_folder(checkout, checkout / "a[1]" / "local")
         assert not shared_ignores(checkout, checkout / "a1" / "local")
+
+
+class TestALocalThatIsASymbolicLink:
+    @pytest.fixture
+    def link(self, checkout: Path, tmp_path: Path) -> Path:
+        """A local that is a symbolic link to a folder outside the repository."""
+        (tmp_path / "away").mkdir()
+        (checkout / "local").symlink_to(tmp_path / "away")
+        return checkout / "local"
+
+    @pytest.mark.parametrize("text", ["local\n", "/local\n"])
+    def test_a_rule_that_names_the_link_takes_no_line(
+        self, checkout: Path, link: Path, text: str
+    ) -> None:
+        holding(checkout, text)
+        assert ignore_folder(checkout, link) is None
+
+    @pytest.mark.parametrize("text", ["local/\n", "/local/\n"])
+    def test_a_rule_that_names_only_a_folder_does_not_ignore_the_link(
+        self, checkout: Path, link: Path, text: str
+    ) -> None:
+        holding(checkout, text)
+        assert not shared_ignores(checkout, link)
+
+    @pytest.mark.parametrize("text", ["local/\n", "/local/\n"])
+    def test_a_link_the_rules_do_not_ignore_is_named_by_the_change(
+        self, checkout: Path, link: Path, text: str
+    ) -> None:
+        holding(checkout, text)
+        change = ignore_folder(checkout, link)
+        assert change is not None and change.why_not == "local is a symbolic link"
+
+    def test_a_later_re_include_takes_the_link_back_in_and_it_is_named(
+        self, checkout: Path, link: Path
+    ) -> None:
+        holding(checkout, "local\n!local\n")
+        change = ignore_folder(checkout, link)
+        assert change is not None and change.why_not == "local is a symbolic link"
+
+    def test_a_link_to_nothing_that_a_rule_names_takes_no_line(
+        self, checkout: Path, tmp_path: Path
+    ) -> None:
+        (checkout / "local").symlink_to(tmp_path / "nothing")
+        holding(checkout, "local\n")
+        assert ignore_folder(checkout, checkout / "local") is None

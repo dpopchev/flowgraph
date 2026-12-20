@@ -19,9 +19,12 @@ seen_on = "8812c04a9"
 
 [[tasks]]
 id = "T-2147"
-state = "backlog"
+state = "completed"
 title = "Ask git of a local that is a symbolic link before naming it"
 description = "Changes src/flowgraph/development/gitignore_git.py (the one function that asks git takes the path of a link itself and a file under any other folder; git is asked before the warning), tests/development/commit/test_gitignore_git.py, tests/functional/test_init_gitignore.py and docs/reference.md (the sentence on a local/ that is a symbolic link at fgraph init). A pattern with a slash at its end names a folder alone, so a link is still listed by git status there and the warning stays. Out of bounds: the words of the warning and a line for a link."
 check = "uv run pytest -q tests/development/commit/test_gitignore_git.py tests/functional/test_init_gitignore.py"
 expected_output = "src/flowgraph/development/gitignore_git.py asks git of a folder that is a symbolic link by the path of the link, so fgraph init prints the line of the record alone where the .gitignore ignores it"
 created = 2026-12-20 19:14:26+00:00
+started = 2026-12-20 19:14:48+00:00
+completed = 2026-12-20 19:19:10+00:00
+commit = "2b30c10be2e439cf00f18e65925e14d882ec4ecf"

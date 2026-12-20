@@ -21,6 +21,15 @@ invariants = [
     "A second fgraph init adds no second line",
 ]
 
+[[tasks]]
+id = "T-2145"
+state = "backlog"
+title = "Add the adapter that asks git and writes the .gitignore line of a folder"
+description = "Changes src/flowgraph/development/gitignore_git.py (new), src/flowgraph/development/work_tree.py (the callable and its binding), src/flowgraph/development/no_steps.py (the default that ignores no folder) and tests/development/commit/test_gitignore_git.py (new, over real git in a temporary folder). The global ignore of the person and .git/info/exclude do not count, since the team does not share them; a rule that takes the folder back in does not count as ignoring it. Read only: src/flowgraph/development/ignore_git.py, src/flowgraph/development/git_command.py, src/flowgraph/development/commit_git.py. Out of bounds: fgraph init, and a second file of ignore rules anywhere."
+check = "uv run pytest -q tests/development/commit/test_gitignore_git.py"
+expected_output = "src/flowgraph/development/gitignore_git.py tells whether the .gitignore files of the repository ignore a folder and adds its line to the one at the root, every other byte kept, given to its callers as a callable of the work tree"
+created = 2026-12-20 00:29:19+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The line that keeps local/ out of git goes into the one .gitignore of the repository, at its root; fgraph writes no second .gitignore. Why: the developer wants one file that says what git ignores. Not taken: a small local/.gitignore written by fgraph over its own files, which would leave the file of the person alone and reach a repository made before. Decided by the developer on 2026-12-20."

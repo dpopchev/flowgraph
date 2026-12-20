@@ -59,3 +59,19 @@ about = [
     "snapshot",
     "inbox",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph init adds the line of local/ to the one .gitignore at the root of the repository, once and only where the .gitignore files of the repository do not ignore it, and commits that file with the record only when it was absent, or tracked with no change not committed; else the line is added and one warning says the file is not committed. Why: the inbox and the snapshot live under local/ and must not show in git status, and the work of the person in that file is never committed by fgraph. The global ignore file and .git/info/exclude do not count, since the team does not share them. Not taken: a second .gitignore under local/ (S-0366#1, the developer); leaving a changed file alone with a warning, after which local/ still shows; a line where git ignores the record, read as a private setup; a line for a repository whose record exists, which fgraph init refuses. Decided by the coordinator on 2026-12-20 at the landing of S-0366, from the draft and the lane of sonnet-s0366, for the review of the developer."
+noted = 2026-12-20 19:12:16+00:00
+mark = "standing"
+side = "project"
+about = [
+    "repository",
+    "snapshot",
+    "inbox",
+]
+governs = [
+    "src/flowgraph/development/gitignore_git.py",
+    "src/flowgraph/parser/init.py",
+]

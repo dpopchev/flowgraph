@@ -5757,6 +5757,28 @@ fgraph tracker push
 # [WARN] S-0001 AB#3 left as it is: it is Removed in the tracker, the record implies Doing -- fgraph tracker pull resolves it
 ```
 
+A counterpart the tracker does not hold is named as gone. Azure DevOps answers 404 to the read
+of a work item that was deleted and to one the token cannot read, so the push says neither. It
+prints one line for the item, steps the counterparts after it, creates nothing in its place and
+keeps the name on the item. The line comes at every push while the counterpart is gone, also for
+a completed or a removed item. The exit stays 0:
+
+```sh
+fgraph tracker push
+# [WARN] S-0002 AB#2 gone: the tracker does not hold it, deleted or out of reach of the token -- nothing is created in its place
+```
+
+`.fgraph/tracker-last.toml` keeps what it held of that counterpart. A wrong organization or
+project answers 404 to every read as well. So a push whose steps the tracker held none of, with
+two or more counterparts named before the push, ends with exit 2 and one line that tells to check
+`tracker.organization` and `tracker.project`. It prints no line for each counterpart then. What
+the push created before is kept and committed. A counterpart the push created counts as held only
+when its step found it. When another step fails after a counterpart is gone or left as it is,
+the push prints their lines, then the failure, and exits 2. Any other answer, a refused token, a
+status other than 404 or a failure to reach the tracker, ends the push with exit 2 as before. A
+move whose step meets a gone counterpart stands as it does for any failure, with the line that
+the tracker was not reached.
+
 A push that would create a counterpart while git has no identity to commit with exits 2
 with the one line of a refused commit before it creates anything, so the tracker is left as it
 was.

@@ -16,6 +16,7 @@ from flowgraph.tracker.port import (
     Completed,
     Counterpart,
     ExternalName,
+    GoneError,
     MergeKind,
     Port,
     PullRequest,
@@ -101,6 +102,9 @@ class FakeTracker:
     """Each area the counterparts are read under, in order."""
     failure: TrackerError | None = None
     """The error the team read raises instead of giving the defaults, when set."""
+    gone: frozenset[str] = frozenset()
+    """The names of the counterparts the tracker does not hold: a step of one raises GoneError,
+    as the port of Azure DevOps does for a 404 to the read."""
 
     def open(self, access: TrackerAccess) -> Port:
         """Open the tracker: the access is kept, and the calls of this fake given."""
@@ -186,7 +190,9 @@ class FakeTracker:
 
     def step(self, each: Step) -> None:
         """Keep the state and the tags of the name, a state read_as lists left as it is; a write
-        is recorded only when they differ."""
+        is recorded only when they differ; a counterpart gone raises GoneError."""
+        if each.name in self.gone:
+            raise GoneError(f"GET {each.name} returned 404")
         before = self.held.get(each.name, ("", frozenset[str]()))
         tags = {tag for tag in (each.kind_tag,) if tag is not None}
         tags |= {each.blocked_tag} if each.blocked else set()

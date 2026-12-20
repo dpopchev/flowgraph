@@ -13,6 +13,11 @@ agent = "haiku-b0244"
 commit = "175b3353d"
 filed_during = "S-0366"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on 2026-12-20 on main at 175b3353d, the steps in new repositories of real git, 1 run each. With the pattern local in .gitignore and local a symbolic link, fgraph init exits 0 and prints the line of the record alone, git status --short prints nothing and .gitignore is still the one line local. With the pattern local/, which names a folder alone, fgraph init exits 0 and still warns \"/local/ is not added to PATH/.gitignore: local is a symbolic link\", and git status lists ?? local."
+on = 2026-12-20 19:22:43+00:00
+
 [criterion]
 observed = "fgraph init exits 0, prints the line of the record and \"fgraph: warning: /local/ is not added to PATH/.gitignore: local is a symbolic link\", though the .gitignore ignores the link and git status lists nothing."
 expected = "fgraph init exits 0 and prints the line of the record alone; the .gitignore is left as it was. A link the repository does not ignore is still named by the warning."

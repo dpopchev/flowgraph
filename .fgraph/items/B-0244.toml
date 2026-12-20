@@ -1,5 +1,5 @@
 id = "B-0244"
-state = "started"
+state = "completed"
 title = "fgraph init says nothing of a local that is a symbolic link the repository ignores already"
 description = "Found by lane sonnet-s0366 on 2026-12-20. ignore_folder of src/flowgraph/development/gitignore_git.py looks whether the folder is a link before it asks git, since git refuses a path beyond a link; git can be asked of the path of the link itself. Nothing is written wrongly: the warning alone is not needed."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-20 19:09:28+00:00
 started = 2026-12-20 19:14:27+00:00
+completed = 2026-12-20 19:22:19+00:00
 agent = "haiku-b0244"
+commit = "175b3353d"
 filed_during = "S-0366"
 
 [criterion]

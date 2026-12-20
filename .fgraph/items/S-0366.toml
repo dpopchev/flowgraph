@@ -30,6 +30,15 @@ check = "uv run pytest -q tests/development/commit/test_gitignore_git.py"
 expected_output = "src/flowgraph/development/gitignore_git.py tells whether the .gitignore files of the repository ignore a folder and adds its line to the one at the root, every other byte kept, given to its callers as a callable of the work tree"
 created = 2026-12-20 00:29:19+00:00
 
+[[tasks]]
+id = "T-2146"
+state = "backlog"
+title = "Add the line of local/ to the .gitignore in fgraph init"
+description = "Changes src/flowgraph/parser/init.py, tests/functional/test_init_gitignore.py (new), docs/reference.md (fgraph init, the inbox, the snapshot, and what a repository with a record made before does by hand), docs/domain-model.md, README.md, docs/quickstart.md, docs/agents.md, docs/guides/plan-and-deliver.md, docs/guides/knowledge-and-decisions.md, docs/guides/vocabulary-and-business-model.md, docs/guides/in-sync-with-the-code.md, docs/guides/working-with-ai-agents.md and docs/guides/teams-and-releases.md (the printed line of fgraph init in each). A .gitignore with changes not committed gets the line, is not committed and is named by one warning; a refused commit puts the file back; a second fgraph init is refused as today and writes nothing; outside git nothing is written. Read only: src/flowgraph/development/gitignore_git.py, src/flowgraph/development/work_tree.py, src/flowgraph/development/commit.py, tests/parser/test_init_record.py, tests/functional/test_init_refused.py, tests/functional/command.py, tests/functional/test_guides.py, tests/functional/test_readme.py, tests/functional/test_quickstart.py, tests/functional/test_agents.py. Out of bounds: a warning of fgraph tracker pull, and a line for a repository whose record exists."
+check = "uv run pytest -q tests/functional/test_init_gitignore.py tests/parser/test_init_record.py tests/functional/test_init_refused.py && grep -q 'gitignore: added /local/' docs/reference.md"
+expected_output = "src/flowgraph/parser/init.py adds /local/ once to the .gitignore at the root of the repository where the repository does not ignore it yet, commits it with the record when the file held no other change, and prints one line that says so"
+created = 2026-12-20 00:29:26+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "The line that keeps local/ out of git goes into the one .gitignore of the repository, at its root; fgraph writes no second .gitignore. Why: the developer wants one file that says what git ignores. Not taken: a small local/.gitignore written by fgraph over its own files, which would leave the file of the person alone and reach a repository made before. Decided by the developer on 2026-12-20."

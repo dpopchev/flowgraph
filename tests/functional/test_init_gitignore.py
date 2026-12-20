@@ -85,16 +85,19 @@ class TestARepositoryWithNoGitignore:
 
 
 class TestAGitignoreThatIgnoresLocalAlready:
-    @pytest.fixture
-    def outcome(self, checkout: Path) -> Outcome:
+    @pytest.fixture(params=["folder", "link"])
+    def outcome(self, checkout: Path, tmp_path: Path, request: pytest.FixtureRequest) -> Outcome:
         committed(checkout, b"build/\nlocal\n")
+        if request.param == "link":
+            (tmp_path / "away").mkdir()
+            (checkout / "local").symlink_to(tmp_path / "away")
         return init(checkout)
 
     def test_leaves_it_byte_for_byte(self, outcome: Outcome, checkout: Path) -> None:
         assert (checkout / ".gitignore").read_bytes() == b"build/\nlocal\n"
 
-    def test_prints_the_record_alone(self, outcome: Outcome, checkout: Path) -> None:
-        assert outcome.out == f"record: {checkout / '.fgraph'}\n"
+    def test_prints_the_record_alone_and_no_warning(self, outcome: Outcome, checkout: Path) -> None:
+        assert (outcome.out, outcome.err) == (f"record: {checkout / '.fgraph'}\n", "")
 
 
 class TestAGitignoreThatDoesNot:

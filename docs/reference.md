@@ -6108,8 +6108,9 @@ added once: a `.gitignore` that ignores `local/` already is left as it is, and a
 global ignore file and `.git/info/exclude` do not count, since the rest of the team does not
 read them. A `.gitignore` with changes not committed, or that git does not track yet, gets the
 line but is not committed, and `fgraph init` says so in one warning. A `.gitignore` that is a
-symbolic link, or that cannot be written, is left as it is, and so is a `local/` that is a
-symbolic link; one warning names it and the exit status stays 0. A commit that git refuses
+symbolic link, or that cannot be written, is left as it is. A `local/` that is a symbolic link
+gets no line either; one warning names it, unless the `.gitignore` ignores the link already,
+and then nothing is said. The exit status stays 0. A commit that git refuses
 puts the `.gitignore` back as it was. Nothing is added outside a git work tree, or where git
 ignores the record. A `local/` that git tracks already still gets the line, with no warning.
 A repository that holds a record already is refused, so it gets no line: add `/local/` to its

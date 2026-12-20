@@ -59,3 +59,14 @@ governs = [
     "src/flowgraph/tracker/stepping.py",
     "src/flowgraph/tracker/said.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "What Azure DevOps answers to the read of a deleted work item, and of one in a wrong project, is not confirmed: B-0241 takes a 404 as gone from memory of the service and from the fakes alone. If a deleted item answers otherwise, fgraph tracker push ends at it as it did on 0.69.0. One throwaway item created, pushed to and deleted in a real project would settle it, on the word of the developer. Found by drafter sonnet-b0241 on 2026-12-20."
+noted = 2026-12-20 00:06:10+00:00
+mark = "open"
+side = "project"
+about = [
+    "tracker",
+    "counterpart",
+]

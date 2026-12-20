@@ -14,6 +14,11 @@ agent = "sonnet-b0241"
 commit = "faa263a53"
 filed_during = "S-0361"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0241 on 2026-12-20 on the src of faa263a53, on the fakes and not on a real tracker, two pushes each. With AB#2 of S-0001 gone and AB#3 out of step the push exits 0, prints one line \"[WARN] S-0001 AB#2 gone: the tracker does not hold it, deleted or out of reach of the token -- nothing is created in its place\", steps AB#3, creates nothing, keeps the external name and the entry of .fgraph/tracker-last.toml; the second push prints the same line and writes nothing. The same with the gone one that of a removed Bug. Over the port of Azure DevOps with a send that answers 404 to the read of item 2: GET 1, 2, 3 and a PATCH of 3, no POST, exit 0. With all three gone it exits 2, \"the tracker holds none of the 3 counterparts of the record -- check tracker.organization and tracker.project of the configuration\". A completed item was not run apart. What the real service answers for a deleted item stays open (B-0241#2)."
+on = 2026-12-20 00:08:15+00:00
+
 [criterion]
 observed = "fgraph tracker push exits 2 at the first counterpart the tracker does not hold and prints \"fgraph: error: GET .../workitems/3?api-version=7.1 returned 404 -- the names of the counterparts created are kept: none\". The counterparts after it are not stepped, .fgraph/tracker-last.toml is not written for them, and it fails the same way at every later push, also when the gone counterpart is that of a completed or a removed item."
 expected = "fgraph tracker push steps every counterpart the tracker holds and keeps what it stepped in .fgraph/tracker-last.toml; each counterpart that is gone is named in one line with the id of its item, and is not created again."

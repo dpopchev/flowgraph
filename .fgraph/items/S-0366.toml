@@ -1,5 +1,5 @@
 id = "S-0366"
-state = "started"
+state = "completed"
 title = "fgraph init keeps local/ out of git"
 description = "Filed on the word of the developer of 2026-12-19 (go with the suggestions), for the open finding S-0365#1: the snapshot of fgraph tracker pull and the inbox both live under local/ and depend on git ignoring it, and fgraph init writes no .gitignore today. Open for its draft: whether the line is committed by fgraph init with the record, and what a repository made before this gets, a line of fgraph init run again or a warning of the pull. Adjacent scope left out: a pull that looks whether local/ is ignored."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-19 05:59:19+00:00
 started = 2026-12-20 00:29:35+00:00
+completed = 2026-12-20 19:11:59+00:00
 agent = "sonnet-s0366"
+commit = "7343e15be"
 filed_during = "S-0365"
 
 [criterion]

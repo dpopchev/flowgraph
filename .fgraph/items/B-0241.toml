@@ -75,3 +75,16 @@ about = [
     "tracker",
     "counterpart",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Azure DevOps answers 404 to the read of a deleted work item, and fgraph raises GoneError on it, as B-0241#1 takes it: seen on 2026-12-20 on the real project of the developer, on the throwaway item AB#4044 of S-0364, deleted to the recycle bin and read once by stepped_by. The body says \"TF401232: Work item 4044 does not exist, or you do not have permissions to read it\", so the service itself does not tell a deleted item from one the token cannot read. A batch read of that id alone answers 404 as well. Not seen: what a wrong project answers. Run by sonnet-b0241 on the word of the developer."
+noted = 2026-12-20 19:33:46+00:00
+side = "project"
+about = [
+    "tracker",
+    "counterpart",
+]
+supersedes = [
+    "B-0241#2",
+]

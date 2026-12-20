@@ -43,3 +43,19 @@ created = 2026-12-19 23:22:43+00:00
 started = 2026-12-19 23:27:04+00:00
 completed = 2026-12-19 23:50:58+00:00
 commit = "a02a85fea7eeff2cf33c850229d79c0a5a922955"
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph tracker push steps every counterpart the tracker holds and names each one that is gone in one [WARN] line, exit 0: it creates none in its place and keeps the external name on the item and its entry of .fgraph/tracker-last.toml. Gone is a 404 to the read of the counterpart and no other answer, and the line says deleted or out of reach of the token, never deleted alone. A push that finds none held, with two or more counterparts named before it, ends as failed with status 2 and names tracker.organization and tracker.project. Why: the push ended at the first 404 and stepped none after it, at every later push, and a wrong organization or project may answer 404 to every read. Not taken: a match on the words of the answer, which nobody has checked; exit 2 for one gone; silence for a completed or a removed item; taking the name off the item; a move or the put-back of a pull that steps over one, which take it as any failure. Decided by the coordinator on 2026-12-20 at the landing of B-0241, from the draft and the lane of sonnet-b0241, for the review of the developer."
+noted = 2026-12-20 00:06:01+00:00
+mark = "standing"
+side = "project"
+about = [
+    "tracker",
+    "counterpart",
+]
+governs = [
+    "src/flowgraph/tracker/azure_step.py",
+    "src/flowgraph/tracker/stepping.py",
+    "src/flowgraph/tracker/said.py",
+]

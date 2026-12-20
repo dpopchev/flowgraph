@@ -15,6 +15,11 @@ agent = "sonnet-s0366"
 commit = "7343e15be"
 filed_during = "S-0365"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0366 on 2026-12-20 on the src of 7343e15be, five new repositories of real git, 1 run each, local/inbox/a.md and local/outside.toml made after fgraph init. Invariant 1: with no .gitignore, with build/ and no line end, and with a change not committed, /local/ is there once, init exits 0 and prints \"gitignore: added /local/ to PATH/.gitignore\", and git status lists no file under local/; the first two are committed with the record, the third is left not committed with one warning. Invariant 2: local/ alone, and local/ among CRLF lines, keep the same sha256 and init prints the line of the record alone. Invariant 3: build/ and the change of the person are kept; build/ gets the line end it lacked. Invariant 4: a second fgraph init exits 2, \"holds a record already\", and the file is the same."
+on = 2026-12-20 19:12:58+00:00
+
 [criterion]
 given = "A repository of git with no .gitignore, or with one that does not ignore local/"
 when = "fgraph init is run"

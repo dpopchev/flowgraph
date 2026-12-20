@@ -92,3 +92,15 @@ governs = [
 supersedes = [
     "B-0212#3",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The four rules the coordinator decided for the review of the developer are accepted as written: S-0366#2 (the line of local/ in the .gitignore), S-0367#1 (two state keys may name one state), S-0368#1 (the states a push or a move accepts) and B-0241#1 (a counterpart that is gone). S-0369 stays in Backlog until a project is worked with whose states cannot be listed by hand, and R-0001 stays open. Accepted by the developer on 2026-12-20 after the release of 0.70.0 (go with suggestions)."
+noted = 2026-12-20 19:31:31+00:00
+side = "project"
+about = [
+    "tracker",
+    "mapping",
+    "counterpart",
+    "repository",
+]

@@ -30,12 +30,14 @@ from flowgraph.development import (
 )
 from flowgraph.development.branch import MAIN
 from flowgraph.development.git_command import has_identity
+from flowgraph.development.gitignore_git import IgnoreChange, ignore_folder
 from flowgraph.development.ignore_git import IgnoreRule, ignore_rule
 from flowgraph.development.no_steps import (
     checks_out_no_tests,
     checks_out_nothing,
     holds_no_branch,
     holds_nowhere,
+    ignores_no_folder,
     ignores_nothing,
     keeps_sha,
     knows_identity,
@@ -90,6 +92,10 @@ class WorkTree:
     ignores: Callable[[Path], bool] = ignores_nothing
     """ignores(path) -> True when a rule git reads names the path, tracked or not | False |
     refuses: a path outside the work tree."""
+    ignore_folder: Callable[[Path], IgnoreChange | None] = ignores_no_folder
+    """ignore_folder(folder) -> None: the .gitignore files of the work tree ignore a file under
+    the folder, nothing written | the line of the folder added to the .gitignore of the top, as
+    gitignore_git says | refuses: git cannot tell."""
     changed_files: Callable[[str], list[str] | None] = knows_no_commit
     """changed_files(commit) -> the paths from the top the commit changed, a merge by what it
     brought to its first parent | None: git knows no commit of that sha."""
@@ -229,6 +235,7 @@ def open_git(directory: Path) -> WorkTree | None:
         checked_out_at=partial(before_git.checked_out_at, top),
         checked_out_with_tests=partial(before_git.checked_out_with_tests, top),
         ignore_rule=partial(ignore_rule, top),
+        ignore_folder=partial(ignore_folder, top),
         holds_in=partial(done_git.ref_holds, top),
         tracking_ref=partial(done_git.tracking_ref, top),
         short_sha=partial(commit_git.short_sha, top),

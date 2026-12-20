@@ -18,6 +18,12 @@ def ignores_nothing(path: Path) -> bool:
     return False
 
 
+def ignores_no_folder(folder: Path) -> None:
+    """The `ignore_folder` of a work tree built without it: it writes no line, as when the
+    repository ignores the folder already."""
+    return None
+
+
 def names_no_rule(path: Path) -> IgnoreRule | None:
     """The `ignore_rule` of a work tree built without it: no rule is read for a path."""
     return None

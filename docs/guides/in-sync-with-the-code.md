@@ -65,6 +65,7 @@ the package of the shop that bills.
 git init -q -b main
 fgraph init
 # record: <path>/.fgraph
+# gitignore: added /local/ to <path>/.gitignore
 mkdir -p src/shop/billing
 printf 'CURRENCY = "EUR"\n' > src/shop/billing/currency.py
 ```

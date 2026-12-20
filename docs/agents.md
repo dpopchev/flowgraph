@@ -19,6 +19,7 @@ repository, fgraph the record and one work item with one Task, started.
 git init -q -b main
 fgraph init
 # record: <path>/.fgraph
+# gitignore: added /local/ to <path>/.gitignore
 fgraph add story "Raise the greetings hello.sh prints from none to one" --given "a checkout" --when "sh hello.sh runs" --then "it prints hello"
 # added S-0001
 fgraph add task "Add hello.sh, which prints hello" --parent S-0001 --output "created: hello.sh"

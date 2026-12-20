@@ -63,6 +63,7 @@ a Then, and its Task names the file it makes and the check that proves it.
 git init -q -b main
 fgraph init
 # record: <path>/.fgraph
+# gitignore: added /local/ to <path>/.gitignore
 fgraph config set development.enabled true
 # set development.enabled = true
 fgraph add term greeting --means "the one line hello.sh prints"

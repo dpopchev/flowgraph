@@ -73,6 +73,7 @@ to you, so upgrade fgraph before you go on.
 git init -q -b main
 fgraph init
 # record: <path>/.fgraph
+# gitignore: added /local/ to <path>/.gitignore
 fgraph --version
 # fgraph <version>
 ```

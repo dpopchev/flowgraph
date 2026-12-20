@@ -95,6 +95,7 @@ commit for it.
 git init -q -b main
 fgraph init
 # record: <path>/.fgraph
+# gitignore: added /local/ to <path>/.gitignore
 fgraph config set development.enabled true
 # set development.enabled = true
 fgraph add term menu --means "the drinks of the bar, each with its price"

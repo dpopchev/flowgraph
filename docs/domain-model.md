@@ -700,7 +700,8 @@ of work item. The developer said so on 2026-11-21.
   first bucket. In a worktree of a work item, `fgraph status`, a frame of
   `fgraph watch` and `fgraph context` each list the notes of local/inbox in the
   checkout of main. Nothing shows when it is absent or empty, and the JSON of
-  status holds no such key.
+  status holds no such key. `fgraph init` keeps local/ out of git by a line of the
+  `.gitignore` of the repository.
 
 ## Amendment
 
@@ -3119,7 +3120,12 @@ and its merge tool.
   at the defaults (`[git] commit = true`, `[development] enabled = false`),
   since git commits no empty directory; `items/` comes with the first write. In
   a git work tree it commits that file as one write of the record, `fgraph: make
-  the record`, unless git ignores the record. A directory that holds `.fgraph/`
+  the record`, unless git ignores the record. There it also adds `/local/`, the folder
+  beside the record that holds the inbox and the snapshot, to the one `.gitignore` at the
+  root of the repository, unless the rules the repository shares ignore it already (a global
+  ignore file and `.git/info/exclude` do not count); committed in the same commit, typed
+  `chore`, when that file held no change not committed and git tracks it, else left
+  uncommitted and warned of. A directory that holds `.fgraph/`
   or `fgraph/` is refused, exit 2, naming it, and nothing is written; init is
   the one command that runs with no record located.
 - S-0128, the decision of the developer of 2026-11-23 (a key of the git

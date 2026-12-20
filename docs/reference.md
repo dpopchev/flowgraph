@@ -3247,7 +3247,7 @@ fgraph status
 #   ... 2 more
 ```
 
-Above the first heading it lists the notes of local/inbox above the Backlog: `Inbox (n)`, then the name of each note, one a line, sorted, the first 5 and then `... N more` (`status.inbox` sets the count or `all`, and `--all` lists every one); nothing when there is none. In a worktree of a work item, `fgraph status`, a frame of `fgraph watch` and `fgraph context` each list the notes of local/inbox in the checkout of main. The JSON holds no such key (S-0204).
+Above the first heading it lists the notes of local/inbox, a folder `fgraph init` keeps out of git, above the Backlog: `Inbox (n)`, then the name of each note, one a line, sorted, the first 5 and then `... N more` (`status.inbox` sets the count or `all`, and `--all` lists every one); nothing when there is none. In a worktree of a work item, `fgraph status`, a frame of `fgraph watch` and `fgraph context` each list the notes of local/inbox in the checkout of main. The JSON holds no such key (S-0204).
 
 After In Progress it lists the outside items in progress that the last `fgraph tracker pull` saw: `Outside in progress (N), seen AGE ago`, then one line each of the external name, the type, the state, the title and who changed it last, the first 5 and then `... N more` (`status.outside` sets the count or `all`, and `--all` lists every one). `AGE` is the time since that pull, as `3h` or `2d`. `In Progress (1/3)` keeps its own count: an outside item is no item of the record, so it counts against no limit, and the order of the Backlog, a start and a release never see it. A pull that read none leaves the heading alone, `Outside in progress (0), seen 3h ago`; the block is absent until a pull has run. `fgraph status` reads the file `local/outside.toml` of the record of main, also from a worktree of a work item, and calls no tracker. `--short` prints the same text, `--board` lists none, and a frame of `fgraph watch` lists the block as `fgraph status` does, aged to the time of the frame; `fgraph context` lists none. A file that cannot be read ends `fgraph status` with status 2 naming it. The JSON holds the block under `outside` (see Status as JSON of `docs/domain-model.md`).
 
@@ -5944,7 +5944,7 @@ names or in a state `tracker.state-in-progress-also` lists, after the new items:
 its external name, `outside`, its type, its state and
 its title, as the tracker gives them, tab-separated. fgraph maps neither the type
 nor the state and writes nothing to the tracker or the record for it. It keeps each
-one it read in progress in `local/outside.toml`, a file outside git, with the time of
+one it read in progress in `local/outside.toml`, a file outside git (`fgraph init` adds `/local/` to the `.gitignore` of the repository), with the time of
 the read, under every resolution and in no commit. One in any other state is not
 listed, and one tagged `tracker.tag-new` is listed by its add line, as above:
 
@@ -6098,7 +6098,24 @@ init makes the record at the path --dir names, so name one that is not there`),
 and when its parent is no directory (`--dir names PATH, but PARENT is no
 directory`). It prints the record it made. It writes a `config.toml` that holds every key of the
 configuration, each default commented out under a line saying what it is for, and in a
-git work tree it commits that file as `fgraph: make the record`. `fgraph config set` and
+git work tree it commits that file as `fgraph: make the record`.
+
+In a git work tree it also keeps `local/`, the folder beside the record that holds the inbox and
+the snapshot of `fgraph tracker pull`, out of git. It adds the line `/local/` to the one
+`.gitignore` at the root of the repository, and makes that file when there is none. The line is
+added once: a `.gitignore` that ignores `local/` already is left as it is, and a second
+`fgraph init` is refused as above and writes nothing. Every other line is kept as it was. A
+global ignore file and `.git/info/exclude` do not count, since the rest of the team does not
+read them. A `.gitignore` with changes not committed, or that git does not track yet, gets the
+line but is not committed, and `fgraph init` says so in one warning. A `.gitignore` that is a
+symbolic link, or that cannot be written, is left as it is, and so is a `local/` that is a
+symbolic link; one warning names it and the exit status stays 0. A commit that git refuses
+puts the `.gitignore` back as it was. Nothing is added outside a git work tree, or where git
+ignores the record. A `local/` that git tracks already still gets the line, with no warning.
+A repository that holds a record already is refused, so it gets no line: add `/local/` to its
+`.gitignore` by hand.
+
+`fgraph config set` and
 `fgraph config unset` write the same file: a key that is set is uncommented
 with its value and every other stays as it was, though a comment of your own in the file
 is not kept. A directory that holds `.fgraph/` or `fgraph/` is
@@ -6108,6 +6125,7 @@ with no record:
 ```sh
 fgraph init
 # record: /path/to/project/.fgraph
+# gitignore: added /local/ to /path/to/project/.gitignore
 
 fgraph --dir path/to/record init
 # record: path/to/record

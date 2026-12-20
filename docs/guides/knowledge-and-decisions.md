@@ -81,6 +81,7 @@ two days, and git commits it.
 git init -q -b main
 fgraph init
 # record: <path>/.fgraph
+# gitignore: added /local/ to <path>/.gitignore
 mkdir -p src/bakery
 printf 'LEAD_DAYS = 2\n' > src/bakery/cake.py
 git add src

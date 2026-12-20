@@ -91,6 +91,7 @@ git init -q --bare -b main remote.git
 git init -q -b main shop && cd shop
 fgraph init
 # record: <path>/.fgraph
+# gitignore: added /local/ to <path>/.gitignore
 fgraph config set development.enabled true
 # set development.enabled = true
 fgraph config set delivery.push true

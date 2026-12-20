@@ -78,6 +78,7 @@ done only when its check passes.
 git init -q -b main
 fgraph init
 # record: <path>/.fgraph
+# gitignore: added /local/ to <path>/.gitignore
 fgraph config set development.enabled true
 # set development.enabled = true
 ```

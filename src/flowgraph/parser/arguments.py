@@ -95,6 +95,9 @@ def build_command_line() -> CommandLine:
         "init",
         "make the record: at the --dir path, else the folder git config fgraph.record names, "
         "else .fgraph/ in this directory",
+        "In a git work tree it adds the line of local/ to the .gitignore at the root of the "
+        "repository, once and only where it is not ignored yet, and makes that file when there "
+        "is none.",
     )
     add = new_command(commands, "add", "add an item to the record")
     kinds = add_kinds(add.add_subparsers(dest="kind", metavar="KIND", required=True))

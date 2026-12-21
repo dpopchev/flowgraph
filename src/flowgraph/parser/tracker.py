@@ -50,6 +50,12 @@ def tracker_command(
         "blocked or unblocked, then each drift asked as a block of its record and tracker "
         "values with the commands --keep and --take under each item, then each counterpart "
         "gone, then each new item; an asked drift is answered by --keep or --take",
+        "The lines of a pull come in this order: one line per item taken, put back, removed, "
+        "blocked or unblocked; then each drift asked as a block of its record and tracker values, "
+        "with the commands --keep and --take under each item; then each counterpart gone; then "
+        "each new item, with its fgraph add line; then each outside item in progress, its "
+        "external name, its type, its state and its title, tab-separated, for which nothing is "
+        "written. An asked drift is answered by --keep or --take, or by --resolution.",
     )
     pull.add_argument(
         "ids",

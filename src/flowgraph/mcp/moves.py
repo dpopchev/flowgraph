@@ -175,8 +175,8 @@ MOVE_TOOLS = (
     ),
     Tool(
         "complete",
-        "Complete a Task at the commit of its work, refused when its check fails, or a Risk by its "
-        "answer and decision" + CHECK_RUNS,
+        "Complete a Task at the commit of its work, refused when its check fails, a work item once "
+        "its Tasks are completed, a Feature, or a Risk by its answer and decision" + CHECK_RUNS,
         CompleteArguments,
         _complete,
     ),

@@ -38,36 +38,60 @@ output = "the description of complete says it completes a Task, a work item, a F
 
 [[tasks]]
 id = "T-2171"
-state = "backlog"
+state = "completed"
 title = "Add a description to the help of fgraph tracker pull"
 description = "Changes src/flowgraph/parser/tracker.py: the command of the pull gets a description, in the words of the section of fgraph tracker pull of the reference: the lines of a pull in their order (each item taken, put back, removed, blocked or unblocked; each drift asked as a block of the two values with the commands of --keep and --take under its item; each counterpart gone; each new item; each outside item in progress, for which nothing is written), and that an asked drift is answered by --keep or --take, or by --resolution (S-0371#1 kept). Every line of the source stays within 100 characters. New test file tests/functional/test_tracker_pull_help.py, written first and seen failing: the help of the pull names the block of an asked drift, the outside items and the two words, one assert per test. Read only: docs/reference.md, tests/tracker/test_pull_keep_take.py, tests/functional/test_command_help.py. Out of bounds: every other file."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_tracker_pull_help.py tests/tracker/test_pull_keep_take.py tests/functional/test_command_help.py'"
 expected_output = "src/flowgraph/parser/tracker.py carries the result: the help of fgraph tracker pull opens with a description of what a pull lists, in its order, the outside items among them, and how an asked drift is answered; tests/functional/test_tracker_pull_help.py holds the test"
 created = 2026-12-21 12:20:30+00:00
+started = 2026-12-21 12:30:37+00:00
+completed = 2026-12-21 12:31:38+00:00
+commit = "8fbef8d1124f20eb128d4045f43f0c6b1a781764"
 
 [[tasks]]
 id = "T-2172"
-state = "backlog"
+state = "completed"
 title = "Add a description to the help of fgraph init"
 description = "Changes src/flowgraph/parser/arguments.py: the command of init gets a description in the words of the section of fgraph init of the reference (S-0366#2 kept): in a git work tree it adds the line of local/ to the .gitignore at the root of the repository, once and only where it is not ignored yet, and makes that file when there is none. New test file tests/functional/test_init_help.py, written first and seen failing: the help of init names the ignore file and the line it adds. Read only: docs/reference.md, tests/functional/test_command_help.py. Out of bounds: every other file."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_init_help.py tests/functional/test_command_help.py'"
 expected_output = "src/flowgraph/parser/arguments.py carries the result: the help of fgraph init says that in a git work tree it adds the line of the local folder to the one ignore file at the root of the repository, and makes that file when there is none; tests/functional/test_init_help.py holds the test"
 created = 2026-12-21 12:20:32+00:00
+started = 2026-12-21 12:31:43+00:00
+completed = 2026-12-21 12:32:28+00:00
+commit = "062afa3a38ba889969b24e6463478901d1a4e836"
 
 [[tasks]]
 id = "T-2173"
-state = "backlog"
+state = "completed"
 title = "Add a description to the help of fgraph release and of fgraph status"
 description = "Changes src/flowgraph/parser/item_commands.py, which holds 243 lines and stays within 250: the command of release gets a description that a Story an earlier release let through with no answer of fgraph verify is named on a line of its own and does not hold the release (S-0370#3 kept); the command of status gets one that after In Progress it lists the outside items in progress that the last fgraph tracker pull saw. Each is one sentence in the words of the reference, as short as the limit of the file needs; nothing else in the file is cut for them. New test file tests/functional/test_release_status_help.py, written first and seen failing: the help of release names the Story let through, the help of status the outside items, one assert per test. Read only: docs/reference.md, tests/functional/test_command_help.py. Out of bounds: every other file."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_release_status_help.py tests/functional/test_command_help.py'"
 expected_output = "src/flowgraph/parser/item_commands.py carries the result: the help of fgraph release says that a Story an earlier release let through with no answer is named on a line of its own, and the help of fgraph status that it lists, after In Progress, the outside items in progress the last pull of the tracker saw; tests/functional/test_release_status_help.py holds the tests"
 created = 2026-12-21 12:20:48+00:00
+started = 2026-12-21 12:32:30+00:00
+completed = 2026-12-21 12:34:15+00:00
+commit = "7c2df97d9ee4600f7cf3b6f634bc1adbf4cbce28"
 
 [[tasks]]
 id = "T-2174"
-state = "backlog"
+state = "completed"
 title = "Name the work item and the Feature in the description of the tool complete"
 description = "Changes src/flowgraph/mcp/moves.py: the description of the tool complete, which names a Task and a Risk today, names as well a work item once its Tasks are completed and a Feature, in as few words as say it (about 53 characters more in the draft). Changes tests/mcp/tools/test_listed_size.py: the ceiling raised by the size measured at the start of this Task, not to a number of the draft, with a comment line naming S-0377 (B-0154#2 kept; the ceiling changes here with the source, so this is no guard). Changes docs/agents.md: the line of the tool complete says the same four. New test file tests/mcp/tools/test_complete_description.py, written first and seen failing: the description of the tool in the list of the tools names a Task, a work item, a Feature and a Risk. As the last Task it also names the files of the earlier Tasks, changed here only if the gate fails in one of them: src/flowgraph/parser/tracker.py, src/flowgraph/parser/arguments.py, src/flowgraph/parser/item_commands.py, tests/functional/test_tracker_pull_help.py, tests/functional/test_init_help.py, tests/functional/test_release_status_help.py. Read only: tests/functional/test_mcp_risk.py, tests/functional/test_agents.py. Out of bounds: every other file."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_complete_description.py tests/mcp/tools/test_listed_size.py tests/functional/test_mcp_risk.py tests/functional/test_agents.py'"
 expected_output = "src/flowgraph/mcp/moves.py carries the result: the description of the tool complete in the list of the tools says it completes a Task, a work item, a Feature or a Risk; docs/agents.md says the same; tests/mcp/tools/test_complete_description.py holds the test"
 created = 2026-12-21 12:20:51+00:00
+started = 2026-12-21 12:34:17+00:00
+completed = 2026-12-21 12:38:58+00:00
+commit = "9583b7b49f2a98c5107934c16797136df32ae314"
+
+[[tasks]]
+id = "T-2178"
+state = "completed"
+title = "Move the descriptions of fgraph release and fgraph status to a module of their own"
+description = "Found by the coordinator at the hand-back: the help of fgraph status reads \"the block of outside items\", a fragment that tells a reader nothing, cut to keep src/flowgraph/parser/item_commands.py within 250 lines. New file src/flowgraph/parser/item_help.py: two constants, each a whole sentence that opens with a capital and ends with a full stop. For release: a Story an earlier release let through with no answer of fgraph verify is named on a line of its own, with the command that answers it, and does not hold the release (S-0370#3 kept). For status: after In Progress it lists the outside items in progress that the last fgraph tracker pull saw, the first 5 and then the count of the rest, and --all lists every one. Changes src/flowgraph/parser/item_commands.py: the two commands take their description from those constants, so each call is as short as before this work item and the file ends below the 249 lines it holds now. Changes tests/functional/test_release_status_help.py, first and seen failing: the help of status names In Progress, the outside items and fgraph tracker pull, and no longer the fragment; the asserts of release stay. As the last Task it also names the files of the earlier Tasks, changed here only if the gate fails in one of them: src/flowgraph/parser/tracker.py, src/flowgraph/parser/arguments.py, src/flowgraph/mcp/moves.py, tests/functional/test_tracker_pull_help.py, tests/functional/test_init_help.py, tests/mcp/tools/test_complete_description.py, tests/mcp/tools/test_listed_size.py, docs/agents.md. Read only: docs/reference.md, tests/functional/test_command_help.py. Out of bounds: every other file."
+check = "bash -c 'test -f src/flowgraph/parser/item_help.py && uv run pytest -q -p no:cacheprovider tests/functional/test_release_status_help.py tests/functional/test_command_help.py'"
+expected_output = "src/flowgraph/parser/item_help.py carries the result: it holds the description of fgraph release and of fgraph status as whole sentences, and the help of fgraph status says that after In Progress it lists the outside items in progress the last fgraph tracker pull saw"
+created = 2026-12-21 12:40:00+00:00
+started = 2026-12-21 12:40:24+00:00
+completed = 2026-12-21 12:45:19+00:00
+commit = "456a6d88e1b3ef5cacc9523b5feb37d7cc31fe1b"

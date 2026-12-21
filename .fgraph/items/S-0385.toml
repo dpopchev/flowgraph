@@ -1,0 +1,31 @@
+id = "S-0385"
+state = "backlog"
+title = "The tools config_set and config_unset of fgraph mcp refuse the four keys that say how work lands and is released"
+description = "Decided by the developer on 2026-12-21 (yes and go with suggestions), from the open finding S-0378#3: the review of the tools before 0.72.0 set development.enabled through the tool config_set and read in the code that development.merge, delivery.tag and delivery.install_at are set through it too. They change how work lands and is released as much as the 16 keys the tool holds, so they join them: four more members of the one list both tools read (S-0378#1, S-0380#3). The pages that list the held keys name the four. For the next version after 0.72.0. Left out: the keys of the states and of the tags of a tracker, which stay with the tool as agreed with S-0378; any change to the command line."
+about = [
+    "mcp-server",
+    "configuration",
+]
+complexity = "low"
+created = 2026-12-21 19:57:52+00:00
+filed_during = "S-0378"
+
+[criterion]
+given = "A record with the development on, and a session connected to fgraph mcp"
+when = "the tool config_set or the tool config_unset is called with a key, or fgraph config set is typed with one"
+
+[[criterion.cases]]
+input = "the tool config_set with development.enabled, development.merge, delivery.tag or delivery.install_at and any value"
+output = "refused as an error of the tool, in the words it has for a held key, with the fgraph config set command to type; the configuration unchanged"
+
+[[criterion.cases]]
+input = "the tool config_unset with one of the four"
+output = "refused as an error of the tool, in the words it has for a held key; the configuration unchanged"
+
+[[criterion.cases]]
+input = "the tool config_set with a key of the states or of the tags of a tracker, or status.backlog"
+output = "set, as today"
+
+[[criterion.cases]]
+input = "fgraph config set development.merge VALUE on the command line"
+output = "set, as today"

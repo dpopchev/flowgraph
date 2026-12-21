@@ -66,3 +66,15 @@ about = [
     "term",
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: the one home of the two sides landed at 8cfae6d94 as src/flowgraph/side.py, and the three allowed-value lists U-0127#1 left on purpose are still those of src/flowgraph/mcp/reads.py, src/flowgraph/mcp/moves.py and src/flowgraph/held/knowledge_file.py, each pinned by a test. Read in the code on 0.70.0 by sonnet-f0060 on 2026-12-20; settled by the coordinator on the word of the developer of 2026-12-21."
+noted = 2026-12-21 04:53:46+00:00
+side = "project"
+about = [
+    "side",
+]
+supersedes = [
+    "U-0127#1",
+]

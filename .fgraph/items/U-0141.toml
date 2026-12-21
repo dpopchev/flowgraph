@@ -12,6 +12,11 @@ completed = 2026-12-21 13:03:06+00:00
 agent = "haiku-u0141"
 commit = "06046708d"
 
+[verified]
+answer = "yes"
+text = "Run on main at 4ba58c270, the landing at 06046708d (gate 12800 passed), by the coordinator: the six new test files of tests/functional, 27 of 27 passed, each calling its tool in a session of the server. amend (4): the refusal of B-0245 as an error of the tool, the line the command prints, nothing written. start (6): the refusal of B-0246 with its ending on the read-only mark, no branch made, and the start going through once the name stands after the mark. complete (4): the refusal of B-0247 that names fgraph land, the item still in progress. commit (3): with the merge of a landing held the committed line alone; with a file written beside it the warning that names that file, as a second text item of the answer (B-0248). release (6 and 4): the plan with the line of the Story let through, nothing tagged, the same line at the run that tags (S-0370); Stories for two Stories (B-0249). No test was left out: no tool answered otherwise than its command."
+on = 2026-12-21 13:03:27+00:00
+
 [criterion]
 given = "A record in the state each change of 0.71.0 answers to, and the server of fgraph mcp as the tests of the tools drive it"
 when = "the tool of the command each change touched is called"

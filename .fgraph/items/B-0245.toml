@@ -14,6 +14,11 @@ agent = "haiku-b0245"
 commit = "eb35a9638"
 filed_during = "B-0228"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on 2026-12-21 on main at eb35a9638, the steps in new repositories of real git, 1 run each. fgraph amend F-0001 --criterion \"only one\" exits 2 with \"F-0001 cannot change its criteria: S-0001 is in backlog for criterion 2, second thing -- point it at another criterion first\", git status --short prints nothing and fgraph show S-0001 still prints realizes 2 second thing. Still taken, exit 0 each: a criterion reworded at its place, the same amend once S-0001 is removed, and the same amend once S-0001 realizes criterion 1. Not told apart, as docs/reference.md says: a criterion taken from the middle, whose place the next one takes, reads as a rewording."
+on = 2026-12-21 05:25:42+00:00
+
 [criterion]
 observed = "fgraph amend F-0001 --criterion \"only one\" exits 0 and prints amended F-0001, though S-0001, in Backlog, realizes criterion 2; fgraph show S-0001 then prints \"realizes     2  none of the criteria of F-0001\". Run by sonnet-f0060 on 0.70.0 on 2026-12-20."
 expected = "fgraph amend F-0001 --criterion \"only one\" exits 2 and writes nothing, with an error line that names S-0001 as realizing criterion 2, second thing, as it already refuses for a completed work item; a criterion that no work item in Backlog, started or completed realizes is still taken away, and a criterion reworded at its place is still taken."

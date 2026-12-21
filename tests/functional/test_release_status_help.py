@@ -44,7 +44,7 @@ def statused() -> str:
 
 def test_the_help_of_release_names_the_story_an_earlier_release_let_through(released: str) -> None:
     assert (
-        "a Story an earlier release let through with no answer of fgraph verify is named on a "
+        "A Story an earlier release let through with no answer of fgraph verify is named on a "
         "line of its own" in released
     )
 
@@ -53,5 +53,13 @@ def test_the_help_of_release_says_that_story_does_not_hold_the_release(released:
     assert "and does not hold the release" in released
 
 
-def test_the_help_of_status_names_the_block_of_the_outside_items(statused: str) -> None:
-    assert "the block of outside items" in statused
+def test_the_help_of_status_names_in_progress(statused: str) -> None:
+    assert "After In Progress it lists" in statused
+
+
+def test_the_help_of_status_names_the_outside_items(statused: str) -> None:
+    assert "the outside items in progress" in statused
+
+
+def test_the_help_of_status_names_the_last_tracker_pull(statused: str) -> None:
+    assert "the last fgraph tracker pull saw" in statused

@@ -11,6 +11,7 @@ from flowgraph.parser.brief import brief_command
 from flowgraph.parser.decision_options import add_decision
 from flowgraph.parser.flow import flow_command
 from flowgraph.parser.graph import graph_command
+from flowgraph.parser.item_help import RELEASE_SAID, STATUS_SAID
 from flowgraph.parser.knowledge import knowledge_command, note_command, place_command
 from flowgraph.parser.land_command import land_command
 from flowgraph.parser.start import start_command
@@ -126,8 +127,7 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         commands,
         "release",
         "tag the head of main with its next v* version, annotated",
-        "a Story an earlier release let through with no answer of fgraph verify is named on a "
-        "line of its own and does not hold the release",
+        RELEASE_SAID,
     )
     tags = release.add_mutually_exclusive_group()
     tags.add_argument("--version", metavar="VERSION", help="the version to tag, as v1.0.0")
@@ -174,9 +174,7 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         metavar="ID",
         help="the work item or the Feature it is listed right above",
     )
-    status = new_command(
-        commands, "status", "list the items of the record by bucket", "the block of outside items"
-    )
+    status = new_command(commands, "status", "list the items of the record by bucket", STATUS_SAID)
     status.add_argument(
         "--all",
         action="store_true",

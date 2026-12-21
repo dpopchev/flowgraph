@@ -5915,9 +5915,22 @@ tracker, the drifts `fgraph tracker drift` lists of those two fields, by
 the counterparts before any write, under `tracker.area` or else the area of
 `tracker.team`, and refuses as the drift does when neither gives one, then prints one tab-separated line per item
 taken or put back -- the id, the external name, `taken` or `put back`, and the
-fields -- then the line of `fgraph tracker drift` of each drift asked, then the
-line of each counterpart gone, as the drift prints it, or
-`the record and the tracker are in step` with none. A counterpart gone is only
+fields -- then each drift asked as a block of its two values, in the style of a
+git conflict: a head line with the id, the external name, the field and who
+changed it in the tracker and when, the line `<<<<<<< record`, the value of the
+record, the line `=======`, the value of the tracker and the line
+`>>>>>>> tracker`. The blocks of an item come in the order title, description,
+state, blocked, and a value of several lines is printed whole. Under the blocks
+of each item stand, once, the two commands that answer it, `keep the record:
+fgraph tracker pull ID --keep` and `take the tracker: fgraph tracker pull ID
+--take`; an item `--take` answers no drift of, as a start or a completion made
+in the tracker, gets the `--keep` line alone, and the `--take` line of an item
+it answers one drift of and leaves another ends `(leaves the state asked)`, that
+of a removal `(removes ID from the record)`. The asked part ends with a line that
+counts the items, `2 items asked: S-0001, S-0002`. Then the line of each
+counterpart gone, as the drift prints it, or
+`the record and the tracker are in step` with none; `fgraph tracker drift`
+keeps its one tab-separated line per drift. A counterpart gone is only
 listed: under every resolution nothing is written for it, in the record or in
 the tracker, and the item stays as it is:
 
@@ -6008,7 +6021,21 @@ a record that holds one of these keys, naming it as no key of the configuration.
 
 A counterpart moved to the state `tracker.state-removed` names, or to one
 `tracker.state-removed-also` lists, is asked, as any
-other state is, `S-0002	AB#3	state	To Do	Removed	Ada	2026-12-11 10:00`.
+other state is:
+
+```text
+S-0002  AB#3  state  changed in the tracker by Ada on 2026-12-11 10:00
+<<<<<<< record
+To Do
+=======
+Removed
+>>>>>>> tracker
+keep the record:   fgraph tracker pull S-0002 --keep
+take the tracker:  fgraph tracker pull S-0002 --take  (removes S-0002 from the record)
+
+1 item asked: S-0002
+```
+
 Under `ask` nothing is written for it: the item stays as it is. Under `tracker`,
 set in the configuration or given as `--resolution tracker`, the pull removes
 its item on `main`, as `fgraph remove` does, in the same commit as
@@ -6024,8 +6051,22 @@ not named is listed as asked and the item stays as it is (S-0286), and
 
 A state the record cannot take, as a counterpart moved to `Done`, never moves
 its item, since a completion holds its commit. Under `ask` and `tracker` it is
-listed as asked, `S-0002	AB#3	state	To Do	Done	Ada	2026-12-11 10:00`, and
-nothing is written for it; under `record` the counterpart is stepped back to
+listed as asked, as the block below with the `--keep` line alone, since `--take`
+answers no such drift:
+
+```text
+S-0002  AB#3  state  changed in the tracker by Ada on 2026-12-11 10:00
+<<<<<<< record
+To Do
+=======
+Done
+>>>>>>> tracker
+keep the record:   fgraph tracker pull S-0002 --keep
+
+1 item asked: S-0002
+```
+
+Nothing is written for it; under `record` the counterpart is stepped back to
 the state and the tag of its item, as a push steps it, the pull prints
 `S-0002	AB#3	put back	state`, and `.fgraph/tracker-last.toml` keeps the state
 and the flag put back. A state kept under `tracker` or `ask` is stepped back by
@@ -6056,7 +6097,16 @@ nothing written. A start or a completion made in the tracker is answered by
 ```sh
 fgraph tracker pull S-0001 --resolution tracker
 # S-0001	AB#3	taken	title
-# S-0002	AB#4	title	Later	Later, by hand	Ada	2026-12-11 12:00
+# S-0002  AB#4  title  changed in the tracker by Ada on 2026-12-11 12:00
+# <<<<<<< record
+# Later
+# =======
+# Later, by hand
+# >>>>>>> tracker
+# keep the record:   fgraph tracker pull S-0002 --keep
+# take the tracker:  fgraph tracker pull S-0002 --take
+#
+# 1 item asked: S-0002
 fgraph tracker pull S-0002 --take
 # S-0002	AB#4	taken	title
 ```

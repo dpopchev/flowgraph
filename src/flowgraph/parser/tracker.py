@@ -47,8 +47,9 @@ def tracker_command(
         "it and when, and unblock it once the tag is "
         "taken off; list each item tagged tracker.tag-new that no item names, with its "
         "fgraph add line, nothing written; print one line per item taken, put back, removed, "
-        "blocked or unblocked, then each drift asked, then each counterpart gone, then each new "
-        "item; an asked drift is answered by --keep or --take",
+        "blocked or unblocked, then each drift asked as a block of its record and tracker "
+        "values with the commands --keep and --take under each item, then each counterpart "
+        "gone, then each new item; an asked drift is answered by --keep or --take",
     )
     pull.add_argument(
         "ids",

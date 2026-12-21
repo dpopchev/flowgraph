@@ -17,7 +17,16 @@ pytestmark = pytest.mark.command
 TRACKER = ("--resolution", "tracker")
 RECORD = ("--resolution", "record")
 IN_STEP = "the record and the tracker are in step\n"
-CUT = "S-0002\tAB#3\tstate\tTo Do\tCut\tAda\t2026-12-11 10:00\n"
+HEAD = "S-0002  AB#3  state  changed in the tracker by Ada on 2026-12-11 10:00\n"
+KEEP = "keep the record:   fgraph tracker pull S-0002 --keep\n"
+TAKE = "take the tracker:  fgraph tracker pull S-0002 --take"
+CUT = (
+    HEAD
+    + "<<<<<<< record\nTo Do\n=======\nCut\n>>>>>>> tracker\n"
+    + KEEP
+    + TAKE
+    + "  (removes S-0002 from the record)\n\n1 item asked: S-0002\n"
+)
 
 
 def setting(repo: FakeGit, key: str, value: str) -> None:
@@ -72,7 +81,12 @@ def test_a_state_drift_to_a_state_no_key_maps_is_not_a_removal_under_tracker(
     repo: FakeGit,
 ) -> None:
     done = pull(repo, FakeTracker(seen=now(later="Parked")), *TRACKER)
-    assert done.out == "S-0002\tAB#3\tstate\tTo Do\tParked\tAda\t2026-12-11 10:00\n"
+    assert done.out == (
+        HEAD
+        + "<<<<<<< record\nTo Do\n=======\nParked\n>>>>>>> tracker\n"
+        + KEEP
+        + "\n1 item asked: S-0002\n"
+    )
 
 
 def test_the_put_back_of_a_state_drift_writes_the_state_of_the_bucket(repo: FakeGit) -> None:
@@ -111,4 +125,4 @@ def test_an_open_item_whose_counterpart_is_moved_to_that_state_is_removed_as_bef
 def test_it_is_asked_as_a_state_drift_under_ask_as_before(repo: FakeGit) -> None:
     setting(repo, "tracker.state-removed", "Done")
     done = pull(repo, FakeTracker(seen=now(later="Done")))
-    assert done.out == "S-0002\tAB#3\tstate\tTo Do\tDone\tAda\t2026-12-11 10:00\n"
+    assert done.out == CUT.replace("Cut", "Done")

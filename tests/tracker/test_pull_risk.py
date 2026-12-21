@@ -87,7 +87,10 @@ def test_a_risk_moved_to_done_in_the_tracker_is_asked_and_never_completed(pushed
     said = pull(pushed, tracker)
     shown = run(["show", "R-0002"], pushed.checkout, pushed, tracker).out
     assert (said, "bucket       backlog" in shown) == (
-        "R-0002\tAB#2\tstate\tTo Do\tDone\tAda\t2026-12-11 10:00\n",
+        "R-0002  AB#2  state  changed in the tracker by Ada on 2026-12-11 10:00\n"
+        "<<<<<<< record\nTo Do\n=======\nDone\n>>>>>>> tracker\n"
+        "keep the record:   fgraph tracker pull R-0002 --keep\n"
+        "\n1 item asked: R-0002\n",
         True,
     )
 

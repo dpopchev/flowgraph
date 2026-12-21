@@ -62,7 +62,13 @@ def test_the_line_follows_a_title_taken_in_the_same_pull(repo: FakeGit) -> None:
 
 def test_the_line_follows_a_drift_asked_in_the_same_pull(repo: FakeGit) -> None:
     outcome = pull(repo, without_later(seen("AB#2", "edited", "Doing")))
-    assert outcome.out == ("S-0001\tAB#2\ttitle\tfirst\tedited\tAda\t2026-12-11 10:00\n" + GONE)
+    assert outcome.out == (
+        "S-0001  AB#2  title  changed in the tracker by Ada on 2026-12-11 10:00\n"
+        "<<<<<<< record\nfirst\n=======\nedited\n>>>>>>> tracker\n"
+        "keep the record:   fgraph tracker pull S-0001 --keep\n"
+        "take the tracker:  fgraph tracker pull S-0001 --take\n"
+        "\n1 item asked: S-0001\n" + GONE
+    )
 
 
 def test_the_line_comes_before_a_new_item_and_an_outside_item(repo: FakeGit) -> None:

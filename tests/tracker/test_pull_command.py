@@ -180,9 +180,18 @@ class TestUnderAsk:
 
     def test_each_drift_is_listed(self, repo: FakeGit) -> None:
         assert run(PULL, repo, FakeTracker(seen=EDITED)).out == (
-            "S-0001\tAB#3\ttitle\tA story\tEdited by hand\tAda\t2026-12-11 12:00\n"
-            "S-0001\tAB#3\tdescription\t\tone two\tAda\t2026-12-11 12:00\n"
-            "S-0002\tAB#4\ttitle\tLater\tLater, by hand\tAda\t2026-12-11 12:00\n"
+            "S-0001  AB#3  title  changed in the tracker by Ada on 2026-12-11 12:00\n"
+            "<<<<<<< record\nA story\n=======\nEdited by hand\n>>>>>>> tracker\n"
+            "S-0001  AB#3  description  changed in the tracker by Ada on 2026-12-11 12:00\n"
+            "<<<<<<< record\n=======\none\ntwo\n>>>>>>> tracker\n"
+            "keep the record:   fgraph tracker pull S-0001 --keep\n"
+            "take the tracker:  fgraph tracker pull S-0001 --take\n"
+            "\n"
+            "S-0002  AB#4  title  changed in the tracker by Ada on 2026-12-11 12:00\n"
+            "<<<<<<< record\nLater\n=======\nLater, by hand\n>>>>>>> tracker\n"
+            "keep the record:   fgraph tracker pull S-0002 --keep\n"
+            "take the tracker:  fgraph tracker pull S-0002 --take\n"
+            "\n2 items asked: S-0001, S-0002\n"
         )
 
     def test_nothing_is_written(self, repo: FakeGit) -> None:

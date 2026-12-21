@@ -4,6 +4,7 @@ Pure: the rows of the record, what a push last wrote and what the tracker holds 
 the drifts come back as data and as text; nothing is read or written here.
 """
 
+import dataclasses
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, tzinfo
@@ -38,7 +39,10 @@ class DriftRow:
 @dataclass(frozen=True)
 class Drift:
     """One field of a counterpart changed in the tracker: the item and its external name, the
-    field, its value in the record and in the tracker, and who changed it there and when."""
+    field, its value in the record and in the tracker, and who changed it there and when.
+
+    A description also keeps the whole plain text of each side, apart from the one-line values;
+    the two are left out of equality, and empty for any other field."""
 
     id: str
     name: str
@@ -47,6 +51,8 @@ class Drift:
     tracker: str
     by: str
     at: str
+    record_text: str = dataclasses.field(default="", compare=False)
+    tracker_text: str = dataclasses.field(default="", compare=False)
 
 
 @dataclass(frozen=True)
@@ -121,8 +127,12 @@ def _drifts_of_row(
         fields.append(("state", state, seen.state, kept))
     held = flag(tracker.tag_blocked in _tags(seen.tags))
     fields.append(("blocked", flag(row.blocked), held, written.get("blocked")))
+    whole = {"description": (taken_text(row.description), taken_text(seen.description))}
     return [
-        Drift(row.id, row.name, name, record, held, seen.changed_by, seen.changed_at)
+        Drift(
+            *(row.id, row.name, name, record, held, seen.changed_by, seen.changed_at),
+            *whole.get(name, ("", "")),
+        )
         for name, record, held, last in fields
         if _differs(record, held, last)
     ]

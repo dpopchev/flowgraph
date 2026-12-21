@@ -16,8 +16,26 @@ from tests.tracker.test_risk_moves import PUSH, RISK, mapped
 
 pytestmark = pytest.mark.command
 
-ASKED = "S-0002\tAB#3\tstate\tTo Do\tRemoved\tAda\t2026-12-11 10:00\n"
-STARTED_ASKED = "S-0001\tAB#2\tstate\tDoing\tRemoved\tAda\t2026-12-11 10:00\n"
+ASKED = (
+    "S-0002  AB#3  state  changed in the tracker by Ada on 2026-12-11 10:00\n"
+    "<<<<<<< record\nTo Do\n=======\nRemoved\n>>>>>>> tracker\n"
+    "keep the record:   fgraph tracker pull S-0002 --keep\n"
+    "take the tracker:  fgraph tracker pull S-0002 --take  (removes S-0002 from the record)\n"
+    "\n1 item asked: S-0002\n"
+)
+STARTED_ASKED = (
+    "S-0001  AB#2  state  changed in the tracker by Ada on 2026-12-11 10:00\n"
+    "<<<<<<< record\nDoing\n=======\nRemoved\n>>>>>>> tracker\n"
+    "keep the record:   fgraph tracker pull S-0001 --keep\n"
+    "take the tracker:  fgraph tracker pull S-0001 --take  (removes S-0001 from the record)\n"
+    "\n1 item asked: S-0001\n"
+)
+COMPLETED_ASKED = (
+    "R-0001  AB#1  state  changed in the tracker by Ada on 2026-12-11 10:00\n"
+    "<<<<<<< record\nDone\n=======\nRemoved\n>>>>>>> tracker\n"
+    "keep the record:   fgraph tracker pull R-0001 --keep\n"
+    "\n1 item asked: R-0001\n"
+)
 
 
 @pytest.fixture
@@ -103,13 +121,13 @@ def completed(tmp_path: Path) -> tuple[FakeGit, FakeTracker]:
 
 def test_the_removed_counterpart_of_a_completed_item_is_asked_under_ask(tmp_path: Path) -> None:
     repo, tracker = completed(tmp_path)
-    assert pull(repo, tracker).out == "R-0001\tAB#1\tstate\tDone\tRemoved\tAda\t2026-12-11 10:00\n"
+    assert pull(repo, tracker).out == COMPLETED_ASKED
 
 
 def test_the_removed_counterpart_of_a_completed_item_is_asked_under_tracker(tmp_path: Path) -> None:
     repo, tracker = completed(tmp_path)
     said = pull(repo, tracker, "--resolution", "tracker").out
-    assert said == "R-0001\tAB#1\tstate\tDone\tRemoved\tAda\t2026-12-11 10:00\n"
+    assert said == COMPLETED_ASKED
 
 
 def test_the_removed_counterpart_of_a_completed_item_is_put_back_under_record(

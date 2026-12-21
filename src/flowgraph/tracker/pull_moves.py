@@ -15,10 +15,10 @@ from typing import assert_never
 from flowgraph.record.config_file import Resolution
 from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker, reads_as
-from flowgraph.tracker.drift import Drift, Found, shown_at
+from flowgraph.tracker.drift import Drift, DriftRow, Found, New, shown_at
 from flowgraph.tracker.last import Last, flag
-from flowgraph.tracker.port import Step
-from flowgraph.tracker.pull import Pulled
+from flowgraph.tracker.port import Seen, Step
+from flowgraph.tracker.pull import Pulled, answered
 from flowgraph.tracker.push import PushRow
 from flowgraph.tracker.step import steps_of
 
@@ -195,6 +195,23 @@ def moves_lines(moves: Moves, put_back: Iterable[StepBack]) -> list[str]:
         f"{each.id}\t{each.step.name}\tput back\t{', '.join(each.fields)}\n" for each in put_back
     )
     return lines
+
+
+def left_by_take(
+    found: Sequence[Found],
+    drift_rows: Iterable[DriftRow],
+    seen: Iterable[Seen],
+    rows: Sequence[PushRow],
+    tracker: Tracker,
+) -> tuple[frozenset[tuple[str, str]], frozenset[str]]:
+    """What --take leaves and removes: the (item, field) of each drift the pull under the
+    resolution tracker with no ids leaves asked, and the items it removes. Found by running the
+    code that answers, so no list of cases says what --take answers."""
+    moves = moves_of(found, rows, tracker, Resolution.TRACKER, ())
+    gone = frozenset(each.id for each in moves.removed)
+    texts = [each for each in found if isinstance(each, New) or each.id not in gone]
+    pull = with_moves(answered(texts, drift_rows, seen, Resolution.TRACKER, ()), moves)
+    return frozenset((each.id, each.field) for each in pull.asked), gone
 
 
 def with_moves(pull: Pulled, moves: Moves) -> Pulled:

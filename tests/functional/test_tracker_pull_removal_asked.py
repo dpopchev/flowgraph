@@ -18,7 +18,13 @@ from tests.tracker.pushed import FakeTracker
 
 pytestmark = pytest.mark.functional
 
-ASKED = "S-0001\tAB#2\tstate\tDoing\tRemoved\tAda\t2026-12-11 10:00\n"
+ASKED = (
+    "S-0001  AB#2  state  changed in the tracker by Ada on 2026-12-11 10:00\n"
+    "<<<<<<< record\nDoing\n=======\nRemoved\n>>>>>>> tracker\n"
+    "keep the record:   fgraph tracker pull S-0001 --keep\n"
+    "take the tracker:  fgraph tracker pull S-0001 --take  (removes S-0001 from the record)\n"
+    "\n1 item asked: S-0001\n"
+)
 
 
 @pytest.fixture

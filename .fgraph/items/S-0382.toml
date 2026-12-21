@@ -53,3 +53,13 @@ created = 2026-12-21 19:29:06+00:00
 started = 2026-12-21 19:32:00+00:00
 completed = 2026-12-21 19:36:31+00:00
 commit = "44cba18a7c60d1e90070b57e86ffb969edfcae52"
+
+[[knowledge]]
+kind = "finding"
+text = "Left by the two reviews before the release of 0.72.0 (sonnet-f0062 and sonnet-s0374, 2026-12-21) and filed as no work item. Three lists the pages keep by hand have no test that reads the page: the keys the tool config_set refuses (docs/agents.md, docs/reference.md, docs/domain-model.md), the seven kinds of a word refused for a dash (docs/reference.md), and the nine reads of the server (docs/reference.md), where terms, goal and config_show are ordered as writes though they write nothing. docs/agents.md quotes three of the seven dash refusals, and no page quotes the refusals of the tool place. The global option of a folder of fgraph is in no list of the flags no tool takes, each tool taking its directory. The two guides read as a first reader, teams and releases and working with AI agents, each use about ten words before they say them, as U-0133#5 found of the others. Filed apart: S-0383 (three false sentences), B-0251, B-0252, S-0384."
+noted = 2026-12-21 19:43:04+00:00
+mark = "open"
+side = "project"
+about = [
+    "mcp-server",
+]

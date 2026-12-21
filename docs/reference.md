@@ -3987,7 +3987,7 @@ a later line supersedes, and prints `placed S-0001#2 on process`; its commit rea
 that holds a side, `S-0001#2 holds the side process already: a side is set once`; a ref
 the record lacks, `S-0001#9 is no knowledge line of the record: fgraph knowledge lists
 each line with its ref`; and another word than project or process, by the choices of the
-option. fgraph mcp has no tool for it:
+option. fgraph mcp serves it as the tool place (S-0381):
 
 ```sh
 fgraph place S-0001#2 --side process
@@ -5226,7 +5226,7 @@ record, and the status is 0 at the next line it reads or at the end of its input
 of fgraph mcp are
 status, brief, show, knowledge, about, context, shortfall, tracker_plan and tracker_drift, the six
 of the record but context given the JSON its command prints
-with `--format json`; the tools tracker_plan and tracker_drift take only the directory and answer what `fgraph tracker plan` and `fgraph tracker drift` print, a refusal of the command as an error of the tool; `fgraph tracker push` has no tool in `fgraph mcp`, and the tool tracker_pull, a write and no read, answers `fgraph tracker pull`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
+with `--format json`; the tools tracker_plan and tracker_drift take only the directory and answer what `fgraph tracker plan` and `fgraph tracker drift` print, a refusal of the command as an error of the tool; the commands no tool serves, `fgraph tracker push` among them, are listed with the reason of each in the section Commands no tool serves of [docs/agents.md](agents.md#commands-no-tool-serves), and the tool tracker_pull, a write and no read, answers `fgraph tracker pull`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
 kind, about, search, live,
 unreached, mark (standing or open), side (project or process) and unplaced, a boolean false by default that lists the lines placed on no side alone, so a session reads the live
 standing lines alone with live and mark; the tool status gives the short document of

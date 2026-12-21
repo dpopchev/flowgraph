@@ -1,5 +1,5 @@
 id = "S-0371"
-state = "backlog"
+state = "started"
 title = "fgraph tracker pull answers an asked drift with one short word, --keep or --take"
 description = "Governed by S-0285#1, S-0285#4 and S-0364#1, which stay: --keep is another way to write --resolution record and --take another way to write --resolution tracker, for every drift those answer, a removal included. The words keep and take were chosen by the coordinator from those the developer offered on 2026-12-21 (ours and theirs, keep and change): ours and theirs do not say which side is which. The help of fgraph tracker pull and the pages name both words. src/flowgraph/command/tracker_pull.py is at its limit of 250 lines."
 parent = "F-0061"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-21 09:06:09+00:00
+started = 2026-12-21 09:26:23+00:00
+agent = "sonnet-s0371"
 
 [criterion]
 given = "A record with a tracker under tracker.resolution-text ask, where the titles of the counterparts of S-0002 and of S-0003 were edited in the tracker since the last push"

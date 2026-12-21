@@ -1,0 +1,37 @@
+id = "S-0371"
+state = "backlog"
+title = "fgraph tracker pull answers an asked drift with one short word, --keep or --take"
+description = "Governed by S-0285#1, S-0285#4 and S-0364#1, which stay: --keep is another way to write --resolution record and --take another way to write --resolution tracker, for every drift those answer, a removal included. The words keep and take were chosen by the coordinator from those the developer offered on 2026-12-21 (ours and theirs, keep and change): ours and theirs do not say which side is which. The help of fgraph tracker pull and the pages name both words. src/flowgraph/command/tracker_pull.py is at its limit of 250 lines."
+parent = "F-0061"
+realizes = 1
+about = [
+    "tracker",
+    "drift",
+    "resolution",
+]
+complexity = "medium"
+created = 2026-12-21 09:06:09+00:00
+
+[criterion]
+given = "A record with a tracker under tracker.resolution-text ask, where the titles of the counterparts of S-0002 and of S-0003 were edited in the tracker since the last push"
+when = "fgraph tracker pull is run with --keep or with --take"
+
+[[criterion.cases]]
+input = "fgraph tracker pull S-0002 --keep"
+output = "the counterpart of S-0002 is put back, as with --resolution record, and the drift of S-0003 is listed as asked"
+
+[[criterion.cases]]
+input = "fgraph tracker pull S-0002 --take"
+output = "S-0002 takes the title of its counterpart, as with --resolution tracker, and the drift of S-0003 is listed as asked"
+
+[[criterion.cases]]
+input = "fgraph tracker pull --take"
+output = "every item takes the title of its counterpart, as --resolution tracker with no id does"
+
+[[criterion.cases]]
+input = "fgraph tracker pull S-0002 --keep --take"
+output = "refused, exit 2, nothing written in the record or the tracker"
+
+[[criterion.cases]]
+input = "fgraph tracker pull S-0002 --keep --resolution tracker"
+output = "refused, exit 2, nothing written in the record or the tracker"

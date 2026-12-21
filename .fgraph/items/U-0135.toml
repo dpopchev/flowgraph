@@ -44,3 +44,16 @@ kind = "finding"
 text = "The rerun is chosen as pytest-rerunfailures with @pytest.mark.flaky(reruns=1) on the two tests, by drafter haiku-u0135 on 2026-12-17: one dev dependency and two decorators, against a hook of some 20 to 30 lines in tests/conftest.py with tests of its own. Its check shows the rerun by pytester and not a failure under load, which could not be produced; S-0351#1 and #2 stay open."
 noted = 2026-12-17 19:34:07+00:00
 mark = "open"
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: the rerun chosen in U-0135#1 landed at 92985a053, pytest-rerunfailures is a dev dependency in pyproject.toml, and tests/test_conftest.py, the test of S-0351#2, carries flaky(reruns=1), so a single failure of it under load is rerun once. Read in the code on 0.70.0 by sonnet-f0060 on 2026-12-20; settled by the coordinator on the word of the developer of 2026-12-21."
+noted = 2026-12-21 04:53:45+00:00
+side = "process"
+about = [
+    "gate",
+]
+supersedes = [
+    "U-0135#1",
+    "S-0351#2",
+]

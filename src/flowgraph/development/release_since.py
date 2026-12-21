@@ -125,13 +125,18 @@ def earlier_said(store: Store, since: list[tuple[Kind, WorkItemRow]]) -> str:
     )
 
 
+def plural(noun: str) -> str:
+    """The plural of a kind's noun: a noun ending in y takes ies, any other takes s."""
+    return noun[:-1] + "ies" if noun.endswith("y") else noun + "s"
+
+
 def kinds_said(since: list[tuple[Kind, WorkItemRow]], bump: Bump) -> str:
     """The items that raise the bump, by kind: `S-0001 is a Story; B-0001, B-0002 are Bugs`."""
     raising = [(kind, row.id) for kind, row in since if bump is Bump.PATCH or kind in MINOR_KINDS]
     groups = []
     for kind in dict.fromkeys(kind for kind, _ in raising):
         ids = [item for each, item in raising if each == kind]
-        verb = f"is {kind.article} {kind.noun}" if len(ids) == 1 else f"are {kind.noun}s"
+        verb = f"is {kind.article} {kind.noun}" if len(ids) == 1 else f"are {plural(kind.noun)}"
         groups.append(f"{', '.join(ids)} {verb}")
     return "; ".join(groups)
 

@@ -34,12 +34,13 @@ commit = "51ce4e7107db36a98cfe1fc34f22047d3277c7ca"
 
 [[tasks]]
 id = "T-2161"
-state = "backlog"
+state = "started"
 title = "Add the placeholder {files} to the command of development.lint"
 description = "Changes src/flowgraph/development/task_lint.py: a constant for the placeholder, the command built by replacing it in place where the value holds it and by the append of today where it does not, and the two docstrings that say appended. New test file tests/development/task_lint/test_placeholder.py, written first and seen failing, on the fake runner the tests of the refusal use, one test per fact: the value of S-0373 for make is run with the files inside its double quotes and no file after them; a value with the placeholder before a flag puts the files before the flag; a path that holds a space is written in quotes; a value with no placeholder is run with the append of today; the refusal of a failing command names the value as it is written, the placeholder not replaced. Read only: tests/development/task_lint/test_refusal.py, tests/functional/test_complete_lint.py, src/flowgraph/parser/checks.py. Out of bounds: every other file; the pages are the next Task."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/development/task_lint/test_placeholder.py tests/development/task_lint tests/functional/test_complete_lint.py'"
 expected_output = "src/flowgraph/development/task_lint.py carries the result: a value of development.lint that holds {files} is run with the files of the Task in its place, written by shlex.join, and nothing appended; a value with no placeholder is run with the files appended as today; the refusal names the value as it is written"
 created = 2026-12-21 10:58:02+00:00
+started = 2026-12-21 10:59:52+00:00
 
 [[tasks]]
 id = "T-2162"

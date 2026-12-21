@@ -3532,7 +3532,9 @@ and its merge tool.
   Any other state, as `Done`, and the tag of any other item never move the
   item: under `record` the counterpart is put back by a step of the port, a
   `StepBack`, and its state and flag kept; under `tracker` and `ask` the drift
-  is listed as asked, as is a move of an item not named when ids are given.
+  is listed as asked, as is a move of an item not named when ids are given: a
+  block of the two values, between the lines `<<<<<<< record`, `=======` and
+  `>>>>>>> tracker`, with the two commands `--keep` and `--take` under its item.
 - A completed item is kept as `state = "completed"` with its `started` and
   `completed` times and its `commit` sha. A started Story's file may hold
   completed and removed Tasks; a completed Story's file holds only completed

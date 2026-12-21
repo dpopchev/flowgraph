@@ -4,8 +4,9 @@ Pure: the rows of the record, what a push last wrote and what the tracker holds 
 the drifts come back as data and as text; nothing is read or written here.
 """
 
+import dataclasses
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, tzinfo
 
 from flowgraph.record.listing import Bucket
@@ -50,8 +51,8 @@ class Drift:
     tracker: str
     by: str
     at: str
-    record_text: str = field(default="", compare=False)
-    tracker_text: str = field(default="", compare=False)
+    record_text: str = dataclasses.field(default="", compare=False)
+    tracker_text: str = dataclasses.field(default="", compare=False)
 
 
 @dataclass(frozen=True)

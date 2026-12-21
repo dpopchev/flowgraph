@@ -37,10 +37,12 @@ commit = "1b77a71bd063e8bbfe4af97fbad3c3186ed29263"
 
 [[tasks]]
 id = "T-2189"
-state = "started"
+state = "completed"
 title = "Point the reference at the list of the commands no tool serves"
 description = "Changes docs/reference.md. The last Task: its commit runs the gate, so it also names the files of the first Task, changed here only to fix what the gate refuses: tests/functional/test_agents_no_tool.py and docs/agents.md.\ndocs/reference.md, two sentences: the one in the section on fgraph mcp that says fgraph tracker push has no tool now says the commands no tool serves are listed, with the reason of each, in the section Commands no tool serves of the agents page, as a link to that section; the one in the passage on fgraph place that says fgraph mcp has no tool for it, false since S-0381, now says fgraph mcp serves it as the tool place. The other sentences of the page on a flag no tool takes stay as they are.\nRun the tests that hold the links of the pages before the commit.\nRead only: tests/functional/test_page_links.py\nOut of bounds: README.md; the guides under docs/guides; docs/domain-model.md."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"Commands no tool serves\" && tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"serves it as the tool place\""
 expected_output = "changed: docs/reference.md points to the section Commands no tool serves of the agents page where it says a command has no tool, and says the tool place serves fgraph place"
 created = 2026-12-21 19:29:06+00:00
 started = 2026-12-21 19:32:00+00:00
+completed = 2026-12-21 19:36:31+00:00
+commit = "44cba18a7c60d1e90070b57e86ffb969edfcae52"

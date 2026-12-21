@@ -16,11 +16,11 @@ when = "the tool knowledge is called with unplaced, or the tool place with a ref
 
 [[criterion.cases]]
 input = "knowledge with unplaced true"
-output = "the line with no side alone, as fgraph knowledge --unplaced prints it"
+output = "the line with no side alone, in the JSON the tool knowledge answers, its side null"
 
 [[criterion.cases]]
 input = "place with the ref of that line and the side project"
-output = "the side set; the answer is what fgraph place prints; a second knowledge with unplaced lists nothing"
+output = "the side set; the answer is what fgraph place prints, placed REF on project; a second knowledge with unplaced lists nothing"
 
 [[criterion.cases]]
 input = "place with the ref of a line that holds its side"
@@ -29,3 +29,7 @@ output = "the refusal of the command, as an error of the tool; the line unchange
 [[criterion.cases]]
 input = "place with a side that is neither project nor process"
 output = "refused by the arguments of the tool, nothing written"
+
+[[criterion.cases]]
+input = "place with a ref that begins with a dash"
+output = "refused as no ref of a line, in the words of Q-0031#1; no command run"

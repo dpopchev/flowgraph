@@ -14,6 +14,11 @@ agent = "sonnet-b0247"
 commit = "64f25d929"
 filed_during = "B-0207"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on 2026-12-21 on main at 64f25d929, the steps in new repositories of real git, 1 run each. fgraph complete S-0001 --commit SHA on main, with T-0001 completed in the worktree, exits 2 with \"S-0001 has its Tasks completed in its worktree: fgraph land S-0001 completes it\", git status --short prints nothing and S-0001 stays in progress. With T-0001 committed and not completed in the worktree it exits 2 with \"S-0001 has Tasks to complete first: T-0001\". The fgraph land S-0001 it names prints landed S-0001, exit 0. With the branch merged by hand the complete prints completed S-0001 at its sha, exit 0, as before."
+on = 2026-12-21 06:24:58+00:00
+
 [criterion]
 observed = "fgraph complete S-0001 --commit $SHA on main exits 2 and prints \"fgraph: error: S-0001 has Tasks to complete first: T-0001\", though fgraph complete T-0001 --commit $SHA exited 0 in the worktree; git status --short prints nothing."
 expected = "fgraph complete S-0001 --commit $SHA on main exits 2 and writes nothing, with one error line that says the Tasks of S-0001 are completed in its worktree and names fgraph land S-0001 as the command that completes it; it names no Task. With T-0001 started and not completed in the worktree, the same command exits 2 and prints \"S-0001 has Tasks to complete first: T-0001\" as today."

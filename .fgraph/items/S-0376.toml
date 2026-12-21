@@ -1,0 +1,41 @@
+id = "S-0376"
+state = "backlog"
+title = "The tool tracker_pull of fgraph mcp lists the drifts asked and answers those of the items it is given"
+description = "The tool runs the command in the process of the server. With no answer it follows tracker.resolution-text as the command does, a key the developer alone sets. The pages of fgraph mcp name the tool and what it refuses. Open for the drafter, from the review (not checked there): whether the tool config_set lets a session change tracker.name, tracker.organization, tracker.project or tracker.team, which decide which tracker a pull answers in; if it does, say so, and the coordinator decides whether those keys are held before this Story starts. Left out: fgraph tracker push; an answer for every item at once."
+parent = "F-0062"
+realizes = 2
+about = [
+    "mcp-server",
+    "tracker",
+    "drift",
+    "resolution",
+]
+complexity = "medium"
+created = 2026-12-21 11:00:32+00:00
+depends_on = [
+    "S-0375",
+]
+
+[criterion]
+given = "A record pushed to a tracker under tracker.resolution-text ask, with the titles of the counterparts of S-0002 and of S-0003 edited in the tracker since the last push, and a session connected to fgraph mcp"
+when = "the tool tracker_pull is called"
+
+[[criterion.cases]]
+input = "no argument"
+output = "what fgraph tracker pull prints: the block of each asked drift with its commands and the count line, nothing written in the tracker"
+
+[[criterion.cases]]
+input = "the id S-0002 with the answer keep"
+output = "the counterpart of S-0002 is put back, as fgraph tracker pull S-0002 --keep does, and the drift of S-0003 stays asked"
+
+[[criterion.cases]]
+input = "the id S-0002 with the answer take"
+output = "S-0002 takes the title of its counterpart, as fgraph tracker pull S-0002 --take does, and the drift of S-0003 stays asked"
+
+[[criterion.cases]]
+input = "an answer with no id"
+output = "refused as an error of the tool, nothing written: an answer for every item is the developer's, on the command line"
+
+[[criterion.cases]]
+input = "an answer that is neither keep nor take"
+output = "refused as an error of the tool, nothing written"

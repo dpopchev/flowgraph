@@ -57,3 +57,16 @@ about = [
 governs = [
     "src/flowgraph/command/record_pull_request.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled as it is: a push of the record with only the merge of a catch-up beyond its remote keeps the rule of fc5bb1984, a commit that changes no file is not counted, and the line says carried 0 commits; no words for the merge and no wait for a later write are added. Accepted by the developer on 2026-12-21 from the sorting of sonnet-f0060."
+noted = 2026-12-21 04:53:51+00:00
+side = "project"
+about = [
+    "record-pull-request",
+    "catch-up",
+]
+supersedes = [
+    "B-0218#1",
+]

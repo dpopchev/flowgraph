@@ -15,6 +15,11 @@ agent = "haiku-s0383"
 commit = "b1079e565"
 filed_during = "S-0382"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on 2026-12-21 on main after the landing at b1079e565 (gate 12905 passed), each sentence held against the code. (1) docs/reference.md holds \"config_set refuses it as the developer's to set\" for tracker.team and no longer \"an agent may set it\"; the tool config_set of the server of main answers \"refused: tracker.team is the developer's to set; run `fgraph config set tracker.team VALUE` yourself\" and sets tracker.tag-new. (2) docs/domain-model.md holds \"a key added to that enum being one more member\" and no count; HeldKey holds 16 keys. (3) The guide of teams and releases holds \"The note in parentheses on a --take line\" with both notes quoted, and no longer \"in brackets\"; the code prints \"(removes ITEM from the record)\" and \"(leaves the FIELDS asked)\". (4) docs/agents.md holds \"with no answer it follows tracker.resolution-text\" on the line of tracker_pull, whose arguments are answer, directory and ids. Every invariant holds."
+on = 2026-12-21 20:08:42+00:00
+
 [criterion]
 given = "The pages of main after S-0382, and the tools of fgraph mcp as main serves them"
 when = "a reader holds a sentence of a page against what the tool or the command answers"

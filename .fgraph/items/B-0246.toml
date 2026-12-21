@@ -70,3 +70,17 @@ about = [
     "task",
     "development",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The refusal of a start for a name the Tasks of a started work item hold too names two ways on: the landing of the other work item, or the name written after Read only: in a Task that does not change it; the line of a Feature start ends alike. Why: the overlap reads a dotted word as a file and no rule of shape tells a host or a module path from a new file (B-0246#2), while a name after Read only: in either Task is left out of the overlap (B-0246#3). B-0129#1 and B-0129#2 stay as they are: which words are files and which files overlap did not change. Not taken: a list of endings that are no file. Landed at 96af4cda0; decided by the developer on 2026-12-21 (hint)."
+noted = 2026-12-21 09:12:14+00:00
+mark = "standing"
+side = "process"
+about = [
+    "task",
+    "development",
+]
+governs = [
+    "src/flowgraph/development/overlap.py",
+]

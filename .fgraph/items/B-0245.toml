@@ -30,3 +30,21 @@ started = 2026-12-21 05:01:06+00:00
 since = 2026-12-21 05:01:09+00:00
 reason = "T-2148 changes src/flowgraph/feature/realizes.py so that an amend refuses a criterion a Backlog or started work item realizes. That breaks the standing line B-0215#2 (governs src/flowgraph/feature/realizes.py and src/flowgraph/command/amend.py), which says a work item in Backlog or started is not asked. The record shows no supersedes on B-0215#2, so the reversal is not recorded. Needs the coordinator to note the superseding decision (supersedes B-0215#2, marked standing, with the files it governs) or to name a different route. No edit made."
 waiting_on = "coordinator"
+
+[[knowledge]]
+kind = "decision"
+text = "An amend of the criteria of a Feature keeps every criterion a work item that is not removed realizes: one that takes such a criterion away is refused, exit 2, naming the work item, its state, the place and the text, with nothing written; for a completed work item the text at its place is kept as well, as B-0215#2 ruled, while a Backlog or started one may have its criterion reworded at its place. Why: taken away silently, a criterion leaves a work item realizing none of the criteria of its Feature (B-0228#1); a Backlog or started work item is pointed at another criterion first with fgraph amend ID --realizes N, then the criterion can go. Not taken: a warning that names the work items left without a criterion, which leaves the record wrong all the same. Decided by the coordinator on 2026-12-21 on the word of the developer to build B-0245, replacing B-0215#2, which the coordinator had decided on 2026-12-17."
+noted = 2026-12-21 05:01:37+00:00
+mark = "standing"
+side = "process"
+about = [
+    "criterion",
+    "feature",
+]
+governs = [
+    "src/flowgraph/feature/realizes.py",
+    "src/flowgraph/command/amend.py",
+]
+supersedes = [
+    "B-0215#2",
+]

@@ -2206,6 +2206,14 @@ commit is no sha, or, with the development on, when the repository does not hold
 the commit or, for a Task, when the commit changed a file its brief does not
 name. A completed Story takes no new Task.
 
+With the development on, `fgraph complete S-0001` on `main` of a started Story or Bug whose
+Tasks are completed in its worktree, while the copy of `main` still holds a Task to complete,
+exits 2 and writes nothing: `fgraph: error: S-0001 has its Tasks completed in its worktree:
+fgraph land S-0001 completes it`. With a Task not completed in its worktree it prints
+`S-0001 has Tasks to complete first: T-0001`, naming the Tasks not completed there. An item
+whose branch was merged by hand, its Tasks completed on `main`, is completed as before.
+`fgraph land` completes such an item.
+
 The commit is the evidence of the development: the work beside the record
 that the item is completed with. So `fgraph complete` needs `--commit` with
 the development on, of a Task as of a Story, and without it exits 2 naming

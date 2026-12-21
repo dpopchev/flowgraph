@@ -37,6 +37,7 @@ from flowgraph.development import GateError, GitError
 from flowgraph.development.approval import ApprovalError
 from flowgraph.development.commit_held import CommitNotHeldError
 from flowgraph.development.commit_task import CommitTaskError
+from flowgraph.development.complete_worktree import LandFirstError
 from flowgraph.development.driver import NoComplexityError
 from flowgraph.development.limits import LimitError
 from flowgraph.development.named_files import FilesNotNamedError
@@ -133,6 +134,7 @@ REFUSED = (
     QueueMismatchError,
     UnwritableTextError,
     ItemIdError,
+    LandFirstError,
     ProgressLineError,
     WorkItemIdError,
     FeatureIdError,

@@ -16,6 +16,7 @@ from flowgraph.development.approval import check_approved, check_release_approve
 from flowgraph.development.commit import OpenGit
 from flowgraph.development.commit_gate import check_commit_gate
 from flowgraph.development.commit_held import check_commit_held
+from flowgraph.development.complete_worktree import check_complete_in_worktree
 from flowgraph.development.driver import check_complexity
 from flowgraph.development.limits import check_agent_limit, check_started_limit
 from flowgraph.development.named_files import check_files_named
@@ -105,6 +106,8 @@ def check_command(
     """
     if args.command == "complete":
         check_complete_on_main(args.id, record, open_git)
+        if config.development.enabled:
+            check_complete_in_worktree(args.id, store, record, open_git)
         if risk_closing(args.id, args.answer, store):
             if config.development.enabled:
                 check_branch_clean(args.id, record, open_git)

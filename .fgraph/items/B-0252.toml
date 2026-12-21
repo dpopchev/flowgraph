@@ -1,6 +1,6 @@
 id = "B-0252"
 state = "backlog"
-title = "fgraph tracker pull refuses an answer for an id that has no drift asked"
+title = "fgraph tracker pull refuses an answer for an id that has no drift to answer"
 description = "From the review of the tools before the release of 0.72.0 (reviewer sonnet-f0062, run on the fake tracker of the tests through the command and through the tool; not run again by the coordinator): a mistyped id reads as a success, and the drift the developer meant to answer stays asked. Since S-0371 gave the pull its short answers, in 0.71.0. Whether an answer for several ids, one of them with no drift asked, answers the others or refuses the whole call is for the drafter to propose from what S-0371#1 and S-0285#1 say; the leading option is to refuse the whole call and write nothing."
 about = [
     "tracker",
@@ -12,7 +12,7 @@ created = 2026-12-21 19:42:26+00:00
 filed_during = "S-0382"
 
 [criterion]
-observed = "On a record pushed to a tracker where the titles of the counterparts of S-0001 and S-0002 were edited in the tracker, fgraph tracker pull S-0099 --keep exits 0 and prints the blocks of S-0001 and S-0002 with the line \"2 items asked: S-0001, S-0002\"; no line names S-0099, an id of no item. The same with the id of an item that has no drift asked, and through the tool tracker_pull with that id and the answer keep."
-expected = "fgraph tracker pull S-0099 --keep exits 2 and prints one line that says S-0099 has no drift asked, and writes nothing in the record or the tracker; the same for --take, for the id of an item with no drift asked, and as an error of the tool tracker_pull. An id that has a drift asked is answered as today, and a pull with an id and no answer lists as today."
+observed = "On a record pushed to a tracker where the titles of the counterparts of S-0001 and S-0002 were edited in the tracker, fgraph tracker pull S-0099 --keep exits 0 and prints the blocks of S-0001 and S-0002 with the line \"2 items asked: S-0001, S-0002\"; no line names S-0099, an id of no item. The same with --take and --resolution record, and with the id of an item that has no drift. fgraph tracker pull S-0001 F-0001 --keep, where F-0001 has no drift, exits 0, puts S-0001 back and says nothing of F-0001. The tool tracker_pull with the id S-0099 and the answer keep answers with no error."
+expected = "fgraph tracker pull S-0099 --keep exits 2 with the line \"fgraph: error: S-0099 has no drift to answer: fgraph tracker pull lists the items asked\" and writes nothing in the record or the tracker; the same for --take and --resolution record, and for the id of an item with no drift. With several ids, one of them with no drift, the whole call is refused, the line naming each such id, and nothing is written. The tool tracker_pull answers the same line as an error of the tool. As today: an id with a drift is answered, also where tracker.resolution-text would answer it by itself; an id with no answer lists; the id of an item whose counterpart is gone is listed as gone and not refused."
 steps = "Not written as commands from an empty repository: a drift needs a tracker that answers, and the fake tracker lives in the memory of the tests (tests/functional). In words: on a record with a tracker set and pushed, edit the title of the counterparts of two items in the tracker, then run fgraph tracker pull with --keep and an id that names no item. The drafter writes the failing test on the fake tracker of the tests and amends the Bug to name it."
 seen_on = "0.71.0"

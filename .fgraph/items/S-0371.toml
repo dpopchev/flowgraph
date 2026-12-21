@@ -40,13 +40,15 @@ output = "refused, exit 2, nothing written in the record or the tracker"
 
 [[tasks]]
 id = "T-2155"
-state = "started"
+state = "completed"
 title = "Add the answer words --keep and --take to fgraph tracker pull"
 description = "Changes src/flowgraph/parser/tracker.py: --resolution, --keep and --take become one mutually exclusive group of the pull, --keep and --take storing the values record and tracker where --resolution stores its own, so the command that reads the resolution needs no change; each word has a help line naming the spelling it stands for, and the description of the pull gains one sentence naming both. New test file tests/tracker/test_pull_keep_take.py, written first and seen failing, on the fake tracker and the helpers the tests of the answered pull use, one test per fact: the five cases of S-0371 (read them with fgraph show S-0371), each of the first two asserting the same lines and the same writes as its --resolution spelling; the two refusals asserting exit 2, the head of main unchanged and no call sent to the tracker; a removal asked answered by each word as S-0364#1 says; and the help of the pull naming both words. Read only: src/flowgraph/command/tracker_pull.py, tests/tracker/test_pull_answer.py, tests/tracker/pushed.py. Out of bounds: every other file; src/flowgraph/command/tracker_pull.py is at its limit of 250 lines and is not changed; the pages are the next Task."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/tracker/test_pull_keep_take.py'"
 expected_output = "src/flowgraph/parser/tracker.py carries the result: fgraph tracker pull takes --keep, the same as --resolution record, and --take, the same as --resolution tracker; two of the three given together are refused with exit 2 and nothing written; the help of the pull names both words and the spelling each stands for"
 created = 2026-12-21 09:18:03+00:00
 started = 2026-12-21 09:26:46+00:00
+completed = 2026-12-21 09:28:06+00:00
+commit = "93f3587370d7bd723a5764223937e674ba96aaa6"
 
 [[tasks]]
 id = "T-2156"

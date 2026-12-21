@@ -52,9 +52,10 @@ commit = "93f3587370d7bd723a5764223937e674ba96aaa6"
 
 [[tasks]]
 id = "T-2156"
-state = "backlog"
+state = "started"
 title = "Name the answer words --keep and --take in the pages of the pull"
 description = "Changes docs/reference.md: the paragraph on a drift answered item by item (near line 6030) says that --keep is another way to write --resolution record and --take another way to write --resolution tracker, that two of the three together are refused with exit 2, and that a start or a completion made in the tracker is answered by --keep alone, as by --resolution record today; its example gains a line of the pull with --take. Changes docs/domain-model.md: the bullet on the drift of a title or a description resolved by the pull (near line 3488) names the two words. Changes docs/guides/teams-and-releases.md: the sentence on answering a drift (near line 302) names them. As the last Task it also names the files of the earlier Task, changed here only if the gate fails in one of them: src/flowgraph/parser/tracker.py, tests/tracker/test_pull_keep_take.py. Read only: README.md. Out of bounds: every other file."
 check = "bash -c 'for f in docs/reference.md docs/domain-model.md docs/guides/teams-and-releases.md; do grep -q -e \"--keep\" \"$f\" && grep -q -e \"--take\" \"$f\" || exit 1; done'"
 expected_output = "docs/reference.md, docs/domain-model.md and docs/guides/teams-and-releases.md carry the result: each names --keep and --take where it says how an asked drift is answered"
 created = 2026-12-21 09:18:07+00:00
+started = 2026-12-21 09:28:08+00:00

@@ -31,6 +31,7 @@ from flowgraph.mcp.record import RECORD_TOOLS
 from flowgraph.mcp.streams import taking
 from flowgraph.mcp.terms import TERM_TOOLS
 from flowgraph.mcp.tools import Command, Ran, Tool
+from flowgraph.mcp.tracker import TRACKER_PULL
 
 # Write text to a stream; what it returns is ignored, so a stream's write and a list's append fit.
 Write = Callable[[str], object]
@@ -40,6 +41,7 @@ Serve = Callable[[], int]
 
 SERVED = (
     *READ_TOOLS,
+    TRACKER_PULL,
     *MOVE_TOOLS,
     *CLOSING_TOOLS,
     *ADD_TOOLS,

@@ -31,7 +31,8 @@ pytestmark = pytest.mark.view
 # 20145 with the Spike's refusal of a check in the tool amend, B-0237 (raised by 15, B-0154#2)
 # 20615 with the tools tracker_plan and tracker_drift, S-0375 (raised by 470, B-0154#2)
 # 21090 with the tool tracker_pull, S-0376 (raised by 475, B-0154#2)
-CEILING = 21090
+# 21143 with the work item and the Feature in the tool complete, S-0377 (raised by 53, B-0154#2)
+CEILING = 21143
 
 
 def test_the_compact_tools_array_is_within_its_ceiling() -> None:

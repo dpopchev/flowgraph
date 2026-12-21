@@ -11,3 +11,13 @@ filed_during = "S-0376"
 
 [criterion]
 hypothesis = "if a tool of fgraph mcp passes a text argument on to its command as written, then for at least one tool an argument that begins with a dash is read by the command as a flag the tool does not offer, such as --approved of a landing or of a release, --resolution of a pull, or --format"
+
+[[tasks]]
+id = "T-2177"
+state = "backlog"
+title = "Answer whether a dash-led argument of a tool reaches its command as a flag"
+description = "Call every tool the server lists, over its standard input, in a throwaway repository, once per text argument with a value that begins with a dash and names a flag of its command the tool does not offer (the approval of a landing and of a release, the answer flags of the pull, the format flag, the help flag), and with a list argument that carries a flag and its value. For each call keep the tool, the argument, the value, the answer and whether the flag took effect. The note proposes yes with the tools reached and the one place a refusal belongs, or no with what stops the value. No tracked file of the repository changes; no real tracker is called."
+check = "fgraph show Q-0031 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
+guard = true
+expected_output = "a progress note on the Spike with the proposed answer, yes or no, the decision, and the run that shows it: each tool of the server called in a throwaway repository with a dash-led value in each text argument, and what the command did"
+created = 2026-12-21 12:30:24+00:00

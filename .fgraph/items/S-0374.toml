@@ -1,5 +1,5 @@
 id = "S-0374"
-state = "started"
+state = "completed"
 title = "The tracker guide and the README show how to answer a drift the pull asks"
 description = "From the review of the pages for 0.70.0 and 0.71.0 the developer asked for on 2026-12-21 (reviewer sonnet-f0061): the reference and the domain model are current, the guide gives three sentences on the pull and no example, the README stops at plan and push. The rule of a guide page stays (S-0348#2): one worked example built in steps. Left out: the help texts and the tools of fgraph mcp, which are other items; the skill of the agents, which lives outside this repository."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-21 11:00:07+00:00
 started = 2026-12-21 11:13:50+00:00
+completed = 2026-12-21 11:35:15+00:00
 agent = "sonnet-s0374"
+commit = "f2361c376"
 
 [criterion]
 given = "A reader who has pushed a record to a tracker and never saw an asked drift, with docs/guides/teams-and-releases.md open"

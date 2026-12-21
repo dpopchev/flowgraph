@@ -16,6 +16,11 @@ depends_on = [
     "S-0381",
 ]
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on 2026-12-21 on main after the landing at 8dfa66789 (gate 12905 passed). (1) docs/agents.md holds the section Commands no tool serves with nine lines, each with its reason: fgraph init, watch, scope, graph, flow, seed, mcp, record push and tracker push. (2) Under the same heading the flags no tool takes: --approved of land and of release, the display flags of status, --budget of context, --slug of start, --since of shortfall, --resolution of tracker pull, --format of the listing commands. (3) tests/functional/test_agents_no_tool.py: 4 passed on main; called on four broken copies of the page in the scratch folder, a test failed each time: the line of record push dropped and the section removed failed the test that every command with no tool is listed; a line added for fgraph status failed the test that no served command is listed; a line added for fgraph bogus failed the test that every listed command is a command; the page as it is failed none. Every invariant holds."
+on = 2026-12-21 19:41:46+00:00
+
 [criterion]
 given = "The commands fgraph --help lists and the tools the server of fgraph mcp lists, after the tools config_unset and place"
 when = "a reader of docs/agents.md looks for the tool of a command"

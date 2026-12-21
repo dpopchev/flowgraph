@@ -59,3 +59,18 @@ governs = [
     "src/flowgraph/work_item/paths.py",
     "src/flowgraph/record/config_file.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as B-0246 for the start overlap of a dotted or slashed word that is no file, on the word of the developer of 2026-12-21. Still open and kept: the rule of the unguarded warning in src/flowgraph/parser/unguarded.py, and a file with neither a dot nor a slash, as Makefile, that the overlap does not see."
+noted = 2026-12-21 04:55:09+00:00
+mark = "open"
+side = "project"
+about = [
+    "task",
+    "worktree",
+]
+supersedes = [
+    "B-0226#1",
+    "B-0129#3",
+]

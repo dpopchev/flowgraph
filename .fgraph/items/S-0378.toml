@@ -14,6 +14,11 @@ completed = 2026-12-21 11:50:16+00:00
 agent = "haiku-s0378"
 commit = "454a2ae02"
 
+[verified]
+answer = "yes"
+text = "Run on main with the landing at 454a2ae02 (gate 12720 passed) by the coordinator: the server of fgraph mcp over stdio in a throwaway repository with tracker.name, tracker.organization and tracker.project set. Case 1: the tool config_set with tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration each answered isError true, \"refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself\", and fgraph config show after it held the values of before (azure-devops, Org, Proj, the other three none). Case 2: tracker.state-backlog-also with New answered \"set tracker.state-backlog-also = \\\"New\\\"\". Case 3: fgraph config set tracker.area on the command line exit 0, \"set tracker.area\", shown after. Case 4: tracker.token-file and tracker.resolution-text refused with the same line, as before."
+on = 2026-12-21 11:50:45+00:00
+
 [criterion]
 given = "A record linked to a tracker, and a session connected to fgraph mcp"
 when = "the tool config_set is called with a key of the tracker, or fgraph config set is typed with one"

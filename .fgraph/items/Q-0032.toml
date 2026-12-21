@@ -22,3 +22,16 @@ about = [
     "term",
     "model",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The three naming cases across regions take the rules the coordinator proposed, and Q-0032 is run as a Spike on flowgraph and on the paper repository before any Story is built. One name with one shared definition in several regions is one term with several homes, each listed; one name with two definitions is two terms, each shown with its region, with a warning that names both; one definition under two names is one term, the other name kept as also called for that region. Why: they keep one meaning a term and say a clash where there is one, without refusing a repository that already has it. What the Spike itself decides, from what each reading lists on the two repositories: what an action between two modules is read from, what counts as an invariant keeper, how a region is named, what a module is outside Python, and whether any of it stops a landing. Not taken: answering those before a run shows what each lists. Decided by the developer on 2026-12-21 (yes and go with suggestions)."
+noted = 2026-12-21 19:58:26+00:00
+side = "project"
+about = [
+    "term",
+    "model",
+]
+supersedes = [
+    "Q-0032#1",
+]

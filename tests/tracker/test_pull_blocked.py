@@ -68,5 +68,8 @@ def test_an_item_in_backlog_tagged_blocked_is_asked(repo: FakeGit) -> None:
     held = now()
     tagged = (*held[:2], replace(held[2], tags="story; blocked"))
     assert pull(repo, FakeTracker(seen=tagged)).out == (
-        "S-0002\tAB#3\tblocked\tno\tyes\tAda\t2026-12-11 10:00\n"
+        "S-0002  AB#3  blocked  changed in the tracker by Ada on 2026-12-11 10:00\n"
+        "<<<<<<< record\nno\n=======\nyes\n>>>>>>> tracker\n"
+        "keep the record:   fgraph tracker pull S-0002 --keep\n"
+        "\n1 item asked: S-0002\n"
     )

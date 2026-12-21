@@ -34,8 +34,20 @@ EDITED = (
     seen("AB#3", "Edited by hand", "Doing"),
     seen("AB#4", "Later, by hand", "To Do"),
 )
-ASKED_S1 = "S-0001\tAB#3\ttitle\tA story\tEdited by hand\tAda\t2026-12-11 10:00\n"
-ASKED_S2 = "S-0002\tAB#4\ttitle\tLater\tLater, by hand\tAda\t2026-12-11 10:00\n"
+ASKED_S1 = (
+    "S-0001  AB#3  title  changed in the tracker by Ada on 2026-12-11 10:00\n"
+    "<<<<<<< record\nA story\n=======\nEdited by hand\n>>>>>>> tracker\n"
+    "keep the record:   fgraph tracker pull S-0001 --keep\n"
+    "take the tracker:  fgraph tracker pull S-0001 --take\n"
+    "\n1 item asked: S-0001\n"
+)
+ASKED_S2 = (
+    "S-0002  AB#4  title  changed in the tracker by Ada on 2026-12-11 10:00\n"
+    "<<<<<<< record\nLater\n=======\nLater, by hand\n>>>>>>> tracker\n"
+    "keep the record:   fgraph tracker pull S-0002 --keep\n"
+    "take the tracker:  fgraph tracker pull S-0002 --take\n"
+    "\n1 item asked: S-0002\n"
+)
 
 
 def run(argv: list[str], repo: FakeGit, tracker: FakeTracker) -> Outcome:

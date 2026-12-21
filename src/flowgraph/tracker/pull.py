@@ -5,14 +5,15 @@ Pure: the drifts found, the rows of the record and what the tracker holds now ar
 pull comes back as data and as text; nothing is read or written here.
 """
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass
 from datetime import tzinfo
 from typing import assert_never
 
 from flowgraph.record.config_file import Resolution
 from flowgraph.record.listing import Bucket
-from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, Found, drift_text
+from flowgraph.tracker.asked_text import asked_text
+from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, Found
 from flowgraph.tracker.plain_text import taken_text
 from flowgraph.tracker.port import Seen
 
@@ -100,10 +101,37 @@ def pulled(
     return Pulled(tuple(taken), tuple(put_back), tuple(asked))
 
 
-def pull_text(pull: Pulled, zone: tzinfo, moved: Sequence[str] = (), listed: str = "") -> str:
+def answered(
+    found: Iterable[Found],
+    rows: Iterable[DriftRow],
+    seen: Iterable[Seen],
+    resolution: Resolution,
+    ids: Collection[str],
+) -> Pulled:
+    """The pull of the drifts found by the resolution; given ids, of their drifts alone, the
+    drift of every other item asked, the drifts asked in the order of their ids."""
+    if not ids:
+        return pulled(found, rows, seen, resolution)
+    rows, seen = list(rows), list(seen)
+    drifts = [each for each in found if isinstance(each, Drift)]
+    given = pulled([each for each in drifts if each.id in ids], rows, seen, resolution)
+    rest = pulled([each for each in drifts if each.id not in ids], rows, seen, Resolution.ASK)
+    asked = sorted((*given.asked, *rest.asked), key=lambda each: each.id)
+    return Pulled(given.taken, given.put_back, tuple(asked))
+
+
+def pull_text(
+    pull: Pulled,
+    zone: tzinfo,
+    moved: Sequence[str] = (),
+    listed: str = "",
+    left: Collection[tuple[str, str]] = (),
+    removes: Collection[str] = (),
+) -> str:
     """One tab-separated line per item taken or put back: id, external name, taken or put back,
-    the fields; then the lines moved; then the line of each drift asked; then the lines listed,
-    the new items; none of them says they are in step."""
+    the fields; then the lines moved; then the blocks of the drifts asked with their commands
+    and the count of the items (left and removes say what --take leaves and removes); then the
+    lines listed, the new items; none of them says they are in step."""
     lines = [f"{each.id}\t{each.name}\ttaken\t{', '.join(each.fields)}\n" for each in pull.taken]
     lines.extend(
         f"{each.id}\t{each.name}\tput back\t{', '.join(each.fields)}\n" for each in pull.put_back
@@ -111,4 +139,5 @@ def pull_text(pull: Pulled, zone: tzinfo, moved: Sequence[str] = (), listed: str
     lines.extend(moved)
     if not lines and not pull.asked and not listed:
         return IN_STEP
-    return "".join(lines) + (drift_text(pull.asked, zone) if pull.asked else "") + listed
+    asked = asked_text(pull.asked, zone, left, removes) if pull.asked else ""
+    return "".join(lines) + asked + listed

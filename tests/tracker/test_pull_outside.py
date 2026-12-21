@@ -72,5 +72,9 @@ def test_an_outside_item_comes_after_the_drifts_asked(repo: FakeGit) -> None:
     first, second, later = now()
     tracker = FakeTracker(seen=(first, second, replace(later, title="Edited"), outside()))
     assert pull(repo, tracker).out == (
-        f"S-0002\tAB#3\ttitle\tLater\tEdited\tAda\t2026-12-11 10:00\n{LINE}"
+        "S-0002  AB#3  title  changed in the tracker by Ada on 2026-12-11 10:00\n"
+        "<<<<<<< record\nLater\n=======\nEdited\n>>>>>>> tracker\n"
+        "keep the record:   fgraph tracker pull S-0002 --keep\n"
+        "take the tracker:  fgraph tracker pull S-0002 --take\n"
+        f"\n1 item asked: S-0002\n{LINE}"
     )

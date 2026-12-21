@@ -16,7 +16,12 @@ from tests.tracker.pushed import FakeTracker
 pytestmark = pytest.mark.command
 
 DONE = now(later="Done")
-ASKED = "S-0002\tAB#3\tstate\tTo Do\tDone\tAda\t2026-12-11 10:00\n"
+ASKED = (
+    "S-0002  AB#3  state  changed in the tracker by Ada on 2026-12-11 10:00\n"
+    "<<<<<<< record\nTo Do\n=======\nDone\n>>>>>>> tracker\n"
+    "keep the record:   fgraph tracker pull S-0002 --keep\n"
+    "\n1 item asked: S-0002\n"
+)
 LAST_FILE = ".fgraph/tracker-last.toml"
 
 

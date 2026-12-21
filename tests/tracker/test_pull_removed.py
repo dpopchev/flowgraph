@@ -61,6 +61,10 @@ def test_an_item_not_named_is_asked_and_kept(repo: FakeGit) -> None:
         repo, FakeTracker(seen=now(later="Removed")), "S-0001", "--resolution", "tracker"
     )
     assert (outcome.out, "bucket       backlog" in shown(repo, "S-0002")) == (
-        "S-0002\tAB#3\tstate\tTo Do\tRemoved\tAda\t2026-12-11 10:00\n",
+        "S-0002  AB#3  state  changed in the tracker by Ada on 2026-12-11 10:00\n"
+        "<<<<<<< record\nTo Do\n=======\nRemoved\n>>>>>>> tracker\n"
+        "keep the record:   fgraph tracker pull S-0002 --keep\n"
+        "take the tracker:  fgraph tracker pull S-0002 --take  (removes S-0002 from the record)\n"
+        "\n1 item asked: S-0002\n",
         True,
     )

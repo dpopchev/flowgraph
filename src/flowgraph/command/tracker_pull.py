@@ -7,7 +7,7 @@ importing command/ would make the two subpackages import each other.
 """
 
 import argparse
-from collections.abc import Collection, Iterable
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import tzinfo
 from pathlib import Path
@@ -30,7 +30,7 @@ from flowgraph.record.listing import Bucket
 from flowgraph.snapshot import Snapshot
 from flowgraph.store.store import HELD_KINDS, OpenStore, Store, open_files
 from flowgraph.tracker import push_rows
-from flowgraph.tracker.drift import Drift, DriftRow, Found, New, drifts_of, shown_at
+from flowgraph.tracker.drift import New, drifts_of, shown_at
 from flowgraph.tracker.last import (
     LAST,
     Last,
@@ -42,9 +42,16 @@ from flowgraph.tracker.last import (
 )
 from flowgraph.tracker.new_lines import listed_text, removed_names
 from flowgraph.tracker.outside_item import outside_items_of, outside_text
-from flowgraph.tracker.port import OpenTracker, Seen, TokenRefusedError
-from flowgraph.tracker.pull import Pulled, Taken, pull_text, pulled
-from flowgraph.tracker.pull_moves import Blocking, moves_last, moves_lines, moves_of, with_moves
+from flowgraph.tracker.port import OpenTracker, TokenRefusedError
+from flowgraph.tracker.pull import Pulled, Taken, answered, pull_text
+from flowgraph.tracker.pull_moves import (
+    Blocking,
+    left_by_take,
+    moves_last,
+    moves_lines,
+    moves_of,
+    with_moves,
+)
 from flowgraph.tracker.push import access_of, token_refused
 from flowgraph.tracker.said import drift_rows, drift_said, push_said
 from flowgraph.tracker.snapshot_file import write_snapshot
@@ -128,25 +135,6 @@ def _take(each: Taken, started: bool, held: Store, now: Now, zone: tzinfo) -> No
     amend_named(each.id, _amendment(each), None, held, deviation)
 
 
-def answered(
-    found: Iterable[Found],
-    rows: Iterable[DriftRow],
-    seen: Iterable[Seen],
-    resolution: Resolution,
-    ids: Collection[str],
-) -> Pulled:
-    """The pull of the drifts found by the resolution; given ids, of their drifts alone, the
-    drift of every other item asked, the drifts asked in the order of their ids."""
-    if not ids:
-        return pulled(found, rows, seen, resolution)
-    rows, seen = list(rows), list(seen)
-    drifts = [each for each in found if isinstance(each, Drift)]
-    given = pulled([each for each in drifts if each.id in ids], rows, seen, resolution)
-    rest = pulled([each for each in drifts if each.id not in ids], rows, seen, Resolution.ASK)
-    asked = sorted((*given.asked, *rest.asked), key=lambda each: each.id)
-    return Pulled(given.taken, given.put_back, tuple(asked))
-
-
 def pull_said(
     store: Store,
     config: Config,
@@ -194,8 +182,9 @@ def pull_said(
     outside = outside_items_of(seen, rows, config.tracker)
     write_snapshot(record, Snapshot(now(), outside))
     listed += outside_text(outside)
+    left, removes = left_by_take(found, rows, seen, push_rows(store), config.tracker)
     if not (pull.taken or pull.put_back or moves.removed or moves.blocks or moves.put_back):
-        return Said(pull_text(pull, zone, listed=listed))
+        return Said(pull_text(pull, zone, listed=listed, left=left, removes=removes))
     ids = {*(each.id for each in pull.taken), *(each.id for each in moves.blocks)}
     places = _places(ids, record, open_git)
     elsewhere = {each: open_store(where) for each, where in places.items()}
@@ -215,7 +204,7 @@ def pull_said(
     }
     last_text = read_last_text(record)
     write_last(record, merged(kept, merged(written, moves_last(moves, stepped))))
-    text = pull_text(pull, zone, moves_lines(moves, stepped), listed)
+    text = pull_text(pull, zone, moves_lines(moves, stepped), listed, left, removes)
     try:
         message = subject_of(pull, [each.id for each in moves.removed])
         said = commit_written(Written(text, message, also=(LAST,)), store, record, open_git, config)

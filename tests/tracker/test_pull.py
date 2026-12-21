@@ -96,7 +96,11 @@ def test_a_taken_and_a_put_back_item_are_one_line_each_with_the_fields() -> None
 
 def test_an_asked_drift_is_its_drift_line() -> None:
     assert pull_text(pull(Resolution.ASK, ROW, seen(description="text")), UTC) == (
-        "S-0001\tAB#7\ttitle\tA story\tEdited\tAda\t2026-12-11 10:00\n"
+        "S-0001  AB#7  title  changed in the tracker by Ada on 2026-12-11 10:00\n"
+        "<<<<<<< record\nA story\n=======\nEdited\n>>>>>>> tracker\n"
+        "keep the record:   fgraph tracker pull S-0001 --keep\n"
+        "take the tracker:  fgraph tracker pull S-0001 --take\n"
+        "\n1 item asked: S-0001\n"
     )
 
 

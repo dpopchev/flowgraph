@@ -14,6 +14,11 @@ completed = 2026-12-21 11:35:15+00:00
 agent = "sonnet-s0374"
 commit = "f2361c376"
 
+[verified]
+answer = "yes"
+text = "Run on main at d880f9ce4, the landing at f2361c376 (gate 12710 passed), by the coordinator. Invariant 1: tests/functional/test_guide_tracker_pull.py ran the two commands of the block of docs/guides/teams-and-releases.md on the fake tracker; the pull printed the block the page shows and the answer with --keep its line, 3 of 3 passed. Invariant 2 and 3, read in the page: under ask nothing is written until the drift is answered, the answer names the id, a word with no id answers every item, the two refusals, the note in brackets on a --take line, the --keep line alone for a start or a completion made in the tracker; the sentence on a counterpart marked Done now says it comes back as a drift only --keep answers. Invariant 4: README.md names fgraph tracker drift, fgraph tracker pull with --keep and --take, and links to the section; tests/functional/test_page_links.py and tests/functional/test_readme.py passed. Invariant 5: docs/reference.md quotes the four lines, at its lines 1928, 5307, 6137 and 6140, and tests/functional/test_reference_pull_lines.py holds each against what the code prints, 4 of 4 passed. 115 passed over the five test files. Governed: S-0348#2 and B-0211#1 kept."
+on = 2026-12-21 11:35:50+00:00
+
 [criterion]
 given = "A reader who has pushed a record to a tracker and never saw an asked drift, with docs/guides/teams-and-releases.md open"
 when = "the example of the page on an asked drift is run as written, on the fake tracker of the tests"

@@ -5705,7 +5705,9 @@ and the team. `fgraph tracker drift` and `fgraph tracker pull` read the
 counterparts under `tracker.area`, else the team's area (the team read once, and
 only when the area is unset), and refuse, exit 2, naming `tracker.area` and the team
 when neither gives one; they need no iteration. `tracker.team` is a free text,
-none when unset; an agent may set it, as `tracker.tag-new`.
+none when unset; `config_set` refuses it as the developer's to set, so the
+developer sets it with `fgraph config set tracker.team VALUE`, and
+`tracker.tag-new` is the key an agent may set.
 
 `tracker.organization` and `tracker.project` name the organization of Azure
 DevOps and the project of it the counterparts are in; the plan does not read

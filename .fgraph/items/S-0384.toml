@@ -36,10 +36,12 @@ commit = "5c38d0abc848b127acfae731ca3513fb6a199f97"
 
 [[tasks]]
 id = "T-2195"
-state = "started"
+state = "completed"
 title = "Quote the description of fgraph start in the help the reference page shows"
 description = "Changes docs/reference.md. The last Task: its commit runs the gate, so it also names the files of the first Task, changed here only to fix what the gate refuses: src/flowgraph/parser/said.py, src/flowgraph/parser/arguments.py, src/flowgraph/parser/item_help.py, src/flowgraph/parser/tracker.py, tests/functional/test_help_descriptions.py, tests/functional/test_config_release_help.py and tests/functional/test_tracker_pull_ids_help.py.\ndocs/reference.md, the block that quotes fgraph start --help (near lines 6803 to 6818): the description is added where the command prints it, after the usage line, each line behind the comment mark of the block and wrapped as the command wraps it at the width the block already shows; the rest of the block is as the command prints it now. The page already says the same sentence in its prose, so the check looks for it as a quoted line.\nRun before the commit the tests that read this page: tests/functional/test_page_links.py and tests/functional/test_command_help.py.\nRead only: tests/functional/test_page_links.py, tests/functional/test_command_help.py\nOut of bounds: README.md; docs/agents.md; the guides under docs/guides."
 check = "grep -q \"^# fgraph start starts a work item\" docs/reference.md"
 expected_output = "changed: docs/reference.md, whose quoted help of fgraph start holds the description the command now prints under its usage line"
 created = 2026-12-21 20:48:29+00:00
 started = 2026-12-21 21:01:02+00:00
+completed = 2026-12-21 21:09:30+00:00
+commit = "0fedd31f763a81ee46df2d1988b4c21c5282413c"

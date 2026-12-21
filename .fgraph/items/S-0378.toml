@@ -34,13 +34,15 @@ output = "refused, as today"
 
 [[tasks]]
 id = "T-2167"
-state = "started"
+state = "completed"
 title = "Add the keys that name the tracker to the keys the tool config_set refuses"
 description = "Changes src/flowgraph/mcp/record.py: the six keys of the first case of S-0378 (read it with fgraph show S-0378) join HeldKey after the member of the resolution, in the order of that case, their constants imported; the docstring of HeldKey says why these six are held (no session aims a read of the tracker or an answer of a drift at another organization or project the token reaches) and no longer counts its members in words. New test file tests/mcp/record/test_record_held_tracker.py, written first and seen failing, one test per case of S-0378: each of the six keys refused with the line of the other held keys, one parametrized test; a key of the states still passed on to the command; the command line still sets the area (a test through the command, not the tool); the token file and the resolution still refused. Changes tests/mcp/record/test_record_tools.py: the test of the exact list of the held keys takes the six. Read only: src/flowgraph/record/config_key.py, tests/mcp/record/test_record_held_bump.py, tests/mcp/record/test_record_held_install.py, tests/functional/test_mcp_record_held.py. Out of bounds: every other file; the pages are the next Task."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/record/test_record_held_tracker.py tests/mcp/record/test_record_tools.py'"
 expected_output = "src/flowgraph/mcp/record.py carries the result: the tool config_set refuses each of the six keys of the first case of S-0378 in the words it refuses the other keys of the developer, and still sets a key of the states; tests/mcp/record/test_record_held_tracker.py holds the tests"
 created = 2026-12-21 11:38:39+00:00
 started = 2026-12-21 11:40:02+00:00
+completed = 2026-12-21 11:41:26+00:00
+commit = "f51e2487d0b140098315d457ce49d5d7fd140f27"
 
 [[tasks]]
 id = "T-2168"

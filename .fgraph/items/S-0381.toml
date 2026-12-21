@@ -50,12 +50,13 @@ commit = "acf3f1b5bd20dd286a30a65ff1e50b5344c4894d"
 
 [[tasks]]
 id = "T-2186"
-state = "backlog"
+state = "started"
 title = "Add the argument unplaced to the tool knowledge"
 description = "Changes src/flowgraph/mcp/reads.py, tests/mcp/reads/test_knowledge_unplaced_tool.py (new), tests/functional/test_mcp_place_side.py (new) and tests/mcp/tools/test_listed_size.py.\nsrc/flowgraph/mcp/reads.py (162 lines, limit 250): the arguments of the tool knowledge gain unplaced, a boolean false by default, described as true for the lines placed on no side alone; the argv gains the flag of the command when it is true; the tool stays a read and its description is unchanged.\ntests/mcp/reads/test_knowledge_unplaced_tool.py: the argv with and without the flag, with a side kept beside it, and unplaced listed as an optional boolean of the schema.\ntests/functional/test_mcp_place_side.py: the five cases of the criterion through a session of the server, on a record of one Story with one knowledge line noted with no side and one that holds project: knowledge with unplaced true answers the first line alone, its side null; place with its ref and project answers \"placed REF on project\" and a second knowledge with unplaced answers no line; place on the line that holds project is the error of the command, \"holds the side project already: a side is set once\", the line unchanged; place with a third word for the side is refused by the arguments, nothing written; place with a ref that begins with a dash is refused as no ref of a line. A line with no side is made with fgraph note and no side flag, as the tests of fgraph place make one. An answer of a tool is a list of text items: read every item.\ntests/mcp/tools/test_listed_size.py: CEILING is raised to the size measured with the argument (21938 in the draft, a growth of 89), with its comment line (B-0154#2).\nWrite the two new test files first and see them fail.\nRead only: src/flowgraph/mcp/moves.py, tests/functional/command.py, tests/functional/test_knowledge_side.py\nOut of bounds: fgraph knowledge and fgraph place on the command line."
 check = "uv run pytest -q tests/mcp/reads/test_knowledge_unplaced_tool.py tests/functional/test_mcp_place_side.py tests/mcp/tools/test_listed_size.py"
 expected_output = "created: tests/mcp/reads/test_knowledge_unplaced_tool.py and tests/functional/test_mcp_place_side.py, their tests passing: the tool knowledge with unplaced true lists the lines with no side alone, and the tool place answers the five cases of the criterion through the server"
 created = 2026-12-21 19:10:10+00:00
+started = 2026-12-21 19:12:56+00:00
 
 [[tasks]]
 id = "T-2187"

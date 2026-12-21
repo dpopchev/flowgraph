@@ -36,3 +36,12 @@ description = "Changes src/flowgraph/record/config_none.py (new): the keys of fr
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/across/test_none_refusal.py tests/functional/test_mcp_config_none.py tests/across/test_with_setting.py'"
 expected_output = "src/flowgraph/record/config_none.py carries the result: fgraph config set of a key of free text with the value none exits 2 with a line that says none is how a key that is not set is shown and names the fgraph config unset command of that key, the configuration unchanged; a key that holds none as one of its words is set as today; the tool config_set answers the same refusal; tests/across/test_none_refusal.py and tests/functional/test_mcp_config_none.py hold the tests"
 created = 2026-12-21 16:06:27+00:00
+
+[[tasks]]
+id = "T-2180"
+state = "backlog"
+title = "Say the refusal of the value none in the pages of fgraph config"
+description = "Changes docs/reference.md (the section of fgraph config set, near line 6581, and the refusal quoted as the command prints it) and docs/domain-model.md (the lines on the set and on the unset of a key, near lines 4546 and 4589): one or two sentences each, holding the words \"none is how a key that is not set is shown\" once line breaks and backticks are taken away, which is what the check reads; the key of the tag at a close is named as the one that keeps none as a word. As the last Task it also names the files of the first, changed here only if the gate fails in one of them: src/flowgraph/record/config_none.py, src/flowgraph/across/record_setting.py, tests/across/test_none_refusal.py, tests/functional/test_mcp_config_none.py. Read only: tests/across/test_keys_in_docs.py. Out of bounds: every other file."
+check = "bash -c 'for f in docs/reference.md docs/domain-model.md; do tr -d \"\\140\" < \"$f\" | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"none is how a key that is not set is shown\" || exit 1; done'"
+expected_output = "docs/reference.md and docs/domain-model.md carry the result: the part on fgraph config set says that the value none is refused for a key of free text, since none is how a key that is not set is shown, and that fgraph config unset clears a key"
+created = 2026-12-21 16:06:41+00:00

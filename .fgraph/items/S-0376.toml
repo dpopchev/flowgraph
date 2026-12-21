@@ -1,5 +1,5 @@
 id = "S-0376"
-state = "started"
+state = "completed"
 title = "The tool tracker_pull of fgraph mcp lists the drifts asked and answers those of the items it is given"
 description = "The tool runs the command in the process of the server. With no answer it follows tracker.resolution-text as the command does, a key the developer alone sets. The pages of fgraph mcp name the tool and what it refuses. Open for the drafter, from the review (not checked there): whether the tool config_set lets a session change tracker.name, tracker.organization, tracker.project or tracker.team, which decide which tracker a pull answers in; if it does, say so, and the coordinator decides whether those keys are held before this Story starts. Left out: fgraph tracker push; an answer for every item at once."
 parent = "F-0062"
@@ -13,7 +13,9 @@ about = [
 complexity = "medium"
 created = 2026-12-21 11:00:32+00:00
 started = 2026-12-21 12:09:56+00:00
+completed = 2026-12-21 12:28:33+00:00
 agent = "sonnet-s0376"
+commit = "2025654b1"
 depends_on = [
     "S-0375",
 ]

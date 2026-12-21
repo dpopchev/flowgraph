@@ -61,7 +61,6 @@ with a dash is given on the command line.
 - `mcp__fgraph__tracker_plan`: what the counterpart of each Feature and work item would take, as `fgraph tracker plan` prints it; no call to the tracker, nothing written
 - `mcp__fgraph__tracker_drift`: each change made in the tracker since the last push, as `fgraph tracker drift` prints it; it reads the tracker and writes nothing
 - `mcp__fgraph__tracker_pull`: list the drifts asked as `fgraph tracker pull` prints them, and answer the items named in `ids` by `keep` or `take`; it writes the tracker or the record, and an answer with no id is refused
-- `fgraph tracker push` has no tool: the developer types it
 - `mcp__fgraph__start`: start a work item or a Task
 - `mcp__fgraph__hand`: hand a started work item to an agent
 - `mcp__fgraph__block`: block a work item or a Task with its reason
@@ -95,6 +94,34 @@ with a dash is given on the command line.
 The add tools of a work item and a Feature answer, for an add given no term, the line
 `fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM` as a
 second text of the result, the add still ok (S-0215).
+
+## Commands no tool serves
+
+Each command of fgraph that no tool serves is one line below, with the reason it stays on the
+command line. The test tests/functional/test_agents_no_tool.py holds these lines against the
+commands of the parser and the tools of the server.
+
+- `fgraph init`: the developer decides it once for a repository.
+- `fgraph watch`: it is a live display that does not return.
+- `fgraph scope`: the write guard runs it, not a session.
+- `fgraph graph`: it prints a view for a person to read.
+- `fgraph flow`: it prints a view for a person to read.
+- `fgraph seed`: it builds a sample for a person.
+- `fgraph mcp`: it is the server itself.
+- `fgraph record push`: it writes a remote, a main that takes pull requests.
+- `fgraph tracker push`: it writes the tracker of a team.
+
+The flags no tool takes stay on the command line as well:
+
+- the approval of a landing, `--approved` of `fgraph land`, is the developer's (S-0160);
+- the approval of a release, `--approved` of `fgraph release`, is the developer's (S-0160);
+- the display flags of `fgraph status`, `--all`, `--times`, `--board` and `--short`;
+- `--budget` of `fgraph context`;
+- `--slug` of `fgraph start`;
+- `--since` of `fgraph shortfall`;
+- `--resolution` of `fgraph tracker pull`, whose values a tool takes as `keep` and `take`;
+- `--format` of the listing commands (`show`, `about`, `brief`, `knowledge`, `terms`, `status` and
+  `shortfall`): each tool answers in the one format its command gives and takes none.
 
 ## Read a brief and keep a line
 

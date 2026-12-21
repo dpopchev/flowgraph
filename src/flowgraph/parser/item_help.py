@@ -1,6 +1,7 @@
 """The help texts of fgraph release and of fgraph status, kept apart for their length."""
 
 RELEASE_SAID = (
+    "A run with no flag prints the plan and tags nothing. "
     "A Story an earlier release let through with no answer of fgraph verify is named on a "
     "line of its own, with the command that answers it, and does not hold the release."
 )

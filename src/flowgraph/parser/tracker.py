@@ -62,7 +62,7 @@ def tracker_command(
         nargs="*",
         metavar="ID",
         help="answer the drift of the Feature or work item of that id alone, once per id; the "
-        "drift of every other is listed as asked; every item for none",
+        "drift of every other is listed as asked; every item when none is given",
     )
     answer = pull.add_mutually_exclusive_group()
     answer.add_argument(

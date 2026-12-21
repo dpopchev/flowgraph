@@ -22,6 +22,7 @@ from flowgraph.parser.goal import goal_command
 from flowgraph.parser.hand import hand_command
 from flowgraph.parser.item_commands import item_commands
 from flowgraph.parser.record import record_command
+from flowgraph.parser.said import SAID
 from flowgraph.parser.scope import scope_command
 from flowgraph.parser.seed import seed_command
 from flowgraph.parser.shortfall import shortfall_command
@@ -119,31 +120,31 @@ def build_command_line() -> CommandLine:
     mcp = new_command(
         commands, "mcp", "serve the commands of fgraph as tools over stdio, to an agent session"
     )
-    return CommandLine(
-        parser,
-        {
-            (): parser,
-            ("init",): init,
-            ("add",): add,
-            **{("add", name): kind for name, kind in kinds.items()},
-            **{(name,): move for name, move in moves.items()},
-            ("hand",): hand,
-            ("commit",): commit,
-            ("config",): config,
-            **{("config", name): action for name, action in actions.items()},
-            ("goal",): goal,
-            ("scope",): scope,
-            ("context",): context,
-            ("shortfall",): shortfall,
-            ("sync",): sync,
-            ("tracker",): tracker,
-            **{("tracker", name): action for name, action in tracker_actions.items()},
-            ("record",): record,
-            **{("record", name): action for name, action in record_actions.items()},
-            ("mcp",): mcp,
-            ("seed",): seed,
-        },
-    )
+    paths = {
+        (): parser,
+        ("init",): init,
+        ("add",): add,
+        **{("add", name): kind for name, kind in kinds.items()},
+        **{(name,): move for name, move in moves.items()},
+        ("hand",): hand,
+        ("commit",): commit,
+        ("config",): config,
+        **{("config", name): action for name, action in actions.items()},
+        ("goal",): goal,
+        ("scope",): scope,
+        ("context",): context,
+        ("shortfall",): shortfall,
+        ("sync",): sync,
+        ("tracker",): tracker,
+        **{("tracker", name): action for name, action in tracker_actions.items()},
+        ("record",): record,
+        **{("record", name): action for name, action in record_actions.items()},
+        ("mcp",): mcp,
+        ("seed",): seed,
+    }
+    for path, text in SAID.items():
+        paths[path].description = text
+    return CommandLine(parser, paths)
 
 
 def command_path(argv: Sequence[str], commands: Collection[CommandPath]) -> CommandPath:

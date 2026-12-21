@@ -1,5 +1,5 @@
 id = "S-0378"
-state = "started"
+state = "completed"
 title = "The tool config_set of fgraph mcp refuses the keys that say which tracker the record is linked to"
 description = "Decided by the developer on 2026-12-21 (go with recommendations), before the tools of F-0062 that read and answer the tracker: the draft of S-0375 showed, on the server in a throwaway repository, that the tool config_set sets tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration with no refusal, while it refuses tracker.token-file and tracker.resolution-text. So a session could aim a read of the tracker, and an answer of a drift, at another organization or project the token of the developer reaches. The six keys join the keys of the developer that no tool sets. The pages that list those keys name the six. Known limit, said in the pages: this binds a session that holds the tools alone; a session with a shell can still type fgraph config set. Left out: the keys of the states and tracker.tag-new, which stay with the tool; a tool for fgraph config unset; any change to fgraph config set on the command line."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-21 11:29:34+00:00
 started = 2026-12-21 11:38:44+00:00
+completed = 2026-12-21 11:50:16+00:00
 agent = "haiku-s0378"
+commit = "454a2ae02"
 
 [criterion]
 given = "A record linked to a tracker, and a session connected to fgraph mcp"

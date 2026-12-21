@@ -77,3 +77,14 @@ about = [
 governs = [
     "src/flowgraph/mcp/record.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The tool config_set of fgraph mcp still sets four keys that change how work lands and is released: development.enabled, development.merge, delivery.tag and delivery.install_at. The reviewer of the tools before 0.72.0 (sonnet-f0062, 2026-12-21) set development.enabled through the tool and read the other three in the code; the keys of the states and of the tags of a tracker are set through it too, as agreed with S-0378. Whether the four join the held keys is asked of the developer on 2026-12-21, the proposal of the coordinator being to hold them; not filed as a work item until answered."
+noted = 2026-12-21 19:43:02+00:00
+mark = "open"
+side = "project"
+about = [
+    "mcp-server",
+    "configuration",
+]

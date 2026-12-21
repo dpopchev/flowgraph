@@ -13,6 +13,11 @@ agent = "sonnet-b0250"
 commit = "e7db58c7e"
 filed_during = "Q-0031"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on 2026-12-21 on main after the landing at e7db58c7e (gate 12854 passed), on the server of main in a throwaway repository with one Backlog Story and its Task. The steps: show with the id --help answered an error of the tool, \"refused: --help is no id of an item: an id does not begin with a dash\", no help printed; start with the id --slug=hijack answered \"refused: --slug=hijack is no id of an item: an id does not begin with a dash\"; S-0001 stayed in Backlog and git branch --list printed main alone. One call more per kind, each an error of the tool in its own words: the title -x of add_story (no title of an item), the name --format of terms (no name of a term), the key --help and the value --help of config_set (no key of the configuration, no value of a key), the kind --help of relate (no kind of a relation), and --help as the second id of a list of about (no id of an item). A note whose text begins with --help was noted and kept as text. The expected holds."
+on = 2026-12-21 18:31:42+00:00
+
 [criterion]
 observed = "The call of the tool show with the id --help answers with no error the help of the command, its first line \"usage: fgraph show [-h] [--format FORMAT] ID\". The call of the tool start with the id --slug=hijack answers with no error \"started S-0001\" and \"branch wi/S-0001-hijack in PATH\"; git branch --list then lists wi/S-0001-hijack."
 expected = "The call of the tool show with the id --help answers an error of the tool, \"refused: --help is no id of an item: an id does not begin with a dash\", and prints no help. The call of the tool start with the id --slug=hijack answers an error of the tool, \"refused: --slug=hijack is no id of an item: an id does not begin with a dash\"; S-0001 stays in Backlog and git branch --list lists main alone."

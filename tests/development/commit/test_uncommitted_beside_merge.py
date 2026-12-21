@@ -1,4 +1,4 @@
-"""The files changed beside a merge main holds, asked of the work tree, against the real git (B-0248).
+"""The files changed beside a merge main holds, asked of the work tree, on real git (B-0248).
 
 The identity of every commit comes from the environment and no git config is read.
 """

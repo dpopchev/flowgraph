@@ -44,6 +44,7 @@ def listing(path: Path, files: list[str], branch: list[str] | None = None) -> Wo
         find_worktree=never,
         find_worktrees=never,
         uncommitted_files=lambda: files,
+        uncommitted_beside_merge=lambda: files,
         branch_files=lambda: branch or [],
     )
 

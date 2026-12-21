@@ -330,7 +330,7 @@ class FakeGit:
         ]
 
     def uncommitted_beside_merge(self, top: Path) -> list[str]:
-        """The files of the folder that differ from the merge held, else from HEAD, as uncommitted."""
+        """The files of the folder that differ from the merge held, else from HEAD."""
         held = self.held[0] if self.held is not None else self.head(top).tree
         return [
             name

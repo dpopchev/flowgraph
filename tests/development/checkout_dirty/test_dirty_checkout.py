@@ -36,6 +36,7 @@ def tree(path: Path, branch: str, changed: list[str], main: Path | None) -> Work
         find_worktree=lambda _: main,
         find_worktrees=never,
         uncommitted_files=lambda: changed,
+        uncommitted_beside_merge=lambda: changed,
     )
 
 

@@ -3213,9 +3213,10 @@ fgraph complete T-0001 --commit 3e9ae5c
 
 A commit made in the worktree of a work item also reads the checkout of main: each file changed
 and not committed there, never a path git ignores and never a file of the record, is named by
-one warning line on the error output, exit 0, the commit made as before. A landing that runs its gate on main holds its merge there, so a commit
-made in a worktree meanwhile may print this warning for the files of that merge;
-fgraph does not tell it from an edit of a person. Under the trunk the
+one warning line on the error output, exit 0, the commit made as before. A landing that runs its
+gate on main holds its merge there; the merge is left out, as the files are compared with the tree
+that merge gives, so a file changed beside it or after it is named and the files of the merge are
+not. A merge held by hand, untouched, is silent as well (B-0248). Under the trunk the
 checkout is the tree of the commit and nothing is said.
 
 ```sh

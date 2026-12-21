@@ -101,6 +101,7 @@ def work_tree(
         find_worktree=lambda _: main,
         find_worktrees=never,
         uncommitted_files=lambda: changed,
+        uncommitted_beside_merge=lambda: changed,
     )
 
 
@@ -115,6 +116,7 @@ def checkout_of_main(changed: list[str]) -> WorkTree:
         find_worktree=never,
         find_worktrees=never,
         uncommitted_files=lambda: changed,
+        uncommitted_beside_merge=lambda: changed,
     )
 
 

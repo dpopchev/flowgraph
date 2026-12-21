@@ -1,5 +1,5 @@
 id = "B-0245"
-state = "started"
+state = "completed"
 title = "fgraph amend refuses to take away a criterion that a work item in Backlog or started still realizes"
 description = "From the open finding B-0228#1, which left the answer to the developer: a refusal was chosen by the coordinator on 2026-12-21, after the developer agreed to build it, since it is what amend already does for a completed work item and it leaves the record whole. A removed work item holds no criterion and is not counted."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-21 04:54:43+00:00
 started = 2026-12-21 05:00:33+00:00
+completed = 2026-12-21 05:25:14+00:00
 agent = "haiku-b0245"
+commit = "eb35a9638"
 filed_during = "B-0228"
 
 [criterion]

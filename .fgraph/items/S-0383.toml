@@ -1,0 +1,22 @@
+id = "S-0383"
+state = "backlog"
+title = "The pages say what the tools of fgraph mcp refuse and what a pull prints, where the review of 0.72.0 found them false"
+description = "From the review of the pages before the release of 0.72.0, asked by the developer on 2026-12-21 (reviewer sonnet-s0374, report kept in the scratch folder of the session): three sentences are false. docs/reference.md near line 5708 says an agent may set tracker.team as tracker.tag-new, false since S-0378; the reviewer ran the tool and got its refusal. docs/domain-model.md near line 1858 says an eleventh key would be one more member, where the list holds 16. docs/guides/teams-and-releases.md near line 342 says the note on a --take line is in brackets, where the code prints parentheses, as (removes S-0002 from the record), and no block of the guide shows one. And docs/agents.md near line 63 names the ids of tracker_pull and not its answer, with the caveat of a call with no argument in the reference alone. To be landed before the tag of 0.72.0, which holds the work that made the first sentence false. Left out: the help texts with no description, the lists no test holds and the words the guides use before they say them, which are other items."
+about = [
+    "mcp-server",
+    "tracker",
+    "configuration",
+]
+complexity = "low"
+created = 2026-12-21 19:42:06+00:00
+filed_during = "S-0382"
+
+[criterion]
+given = "The pages of main after S-0382, and the tools of fgraph mcp as main serves them"
+when = "a reader holds a sentence of a page against what the tool or the command answers"
+invariants = [
+    "docs/reference.md says the tool config_set refuses tracker.team as the developer's to set, and no longer that an agent may set it; tracker.tag-new stays the key an agent may set",
+    "docs/domain-model.md names no wrong count of the keys the tool config_set refuses: its sentence on one more key holds whatever their number",
+    "The guide of teams and releases says the note on a line of --take stands in parentheses, and its example shows one such line, held by the test of the guide",
+    "docs/agents.md names the argument answer of the tool tracker_pull, and says that a call with no argument answers every item where tracker.resolution-text is record or tracker, a key the developer alone sets",
+]

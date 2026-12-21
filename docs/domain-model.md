@@ -4550,7 +4550,10 @@ development too.
   number for `development.parallel`, the text itself for `development.merge`
   and `development.gate`. So `fgraph config set development.gate true` names
   the command `true`. A text that names no value of its key stays a text,
-  which the configuration refuses.
+  which the configuration refuses. The value none is refused for a key of free
+  text, such as `tracker.area`, since none is how a key that is not set is shown;
+  `fgraph config unset tracker.area` clears it. A key that holds none as one of
+  its own words, `delivery.tag`, is set as before.
 - `archive.board` holds the path of the `.board/` of board 1 the record points
   at, a text read as it is; it is `none` when left out, and a blank is refused
   with `archive.board is "": it takes a path`.

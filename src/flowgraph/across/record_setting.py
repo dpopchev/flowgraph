@@ -46,6 +46,7 @@ from flowgraph.record.config import (
     Settings,
     make_config,
 )
+from flowgraph.record.config_none import none_refusal
 from flowgraph.record.config_text import settings_text
 from flowgraph.record.layers import age_text
 from flowgraph.record.limits import ALL, LIMITS_AGENT, LIMITS_STARTED
@@ -188,6 +189,9 @@ def with_setting(settings: Settings, name: str, text: str) -> Settings:
     commits off.
     """
     key = _key_named(name)
+    refusal = none_refusal(name, text)
+    if refusal is not None:
+        raise ConfigError(refusal)
     table, _, inside = name.partition(".")
     after = {**settings, table: {**settings.get(table, {}), inside: _read(key.takes, text)}}
     make_config(settings_text(after))

@@ -32,13 +32,15 @@ output = "the same refusal, as an error of the tool"
 
 [[tasks]]
 id = "T-2179"
-state = "started"
+state = "completed"
 title = "Refuse the value none for a key of free text in fgraph config set"
 description = "Changes src/flowgraph/record/config_none.py (new): the keys of free text, built from the constants of the keys and not written out as texts a second time (the commands, the paths, the archive, the keys of the tracker that hold a name, a type, a tag, a state or a list of states, and the token file), and a function that answers the refusal for such a key and the value none, else nothing. The words, in the form of the other refusals of a config set: KEY is \"none\": none is how a key that is not set is shown; fgraph config unset KEY clears it. Changes src/flowgraph/across/record_setting.py (242 lines, limit 250): the set refuses with that line before the value is read, so nothing is written. src/flowgraph/record/config.py is at its limit and is not changed; the keys with a closed set of words, a number or a boolean keep the refusal they have, and the key of the tag at a close keeps none as its word. New test file tests/across/test_none_refusal.py, written first and seen failing, one assert per test: a key of free text with none is refused with the line; the configuration is unchanged after it; the key of the tag at a close with none is set; a key cleared by the unset is shown as none; a text that only holds the word none inside a longer value is set. New test file tests/functional/test_mcp_config_none.py: the tool config_set, in a session of the server, with a key of free text it may set and the value none answers the same line as an error of the tool. Read only: src/flowgraph/record/config_key.py, src/flowgraph/record/config_file.py, src/flowgraph/record/config_refusal.py, src/flowgraph/mcp/record.py, tests/across/test_with_setting.py, tests/functional/test_mcp_record_held.py, tests/functional/command.py. Out of bounds: every other file; the pages are the next Task."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/across/test_none_refusal.py tests/functional/test_mcp_config_none.py tests/across/test_with_setting.py'"
 expected_output = "src/flowgraph/record/config_none.py carries the result: fgraph config set of a key of free text with the value none exits 2 with a line that says none is how a key that is not set is shown and names the fgraph config unset command of that key, the configuration unchanged; a key that holds none as one of its words is set as today; the tool config_set answers the same refusal; tests/across/test_none_refusal.py and tests/functional/test_mcp_config_none.py hold the tests"
 created = 2026-12-21 16:06:27+00:00
 started = 2026-12-21 17:32:35+00:00
+completed = 2026-12-21 17:38:00+00:00
+commit = "d28d784a9eb55b163bede51f750565d09d3caa39"
 
 [[tasks]]
 id = "T-2180"

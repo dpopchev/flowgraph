@@ -16,6 +16,11 @@ completed = 2026-12-21 12:01:50+00:00
 agent = "sonnet-s0375"
 commit = "f171fc7df"
 
+[verified]
+answer = "yes"
+text = "Run on main with the landing at f171fc7df (gate 12728 passed) by the coordinator. The server of fgraph mcp over stdio in a throwaway repository: it lists 36 tools, tracker_plan (\"... no tracker call, writes nothing\") and tracker_drift (\"... reads it, writes nothing\") among them, each taking the directory alone, and no tool tracker_push. Case 1: with a tracker named and its types and states mapped, tracker_plan answered \"S-0001, Issue, To Do, -, Proj, Proj\" tab-separated, the line fgraph tracker plan printed, and git status showed nothing written; on the fake tracker the text equals the command and the fake got no call. Case 2: on the fake tracker, tests/mcp/tracker/test_tracker_tools.py on main, the text of tracker_drift equals what the command prints with the drift of the edited title, one read, nothing written in the record or the tracker; no real tracker was read. Case 3: with no tracker set both tools answered isError true, \"fgraph: error: no tracker is set: set tracker.name with fgraph config set\"; with a type not mapped the tool answered the refusal of the command, \"no type is set for S-0001, a story: set tracker.type-story\". Case 4: both descriptions say writes nothing. 8 of 8 tests of the file passed on main. Governed: B-0154#2 kept, the ceiling raised by the size measured, 20615."
+on = 2026-12-21 12:02:54+00:00
+
 [criterion]
 given = "A record pushed to a tracker, with the title of the counterpart of S-0002 edited in the tracker since the last push, and a session connected to fgraph mcp"
 when = "a tool of the tracker that only reads is called"

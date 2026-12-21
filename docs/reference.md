@@ -5213,7 +5213,7 @@ record, and the status is 0 at the next line it reads or at the end of its input
 of fgraph mcp are
 status, brief, show, knowledge, about, context, shortfall, tracker_plan and tracker_drift, the six
 of the record but context given the JSON its command prints
-with `--format json`; the tools tracker_plan and tracker_drift take only the directory and answer what `fgraph tracker plan` and `fgraph tracker drift` print, a refusal of the command as an error of the tool; `fgraph tracker push` has no tool in `fgraph mcp`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
+with `--format json`; the tools tracker_plan and tracker_drift take only the directory and answer what `fgraph tracker plan` and `fgraph tracker drift` print, a refusal of the command as an error of the tool; `fgraph tracker push` has no tool in `fgraph mcp`, and the tool tracker_pull, a write and no read, answers `fgraph tracker pull`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
 kind, about, search, live,
 unreached, mark (standing or open) and side (project or process), so a session reads the live
 standing lines alone with live and mark; the tool status gives the short document of
@@ -6148,6 +6148,17 @@ a token refused or a tracker not reached exits 2, with no item file changed.
 `tracker.resolution-text` is the developer's to set: the tool `config_set` of
 `fgraph mcp` refuses it, since under `record` fgraph overwrites a text other
 people wrote in the team's tracker.
+
+The tool tracker_pull of `fgraph mcp` runs the command in the process of the server, as a
+write. It takes `ids`, the items to answer (none by default), and `answer`, `keep` or `take`,
+and runs `fgraph tracker pull`, with `--keep` or `--take` before the ids. With no argument it
+lists the drifts asked, as the command prints them, and with no `answer` it follows
+`tracker.resolution-text`, which the developer alone sets, so under `record` or `tracker` a call
+with no argument answers every item as the command does. It refuses, as an error of the tool and
+with nothing written, an `answer` with no id, "refused: an answer needs the id of an item; an
+answer for every item is the developer's", and an `answer` that is neither `keep` nor `take`. It
+refuses too an id that begins with a dash, as `--take` or `-h`, since the command would read it as
+a flag: "refused: ID is no id of an item: an id does not begin with a dash".
 
 ### fgraph record
 

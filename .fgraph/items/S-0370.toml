@@ -1,5 +1,5 @@
 id = "S-0370"
-state = "backlog"
+state = "started"
 title = "fgraph release names each Story an earlier release let through that still holds no answer of fgraph verify"
 description = "From the open finding S-0333#5: once its release is tagged, a Story that release let through with no answer of fgraph verify (S-0333#6) is asked for by nothing. Narrowed on the word of the developer of 2026-12-21 (narrow) after S-0370#1 counted 72 old completed items a mark in fgraph status would carry. Which Story was let through is read as S-0333#6 reads it: a completed Story whose When opens with the command that tags. The rule of S-0333#6 for a Story completed since the last tag stays as it is. Not taken: the mark and the count in fgraph status; a release held by such a Story. The drafter counts first how many completed Stories of this record would be named today; more than 3 is put to the developer before the start."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-21 04:54:45+00:00
+started = 2026-12-21 09:12:16+00:00
+agent = "sonnet-s0370"
 filed_during = "S-0333"
 
 [criterion]

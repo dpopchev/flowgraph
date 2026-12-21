@@ -4,7 +4,7 @@ from collections.abc import Iterable, Sequence
 from typing import assert_never
 
 from flowgraph.feature.model import LoadFeature
-from flowgraph.feature.views import COMPLETED
+from flowgraph.feature.views import COMPLETED, REMOVED
 from flowgraph.parent import (
     CriterionPlace,
     FeatureId,
@@ -66,19 +66,27 @@ def check_realized(load_feature: LoadFeature, parent: Parent, realizes: Realizes
 def check_realized_kept(
     feature: FeatureId, was: Sequence[str], now: Sequence[str], rows: Iterable[WorkItemRow]
 ) -> None:
-    """Check that an amend of the criteria leaves each criterion a completed work item realizes as
-    it was at its place.
+    """Check that an amend of the criteria leaves each criterion a work item realizes in place.
 
-    A removed work item and one not completed are no concern of it. Raises RealizesError, naming
-    the first work item by its id, the Feature and the place and text it realizes, when the text
-    at that place is not the same.
+    A completed work item keeps the text at its place; a work item in Backlog, started or blocked
+    may have that text rewritten, but no place past the criteria left. A removed work item and one
+    realizing none are no concern of it. Raises RealizesError, naming the first work item by its
+    id, its state, the Feature and the place and text it realizes, when the check fails.
     """
     named = feature_id_text(feature)
     for row in sorted(rows, key=lambda held: held.id):
-        if row.state == COMPLETED and row.realizes is not None:
-            text = criterion_at(was, row.realizes)
+        if row.realizes is None or row.state == REMOVED:
+            continue
+        text = criterion_at(was, row.realizes)
+        if row.state == COMPLETED:
             if text != criterion_at(now, row.realizes):
                 raise RealizesError(
                     f"{named} cannot change its criteria: {row.id} is completed for criterion "
                     f"{row.realizes}, {text} -- keep that text at place {row.realizes}"
                 )
+        elif not criterion_at(now, row.realizes):
+            state = "in backlog" if row.state == "backlog" else "started"
+            raise RealizesError(
+                f"{named} cannot change its criteria: {row.id} is {state} for criterion "
+                f"{row.realizes}, {text} -- point it at another criterion first"
+            )

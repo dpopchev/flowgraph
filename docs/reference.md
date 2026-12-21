@@ -751,7 +751,16 @@ fgraph amend F-0001 --criterion "A buyer sees a price" --criterion "A buyer sees
 # fgraph: error: F-0001 cannot change its criteria: S-0001 is completed for criterion 2, A buyer pays -- keep that text at place 2
 ```
 
-A work item in Backlog or started is not asked, nor is a removed one.
+An amend that would take away a criterion a work item in Backlog or started
+realizes, by leaving its number past the end, is refused the same way, exit 2,
+with nothing written, one line naming the work item, its state, its place and
+its text. A criterion reworded at its place is let through, and so is one a
+removed work item realizes.
+
+```sh
+fgraph amend F-0001 --criterion "A buyer sees a price"
+# fgraph: error: F-0001 cannot change its criteria: S-0002 is in backlog for criterion 2, A buyer pays -- point it at another criterion first
+```
 
 A Feature file without a state line reads as a Feature in Backlog: every
 Feature written before it had a state is such a file. `fgraph status` and

@@ -231,7 +231,7 @@ def test_an_amend_of_the_criteria_of_the_feature_leaves_the_number_as_written(
 
 def test_a_number_past_the_criteria_left_by_an_amend_names_none_of_them(tmp_path: Path) -> None:
     amend = ["amend", "F-0001", "--criterion", "only one"]
-    runs(tmp_path, FEATURE, LINKED, amend)
+    runs(tmp_path, FEATURE, LINKED, ["remove", "S-0001", "--reason", "not needed"], amend)
     assert realizes_lines(tmp_path) == ["  realizes     2  none of the criteria of F-0001"]
 
 

@@ -43,6 +43,13 @@ tool context, `mcp__fgraph__context`, as the one to call at the start of a sessi
 Each tool runs the command of its name and gives back what it prints; the order is that of
 `tools/list`. No tool takes the approval of a landing (S-0160).
 
+Every tool refuses, as an error of the tool and with no command run, an id, a name, a key, a
+value, a title or a kind of relation that begins with a dash, since the command would read it as
+a flag: for an id, "refused: X is no id of an item: an id does not begin with a dash", and for a
+title, "refused: X is no title of an item: a title does not begin with a dash" (B-0250). A text
+after a flag (a note, a reason, a message, a description) is kept as written; a title or a value
+that must begin with a dash is given on the command line.
+
 - `mcp__fgraph__status`: the items of the record by bucket; backlog true lists the whole Backlog
 - `mcp__fgraph__brief`: the brief of a work item
 - `mcp__fgraph__show`: a work item, a Feature, a term or one knowledge line by its ref (`S-0001#2`)

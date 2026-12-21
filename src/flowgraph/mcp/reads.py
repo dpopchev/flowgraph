@@ -1,6 +1,6 @@
 """The reads of fgraph mcp: the tools that print a view of the record as JSON and write nothing."""
 
-from typing import Literal
+from typing import ClassVar, Literal
 
 from pydantic import Field
 
@@ -17,6 +17,8 @@ class StatusArguments(ToolArguments):
 class BriefArguments(ToolArguments):
     """The arguments of brief: the id of a work item."""
 
+    words: ClassVar[dict[str, str]] = {"id": "id"}
+
     id: str = Field(description="work item id, as S-0001")
     not_named: bool = False
 
@@ -25,11 +27,15 @@ class ShowArguments(ToolArguments):
     """The arguments of show: the id of a work item or of a Feature, the name of a term or the ref
     of a knowledge line."""
 
+    words: ClassVar[dict[str, str]] = {"id": "id"}
+
     id: str = Field(description="item id, term or knowledge ref, as S-0001#2")
 
 
 class AboutArguments(ToolArguments):
     """The arguments of about: the id of a work item or of a Feature, a term or a file."""
+
+    words: ClassVar[dict[str, str]] = {"id": "id"}
 
     id: str | list[str] = Field(description="item id, term or file; a list of ids with through")
     through: bool = Field(

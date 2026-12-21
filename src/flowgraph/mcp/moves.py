@@ -7,7 +7,7 @@ reads a text that starts with a dash as an option otherwise (probed on 2026-11-2
 S-0001 --finding --x exits 2, --finding=--x is noted).
 """
 
-from typing import Literal
+from typing import ClassVar, Literal
 
 from pydantic import Field
 
@@ -25,11 +25,15 @@ ACCEPTED = (
 class ItemArguments(ToolArguments):
     """The arguments of a move: the directory and the id of the item it moves."""
 
+    words: ClassVar[dict[str, str]] = {"id": "id"}
+
     id: str
 
 
 class StartArguments(ToolArguments):
     """The arguments of start: the item to start, or none for the first that can start."""
+
+    words: ClassVar[dict[str, str]] = {"id": "id"}
 
     id: str | None = Field(
         default=None,

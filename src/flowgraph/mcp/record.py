@@ -9,6 +9,7 @@ config_set refuses the keys of HeldKey, which the developer sets with fgraph con
 """
 
 from enum import StrEnum
+from typing import ClassVar
 
 from pydantic import Field
 
@@ -80,6 +81,8 @@ class ReleaseArguments(ToolArguments):
 class GoalArguments(ToolArguments):
     """The arguments of goal: the Features and the hours their one /goal line is bound to."""
 
+    words: ClassVar[dict[str, str]] = {"id": "id"}
+
     id: list[str] = Field(min_length=1, description="the ids of the Features")
     hours: str | None = Field(
         default=None, description="the hours, a whole number of 1 or more; 8 by default"
@@ -88,6 +91,8 @@ class GoalArguments(ToolArguments):
 
 class ConfigSetArguments(ToolArguments):
     """The arguments of config_set: the key of the configuration and the value it takes."""
+
+    words: ClassVar[dict[str, str]] = {"key": "key", "value": "value"}
 
     key: str = Field(description="a key config_show lists")
     value: str = Field(description="the value")

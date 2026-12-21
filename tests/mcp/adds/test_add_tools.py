@@ -224,8 +224,10 @@ def test_a_term_runs_add_term_of_the_name_and_what_it_means() -> None:
     ]
 
 
-def test_a_title_that_starts_with_a_dash_is_the_last_word_after_the_separator() -> None:
-    assert argv("add_story", title="-x", **GIVEN)[-2:] == ["--", "-x"]
+def test_a_title_that_starts_with_a_dash_is_refused() -> None:
+    message = "^refused: -x is no title of an item: a title does not begin with a dash$"
+    with pytest.raises(ToolArgumentsError, match=message):
+        argv("add_story", title="-x", **GIVEN)
 
 
 def test_a_story_with_no_given_is_refused() -> None:

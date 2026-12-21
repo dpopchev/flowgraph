@@ -1,6 +1,6 @@
 """The tools of fgraph mcp on the tracker: the reads, and the pull that writes."""
 
-from typing import Literal
+from typing import ClassVar, Literal
 
 from pydantic import Field
 
@@ -11,6 +11,8 @@ NO_IDS = "refused: an answer needs the id of an item; an answer for every item i
 
 class PullArguments(ToolArguments):
     """The arguments of tracker_pull: the ids to answer and the answer, each one optional."""
+
+    words: ClassVar[dict[str, str]] = {"ids": "id"}
 
     ids: list[str] = Field(default_factory=list, description="items to answer")
     answer: Literal["keep", "take"] | None = Field(
@@ -27,11 +29,6 @@ def _drift(_: ToolArguments) -> list[str]:
 
 
 def _pull(given: PullArguments) -> list[str]:
-    for each in given.ids:
-        if each.startswith("-"):
-            raise ToolArgumentsError(
-                f"refused: {each} is no id of an item: an id does not begin with a dash"
-            )
     if given.answer is not None and not given.ids:
         raise ToolArgumentsError(NO_IDS)
     answer = [] if given.answer is None else [f"--{given.answer}"]

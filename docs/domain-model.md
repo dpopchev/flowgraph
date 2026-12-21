@@ -1788,8 +1788,9 @@ S-0159 adds the moves of fgraph mcp: `start` (`directory`, `id` optional, and `a
 handed), `hand` (`directory`, `id`, `agent`), `block` (`directory`, `id`, `reason`,
 `waiting_on`), `unblock` (`directory`, `id`), `note` (`directory`, `id`, `kind` -- finding,
 decision, deviation or progress -- and `text`), commit (directory, id, message) and `complete`
-(`directory`, `id`, `commit`), each the command of its name, a text given as `--option=value` so one
-that starts with a dash is kept. `commit` runs `fgraph commit` in the directory the call names, the
+(`directory`, `id`, `commit`), each the command of its name, a text given as `--option=value` so the
+text after a flag is kept, and a positional word that begins with a dash is refused, as "refused:
+X is no title of an item: a title does not begin with a dash" (B-0250). `commit` runs `fgraph commit` in the directory the call names, the
 worktree of the work item, and answers with its line, `committed T-0001 of S-0001 at <sha>`, the sha
 the tool `complete` takes, so a Task is committed and completed with no shell (S-0164);
 `src/flowgraph/mcp/moves.py` holds it.
@@ -1830,7 +1831,8 @@ S-0185 adds the planning moves: `add_feature`, `add_story`, `add_upkeep`, `add_b
 arguments of its command, an option given several times as a list. The tool add_task takes guard, true for a Task whose check is meant to pass on its first run, as fgraph add task --guard does (S-0206). Add is seven tools, since the
 input schema of a tool is one object and each kind takes its own arguments, so the tool per command
 of Answer is a tool per kind here. Every option is given as `--option=value` and the title or the
-name after `--`, so a text that starts with a dash is kept. Each is written where its command run
+name after `--`; the text after an option is kept, and a title or a name that begins with a dash
+is refused: "refused: X is no title of an item: a title does not begin with a dash" (B-0250). Each is written where its command run
 in the directory of the call writes it (Who writes what). No tool confirms a plan: the developer
 agrees a plan before the first add, outside fgraph. The tools are `ADD_TOOLS` of
 `src/flowgraph/mcp/adds.py` and `PLANNING_TOOLS` of `src/flowgraph/mcp/planning.py`.

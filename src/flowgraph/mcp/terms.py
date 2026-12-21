@@ -7,6 +7,8 @@ with remove taken back, on main alone, and fgraph refuses one on the branch of a
 the call gives back as a tool error.
 """
 
+from typing import ClassVar
+
 from pydantic import Field
 
 from flowgraph.mcp.tools import Tool, ToolArguments
@@ -15,6 +17,8 @@ from flowgraph.term import KINDS
 
 class RelateArguments(ToolArguments):
     """The arguments of relate: the term it starts from, the kind, the term it ends on."""
+
+    words: ClassVar[dict[str, str]] = {"first": "name", "kind": "kind", "second": "name"}
 
     first: str = Field(description="the term it starts from")
     kind: str = Field(
@@ -26,6 +30,8 @@ class RelateArguments(ToolArguments):
 
 class TermsArguments(ToolArguments):
     """The arguments of terms: the names of the terms to list alone, every term for none."""
+
+    words: ClassVar[dict[str, str]] = {"names": "name"}
 
     names: list[str] = Field(
         default_factory=list, description="the terms to list; every term for none"

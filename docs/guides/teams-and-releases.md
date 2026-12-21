@@ -338,9 +338,10 @@ fgraph tracker pull S-0001 --keep
 The answer names the id: `fgraph tracker pull S-0001 --keep` puts the record's title back on the
 card, and `--take` would take the tracker's title into the record. A word with no id answers every
 item the pull asks. Two of `--resolution`, `--keep` and `--take` together are refused, and so is
-`--resolution ask`, since asking is what the pull does with no answer. The note in brackets on a
-`--take` line says that the take removes the item, or leaves a field asked. A start or a completion
-made in the tracker is a drift of the same kind, and only the `--keep` line answers it.
+`--resolution ask`, since asking is what the pull does with no answer. The note in parentheses on a
+`--take` line says that the take removes the item, as `(removes S-0001 from the record)`, or leaves
+a field asked, as `(leaves the title asked)`. A start or a completion made in the tracker is a drift
+of the same kind, and only the `--keep` line answers it.
 
 ## What you have now
 

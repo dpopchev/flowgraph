@@ -60,3 +60,16 @@ created = 2026-12-21 16:06:41+00:00
 started = 2026-12-21 17:38:12+00:00
 completed = 2026-12-21 18:09:40+00:00
 commit = "b73db97b0ade06c4cdf7f8cf4d26f72cdae79161"
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph config set refuses the value none for a key of free text, with the line KEY is \"none\": none is how a key that is not set is shown; fgraph config unset KEY clears it, and writes nothing; the tool config_set of fgraph mcp answers the same line as its error. Why: fgraph config show prints a key that is not set as none, so the word typed back was stored as the value of 34 keys, a gate or an area named none among them. The keys of free text are listed once, in src/flowgraph/record/config_none.py, from the constants of the keys; a key that holds none as one of its own words, as delivery.tag, takes it as before, and a key of a closed set of words, a number or a boolean keeps the refusal it had. Not taken: reading none as an unset. Decided by the developer on 2026-12-21 (go with suggestions); built as S-0379, landed at 284d72d99."
+noted = 2026-12-21 18:15:30+00:00
+mark = "standing"
+side = "project"
+about = [
+    "configuration",
+]
+governs = [
+    "src/flowgraph/record/config_none.py",
+]

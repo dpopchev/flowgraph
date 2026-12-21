@@ -74,3 +74,17 @@ supersedes = [
     "B-0226#1",
     "B-0129#3",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "B-0246 is narrowed on 2026-12-21 to a dotted word that is no file, a host or a module path. Still open and kept, each filed when met in a real start: a word with a slash and no extension, as and/or, named by two started Tasks refuses a start (from B-0129#3); a file with neither a dot nor a slash, as Makefile, is not seen by the overlap; and the unguarded warning of src/flowgraph/parser/unguarded.py has a rule of its own, a slash or a dot. Noted by the coordinator after the review of the Backlog the developer asked for."
+noted = 2026-12-21 05:32:35+00:00
+mark = "open"
+side = "project"
+about = [
+    "task",
+    "development",
+]
+supersedes = [
+    "B-0226#3",
+]

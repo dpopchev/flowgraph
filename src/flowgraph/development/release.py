@@ -11,7 +11,8 @@ the last tag, unless --patch or --version tags the commits on main since it (_co
 and one while a Story, a Bug or an Upkeep completed since it holds no answer of
 `fgraph verify`, each one named; a Story whose When opens with the command that tags is let
 through (release_since.release_stories): the release says after the tag that it is verified on
-its run and the command that keeps the answer, and writes none.
+its run and the command that keeps the answer, and writes none; the plan and that run name each
+one an earlier release let through with no answer (release_since.earlier_said).
 
 A work item is completed since the last tag unless that tag holds it: by the commit it names,
 which the tag holds when it is on that commit or after it, so a work item landed just before the
@@ -52,6 +53,7 @@ from flowgraph.development.on_main import check_on_main
 from flowgraph.development.release_install import installed_at_release
 from flowgraph.development.release_since import (
     completed_since,
+    earlier_said,
     not_verified,
     plan,
     release_stories,
@@ -240,11 +242,9 @@ def release_trunk(
     by_release = release_stories(since, store)
     if unverified := unverified_ids(since, by_release):
         raise UnverifiedError(not_verified(unverified, last))
+    earlier = earlier_said(store, since)
+    tag = version_text(next_version(last, bump_asked or bump) if named is None else named)
     if named is None and bump_asked is None and not yes:
-        return plan(version_text(next_version(last, bump)), bump, since, release_held(config))
-    if named is None:
-        tag = version_text(next_version(last, bump_asked or bump))
-    else:
-        tag = version_text(named)
-    verified = verified_by_release(by_release, tag)
+        return plan(tag, bump, since, release_held(config), earlier)
+    verified = verified_by_release(by_release, tag) + earlier
     return tag_release(tag, verified, work_tree, store, record, config, run_step)

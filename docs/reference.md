@@ -5369,6 +5369,18 @@ fgraph release --version v0.1.0
 # S-0001 is verified on the run of v0.1.0: keep the answer with fgraph verify S-0001 --yes TEXT or --no TEXT
 ```
 
+A Story an earlier release let through that still holds no answer of
+`fgraph verify` is named by the plan and by the run that tags, on a line of its
+own, which holds no "is verified": it was let through by an earlier release.
+The release is not held by it, a yes or a no kept with `fgraph verify` ends the
+line, and a Bug, an Upkeep and a Story with another When are not named:
+
+```sh
+fgraph release
+# next v0.2.0 (minor: S-0002 is a Story); tag with --yes, --patch, --minor or --version
+# S-0001 Tag the release was let through by an earlier release with no answer: keep the answer with fgraph verify S-0001 --yes TEXT or --no TEXT
+```
+
 A Spike closes on its own answer and is not asked; a no is an answer, and the
 Bug it files is its own work item. With no `v*` tag yet every completed Story,
 Bug and Upkeep is asked. The tag a landing makes under `[delivery] tag` asks

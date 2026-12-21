@@ -5131,7 +5131,10 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   version of the When are not compared with those of the release. The release
   writes no answer: after the tag it prints for each such Story
   `S-0001 is verified on the run of v0.1.0: keep the answer with fgraph verify S-0001 --yes TEXT or --no TEXT`,
-  never with the plan, and the answer, yes or no, is kept with `fgraph verify`. It is an `UnverifiedError`, a
+  never with the plan, and the answer, yes or no, is kept with `fgraph verify`. The line of a Story an
+  earlier release let through, with no answer, is another line, said with the plan too: `S-0001 Tag the
+  release was let through by an earlier release with no answer: keep the answer with fgraph verify ...`,
+  and it holds no release. It is an `UnverifiedError`, a
   `ReleaseError`, and `release_landing` is not asked: the tag of a landing
   asks for no answer (S-0149). A release of commits alone is tagged by
   `--patch` and `--version` on a commit on main since the tag, the plain call, `--yes`

@@ -1,0 +1,20 @@
+id = "S-0370"
+state = "backlog"
+title = "fgraph status marks a completed work item that holds no answer of fgraph verify"
+description = "From the open finding S-0333#5: once its release is tagged, a work item landed with no answer of fgraph verify is asked for by nothing. The option of marking it in fgraph status was taken on the word of the developer of 2026-12-21. Halt: the drafter counts how many completed work items of this record would carry the mark; more than 10 is put to the developer before the start."
+about = [
+    "completed",
+    "release",
+]
+complexity = "medium"
+created = 2026-12-21 04:54:45+00:00
+filed_during = "S-0333"
+
+[criterion]
+given = "A record with two landed Stories, one with an answer of fgraph verify and one with none"
+when = "fgraph status is run"
+invariants = [
+    "The line of the Story with no answer in Completed carries a mark that says it is not verified",
+    "The line of the Story verified carries no such mark, whether its answer is yes or no",
+    "A completed work item that fgraph verify refuses, as a Risk, carries no such mark",
+]

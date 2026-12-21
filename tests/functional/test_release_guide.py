@@ -122,17 +122,18 @@ def test_the_guide_has_only_sh_blocks_that_run_and_bash_blocks_that_do_not() -> 
     assert {b.fence for b in blocks(page())} == {"sh", "bash"}
 
 
-def test_three_blocks_are_not_run_the_watch_the_pull_request_and_azure_devops() -> None:
+def test_four_blocks_are_not_run_the_watch_the_pull_request_azure_devops_and_a_drift() -> None:
     assert [b.lines[0] for b in blocks(page()) if b.fence == "bash"] == [
         "fgraph watch",
         "fgraph config set delivery.main pull-request",
         "fgraph config set tracker.name azure-devops",
+        "fgraph tracker pull",
     ]
 
 
 def test_each_block_fenced_bash_is_marked_by_the_sentence_above_it() -> None:
     marks = sentences_above(page(), "bash")
-    assert len(marks) == 3
+    assert len(marks) == 4
     assert [m for m in marks if NOT_RUN not in m] == []
 
 

@@ -227,7 +227,11 @@ described in [docs/reference.md](docs/reference.md). Where main takes pull
 requests alone, `fgraph config set delivery.main pull-request` and then
 `fgraph record push` carry the commits of the record to it by one pull request;
 `fgraph land` carries the completion of a work item the same way, in place of
-its pushes of main.
+its pushes of main. Once pushed, `fgraph tracker drift` lists what changed in
+the tracker, and `fgraph tracker pull` shows each drift it asks as its two
+values, answered by `--keep` or `--take`; the section [a drift the pull
+asks](docs/guides/teams-and-releases.md#a-drift-the-pull-asks) of the guide
+shows one.
 
 ```bash
 fgraph config set tracker.name azure-devops

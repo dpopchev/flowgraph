@@ -1,0 +1,37 @@
+id = "U-0141"
+state = "backlog"
+title = "The changes of 0.71.0 that a tool of fgraph mcp serves are tested through the server"
+description = "From the review of the tools of fgraph mcp the developer asked for on 2026-12-21: neither 0.70.0 nor 0.71.0 changed the server, and its tools run the commands in its process, so each change comes through; three of the six were seen through the server by the reviewer, three were read from the code, and no test drives any of them through a tool, so a later change to how a tool builds its command would pass unnoticed. Every Task is a guard: the tests pass on their first run. A case that fails on its first run is a Bug, filed and not fixed here."
+about = [
+    "mcp-server",
+]
+complexity = "low"
+created = 2026-12-21 11:00:48+00:00
+
+[criterion]
+given = "A record in the state each change of 0.71.0 answers to, and the server of fgraph mcp as the tests of the tools drive it"
+when = "the tool of the command each change touched is called"
+
+[[criterion.cases]]
+input = "amend that takes away a criterion a Backlog Story realizes"
+output = "the refusal of B-0245, as an error of the tool"
+
+[[criterion.cases]]
+input = "start of a work item whose Task names a file a started work item names too"
+output = "the refusal of B-0246 with its ending on Read only:"
+
+[[criterion.cases]]
+input = "complete on main of a started Story whose worktree holds every Task completed"
+output = "the refusal of B-0247 that names fgraph land"
+
+[[criterion.cases]]
+input = "commit in a worktree while main holds the merge of a landing"
+output = "no warning of the files of that landing, as B-0248"
+
+[[criterion.cases]]
+input = "release with a Story an earlier release let through"
+output = "the line of S-0370"
+
+[[criterion.cases]]
+input = "release with two Stories completed since the last tag"
+output = "the plan line that says Stories, as B-0249"

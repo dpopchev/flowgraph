@@ -95,3 +95,20 @@ governs = [
 supersedes = [
     "B-0176#4",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The false drift of a state fgraph itself sent is settled by B-0212 (d1a05ad42, 4a7e10c13): the state a push or a move sets is kept in tracker-last.toml, which answers B-0212#2, part 2 of B-0176#2 and part 1 of S-0284#2. Still open and kept: a blocked tag put on or taken off in the tracker is overwritten by a step (part 1 of B-0176#2), and the limits of a counterpart made before S-0284 and of what Azure DevOps rewrites (parts 2 and 3 of S-0284#2), each filed when seen in a run. Read in the code on 0.70.0 by sonnet-f0060 on 2026-12-20; noted by the coordinator on the word of the developer of 2026-12-21."
+noted = 2026-12-21 04:53:52+00:00
+mark = "open"
+side = "project"
+about = [
+    "tracker",
+    "counterpart",
+    "drift",
+]
+supersedes = [
+    "B-0212#2",
+    "B-0176#2",
+    "S-0284#2",
+]

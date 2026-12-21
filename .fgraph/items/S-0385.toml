@@ -1,5 +1,5 @@
 id = "S-0385"
-state = "backlog"
+state = "started"
 title = "The tools config_set and config_unset of fgraph mcp refuse the four keys that say how work lands and is released"
 description = "Decided by the developer on 2026-12-21 (yes and go with suggestions), from the finding S-0378#2: the review of the tools before 0.72.0 set development.enabled through the tool config_set and read in the code that development.merge, delivery.tag and delivery.install_at are set through it too. They change how work lands and is released as much as the 16 keys the tool holds, so they join them: four more members of the one list both tools read (S-0378#1, S-0380#1). The pages that list the held keys name the four. For the next version after 0.72.0. Left out: the keys of the states and of the tags of a tracker, which stay with the tool as agreed with S-0378; any change to the command line."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-21 19:57:52+00:00
+started = 2026-12-21 21:22:44+00:00
+agent = "haiku-s0385"
 filed_during = "S-0378"
 
 [criterion]

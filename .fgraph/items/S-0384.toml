@@ -15,6 +15,11 @@ agent = "sonnet-s0384"
 commit = "1db0dc33f"
 filed_during = "S-0382"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on 2026-12-21 on main after the landing at 1db0dc33f (gate 12934 passed), the help asked in an empty folder with the fgraph of main. (1) Each of fgraph place, config show, config unset, tracker plan, tracker drift, tracker push and record push prints a description under its usage line, as \"fgraph place places a line of knowledge on the side of the project or the side of the process.\" and \"fgraph tracker drift prints what was changed in the tracker since the record last wrote it.\" (2) fgraph config set --help holds \"The value none is refused for a key of free text, since none is how a key that is not set is shown; fgraph config unset KEY clears it.\"; fgraph release --help opens \"A run with no flag prints the plan and tags nothing.\" (3) tests/functional/test_help_descriptions.py passes on main, and with the description of place taken out of the table in a process of its own it fails with \"1 paths hold no description: place\". The help of fgraph tracker pull says \"every item when none is given\". Every invariant holds."
+on = 2026-12-21 21:18:55+00:00
+
 [criterion]
 given = "fgraph as main holds it after S-0382, in any folder"
 when = "the help of a command or of an action of a group is asked"

@@ -5194,7 +5194,19 @@ fgraph context --budget 10
 
 ### fgraph mcp
 
-`fgraph mcp` serves the record to an agent session as tools, over stdio. An agent session reads the record with no shell through `fgraph mcp`, a stdio
+`fgraph mcp` serves the record to an agent session as tools, over stdio. Every tool refuses, as an
+error of the tool and before the command runs, a value that begins with a dash in an argument the
+command reads as a positional word, X being the value as sent:
+
+- refused: X is no id of an item: an id does not begin with a dash
+- refused: X is no name of a term: a name does not begin with a dash
+- refused: X is no key of the configuration: a key does not begin with a dash
+- refused: X is no value of a key: a value does not begin with a dash
+- refused: X is no title of an item: a title does not begin with a dash
+- refused: X is no kind of a relation: a kind does not begin with a dash
+
+A text after a flag of the command (a note, a reason, a message, a description) stays text
+(B-0250). An agent session reads the record with no shell through `fgraph mcp`, a stdio
 server of the Model Context Protocol: the session starts it, lists its tools
 and calls them; each call is a run of fgraph in the directory it names,
 the checkout of main or the worktree of a work item, and is given what the command
@@ -6158,7 +6170,8 @@ with no argument answers every item as the command does. It refuses, as an error
 with nothing written, an `answer` with no id, "refused: an answer needs the id of an item; an
 answer for every item is the developer's", and an `answer` that is neither `keep` nor `take`. It
 refuses too an id that begins with a dash, as `--take` or `-h`, since the command would read it as
-a flag: "refused: ID is no id of an item: an id does not begin with a dash".
+a flag: "refused: ID is no id of an item: an id does not begin with a dash", the rule of every
+tool (see fgraph mcp).
 
 ### fgraph record
 

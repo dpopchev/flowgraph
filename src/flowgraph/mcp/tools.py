@@ -39,7 +39,7 @@ class ToolArguments(BaseModel):
 
     # The fields its command reads as a positional word, each with its kind: id, name, key, value,
     # title or kind. A value of one that begins with a dash is refused before the command is built.
-    words: ClassVar[Mapping[str, str]] = {}
+    words: ClassVar[dict[str, str]] = {}
 
     directory: str
 

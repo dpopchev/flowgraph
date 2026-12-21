@@ -1,0 +1,17 @@
+id = "B-0246"
+state = "backlog"
+title = "Two Tasks that name the same host or dotted word of no file start side by side"
+description = "From the open findings B-0226#1 (a dotted word: example.com, os.path, flowgraph.cli) and B-0129#3 (a word with a slash and no extension: and/or), one cause: the start overlap reads every such word as a file. The rule chosen by the coordinator on 2026-12-21: for the start overlap alone, such a word is a file when the repository holds it or a Task names it in its expected output; what fgraph commit and fgraph complete read as named is left as it is. Left out: a file with neither a dot nor a slash (Makefile) that B-0129#3 says is not seen, and the rule of the unguarded warning of B-0226#1."
+about = [
+    "task",
+    "worktree",
+]
+complexity = "medium"
+created = 2026-12-21 04:54:46+00:00
+filed_during = "B-0226"
+
+[criterion]
+observed = "fgraph start S-0002 exits 2 with \"fgraph: error: S-0002 cannot start: its Tasks name example.com, which the Tasks of S-0001, started, name too: land S-0001 first\". Run by sonnet-f0060 on 0.70.0 on 2026-12-20 with the ids S-0004 and S-0005; the ids here are those of the steps."
+expected = "fgraph start S-0002 exits 0 and starts S-0002, since example.com is no file of the repository and no Task names it in its expected output; two Tasks that name the same file of the repository, or the same file in their expected outputs, still refuse the second start."
+steps = "git init -b main\nfgraph init\nfgraph config set development.enabled true\nfgraph add feature \"Two files are written\" --criterion \"the first file\" --criterion \"the second file\"\nfgraph add story \"Writes the first file\" --given g --when w --then t --parent F-0001 --realizes 1 --complexity low\nfgraph add story \"Writes the second file\" --given g --when w --then t --parent F-0001 --realizes 2 --complexity low\nfgraph add task \"Write the first file\" --parent S-0001 --output \"created: f1.txt\" --check \"test -f f1.txt\" --description \"Changes f1.txt; fetches example.com.\"\nfgraph add task \"Write the second file\" --parent S-0002 --output \"created: f2.txt\" --check \"test -f f2.txt\" --description \"Changes f2.txt; fetches example.com.\"\nfgraph start F-0001\nfgraph start S-0002"
+seen_on = "0.70.0"

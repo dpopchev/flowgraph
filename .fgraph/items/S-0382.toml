@@ -17,6 +17,6 @@ given = "The commands fgraph --help lists and the tools the server of fgraph mcp
 when = "a reader of docs/agents.md looks for the tool of a command"
 invariants = [
     "Each command no tool serves is named in one list of the page, with one line of why it stays on the command line: fgraph init (the developer decides it once for a repository), fgraph watch (a live display that does not return), fgraph scope (run by the write guard, not by a session), fgraph graph, fgraph flow and fgraph seed (a view or a sample for a person), fgraph record push and fgraph tracker push (they write a remote or the tracker of a team), fgraph mcp (the server itself)",
-    "The flags no tool takes are named in the same list: the approval of a landing and of a release (the developer's, S-0160), and the display flags of fgraph status, fgraph context, fgraph start and fgraph shortfall",
-    "A command of fgraph that has neither a tool nor a line of that list fails a test, and so does a line of the list for a command a tool serves",
+    "The flags no tool takes are named under the same heading: the approval of a landing and of a release (the developer's, S-0160), the slug of a start, the flags all, times, board and short of fgraph status, the budget of fgraph context, the since of fgraph shortfall, the long form of an answer of fgraph tracker pull, and the format of the listing commands, which each tool fixes",
+    "A command of fgraph that has neither a tool nor a line of that list fails a test, and so does a line of the list for a command a tool serves, a line for a word that is no command, and a tool that serves no command",
 ]

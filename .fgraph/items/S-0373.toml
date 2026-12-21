@@ -15,5 +15,5 @@ when = "fgraph complete of a Task is run"
 invariants = [
     "The command is run with {files} replaced by the files of the Task, separated by spaces, and no file is appended after it",
     "A value with no {files} is run as today, with the files of the Task appended",
-    "A command that exits non-zero refuses the completion with the line of today, which names the command as it was run",
+    "A command that exits non-zero refuses the completion with the line of today, which names the value of the key as it is written",
 ]

@@ -29,3 +29,12 @@ description = "Changes tests/functional/test_agents_no_tool.py (new) and docs/ag
 check = "uv run pytest -q tests/functional/test_agents_no_tool.py tests/functional/test_agents.py"
 expected_output = "created: tests/functional/test_agents_no_tool.py, its four tests passing: docs/agents.md holds the section Commands no tool serves, one line per command of fgraph that has no tool, in step with the parser and the tools the server lists"
 created = 2026-12-21 19:29:05+00:00
+
+[[tasks]]
+id = "T-2189"
+state = "backlog"
+title = "Point the reference at the list of the commands no tool serves"
+description = "Changes docs/reference.md. The last Task: its commit runs the gate, so it also names the files of the first Task, changed here only to fix what the gate refuses: tests/functional/test_agents_no_tool.py and docs/agents.md.\ndocs/reference.md, two sentences: the one in the section on fgraph mcp that says fgraph tracker push has no tool now says the commands no tool serves are listed, with the reason of each, in the section Commands no tool serves of the agents page, as a link to that section; the one in the passage on fgraph place that says fgraph mcp has no tool for it, false since S-0381, now says fgraph mcp serves it as the tool place. The other sentences of the page on a flag no tool takes stay as they are.\nRun the tests that hold the links of the pages before the commit.\nRead only: tests/functional/test_page_links.py\nOut of bounds: README.md; the guides under docs/guides; docs/domain-model.md."
+check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"Commands no tool serves\" && tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"serves it as the tool place\""
+expected_output = "changed: docs/reference.md points to the section Commands no tool serves of the agents page where it says a command has no tool, and says the tool place serves fgraph place"
+created = 2026-12-21 19:29:06+00:00

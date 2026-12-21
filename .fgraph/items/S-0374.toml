@@ -29,3 +29,12 @@ description = "Changes docs/guides/teams-and-releases.md: a subsection \"A drift
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_guide_tracker_pull.py tests/functional/test_release_guide.py tests/functional/test_guides.py tests/functional/test_page_links.py'"
 expected_output = "docs/guides/teams-and-releases.md carries the result: a section on a drift the pull asks, with one example block of fgraph tracker pull and of its answer with --keep, and the text a reader needs to answer it; tests/functional/test_guide_tracker_pull.py holds the test that runs the commands of that block on the fake tracker and compares what they print with the block, line for line"
 created = 2026-12-21 11:13:31+00:00
+
+[[tasks]]
+id = "T-2164"
+state = "backlog"
+title = "Name the answer words of an asked drift in the README"
+description = "Changes README.md: in the part on Azure DevOps, one or two sentences: fgraph tracker drift lists what changed in the tracker, fgraph tracker pull shows each drift it asks as its two values and is answered by --keep or --take, with a link to the section of docs/guides/teams-and-releases.md on a drift the pull asks. The README gains no block fenced bash, since its tests count them. Read only: docs/guides/teams-and-releases.md, tests/functional/test_readme.py, tests/functional/test_page_links.py. Out of bounds: every other file."
+check = "bash -c 'grep -q \"fgraph tracker pull\" README.md && grep -q -e \"--keep\" README.md && grep -q \"a-drift-the-pull-asks\" README.md'"
+expected_output = "README.md carries the result: its part on Azure DevOps names fgraph tracker drift and fgraph tracker pull with --keep and --take and links to the section of the guide on a drift the pull asks"
+created = 2026-12-21 11:13:44+00:00

@@ -1919,6 +1919,15 @@ branch made:
 - when `[development] parallel` refuses one more started work item:
   `F-0001 cannot start: development.parallel = 1, started already: S-0002`.
 
+When the first work item of a Feature names a file that the Tasks of a started work item name too,
+the start of the Feature is refused naming that file and the started work item, and the way out:
+land that work item first, or name the file after `Read only:` in a Task that does not change it:
+
+```sh
+fgraph start F-0001
+# fgraph: error: F-0001 cannot start: its work item S-0002 names src/a.py, which the Tasks of S-0001, started, name too: land S-0001 first, or name src/a.py after Read only: in a Task that does not change it
+```
+
 A work item does not start before its Feature. `fgraph start` of a work item
 in Backlog under a Feature exits 2 naming the Feature and the command that starts it while the Feature is
 not started. Once it is, the work items of the Feature start side by side:
@@ -5291,6 +5300,13 @@ git tag -n1
 # v0.2.0          release v0.2.0
 ```
 
+With two Stories completed since the last tag, the plan names both, in the plural of their kind:
+
+```sh
+fgraph release
+# next v0.2.0 (minor: S-0001, S-0002 are Stories); tag with --yes, --patch, --minor or --version
+```
+
 An Upkeep or a Spike alone since the last tag tags the next patch, `v0.2.1`
 after `v0.2.0`. A work item is completed since the last tag unless that tag
 holds the commit it is completed at, so one landed just before the tag is
@@ -6111,6 +6127,17 @@ fgraph tracker pull S-0001 --resolution tracker
 # 1 item asked: S-0002
 fgraph tracker pull S-0002 --take
 # S-0002	AB#4	taken	title
+```
+
+The refusals of two answer words together and of `--resolution ask` are the errors of the
+parser, printed as these lines to the error output, with exit status 2:
+
+```sh
+fgraph tracker pull --keep --take
+# fgraph tracker pull: error: argument --take: not allowed with argument --keep
+
+fgraph tracker pull --resolution ask
+# fgraph tracker pull: error: argument --resolution: invalid choice: 'ask' (choose from 'record', 'tracker')
 ```
 
 It runs on `main` alone and takes the lock of the record. A key it needs unset,

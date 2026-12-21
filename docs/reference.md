@@ -3213,7 +3213,7 @@ of the Task, and a gate that exits with another status than 0 refuses the commit
 `T-0001 cannot commit: it is the last open Task of S-0001 and its gate development.gate =
 "<command>" exited with status <n> -- nothing is committed`. No gate is run with another Task
 open, with no gate set, with the development off or with the work item blocked; `fgraph land`
-keeps its own run of the gate. The tool commit of `fgraph mcp` answers that refusal as a tool error whose text holds the last 20 lines the gate printed, before its refusal line, and the tool land answers a refused gate the same way; the command line prints the gate's output as it runs, as before. A changed file the brief does not name refuses the whole commit,
+keeps its own run of the gate. The tool commit of `fgraph mcp` answers that refusal as a tool error whose text holds the last 20 lines the gate printed, before its refusal line, and the tool land answers a refused gate the same way; the tools commit and complete answer a failing check of a Task the same way, one text of the lines the check printed, at most its last 20, then the `cannot commit` or `cannot complete` line, and nothing of the check is written to the error stream of the server (B-0251); the command line prints the gate's output as it runs, as before. A changed file the brief does not name refuses the whole commit,
 exit 2, and nothing is committed:
 
 ```sh

@@ -24,7 +24,7 @@ driver = "agent"
 # The paths two started items may both name, separated by commas.
 # shared_paths = "README.md, docs/"
 # The command line a completion runs on a Task's files; none until set with fgraph config set.
-# lint = none
+lint = "make lint FILES=\"{files}\""
 
 [delivery]
 # Push main once a landing is whole.

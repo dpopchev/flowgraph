@@ -15,3 +15,13 @@ observed = "fgraph complete S-0001 --commit $SHA on main exits 2 and prints \"fg
 expected = "fgraph complete S-0001 --commit $SHA on main exits 2 and writes nothing, with one error line that says the Tasks of S-0001 are completed in its worktree and names fgraph land S-0001 as the command that completes it; it names no Task. With T-0001 started and not completed in the worktree, the same command exits 2 and prints \"S-0001 has Tasks to complete first: T-0001\" as today."
 steps = "git init -b main\nfgraph init\nfgraph config set development.enabled true\nfgraph add story \"Writes a file\" --given g --when w --then t --complexity low\nfgraph add task \"Write the file\" --parent S-0001 --output \"created: a.txt\" --check \"test -f a.txt\"\nfgraph start S-0001\nREPO=$PWD\ncd \"$REPO.worktrees\"/S-0001-*\nfgraph start T-0001\necho a > a.txt\nfgraph commit T-0001 --message \"feat: write the file\"\nSHA=$(git rev-parse HEAD)\nfgraph complete T-0001 --commit $SHA\ncd \"$REPO\"\nfgraph complete S-0001 --commit $SHA"
 seen_on = "0.70.0"
+
+[[knowledge]]
+kind = "finding"
+text = "The refusal that names the landing is raised only where the copy of main still holds a Task to complete, the place of the line of today, and never for an item whose branch was merged by hand: the sample of drafter haiku-b0247 on 2026-12-21 (main at 79a8d151f, suite 12626 passed before it) refused wherever the worktree holds every Task completed, and 7 tests of 5 files that complete a Story on main by hand then failed. Other facts of the draft: fgraph land does not pass the checks of fgraph complete (src/flowgraph/command/land.py calls complete_item itself), and landed in the sample; a read of the worktree with no check that a worktree exists falls back to the copy of main and failed 29 tests; the new module belongs under src/flowgraph/development, since one under src/flowgraph/item breaks tests/test_subpackage_imports.py. Every kind but a Risk shares the path, and the Task tests a Story and a Bug. The narrower rule is the coordinator's and was not run as a sample; complexity raised to medium for it."
+noted = 2026-12-21 06:15:17+00:00
+side = "process"
+about = [
+    "completed",
+    "task",
+]

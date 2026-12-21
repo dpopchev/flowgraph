@@ -1,5 +1,5 @@
 id = "U-0141"
-state = "started"
+state = "completed"
 title = "The changes of 0.71.0 that a tool of fgraph mcp serves are tested through the server"
 description = "From the review of the tools of fgraph mcp the developer asked for on 2026-12-21: neither 0.70.0 nor 0.71.0 changed the server, and its tools run the commands in its process, so each change comes through; three of the six were seen through the server by the reviewer, three were read from the code, and no test drives any of them through a tool, so a later change to how a tool builds its command would pass unnoticed. Every Task is a guard: the tests pass on their first run. A case that fails on its first run is a Bug, filed and not fixed here."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-21 11:00:48+00:00
 started = 2026-12-21 12:49:28+00:00
+completed = 2026-12-21 13:03:06+00:00
 agent = "haiku-u0141"
+commit = "06046708d"
 
 [criterion]
 given = "A record in the state each change of 0.71.0 answers to, and the server of fgraph mcp as the tests of the tools drive it"

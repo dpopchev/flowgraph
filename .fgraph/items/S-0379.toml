@@ -44,10 +44,12 @@ commit = "d28d784a9eb55b163bede51f750565d09d3caa39"
 
 [[tasks]]
 id = "T-2180"
-state = "started"
+state = "completed"
 title = "Say the refusal of the value none in the pages of fgraph config"
 description = "Changes docs/reference.md (the section of fgraph config set, near line 6581, and the refusal quoted as the command prints it) and docs/domain-model.md (the lines on the set and on the unset of a key, near lines 4546 and 4589): one or two sentences each, holding the words \"none is how a key that is not set is shown\" once line breaks and backticks are taken away, which is what the check reads; the key of the tag at a close is named as the one that keeps none as a word. As the last Task it also names the files of the first, changed here only if the gate fails in one of them: src/flowgraph/record/config_none.py, src/flowgraph/across/record_setting.py, tests/across/test_none_refusal.py, tests/functional/test_mcp_config_none.py. Read only: tests/across/test_keys_in_docs.py. Out of bounds: every other file."
 check = "bash -c 'for f in docs/reference.md docs/domain-model.md; do tr -d \"\\140\" < \"$f\" | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"none is how a key that is not set is shown\" || exit 1; done'"
 expected_output = "docs/reference.md and docs/domain-model.md carry the result: the part on fgraph config set says that the value none is refused for a key of free text, since none is how a key that is not set is shown, and that fgraph config unset clears a key"
 created = 2026-12-21 16:06:41+00:00
 started = 2026-12-21 17:38:12+00:00
+completed = 2026-12-21 18:09:40+00:00
+commit = "b73db97b0ade06c4cdf7f8cf4d26f72cdae79161"

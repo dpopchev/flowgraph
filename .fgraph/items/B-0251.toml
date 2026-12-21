@@ -33,9 +33,10 @@ commit = "9b500f48fd4eaf779e4e26cdd898bf656f434051"
 
 [[tasks]]
 id = "T-2192"
-state = "backlog"
+state = "started"
 title = "Say the answer of a failing check of a Task in the pages of the tools"
 description = "Changes docs/reference.md and docs/domain-model.md. The last Task: its commit runs the gate, so it also names the files of the first Task, changed here only to fix what the gate refuses: src/flowgraph/entry.py, src/flowgraph/development/gate.py, tests/functional/test_mcp_check_output.py and tests/conftest.py.\ndocs/reference.md, the passage that says the tool commit answers the last 20 lines of a failing gate (near line 3216): one sentence more, that the tools commit and complete \"answer a failing check of a Task the same way\", the lines the check printed, at most its last 20, before the refusal, in one text.\ndocs/domain-model.md: the passage on the commit of a Task (near line 1298) says the tools \"answer a failing check of the Task as they answer a gate\"; the passage on the streams of the server (near lines 1808 to 1824), which says the check and the gate write on the error stream of the server, stale for the gate since S-0314 and now for the check, says what holds: neither writes there, a failing one is answered in the text of the tool, a passing one prints nothing.\nRun before the commit the tests that read these pages: tests/functional/test_page_links.py and tests/across/test_keys_in_docs.py.\nRead only: tests/functional/test_page_links.py, tests/across/test_keys_in_docs.py\nOut of bounds: docs/agents.md; README.md; the guides under docs/guides."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"answer a failing check of a Task the same way\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"answer a failing check of the Task as they answer a gate\""
 expected_output = "changed: docs/reference.md and docs/domain-model.md say the tools commit and complete answer a failing check of a Task as they answer a failing gate"
 created = 2026-12-21 20:12:17+00:00
+started = 2026-12-21 20:15:47+00:00

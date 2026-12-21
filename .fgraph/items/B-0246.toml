@@ -1,18 +1,18 @@
 id = "B-0246"
 state = "backlog"
-title = "Two work items whose Tasks name the same host or module path can both be started"
-description = "From the open finding B-0226#1: a dotted word that is no file, as the host example.com or the module path os.path, is read as a file by the start overlap. Seen by sonnet-f0060 on 0.70.0 on 2026-12-20 with other ids; the drafter runs the steps as written here first. Left out: the word with a slash and no extension (and/or) of B-0129#3, a file with neither a dot nor a slash (Makefile), the rule of the unguarded warning, and what fgraph commit and fgraph complete read as named. Halt: the rule that tells a host or a module path from a new file is the drafter's to find; if none does it without a list a person keeps, the drafter says so and the developer decides before the start (word of the developer of 2026-12-21: the overlap of a new file is not weakened)."
+title = "The refusal of a start for a name two work items share says to name it after Read only: where no Task changes it"
+description = "From the open finding B-0226#1, changed on the word of the developer of 2026-12-21 (hint, B-0246#2): the start overlap keeps reading a dotted word as a file, since no rule of shape tells a host from a new file, and its refusal names the way round that works today (B-0246#3). In scope: the line of a work item (HELD) and the line of a Feature start for the same cause (FEATURE_HELD), which ends alike, both in src/flowgraph/development/overlap.py, with the tests and the docs that quote them. Out of scope: which words the overlap reads as files; what fgraph commit and fgraph complete read as named; the limits kept open in B-0226#4."
 about = [
     "task",
     "development",
 ]
-complexity = "medium"
+complexity = "low"
 created = 2026-12-21 04:54:46+00:00
 filed_during = "B-0226"
 
 [criterion]
-observed = "fgraph start S-0002 exits 2 with \"fgraph: error: S-0002 cannot start: its Tasks name example.com, which the Tasks of S-0001, started, name too: land S-0001 first\", and S-0002 stays in Backlog."
-expected = "fgraph start S-0002 exits 0 and prints \"started S-0002\" with its branch. With report.csv, a file neither Task has made yet, in place of example.com in both descriptions, fgraph start S-0002 still exits 2 and names report.csv; and two Tasks that name the same file of the repository still refuse the second start."
+observed = "fgraph start S-0002 exits 2 with \"fgraph: error: S-0002 cannot start: its Tasks name example.com, which the Tasks of S-0001, started, name too: land S-0001 first\", and S-0002 stays in Backlog. The line names the landing alone, though neither Task changes example.com."
+expected = "fgraph start S-0002 exits 2 with \"fgraph: error: S-0002 cannot start: its Tasks name example.com, which the Tasks of S-0001, started, name too: land S-0001 first, or name example.com after Read only: in a Task that does not change it\", and S-0002 stays in Backlog. After fgraph amend T-0002 --description \"Changes f2.txt. Read only: example.com.\" the same fgraph start S-0002 exits 0 and prints \"started S-0002\" and its branch."
 steps = "git init -b main\nfgraph init\nfgraph config set development.enabled true\nfgraph add feature \"Two files are written\" --criterion \"the first file\" --criterion \"the second file\"\nfgraph add story \"Writes the first file\" --given g --when w --then t --parent F-0001 --realizes 1 --complexity low\nfgraph add story \"Writes the second file\" --given g --when w --then t --parent F-0001 --realizes 2 --complexity low\nfgraph add task \"Write the first file\" --parent S-0001 --output \"created: f1.txt\" --check \"test -f f1.txt\" --description \"Changes f1.txt; fetches example.com.\"\nfgraph add task \"Write the second file\" --parent S-0002 --output \"created: f2.txt\" --check \"test -f f2.txt\" --description \"Changes f2.txt; fetches example.com.\"\nfgraph start F-0001\nfgraph start S-0002"
 seen_on = "0.70.0"
 

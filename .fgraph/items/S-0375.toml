@@ -1,5 +1,5 @@
 id = "S-0375"
-state = "backlog"
+state = "started"
 title = "The tools tracker_plan and tracker_drift of fgraph mcp answer what the commands print"
 description = "The two tools run the commands in the process of the server, as every other tool does, so what the commands print and refuse comes through unchanged. The pages of fgraph mcp (docs/reference.md, docs/agents.md) name the two tools and say that fgraph tracker push has no tool. Left out: the pull, which is the next Story; a format of its own for the lines."
 parent = "F-0062"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-21 11:00:22+00:00
+started = 2026-12-21 11:50:50+00:00
+agent = "sonnet-s0375"
 
 [criterion]
 given = "A record pushed to a tracker, with the title of the counterpart of S-0002 edited in the tracker since the last push, and a session connected to fgraph mcp"

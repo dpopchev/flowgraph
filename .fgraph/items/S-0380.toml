@@ -41,3 +41,12 @@ description = "Changes src/flowgraph/mcp/record.py, tests/mcp/record/test_config
 check = "uv run pytest -q tests/mcp/record/test_config_unset.py tests/functional/test_mcp_config_unset.py tests/mcp/tools/test_listed_size.py tests/functional/test_agents.py tests/mcp/record/test_record_tools.py"
 expected_output = "created: tests/mcp/record/test_config_unset.py and tests/functional/test_mcp_config_unset.py, their tests passing: the tool config_unset of src/flowgraph/mcp/record.py clears a key, and refuses a held key and a key that begins with a dash"
 created = 2026-12-21 18:46:28+00:00
+
+[[tasks]]
+id = "T-2184"
+state = "backlog"
+title = "Name the tool config_unset in the reference and the domain model"
+description = "Changes docs/reference.md and docs/domain-model.md. The last Task: its commit runs the gate, so it also names the files of the first Task, changed here only to fix what the gate refuses: src/flowgraph/mcp/record.py, tests/mcp/record/test_config_unset.py, tests/functional/test_mcp_config_unset.py, tests/mcp/record/test_record_tools.py, tests/mcp/tools/test_listed_size.py and docs/agents.md.\ndocs/reference.md, the paragraph that begins \"A session closes and configures a record with no shell\": the tool config_unset clears one key, which goes back to its default; it refuses the keys config_set refuses, with the line \"refused: KEY is the developer's to clear; run `fgraph config unset KEY` yourself\", and a key that begins with a dash.\ndocs/domain-model.md: the sentence of the paragraph on the tools of the configuration that says fgraph config unset is not served now says it is served as the tool config_unset; one new paragraph after it names the tool, its two arguments, the refusal of a held key with its line, the refusal of a key that begins with a dash, and that it is served as a write.\nRead only: tests/functional/test_agents.py\nOut of bounds: README.md; the guides under docs/guides."
+check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"is the developer's to clear\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"is the developer's to clear\""
+expected_output = "changed: docs/reference.md and docs/domain-model.md name the tool config_unset, the keys it refuses and its refusal"
+created = 2026-12-21 18:46:29+00:00

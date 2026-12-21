@@ -1,0 +1,35 @@
+id = "S-0377"
+state = "backlog"
+title = "The help of the commands the last two releases changed says what they added"
+description = "From the two reviews the developer asked for on 2026-12-21 (reviewers sonnet-f0061): the help of fgraph tracker pull lists its options with no description, though the help of fgraph tracker holds the long text; the help of init, release and status names none of what 0.70.0 and 0.71.0 added; the tool complete is described as completing a Task or a Risk alone. The behavior of every command stays as it is. Left out: the pages, which are another item; the flags the tools of fgraph mcp lack (a slug at a start, the listing flags of status)."
+about = [
+    "tracker",
+    "release",
+    "mcp-server",
+]
+complexity = "low"
+created = 2026-12-21 11:00:46+00:00
+
+[criterion]
+given = "fgraph as it is after 0.71.0, in any folder"
+when = "the help of a command, or the list of the tools of fgraph mcp, is asked"
+
+[[criterion.cases]]
+input = "fgraph tracker pull --help"
+output = "a description of the command: what a pull lists, in its order, the outside items among them, and how an asked drift is answered"
+
+[[criterion.cases]]
+input = "fgraph init --help"
+output = "names the line of local/ it adds to the .gitignore of the repository"
+
+[[criterion.cases]]
+input = "fgraph release --help"
+output = "names the line of a Story an earlier release let through with no answer"
+
+[[criterion.cases]]
+input = "fgraph status --help"
+output = "names the block of the outside items"
+
+[[criterion.cases]]
+input = "the list of the tools of fgraph mcp"
+output = "the description of complete says it completes a Task, a work item, a Feature or a Risk"

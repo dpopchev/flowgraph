@@ -60,3 +60,12 @@ description = "Changes src/flowgraph/parser/item_commands.py, which holds 243 li
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_release_status_help.py tests/functional/test_command_help.py'"
 expected_output = "src/flowgraph/parser/item_commands.py carries the result: the help of fgraph release says that a Story an earlier release let through with no answer is named on a line of its own, and the help of fgraph status that it lists, after In Progress, the outside items in progress the last pull of the tracker saw; tests/functional/test_release_status_help.py holds the tests"
 created = 2026-12-21 12:20:48+00:00
+
+[[tasks]]
+id = "T-2174"
+state = "backlog"
+title = "Name the work item and the Feature in the description of the tool complete"
+description = "Changes src/flowgraph/mcp/moves.py: the description of the tool complete, which names a Task and a Risk today, names as well a work item once its Tasks are completed and a Feature, in as few words as say it (about 53 characters more in the draft). Changes tests/mcp/tools/test_listed_size.py: the ceiling raised by the size measured at the start of this Task, not to a number of the draft, with a comment line naming S-0377 (B-0154#2 kept; the ceiling changes here with the source, so this is no guard). Changes docs/agents.md: the line of the tool complete says the same four. New test file tests/mcp/tools/test_complete_description.py, written first and seen failing: the description of the tool in the list of the tools names a Task, a work item, a Feature and a Risk. As the last Task it also names the files of the earlier Tasks, changed here only if the gate fails in one of them: src/flowgraph/parser/tracker.py, src/flowgraph/parser/arguments.py, src/flowgraph/parser/item_commands.py, tests/functional/test_tracker_pull_help.py, tests/functional/test_init_help.py, tests/functional/test_release_status_help.py. Read only: tests/functional/test_mcp_risk.py, tests/functional/test_agents.py. Out of bounds: every other file."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/tools/test_complete_description.py tests/mcp/tools/test_listed_size.py tests/functional/test_mcp_risk.py tests/functional/test_agents.py'"
+expected_output = "src/flowgraph/mcp/moves.py carries the result: the description of the tool complete in the list of the tools says it completes a Task, a work item, a Feature or a Risk; docs/agents.md says the same; tests/mcp/tools/test_complete_description.py holds the test"
+created = 2026-12-21 12:20:51+00:00

@@ -1,0 +1,15 @@
+id = "F-0062"
+state = "backlog"
+title = "An agent session reads the tracker and answers a named drift through the tools of fgraph mcp"
+description = "From the review of the tools of fgraph mcp the developer asked for on 2026-12-21 (reviewer sonnet-f0061): no tool serves the commands of fgraph tracker, so the tracker work of 0.70.0 and 0.71.0 cannot be used from a session. Decided with the developer on 2026-12-21 (file the five items): plan, drift and the pull of named items are served. Left out, kept for the command line the developer types: fgraph tracker push, and an answer for every item at once; the keys the tool config_set refuses stay refused."
+about = [
+    "mcp-server",
+    "tracker",
+    "drift",
+    "resolution",
+]
+created = 2026-12-21 11:00:13+00:00
+criteria = [
+    "The tools tracker_plan and tracker_drift answer what fgraph tracker plan and fgraph tracker drift print, and write nothing",
+    "The tool tracker_pull lists what fgraph tracker pull lists and answers the drift of the items it is given, by keep or by take",
+]

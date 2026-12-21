@@ -3494,7 +3494,8 @@ and its merge tool.
   written and the drift is listed, and the push, which writes no text of a
   counterpart once created, leaves it alone. The resolution is a `StrEnum`,
   `Resolution`, beside the tracker table, and a key the tool `config_set`
-  refuses. After a pull under `tracker` or `record`, `.fgraph/tracker-last.toml`
+  refuses. For one run, `--keep` answers as `--resolution record` and `--take`
+  as `--resolution tracker`. After a pull under `tracker` or `record`, `.fgraph/tracker-last.toml`
   holds the `description` last written of each counterpart beside its title,
   committed with the item files, and a description equal to it is no drift.
 - `fgraph tracker pull` also lists, after its other lines and under every

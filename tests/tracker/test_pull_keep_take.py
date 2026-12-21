@@ -14,7 +14,6 @@ from tests.tracker import moved
 from tests.tracker.pushed import FakeTracker
 from tests.tracker.test_pull_answer import (
     ASKED_S1,
-    ASKED_S2,
     EDITED,
     PULL,
     pushed,

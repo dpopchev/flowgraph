@@ -6046,12 +6046,19 @@ tracker|record` answers the drifts of the items given alone, by the resolution
 given, and lists the drift of every other item as asked. `--resolution`
 overrides `tracker.resolution-text` for the run, for every item when no id is
 given; an id given alone is answered by the key. `ask` is no answer, so
-`--resolution ask`, like any other word, exits 2 with nothing written:
+`--resolution ask`, like any other word, exits 2 with nothing written.
+`--keep` is another way to write `--resolution record` and `--take` another way
+to write `--resolution tracker`, for every drift those answer, a removal
+included; two of `--resolution`, `--keep` and `--take` together exit 2 with
+nothing written. A start or a completion made in the tracker is answered by
+`--keep` alone, as by `--resolution record`; `--take` leaves it listed:
 
 ```sh
 fgraph tracker pull S-0001 --resolution tracker
 # S-0001	AB#3	taken	title
 # S-0002	AB#4	title	Later	Later, by hand	Ada	2026-12-11 12:00
+fgraph tracker pull S-0002 --take
+# S-0002	AB#4	taken	title
 ```
 
 It runs on `main` alone and takes the lock of the record. A key it needs unset,

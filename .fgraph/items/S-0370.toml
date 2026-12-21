@@ -24,13 +24,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2153"
-state = "started"
+state = "completed"
 title = "Name each Story an earlier release let through in the plan and the run of fgraph release"
 description = "Changes src/flowgraph/development/release_since.py: a function that returns the completed Stories with no answer of fgraph verify whose When RELEASE_WHEN matches and that are not completed since the last tag, and a function that says their lines, built on what the module holds (completed_kinds, release_stories, the Store); its module docstring names them. The wording of the line holds no \"is verified\", which stays the line of a Story completed since the last tag, said after the tag alone (S-0333#6). Changes src/flowgraph/development/release.py: release_trunk adds the lines to the plan and to the text printed at the run that tags; the file is at 250 lines, its limit, so it stays at 250 or fewer; if that cannot be done without cutting the meaning of a docstring, stop and report. New test file tests/development/release/test_release_earlier.py, written first and seen failing, on the fakes of the release tests, one test per fact: the plan names the Story by id and title with the fgraph verify command and makes no tag; with --yes the same line is printed, the tag is made and nothing is refused, the Given holding one more Story completed after the tag and verified; a Story whose answer is yes or no is not named; a Story, a Bug and an Upkeep completed before the tag with no answer and another When are not named, nor a Bug or an Upkeep whose When is the release; a Story completed since the last tag with the release When keeps its line of today and gets no new one; a record with no tag names none. The refusal of an item completed since the last tag with no answer stays as it is. Read only: tests/development/release/test_release.py, tests/functional/test_release_by_release.py, src/flowgraph/development/git.py. Out of bounds: every other file; the docs are the next Task."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/development/release tests/functional/test_release_by_release.py'"
 expected_output = "src/flowgraph/development/release_since.py carries the result: the plan of fgraph release and its run with a flag that tags print, for each completed Story from before the last tag that holds no answer and whose When opens with the command that tags, the line \"S-0001 Tag the release was let through by an earlier release with no answer: keep the answer with fgraph verify S-0001 --yes TEXT or --no TEXT\", one line per Story in the order of their ids, and the release is held by none of them"
 created = 2026-12-21 09:01:50+00:00
 started = 2026-12-21 09:12:58+00:00
+completed = 2026-12-21 09:15:51+00:00
+commit = "ad65904ba28311c5ace7f833cca7ef8a40f6b363"
 
 [[tasks]]
 id = "T-2154"

@@ -37,7 +37,7 @@ def test_a_ref_that_begins_with_a_dash_is_refused() -> None:
 
 
 def test_a_side_that_is_neither_project_nor_process_is_refused_by_the_arguments() -> None:
-    with pytest.raises(ToolArgumentsError, match="^the arguments of place are refused: side:"):
+    with pytest.raises(ToolArgumentsError, match=r"^the arguments of place are refused: side:"):
         argv(ref="S-0001#1", side="middle")
 
 

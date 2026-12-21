@@ -1779,8 +1779,9 @@ Its reads are the five reads of fgraph mcp (S-0158): status (directory), brief
 about (directory, id: a work item, a Feature, a term or a file), each the command of its name with
 `--format json`, so a call is given the same bytes as the command prints there, the documents of
 Brief, Show as JSON, Status as JSON and of fgraph knowledge and fgraph about named in those
-sections. They write nothing and take no lock; knowledge takes no filter, an agent reading the
-lines it needs from the document. An id the record does not hold, as S-0009, is given back as a
+sections. They write nothing and take no lock; knowledge takes the filters of fgraph knowledge, each
+optional, among them unplaced, a boolean false by default that lists the lines placed on no side
+alone; an agent reads the lines it needs from the document. An id the record does not hold, as S-0009, is given back as a
 tool error holding the one line fgraph prints, `fgraph: error: no Story S-0009 in the record`. The
 tools are `READ_TOOLS` of `src/flowgraph/mcp/reads.py`.
 
@@ -1799,6 +1800,7 @@ as --mark=standing or --mark=open -- side -- project or process, passed as --sid
 --side=process -- and about, governs and supersedes, lists passed once per
 value as --about=TERM, --governs=PATH and --supersedes=REF after the text; a progress line given
 one is refused by fgraph in its own line.
+Also, the tool place sets the side of a knowledge line (S-0381): its arguments are ref, the ref of the line as S-0001#2, a positional word refused when it begins with a dash, as "refused: X is no ref of a line: a ref does not begin with a dash", and side, project or process, a Literal of the arguments, so a third word is refused by them; it runs `fgraph place --side=SIDE REF` in the directory the call names and answers what the command prints, a line that holds its side being a tool error; it is served beside note in MOVE_TOOLS as a write.
 The id of the tool start is optional:
 with no id the tool start takes the first line of the Backlog that can start, as `fgraph start --agent NAME` does (S-0113, S-0121), and answers with the line that names it, so an agent claims its work with no shell (S-0165); `next_to_start` of the status tool is the line it would take.
 Each is written where that command run in the directory of the call writes it (Who writes what):

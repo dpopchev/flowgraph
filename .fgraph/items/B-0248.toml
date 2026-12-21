@@ -14,6 +14,11 @@ agent = "sonnet-b0248"
 commit = "ccac2cdc6"
 filed_during = "S-0360"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on 2026-12-21 on main at ccac2cdc6, the steps in new repositories of real git through a real fgraph land held in its gate, 1 run each; the script is the steps as filed, kept in the scratchpad of the session. While the landing of S-0001 held its merge, git status --short of main printing \"M  .fgraph/items/S-0001.toml\" and \"A  a.txt\" with MERGE_HEAD held, fgraph commit T-0002 in the worktree of S-0002 exited 0 and printed \"committed T-0002 of S-0002 at SHA\" alone. With c.txt written in main while the gate held, it exited 0 and printed that line and \"fgraph: warning: the checkout of main holds changes not committed: c.txt -- the commit of T-0002 leaves them where they are\". The landing ended with landed S-0001, exit 0, in both."
+on = 2026-12-21 06:46:58+00:00
+
 [criterion]
 observed = "While fgraph land S-0001 holds its merge in the checkout of main during its gate, where git status --short prints \"M  .fgraph/items/S-0001.toml\" and \"A  a.txt\", fgraph commit T-0002 in the worktree of S-0002 exits 0 and prints \"committed T-0002 of S-0002 at SHA\" and \"fgraph: warning: the checkout of main holds changes not committed: a.txt -- the commit of T-0002 leaves them where they are\"."
 expected = "fgraph commit T-0002 exits 0 and prints the line \"committed T-0002 of S-0002 at SHA\" alone. With a file a person changed in the checkout of main beside that merge, as c.txt written there before the commit, the warning is printed and names c.txt alone."

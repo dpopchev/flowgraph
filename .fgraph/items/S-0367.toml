@@ -80,3 +80,14 @@ about = [
 governs = [
     "src/flowgraph/record/tracker.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph config set KEY none does not clear a text key: it stores the word none as its value, printed as \"none\" in quotes, where fgraph config show prints a key that is not set as none without quotes. So tracker.area would be an area named none, and a second mapping key set to none is refused: \"tracker.state-in-progress-also names none, which tracker.state-backlog-also names too: a state is one bucket\". fgraph config unset KEY clears it. Run by the coordinator on 0.71.0 on 2026-12-21 in a throwaway repository, after the real run of F-0061 met the refusal. Open for the developer: fgraph config set KEY none refused with a line that names fgraph config unset, or kept as it is."
+noted = 2026-12-21 11:13:20+00:00
+mark = "open"
+side = "project"
+about = [
+    "configuration",
+    "mapping",
+]

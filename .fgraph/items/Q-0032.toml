@@ -35,3 +35,14 @@ about = [
 supersedes = [
     "Q-0032#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Q-0032 proceeds on a reading the developer has not confirmed in words: \"variant keeper\" of the request is read as invariant keeper, a function of the module of a term that keeps an invariant of that term, and not as the members of an Enum. Asked on 2026-12-21 and answered with go with suggestions, which the coordinator takes as proceed. The decision of the Spike shows its listing of keepers to the developer, who confirms the reading there or names the other."
+noted = 2026-12-21 19:58:30+00:00
+mark = "open"
+side = "project"
+about = [
+    "term",
+    "model",
+]

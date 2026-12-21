@@ -56,10 +56,12 @@ commit = "96860bc73c1acf7a6ee7feb6f3529dc355eea49f"
 
 [[tasks]]
 id = "T-2170"
-state = "started"
+state = "completed"
 title = "Refuse an id of the tool tracker_pull that begins with a dash"
 description = "Found by the coordinator at the hand-back of the first Task: the tool passes its ids on as written, so the ids --take with no answer build the command of a take for every item, which the fourth case of S-0376 says the tool refuses; the ids --resolution and tracker, the one id --resolution=tracker, and -h reach the command as flags the same way. Changes src/flowgraph/mcp/tracker.py: the function that builds the command refuses, before the check of an answer with no id, any id that begins with a dash, as an error of the arguments in the words \"refused: ID is no id of an item: an id does not begin with a dash\", with the id as given in place of ID. New test file tests/mcp/tracker/test_tracker_pull_flag_ids.py, written first and seen failing, in a session of the server on the fake tracker with two drifts asked: each of those four forms of ids, with no answer and with the answer keep, is an error of the tool that holds the line, with no call to the tracker and no commit (one parametrized test per fact); an id of an item, as S-0002, with keep is still answered. Changes docs/reference.md: one sentence in the section of fgraph tracker pull on the tool, that an id which begins with a dash is refused. As the last Task it also names the files of the first, changed here only if the gate fails in one of them: src/flowgraph/mcp/stdio.py, tests/mcp/tracker/test_tracker_pull_tool.py, tests/mcp/tools/test_listed_size.py, docs/agents.md. Read only: src/flowgraph/mcp/tools.py, tests/functional/command.py, tests/tracker/pushed.py. Out of bounds: every other file; the other tools of the server are not changed here."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/mcp/tracker/test_tracker_pull_flag_ids.py tests/mcp/tracker/test_tracker_pull_tool.py'"
 expected_output = "src/flowgraph/mcp/tracker.py carries the result: an id that begins with a dash is refused as an error of the arguments, before anything runs, so no flag of the command is reached through the ids and an answer for every item stays the developer's; tests/mcp/tracker/test_tracker_pull_flag_ids.py holds the tests"
 created = 2026-12-21 12:19:07+00:00
 started = 2026-12-21 12:19:42+00:00
+completed = 2026-12-21 12:24:28+00:00
+commit = "7881f7afccded95cb4996ee2f3660528e7590ef4"

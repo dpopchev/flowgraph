@@ -41,3 +41,12 @@ created = 2026-12-21 19:54:04+00:00
 started = 2026-12-21 19:54:48+00:00
 completed = 2026-12-21 20:00:42+00:00
 commit = "bfc891f3e9922ef331a706e890e34ddfb4c12fad"
+
+[[knowledge]]
+kind = "decision"
+text = "main is released as v0.72.0 once S-0383 is landed and verified, by the coordinator from the checkout: the tag pushed with main to origin and the program installed on this machine. Why: the two reviews before the release found the tools and the pages in step but for three false sentences, which S-0383 corrects and one of which the work of this release made false. The Bugs B-0251 and B-0252, older than this release, the help texts of S-0384 and the four more keys held by the tool config_set (S-0385) go into the next version. Not taken: holding the release for the whole Backlog. Decided by the developer on 2026-12-21 (yes and go with suggestions)."
+noted = 2026-12-21 20:08:44+00:00
+side = "process"
+about = [
+    "release",
+]

@@ -18,3 +18,14 @@ invariants = [
     "The line of the Story verified carries no such mark, whether its answer is yes or no",
     "A completed work item that fgraph verify refuses, as a Risk, carries no such mark",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "72 completed work items of this record that fgraph verify takes hold no answer, 41 Stories, 20 Bugs and 11 Upkeeps, none of them completed after v0.70.0; 24 more, 21 Spikes and 3 Risks, are refused by fgraph verify, and 7 answers are no. Over the 10 of the halt of S-0370, so the mark as filed is put to the developer before a start. Why so few are new: fgraph release already refuses a Story, a Bug or an Upkeep completed since the last tag with no answer, and lets through only a Story whose When is the release itself (S-0333#6), which is the one case S-0333#5 was about. fgraph status prints Completed (518), 5 lines and \"... 513 more\". Counted by sonnet-b0247 on 2026-12-21 through fgraph status --all and fgraph show, on 0.70.0."
+noted = 2026-12-21 05:54:11+00:00
+mark = "open"
+side = "project"
+about = [
+    "completed",
+    "release",
+]

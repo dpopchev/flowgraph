@@ -24,7 +24,8 @@ CHECK = ("--check", "true")
 DOCS = "changed: README.md and docs/domain-model.md"
 REFUSAL = (
     "fgraph: error: S-0002 cannot start: its Tasks name src/a.py, which the Tasks of S-0001,"
-    " started, name too: land S-0001 first"
+    " started, name too: land S-0001 first, or name src/a.py after Read only: in a Task that"
+    " does not change it"
 )
 
 
@@ -115,7 +116,8 @@ class TestAStartOfAStoryThatNamesTheFilesOfTheDocsOfAStartedStory:
 class TestAStartOfAStoryThatNamesAFileOutsideSrcAndTestsOfAStartedStory:
     SCRIPT = (
         "fgraph: error: S-0006 cannot start: its Tasks name scripts/a.sh, which the Tasks of"
-        " S-0005, started, name too: land S-0005 first"
+        " S-0005, started, name too: land S-0005 first, or name scripts/a.sh after Read only: in a"
+        " Task that does not change it"
     )
 
     @pytest.fixture

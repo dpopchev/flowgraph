@@ -17,12 +17,13 @@ from flowgraph.work_item.overlap import shared_files
 # The refusal of a start of a work item whose Tasks name a file a started work item names.
 HELD = (
     "{item} cannot start: its Tasks name {file}, which the Tasks of {other}, started, name too:"
-    " land {other} first"
+    " land {other} first, or name {file} after Read only: in a Task that does not change it"
 )
 # The refusal of a start of a Feature whose first work item names a file a started work item names.
 FEATURE_HELD = (
     "{feature} cannot start: its work item {item} names {file}, which the Tasks of {other},"
-    " started, name too: land {other} first"
+    " started, name too: land {other} first, or name {file} after Read only: in a Task that"
+    " does not change it"
 )
 
 

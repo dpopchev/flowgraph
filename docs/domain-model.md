@@ -4295,7 +4295,9 @@ development too.
   name a file the Tasks of a started work item name too, whatever its folder
   (S-0168, B-0129). The line is `S-0002 cannot start: its
   Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001
-  first`. A word is a file by `path_words` of `named_files.py`, read up to the
+  first, or name src/a.py after Read only: in a Task that does not change it`.
+  A name that no Task changes is named after the `Read only:` mark of a Task
+  description, in either Task, and the start then passes (B-0246). A word is a file by `path_words` of `named_files.py`, read up to the
   words `Out of bounds:` alone, kept when it holds a slash (no `://`) or is a name
   with an extension, and it is not under a path of `development.shared_paths`.
   A dotted key of the configuration, as `delivery.push`, names no file (B-0226):

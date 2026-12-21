@@ -20,7 +20,8 @@ CREATED = datetime(2026, 1, 1, tzinfo=UTC)
 SHARED_PATHS = ("README.md", "docs/")
 LINE = (
     "F-0001 cannot start: its work item S-0002 names src/a.py, which the Tasks of S-0001,"
-    " started, name too: land S-0001 first"
+    " started, name too: land S-0001 first, or name src/a.py after Read only: in a Task that"
+    " does not change it"
 )
 
 

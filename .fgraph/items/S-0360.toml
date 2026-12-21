@@ -83,3 +83,17 @@ governs = [
 supersedes = [
     "B-0224#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as B-0248, a commit in a worktree that names no file of the merge a landing holds in main, on the word of the developer of 2026-12-21."
+noted = 2026-12-21 04:55:12+00:00
+side = "project"
+about = [
+    "landing",
+    "gate",
+    "lane",
+]
+supersedes = [
+    "S-0360#1",
+]

@@ -1,5 +1,5 @@
 id = "S-0373"
-state = "started"
+state = "completed"
 title = "development.lint takes a {files} placeholder, so the lint of a Task runs through make"
 description = "Asked by the developer on 2026-12-21: make is the central point, so the lint of a Task goes through the Makefile and not through another command. Today the key appends the files of the Task to its command (B-0127#2, B-0127#3), which a make target cannot take, since make reads each as a target. In scope: the placeholder in the key, and the lint target of this repository taking FILES, with no FILES checking every file as today and with FILES checking those alone, both the check and the format check, a file ruff does not read left out without an error. Open for the drafter: how a path that holds a space is written into the command. Left out: the Makefile template of other repositories, which lives outside this one; the gate, which keeps running make check. After the landing the developer sets the key, which the tool config_set refuses."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-21 10:54:56+00:00
 started = 2026-12-21 10:58:12+00:00
+completed = 2026-12-21 11:12:27+00:00
 agent = "sonnet-s0373"
+commit = "ae7ee5786"
 
 [criterion]
 given = "A repository with the development on, a Makefile whose lint target checks the files given in FILES, and development.lint set to the value make lint FILES=\"{files}\""

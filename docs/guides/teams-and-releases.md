@@ -300,7 +300,9 @@ push` creates it, with its type, state, tags, area, iteration, title and descrip
 name the tracker gave it in the record. After that, each move of a work item, as a start or a
 landing, steps its counterpart. `fgraph tracker drift` lists what someone changed in the tracker
 since fgraph wrote it. `fgraph tracker pull` takes a changed title or description into the record
-when `tracker.resolution-text` says `tracker`, and writes nothing while it says `ask`, the default.
+when `tracker.resolution-text` says `tracker`, and writes nothing while it says `ask`, the default. A drift it lists is answered
+for one run by `fgraph tracker pull ID --keep`, which puts the counterpart back, or `--take`, which takes
+its text.
 
 fgraph never undoes a move of the record because the tracker was out of reach: the move stands, and
 the next push brings the counterpart in step. It never rewrites the title or the description of a

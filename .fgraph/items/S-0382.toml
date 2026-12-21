@@ -1,5 +1,5 @@
 id = "S-0382"
-state = "started"
+state = "completed"
 title = "The agents page lists every command of fgraph that no tool serves, with its reason"
 description = "Agreed by the developer on 2026-12-21 (yes file the items in the backlog), from the evaluation of the commands no tool serves. The rule of that evaluation: a command gets a tool when the flow of a session runs it, it is no decision kept for the developer, and it answers in one call; each tool costs about 470 characters in the tool list of every session. By it config unset and place get a tool (S-0380, S-0381) and the rest stay on the command line, each for the reason of its line. The page said this for fgraph tracker push alone, so a session went looking for the others. The test holds the page against the parser and the server, so the three stay in step when a command or a tool is added. docs/reference.md points to the list where it says a command has no tool. Not taken: a tool for fgraph record push, filed again when a repository whose main takes pull requests is worked by a session with the tools alone. Left out: any new tool."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-21 16:11:56+00:00
 started = 2026-12-21 19:29:10+00:00
+completed = 2026-12-21 19:41:03+00:00
 agent = "haiku-s0382"
+commit = "8dfa66789"
 depends_on = [
     "S-0380",
     "S-0381",

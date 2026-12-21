@@ -36,6 +36,7 @@ kind = "decision"
 text = "A tool of fgraph mcp refuses a value that begins with a dash in every argument its command reads as a positional word, at the one place where the tools build their command, in the words tracker_pull uses for its ids. Why: of 1202 calls over the 30 tools with a text argument, on 2026-12-21 on fgraph 0.71.0, two kinds of value took effect: the id --slug=hijack of the tool start started the first Backlog item under the branch name hijack, a flag the tool does not offer, and the word --help as an id, a name, a key, a value or a title made the command print its help and exit 0, also after the double dash some tools put before a word. No approval, tag, landing or format flag got through: the parser refuses a landing with no id, fgraph land and fgraph release refuse for the approver, and a value written as --option=value after a flag stays text. Not taken: a refusal in each tool on its own, and leaving it, since the severity is low. Proposed by sonnet-q0031 from its runs; decided by the coordinator under the standing word of the developer to work the Backlog, and filed as a Bug. (answer yes)"
 noted = 2026-12-21 17:29:55+00:00
 mark = "standing"
+side = "project"
 about = [
     "mcp-server",
 ]

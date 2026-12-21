@@ -6805,6 +6805,9 @@ record:
 fgraph start --help
 # usage: fgraph start [-h] [--slug TEXT] [--agent NAME] [ID]
 #
+# fgraph start starts a work item, a Feature (through its first work item) or a
+# Task, and with no id the first item of the Backlog that can start.
+#
 # positional arguments:
 #   ID            the id of the work item, of the Task or of the Feature; left
 #                 out, the first line of the Backlog that can start

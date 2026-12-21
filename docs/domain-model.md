@@ -4492,7 +4492,8 @@ development too.
   `src/flowgraph/development/commit_task.py`.
   Last, `check_task_lint` of `src/flowgraph/development/task_lint.py` (B-0127) runs
   `development.lint`, when set with the development on, through the shell in the top of the work tree with
-  the files the commit changed outside the record, and that still exist, appended by `shlex.join`; a
+  the files the commit changed outside the record, and that still exist, written by `shlex.join` in
+  place of `{files}` where the value holds it, else appended; a
   non-zero status refuses the complete with exit 2 and the line `T-0001 cannot complete:
   development.lint = "CMD" exited with status N`, then the last 10 lines of its output, the Task staying
   started. The run is `run_lint`, which captures the output and error output; a key unset or a commit with

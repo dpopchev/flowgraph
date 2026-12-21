@@ -865,7 +865,9 @@ and add it again with `fgraph add task --guard`. A Task added with `--guard`
 asks no such proof, and neither does a Task with no check, a complete with no
 commit or work that no commit subject cites. Last, where `development.lint` is set, the complete runs it
 through the shell in the top of the work tree, with the files the commit changed outside the record, and that
-still exist, appended; a non-zero status refuses the complete with exit 2 and nothing written, the line
+still exist, put in place of `{files}` where the value holds it (`make lint FILES="{files}"`, whose
+target checks the Python files of `FILES` alone) and appended where it does not; a path that holds a
+quote, a `$` or a backtick is not for the make form; a non-zero status refuses the complete with exit 2 and nothing written, the line
 `T-0001 cannot complete: development.lint = "CMD" exited with status N` followed by the last 10 lines the
 command said, and the Task stays started. A pass is silent; the key unset, the development off and a commit with no such file
 run nothing. Only the
@@ -6551,7 +6553,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `development.approver` | `agent` or `developer`                                     | `fgraph config set development.approver developer` |
 | `development.test_paths` | paths of the tests, separated by commas                  | `fgraph config set development.test_paths "tests/, spec/"` |
 | `development.shared_paths` | paths two started work items may both name, separated by commas | `fgraph config set development.shared_paths "README.md, docs/"` |
-| `development.lint`     | a command line, run by a completion with the files of the Task appended | `fgraph config set development.lint "ruff check"` |
+| `development.lint`     | a command line, run by a completion with the files of the Task put in place of `{files}`, else appended | `fgraph config set development.lint 'make lint FILES="{files}"'` |
 | `delivery.push`        | `true` or `false`                                          | `fgraph config set delivery.push true`            |
 | `delivery.tag`         | `feature-close`, `close` or `none`                         | `fgraph config set delivery.tag close`            |
 | `delivery.bump`        | a command line that holds `{version}`                      | `fgraph config set delivery.bump "make bump V={version}"` |

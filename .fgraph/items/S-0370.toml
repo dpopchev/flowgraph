@@ -1,22 +1,23 @@
 id = "S-0370"
 state = "backlog"
-title = "fgraph status marks a completed work item that holds no answer of fgraph verify"
-description = "From the open finding S-0333#5: once its release is tagged, a work item landed with no answer of fgraph verify is asked for by nothing. The option of marking it in fgraph status was taken on the word of the developer of 2026-12-21. Halt: the drafter counts how many completed work items of this record would carry the mark; more than 10 is put to the developer before the start."
+title = "fgraph release names each Story an earlier release let through that still holds no answer of fgraph verify"
+description = "From the open finding S-0333#5: once its release is tagged, a Story that release let through with no answer of fgraph verify (S-0333#6) is asked for by nothing. Narrowed on the word of the developer of 2026-12-21 (narrow) after S-0370#1 counted 72 old completed items a mark in fgraph status would carry. Which Story was let through is read as S-0333#6 reads it: a completed Story whose When opens with the command that tags. The rule of S-0333#6 for a Story completed since the last tag stays as it is. Not taken: the mark and the count in fgraph status; a release held by such a Story. The drafter counts first how many completed Stories of this record would be named today; more than 3 is put to the developer before the start."
 about = [
-    "completed",
     "release",
+    "completed",
 ]
 complexity = "medium"
 created = 2026-12-21 04:54:45+00:00
 filed_during = "S-0333"
 
 [criterion]
-given = "A record with two landed Stories, one with an answer of fgraph verify and one with none"
-when = "fgraph status is run"
+given = "A record whose last release let through, with no answer of fgraph verify, a Story whose When is fgraph release --yes, and where one more Story has landed and been verified since that tag"
+when = "fgraph release is run"
 invariants = [
-    "The line of the Story with no answer in Completed carries a mark that says it is not verified",
-    "The line of the Story verified carries no such mark, whether its answer is yes or no",
-    "A completed work item that fgraph verify refuses, as a Risk, carries no such mark",
+    "With no flag the plan names the Story let through, by its id and its title, with the fgraph verify command that answers it, and tags nothing",
+    "With --yes the same line is printed, the tag is made and the exit status is 0: the Story holds no release",
+    "Once fgraph verify keeps an answer for that Story, yes or no, no release names it",
+    "A Story, a Bug or an Upkeep completed before the last tag with no answer, whose When does not open with the command that tags, is not named",
 ]
 
 [[knowledge]]

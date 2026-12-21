@@ -1,5 +1,5 @@
 id = "B-0249"
-state = "started"
+state = "completed"
 title = "The plan of fgraph release says Stories for more than one Story"
 description = "Seen by the coordinator on 2026-12-21 in the plan of this record after S-0372 landed (\"S-0370, S-0371, S-0372 are Storys\") and run as written here in a throwaway repository. The plural of a kind in the line of the plan is made by adding an s; a Bug and an Upkeep read right. The same words may stand in other lines that name kinds; the drafter looks for them."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-21 10:14:34+00:00
 started = 2026-12-21 10:19:45+00:00
+completed = 2026-12-21 10:28:37+00:00
 agent = "haiku-b0249"
+commit = "84f370759"
 filed_during = "S-0370"
 
 [criterion]

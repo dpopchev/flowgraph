@@ -49,3 +49,18 @@ created = 2026-12-21 20:12:17+00:00
 started = 2026-12-21 20:15:47+00:00
 completed = 2026-12-21 20:25:42+00:00
 commit = "bc03b842b66f52a7edcc69c3af4e04ee1dc3f52d"
+
+[[knowledge]]
+kind = "decision"
+text = "Under fgraph mcp the check of a Task is run as the gate is: its output is taken, and where it fails its last 20 lines are answered in the text of the tool before the refusal, by commit and by complete; nothing a check or a gate prints goes to the error stream of the server, and a passing one prints nothing. The command line keeps showing the check live. Why: a session that works through the tools learned that a check failed and not why, since the wiring of the server let the streams of the check through to a stream no session reads; S-0314 had done this for the gate alone. A test that starts the server as a process holds the wiring. Not taken: an answer of its own form for a check, and a limit other than that of the gate. Seen in the review before 0.72.0; landed as B-0251 at b5766bd66 on 2026-12-21."
+noted = 2026-12-21 20:33:11+00:00
+mark = "standing"
+side = "project"
+about = [
+    "mcp-server",
+    "check",
+    "gate",
+]
+governs = [
+    "src/flowgraph/entry.py",
+]

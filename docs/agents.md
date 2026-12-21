@@ -50,6 +50,9 @@ Each tool runs the command of its name and gives back what it prints; the order 
 - `mcp__fgraph__about`: the links of a work item, a Feature, a term or a file
 - `mcp__fgraph__context`: the context of the record for the start of a session, as `fgraph context` prints it
 - `mcp__fgraph__shortfall`: where the record falls short of its vocabulary, as `fgraph shortfall --format json` prints it
+- `mcp__fgraph__tracker_plan`: what the counterpart of each Feature and work item would take, as `fgraph tracker plan` prints it; no call to the tracker, nothing written
+- `mcp__fgraph__tracker_drift`: each change made in the tracker since the last push, as `fgraph tracker drift` prints it; it reads the tracker and writes nothing
+- `fgraph tracker push` has no tool: the developer types it
 - `mcp__fgraph__start`: start a work item or a Task
 - `mcp__fgraph__hand`: hand a started work item to an agent
 - `mcp__fgraph__block`: block a work item or a Task with its reason

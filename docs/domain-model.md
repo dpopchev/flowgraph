@@ -1848,13 +1848,15 @@ instructions of the server say once. B-0204 gives the tool `amend` the `trigger`
 S-0186 adds four tools on the record as a whole: `release` (directory, version), `goal` (directory,
 id, hours), `config_show` (directory) and `config_set` (directory, key, value). `goal` and
 `config_show` give the text their commands print, which have no JSON. The two actions of
-`fgraph config` are two tools, the name of a tool being one word, and `fgraph config unset` is not
-served. A release is refused as on the command line -- nothing completed since the last tag, a work
+`fgraph config` are two tools, the name of a tool being one word, and `fgraph config unset` is served
+as config_unset from S-0380. A release is refused as on the command line -- nothing completed since the last tag, a work
 item with no answer of `fgraph verify` (a Story whose When opens with the command that tags aside), a version tagged already or below the last tag -- its one line a tool error. No
 tool takes an approval: under `delivery.approver = developer` a release that tags is refused with
 the line that names `--approved` on the command line. config_set refuses development.approver, development.gate and delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration, the
 same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, an eleventh key being one more
 member, and its one line is a tool error. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
+
+S-0380 adds the tool `config_unset` (directory, key): it runs `fgraph config unset` of the key, and refuses the keys of `HeldKey` of `src/flowgraph/mcp/record.py` as a tool error with the configuration unchanged, its one line ``refused: KEY is the developer's to clear; run `fgraph config unset KEY` yourself``. A word that begins with a dash is refused as the other tools refuse it. It is a write, served as one.
 
 S-0187 adds the tools terms and relate: `terms` (`directory`) and `relate` (`directory`, `first`,
 `kind` -- is-a or part-of -- `second` and `remove`, true to take the relation back, false by default). `terms` gives the JSON list of

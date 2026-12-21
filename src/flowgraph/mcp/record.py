@@ -2,10 +2,10 @@
 
 Each is the command it names run in the directory the call names: main for a release and for a set
 of the configuration. goal and config show write nothing (READS of src/flowgraph/parser/locked.py).
-The two actions of fgraph config a session needs are two tools, config_show and config_set, since
-the name of a tool is one word; fgraph config unset is not served (the criterion of S-0186 names
-four). No tool takes an approval: a release on the word of the developer is a rule of the session.
-config_set refuses the keys of HeldKey, which the developer sets with fgraph config set.
+The three actions of fgraph config a session needs are three tools, config_show, config_set and
+config_unset, since the name of a tool is one word. No tool takes an approval: a release on the word
+of the developer is a rule of the session. config_set and config_unset refuse the keys of HeldKey,
+which the developer sets with fgraph config set and clears with fgraph config unset.
 """
 
 from enum import StrEnum
@@ -64,6 +64,7 @@ class HeldKey(StrEnum):
 
 
 HELD = "refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself"
+HELD_UNSET = "refused: {key} is the developer's to clear; run `fgraph config unset {key}` yourself"
 
 
 class ReleaseArguments(ToolArguments):
@@ -98,6 +99,14 @@ class ConfigSetArguments(ToolArguments):
     value: str = Field(description="the value")
 
 
+class ConfigUnsetArguments(ToolArguments):
+    """The arguments of config_unset: the key of the configuration taken back to its default."""
+
+    words: ClassVar[dict[str, str]] = {"key": "key"}
+
+    key: str = Field(description="a key config_show lists")
+
+
 def _release(given: ReleaseArguments) -> list[str]:
     flags = [f"--{flag}" for flag in ("yes", "patch", "minor") if getattr(given, flag)]
     return [
@@ -119,6 +128,12 @@ def _config_set(given: ConfigSetArguments) -> list[str]:
     if any(given.key == key for key in HeldKey):
         raise ToolArgumentsError(HELD.format(key=given.key))
     return ["config", "set", "--", given.key, given.value]
+
+
+def _config_unset(given: ConfigUnsetArguments) -> list[str]:
+    if any(given.key == key for key in HeldKey):
+        raise ToolArgumentsError(HELD_UNSET.format(key=given.key))
+    return ["config", "unset", "--", given.key]
 
 
 RECORD_TOOLS = (
@@ -145,5 +160,11 @@ RECORD_TOOLS = (
         "Set one key of the configuration; it refuses the keys the developer sets",
         ConfigSetArguments,
         _config_set,
+    ),
+    Tool(
+        "config_unset",
+        "Clear one key of the configuration; it refuses the keys the developer clears",
+        ConfigUnsetArguments,
+        _config_unset,
     ),
 )

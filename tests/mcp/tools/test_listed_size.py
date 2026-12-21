@@ -32,7 +32,8 @@ pytestmark = pytest.mark.view
 # 20615 with the tools tracker_plan and tracker_drift, S-0375 (raised by 470, B-0154#2)
 # 21090 with the tool tracker_pull, S-0376 (raised by 475, B-0154#2)
 # 21143 with the work item and the Feature in the tool complete, S-0377 (raised by 53, B-0154#2)
-CEILING = 21143
+# 21432 with the tool config_unset, S-0380 (raised by 289, B-0154#2)
+CEILING = 21432
 
 
 def test_the_compact_tools_array_is_within_its_ceiling() -> None:

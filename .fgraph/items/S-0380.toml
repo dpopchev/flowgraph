@@ -37,18 +37,24 @@ output = "refused as no key of the configuration, in the words of Q-0031#1; no c
 
 [[tasks]]
 id = "T-2183"
-state = "backlog"
+state = "completed"
 title = "Add the tool config_unset to the record tools of fgraph mcp"
 description = "Changes src/flowgraph/mcp/record.py, tests/mcp/record/test_config_unset.py (new), tests/functional/test_mcp_config_unset.py (new), tests/mcp/record/test_record_tools.py, tests/mcp/tools/test_listed_size.py and docs/agents.md.\nsrc/flowgraph/mcp/record.py (149 lines, limit 250): a model of arguments for the tool, with the directory and the key, its key declared as a positional word of the kind key (Q-0031#1); an argv function that refuses a key of HeldKey with \"refused: KEY is the developer's to clear; run `fgraph config unset KEY` yourself\", the key in both places (S-0378#1: what a session may not set, it may not clear), and else builds the command config unset with the key after the double dash; the Tool config_unset, described as \"Clear one key of the configuration; it refuses the keys the developer clears\", added last to RECORD_TOOLS, which the server already spreads into the tools it serves, as a write. The module docstring no longer says config unset is not served.\ntests/mcp/record/test_config_unset.py: the argv for a key, the refusal of each held key, the refusal of a key that begins with a dash. tests/functional/test_mcp_config_unset.py: the five cases of the criterion through a session of the server: status.backlog set to 7 is answered \"unset status.backlog = 5\" and shown as 5; tracker.area is refused and stays set; a word that is no key is the error of the command; a key that holds no value is answered as the command prints it; a key that begins with a dash is refused. An answer of a tool is a list of text items: read every item.\ntests/mcp/record/test_record_tools.py: the names of RECORD_TOOLS gain config_unset. tests/mcp/tools/test_listed_size.py: CEILING is raised to the size measured with the tool (21432 in the draft, a growth of 289), with its comment line (B-0154#2). docs/agents.md: one line for the tool, after that of config_set, which a test of the page demands.\nWrite the two new test files first and see them fail.\nRead only: src/flowgraph/mcp/stdio.py, src/flowgraph/mcp/tools.py, tests/functional/command.py, tests/functional/test_agents.py\nOut of bounds: fgraph config unset on the command line; the keys of HeldKey."
 check = "uv run pytest -q tests/mcp/record/test_config_unset.py tests/functional/test_mcp_config_unset.py tests/mcp/tools/test_listed_size.py tests/functional/test_agents.py tests/mcp/record/test_record_tools.py"
 expected_output = "created: tests/mcp/record/test_config_unset.py and tests/functional/test_mcp_config_unset.py, their tests passing: the tool config_unset of src/flowgraph/mcp/record.py clears a key, and refuses a held key and a key that begins with a dash"
 created = 2026-12-21 18:46:28+00:00
+started = 2026-12-21 18:47:18+00:00
+completed = 2026-12-21 18:49:28+00:00
+commit = "df5c31a31080db88d987a8d697ce1dbf9193dce3"
 
 [[tasks]]
 id = "T-2184"
-state = "backlog"
+state = "completed"
 title = "Name the tool config_unset in the reference and the domain model"
 description = "Changes docs/reference.md and docs/domain-model.md. The last Task: its commit runs the gate, so it also names the files of the first Task, changed here only to fix what the gate refuses: src/flowgraph/mcp/record.py, tests/mcp/record/test_config_unset.py, tests/functional/test_mcp_config_unset.py, tests/mcp/record/test_record_tools.py, tests/mcp/tools/test_listed_size.py and docs/agents.md.\ndocs/reference.md, the paragraph that begins \"A session closes and configures a record with no shell\": the tool config_unset clears one key, which goes back to its default; it refuses the keys config_set refuses, with the line \"refused: KEY is the developer's to clear; run `fgraph config unset KEY` yourself\", and a key that begins with a dash.\ndocs/domain-model.md: the sentence of the paragraph on the tools of the configuration that says fgraph config unset is not served now says it is served as the tool config_unset; one new paragraph after it names the tool, its two arguments, the refusal of a held key with its line, the refusal of a key that begins with a dash, and that it is served as a write.\nRead only: tests/functional/test_agents.py\nOut of bounds: README.md; the guides under docs/guides."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"is the developer's to clear\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"is the developer's to clear\""
 expected_output = "changed: docs/reference.md and docs/domain-model.md name the tool config_unset, the keys it refuses and its refusal"
 created = 2026-12-21 18:46:29+00:00
+started = 2026-12-21 18:49:34+00:00
+completed = 2026-12-21 18:54:28+00:00
+commit = "03c0d7bbb7b3dd4e4f67d6cb1f8cdf6f12ad0e27"

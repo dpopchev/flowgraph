@@ -37,3 +37,18 @@ created = 2026-12-21 20:33:36+00:00
 started = 2026-12-21 20:35:46+00:00
 completed = 2026-12-21 20:48:22+00:00
 commit = "bdead3e8cd67ff11418d9fdbbb48a78f300d4785"
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph tracker pull refuses an answer given for an id that has no drift to answer, with the line ID has no drift to answer: fgraph tracker pull lists the items asked, exit 2, and writes nothing in the record or the tracker; with several ids the whole call is refused when one of them has none, the line naming each such id. A drift that tracker.resolution-text would answer by itself is a drift, so an answer for its id is taken; the id of an item whose counterpart is gone is listed as gone and not refused; an id with no answer lists. Why: a mistyped id, or one already answered, ended with exit 0 and no line about it, so the answer looked given. Not taken: answering the ids that have a drift and dropping the others, which writes half of what was asked; the words no drift asked, false for a drift the key answers. Beside S-0285#4, which stays. Decided by the coordinator at the draft, shown to the developer on 2026-12-21; landed as B-0252 at 1678ff127."
+noted = 2026-12-21 20:54:59+00:00
+mark = "standing"
+side = "project"
+about = [
+    "tracker",
+    "drift",
+    "resolution",
+]
+governs = [
+    "src/flowgraph/tracker/pull.py",
+]

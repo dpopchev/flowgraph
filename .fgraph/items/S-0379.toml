@@ -1,5 +1,5 @@
 id = "S-0379"
-state = "started"
+state = "completed"
 title = "fgraph config set refuses the value none for a key of free text and names fgraph config unset"
 description = "From the open finding S-0367#2, decided by the developer on 2026-12-21 (go with suggestions): fgraph config show prints a key that is not set as none, so a reader types fgraph config set KEY none to clear it, and the word none is stored as the value; tracker.area then names an area called none, development.lint a command called none, and a second mapping key set to none is refused for a reason that says nothing of the mistake. The drafter lists which keys are free text and which hold none as a word of their own, from the code, and the refusal covers the first alone. The pages on fgraph config say it. Left out: a tool for fgraph config unset; a value none in quotes inside a longer text; any change to what fgraph config show prints."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-21 15:47:06+00:00
 started = 2026-12-21 17:30:54+00:00
+completed = 2026-12-21 18:15:02+00:00
 agent = "haiku-s0379"
+commit = "284d72d99"
 
 [criterion]
 given = "A record whose configuration holds tracker.area set to an area"

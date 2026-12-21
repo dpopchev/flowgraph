@@ -26,3 +26,14 @@ invariants = [
     "Nothing is written in the record or the tracker, and a pull that asks nothing prints what it prints today",
     "fgraph tracker drift prints its one line per change as today",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A start or a completion made in the tracker is answered by the record alone: fgraph tracker pull lists it as one asked line of the field state, with the state of the record and that of the tracker, under ask and under tracker alike, exit 0 with nothing written, with or without an id; under --resolution record the counterpart is stepped back to the state of its item and the line reads put back, state. So --resolution tracker, and --take after S-0371, leaves it asked and answers nothing; a removal is the exception, taken under tracker (S-0364#1). From src/flowgraph/tracker/pull_moves.py, where only a removal or a block is taken, and 18 runs on the fake tracker by drafter sonnet-s0371 on 2026-12-21 on main at 9722fdd94."
+noted = 2026-12-21 09:18:13+00:00
+side = "project"
+about = [
+    "tracker",
+    "drift",
+    "resolution",
+]

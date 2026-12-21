@@ -50,12 +50,13 @@ commit = "8fbef8d1124f20eb128d4045f43f0c6b1a781764"
 
 [[tasks]]
 id = "T-2172"
-state = "backlog"
+state = "started"
 title = "Add a description to the help of fgraph init"
 description = "Changes src/flowgraph/parser/arguments.py: the command of init gets a description in the words of the section of fgraph init of the reference (S-0366#2 kept): in a git work tree it adds the line of local/ to the .gitignore at the root of the repository, once and only where it is not ignored yet, and makes that file when there is none. New test file tests/functional/test_init_help.py, written first and seen failing: the help of init names the ignore file and the line it adds. Read only: docs/reference.md, tests/functional/test_command_help.py. Out of bounds: every other file."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_init_help.py tests/functional/test_command_help.py'"
 expected_output = "src/flowgraph/parser/arguments.py carries the result: the help of fgraph init says that in a git work tree it adds the line of the local folder to the one ignore file at the root of the repository, and makes that file when there is none; tests/functional/test_init_help.py holds the test"
 created = 2026-12-21 12:20:32+00:00
+started = 2026-12-21 12:31:43+00:00
 
 [[tasks]]
 id = "T-2173"

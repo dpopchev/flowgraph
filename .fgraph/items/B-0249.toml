@@ -19,9 +19,10 @@ seen_on = "18c04ea33"
 
 [[tasks]]
 id = "T-2159"
-state = "backlog"
+state = "started"
 title = "Spell the plural of Story as Stories in the plan of fgraph release"
 description = "Changes src/flowgraph/development/release_since.py: kinds_said spells the plural of a kind by a rule of spelling held in one place of that module (a noun that ends in y takes ies, any other takes s), not by a condition that names one kind. New test file tests/functional/test_release_plural_kinds.py, written first and seen failing, in the style of the functional tests of the release plan: two landed and verified Stories give the plan line of the expected of B-0249 (read it with fgraph show B-0249), whole; two Bugs give \"are Bugs\"; one Story keeps \"is a Story\". No other test and no page shows a plural plan line, so none changes. Read only: tests/functional/test_release_plan.py, tests/functional/command.py, tests/functional/fake_git.py. Out of bounds: every other file; the plural stays out of the model of a kind."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_release_plural_kinds.py'"
 expected_output = "src/flowgraph/development/release_since.py carries the result: the plan of fgraph release prints \"S-0001, S-0002 are Stories\" for two Stories and keeps \"are Bugs\" and \"are Upkeeps\" as they are"
 created = 2026-12-21 10:19:41+00:00
+started = 2026-12-21 10:20:17+00:00

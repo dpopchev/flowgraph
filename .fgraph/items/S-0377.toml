@@ -38,13 +38,15 @@ output = "the description of complete says it completes a Task, a work item, a F
 
 [[tasks]]
 id = "T-2171"
-state = "started"
+state = "completed"
 title = "Add a description to the help of fgraph tracker pull"
 description = "Changes src/flowgraph/parser/tracker.py: the command of the pull gets a description, in the words of the section of fgraph tracker pull of the reference: the lines of a pull in their order (each item taken, put back, removed, blocked or unblocked; each drift asked as a block of the two values with the commands of --keep and --take under its item; each counterpart gone; each new item; each outside item in progress, for which nothing is written), and that an asked drift is answered by --keep or --take, or by --resolution (S-0371#1 kept). Every line of the source stays within 100 characters. New test file tests/functional/test_tracker_pull_help.py, written first and seen failing: the help of the pull names the block of an asked drift, the outside items and the two words, one assert per test. Read only: docs/reference.md, tests/tracker/test_pull_keep_take.py, tests/functional/test_command_help.py. Out of bounds: every other file."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_tracker_pull_help.py tests/tracker/test_pull_keep_take.py tests/functional/test_command_help.py'"
 expected_output = "src/flowgraph/parser/tracker.py carries the result: the help of fgraph tracker pull opens with a description of what a pull lists, in its order, the outside items among them, and how an asked drift is answered; tests/functional/test_tracker_pull_help.py holds the test"
 created = 2026-12-21 12:20:30+00:00
 started = 2026-12-21 12:30:37+00:00
+completed = 2026-12-21 12:31:38+00:00
+commit = "8fbef8d1124f20eb128d4045f43f0c6b1a781764"
 
 [[tasks]]
 id = "T-2172"

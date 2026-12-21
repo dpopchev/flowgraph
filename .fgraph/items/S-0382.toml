@@ -25,13 +25,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2188"
-state = "started"
+state = "completed"
 title = "List the commands no tool serves in the agents page, held by a test"
 description = "Changes tests/functional/test_agents_no_tool.py (new) and docs/agents.md.\ntests/functional/test_agents_no_tool.py, four tests of one assert each: every command of fgraph that has no tool is a line of the list; no line of the list names a command a tool serves; every line of the list names a command of fgraph; every tool serves a command. The commands are read from the parser in code (build_command_line of the parser, every path of a command that no longer path extends, so the actions of add, config, tracker and record are the leaves and not their groups); the tools from SERVED of the server; a tool serves the command its name gives with the underscore read as a space, with no exception. The list is read from the section of the page headed Commands no tool serves, up to the next heading of that level: each line that opens with a dash and the command in backticks, fgraph first, then a colon and its reason.\ndocs/agents.md: that section, after the section on the tools, with nine lines, each one sentence of why: fgraph init (the developer decides it once for a repository), fgraph watch (a live display that does not return), fgraph scope (the write guard runs it, not a session), fgraph graph and fgraph flow (each prints a view for a person to read), fgraph seed (it builds a sample for a person), fgraph mcp (the server itself), fgraph record push (it writes a remote, a main that takes pull requests), fgraph tracker push (it writes the tracker of a team). Under the same heading, after the nine, the flags no tool takes, in lines that do not open with a command in backticks: the approval of a landing and of a release (the developer's); the slug of a start; the flags all, times, board and short of fgraph status; the budget of fgraph context; the since of fgraph shortfall; the long form of an answer of fgraph tracker pull, where the tool takes keep or take; the format of the listing commands, which each tool fixes. The sentence of the section on the tools that says fgraph tracker push has no tool is removed, the list saying it now.\nWrite the test file first and see it fail on the missing section.\nRead only: src/flowgraph/mcp/stdio.py, src/flowgraph/parser/arguments.py, tests/functional/test_agents.py\nOut of bounds: any tool; the parser."
 check = "uv run pytest -q tests/functional/test_agents_no_tool.py tests/functional/test_agents.py"
 expected_output = "created: tests/functional/test_agents_no_tool.py, its four tests passing: docs/agents.md holds the section Commands no tool serves, one line per command of fgraph that has no tool, in step with the parser and the tools the server lists"
 created = 2026-12-21 19:29:05+00:00
 started = 2026-12-21 19:30:22+00:00
+completed = 2026-12-21 19:31:49+00:00
+commit = "1b77a71bd063e8bbfe4af97fbad3c3186ed29263"
 
 [[tasks]]
 id = "T-2189"

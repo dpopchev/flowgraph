@@ -1,5 +1,5 @@
 id = "S-0380"
-state = "backlog"
+state = "started"
 title = "The tool config_unset of fgraph mcp clears a key of the configuration"
 description = "Agreed by the developer on 2026-12-21 (yes file the items in the backlog), from the evaluation of the commands no tool serves: S-0379 makes fgraph config set KEY none refuse and name fgraph config unset, so a session that holds the tools alone is sent to a command it cannot run. The tool runs the command in the process of the server and holds the same keys as config_set (S-0378#1 and the keys before it): what a session may not set, it may not clear. It is a write for the server. The pages that list the tools name it, and the ceiling of the tool list is raised by the size measured (B-0154#2). Left out: any change to fgraph config unset on the command line."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-21 16:11:33+00:00
+started = 2026-12-21 18:46:33+00:00
+agent = "haiku-s0380"
 
 [criterion]
 given = "A record whose configuration holds status.backlog set to 7 and tracker.area set to an area, and a session connected to fgraph mcp"

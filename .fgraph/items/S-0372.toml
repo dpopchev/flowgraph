@@ -108,3 +108,18 @@ about = [
     "tracker",
     "drift",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "F-0061 holds on the real tracker: fgraph 0.71.0, run on 2026-12-21 by sonnet-f0061 on the word of the developer, from a throwaway repository with the tracker keys of a linked repository of the developer and one test item of its own, deleted after. A title edited in the tracker printed the block with both values, both commands and \"1 item asked: S-0001\"; --keep put the title back and --take took it; a completion made in the tracker printed the block with the --keep line alone, --take wrote nothing and --keep put the state back; a removal printed both lines, the second ending \"(removes S-0001 from the record)\", and --take removed the item with who and when; --keep with --take exit 2, no call sent. The delete answered 200 and the read after it 404; fgraph tracker drift in the linked repository read in step before and after, and nothing was written there. An outside item in progress of that area is listed after the count line in every pull, as S-0362 says. Still open, kept by the developer on 2026-12-21 (keep the note): no test shows the block of a title edited on a completed item, which is to get the --keep line alone."
+noted = 2026-12-21 11:13:18+00:00
+mark = "open"
+side = "project"
+about = [
+    "tracker",
+    "drift",
+    "resolution",
+]
+supersedes = [
+    "S-0372#4",
+]

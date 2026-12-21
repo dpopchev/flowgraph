@@ -65,3 +65,17 @@ created = 2026-12-21 18:46:29+00:00
 started = 2026-12-21 18:49:34+00:00
 completed = 2026-12-21 18:54:28+00:00
 commit = "03c0d7bbb7b3dd4e4f67d6cb1f8cdf6f12ad0e27"
+
+[[knowledge]]
+kind = "decision"
+text = "The tool config_unset of fgraph mcp clears a key of the configuration and refuses every key the tool config_set refuses, read from the one list of held keys, with the line refused: KEY is the developer's to clear; run fgraph config unset KEY yourself. Why: a key a session may not set, it may not clear either, since clearing a gate, an approver or the area of a tracker changes what the developer set as surely as setting it; and the refusal of fgraph config set KEY none (S-0379) names fgraph config unset, which a session with the tools alone could not run. Beside S-0378#1, which stays. Not taken: a list of its own for the keys it refuses, and leaving the command with no tool. Agreed by the developer on 2026-12-21 (yes file the items in the backlog); landed at 93b4bdf5e."
+noted = 2026-12-21 19:00:37+00:00
+mark = "standing"
+side = "project"
+about = [
+    "mcp-server",
+    "configuration",
+]
+governs = [
+    "src/flowgraph/mcp/record.py",
+]

@@ -91,3 +91,16 @@ about = [
     "configuration",
     "mapping",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as S-0379: fgraph config set KEY none, which stores the word none as the value of a text key and does not clear it, is to be refused with a line that names fgraph config unset. Decided by the developer on 2026-12-21 (go with suggestions), to be built before the release of 0.72.0. Not taken: leaving it as it is."
+noted = 2026-12-21 15:48:06+00:00
+side = "project"
+about = [
+    "configuration",
+    "mapping",
+]
+supersedes = [
+    "S-0367#2",
+]

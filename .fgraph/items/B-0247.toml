@@ -1,7 +1,7 @@
 id = "B-0247"
 state = "backlog"
-title = "fgraph complete of a started Story or Bug run on main counts the Tasks completed in its worktree"
-description = "From the second half of the open finding B-0207#3; its first half, the complete of a removed item with no commit, no longer holds: fgraph complete S-0002 prints \"S-0002 is removed already\" on 0.70.0. The drafter runs the steps first and the coordinator corrects them where a line does not run as written."
+title = "fgraph complete of a started Story or Bug on main names its landing once its Tasks are completed in its worktree"
+description = "From the second half of the finding B-0207#3. The steps were run as written here by sonnet-b0247 on 0.70.0 on 2026-12-21 and print the observed. Why a refusal that names the landing, chosen by the coordinator on 2026-12-21: the branch of S-0001 is not merged, and a complete on main would mark it completed while main holds none of its work; once its branch is merged by hand the complete passes today, and that is left as it is. The Tasks are read from the worktree as fgraph complete of a Risk reads them since B-0207. Left out: the first half of B-0207#3, which no longer holds."
 about = [
     "completed",
     "task",
@@ -11,7 +11,7 @@ created = 2026-12-21 04:54:47+00:00
 filed_during = "B-0207"
 
 [criterion]
-observed = "fgraph complete S-0001 --commit SHA on main exits 2 with \"fgraph: error: S-0001 has Tasks to complete first: T-0001\", though fgraph complete T-0001 in the worktree printed \"completed T-0001 of S-0001 at SHA\"; nothing is written. Run by sonnet-f0060 on 0.70.0 on 2026-12-20."
-expected = "The complete reads the Tasks of S-0001 from its worktree, as fgraph complete of a Risk does since B-0207: T-0001 counts as completed, and the complete goes on as it does for a work item whose Tasks are all completed; a Task not completed in the worktree is still named, exit 2."
-steps = "git init -b main\nfgraph init\nfgraph config set development.enabled true\nfgraph add story \"Writes a file\" --given g --when w --then t --complexity low\nfgraph add task \"Write the file\" --parent S-0001 --output \"created: a.txt\" --check \"test -f a.txt\"\nfgraph start S-0001\ncd ../$(basename $OLDPWD).worktrees/S-0001-*\nfgraph start T-0001\necho a > a.txt\nfgraph commit T-0001 --message \"feat: write the file (S-0001, T-0001)\"\nfgraph complete T-0001 --commit $(git rev-parse HEAD)\ncd -\nfgraph complete S-0001 --commit $(git -C ../$(basename $PWD).worktrees/S-0001-* rev-parse HEAD)"
+observed = "fgraph complete S-0001 --commit $SHA on main exits 2 and prints \"fgraph: error: S-0001 has Tasks to complete first: T-0001\", though fgraph complete T-0001 --commit $SHA exited 0 in the worktree; git status --short prints nothing."
+expected = "fgraph complete S-0001 --commit $SHA on main exits 2 and writes nothing, with one error line that says the Tasks of S-0001 are completed in its worktree and names fgraph land S-0001 as the command that completes it; it names no Task. With T-0001 started and not completed in the worktree, the same command exits 2 and prints \"S-0001 has Tasks to complete first: T-0001\" as today."
+steps = "git init -b main\nfgraph init\nfgraph config set development.enabled true\nfgraph add story \"Writes a file\" --given g --when w --then t --complexity low\nfgraph add task \"Write the file\" --parent S-0001 --output \"created: a.txt\" --check \"test -f a.txt\"\nfgraph start S-0001\nREPO=$PWD\ncd \"$REPO.worktrees\"/S-0001-*\nfgraph start T-0001\necho a > a.txt\nfgraph commit T-0001 --message \"feat: write the file\"\nSHA=$(git rev-parse HEAD)\nfgraph complete T-0001 --commit $SHA\ncd \"$REPO\"\nfgraph complete S-0001 --commit $SHA"
 seen_on = "0.70.0"

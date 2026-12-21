@@ -27,6 +27,11 @@ def _drift(_: ToolArguments) -> list[str]:
 
 
 def _pull(given: PullArguments) -> list[str]:
+    for each in given.ids:
+        if each.startswith("-"):
+            raise ToolArgumentsError(
+                f"refused: {each} is no id of an item: an id does not begin with a dash"
+            )
     if given.answer is not None and not given.ids:
         raise ToolArgumentsError(NO_IDS)
     answer = [] if given.answer is None else [f"--{given.answer}"]

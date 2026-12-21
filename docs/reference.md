@@ -6156,7 +6156,9 @@ lists the drifts asked, as the command prints them, and with no `answer` it foll
 `tracker.resolution-text`, which the developer alone sets, so under `record` or `tracker` a call
 with no argument answers every item as the command does. It refuses, as an error of the tool and
 with nothing written, an `answer` with no id, "refused: an answer needs the id of an item; an
-answer for every item is the developer's", and an `answer` that is neither `keep` nor `take`.
+answer for every item is the developer's", and an `answer` that is neither `keep` nor `take`. It
+refuses too an id that begins with a dash, as `--take` or `-h`, since the command would read it as
+a flag: "refused: ID is no id of an item: an id does not begin with a dash".
 
 ### fgraph record
 

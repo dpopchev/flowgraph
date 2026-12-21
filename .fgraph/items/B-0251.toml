@@ -15,6 +15,11 @@ agent = "sonnet-b0251"
 commit = "b5766bd66"
 filed_during = "S-0382"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on 2026-12-21 on main after the landing at b5766bd66 (gate 12910 passed), the steps of the Bug on the server of main in a throwaway repository. The tool commit for T-0001 answered an error of the tool with one text: \"detail-out\", \"detail-err\", then \"fgraph: error: T-0001 cannot commit: its check \"echo detail-out; echo detail-err >&2; false\" exited with status 1\"; the error stream of the server held nothing. The tool complete for T-0001 answered the same two lines, then \"T-0001 cannot complete: its check ... exited with status 1\". fgraph commit T-0001 on the command line printed detail-out, detail-err, the usage line and the same refusal, exit 2, as before. The last 20 lines of a longer check are held by the test of the landing, not run again here. The expected holds."
+on = 2026-12-21 20:33:09+00:00
+
 [criterion]
 observed = "The call of the tool commit for T-0001 answers an error of the tool with one text, \"fgraph: error: T-0001 cannot commit: its check \"echo detail-out; echo detail-err >&2; false\" exited with status 1\". The lines detail-out and detail-err are in no item of the answer: they are written to the error stream of the server. fgraph commit T-0001 on the command line prints detail-out and detail-err before the same error, exit 2."
 expected = "The call of the tool commit for T-0001 answers an error of the tool with one text that holds the lines detail-out and detail-err the check printed, then the line \"fgraph: error: T-0001 cannot commit: its check \"echo detail-out; echo detail-err >&2; false\" exited with status 1\"; nothing of the check is written to the error stream of the server. The tool complete answers a failing check the same way, with its own refusal line. A check that prints more than 20 lines is answered by its last 20, as a failing gate is. fgraph commit T-0001 on the command line prints what it prints today."

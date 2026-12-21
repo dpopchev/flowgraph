@@ -15,3 +15,14 @@ observed = "fgraph start S-0002 exits 2 with \"fgraph: error: S-0002 cannot star
 expected = "fgraph start S-0002 exits 0 and prints \"started S-0002\" with its branch. With report.csv, a file neither Task has made yet, in place of example.com in both descriptions, fgraph start S-0002 still exits 2 and names report.csv; and two Tasks that name the same file of the repository still refuse the second start."
 steps = "git init -b main\nfgraph init\nfgraph config set development.enabled true\nfgraph add feature \"Two files are written\" --criterion \"the first file\" --criterion \"the second file\"\nfgraph add story \"Writes the first file\" --given g --when w --then t --parent F-0001 --realizes 1 --complexity low\nfgraph add story \"Writes the second file\" --given g --when w --then t --parent F-0001 --realizes 2 --complexity low\nfgraph add task \"Write the first file\" --parent S-0001 --output \"created: f1.txt\" --check \"test -f f1.txt\" --description \"Changes f1.txt; fetches example.com.\"\nfgraph add task \"Write the second file\" --parent S-0002 --output \"created: f2.txt\" --check \"test -f f2.txt\" --description \"Changes f2.txt; fetches example.com.\"\nfgraph start F-0001\nfgraph start S-0002"
 seen_on = "0.70.0"
+
+[[knowledge]]
+kind = "finding"
+text = "No rule of shape tells a host or a module path from a new file: example.com and report.csv, os.path and a.py differ in meaning alone, so only a list a person keeps, of endings or of verbs, would. Counted by drafter sonnet-b0246 on 2026-12-21 over the 181 Tasks of the last 100 completed work items: names_path reads 999 words as paths, 51 with no slash, about 10 of them dotted words that are no file (os.devnull, sys.stdout, sys.stderr, push.followTags). Tried and failed: an ending of 5 letters or more (0 real files dropped, but example.com and os.path stay files), an ending the history of git never saw (drops report.csv), an ending the mimetypes of Python do not know (drops pyproject.toml and uv.lock). The steps of B-0246 ran as written on 0.70.0 and printed its observed. Not run: that a word after Read only: is left out of the overlap, which the drafter names as the way round. No Task drafted; for the developer."
+noted = 2026-12-21 05:39:51+00:00
+mark = "open"
+side = "project"
+about = [
+    "task",
+    "development",
+]

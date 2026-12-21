@@ -73,3 +73,17 @@ about = [
     "mcp-server",
     "configuration",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The tools config_set and config_unset of fgraph mcp refuse the four keys that say how work lands and is released, development.enabled, development.merge, delivery.tag and delivery.install_at, as members of the one list of held keys both tools read, which holds 20 keys with them; the command line sets and clears them as before. Why: a session with the tools alone could turn the development off, change how a branch is merged, and change when a tag is made or the program installed, each as much a word of the developer as the keys already held. Not taken: holding the keys of the states and of the tags of a tracker, which a session sets to map a project. Beside S-0378#1 and S-0380#1, which stay. Decided by the developer on 2026-12-21 (yes and go with suggestions); landed as S-0385 at 87fe6f0e0."
+noted = 2026-12-21 21:37:35+00:00
+mark = "standing"
+side = "project"
+about = [
+    "mcp-server",
+    "configuration",
+]
+governs = [
+    "src/flowgraph/mcp/record.py",
+]

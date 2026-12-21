@@ -21,12 +21,13 @@ seen_on = "0.71.0"
 
 [[tasks]]
 id = "T-2191"
-state = "backlog"
+state = "started"
 title = "Answer a failing check of a Task through the tools commit and complete"
 description = "Changes src/flowgraph/entry.py, src/flowgraph/development/gate.py, tests/functional/test_mcp_check_output.py (new) and tests/conftest.py.\nsrc/flowgraph/entry.py: where the server is wired, the check of a Task is run by the same effect as the gate, run_gate_tail, in place of the one that lets the streams of the check through to the error stream of the server; the wiring of the command line, which relays the check live, is not changed, and an import left unused is dropped. src/flowgraph/development/gate.py: the docstring of run_gate_tail says it runs the check of a Task for the server too; its code and its limit of 20 lines stay.\ntests/functional/test_mcp_check_output.py, which starts fgraph as a process, since no test reaches the wiring of the entry otherwise: through the server, the tool commit of a Task whose check prints one line on each stream and fails answers one text with both lines, then the refusal, as an error of the tool; the error stream of the server holds nothing of the check; a check that prints 30 lines is answered by its last 20; the tool complete answers a failing check the same way; and fgraph commit on the command line prints the lines of the check and the refusal as it did. tests/conftest.py: the new file joins PROCESS_TESTS, as the other tests that start fgraph as a process.\nWrite the test file first and see its server tests fail.\nRead only: src/flowgraph/development/task_check.py, src/flowgraph/development/task_run.py, src/flowgraph/mcp/stdio.py, src/flowgraph/mcp/tools.py, src/flowgraph/mcp/streams.py, tests/functional/test_commit_gate_output.py, tests/functional/test_mcp_closed_reader.py\nOut of bounds: the descriptions of the tools, whose size is pinned; the red proof of fgraph complete, silent on purpose; the pages."
 check = "uv run pytest -q tests/functional/test_mcp_check_output.py"
 expected_output = "created: tests/functional/test_mcp_check_output.py, its tests passing: the server of src/flowgraph/entry.py answers the lines a failing check printed before its refusal, and writes nothing of the check to its error stream"
 created = 2026-12-21 20:12:15+00:00
+started = 2026-12-21 20:12:59+00:00
 
 [[tasks]]
 id = "T-2192"

@@ -11,3 +11,14 @@ created = 2026-12-21 19:42:46+00:00
 
 [criterion]
 hypothesis = "If fgraph reads, in each region the developer names (the folder src where none is named), the module named after each term and the uses between two such modules, then on flowgraph and on the paper repository surrogate-models the listing names the relations and the invariant keepers their developer would name, and fits one screen a term"
+
+[[knowledge]]
+kind = "finding"
+text = "The choices the inbox note of 2026-12-21 left open on Q-0032, for the developer when it is ordered. (1) Variant keeper: read as invariant keeper; the developer may have meant the members of an Enum. What counts as a keeper: the functions that return the type of the term, those that raise or assert, or those the developer marks. (2) An action between two modules: an import of one by the other, a call of a public function of one from the other, or a relation term of the vocabulary matched to a name of the code. (3) How a region is named: one key of the configuration that lists the folders, a path kept on each term, or a term of its own. (4) What a module is outside Python: in surrogate-models each directory builds on its own into one paper, its layout not read by this session; folder names alone, or names inside the files, and of which languages. (5) One name with one shared definition in several regions: proposed, one term with several homes, each listed. (6) One name with two definitions: proposed, two terms, each shown with its region, and a warning that names both. (7) One definition under two names: proposed, one term with the other name kept as also called for that region. (8) Whether any of it is a check that can stop a landing or a read alone. The three proposals are the coordinator's, shown to the developer on 2026-12-21 and not yet answered."
+noted = 2026-12-21 19:43:01+00:00
+mark = "open"
+side = "project"
+about = [
+    "term",
+    "model",
+]

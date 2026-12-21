@@ -14,6 +14,11 @@ completed = 2026-12-21 19:28:16+00:00
 agent = "haiku-s0381"
 commit = "b3fa0011e"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on 2026-12-21 on main after the landing at b3fa0011e (gate 12901 passed), through the server of main (39 tools listed) in a throwaway repository of one Story with S-0001#1 noted with no side and S-0001#2 on project. (1) knowledge with unplaced true: one line, S-0001#1, its side null. (2) place with S-0001#1 and project: \"placed S-0001#1 on project\"; a second knowledge with unplaced: no line. (3) place with S-0001#2 and process: an error of the tool, \"fgraph: error: S-0001#2 holds the side project already: a side is set once\"; the line still on project. (4) place with the side middle: \"the arguments of place are refused: side: Input should be 'project' or 'process'\", nothing written. (5) place with the ref -x: \"refused: -x is no ref of a line: a ref does not begin with a dash\". Every case holds."
+on = 2026-12-21 19:28:47+00:00
+
 [criterion]
 given = "A record with one knowledge line noted with no side, as the decision the landing of a Spike writes, and one line that holds its side, and a session connected to fgraph mcp"
 when = "the tool knowledge is called with unplaced, or the tool place with a ref and a side"

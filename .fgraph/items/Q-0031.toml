@@ -1,5 +1,5 @@
 id = "Q-0031"
-state = "started"
+state = "completed"
 title = "Whether an argument of a tool of fgraph mcp that begins with a dash reaches its command as a flag is answered"
 description = "Seen at the hand-back of S-0376 on 2026-12-21, before its landing: the new tool tracker_pull built the command tracker pull --take from the ids --take and no answer, a take for every item, which the Story says the tool refuses; that tool is closed by a Task of S-0376, which refuses an id that begins with a dash. Not looked at: the other 36 tools, each of which builds its command from text arguments, some of them lists (the ids of goal and of about, the terms and the files of an add, a note or a landing), where S-0160 and F-0022 say no tool takes an approval. The answer is yes or no with the run that shows it: each tool of the server called in a throwaway repository with a dash-led value in each text argument, and what the command did. On yes the decision names the tools reached and the one place a refusal belongs, and a Bug is filed from it; on no it says what stops the value (the parser, the order of the arguments, or a check). Left out: a session with a shell, which types any command.\nfalsified by: every such call ends in a refusal of the parser or of the tool, and no flag takes effect.\nbudget: one run per text argument of each tool, half a day."
 about = [
@@ -8,11 +8,15 @@ about = [
 complexity = "medium"
 created = 2026-12-21 12:19:33+00:00
 started = 2026-12-21 13:03:29+00:00
+completed = 2026-12-21 17:29:55+00:00
 agent = "sonnet-q0031"
+commit = "fa19dc653"
 filed_during = "S-0376"
 
 [criterion]
 hypothesis = "if a tool of fgraph mcp passes a text argument on to its command as written, then for at least one tool an argument that begins with a dash is read by the command as a flag the tool does not offer, such as --approved of a landing or of a release, --resolution of a pull, or --format"
+decision = "A tool of fgraph mcp refuses a value that begins with a dash in every argument its command reads as a positional word, at the one place where the tools build their command, in the words tracker_pull uses for its ids. Why: of 1202 calls over the 30 tools with a text argument, on 2026-12-21 on fgraph 0.71.0, two kinds of value took effect: the id --slug=hijack of the tool start started the first Backlog item under the branch name hijack, a flag the tool does not offer, and the word --help as an id, a name, a key, a value or a title made the command print its help and exit 0, also after the double dash some tools put before a word. No approval, tag, landing or format flag got through: the parser refuses a landing with no id, fgraph land and fgraph release refuse for the approver, and a value written as --option=value after a flag stays text. Not taken: a refusal in each tool on its own, and leaving it, since the severity is low. Proposed by sonnet-q0031 from its runs; decided by the coordinator under the standing word of the developer to work the Backlog, and filed as a Bug."
+answer = "yes"
 
 [[tasks]]
 id = "T-2177"
@@ -26,6 +30,18 @@ created = 2026-12-21 12:30:24+00:00
 started = 2026-12-21 13:03:58+00:00
 completed = 2026-12-21 17:23:21+00:00
 commit = "b2c3e0d61"
+
+[[knowledge]]
+kind = "decision"
+text = "A tool of fgraph mcp refuses a value that begins with a dash in every argument its command reads as a positional word, at the one place where the tools build their command, in the words tracker_pull uses for its ids. Why: of 1202 calls over the 30 tools with a text argument, on 2026-12-21 on fgraph 0.71.0, two kinds of value took effect: the id --slug=hijack of the tool start started the first Backlog item under the branch name hijack, a flag the tool does not offer, and the word --help as an id, a name, a key, a value or a title made the command print its help and exit 0, also after the double dash some tools put before a word. No approval, tag, landing or format flag got through: the parser refuses a landing with no id, fgraph land and fgraph release refuse for the approver, and a value written as --option=value after a flag stays text. Not taken: a refusal in each tool on its own, and leaving it, since the severity is low. Proposed by sonnet-q0031 from its runs; decided by the coordinator under the standing word of the developer to work the Backlog, and filed as a Bug. (answer yes)"
+noted = 2026-12-21 17:29:55+00:00
+mark = "standing"
+about = [
+    "mcp-server",
+]
+governs = [
+    "src/flowgraph/mcp/tools.py",
+]
 
 [[progress]]
 text = "Proposed answer: yes, but narrowly: a dash-led value reaches its command as a flag in two ways, and no approval, tag, landing or format flag is among them.\nRun: the server of this worktree over standard input, 1202 calls (30 tools; the 7 with no text argument were not called: status, sync, context, shortfall, tracker_plan, tracker_drift, config_show), one fresh throwaway repository state per call (development on, both approvers developer, a landing waiting, a landed item waiting for a release), each text argument and list item given --approved, --yes, --format=text, --slug=hijack and --help, lists also after a valid item and as flag plus value in two items. The full table is calls.txt in the run folder of the scratchpad (run-q0031).\nWhere a flag took effect:\n- start, id, \"--slug=hijack\": argv start --slug=hijack --agent=a2; the first startable item S-0002 was started on the branch wi/S-0002-hijack, a slug the tool does not offer.\n- --help (also -h, seen in the first run) as an id or a word: the command printed its help and exited 0, nothing else done, for about, brief, show, block, commit, complete, hand, note, start, unblock, land, verify, remove, reorder, goal and the words of terms, relate and config_set (key and value), and the title of every add. It holds after the double dash those tools put before a word (config_set, terms, relate, the adds): the help of the command is printed there too.\nWhere none did: --approved, --yes, --version, --patch, --format, --all, --guard, --resolution, --take. Land, release, verify and the adds took each as a literal text (an option written as --option=value keeps it as a value) or stopped.\nWhat stops the others:\n- the parser: a dash-led id leaves the required id missing (land --approved gives \"the following arguments are required: ID\"), or is unrecognized when it follows an id; the tool tracker_pull already refuses it by its own check.\n- the form --option=value: every text of a note, a block, a commit, a verify, an amend, an add, a land and a release is one argv item, kept as a value (the landing stayed waiting for the developer, no tag was made, release held).\n- the checks of the command: a term, an agent, an id or a key that does not exist (\"no term\", \"is no agent\", \"is no id\").\nNot stopped, and a literal text only: values written to the record as written (a note text, a reason, a governs path beginning with a dash); not a flag, but not a refusal either.\nProposed decision: the one place a refusal belongs is where the argv is built, src module of the tools (the base of the tool arguments in the module of the tool base): a check of the ids that become positional words (id, ids of about and goal, names of terms and relate, key of config_set, first and second of relate) refusing a value that begins with a dash, as tracker_pull does, since that is the only door by which --slug or --help gets through; it covers start, hand, block, unblock, note, commit, complete, land, verify, amend, remove, reorder, brief, show, about, goal, terms, relate, config_set and the adds' title and name. No approval can be taken through a tool, so the severity is low: a Bug for the --slug of start and the help text instead of the command, not for an approval."

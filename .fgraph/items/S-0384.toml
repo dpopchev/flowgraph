@@ -1,0 +1,21 @@
+id = "S-0384"
+state = "backlog"
+title = "Every command and action of fgraph says in its help what it does"
+description = "From the review of the pages and help texts before the release of 0.72.0 (reviewer sonnet-s0374): the help of fgraph place and of fgraph config unset has no description, and fgraph tracker plan, tracker drift, tracker push, record push and config show print a bare usage line; fgraph config set says nothing of the refusal of none (S-0379), and fgraph release does not say that its plain run tags nothing. S-0377 gave four commands their description; this makes it a rule the suite holds. The words of fgraph tracker pull on its ids, every item for none, are made plain in the same pass. Left out: the pages; the descriptions of the tools of fgraph mcp, whose size is pinned."
+about = [
+    "configuration",
+    "tracker",
+    "release",
+]
+complexity = "low"
+created = 2026-12-21 19:42:28+00:00
+filed_during = "S-0382"
+
+[criterion]
+given = "fgraph as main holds it after S-0382, in any folder"
+when = "the help of a command or of an action of a group is asked"
+invariants = [
+    "The help of fgraph place, fgraph config show, fgraph config unset, fgraph tracker plan, fgraph tracker drift, fgraph tracker push and fgraph record push each holds a description of what the command does, beside its usage line",
+    "The help of fgraph config set says that the value none is refused for a key of free text and names fgraph config unset; the help of fgraph release says that a run with no flag prints the plan and tags nothing",
+    "A command or an action of the parser whose help holds no description fails a test, so a new command cannot be added without one",
+]

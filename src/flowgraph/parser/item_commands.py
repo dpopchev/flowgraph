@@ -123,7 +123,11 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         help="it does not hold: what the run printed, the observed of the Bug it files",
     )
     release = new_command(
-        commands, "release", "tag the head of main with its next v* version, annotated"
+        commands,
+        "release",
+        "tag the head of main with its next v* version, annotated",
+        "a Story an earlier release let through with no answer of fgraph verify is named on a "
+        "line of its own and does not hold the release",
     )
     tags = release.add_mutually_exclusive_group()
     tags.add_argument("--version", metavar="VERSION", help="the version to tag, as v1.0.0")
@@ -170,7 +174,9 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         metavar="ID",
         help="the work item or the Feature it is listed right above",
     )
-    status = new_command(commands, "status", "list the items of the record by bucket")
+    status = new_command(
+        commands, "status", "list the items of the record by bucket", "the block of outside items"
+    )
     status.add_argument(
         "--all",
         action="store_true",

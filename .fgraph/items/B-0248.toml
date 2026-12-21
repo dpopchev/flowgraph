@@ -20,13 +20,15 @@ seen_on = "0.70.0"
 
 [[tasks]]
 id = "T-2150"
-state = "started"
+state = "completed"
 title = "Add the read of the uncommitted files beside a held merge to the port of the work tree"
 description = "Changes src/flowgraph/development/uncommitted_git.py: the adapter uncommitted_beside_merge(work_tree), which while MERGE_HEAD exists compares the tracked files with the tree of git merge-tree --write-tree HEAD MERGE_HEAD (git diff --name-only --no-renames -z TREE) plus the files not tracked as today, falls back to HEAD where merge-tree gives no tree, and answers as uncommitted_files with no merge held. Changes src/flowgraph/development/work_tree.py: a field uncommitted_beside_merge of WorkTree, a callable that answers a list of paths, its default lists_no_change, its docstring, and its wiring in open_git; the module is at 246 lines of the 250 allowed: if the field does not fit, block the Task and report, split nothing. Changes tests/functional/fake_git.py: FakeGit.uncommitted_beside_merge(top), which compares read_tree(top) with self.held[0] when a merge is held, else with the tree of HEAD, with the ignore filter of uncommitted, wired into the fake WorkTree beside uncommitted_files. New test file tests/development/commit/test_uncommitted_beside_merge.py: real git in tmp_path, a case per fact of the expected output, and a case on the fake. Read only: src/flowgraph/development/git_command.py, src/flowgraph/development/no_steps.py, tests/development/commit/test_uncommitted_files.py. Out of bounds: every other file."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/development/commit/test_uncommitted_beside_merge.py'"
 expected_output = "src/flowgraph/development/uncommitted_git.py carries uncommitted_beside_merge: in a repository of real git with a held merge it lists a file not tracked, a file a person staged and a file of the merge changed after the merge staged it, and no file the merge staged; with no merge held it answers as uncommitted_files; with a merge in conflict it lists every changed file."
 created = 2026-12-21 06:34:31+00:00
 started = 2026-12-21 06:35:06+00:00
+completed = 2026-12-21 06:36:35+00:00
+commit = "7958bbd2cb60743dca71f0d51913cb8e83f07a6f"
 
 [[tasks]]
 id = "T-2151"

@@ -1,5 +1,5 @@
 id = "Q-0031"
-state = "backlog"
+state = "started"
 title = "Whether an argument of a tool of fgraph mcp that begins with a dash reaches its command as a flag is answered"
 description = "Seen at the hand-back of S-0376 on 2026-12-21, before its landing: the new tool tracker_pull built the command tracker pull --take from the ids --take and no answer, a take for every item, which the Story says the tool refuses; that tool is closed by a Task of S-0376, which refuses an id that begins with a dash. Not looked at: the other 36 tools, each of which builds its command from text arguments, some of them lists (the ids of goal and of about, the terms and the files of an add, a note or a landing), where S-0160 and F-0022 say no tool takes an approval. The answer is yes or no with the run that shows it: each tool of the server called in a throwaway repository with a dash-led value in each text argument, and what the command did. On yes the decision names the tools reached and the one place a refusal belongs, and a Bug is filed from it; on no it says what stops the value (the parser, the order of the arguments, or a check). Left out: a session with a shell, which types any command.\nfalsified by: every such call ends in a refusal of the parser or of the tool, and no flag takes effect.\nbudget: one run per text argument of each tool, half a day."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-21 12:19:33+00:00
+started = 2026-12-21 13:03:29+00:00
+agent = "sonnet-q0031"
 filed_during = "S-0376"
 
 [criterion]

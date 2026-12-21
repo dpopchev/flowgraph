@@ -9,12 +9,23 @@ exits 0, else its one line of refusal as a tool error.
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 # The refusal of the arguments of a call: the tool, the first field refused and pydantic's message.
 REFUSED_ARGUMENTS = "the arguments of {tool} are refused: {field}: {message}"
+
+# The refusal of a positional word that begins with a dash, and what each kind of word is.
+DASH_REFUSED = "refused: {word} is no {what}: {noun} does not begin with a dash"
+DASH_KINDS = {
+    "id": ("id of an item", "an id"),
+    "name": ("name of a term", "a name"),
+    "key": ("key of the configuration", "a key"),
+    "value": ("value of a key", "a value"),
+    "title": ("title of an item", "a title"),
+    "kind": ("kind of a relation", "a kind"),
+}
 
 
 class ToolArgumentsError(ValueError):
@@ -25,6 +36,10 @@ class ToolArguments(BaseModel):
     """The arguments every tool takes, the base of each tool's own."""
 
     model_config = ConfigDict(extra="forbid")
+
+    # The fields its command reads as a positional word, each with its kind: id, name, key, value,
+    # title or kind. A value of one that begins with a dash is refused before the command is built.
+    words: ClassVar[Mapping[str, str]] = {}
 
     directory: str
 
@@ -109,6 +124,12 @@ def command_of(tool: Tool[Any], arguments: Mapping[str, object]) -> Command:
         field = ".".join(str(part) for part in first["loc"])
         refused = REFUSED_ARGUMENTS.format(tool=tool.name, field=field, message=first["msg"])
         raise ToolArgumentsError(refused) from error
+    for field, kind in tool.arguments.words.items():
+        value = getattr(given, field)
+        for each in value if isinstance(value, list) else [value]:
+            if isinstance(each, str) and each.startswith("-"):
+                what, noun = DASH_KINDS[kind]
+                raise ToolArgumentsError(DASH_REFUSED.format(word=each, what=what, noun=noun))
     return Command(Path(given.directory), tool.argv(given))
 
 

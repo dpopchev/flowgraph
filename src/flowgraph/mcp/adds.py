@@ -5,9 +5,11 @@ object; each is fgraph add of that kind run in the directory the call names and 
 fgraph writes it -- a work item, a Feature and a term on main, a Task of a started work item in its
 worktree. The arguments are those of the command, directory included. No argument confirms a plan:
 the developer agrees it before the first add, outside fgraph. Every option is given as
---option=value and the title or the name after --, so a text that starts with a dash is kept
-(probed on 2026-11-30: fgraph add story --given=a --when=b --then=c -- -x passes the parser).
+--option=value and the title or the name after --; a title or a name that starts with a dash is
+refused by command_of, a text after an option stays text (B-0250).
 """
+
+from typing import ClassVar
 
 from pydantic import Field
 
@@ -20,6 +22,8 @@ STATE = "the initial state"
 
 class _Item(ToolArguments):
     """What every add takes: the title, and the free text."""
+
+    words: ClassVar[dict[str, str]] = {"title": "title"}
 
     title: str = Field(description="what is true once done")
 
@@ -130,6 +134,8 @@ class TaskArguments(_Item):
 
 class TermArguments(ToolArguments):
     """The arguments of add_term: its name and what it means."""
+
+    words: ClassVar[dict[str, str]] = {"name": "name"}
 
     name: str = Field(description="lowercase words joined by -")
     means: str

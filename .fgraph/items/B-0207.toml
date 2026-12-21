@@ -78,3 +78,16 @@ about = [
     "completed",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as B-0247 for the complete of a started Story or Bug on main, on the word of the developer of 2026-12-21; the first half of B-0207#3 no longer holds, fgraph complete of a removed item printing that it is removed already on 0.70.0 (sonnet-f0060, 2026-12-20)."
+noted = 2026-12-21 04:55:10+00:00
+side = "process"
+about = [
+    "completed",
+    "task",
+]
+supersedes = [
+    "B-0207#3",
+]

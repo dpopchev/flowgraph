@@ -66,6 +66,7 @@ that must begin with a dash is given on the command line.
 - `mcp__fgraph__block`: block a work item or a Task with its reason
 - `mcp__fgraph__unblock`: unblock it
 - `mcp__fgraph__note`: note a finding, a decision, a deviation or progress, with the files it governs
+- `mcp__fgraph__place`: set the side of a knowledge line, project or process, once; a line holding its side is refused
 - `mcp__fgraph__commit`: commit the work of a started Task
 - `mcp__fgraph__complete`: complete a Task at its commit, refused when its check fails, a work item once its Tasks are completed, a Feature, or a Risk by its answer and decision, its unfinished Tasks removed (S-0327)
 - `mcp__fgraph__sync`: merge main into the branch of a started work item, run in its worktree

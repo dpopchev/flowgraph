@@ -25,6 +25,7 @@ DASH_KINDS = {
     "value": ("value of a key", "a value"),
     "title": ("title of an item", "a title"),
     "kind": ("kind of a relation", "a kind"),
+    "ref": ("ref of a line", "a ref"),
 }
 
 

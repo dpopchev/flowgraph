@@ -1,0 +1,17 @@
+id = "B-0245"
+state = "backlog"
+title = "fgraph amend refuses to take away a criterion that a work item in Backlog or started still realizes"
+description = "From the open finding B-0228#1, which left the answer to the developer: a refusal was chosen by the coordinator on 2026-12-21, after the developer agreed to build it, since it is what amend already does for a completed work item and it leaves the record whole. A removed work item holds no criterion and is not counted."
+about = [
+    "criterion",
+    "feature",
+]
+complexity = "low"
+created = 2026-12-21 04:54:43+00:00
+filed_during = "B-0228"
+
+[criterion]
+observed = "fgraph amend F-0001 --criterion \"only one\" exits 0 and prints amended F-0001, though S-0001, in Backlog, realizes criterion 2; fgraph show S-0001 then prints \"realizes     2  none of the criteria of F-0001\". Run by sonnet-f0060 on 0.70.0 on 2026-12-20."
+expected = "fgraph amend F-0001 --criterion \"only one\" exits 2 and writes nothing, with an error line that names S-0001 as realizing criterion 2, second thing, as it already refuses for a completed work item; a criterion that no work item in Backlog, started or completed realizes is still taken away, and a criterion reworded at its place is still taken."
+steps = "git init -b main\nfgraph init\nfgraph add feature \"Two things hold\" --criterion \"first thing\" --criterion \"second thing\"\nfgraph add story \"Does the second thing\" --given g --when w --then t --parent F-0001 --realizes 2 --complexity low\nfgraph amend F-0001 --criterion \"only one\"\nfgraph show S-0001"
+seen_on = "0.70.0"

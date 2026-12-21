@@ -1,5 +1,5 @@
 id = "Q-0032"
-state = "backlog"
+state = "started"
 title = "How fgraph finds the modules named after the terms in regions, and reads what goes on between them, is decided"
 description = "Filed from the inbox note of 2026-12-21, a mid-work request of the developer, in their words: \"I also want fgraph search for modules (subpackages) named after the terms and getting the action in between them looking for variant keeprs; this should be done by default under src/ but allow for regions, e.g. in my surrogate-models I am writting a paper, so each direcotry is an self sufficent modle that all compile and make a single paper, wish to able to map vocablury to toher than src/ and what about when they share the definition? and what about when they are the same but do not share the definiotn or when they share a defiition but are named diffrent for diffrent places?\"\nThe reading of the coordinator, not the developer's words: fgraph finds the module or subpackage named after each term, lists what goes on between two such modules (who uses whom, through which names) and points at the functions that keep the invariants of a term; where it looks is the folder src by default and can be set to other folders, the regions, so a repository that is no Python package maps its vocabulary too; and three cases of naming across regions need a rule each. Today fgraph about of a term reads its model from the module named after it under src (S-0304, S-0305) and fgraph shortfall lists the gaps between the terms and the code (S-0331); nothing reads the uses between two modules and no key names another folder.\nThe Spike tries each reading on the two repositories, read only, and ends in a decision that names: what an action between two modules is read from; what counts as an invariant keeper; how a region is named; the rule of each of the three naming cases; and the Stories that follow, the thinnest first. The open choices are the open Finding on this item, decided by the developer when it is ordered.\nfalsified by: the listing of either repository names uses or keepers its developer does not recognise, or runs past a screen a term, for every reading tried.\nbudget: one day, two repositories, at most three readings of an action and three of a keeper.\nProposed terms, added only by the decision: region, a folder of the repository in which fgraph looks for the modules named after the terms; invariant keeper, a function of the module of a term that keeps an invariant of that term."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-21 19:42:46+00:00
+started = 2026-12-21 21:37:39+00:00
+agent = "sonnet-q0032"
 
 [criterion]
 hypothesis = "If fgraph reads, in each region the developer names (the folder src where none is named), the module named after each term and the uses between two such modules, then on flowgraph and on the paper repository surrogate-models the listing names the relations and the invariant keepers their developer would name, and fits one screen a term"

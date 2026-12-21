@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import Field
 
 from flowgraph.mcp.tools import Tool, ToolArguments
+from flowgraph.mcp.tracker import TRACKER_READS
 
 
 class StatusArguments(ToolArguments):
@@ -152,4 +153,4 @@ SHORTFALL = Tool(
     _shortfall,
 )
 
-READ_TOOLS = (STATUS, BRIEF, SHOW, KNOWLEDGE, ABOUT, CONTEXT, SHORTFALL)
+READ_TOOLS = (STATUS, BRIEF, SHOW, KNOWLEDGE, ABOUT, CONTEXT, SHORTFALL, *TRACKER_READS)

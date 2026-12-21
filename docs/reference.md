@@ -5209,10 +5209,11 @@ read a session calls first, and says an id is as S-0001, T-0001 or R-0001, which
 lists in its arguments. The server writes nothing itself
 and ends when the session closes its input, or once the reader of its output has closed: the first
 reply that is refused shows it, the calls it has read by then still run, each change whole in the
-record, and the status is 0 at the next line it reads or at the end of its input; the seven reads
+record, and the status is 0 at the next line it reads or at the end of its input; the nine reads
 of fgraph mcp are
-status, brief, show, knowledge, about, context and shortfall, the six given the JSON its command prints
-with `--format json`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
+status, brief, show, knowledge, about, context, shortfall, tracker_plan and tracker_drift, the six
+of the record but context given the JSON its command prints
+with `--format json`; the tools tracker_plan and tracker_drift take only the directory and answer what `fgraph tracker plan` and `fgraph tracker drift` print, a refusal of the command as an error of the tool; `fgraph tracker push` has no tool in `fgraph mcp`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
 kind, about, search, live,
 unreached, mark (standing or open) and side (project or process), so a session reads the live
 standing lines alone with live and mark; the tool status gives the short document of
@@ -5623,7 +5624,8 @@ alone; left out it is none, and no tracker is set. `fgraph tracker plan` prints,
 one line per Feature and work item and per Risk, its id and what its counterpart in the tracker
 would take, and makes no call to the tracker and reads no token unless
 `tracker.team` is set and `tracker.area` or `tracker.iteration` is unset. With no
-tracker set it exits 2 naming `tracker.name`, and prints no line:
+tracker set it exits 2 naming `tracker.name`, and prints no line. The tool tracker_plan of
+`fgraph mcp` takes only the directory and answers what the command prints:
 
 ```sh
 fgraph tracker plan
@@ -5924,6 +5926,7 @@ unset, and an area neither `tracker.area` nor the team gives, with no line print
 `tracker.token-file` unset, or naming a file missing or empty, exits 2 naming
 the key and the path. A token the tracker refuses exits 2 naming the key and
 the path too; no item file changes and no commit is made. It takes the lock of the record; the plan does not.
+The tool tracker_drift of `fgraph mcp` takes only the directory and answers what the command prints.
 
 #### fgraph tracker pull
 

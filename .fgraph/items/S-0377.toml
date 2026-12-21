@@ -51,3 +51,12 @@ description = "Changes src/flowgraph/parser/arguments.py: the command of init ge
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_init_help.py tests/functional/test_command_help.py'"
 expected_output = "src/flowgraph/parser/arguments.py carries the result: the help of fgraph init says that in a git work tree it adds the line of the local folder to the one ignore file at the root of the repository, and makes that file when there is none; tests/functional/test_init_help.py holds the test"
 created = 2026-12-21 12:20:32+00:00
+
+[[tasks]]
+id = "T-2173"
+state = "backlog"
+title = "Add a description to the help of fgraph release and of fgraph status"
+description = "Changes src/flowgraph/parser/item_commands.py, which holds 243 lines and stays within 250: the command of release gets a description that a Story an earlier release let through with no answer of fgraph verify is named on a line of its own and does not hold the release (S-0370#3 kept); the command of status gets one that after In Progress it lists the outside items in progress that the last fgraph tracker pull saw. Each is one sentence in the words of the reference, as short as the limit of the file needs; nothing else in the file is cut for them. New test file tests/functional/test_release_status_help.py, written first and seen failing: the help of release names the Story let through, the help of status the outside items, one assert per test. Read only: docs/reference.md, tests/functional/test_command_help.py. Out of bounds: every other file."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_release_status_help.py tests/functional/test_command_help.py'"
+expected_output = "src/flowgraph/parser/item_commands.py carries the result: the help of fgraph release says that a Story an earlier release let through with no answer is named on a line of its own, and the help of fgraph status that it lists, after In Progress, the outside items in progress the last pull of the tracker saw; tests/functional/test_release_status_help.py holds the tests"
+created = 2026-12-21 12:20:48+00:00

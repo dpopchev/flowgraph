@@ -6160,6 +6160,8 @@ fgraph tracker pull --resolution ask
 # fgraph tracker pull: error: argument --resolution: invalid choice: 'ask' (choose from 'record', 'tracker')
 ```
 
+An answer given for an id with no drift to answer exits 2 with the line `fgraph: error: S-0099 has no drift to answer: fgraph tracker pull lists the items asked` and writes nothing; with two ids, one of them with no drift, the whole call is refused.
+
 It runs on `main` alone and takes the lock of the record. A key it needs unset,
 a token refused or a tracker not reached exits 2, with no item file changed.
 `tracker.resolution-text` is the developer's to set: the tool `config_set` of

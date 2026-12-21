@@ -37,7 +37,7 @@ def test_it_is_listed_under_every_resolution(repo: FakeGit, resolution: str) -> 
 
 
 def test_it_is_listed_with_ids_given(repo: FakeGit) -> None:
-    outcome = pull(repo, FakeTracker(seen=(*now(), made())), "S-0001", "--resolution", "record")
+    outcome = pull(repo, FakeTracker(seen=(*now(), made())), "S-0001")
     assert outcome.out == LINE
 
 

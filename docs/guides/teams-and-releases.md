@@ -341,7 +341,9 @@ item the pull asks. Two of `--resolution`, `--keep` and `--take` together are re
 `--resolution ask`, since asking is what the pull does with no answer. The note in parentheses on a
 `--take` line says that the take removes the item, as `(removes S-0001 from the record)`, or leaves
 a field asked, as `(leaves the title asked)`. A start or a completion made in the tracker is a drift
-of the same kind, and only the `--keep` line answers it.
+of the same kind, and only the `--keep` line answers it. An answer for an id with no drift to answer
+is refused, `fgraph: error: S-0001 has no drift to answer: fgraph tracker pull lists the items asked`,
+with exit status 2 and nothing written.
 
 ## What you have now
 

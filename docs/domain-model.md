@@ -3505,6 +3505,8 @@ and its merge tool.
   as `--resolution tracker`. After a pull under `tracker` or `record`, `.fgraph/tracker-last.toml`
   holds the `description` last written of each counterpart beside its title,
   committed with the item files, and a description equal to it is no drift.
+  An answer for an id with no drift to answer is refused, exit 2 with nothing
+  written, the whole call of two ids refused when one of them has none (B-0252).
 - `fgraph tracker pull` also lists, after its other lines and under every
   resolution, each new counterpart (tagged `tracker.tag-new`, not in the removed
   state) as its name, `new`, its title and a `fgraph add` line with

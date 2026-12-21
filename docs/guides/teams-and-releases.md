@@ -308,7 +308,39 @@ between that and `>>>>>>> tracker`, and answered for one run by the command prin
 fgraph never undoes a move of the record because the tracker was out of reach: the move stands, and
 the next push brings the counterpart in step. It never rewrites the title or the description of a
 counterpart once created. It never creates or completes a work item from the tracker: a counterpart
-that someone added, or marked Done, comes back as a line for you to read.
+that someone added comes back as a line for you to read, and one marked Done as a drift the pull
+asks, which only `--keep` answers, as the next section shows.
+
+### A drift the pull asks
+
+A teammate may edit the title of a card while the record holds another. Under `ask`, the default of
+`tracker.resolution-text`, `fgraph tracker pull` writes nothing until you answer that drift. This
+needs an Azure DevOps organization, so a test does not run it against one; a test runs the same
+pull on a fake tracker and compares what it prints with this block. With one Story, pushed as
+`AB#1`, whose title a teammate changed from "one" to "two":
+
+```bash
+fgraph tracker pull
+# S-0001  AB#1  title  changed in the tracker by a teammate on 2026-12-11 10:00
+# <<<<<<< record
+# Raise the drinks the menu shows from none to one
+# =======
+# Raise the drinks the menu shows from none to two
+# >>>>>>> tracker
+# keep the record:   fgraph tracker pull S-0001 --keep
+# take the tracker:  fgraph tracker pull S-0001 --take
+#
+# 1 item asked: S-0001
+fgraph tracker pull S-0001 --keep
+# S-0001	AB#1	put back	title
+```
+
+The answer names the id: `fgraph tracker pull S-0001 --keep` puts the record's title back on the
+card, and `--take` would take the tracker's title into the record. A word with no id answers every
+item the pull asks. Two of `--resolution`, `--keep` and `--take` together are refused, and so is
+`--resolution ask`, since asking is what the pull does with no answer. The note in brackets on a
+`--take` line says that the take removes the item, or leaves a field asked. A start or a completion
+made in the tracker is a drift of the same kind, and only the `--keep` line answers it.
 
 ## What you have now
 

@@ -43,7 +43,7 @@ from flowgraph.tracker.last import (
 from flowgraph.tracker.new_lines import listed_text, removed_names
 from flowgraph.tracker.outside_item import outside_items_of, outside_text
 from flowgraph.tracker.port import OpenTracker, TokenRefusedError
-from flowgraph.tracker.pull import Pulled, Taken, answered, pull_text
+from flowgraph.tracker.pull import Pulled, Taken, answered, pull_text, refuse_unasked
 from flowgraph.tracker.pull_moves import (
     Blocking,
     left_by_take,
@@ -174,6 +174,8 @@ def pull_said(
     found = drifts_of(rows, kept, seen, config.tracker)
     resolution = answer.resolution or config.tracker.resolution_text
     moves = moves_of(found, push_rows(store), config.tracker, resolution, answer.ids)
+    if answer.resolution is not None:
+        refuse_unasked(found, answer.ids)
     gone = {each.id for each in moves.removed}
     texts = [each for each in found if isinstance(each, New) or each.id not in gone]
     pull = with_moves(answered(texts, rows, seen, resolution, answer.ids), moves)

@@ -13,7 +13,7 @@ from typing import assert_never
 from flowgraph.record.config_file import Resolution
 from flowgraph.record.listing import Bucket
 from flowgraph.tracker.asked_text import asked_text
-from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, Found
+from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, Found, Gone
 from flowgraph.tracker.plain_text import taken_text
 from flowgraph.tracker.port import Seen
 
@@ -22,6 +22,10 @@ TEXT_FIELDS = ("title", "description")
 
 # The buckets whose items keep their text: a drift of one is asked whatever the resolution.
 _CLOSED = frozenset({Bucket.COMPLETED.value, Bucket.REMOVED.value})
+
+
+class NoDriftAskedError(ValueError):
+    """An answer given for an id with no drift to answer; the pull writes nothing then."""
 
 
 @dataclass(frozen=True)
@@ -118,6 +122,28 @@ def answered(
     rest = pulled([each for each in drifts if each.id not in ids], rows, seen, Resolution.ASK)
     asked = sorted((*given.asked, *rest.asked), key=lambda each: each.id)
     return Pulled(given.taken, given.put_back, tuple(asked))
+
+
+def unasked_ids(found: Iterable[Found], ids: Collection[str]) -> list[str]:
+    """The ids given with no drift and no gone counterpart found, sorted: an answer for one of
+    them has nothing to answer."""
+    answerable = {each.id for each in found if isinstance(each, Drift | Gone)}
+    return sorted(each for each in ids if each not in answerable)
+
+
+def refuse_unasked(found: Iterable[Found], ids: Collection[str]) -> None:
+    """Raise the refusal of the ids given that have no drift to answer; nothing is written then."""
+    missing = unasked_ids(found, ids)
+    if missing:
+        raise NoDriftAskedError(no_drift_text(missing))
+
+
+def no_drift_text(ids: Sequence[str]) -> str:
+    """The line of the refusal: the ids that have no drift to answer, and the command that lists
+    the items asked."""
+    verb = "has" if len(ids) == 1 else "have"
+    named = ", ".join(ids)
+    return f"{named} {verb} no drift to answer: fgraph tracker pull lists the items asked"
 
 
 def pull_text(

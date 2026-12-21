@@ -96,6 +96,7 @@ from flowgraph.task import (
 )
 from flowgraph.term import TermError, TermFileError, TermMismatchError, TermNotFoundError
 from flowgraph.tracker.port import TrackerError
+from flowgraph.tracker.pull import NoDriftAskedError
 from flowgraph.tracker.token import TokenMissingError
 from flowgraph.work_item import (
     ComplexityError,
@@ -240,6 +241,7 @@ REFUSED = (
     ProcessTermError,
     TermAboutStartedError,
     TrackerError,
+    NoDriftAskedError,
     TokenMissingError,
     ExternalNameError,
     ExternalNameHeldError,

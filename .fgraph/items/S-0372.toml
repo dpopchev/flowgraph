@@ -81,3 +81,19 @@ about = [
     "drift",
     "resolution",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph tracker pull lists each drift it asks as a block, the value of the record over that of the tracker between the markers of a git conflict, then once per item the command with --keep and, only where --take answers a drift of that item, the command with --take, then one line that counts the items asked; which drifts --take leaves is found by running the code that answers under the resolution tracker, never by a list of cases. The --take line says what is final or left: that it removes the item, or the fields it leaves asked. Why: the developer asked to see both sides and decide by one word (F-0061), and a command printed that answers nothing misleads. S-0285#1, S-0285#4, S-0364#1 and S-0371#1 stay: what is asked and what each answer does did not change, and an asked removal has the block of any other state, the note standing on its command line alone. fgraph tracker drift keeps its one line per change. Not taken: a prompt at the terminal; a choice per field; only the changed lines of a long description. Asked by the developer on 2026-12-21, the form agreed by the developer on the sample (looks good), details by the coordinator."
+noted = 2026-12-21 10:13:28+00:00
+mark = "standing"
+side = "project"
+about = [
+    "tracker",
+    "drift",
+    "resolution",
+]
+governs = [
+    "src/flowgraph/tracker/asked_text.py",
+    "src/flowgraph/tracker/pull_moves.py",
+]

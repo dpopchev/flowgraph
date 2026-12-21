@@ -17,6 +17,6 @@ when = "a reader holds a sentence of a page against what the tool or the command
 invariants = [
     "docs/reference.md says the tool config_set refuses tracker.team as the developer's to set, and no longer that an agent may set it; tracker.tag-new stays the key an agent may set",
     "docs/domain-model.md names no wrong count of the keys the tool config_set refuses: its sentence on one more key holds whatever their number",
-    "The guide of teams and releases says the note on a line of --take stands in parentheses, and its example shows one such line, held by the test of the guide",
+    "The guide of teams and releases says the note on a line of --take stands in parentheses, and quotes the two notes as the code prints them, that the take removes the item and that it leaves a field asked",
     "docs/agents.md names the argument answer of the tool tracker_pull, and says that a call with no argument answers every item where tracker.resolution-text is record or tracker, a key the developer alone sets",
 ]

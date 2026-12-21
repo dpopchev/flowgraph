@@ -1,5 +1,5 @@
 id = "F-0061"
-state = "started"
+state = "completed"
 title = "The developer decides each drift fgraph asks about from what the pull prints"
 description = "Asked by the developer on 2026-12-21: on a conflict between an item and its counterpart, a display in the style of a git conflict, with which the developer decides fast, by words such as ours and theirs or keep and change. Today each asked drift is one tab-separated line and is answered with fgraph tracker pull ID --resolution record|tracker (S-0285#1, S-0285#4). Left out: a prompt at the terminal, since an agent runs fgraph too; a choice per field of one item; a merge of the two texts; what fgraph tracker drift prints."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 created = 2026-12-21 09:05:54+00:00
 started = 2026-12-21 09:26:23+00:00
+completed = 2026-12-21 10:12:21+00:00
+commit = "18c04ea33"
 criteria = [
     "One short word on fgraph tracker pull answers the asked drift of an item: keep what the record holds or take what the tracker holds",
     "fgraph tracker pull shows each drift it asks as the two values, one above the other, with the commands that choose and a count of the items asked",

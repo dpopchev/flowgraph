@@ -1,5 +1,5 @@
 id = "B-0248"
-state = "backlog"
+state = "started"
 title = "fgraph commit in a worktree warns of no file that a landing is merging in main"
 description = "From the finding S-0360#1: a lane meets this warning at every landing of its session. The steps were run as written here by sonnet-b0247 on 0.70.0 on 2026-12-21 and print the observed; their gate holds in the checkout of main alone and waits on files, so no line depends on timing. While the gate holds, git rev-parse MERGE_HEAD of main prints a sha, and the files of the record are already left out of the warning. Left out: silencing the warning for any merge main holds, which would hide what a person changed there; how the files of the merge are told apart is the drafter's."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-21 04:54:49+00:00
+started = 2026-12-21 06:34:44+00:00
+agent = "sonnet-b0248"
 filed_during = "S-0360"
 
 [criterion]

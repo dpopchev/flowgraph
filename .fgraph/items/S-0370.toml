@@ -76,3 +76,17 @@ about = [
 supersedes = [
     "S-0370#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph release names, in its plan and in the run that tags, each completed Story the last tag holds that still has no answer of fgraph verify and whose When opens with the command that tags, by its id and title with the fgraph verify command; it holds no release, and a yes or a no ends the line. It stands beside S-0333#6, which stays: the line \"is verified on the run of the tag\" is that of a Story completed since the last tag and is said after the tag alone. Why: once its release is tagged, a Story let through was asked for by nothing (S-0333#5). Not named: a Bug, an Upkeep and a Story with another When from before the last tag, which a release never lets through. Not taken: a mark in fgraph status (S-0370#2); holding the release. Decided by the developer on 2026-12-21 (narrow), wording by the coordinator."
+noted = 2026-12-21 09:26:22+00:00
+mark = "standing"
+side = "project"
+about = [
+    "release",
+    "completed",
+]
+governs = [
+    "src/flowgraph/development/release_since.py",
+]

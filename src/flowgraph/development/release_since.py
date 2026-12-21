@@ -5,6 +5,10 @@ which the tag holds when it is on that commit or after it, so a work item landed
 tag is held by it; a work item that names no commit, as one completed with the development off,
 or a commit git does not know, is held when it was completed by the time the tag was made. The
 plan is what a release with no flag that tags says: the version, why and the flags that tag it.
+
+A Story an earlier release let through is a completed one the last tag holds, with no answer of
+`fgraph verify`, whose When opens with the command that tags: the plan and the run that tags name
+it, with the command that keeps its answer, and it holds no release.
 """
 
 import re
@@ -106,6 +110,21 @@ def verified_by_release(ids: list[str], tag: str) -> str:
     )
 
 
+def earlier_said(store: Store, since: list[tuple[Kind, WorkItemRow]]) -> str:
+    """The line of each Story an earlier release let through that still holds no answer: a
+    completed Story the last tag holds, whose When opens with the command that tags. Another line
+    than that of a Story completed since the tag; it holds no "is verified", and holds no release.
+    """
+    here = {row.id for _, row in since}
+    earlier = [(kind, row) for kind, row in completed_kinds(store) if row.id not in here]
+    titles = {row.id: row.title for _, row in earlier}
+    return "".join(
+        f"{item} {titles[item]} was let through by an earlier release with no answer: "
+        f"keep the answer with fgraph verify {item} --yes TEXT or --no TEXT\n"
+        for item in sorted(release_stories(earlier, store))
+    )
+
+
 def kinds_said(since: list[tuple[Kind, WorkItemRow]], bump: Bump) -> str:
     """The items that raise the bump, by kind: `S-0001 is a Story; B-0001, B-0002 are Bugs`."""
     raising = [(kind, row.id) for kind, row in since if bump is Bump.PATCH or kind in MINOR_KINDS]
@@ -117,10 +136,16 @@ def kinds_said(since: list[tuple[Kind, WorkItemRow]], bump: Bump) -> str:
     return "; ".join(groups)
 
 
-def plan(tag: str, bump: Bump, since: list[tuple[Kind, WorkItemRow]], held: bool = False) -> Said:
+def plan(
+    tag: str,
+    bump: Bump,
+    since: list[tuple[Kind, WorkItemRow]],
+    held: bool = False,
+    earlier: str = "",
+) -> Said:
     """What a release with no flag that tags says: the version, why, and the flags that tag it,
     each with --approved where the developer approves a release (held), since it is refused
-    without it."""
+    without it, then the lines of the Stories an earlier release let through (earlier_said)."""
     why = f"{bump.value}: {kinds_said(since, bump)}"
     approved = ", each with --approved" if held else ""
-    return Said(f"next {tag} ({why}); tag with {FLAGS}{approved}\n")
+    return Said(f"next {tag} ({why}); tag with {FLAGS}{approved}\n{earlier}")

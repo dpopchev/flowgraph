@@ -47,3 +47,14 @@ description = "Changes docs/agents.md, docs/domain-model.md and docs/reference.m
 check = "tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"tracker.iteration, development.enabled, development.merge, delivery.tag and delivery.install_at\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"tracker.iteration, development.enabled, development.merge, delivery.tag and delivery.install_at\" && tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"tracker.iteration, development.enabled, development.merge, delivery.tag and delivery.install_at\" && tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"naming the two. config_set of the tools refuses it\""
 expected_output = "changed: docs/agents.md, docs/domain-model.md and docs/reference.md, whose lists of the keys config_set refuses name the four after tracker.iteration"
 created = 2026-12-21 21:22:38+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "After S-0385 the tool config_set of fgraph mcp still sets two keys that change how work lands: development.mode (branch or trunk) and the key that says whether fgraph commits the record at all. Run through the server of 0.72.0 by the drafter haiku-s0385 on 2026-12-21, which listed every key of fgraph config show against the held ones. Borderline and left with the tool: development.parallel and the limit of started items (how many items run at once), development.branch_max, development.shared_paths, development.test_paths and development.driver. Not added to S-0385, which names four keys on the word of the developer; for the developer to decide whether the two join the held keys."
+noted = 2026-12-21 21:22:40+00:00
+mark = "open"
+side = "project"
+about = [
+    "mcp-server",
+    "configuration",
+]

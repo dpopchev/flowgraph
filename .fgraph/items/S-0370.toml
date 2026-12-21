@@ -29,6 +29,15 @@ check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/development/release
 expected_output = "src/flowgraph/development/release_since.py carries the result: the plan of fgraph release and its run with a flag that tags print, for each completed Story from before the last tag that holds no answer and whose When opens with the command that tags, the line \"S-0001 Tag the release was let through by an earlier release with no answer: keep the answer with fgraph verify S-0001 --yes TEXT or --no TEXT\", one line per Story in the order of their ids, and the release is held by none of them"
 created = 2026-12-21 09:01:50+00:00
 
+[[tasks]]
+id = "T-2154"
+state = "backlog"
+title = "Write the line of a Story an earlier release let through in the reference and the domain model"
+description = "Changes docs/reference.md: after the paragraph on the one Story let through with no answer (near line 5353), one paragraph and an example in the sh block style of the page: a Story an earlier release let through that still holds no answer of fgraph verify is named by the plan and by the run that tags, with the line as the code prints it, the release is not held by it, a yes or a no ends the line, and a Bug, an Upkeep and a Story with another When are not named. Changes docs/domain-model.md: near the words \"never with the plan\" (about line 5131), one sentence that the line of a Story an earlier release let through is another line and is said with the plan too. As the last Task it also names the files of the earlier Task, changed here only if the gate fails in one of them: src/flowgraph/development/release_since.py, src/flowgraph/development/release.py, tests/development/release/test_release_earlier.py. Read only: tests/functional/test_release_by_release.py. Out of bounds: every other file."
+check = "bash -c 'grep -qF \"let through by an earlier release\" docs/reference.md && grep -qF \"let through by an earlier release\" docs/domain-model.md'"
+expected_output = "docs/reference.md and docs/domain-model.md carry the result: each holds the words \"let through by an earlier release\" with the line fgraph release prints for such a Story and what ends it"
+created = 2026-12-21 09:01:58+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "72 completed work items of this record that fgraph verify takes hold no answer, 41 Stories, 20 Bugs and 11 Upkeeps, none of them completed after v0.70.0; 24 more, 21 Spikes and 3 Risks, are refused by fgraph verify, and 7 answers are no. Over the 10 of the halt of S-0370, so the mark as filed is put to the developer before a start. Why so few are new: fgraph release already refuses a Story, a Bug or an Upkeep completed since the last tag with no answer, and lets through only a Story whose When is the release itself (S-0333#6), which is the one case S-0333#5 was about. fgraph status prints Completed (518), 5 lines and \"... 513 more\". Counted by sonnet-b0247 on 2026-12-21 through fgraph status --all and fgraph show, on 0.70.0."

@@ -29,3 +29,12 @@ output = "set, as today"
 [[criterion.cases]]
 input = "fgraph config set development.merge VALUE on the command line"
 output = "set, as today"
+
+[[tasks]]
+id = "T-2196"
+state = "backlog"
+title = "Refuse the four keys of landing and release in the tools config_set and config_unset"
+description = "Changes src/flowgraph/mcp/record.py, tests/mcp/record/test_record_held_development.py (new) and tests/mcp/record/test_record_tools.py.\nsrc/flowgraph/mcp/record.py: the enum HeldKey gains four members, the keys development.enabled, development.merge, delivery.tag and delivery.install_at, after those of the tracker, each from its constant of the configuration; nothing else changes, since config_set and config_unset both read that one list (S-0378#1, S-0380#1).\ntests/mcp/record/test_record_held_development.py: config_set of each of the four with a valid value is refused with the line the tool has for a held key, naming the key and the fgraph config set command to type; config_unset of each is refused with its line; config_set of development.parallel and of status.backlog still builds its command. Written first and seen failing.\ntests/mcp/record/test_record_tools.py: the test that expects config_set of delivery.install_at to run becomes a refusal that names the key; the test that lists the held keys in order lists the four after tracker.iteration.\nRead only: src/flowgraph/record/config.py, tests/mcp/record/test_config_unset.py, tests/functional/test_mcp_record_held.py\nOut of bounds: the descriptions of the two tools, which name no key and whose size is pinned; the keys of the states and of the tags of a tracker; development.mode, the key of the record commits and every other key the tool sets; fgraph config set on the command line."
+check = "uv run pytest -q tests/mcp/record/test_record_held_development.py tests/mcp/record/test_record_tools.py tests/mcp/record/test_config_unset.py"
+expected_output = "created: tests/mcp/record/test_record_held_development.py, its tests passing: the held keys of src/flowgraph/mcp/record.py hold development.enabled, development.merge, delivery.tag and delivery.install_at, so both tools refuse each"
+created = 2026-12-21 21:22:37+00:00

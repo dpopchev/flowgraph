@@ -6,7 +6,7 @@ about = [
     "completed",
     "task",
 ]
-complexity = "low"
+complexity = "medium"
 created = 2026-12-21 04:54:47+00:00
 filed_during = "B-0207"
 

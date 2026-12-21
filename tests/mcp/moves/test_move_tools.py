@@ -23,13 +23,14 @@ def argv(name: str, **arguments: Any) -> list[str]:
     return command_of(tool(name), {"directory": DIRECTORY, **arguments}).argv
 
 
-def test_the_moves_are_the_eight_commands_in_order() -> None:
+def test_the_moves_are_the_nine_commands_in_order() -> None:
     assert [each.name for each in MOVE_TOOLS] == [
         "start",
         "hand",
         "block",
         "unblock",
         "note",
+        "place",
         "commit",
         "complete",
         "sync",

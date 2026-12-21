@@ -72,6 +72,15 @@ class NoteArguments(ItemArguments):
     side: Literal["project", "process"] | None = Field(default=None, description="its side")
 
 
+class PlaceArguments(ToolArguments):
+    """The arguments of place: the ref of a knowledge line and the side it is placed on."""
+
+    words: ClassVar[dict[str, str]] = {"ref": "ref"}
+
+    ref: str = Field(description="the ref of the line, as S-0001#2")
+    side: Literal["project", "process"] = Field(description="the side of the line, set once")
+
+
 class CommitArguments(ItemArguments):
     """The arguments of commit: the subject of the commit of the work of a Task."""
 
@@ -129,6 +138,10 @@ def _note(given: NoteArguments) -> list[str]:
     ]
 
 
+def _place(given: PlaceArguments) -> list[str]:
+    return ["place", f"--side={given.side}", given.ref]
+
+
 def _commit(given: CommitArguments) -> list[str]:
     return ["commit", given.id, f"--message={given.message}"]
 
@@ -169,6 +182,13 @@ MOVE_TOOLS = (
         " and supersedes",
         NoteArguments,
         _note,
+    ),
+    Tool(
+        "place",
+        "Set the side of a knowledge line, project or process, once; a line holding its side is "
+        "refused",
+        PlaceArguments,
+        _place,
     ),
     Tool(
         "commit",

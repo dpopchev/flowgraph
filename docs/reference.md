@@ -5204,6 +5204,7 @@ command reads as a positional word, X being the value as sent:
 - refused: X is no value of a key: a value does not begin with a dash
 - refused: X is no title of an item: a title does not begin with a dash
 - refused: X is no kind of a relation: a kind does not begin with a dash
+- refused: X is no ref of a line: a ref does not begin with a dash
 
 A text after a flag of the command (a note, a reason, a message, a description) stays text
 (B-0250). An agent session reads the record with no shell through `fgraph mcp`, a stdio
@@ -5227,13 +5228,14 @@ status, brief, show, knowledge, about, context, shortfall, tracker_plan and trac
 of the record but context given the JSON its command prints
 with `--format json`; the tools tracker_plan and tracker_drift take only the directory and answer what `fgraph tracker plan` and `fgraph tracker drift` print, a refusal of the command as an error of the tool; `fgraph tracker push` has no tool in `fgraph mcp`, and the tool tracker_pull, a write and no read, answers `fgraph tracker pull`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
 kind, about, search, live,
-unreached, mark (standing or open) and side (project or process), so a session reads the live
+unreached, mark (standing or open), side (project or process) and unplaced, a boolean false by default that lists the lines placed on no side alone, so a session reads the live
 standing lines alone with live and mark; the tool status gives the short document of
 `fgraph status --format json --short`, so a big record is answered in the result itself, with
 backlog true the whole Backlog in its order (`fgraph status --backlog --format json --short`), and
 a work item is read whole with the tool show; every knowledge line of the JSON of brief, show and about holds its ref, as S-0001#2, null where a line has none, its mark, null where it has none, and its side, project, process or null; the text of brief, show and about lists each line with its ref and, after its text, its mark and its side. Beside them, the moves of fgraph mcp
-are start, hand, block, unblock, note, commit (directory, id, message) and complete, each called in
+are start, hand, block, unblock, note, place (directory, ref, side), commit (directory, id, message) and complete, each called in
 the directory its command is run in, main for the start of a work item, its worktree for its Tasks.
+The tool place sets the side of a knowledge line: it runs `fgraph place --side SIDE REF` with the ref as S-0001#2 (a ref that begins with a dash is refused, as a positional word is) and the side project or process; a line that holds its side is refused as an error of the tool, and a side that is neither word is refused by the arguments, nothing written; it is a write served as one (S-0381).
 The commit runs `fgraph commit` in the worktree the call names and answers with its line, which ends
 with the sha the tool complete takes; the warning of a dirty checkout of main follows the line as a
 second text. The tool sync, with directory alone, runs `fgraph sync` in the worktree the call names

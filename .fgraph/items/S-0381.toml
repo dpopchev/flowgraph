@@ -38,27 +38,36 @@ output = "refused as no ref of a line, in the words of Q-0031#1; no command run"
 
 [[tasks]]
 id = "T-2185"
-state = "backlog"
+state = "completed"
 title = "Add the tool place to the move tools of fgraph mcp"
 description = "Changes src/flowgraph/mcp/moves.py, src/flowgraph/mcp/tools.py, tests/mcp/moves/test_place_tool.py (new), tests/mcp/moves/test_move_tools.py, tests/mcp/tools/test_listed_size.py and docs/agents.md.\nsrc/flowgraph/mcp/moves.py (188 lines, limit 250): a model of arguments with the directory, the ref and the side; the ref declared as a positional word of the kind ref; the side a closed set of the two words project and process, so a third word is refused by the arguments; an argv function that builds the command place with the side as its option and the ref as its word; the Tool place added to MOVE_TOOLS after note, the tuple the server already spreads into the tools it serves, as a write.\nsrc/flowgraph/mcp/tools.py: DASH_KINDS gains the kind ref, so a ref that begins with a dash is refused as \"refused: X is no ref of a line: a ref does not begin with a dash\" (Q-0031#1).\ntests/mcp/moves/test_place_tool.py: the argv for project and for process, the refusal of a ref that begins with a dash, the side refused by the arguments, the required fields. tests/mcp/moves/test_move_tools.py: the names of MOVE_TOOLS gain place after note. tests/mcp/tools/test_listed_size.py: CEILING is raised to the size measured with the tool (21849 in the draft, a growth of 417), with its comment line (B-0154#2). docs/agents.md: one line for the tool, after that of note, which a test of the page demands.\nWrite the new test file first and see it fail.\nRead only: src/flowgraph/mcp/stdio.py, tests/functional/test_agents.py\nOut of bounds: fgraph place on the command line; src/flowgraph/mcp/stdio.py, which holds 247 lines and does not grow."
 check = "uv run pytest -q tests/mcp/moves/test_place_tool.py tests/mcp/moves/test_move_tools.py tests/mcp/tools/test_listed_size.py tests/functional/test_agents.py"
 expected_output = "created: tests/mcp/moves/test_place_tool.py, its tests passing: the tool place of src/flowgraph/mcp/moves.py sets the side of a knowledge line, and refuses a ref that begins with a dash and a side that is neither project nor process"
 created = 2026-12-21 19:10:09+00:00
+started = 2026-12-21 19:11:05+00:00
+completed = 2026-12-21 19:12:51+00:00
+commit = "acf3f1b5bd20dd286a30a65ff1e50b5344c4894d"
 
 [[tasks]]
 id = "T-2186"
-state = "backlog"
+state = "completed"
 title = "Add the argument unplaced to the tool knowledge"
 description = "Changes src/flowgraph/mcp/reads.py, tests/mcp/reads/test_knowledge_unplaced_tool.py (new), tests/functional/test_mcp_place_side.py (new) and tests/mcp/tools/test_listed_size.py.\nsrc/flowgraph/mcp/reads.py (162 lines, limit 250): the arguments of the tool knowledge gain unplaced, a boolean false by default, described as true for the lines placed on no side alone; the argv gains the flag of the command when it is true; the tool stays a read and its description is unchanged.\ntests/mcp/reads/test_knowledge_unplaced_tool.py: the argv with and without the flag, with a side kept beside it, and unplaced listed as an optional boolean of the schema.\ntests/functional/test_mcp_place_side.py: the five cases of the criterion through a session of the server, on a record of one Story with one knowledge line noted with no side and one that holds project: knowledge with unplaced true answers the first line alone, its side null; place with its ref and project answers \"placed REF on project\" and a second knowledge with unplaced answers no line; place on the line that holds project is the error of the command, \"holds the side project already: a side is set once\", the line unchanged; place with a third word for the side is refused by the arguments, nothing written; place with a ref that begins with a dash is refused as no ref of a line. A line with no side is made with fgraph note and no side flag, as the tests of fgraph place make one. An answer of a tool is a list of text items: read every item.\ntests/mcp/tools/test_listed_size.py: CEILING is raised to the size measured with the argument (21938 in the draft, a growth of 89), with its comment line (B-0154#2).\nWrite the two new test files first and see them fail.\nRead only: src/flowgraph/mcp/moves.py, tests/functional/command.py, tests/functional/test_knowledge_side.py\nOut of bounds: fgraph knowledge and fgraph place on the command line."
 check = "uv run pytest -q tests/mcp/reads/test_knowledge_unplaced_tool.py tests/functional/test_mcp_place_side.py tests/mcp/tools/test_listed_size.py"
 expected_output = "created: tests/mcp/reads/test_knowledge_unplaced_tool.py and tests/functional/test_mcp_place_side.py, their tests passing: the tool knowledge with unplaced true lists the lines with no side alone, and the tool place answers the five cases of the criterion through the server"
 created = 2026-12-21 19:10:10+00:00
+started = 2026-12-21 19:12:56+00:00
+completed = 2026-12-21 19:14:32+00:00
+commit = "44de28e1de4ea3e9dbc33c4e14ac6da0bcbc4bc1"
 
 [[tasks]]
 id = "T-2187"
-state = "backlog"
+state = "completed"
 title = "Name the tool place and the argument unplaced in the pages of the tools"
 description = "Changes docs/reference.md, docs/domain-model.md and docs/agents.md. The last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/mcp/moves.py, src/flowgraph/mcp/tools.py, src/flowgraph/mcp/reads.py, tests/mcp/moves/test_place_tool.py, tests/mcp/moves/test_move_tools.py, tests/mcp/reads/test_knowledge_unplaced_tool.py, tests/functional/test_mcp_place_side.py and tests/mcp/tools/test_listed_size.py.\ndocs/reference.md: the sentence that lists the arguments of the tool knowledge gains unplaced, a boolean that lists the lines placed on no side alone; the list of the moves gains place with its directory, ref and side; one sentence says the tool place runs fgraph place for the ref, answers the refusal of a line that holds its side as an error of the tool, refuses a side that is neither word by its arguments, and is a write. The passage that quotes the lines of the refusal of a word that begins with a dash gains the seventh, \"refused: X is no ref of a line: a ref does not begin with a dash\", and says seven where it says six.\ndocs/domain-model.md: the sentence that says the tool knowledge takes no filter, stale since the filters of the kind and the side, names its filters, unplaced among them; one paragraph after that of the tool note names the tool place, its arguments, that it is served as a write among the moves, and the refusal of its ref with the line \"refused: X is no ref of a line: a ref does not begin with a dash\"; the passage on the kinds of a refused word names the kind ref.\ndocs/agents.md: the line of the tool knowledge says \"unplaced true\" lists the lines with no side; the paragraph on the refusal of a word that begins with a dash names a ref among the words.\nRead only: tests/functional/test_agents.py, tests/functional/test_reference_pull_lines.py\nOut of bounds: README.md; the guides under docs/guides; the passages on the commands fgraph place and fgraph knowledge."
 check = "for f in docs/reference.md docs/domain-model.md; do tr -d \"\\140\" < $f | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"a ref does not begin with a dash\" || exit 1; done; tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"unplaced true\""
 expected_output = "changed: docs/reference.md, docs/domain-model.md and docs/agents.md name the tool place, its refusal of a ref that begins with a dash, and the argument unplaced of the tool knowledge"
 created = 2026-12-21 19:10:11+00:00
+started = 2026-12-21 19:14:39+00:00
+completed = 2026-12-21 19:23:08+00:00
+commit = "58161dcde6cf4d4c1fda04ae36ddbf5ab41d7260"

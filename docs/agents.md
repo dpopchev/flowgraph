@@ -44,16 +44,17 @@ Each tool runs the command of its name and gives back what it prints; the order 
 `tools/list`. No tool takes the approval of a landing (S-0160).
 
 Every tool refuses, as an error of the tool and with no command run, an id, a name, a key, a
-value, a title or a kind of relation that begins with a dash, since the command would read it as
-a flag: for an id, "refused: X is no id of an item: an id does not begin with a dash", and for a
-title, "refused: X is no title of an item: a title does not begin with a dash" (B-0250). A text
-after a flag (a note, a reason, a message, a description) is kept as written; a title or a value
-that must begin with a dash is given on the command line.
+value, a title, a kind of relation or a ref that begins with a dash, since the command would read it
+as a flag: for an id, "refused: X is no id of an item: an id does not begin with a dash", and for a
+title, "refused: X is no title of an item: a title does not begin with a dash" (B-0250), and for a
+ref, "refused: X is no ref of a line: a ref does not begin with a dash". A text after a flag (a
+note, a reason, a message, a description) is kept as written; a title or a value that must begin
+with a dash is given on the command line.
 
 - `mcp__fgraph__status`: the items of the record by bucket; backlog true lists the whole Backlog
 - `mcp__fgraph__brief`: the brief of a work item
 - `mcp__fgraph__show`: a work item, a Feature, a term or one knowledge line by its ref (`S-0001#2`)
-- `mcp__fgraph__knowledge`: the knowledge lines of the record
+- `mcp__fgraph__knowledge`: the knowledge lines of the record; unplaced true, the lines placed on no side alone
 - `mcp__fgraph__about`: the links of a work item, a Feature, a term or a file
 - `mcp__fgraph__context`: the context of the record for the start of a session, as `fgraph context` prints it
 - `mcp__fgraph__shortfall`: where the record falls short of its vocabulary, as `fgraph shortfall --format json` prints it
@@ -66,6 +67,7 @@ that must begin with a dash is given on the command line.
 - `mcp__fgraph__block`: block a work item or a Task with its reason
 - `mcp__fgraph__unblock`: unblock it
 - `mcp__fgraph__note`: note a finding, a decision, a deviation or progress, with the files it governs
+- `mcp__fgraph__place`: set the side of a knowledge line, project or process, once; a line holding its side is refused
 - `mcp__fgraph__commit`: commit the work of a started Task
 - `mcp__fgraph__complete`: complete a Task at its commit, refused when its check fails, a work item once its Tasks are completed, a Feature, or a Risk by its answer and decision, its unfinished Tasks removed (S-0327)
 - `mcp__fgraph__sync`: merge main into the branch of a started work item, run in its worktree

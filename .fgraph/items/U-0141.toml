@@ -35,3 +35,13 @@ output = "the line of S-0370"
 [[criterion.cases]]
 input = "release with two Stories completed since the last tag"
 output = "the plan line that says Stories, as B-0249"
+
+[[tasks]]
+id = "T-2175"
+state = "backlog"
+title = "Add the tests of the three refusals of 0.71.0 through the server"
+description = "A guard: the behavior is on main since B-0245, B-0246 and B-0247, so the tests pass on their first run; a test that fails is a defect, reported in the hand-back and never fixed or worked around here. New test files tests/functional/test_mcp_amend_refusal.py, tests/functional/test_mcp_start_read_only.py and tests/functional/test_mcp_complete_landing.py, each with its one category marker and its helpers in the file, one assert per test: the record built on the fake git of the tests, the tool called in a session of the server, the answer an error of the tool whose text is the last line the command prints, and nothing written. The start test also shows the start going through once the name stands after the read-only mark in a Task. No source file and no page changes. Read only: tests/functional/command.py, tests/functional/fake_git.py, tests/functional/test_amend_refuses_backlog_realized.py, tests/functional/test_start_overlap.py, tests/functional/test_complete_landed_in_worktree.py. Out of bounds: every other file."
+check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_mcp_amend_refusal.py tests/functional/test_mcp_start_read_only.py tests/functional/test_mcp_complete_landing.py'"
+guard = true
+expected_output = "tests/functional/test_mcp_amend_refusal.py, tests/functional/test_mcp_start_read_only.py and tests/functional/test_mcp_complete_landing.py carry the result: in a session of the server, the tool amend refuses to take away a criterion a Backlog Story realizes, the tool start refuses a name a started work item holds with the ending on the read-only mark and starts once the name is marked so, and the tool complete of a work item on main names the landing, each in the line the command prints"
+created = 2026-12-21 12:29:45+00:00

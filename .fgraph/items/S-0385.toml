@@ -14,6 +14,11 @@ agent = "haiku-s0385"
 commit = "87fe6f0e0"
 filed_during = "S-0378"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on 2026-12-21 on main after the landing at 87fe6f0e0 (gate 12948 passed), through the server of main (39 tools) in a throwaway repository with the development on. (1) config_set of development.enabled, development.merge, delivery.tag and delivery.install_at, each with a valid value, answered an error of the tool: \"refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself\". (2) config_unset of each of the four answered \"refused: KEY is the developer's to clear; run `fgraph config unset KEY` yourself\". After the eight calls fgraph config show printed the four as before: true, merge-commit, none, landing-and-release. (3) config_set of tracker.state-backlog, tracker.tag-new and status.backlog set each: \"set status.backlog = 7\". (4) fgraph config set development.merge squash on the command line printed \"set development.merge = \"squash\"\", exit 0. Every case holds."
+on = 2026-12-21 21:37:33+00:00
+
 [criterion]
 given = "A record with the development on, and a session connected to fgraph mcp"
 when = "the tool config_set or the tool config_unset is called with a key, or fgraph config set is typed with one"

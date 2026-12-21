@@ -46,13 +46,15 @@ commit = "a42b02f001c0bb2b7d02acc997c004a52698eb65"
 
 [[tasks]]
 id = "T-2162"
-state = "started"
+state = "completed"
 title = "Name the placeholder {files} in the pages and the help of development.lint"
 description = "Changes docs/reference.md: the paragraph of the completion (near line 866) and the row of the key (near line 6554) say that the files are put in place of {files} where the value holds it and appended where it does not, show the value for make, and name the limit: a path that holds a quote, a $ or a backtick is not for the make form. Changes docs/domain-model.md: the lines on the key (near line 4493) say the same in short. Changes src/flowgraph/record/config_text.py (the help line of the key, near line 31) and src/flowgraph/record/config.py (the docstring near line 21) to name the placeholder; tests/across/test_show_config.py and tests/functional/test_config_command.py are changed only if they quote that help line. As the last Task it also names the files of the earlier Tasks, changed here only if the gate fails in one of them: mk/python.mk, src/flowgraph/development/task_lint.py, tests/development/task_lint/test_placeholder.py. Read only: docs/agents.md, src/flowgraph/parser/checks.py. Out of bounds: every other file."
 check = "bash -c 'grep -qF \"{files}\" docs/reference.md && grep -qF \"{files}\" docs/domain-model.md'"
 expected_output = "docs/reference.md and docs/domain-model.md carry the result: each names {files} where it says how the command of development.lint gets the files of a Task"
 created = 2026-12-21 10:58:10+00:00
 started = 2026-12-21 11:01:26+00:00
+completed = 2026-12-21 11:06:48+00:00
+commit = "3e228ec8ad3e879762b53a5fb25f7dd261bb29d2"
 
 [[knowledge]]
 kind = "decision"

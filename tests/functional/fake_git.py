@@ -329,6 +329,15 @@ class FakeGit:
             if name in held or self.ignore_rule(top, top / name) is None
         ]
 
+    def uncommitted_beside_merge(self, top: Path) -> list[str]:
+        """The files of the folder that differ from the merge held, else from HEAD, as uncommitted."""
+        held = self.held[0] if self.held is not None else self.head(top).tree
+        return [
+            name
+            for name in differs(held, read_tree(top))
+            if name in held or self.ignore_rule(top, top / name) is None
+        ]
+
     def changed_files_of(self, shas: Iterable[str]) -> dict[str, list[str] | None]:
         asked = tuple(dict.fromkeys(sha for sha in shas if sha))
         self.reads.append(asked)
@@ -629,6 +638,7 @@ class FakeGit:
             source_files=partial(self.source_files, top),
             changes_since=partial(self.changes_since, top),
             uncommitted_files=lambda: self.uncommitted(top),
+            uncommitted_beside_merge=lambda: self.uncommitted_beside_merge(top),
             branch_files=lambda: differs(
                 self.base(self.at("main"), self.head(top)).tree, self.head(top).tree
             ),

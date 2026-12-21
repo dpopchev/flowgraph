@@ -22,13 +22,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2160"
-state = "started"
+state = "completed"
 title = "Add FILES to the lint target of the Makefile"
 description = "Changes mk/python.mk: a variable FILES, empty by default, and the lint target in two forms chosen when make reads the file. With no FILES the two recipe lines of today and their done line. With FILES the recipe reads the value as a shell writes it (a path with a space in quotes, as shlex writes it), keeps the files that end in py or pyi, runs ruff check and then ruff format --check on them and fails when either fails; with no Python file among them it runs nothing and says so in its done line. The help line of the target names FILES. A comment above the variable says who gives FILES in that form (S-0373#1). Read only: Makefile. Out of bounds: every other file; no page shows the text the target prints."
 check = "bash -c 'd=$(mktemp -d); printf \"import os\\n\" > \"$d/bad.py\"; printf \"x = 1\\n\" > \"$d/good.py\"; echo hi > \"$d/n.md\"; make lint FILES=\"$d/good.py $d/n.md\" && ! make lint FILES=\"$d/bad.py\"'"
 expected_output = "mk/python.mk carries the result: make lint with FILES runs the ruff check and the ruff format check on the Python files of FILES alone and leaves every other file out; with no FILES it checks every file as today"
 created = 2026-12-21 10:57:54+00:00
 started = 2026-12-21 10:58:39+00:00
+completed = 2026-12-21 10:59:31+00:00
+commit = "51ce4e7107db36a98cfe1fc34f22047d3277c7ca"
 
 [[tasks]]
 id = "T-2161"

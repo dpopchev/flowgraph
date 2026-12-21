@@ -1,0 +1,16 @@
+id = "B-0249"
+state = "backlog"
+title = "The plan of fgraph release says Stories for more than one Story"
+description = "Seen by the coordinator on 2026-12-21 in the plan of this record after S-0372 landed (\"S-0370, S-0371, S-0372 are Storys\") and run as written here in a throwaway repository. The plural of a kind in the line of the plan is made by adding an s; a Bug and an Upkeep read right. The same words may stand in other lines that name kinds; the drafter looks for them."
+about = [
+    "release",
+]
+complexity = "low"
+created = 2026-12-21 10:14:34+00:00
+filed_during = "S-0370"
+
+[criterion]
+observed = "fgraph release exits 0 and prints \"next v0.1.0 (minor: S-0001, S-0002 are Storys); tag with --yes, --patch, --minor or --version\"."
+expected = "fgraph release exits 0 and prints \"next v0.1.0 (minor: S-0001, S-0002 are Stories); tag with --yes, --patch, --minor or --version\"."
+steps = "git init -b main\nfgraph init\nfgraph config set development.enabled true\nfgraph config set development.gate true\nfgraph add story \"Writes a\" --given g --when w --then t --complexity low\nfgraph add task \"Write a\" --parent S-0001 --output \"created: a.txt\" --check \"test -f a.txt\"\nfgraph add story \"Writes b\" --given g --when w --then t --complexity low\nfgraph add task \"Write b\" --parent S-0002 --output \"created: b.txt\" --check \"test -f b.txt\"\nREPO=$PWD\nfgraph start S-0001\ncd \"$REPO.worktrees\"/S-0001-*\nfgraph start T-0001\necho a > a.txt\nfgraph commit T-0001 --message \"feat: write a\"\nfgraph complete T-0001 --commit \"$(git rev-parse HEAD)\"\ncd \"$REPO\"\nfgraph land S-0001 --message \"feat: write a\"\nfgraph verify S-0001 --yes ran\nfgraph start S-0002\ncd \"$REPO.worktrees\"/S-0002-*\nfgraph start T-0002\necho b > b.txt\nfgraph commit T-0002 --message \"feat: write b\"\nfgraph complete T-0002 --commit \"$(git rev-parse HEAD)\"\ncd \"$REPO\"\nfgraph land S-0002 --message \"feat: write b\"\nfgraph verify S-0002 --yes ran\nfgraph release"
+seen_on = "18c04ea33"

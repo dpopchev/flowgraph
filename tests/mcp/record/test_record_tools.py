@@ -25,8 +25,14 @@ def argv(name: str, **arguments: Any) -> list[str]:
     return command_of(tool(name), {"directory": DIRECTORY, **arguments}).argv
 
 
-def test_the_record_tools_are_release_goal_config_show_and_config_set() -> None:
-    assert [each.name for each in RECORD_TOOLS] == ["release", "goal", "config_show", "config_set"]
+def test_the_record_tools_are_release_goal_config_show_config_set_and_config_unset() -> None:
+    assert [each.name for each in RECORD_TOOLS] == [
+        "release",
+        "goal",
+        "config_show",
+        "config_set",
+        "config_unset",
+    ]
 
 
 def test_a_release_runs_release() -> None:

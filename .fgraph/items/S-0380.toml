@@ -15,11 +15,11 @@ when = "the tool config_unset is called with a key"
 
 [[criterion.cases]]
 input = "status.backlog"
-output = "the key cleared and shown as none; the answer is what fgraph config unset status.backlog prints"
+output = "the key cleared and back at its default, shown as 5; the answer is what fgraph config unset status.backlog prints, unset status.backlog = 5"
 
 [[criterion.cases]]
 input = "a key the tool config_set refuses, as tracker.area or development.gate"
-output = "refused as an error of the tool, in the words of that tool with the fgraph config unset command to type; the configuration unchanged"
+output = "refused as an error of the tool, refused: KEY is the developer's to clear; run fgraph config unset KEY yourself, with the key in both places; the configuration unchanged"
 
 [[criterion.cases]]
 input = "a word that is no key of the configuration"
@@ -28,3 +28,7 @@ output = "the refusal of the command, as an error of the tool"
 [[criterion.cases]]
 input = "a key that holds no value"
 output = "what the command prints for it, as the command does"
+
+[[criterion.cases]]
+input = "a key that begins with a dash"
+output = "refused as no key of the configuration, in the words of Q-0031#1; no command run"

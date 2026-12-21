@@ -68,3 +68,18 @@ created = 2026-12-21 09:18:07+00:00
 started = 2026-12-21 09:28:08+00:00
 completed = 2026-12-21 09:32:15+00:00
 commit = "3362f63f881777462bf12c30539942cca5bd8775"
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph tracker pull takes --keep as another way to write --resolution record and --take as another way to write --resolution tracker, and nothing more: two of the three together are refused with exit 2 and nothing written, and what each answer does stays with S-0285#1, S-0285#4 and S-0364#1. Why: the developer asked to decide a drift fast, by one word (F-0061). keep and take were chosen from the words the developer offered, since ours and theirs do not say which side is which. Not taken: ours and theirs; a prompt at the terminal; a choice per field. Asked by the developer on 2026-12-21, the words chosen by the coordinator."
+noted = 2026-12-21 09:37:01+00:00
+mark = "standing"
+side = "project"
+about = [
+    "tracker",
+    "drift",
+    "resolution",
+]
+governs = [
+    "src/flowgraph/parser/tracker.py",
+]

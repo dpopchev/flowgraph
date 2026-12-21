@@ -14,6 +14,11 @@ agent = "sonnet-s0370"
 commit = "991d2f0be"
 filed_during = "S-0333"
 
+[verified]
+answer = "yes"
+text = "Run on main after the landing (fgraph 0.70.0 with it) by the coordinator, in one throwaway repository through real landings and releases. Given built: S-0001 \"Tag the release\", When fgraph release --yes is run, landed; fgraph release --yes tagged v0.1.0 and printed \"S-0001 is verified on the run of v0.1.0: ...\"; S-0002 landed and verified. Invariant 1: fgraph release printed \"next v0.2.0 (minor: S-0002 is a Story); tag with --yes, --patch, --minor or --version\" then \"S-0001 Tag the release was let through by an earlier release with no answer: keep the answer with fgraph verify S-0001 --yes TEXT or --no TEXT\", exit 0, tags still v0.1.0 alone. Invariant 2: fgraph release --yes printed \"tagged v0.2.0 at b4cadb3\" and the same line, exit 0, tags v0.1.0 v0.2.0. Invariant 3: after fgraph verify S-0001 --yes and S-0003 landed and verified, fgraph release printed \"next v0.3.0 (minor: S-0003 is a Story); ...\" alone, exit 0. Invariant 4: S-0004, When w, landed with no answer and held by a tag v0.3.0 made by hand, then S-0005 landed and verified: fgraph release printed \"next v0.4.0 (minor: S-0005 is a Story); ...\" alone, exit 0, S-0004 still verified no. Gate of the landing passed."
+on = 2026-12-21 09:26:20+00:00
+
 [criterion]
 given = "A record whose last release let through, with no answer of fgraph verify, a Story whose When is fgraph release --yes, and where one more Story has landed and been verified since that tag"
 when = "fgraph release is run"

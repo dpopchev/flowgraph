@@ -39,3 +39,13 @@ about = [
 supersedes = [
     "B-0246#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A word named after Read only: in the description of a Task is left out of the start overlap, in either of the two Tasks: with the steps of B-0246, fgraph start S-0002 exits 0 where the Task of S-0002 alone, the Task of S-0001 alone or both name example.com after Read only:, and exits 2 with today's line where neither does. From the refused state, fgraph amend T-0002 --description \"Changes f2.txt. Read only: example.com.\" on main exits 0 and the start then passes. The line is the constant HELD of src/flowgraph/development/overlap.py, its Feature form FEATURE_HELD beside it; tests/development/overlap/test_shared_files.py, tests/development/overlap/test_feature_files_free.py, tests/functional/test_start_overlap.py, docs/reference.md and docs/domain-model.md quote it. Run by drafter sonnet-b0246 on 2026-12-21 on main at 92e109721, in four throwaway repositories."
+noted = 2026-12-21 08:53:53+00:00
+side = "process"
+about = [
+    "task",
+    "development",
+]

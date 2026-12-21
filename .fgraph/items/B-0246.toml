@@ -1,5 +1,5 @@
 id = "B-0246"
-state = "backlog"
+state = "started"
 title = "The refusal of a start for a name two work items share says to name it after Read only: where no Task changes it"
 description = "From the open finding B-0226#1, changed on the word of the developer of 2026-12-21 (hint, B-0246#2): the start overlap keeps reading a dotted word as a file, since no rule of shape tells a host from a new file, and its refusal names the way round that works today (B-0246#3). In scope: the line of a work item (HELD) and the line of a Feature start for the same cause (FEATURE_HELD), which ends alike, both in src/flowgraph/development/overlap.py, with the tests and the docs that quote them. Out of scope: which words the overlap reads as files; what fgraph commit and fgraph complete read as named; the limits kept open in B-0226#4."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-21 04:54:46+00:00
+started = 2026-12-21 08:59:49+00:00
+agent = "haiku-b0246"
 filed_during = "B-0226"
 
 [criterion]

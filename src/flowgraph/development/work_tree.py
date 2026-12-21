@@ -123,6 +123,8 @@ class WorkTree:
     uncommitted_files: Callable[[], list[str]] = lists_no_change
     """uncommitted_files() -> the paths from the top, sorted, once each: tracked and differing
     from HEAD, and untracked not ignored | refuses: a repository with no commit."""
+    uncommitted_beside_merge: Callable[[], list[str]] = lists_no_change
+    """uncommitted_beside_merge() -> uncommitted_files, the files a held merge staged left out."""
     branch_files: Callable[[], list[str]] = lists_no_change
     """branch_files() -> the paths the commits of this branch changed since it left main, sorted
     | refuses: there is no branch main (B-0059)."""
@@ -198,6 +200,7 @@ def open_git(directory: Path) -> WorkTree | None:
         source_files=partial(tree_git.source_files, top),
         changes_since=partial(since_git.changes_since, top),
         uncommitted_files=partial(uncommitted_git.uncommitted_files, top),
+        uncommitted_beside_merge=partial(uncommitted_git.uncommitted_beside_merge, top),
         branch_files=partial(uncommitted_git.branch_files, top, MAIN),
         landing=LandingSteps(
             merge=partial(git.merge_uncommitted, top),

@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from flowgraph.development.git_command import run_git
+from flowgraph.development.git_command import GitError, run_git
 
 
 def uncommitted_files(work_tree: Path) -> list[str]:
@@ -14,6 +14,28 @@ def uncommitted_files(work_tree: Path) -> list[str]:
     with no commit.
     """
     tracked = run_git(work_tree, "diff", "--name-only", "--no-renames", "-z", "HEAD")
+    untracked = run_git(
+        work_tree, "ls-files", "--others", "--exclude-standard", "--full-name", "-z"
+    )
+    parts = (*tracked.split("\0"), *untracked.split("\0"))
+    return sorted({part for part in parts if part})
+
+
+def uncommitted_beside_merge(work_tree: Path) -> list[str]:
+    """Adapter: the files changed in the work tree beside the merge it holds, as paths from its top.
+
+    While MERGE_HEAD exists the tracked files are compared with the tree the merge gives
+    (git merge-tree --write-tree HEAD MERGE_HEAD) in place of HEAD, so what the merge staged is
+    left out and a file changed beside it or after it is named; the files git neither tracks nor
+    ignores are listed as uncommitted_files does. With no merge held, or one in conflict that
+    gives no tree, it answers as uncommitted_files (B-0248).
+    """
+    try:
+        run_git(work_tree, "rev-parse", "--quiet", "--verify", "MERGE_HEAD")
+        tree = run_git(work_tree, "merge-tree", "--write-tree", "HEAD", "MERGE_HEAD")
+    except GitError:
+        return uncommitted_files(work_tree)
+    tracked = run_git(work_tree, "diff", "--name-only", "--no-renames", "-z", tree.split()[0])
     untracked = run_git(
         work_tree, "ls-files", "--others", "--exclude-standard", "--full-name", "-z"
     )

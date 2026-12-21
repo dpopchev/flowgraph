@@ -1272,7 +1272,7 @@ main or from the worktree, else the work tree of the record. The read is `not_na
 `src/flowgraph/brief/not_named.py`, the files listed by `uncommitted_files` of
 `src/flowgraph/development/uncommitted_git.py`. With a worktree, the brief also reads the checkout
 of main: `dirty_checkout` of `src/flowgraph/development/checkout_dirty.py`, the files
-`uncommitted_files` lists in the work tree on main, those under the directory of the record left
+`uncommitted_beside_merge` lists in the work tree on main, those under the directory of the record left
 out, named or not, said as the warning of the view, each on its line as `checkout of main: <path>`
 (`dirty_checkout_of` and `dirty_checkout_document` of `src/flowgraph/brief/not_named.py`, B-0051).
 It writes nothing and is not conditioned on
@@ -1313,10 +1313,10 @@ main: the files it holds changed and not committed, those under the directory of
 out, are named by one warning line, `fgraph: warning: the checkout of main holds changes not
 committed: <files> -- the commit of T-0001 leaves them where they are`, exit 0 and the commit
 made; a path git ignores is never named. A landing that runs its gate on main holds its merge
-there, so a commit made in a worktree meanwhile may print this warning for the files of that merge;
-fgraph does not tell it from an edit of a person. The read is `dirty_checkout` of
-`src/flowgraph/development/checkout_dirty.py`, the files `uncommitted_files` lists in the work
-tree on main; it is asked only off main (B-0049).
+there; the files of that merge are left out, and a file changed beside it or after it is named,
+as is any file when the merge is in conflict (B-0248). The read is `dirty_checkout` of
+`src/flowgraph/development/checkout_dirty.py`, the files `uncommitted_beside_merge` lists in the
+work tree on main; it is asked only off main (B-0049).
 
 `fgraph scope PATH` answers by its exit status whether the brief of the started Task names a path;
 a hook asks it before a write. It is `path_scope` of `src/flowgraph/brief/path_scope.py`, a view:

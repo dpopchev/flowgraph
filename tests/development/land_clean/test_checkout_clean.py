@@ -35,6 +35,7 @@ def opening(changed: list[str]) -> OpenGit:
         find_worktree=never,
         find_worktrees=never,
         uncommitted_files=lambda: changed,
+        uncommitted_beside_merge=lambda: changed,
     )
     return lambda _: work_tree
 

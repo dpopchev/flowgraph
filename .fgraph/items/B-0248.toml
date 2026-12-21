@@ -20,21 +20,27 @@ seen_on = "0.70.0"
 
 [[tasks]]
 id = "T-2150"
-state = "backlog"
+state = "completed"
 title = "Add the read of the uncommitted files beside a held merge to the port of the work tree"
 description = "Changes src/flowgraph/development/uncommitted_git.py: the adapter uncommitted_beside_merge(work_tree), which while MERGE_HEAD exists compares the tracked files with the tree of git merge-tree --write-tree HEAD MERGE_HEAD (git diff --name-only --no-renames -z TREE) plus the files not tracked as today, falls back to HEAD where merge-tree gives no tree, and answers as uncommitted_files with no merge held. Changes src/flowgraph/development/work_tree.py: a field uncommitted_beside_merge of WorkTree, a callable that answers a list of paths, its default lists_no_change, its docstring, and its wiring in open_git; the module is at 246 lines of the 250 allowed: if the field does not fit, block the Task and report, split nothing. Changes tests/functional/fake_git.py: FakeGit.uncommitted_beside_merge(top), which compares read_tree(top) with self.held[0] when a merge is held, else with the tree of HEAD, with the ignore filter of uncommitted, wired into the fake WorkTree beside uncommitted_files. New test file tests/development/commit/test_uncommitted_beside_merge.py: real git in tmp_path, a case per fact of the expected output, and a case on the fake. Read only: src/flowgraph/development/git_command.py, src/flowgraph/development/no_steps.py, tests/development/commit/test_uncommitted_files.py. Out of bounds: every other file."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/development/commit/test_uncommitted_beside_merge.py'"
 expected_output = "src/flowgraph/development/uncommitted_git.py carries uncommitted_beside_merge: in a repository of real git with a held merge it lists a file not tracked, a file a person staged and a file of the merge changed after the merge staged it, and no file the merge staged; with no merge held it answers as uncommitted_files; with a merge in conflict it lists every changed file."
 created = 2026-12-21 06:34:31+00:00
+started = 2026-12-21 06:35:06+00:00
+completed = 2026-12-21 06:36:35+00:00
+commit = "7958bbd2cb60743dca71f0d51913cb8e83f07a6f"
 
 [[tasks]]
 id = "T-2151"
-state = "backlog"
+state = "completed"
 title = "Read the checkout of main beside a held merge in the warning of a commit"
 description = "Changes src/flowgraph/development/checkout_dirty.py: dirty_checkout reads checkout.uncommitted_beside_merge() in place of checkout.uncommitted_files(), and its docstring says a held merge is left out. New test file tests/functional/test_commit_checkout_merge_held.py, built like tests/functional/test_commit_checkout_dirty.py on FakeGit with a merge held: the files of the merge give no warning and the committed line is printed alone; c.txt written in main is named alone; a file of the merge changed again is named; a merge held by hand, clean and untouched, says nothing. Changes tests/development/checkout_dirty/test_dirty_checkout.py, tests/brief/test_not_named.py, tests/development/commit_task/test_commit_task.py and tests/development/land_clean/test_checkout_clean.py: each fake WorkTree gives uncommitted_beside_merge the list it gave uncommitted_files, and no assertion changes. Changes docs/reference.md: the paragraph of the warning, about lines 3213 to 3219, says the merge a landing holds is left out and a file changed beside it or after it is named, and that a merge held by hand, untouched, is silent as well; its example stays. Changes docs/domain-model.md: the same sentences, about lines 1315 to 1319 and 1274 to 1277, name the new read. As the last Task it may mend a failure of the gate in the files of T-2150: src/flowgraph/development/uncommitted_git.py, src/flowgraph/development/work_tree.py, tests/functional/fake_git.py, tests/development/commit/test_uncommitted_beside_merge.py. Read only: src/flowgraph/development/commit_task.py, src/flowgraph/development/land_clean.py, src/flowgraph/brief/not_named.py, tests/functional/test_commit_checkout_dirty.py. Out of bounds: every other file."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_commit_checkout_merge_held.py && ! grep -qF \"fgraph does not tell it from an edit\" docs/reference.md'"
 expected_output = "src/flowgraph/development/checkout_dirty.py carries the result: a commit in a worktree while a landing holds its merge in main exits 0 and prints the committed line alone; with c.txt written in main the warning names c.txt alone; docs/reference.md no longer says that fgraph does not tell the merge from an edit."
 created = 2026-12-21 06:34:41+00:00
+started = 2026-12-21 06:36:36+00:00
+completed = 2026-12-21 06:42:25+00:00
+commit = "188895247c70f6f714b00925a0411bb7da728a39"
 
 [[knowledge]]
 kind = "finding"

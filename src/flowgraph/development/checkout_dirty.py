@@ -16,7 +16,8 @@ def dirty_checkout(record: Path, open_git: OpenGit) -> list[str]:
     """The files changed and not committed in the checkout of main, as paths from its top.
 
     The checkout is the work tree of the record when that is on main, else the work tree of main
-    that the work tree of the record finds; [] when the record is in no work tree, no work tree is
+    that the work tree of the record finds; the files a held merge staged are left out, as a
+    landing holds one there (B-0248); [] when the record is in no work tree, no work tree is
     on main, or open_git opens none at the checkout.
     """
     work_tree = open_git(record)
@@ -30,4 +31,4 @@ def dirty_checkout(record: Path, open_git: OpenGit) -> list[str]:
     if checkout is None:
         return []
     home_record = checkout.path / record.resolve().relative_to(work_tree.path.resolve())
-    return outside_record(checkout.uncommitted_files(), home_record, checkout.path)
+    return outside_record(checkout.uncommitted_beside_merge(), home_record, checkout.path)

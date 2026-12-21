@@ -1,0 +1,18 @@
+id = "B-0248"
+state = "backlog"
+title = "A commit in a worktree names no file of a merge that a landing holds in main"
+description = "From the open finding S-0360#1: with the writes of two directories side by side, a lane meets this warning at every landing of its session. Of the two ways S-0360#1 names, silencing the warning while main holds any merge was left out, since it silences the merge of a person too; how a merge of a landing is told apart is the drafter's."
+about = [
+    "landing",
+    "gate",
+    "lane",
+]
+complexity = "medium"
+created = 2026-12-21 04:54:49+00:00
+filed_during = "S-0360"
+
+[criterion]
+observed = "While fgraph land of one work item holds its merge in the checkout of main, during its gate, fgraph commit of a Task of another work item warns that the checkout of main holds changes not committed and names the files of that merge. Seen by lane sonnet-q0029 on 2026-12-18; the code that reads it, git diff --name-only HEAD of main in src/flowgraph/development/checkout_dirty.py, is unchanged on 0.70.0. The exact line was not kept: the drafter runs the steps and the coordinator writes it here."
+expected = "The commit names no file of the merge a landing holds in main; a file edited in main beside that merge, staged or not, is still named."
+steps = "git init -b main\nfgraph init\nfgraph config set development.enabled true\nfgraph config set development.gate \"sleep 30\"\nfgraph add story \"Writes a\" --given g --when w --then t --complexity low\nfgraph add task \"Write a\" --parent S-0001 --output \"created: a.txt\" --check \"test -f a.txt\"\nfgraph add story \"Writes b\" --given g --when w --then t --complexity low\nfgraph add task \"Write b\" --parent S-0002 --output \"created: b.txt\" --check \"test -f b.txt\"\nfgraph start S-0001\nfgraph start S-0002\ncd ../$(basename $OLDPWD).worktrees/S-0001-*\nfgraph start T-0001\necho a > a.txt\nfgraph commit T-0001 --message \"feat: write a (S-0001, T-0001)\"\nfgraph complete T-0001 --commit $(git rev-parse HEAD)\ncd -\nfgraph land S-0001 --message \"feat: write a (S-0001)\" &\nsleep 5\ncd ../$(basename $PWD).worktrees/S-0002-*\nfgraph start T-0002\necho b > b.txt\nfgraph commit T-0002 --message \"feat: write b (S-0002, T-0002)\""
+seen_on = "0.70.0"

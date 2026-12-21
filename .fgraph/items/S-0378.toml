@@ -46,9 +46,10 @@ commit = "f51e2487d0b140098315d457ce49d5d7fd140f27"
 
 [[tasks]]
 id = "T-2168"
-state = "backlog"
+state = "started"
 title = "Name the keys of the tracker in the pages that list the keys the tool config_set refuses"
 description = "Changes docs/reference.md (the paragraph on the tool config_set, near line 5251), docs/agents.md (the line of the tool config_set, near line 77) and docs/domain-model.md (the paragraph on the held keys, near line 1853): the list of the refused keys takes the six keys of the first case of S-0378 after the key of the release approver, written so that the last two read \"tracker.team and tracker.iteration\" once backticks and line breaks are taken away, which is what the check reads. docs/reference.md says in one sentence why they are held and the known limit: the refusal binds a session that holds the tools alone, and a session with a shell can still type fgraph config set. As the last Task it also names the files of the first, changed here only if the gate fails in one of them: src/flowgraph/mcp/record.py, tests/mcp/record/test_record_held_tracker.py, tests/mcp/record/test_record_tools.py. Read only: tests/functional/test_agents.py, tests/across/test_keys_in_docs.py. Out of bounds: every other file."
 check = "bash -c 'for f in docs/reference.md docs/agents.md docs/domain-model.md; do tr -d \"\\140\" < \"$f\" | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"tracker.team and tracker.iteration\" || exit 1; done'"
 expected_output = "docs/reference.md, docs/agents.md and docs/domain-model.md carry the result: each list of the keys the tool refuses ends with the six keys of the first case of S-0378, in its order, the last two joined by the word and; docs/reference.md also says the limit, that a session with a shell can still type the command"
 created = 2026-12-21 11:38:40+00:00
+started = 2026-12-21 11:41:32+00:00

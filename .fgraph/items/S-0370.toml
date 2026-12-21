@@ -30,3 +30,16 @@ about = [
     "completed",
     "release",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "S-0370 is narrowed to the release: the next fgraph release names each Story an earlier release let through that still holds no answer of fgraph verify, and fgraph status gets no mark. Why: S-0370#1 counted 72 old completed items with no answer, 41 Stories, 20 Bugs and 11 Upkeeps, that a mark would carry at once, while fgraph release already holds every item completed since the last tag with no answer but the Story S-0333#6 lets through, the one case S-0333#5 was about. Not taken: the mark and a count in the heading of Completed for all 72 (all); leaving it (stop). Decided by the developer on 2026-12-21 (narrow)."
+noted = 2026-12-21 08:50:44+00:00
+side = "project"
+about = [
+    "release",
+    "completed",
+]
+supersedes = [
+    "S-0370#1",
+]

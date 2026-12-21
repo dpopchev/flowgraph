@@ -12,6 +12,11 @@ completed = 2026-12-21 18:15:02+00:00
 agent = "haiku-s0379"
 commit = "284d72d99"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on 2026-12-21 on main after the landing at 284d72d99 (gate 12843 passed), in a throwaway repository with tracker.area set to an area. (1) fgraph config set tracker.area none: exit 2, \"fgraph: error: tracker.area is \"none\": none is how a key that is not set is shown; fgraph config unset tracker.area clears it\"; fgraph config show still holds the area, no file changed. (2) fgraph config set delivery.tag none: exit 0, \"set delivery.tag = \"none\"\". (3) fgraph config unset tracker.area: exit 0, \"unset tracker.area = none\", shown as none. (4) the tool config_set of the server with tracker.tag-new and none: an error of the tool with the same line for that key; with the value fresh it is set. Every case holds."
+on = 2026-12-21 18:15:28+00:00
+
 [criterion]
 given = "A record whose configuration holds tracker.area set to an area"
 when = "fgraph config set is run with the value none"

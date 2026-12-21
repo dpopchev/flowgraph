@@ -38,12 +38,13 @@ output = "refused as no ref of a line, in the words of Q-0031#1; no command run"
 
 [[tasks]]
 id = "T-2185"
-state = "backlog"
+state = "started"
 title = "Add the tool place to the move tools of fgraph mcp"
 description = "Changes src/flowgraph/mcp/moves.py, src/flowgraph/mcp/tools.py, tests/mcp/moves/test_place_tool.py (new), tests/mcp/moves/test_move_tools.py, tests/mcp/tools/test_listed_size.py and docs/agents.md.\nsrc/flowgraph/mcp/moves.py (188 lines, limit 250): a model of arguments with the directory, the ref and the side; the ref declared as a positional word of the kind ref; the side a closed set of the two words project and process, so a third word is refused by the arguments; an argv function that builds the command place with the side as its option and the ref as its word; the Tool place added to MOVE_TOOLS after note, the tuple the server already spreads into the tools it serves, as a write.\nsrc/flowgraph/mcp/tools.py: DASH_KINDS gains the kind ref, so a ref that begins with a dash is refused as \"refused: X is no ref of a line: a ref does not begin with a dash\" (Q-0031#1).\ntests/mcp/moves/test_place_tool.py: the argv for project and for process, the refusal of a ref that begins with a dash, the side refused by the arguments, the required fields. tests/mcp/moves/test_move_tools.py: the names of MOVE_TOOLS gain place after note. tests/mcp/tools/test_listed_size.py: CEILING is raised to the size measured with the tool (21849 in the draft, a growth of 417), with its comment line (B-0154#2). docs/agents.md: one line for the tool, after that of note, which a test of the page demands.\nWrite the new test file first and see it fail.\nRead only: src/flowgraph/mcp/stdio.py, tests/functional/test_agents.py\nOut of bounds: fgraph place on the command line; src/flowgraph/mcp/stdio.py, which holds 247 lines and does not grow."
 check = "uv run pytest -q tests/mcp/moves/test_place_tool.py tests/mcp/moves/test_move_tools.py tests/mcp/tools/test_listed_size.py tests/functional/test_agents.py"
 expected_output = "created: tests/mcp/moves/test_place_tool.py, its tests passing: the tool place of src/flowgraph/mcp/moves.py sets the side of a knowledge line, and refuses a ref that begins with a dash and a side that is neither project nor process"
 created = 2026-12-21 19:10:09+00:00
+started = 2026-12-21 19:11:05+00:00
 
 [[tasks]]
 id = "T-2186"

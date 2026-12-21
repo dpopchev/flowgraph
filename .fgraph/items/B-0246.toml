@@ -26,3 +26,16 @@ about = [
     "task",
     "development",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The start overlap keeps reading a dotted word as a file, and its refusal is to say what to do when the shared word is no file: name it after Read only: in the Task. Why: B-0246#1 found no rule of shape that tells a host or a module path from a new file (example.com and report.csv, os.path and a.py), and the overlap of a new file is not weakened. Not taken: a list of endings or of verbs a person keeps; removing B-0246 (remove); leaving it (stop). Not shown yet: that a word after Read only: is left out of the overlap, checked before B-0246 is rewritten. Decided by the developer on 2026-12-21 (hint)."
+noted = 2026-12-21 08:50:45+00:00
+side = "process"
+about = [
+    "task",
+    "development",
+]
+supersedes = [
+    "B-0246#1",
+]

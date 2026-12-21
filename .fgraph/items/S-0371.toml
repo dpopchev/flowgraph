@@ -16,6 +16,11 @@ completed = 2026-12-21 09:36:19+00:00
 agent = "sonnet-s0371"
 commit = "7b18e2de5"
 
+[verified]
+answer = "yes"
+text = "Run on main at 7b18e2de5 (fgraph 0.70.0 with the landing) by the coordinator. Cases 1 to 3 on the fake tracker of the tests, no real tracker called: tests/tracker/test_pull_keep_take.py, 13 passed, among them keep puts the counterpart back and lists the other as asked, keep writes what --resolution record writes, take takes the title and lists the other as asked, take with no id takes every item and lists what --resolution tracker lists, and a removal answered by each word. Cases 4 and 5 on the command line in a throwaway repository: fgraph tracker pull S-0001 --keep --take printed \"fgraph tracker pull: error: argument --take: not allowed with argument --keep\", exit 2; fgraph tracker pull S-0001 --keep --resolution tracker printed \"fgraph tracker pull: error: argument --resolution: not allowed with argument --keep\", exit 2; the head and the files as before. The help of the pull names --keep \"answer as --resolution record: put the counterpart back\" and --take \"answer as --resolution tracker: take the text of the counterpart\". Gate of the landing: 12684 passed."
+on = 2026-12-21 09:36:59+00:00
+
 [criterion]
 given = "A record with a tracker under tracker.resolution-text ask, where the titles of the counterparts of S-0002 and of S-0003 were edited in the tracker since the last push"
 when = "fgraph tracker pull is run with --keep or with --take"

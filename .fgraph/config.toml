@@ -24,7 +24,7 @@ driver = "agent"
 # The paths two started items may both name, separated by commas.
 # shared_paths = "README.md, docs/"
 # The command line a completion runs on a Task's files; none until set with fgraph config set.
-# lint = none
+lint = "uv ruff check --force-execlude"
 
 [delivery]
 # Push main once a landing is whole.
@@ -37,13 +37,17 @@ bump = "uv version {version}"
 install = "make wheel install"
 # When the install runs: landing-and-release, or release alone.
 install_at = "release"
+# How the remote main takes main: push, or pull-request (fgraph record push).
+# main = "push"
+# Who approves a release: agent, or developer (fgraph release --approved).
+# approver = "agent"
 
 # [archive]
 # The path of the .board/ of board 1 the record points at; none until set with fgraph config set.
 # board = none
 
 [limits]
-# The most work items started; none until set with fgraph config set.
+# The most work items started at once, or all: 3 where parallel is not set.
 started = 3
 # The most work items an agent holds; none until set with fgraph config set.
 # agent = none
@@ -57,6 +61,12 @@ backlog = 5
 # completed = 5
 # How many lines status lists of the removed bucket, or all.
 # removed = 5
+# How many lines status lists of the open risks, or all.
+# risks = 5
+# How many lines status lists of the notes of the inbox, or all.
+# inbox = 5
+# How many lines status lists of the outside items in progress, or all.
+# outside = 5
 
 # [watch]
 # The buckets a frame of watch shows, separated by commas.
@@ -79,6 +89,8 @@ zone = "Europe/Sofia"
 # type-spike = none
 # The type of the counterpart of an Upkeep; none until set with fgraph config set.
 # type-upkeep = none
+# The type of the counterpart of a Risk; none until set with fgraph config set.
+# type-risk = none
 # The state of the counterpart of an item in backlog; none until set with fgraph config set.
 # state-backlog = none
 # The state of the counterpart of an item in-progress; none until set with fgraph config set.
@@ -87,6 +99,14 @@ zone = "Europe/Sofia"
 # state-completed = none
 # The state of the counterpart of a removed item; none until set with fgraph config set.
 # state-removed = none
+# Further states read as backlog, by commas; none until set with fgraph config set.
+# state-backlog-also = none
+# Further states read as in progress, by commas; none until set with fgraph config set.
+# state-in-progress-also = none
+# Further states read as completed, by commas; none until set with fgraph config set.
+# state-completed-also = none
+# Further states read as removed, by commas; none until set with fgraph config set.
+# state-removed-also = none
 # The area path every counterpart is put in; none until set with fgraph config set.
 # area = none
 # The iteration path every counterpart is put in; none until set with fgraph config set.
@@ -107,6 +127,8 @@ zone = "Europe/Sofia"
 # tag-spike = none
 # The tag of the counterpart of an Upkeep; none until set with fgraph config set.
 # tag-upkeep = none
+# The tag of the counterpart of a Risk; none until set with fgraph config set.
+# tag-risk = none
 # The tag a blocked counterpart carries.
 # tag-blocked = "blocked"
 # The tag an item of the tracker carries to be listed as new.

@@ -48,7 +48,7 @@ def tracker_command(
         "taken off; list each item tagged tracker.tag-new that no item names, with its "
         "fgraph add line, nothing written; print one line per item taken, put back, removed, "
         "blocked or unblocked, then each drift asked, then each counterpart gone, then each new "
-        "item",
+        "item; an asked drift is answered by --keep or --take",
     )
     pull.add_argument(
         "ids",
@@ -57,11 +57,26 @@ def tracker_command(
         help="answer the drift of the Feature or work item of that id alone, once per id; the "
         "drift of every other is listed as asked; every item for none",
     )
-    pull.add_argument(
+    answer = pull.add_mutually_exclusive_group()
+    answer.add_argument(
         "--resolution",
         choices=(Resolution.RECORD.value, Resolution.TRACKER.value),
         metavar="record|tracker",
         help="the answer of this run in place of tracker.resolution-text: record puts the "
         "counterpart back, tracker takes its text",
+    )
+    answer.add_argument(
+        "--keep",
+        dest="resolution",
+        action="store_const",
+        const=Resolution.RECORD.value,
+        help="answer as --resolution record: put the counterpart back",
+    )
+    answer.add_argument(
+        "--take",
+        dest="resolution",
+        action="store_const",
+        const=Resolution.TRACKER.value,
+        help="answer as --resolution tracker: take the text of the counterpart",
     )
     return tracker, {"plan": plan, "push": push, "drift": drift, "pull": pull}

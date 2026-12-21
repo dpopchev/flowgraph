@@ -13,6 +13,11 @@ completed = 2026-12-21 19:00:08+00:00
 agent = "haiku-s0380"
 commit = "93b4bdf5e"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on 2026-12-21 on main after the landing at 93b4bdf5e (gate 12884 passed), through the server of main (38 tools listed) in a throwaway repository with status.backlog set to 7 and tracker.area set to an area. config_unset with status.backlog: \"unset status.backlog = 5\", shown as 5 after. With tracker.area: an error of the tool, \"refused: tracker.area is the developer's to clear; run `fgraph config unset tracker.area` yourself\", the area still set after; with development.gate the same line for that key. With a word that is no key: the error of the command, \"fgraph: error: nosuchkey is no key of the configuration\". With tracker.state-backlog, which holds no value: \"unset tracker.state-backlog = none\". With the key -x: \"refused: -x is no key of the configuration: a key does not begin with a dash\". Every case holds."
+on = 2026-12-21 19:00:35+00:00
+
 [criterion]
 given = "A record whose configuration holds status.backlog set to 7 and tracker.area set to an area, and a session connected to fgraph mcp"
 when = "the tool config_unset is called with a key"

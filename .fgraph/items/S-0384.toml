@@ -52,3 +52,13 @@ created = 2026-12-21 20:48:29+00:00
 started = 2026-12-21 21:01:02+00:00
 completed = 2026-12-21 21:09:30+00:00
 commit = "0fedd31f763a81ee46df2d1988b4c21c5282413c"
+
+[[knowledge]]
+kind = "decision"
+text = "Every command, action and group of fgraph prints in its help a description of what it does, one sentence in the words the reference page has for it, and a test that walks the command line fails for a path that holds none, so a command is never added without one. The descriptions of the commands that had none live in one table, src/flowgraph/parser/said.py, set where the command line is built; a command whose parser holds its own description keeps it there. Why: 44 of the 52 paths printed a usage line and their options alone, so the help did not say what a command was for. Not taken: a description on each call that builds a command, which the file of the item commands has no lines left for; building the descriptions of the tools of fgraph mcp from these, whose size is pinned. Found by the review before 0.72.0 and the draft of S-0384; landed at 1db0dc33f on 2026-12-21."
+noted = 2026-12-21 21:18:57+00:00
+mark = "standing"
+side = "project"
+governs = [
+    "src/flowgraph/parser/said.py",
+]

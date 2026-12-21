@@ -6578,6 +6578,12 @@ fgraph config show
 # tracker.team = none
 ```
 
+The value `none` is refused for a key of free text, such as `tracker.area`:
+none is how a key that is not set is shown, so `fgraph config set tracker.area none`
+refuses with `tracker.area is "none": none is how a key that is not set is shown; fgraph config unset tracker.area clears it`
+and exit 2, nothing written. `fgraph config unset tracker.area` clears the key. A key that holds
+`none` as one of its own words, `delivery.tag`, is set as before.
+
 VALUE is a text, read by what its key takes and never guessed from the text,
 so `fgraph config set development.gate true` names the command `true`:
 

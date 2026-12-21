@@ -25,12 +25,13 @@ invariants = [
 
 [[tasks]]
 id = "T-2163"
-state = "backlog"
+state = "started"
 title = "Write the example of an asked drift in the guide to teams and releases"
 description = "Changes docs/guides/teams-and-releases.md: a subsection \"A drift the pull asks\" after the subsection on Azure DevOps, under the part on what needs a host, with one block fenced bash; the sentence above the block says it needs an Azure DevOps organization, so a test does not run it against one, and that a test runs the same pull on the fake tracker (S-0348#2). The block holds fgraph tracker pull with the block of one Story whose title was edited in the tracker, by \"a teammate\", at the fixed time of the fake, with both command lines and the count line, then fgraph tracker pull with that id and --keep and its line. The text after the block says, in the order a reader meets them: under ask nothing is written until the drift is answered; the answer names the id; a word with no id answers every item; two of --resolution, --keep and --take together are refused, and so is --resolution ask; what the note in brackets on a --take line means, that it removes the item or leaves a field asked; the --keep line alone for a start or a completion made in the tracker. The sentence near line 308 that says a counterpart marked Done comes back as a line says instead that it comes back as a drift the pull asks, which only --keep answers. No name of a real person and no title of a real item. New test file tests/functional/test_guide_tracker_pull.py, written first and seen failing: the lines the pull prints equal the block of the page, the line of the answer equals its line of the block, and the commands of the block are those two. Changes tests/functional/test_release_guide.py: the list and the count of the blocks a test does not run take the new block. Read only: tests/tracker/pushed.py, tests/tracker/test_pull_answer.py, tests/functional/page_commands.py, tests/functional/test_guides.py, tests/functional/test_page_links.py, docs/reference.md. Out of bounds: every other file."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_guide_tracker_pull.py tests/functional/test_release_guide.py tests/functional/test_guides.py tests/functional/test_page_links.py'"
 expected_output = "docs/guides/teams-and-releases.md carries the result: a section on a drift the pull asks, with one example block of fgraph tracker pull and of its answer with --keep, and the text a reader needs to answer it; tests/functional/test_guide_tracker_pull.py holds the test that runs the commands of that block on the fake tracker and compares what they print with the block, line for line"
 created = 2026-12-21 11:13:31+00:00
+started = 2026-12-21 11:14:19+00:00
 
 [[tasks]]
 id = "T-2164"

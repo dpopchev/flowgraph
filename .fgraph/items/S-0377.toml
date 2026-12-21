@@ -1,5 +1,5 @@
 id = "S-0377"
-state = "started"
+state = "completed"
 title = "The help of the commands the last two releases changed says what they added"
 description = "From the two reviews the developer asked for on 2026-12-21 (reviewers sonnet-f0061): the help of fgraph tracker pull lists its options with no description, though the help of fgraph tracker holds the long text; the help of init, release and status names none of what 0.70.0 and 0.71.0 added; the tool complete is described as completing a Task or a Risk alone. The behavior of every command stays as it is. Left out: the pages, which are another item; the flags the tools of fgraph mcp lack (a slug at a start, the listing flags of status)."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-21 11:00:46+00:00
 started = 2026-12-21 12:29:53+00:00
+completed = 2026-12-21 12:49:05+00:00
 agent = "haiku-s0377"
+commit = "80d65756b"
 
 [criterion]
 given = "fgraph as it is after 0.71.0, in any folder"

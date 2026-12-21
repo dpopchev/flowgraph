@@ -1,5 +1,5 @@
 id = "S-0369"
-state = "backlog"
+state = "removed"
 title = "An outside item in a state no key maps is listed in the bucket of the category the tracker gives that state"
 description = "The later fallback of the decision of Q-0030, filed on 2026-12-19 and not to be built until an area of the Agile or the Scrum process, or a state a team added, is worked with: the mapping of S-0367 serves until then. Halt: it is not started before the developer says so. The read is a GET of workitemtypes/TYPE/states, seen on 2026-12-19 to give each state of Epic, Issue and Task a category (Q-0030). Whether a custom state can have no category is not said by the page of the vendor and was not seen."
 about = [
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-19 19:49:48+00:00
+removed = 2026-12-21 10:33:55+00:00
+reason = "Not needed while the configuration names the states: since S-0367 and S-0368 a second key per bucket maps every further state of the tracker the developer lists (Q-0030#1), and no project met since had states that could not be listed. Not taken: building the guess from the category the tracker gives a state, which adds a read of the categories at each pull for a case nobody has met. Filed again when a project is worked whose states cannot be listed by hand. Removed on the word of the developer of 2026-12-21 (go with suggestions)."
 depends_on = [
     "S-0367",
 ]
@@ -23,4 +25,14 @@ invariants = [
     "A state a key maps is read as that key says, whatever its category",
     "A later pull with no new work item type asks the tracker for no category again",
     "A read of the categories that fails leaves the pull as it is today, with a warning that names the types",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "Not needed while the configuration names the states: since S-0367 and S-0368 a second key per bucket maps every further state of the tracker the developer lists (Q-0030#1), and no project met since had states that could not be listed. Not taken: building the guess from the category the tracker gives a state, which adds a read of the categories at each pull for a case nobody has met. Filed again when a project is worked whose states cannot be listed by hand. Removed on the word of the developer of 2026-12-21 (go with suggestions)."
+noted = 2026-12-21 10:33:55+00:00
+about = [
+    "tracker",
+    "outside-item",
+    "mapping",
 ]

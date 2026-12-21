@@ -13,7 +13,7 @@ from tests.development.task_lint.test_refusal import linted, written
 
 pytestmark = pytest.mark.command
 
-MAKE = make_config('[development]\nenabled = true\nlint = \'make lint FILES="{files}"\'\n')
+MAKE = make_config("[development]\nenabled = true\nlint = 'make lint FILES=\"{files}\"'\n")
 BEFORE_FLAG = make_config('[development]\nenabled = true\nlint = "ruff check {files} --quiet"\n')
 PLAIN = make_config('[development]\nenabled = true\nlint = "ruff check"\n')
 

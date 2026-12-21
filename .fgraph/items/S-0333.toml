@@ -121,3 +121,16 @@ supersedes = [
     "S-0333#2",
     "S-0333#3",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as S-0370, a mark in fgraph status on a completed work item with no answer of fgraph verify, on the word of the developer of 2026-12-21."
+noted = 2026-12-21 04:55:07+00:00
+side = "project"
+about = [
+    "release",
+    "completed",
+]
+supersedes = [
+    "S-0333#5",
+]

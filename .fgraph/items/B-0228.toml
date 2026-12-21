@@ -45,3 +45,16 @@ about = [
     "criterion",
     "feature",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as B-0245, a refusal of fgraph amend that names the work item still realizing the criterion, on the word of the developer of 2026-12-21."
+noted = 2026-12-21 04:55:06+00:00
+side = "process"
+about = [
+    "criterion",
+    "feature",
+]
+supersedes = [
+    "B-0228#1",
+]

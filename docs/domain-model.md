@@ -798,7 +798,9 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   amend that would put another text at the place it realizes is refused with
   `RealizesError` (`check_realized_kept`, `src/flowgraph/feature/realizes.py`),
   so a criterion a completed work item realizes is neither reworded, moved nor
-  removed, and a work item in Backlog or started, or a removed one, is not asked.
+  removed; a work item in Backlog or started is refused when the amend would
+  take its criterion away, and may have it reworded at its place; a removed one
+  is not asked.
 - It is no move of the Feature: its state stays, and so do its id, its
   created time, its work items and its place in the queue, which the amend
   never writes. It is one write of the file of the Feature, committed as

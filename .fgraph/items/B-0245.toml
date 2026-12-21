@@ -20,9 +20,30 @@ seen_on = "0.70.0"
 
 [[tasks]]
 id = "T-2148"
-state = "backlog"
+state = "completed"
 title = "Refuse the amend that takes away a criterion a Backlog or started work item realizes"
 description = "Changes src/flowgraph/feature/realizes.py: check_realized_kept counts every work item under the Feature that is not removed, a started one marked blocked included, not the completed ones alone. Its line says the state of the item: \"is completed for criterion N\" stays as it is for a completed one, and a Backlog or started one reads \"is in backlog for criterion N\" and \"is started for criterion N\", the rest of the line unchanged. New test file tests/functional/test_amend_refuses_backlog_realized.py: a refusal for a Story in Backlog, one started and one started and blocked, each exit 2 with nothing written and the line naming it; and a removed Story and a criterion reworded at its place still let through. Changes tests/feature/test_feature_realized_kept.py: its test that asks nothing of an item not completed keeps the removed case and the item that names no criterion, and drops Backlog and started. Changes tests/functional/test_realizes.py and tests/functional/test_graph_criterion_gone.py: each of their tests whose amend is now refused keeps what it asserts and builds the lost criterion by a route that still runs, as a Story removed, or realizing a criterion that stays; where no route is left, stop and report it in the hand-back and remove no test. Changes docs/reference.md (the paragraph of the refusal of amend, about lines 742 to 754, its example and the sentence that a Backlog or started work item is not asked) and docs/domain-model.md (about lines 796 to 802, the same claim). Read only: src/flowgraph/feature/views.py, src/flowgraph/command/amend.py, src/flowgraph/work_item/state.py, tests/functional/test_amend_feature_realized.py."
 check = "uv run pytest -q tests/functional/test_amend_refuses_backlog_realized.py"
 expected_output = "src/flowgraph/feature/realizes.py carries the result: an amend of a Feature that takes away a criterion a work item in Backlog or started (blocked included) realizes exits 2 and writes nothing, with one line naming that work item, its state and the criterion; a removed work item is not counted, and a criterion reworded at its place is still taken."
 created = 2026-12-21 05:00:30+00:00
+started = 2026-12-21 05:01:06+00:00
+completed = 2026-12-21 05:21:23+00:00
+commit = "c87837ede01ad6a6293a114db98a984df560e44f"
+
+[[knowledge]]
+kind = "decision"
+text = "An amend of the criteria of a Feature keeps every criterion a work item that is not removed realizes: one that takes such a criterion away is refused, exit 2, naming the work item, its state, the place and the text, with nothing written; for a completed work item the text at its place is kept as well, as B-0215#2 ruled, while a Backlog or started one may have its criterion reworded at its place. Why: taken away silently, a criterion leaves a work item realizing none of the criteria of its Feature (B-0228#1); a Backlog or started work item is pointed at another criterion first with fgraph amend ID --realizes N, then the criterion can go. Not taken: a warning that names the work items left without a criterion, which leaves the record wrong all the same. Decided by the coordinator on 2026-12-21 on the word of the developer to build B-0245, replacing B-0215#2, which the coordinator had decided on 2026-12-17."
+noted = 2026-12-21 05:01:37+00:00
+mark = "standing"
+side = "process"
+about = [
+    "criterion",
+    "feature",
+]
+governs = [
+    "src/flowgraph/feature/realizes.py",
+    "src/flowgraph/command/amend.py",
+]
+supersedes = [
+    "B-0215#2",
+]

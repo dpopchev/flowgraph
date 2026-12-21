@@ -49,11 +49,9 @@ def test_a_text_that_moves_or_changes_is_refused_naming_the_work_item_and_the_cr
 @pytest.mark.parametrize(
     "held",
     [
-        row("S-0001", "backlog", 2),
-        row("S-0001", "started", 2),
         row("S-0001", "removed", 2),
         row("S-0001", "completed", None),
     ],
 )
-def test_a_work_item_not_completed_or_naming_no_criterion_asks_nothing(held: WorkItemRow) -> None:
+def test_a_removed_work_item_or_one_naming_no_criterion_asks_nothing(held: WorkItemRow) -> None:
     check_realized_kept(ONE, WAS, ("c3",), [held])

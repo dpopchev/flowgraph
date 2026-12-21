@@ -44,10 +44,18 @@ def removed(tmp_path: Path) -> Path:
     return record_after(tmp_path, *SETUP, ["remove", "S-0002", "--reason", "not needed"], AMEND)
 
 
+def lose_second_criterion(cwd: Path) -> Path:
+    """Rewrite the Feature file of cwd to its first criterion only, as an older fgraph left it."""
+    path = cwd / ".fgraph" / "items" / "F-0001.toml"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text.replace(f'    "{FAREWELL}",\n', ""), encoding="utf-8")
+    return cwd
+
+
 @pytest.fixture
 def backlog(tmp_path: Path) -> Path:
-    """The same amend with S-0002 still in Backlog, realizing the criterion the amend lets go."""
-    return record_after(tmp_path, *SETUP, AMEND)
+    """The record an older fgraph left: S-0002 in Backlog realizes a criterion the Feature lost."""
+    return lose_second_criterion(record_after(tmp_path, *SETUP))
 
 
 def test_the_edge_to_a_gone_criterion_is_left_out_once_the_story_is_removed(removed: Path) -> None:
@@ -55,6 +63,8 @@ def test_the_edge_to_a_gone_criterion_is_left_out_once_the_story_is_removed(remo
 
 
 def test_the_edge_to_a_gone_criterion_is_left_out_while_the_story_is_backlog(backlog: Path) -> None:
+    """The record is one an older fgraph left: its Feature file is rewritten to one criterion
+    after the Backlog Story realized the second."""
     assert realizes_from(graph_of(backlog), "S-0002") == []
 
 
@@ -65,8 +75,8 @@ def test_every_end_of_every_edge_is_a_node(removed: Path) -> None:
     assert ends - ids == set()
 
 
-def test_a_criterion_held_keeps_its_node_and_its_edge(backlog: Path) -> None:
-    document = graph_of(backlog)
+def test_a_criterion_held_keeps_its_node_and_its_edge(removed: Path) -> None:
+    document = graph_of(removed)
     ids = [node["id"] for node in document["nodes"]]
     edge = {"kind": "realizes", "from": "S-0001", "to": "F-0001:1"}
     assert (ids.count("F-0001:1"), edge in document["edges"]) == (1, True)

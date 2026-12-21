@@ -97,3 +97,14 @@ governs = [
     "src/flowgraph/tracker/asked_text.py",
     "src/flowgraph/tracker/pull_moves.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "No test shows the block of a title edited in the tracker on a completed item, which is to get the --keep line alone: the helper of the tests of the pull completes no item, so lane sonnet-s0372 left the test T-2157 asked for unwritten. The same path, a drift the resolution tracker leaves asked, is tested by a completion made in the tracker, a completed Risk whose counterpart is removed and a state no key maps. Also not run: any of F-0061 against the real tracker. From the hand-back of 2026-12-21; open for the developer at the close of F-0061: a guard test with a helper that completes an item, or kept as it is."
+noted = 2026-12-21 10:13:30+00:00
+mark = "open"
+side = "project"
+about = [
+    "tracker",
+    "drift",
+]

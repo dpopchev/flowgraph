@@ -1,5 +1,5 @@
 id = "S-0372"
-state = "backlog"
+state = "started"
 title = "fgraph tracker pull shows each drift it asks as its two values with the commands that choose"
 description = "Governed by S-0285#1, S-0285#4, S-0364#1 and S-0371#1, which stay: what is asked and what each answer does are as today, only the listing of an asked drift changes. A value of several lines, as a description, is printed whole on each side in this first version; an empty value prints no line between its markers. A removal asked is a block as any other state, its two values the states, with both commands, the --take line saying that it removes the item. Whether --take answers a drift is asked of the code that answers it, not listed by hand (S-0372#1, S-0372#2). The lines of an item taken, put back, removed, blocked or unblocked, of a counterpart gone, of a new item and of an outside item stay as they are. Nothing reads the lines of an asked drift by machine today (S-0372#2)."
 parent = "F-0061"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-21 09:06:21+00:00
+started = 2026-12-21 09:50:06+00:00
+agent = "sonnet-s0372"
 depends_on = [
     "S-0371",
 ]

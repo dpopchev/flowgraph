@@ -1,0 +1,27 @@
+id = "S-0372"
+state = "backlog"
+title = "fgraph tracker pull shows each drift it asks as its two values with the commands that choose"
+description = "Governed by S-0285#1, S-0285#4 and S-0364#1, which stay: what is asked and what each answer does are as today, only the listing of an asked drift changes. A value of several lines, as a description, is printed whole on each side in this first version. A removal asked is a block too, its two values the states. Open for the drafter to run first: what the pull lists today for a start or a completion made in the tracker, which fgraph never applies, and which commands answer it; the block of such a drift names only the commands that work. The lines of an item taken, put back, removed, blocked or unblocked, of a counterpart gone and of a new item stay as they are."
+parent = "F-0061"
+realizes = 2
+about = [
+    "tracker",
+    "drift",
+    "resolution",
+]
+complexity = "medium"
+created = 2026-12-21 09:06:21+00:00
+depends_on = [
+    "S-0371",
+]
+
+[criterion]
+given = "A record with a tracker under tracker.resolution-text ask, where the title and the description of the counterpart of S-0002 and the title of that of S-0003 were edited in the tracker since the last push"
+when = "fgraph tracker pull is run"
+invariants = [
+    "Each asked drift is one block: a head line with the item, its external name, the field, who changed it and when; then the line <<<<<<< record, the value of the record, the line =======, the value of the tracker and the line >>>>>>> tracker",
+    "Under the blocks of one item stand, once, the two commands that answer it: fgraph tracker pull ID --keep, said to keep the record, and fgraph tracker pull ID --take, said to take the tracker",
+    "The last line counts the items asked and names their ids",
+    "Nothing is written in the record or the tracker, and a pull that asks nothing prints what it prints today",
+    "fgraph tracker drift prints its one line per change as today",
+]

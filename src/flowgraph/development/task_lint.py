@@ -1,7 +1,8 @@
 """The lint of a completion (B-0127): `development.lint` run on the files a Task's commit changed.
 
 After the check of a Task passes, the complete runs the command of the key, with the files the
-commit changed outside the record, and that still exist, appended, in the top of the work tree.
+commit changed outside the record, and that still exist, put in place of {files} where the value
+holds it and appended where it does not, in the top of the work tree (S-0373).
 A non-zero status refuses the completion with the last lines of what the command said; a key
 left out, the development off and a commit with no such file run nothing.
 """
@@ -24,6 +25,9 @@ from flowgraph.work_item import BlockedWorkItem
 
 # Run a command line through the shell in a directory; the status and the output it ends with.
 RunLint = Callable[[str, Path], tuple[int, str]]
+
+# Where the value of the key holds it, the files go in its place; else they are appended.
+PLACEHOLDER = "{files}"
 
 # How many of the last lines of the output of the lint a refusal says.
 LAST_LINES = 10
@@ -92,7 +96,9 @@ def check_task_lint(
     ]
     if not files:
         return
-    status, output = lint(f"{command} {shlex.join(files)}", top)
+    given = shlex.join(files)
+    run = command.replace(PLACEHOLDER, given) if PLACEHOLDER in command else f"{command} {given}"
+    status, output = lint(run, top)
     if status != 0:
         said = REFUSED.format(
             task=task_id_text(task_id),

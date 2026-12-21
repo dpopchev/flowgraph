@@ -19,8 +19,8 @@ age is said. `[development] approver` names who approves a landing: `agent` unle
 names others; the red proof of a Task takes the files under them from the Task's commit.
 `[development] shared_paths` names the paths two started work items may both name, separated by
 commas: `README.md, docs/` unless it names others. `[development] lint` is the command line a
-completion runs with the files of the Task appended; it has no default, so left out a
-completion runs none. `[delivery]` is told at `Delivery`. `[archive] board` is the path of the
+completion runs with the files of the Task in `{files}`, else appended; unset, it runs
+none. `[delivery]` is told at `Delivery`. `[archive] board` is the path of the
 `.board/` of board 1 the record points at. `[limits] started` and `agent` limit the work items
 started and the work items an agent holds. Each layer is a value (`flowgraph.record.layers`);
 `[status]` and `[watch]` list (`flowgraph.record.listing`). Refusals: `config_refusal`; file

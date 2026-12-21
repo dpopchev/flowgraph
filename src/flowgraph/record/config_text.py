@@ -28,7 +28,7 @@ PURPOSE: Mapping[str, str] = {
     "development.approver": "Who approves a landing: agent, or developer (fgraph land --approved).",
     "development.test_paths": "The paths of the tests, separated by commas, a Task's red takes.",
     "development.shared_paths": "The paths two started items may both name, separated by commas.",
-    "development.lint": f"The command line a completion runs on a Task's files{_UNSET}.",
+    "development.lint": f"The command a completion runs, a Task's files in {{files}}{_UNSET}.",
     "delivery.push": "Push main once a landing is whole.",
     "delivery.bump": f"The command line a release runs, with {{version}}, before it tags{_UNSET}.",
     "delivery.install": f"The command line a landing and a release end by running{_UNSET}.",

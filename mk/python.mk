@@ -46,11 +46,26 @@ sync: .python-version pyproject.toml | $(LOCAL) ## Create or refresh .venv and u
 	  printf 'import sys; sys.pycache_prefix = "%s"\n' "$(PYCACHE)" > "$${site}/$(PYCACHE_PTH)"
 	$(call log_done,environment synced -- python $(PYTHON_VERSION)$(comma) uv.lock current$(comma) bytecode to $(CACHE)/pycache)
 
+# FILES is given in the form a shell writes it (a path with a space in quotes),
+# as fgraph writes the files of a Task into development.lint (S-0373#1).
+FILES ?=
+
 .PHONY: lint
-lint: ## Ruff check and format check, without fixes
+lint: ## Ruff check and format check, without fixes; FILES="a.py b.py" checks those alone
+ifeq ($(strip $(FILES)),)
 	@$(RUN) ruff check .
 	@$(RUN) ruff format --check .
 	$(call log_done,ruff check clean$(comma) every file formatted)
+else
+	@eval "given=($(FILES))"; py=(); \
+	for f in "$${given[@]}"; do case "$$f" in *.py|*.pyi) py+=("$$f");; esac; done; \
+	if [ $${#py[@]} -gt 0 ]; then \
+	  $(RUN) ruff check -- "$${py[@]}" && $(RUN) ruff format --check -- "$${py[@]}" || exit $$?; \
+	else \
+	  printf 'no Python file given in FILES: nothing run\n' >&2; \
+	fi
+	$(call log_done,Python files of FILES clean$(comma) or none given)
+endif
 
 .PHONY: lines
 lines: ## Fail on a module of src/ above MAX_LINES lines, naming it

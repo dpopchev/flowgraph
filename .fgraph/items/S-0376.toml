@@ -20,6 +20,11 @@ depends_on = [
     "S-0375",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main with the landing at 2025654b1 (gate 12760 passed) by the coordinator. Cases 1 to 3 on the fake tracker, tests/mcp/tracker/test_tracker_pull_tool.py on main: with no argument the text equals what fgraph tracker pull prints, the two blocks and the count line, with no write in the tracker and no commit; keep on S-0002 puts its counterpart back and S-0003 stays asked; take takes its title and S-0003 stays asked. Cases 4 and 5 on the real server over stdio in a throwaway repository: the server lists 37 tools, tracker_pull with the arguments answer, directory and ids, and no tool for the push; an answer with no id answered isError true, \"refused: an answer needs the id of an item; an answer for every item is the developer's\"; the answer both answered \"the arguments of tracker_pull are refused: answer: Input should be 'keep' or 'take'\"; nothing written, git status clean. Beyond the cases, the Task added at the hand-back: the ids --take, --resolution with tracker, and -h beside an id each answered \"refused: ID is no id of an item: an id does not begin with a dash\". With no tracker set a call answers the refusal of the command. 32 of 32 tests of the two files passed on main. No real tracker was read through the tool. Governed: S-0360#2 and B-0154#2 kept."
+on = 2026-12-21 12:29:12+00:00
+
 [criterion]
 given = "A record pushed to a tracker under tracker.resolution-text ask, with the titles of the counterparts of S-0002 and of S-0003 edited in the tracker since the last push, and a session connected to fgraph mcp"
 when = "the tool tracker_pull is called"

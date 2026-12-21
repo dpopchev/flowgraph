@@ -60,6 +60,7 @@ class KnowledgeArguments(ToolArguments):
     )
     mark: Literal["standing", "open"] | None = Field(default=None, description="one mark alone")
     side: Literal["project", "process"] | None = Field(default=None, description="one side alone")
+    unplaced: bool = Field(default=False, description="true for the lines placed on no side alone")
 
 
 def _status(arguments: StatusArguments) -> list[str]:
@@ -88,6 +89,7 @@ def _knowledge(arguments: KnowledgeArguments) -> list[str]:
         *(["--unreached"] if arguments.unreached else []),
         *([f"--mark={arguments.mark}"] if arguments.mark is not None else []),
         *([f"--side={arguments.side}"] if arguments.side is not None else []),
+        *(["--unplaced"] if arguments.unplaced else []),
     ]
 
 

@@ -1,5 +1,5 @@
 id = "B-0250"
-state = "started"
+state = "completed"
 title = "A tool of fgraph mcp refuses an id or a word that begins with a dash"
 description = "From the decision of Q-0031 (Q-0031#1), which governs the fix: one refusal, at the one place where the tools build their command, for a value that begins with a dash in every argument the command reads as a positional word: the id of each tool that takes one, the ids of a list, the names of the terms, the three words of relate, the key and the value of config_set, the title or the name of an add. The words are those of the tool tracker_pull for its ids, fitted to the argument where it is no id; the check of tracker_pull is kept or folded into the one place, its tests green either way. A value that follows a flag of the command (the text of a note, a reason, a message, a description) stays text, as today, and is not refused. No approval, tag, landing or format flag got through in the 1202 calls of Q-0031, so the severity is low; the two doors are a slug the tool start does not offer and the help of a command answered as a success. The drafter lists the positional arguments of every tool from the code and names any tool where a value that begins with a dash is a true value of today (a title, a key value), so nothing a session sends now is refused by mistake. The pages on the tools say the refusal once. Seen by sonnet-q0031 and again by the coordinator on 2026-12-21 on the server of 0.71.0 in a throwaway repository."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "medium"
 created = 2026-12-21 17:30:47+00:00
 started = 2026-12-21 18:15:33+00:00
+completed = 2026-12-21 18:31:04+00:00
 agent = "sonnet-b0250"
+commit = "e7db58c7e"
 filed_during = "Q-0031"
 
 [criterion]

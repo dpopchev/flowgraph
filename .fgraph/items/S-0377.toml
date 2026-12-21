@@ -14,6 +14,11 @@ completed = 2026-12-21 12:49:05+00:00
 agent = "haiku-s0377"
 commit = "80d65756b"
 
+[verified]
+answer = "yes"
+text = "Run on main with the landing at 80d65756b (gate 12773 passed) by the coordinator, in a folder with no record. Case 1: fgraph tracker pull --help opens with \"The lines of a pull come in this order: one line per item taken, put back, removed, blocked or unblocked; then each drift asked as a block of its record and tracker values, with the commands --keep and --take under each item; then each counterpart gone; then each new item ...; then each outside item in progress ... An asked drift is answered by --keep or --take, or by --resolution.\" Case 2: fgraph init --help says \"In a git work tree it adds the line of local/ to the .gitignore at the root of the repository, once and only where it is not ignored yet, and makes that file when there is none.\" Case 3: fgraph release --help says \"A Story an earlier release let through with no answer of fgraph verify is named on a line of its own, with the command that answers it, and does not hold the release.\" Case 4: fgraph status --help says \"After In Progress it lists the outside items in progress that the last fgraph tracker pull saw, the first 5 and then the count of the rest, and --all lists every one.\" Case 5: the server lists 37 tools and the description of complete reads \"Complete a Task at the commit of its work, refused when its check fails, a work item once its Tasks are completed, a Feature, or a Risk by its answer and decision ...\". Governed: S-0371#1 and B-0154#2 kept; S-0370#3 and S-0366#2 kept, their help says what they rule."
+on = 2026-12-21 12:49:26+00:00
+
 [criterion]
 given = "fgraph as it is after 0.71.0, in any folder"
 when = "the help of a command, or the list of the tools of fgraph mcp, is asked"

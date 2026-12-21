@@ -1295,7 +1295,7 @@ Task with no check runs none. The commit of the last open Task of a work item, e
 it completed or removed, then runs the gate of `development.gate` in the worktree of the work item
 (`check_commit_gate` of `src/flowgraph/development/commit_gate.py`, S-0303#2); none is run with
 another Task open, no gate set, the development off or the work item blocked, and `fgraph land`
-keeps its own run of the gate. The tool commit of `fgraph mcp` answers the gate's refusal as a tool error whose text holds the last 20 lines the gate printed, before its refusal line; the tool land answers a refused gate the same way, and the command line prints the gate as it runs. Refused, exit 2, nothing committed: the check of the Task exiting
+keeps its own run of the gate. The tool commit of `fgraph mcp` answers the gate's refusal as a tool error whose text holds the last 20 lines the gate printed, before its refusal line; the tool land answers a refused gate the same way, the tools commit and complete answer a failing check of the Task as they answer a gate, its last 20 lines before the refusal line (B-0251), and the command line prints the check and the gate as it runs. Refused, exit 2, nothing committed: the check of the Task exiting
 with another status than 0, with `T-0001 cannot commit: its check "<command>" exited with status
 <n>`; the gate exiting with another status than 0, with `T-0001 cannot commit:
 it is the last open Task of S-0001 and its gate development.gate = "<command>" exited with
@@ -1808,8 +1808,10 @@ the start of a work item on main, the moves of its Tasks, its notes and its hand
 one server serving both. A refusal is a tool error holding its one line, nothing written, as
 `fgraph: error: T-0002 cannot complete: its check "exit 3" exited with status 3`. Before it
 serves, the server keeps fd 0 and fd 1 for the protocol and points them at /dev/null and at
-stderr, so the check of a Task and the gate of a landing, run by `run_gate`, write on its stderr
-and read nothing. The tools are `MOVE_TOOLS` of `src/flowgraph/mcp/moves.py` and the streams
+stderr, so a step run by `run_gate` writes on its stderr and reads nothing. The check of a Task
+and the gate of a landing are run by `run_gate_tail`, which keeps the last 20 lines of a failing
+one for the answer: neither writes on the stderr, a failing one is answered in the text of the
+tool, a passing one prints nothing (S-0314, B-0251). The tools are `MOVE_TOOLS` of `src/flowgraph/mcp/moves.py` and the streams
 `protocol_streams` of `src/flowgraph/mcp/stdio.py`.
 
 S-0160 adds the closing of a work item as two tools, `land` (`directory`, `id`, `message`, and
@@ -1820,8 +1822,7 @@ them; they are called on main. The rule is that no tool of fgraph mcp takes the 
 landing: under `development.approver = developer` the tool
 `land` is a tool error holding `fgraph: error: S-0001 cannot land: development.approver =
 developer, the landing waits for the developer -- run fgraph land S-0001 --approved once the
-developer approves it`, and the developer lands it on the command line. The gate of the landing
-writes on the stderr of the server. The tool `complete` refuses the answer `accepted` of a Risk
+developer approves it`, and the developer lands it on the command line. The tool `complete` refuses the answer `accepted` of a Risk
 (S-0323): fgraph cannot tell who runs a command and the answer is the developer's alone, so the call
 is a tool error that names the command the developer types, as the tool `land` is given no approval;
 it reads the id of the call, so a Spike keeps the word, and the command line stays open to whoever

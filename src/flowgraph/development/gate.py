@@ -54,8 +54,9 @@ def run_gate(command: str, directory: Path) -> int:
 def run_gate_tail(command: str, directory: Path) -> int:
     """Adapter: run the command line as run_gate does, both streams as one; its exit status.
 
-    When it exits with another status than 0, its last TAIL_LINES lines are printed to stdout,
-    where the call of a tool of fgraph mcp takes them; a passing command prints nothing.
+    The gate of a landing and the check of a Task run so under fgraph mcp. When it exits with
+    another status than 0, its last TAIL_LINES lines are printed to stdout, where the call of a
+    tool of fgraph mcp takes them; a passing command prints nothing.
     """
     done = subprocess.run(
         command,

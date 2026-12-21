@@ -11,7 +11,7 @@ from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 
-from flowgraph.cli import open_files, open_git, read_config, record_named, run, run_gate, run_quiet
+from flowgraph.cli import open_files, open_git, read_config, record_named, run, run_quiet
 from flowgraph.command.seed import Edges, init_repository, listed, seeded
 from flowgraph.development.gate import run_gate_tail
 from flowgraph.development.relay import run_relayed
@@ -125,6 +125,7 @@ def main() -> None:
         version=partial(importlib.metadata.version, "flowgraph"),
         open_tracker=open_azure,
     )
+    serving = partial(fgraph, run_gate=run_gate_tail, run_check=run_gate_tail)
     try:
         status = fgraph(
             sys.argv[1:],
@@ -134,7 +135,7 @@ def main() -> None:
             write_error=sys.stderr.write,
             width=terminal_width,
             height=terminal_height,
-            serve=partial(serve_stdio, partial(fgraph, run_gate=run_gate_tail, run_check=run_gate)),
+            serve=partial(serve_stdio, serving),
             seed=partial(seeded, fgraph, Edges(listed, init_repository), os.environ),
         )
     except BrokenPipeError:

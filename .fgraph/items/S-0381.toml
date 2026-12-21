@@ -1,0 +1,31 @@
+id = "S-0381"
+state = "backlog"
+title = "The tool place of fgraph mcp sets the side of a knowledge line, and the tool knowledge lists the lines with none"
+description = "Agreed by the developer on 2026-12-21 (yes file the items in the backlog), from the evaluation of the commands no tool serves: after the landing of a Spike the coordinator places its decision line with fgraph place, a routine write of the record that has no tool, and fgraph knowledge --unplaced, which lists the lines to place, is a flag the tool knowledge lacks. The tool place runs the command in the process of the server and is a write; unplaced is one more argument of the tool knowledge, which stays a read. What Q-0031 decides for an argument that begins with a dash holds for the ref too. The pages that list the tools name both, and the ceiling of the tool list is raised by the size measured (B-0154#2). Left out: any change to fgraph place or to fgraph knowledge on the command line."
+about = [
+    "mcp-server",
+    "knowledge-line",
+    "side",
+]
+complexity = "low"
+created = 2026-12-21 16:11:40+00:00
+
+[criterion]
+given = "A record with one knowledge line noted with no side, as the decision the landing of a Spike writes, and one line that holds its side, and a session connected to fgraph mcp"
+when = "the tool knowledge is called with unplaced, or the tool place with a ref and a side"
+
+[[criterion.cases]]
+input = "knowledge with unplaced true"
+output = "the line with no side alone, as fgraph knowledge --unplaced prints it"
+
+[[criterion.cases]]
+input = "place with the ref of that line and the side project"
+output = "the side set; the answer is what fgraph place prints; a second knowledge with unplaced lists nothing"
+
+[[criterion.cases]]
+input = "place with the ref of a line that holds its side"
+output = "the refusal of the command, as an error of the tool; the line unchanged"
+
+[[criterion.cases]]
+input = "place with a side that is neither project nor process"
+output = "refused by the arguments of the tool, nothing written"

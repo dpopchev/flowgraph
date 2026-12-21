@@ -1,5 +1,5 @@
 id = "B-0252"
-state = "backlog"
+state = "started"
 title = "fgraph tracker pull refuses an answer for an id that has no drift to answer"
 description = "From the review of the tools before the release of 0.72.0 (reviewer sonnet-f0062, run on the fake tracker of the tests through the command and through the tool; not run again by the coordinator): a mistyped id reads as a success, and the drift the developer meant to answer stays asked. Since S-0371 gave the pull its short answers, in 0.71.0. Whether an answer for several ids, one of them with no drift asked, answers the others or refuses the whole call is for the drafter to propose from what S-0371#1 and S-0285#1 say; the leading option is to refuse the whole call and write nothing."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-21 19:42:26+00:00
+started = 2026-12-21 20:33:51+00:00
+agent = "haiku-b0252"
 filed_during = "S-0382"
 
 [criterion]

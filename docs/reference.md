@@ -1675,8 +1675,10 @@ them (S-0168, B-0129):
 
 ```sh
 fgraph start S-0002
-# fgraph: error: S-0002 cannot start: its Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001 first
+# fgraph: error: S-0002 cannot start: its Tasks name src/a.py, which the Tasks of S-0001, started, name too: land S-0001 first, or name src/a.py after Read only: in a Task that does not change it
 ```
+
+A name that no Task changes is named after the `Read only:` mark of a Task description, in either Task, and the start then passes (B-0246).
 
 A work item under InProgress is listed with its progress, `0/1 T`: its Tasks
 completed of all it holds. One of three completed reads `1/3 T`, so two are

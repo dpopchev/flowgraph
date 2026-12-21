@@ -20,12 +20,15 @@ seen_on = "0.70.0"
 
 [[tasks]]
 id = "T-2152"
-state = "backlog"
+state = "completed"
 title = "Add the way round to the refusals of the start overlap"
 description = "Changes src/flowgraph/development/overlap.py: the constants HELD and FEATURE_HELD gain the ending of the expected line of B-0246 (read it with fgraph show B-0246), with the placeholder of the name where the expected holds the name; the strings are wrapped to stay within 100 columns. New test file tests/functional/test_start_overlap_hint.py, written first and seen failing: it runs the steps of B-0246 on the fake git and asserts exit 2 and the whole new line, then runs the amend of the expected and asserts exit 0 and the started line; a working draft is at /tmp/claude-1000/s/805042136541/scratchpad/draft-b0246-hint/test_start_overlap_hint.py.draft if it is still there. Changes the tests that quote the line, to the new ending and nothing else: tests/development/overlap/test_shared_files.py (LINE), tests/development/overlap/test_feature_files_free.py (LINE), tests/functional/test_start_overlap.py (REFUSAL and SCRIPT). Changes docs/reference.md (the shown line near line 1678 and the prose after it) and docs/domain-model.md (the prose near line 4296): the quoted line takes the new ending, and each gains one sentence saying that a name no Task changes is named after the read-only mark of a Task description, in either Task, and the start then passes (B-0246#3). Read only: src/flowgraph/work_item/paths.py, src/flowgraph/work_item/overlap.py, tests/functional/command.py, tests/functional/fake_git.py. Out of bounds: every other file; which words the overlap reads as files stays as it is (B-0129#1, B-0129#2)."
 check = "bash -c 'uv run pytest -q -p no:cacheprovider tests/functional/test_start_overlap_hint.py tests/functional/test_start_overlap.py tests/development/overlap && grep -qF \"in a Task that does not change it\" docs/reference.md && grep -qF \"in a Task that does not change it\" docs/domain-model.md'"
 expected_output = "src/flowgraph/development/overlap.py carries the result: the refusal of a start of a work item and the refusal of a start of a Feature for a name the Tasks of a started work item hold too both end with the ending the expected of B-0246 gives after the words land S-0001 first, with the name in place"
 created = 2026-12-21 08:59:45+00:00
+started = 2026-12-21 09:00:22+00:00
+completed = 2026-12-21 09:06:36+00:00
+commit = "34764fc20733767fe31e296962cc2543b86bab0e"
 
 [[knowledge]]
 kind = "finding"

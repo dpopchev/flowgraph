@@ -62,3 +62,18 @@ created = 2026-12-21 11:38:40+00:00
 started = 2026-12-21 11:41:32+00:00
 completed = 2026-12-21 11:45:47+00:00
 commit = "cce83bd51e642ff8aec5c3ebb98dae04249176ec"
+
+[[knowledge]]
+kind = "decision"
+text = "The tool config_set of fgraph mcp refuses the keys that say which tracker the record is linked to, tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration, in the words of the other keys of the developer, and the command line sets them as before. Why: a tool that reads the tracker or answers a drift works with the token of the developer, so no session is to aim it at another organization or project that token reaches; the keys of the states and tracker.tag-new stay with the tool. Known limit: it binds a session that holds the tools alone, since a session with a shell can type fgraph config set. Not taken: leaving the keys with the tool and holding the tools of the tracker back instead. Decided by the developer on 2026-12-21 (go with recommendations), landed at 454a2ae02."
+noted = 2026-12-21 11:50:47+00:00
+mark = "standing"
+side = "project"
+about = [
+    "mcp-server",
+    "tracker",
+    "configuration",
+]
+governs = [
+    "src/flowgraph/mcp/record.py",
+]

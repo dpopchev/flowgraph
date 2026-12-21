@@ -23,20 +23,25 @@ from flowgraph.record.config import (
     DEVELOPMENT_GATE,
     DEVELOPMENT_LINT,
 )
-from flowgraph.record.config_key import TRACKER_RESOLUTION_TEXT, TRACKER_TOKEN_FILE
+from flowgraph.record.config_key import (
+    TRACKER_AREA,
+    TRACKER_ITERATION,
+    TRACKER_NAME,
+    TRACKER_ORGANIZATION,
+    TRACKER_PROJECT,
+    TRACKER_RESOLUTION_TEXT,
+    TRACKER_TEAM,
+    TRACKER_TOKEN_FILE,
+)
 
 
 class HeldKey(StrEnum):
     """The keys of the configuration that hold a word of the developer, which no tool sets.
 
-    The first two decide what reaches main, the third what leaves the machine, the fourth and the
-    fifth a command a delivery runs through the shell, the sixth a command a completion runs, the
-    seventh the file the token of the tracker is read from, so no session points the push at a
-    file of its choosing, the eighth how a pull resolves an edited text, since under record fgraph
-    overwrites a text other people wrote in the team's tracker, the ninth how the commits of main
-    reach the remote main, since the developer knows whether its host takes a push of main, the
-    tenth who approves a release, which an agent that set it to agent would undo; an eleventh key is
-    one more member.
+    They decide what reaches main, what leaves the machine, which commands run through the shell,
+    which file the token of the tracker is read from, how an edited text is resolved, and who
+    approves a release. The keys that name the tracker are held so that no session aims a read of
+    the tracker, or an answer of a drift, at another organization or project the token reaches.
     """
 
     APPROVER = DEVELOPMENT_APPROVER
@@ -47,6 +52,12 @@ class HeldKey(StrEnum):
     LINT = DEVELOPMENT_LINT
     TOKEN_FILE = TRACKER_TOKEN_FILE
     RESOLUTION_TEXT = TRACKER_RESOLUTION_TEXT
+    NAME = TRACKER_NAME
+    ORGANIZATION = TRACKER_ORGANIZATION
+    PROJECT = TRACKER_PROJECT
+    AREA = TRACKER_AREA
+    TEAM = TRACKER_TEAM
+    ITERATION = TRACKER_ITERATION
     MAIN = DELIVERY_MAIN
     RELEASE_APPROVER = DELIVERY_APPROVER
 

@@ -16,13 +16,14 @@ hypothesis = "If fgraph reads, in each region the developer names (the folder sr
 
 [[tasks]]
 id = "T-2198"
-state = "backlog"
+state = "started"
 title = "Try the readings of a module, an action and an invariant keeper on the two repositories"
 description = "A Spike: no file of the repository is changed, and both repositories are read only. For flowgraph, with the folder src as its one region, and for the paper repository, with the regions its layout suggests, a probe kept in the scratch of the worktree lists, for the terms of the vocabulary that have a module named after them: the uses between two such modules under each reading of an action (an import of one by the other; a call of a public name of one from the other; a relation term of the vocabulary matched to a name of the code), and the invariant keepers of a term under each reading (the functions that return the type of the term; those that raise or assert; the smart constructors). At most three readings of each, one day. The note quotes, for three terms of each repository, what each reading lists and its length in lines, says which reading names what a developer of the repository would name and fits one screen a term, and which does not; it says what a module is in the paper repository, where no Python package is found, from the layout read; how a region would be named (a key of the configuration, a path on a term, or a term); and whether a clash of names across regions was met, by the three rules already decided. It proposes the answer yes or no to the hypothesis, the decision in one paragraph, and the Stories that follow, the thinnest first. The paper repository has no vocabulary of fgraph: its terms for the probe are the names of its folders and the words its text defines, listed in the note as assumed."
 check = "fgraph show Q-0032 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
 guard = true
 expected_output = "a progress note on Q-0032 with the proposed answer and decision and the runs that show them: for flowgraph and for the paper repository, what each reading of an action between two modules and of an invariant keeper lists for three terms, how long each listing is, and the reading proposed for each of the five things the decision names"
 created = 2026-12-21 21:23:20+00:00
+started = 2026-12-21 21:38:28+00:00
 
 [[knowledge]]
 kind = "finding"

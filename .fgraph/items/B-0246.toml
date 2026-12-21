@@ -14,6 +14,11 @@ agent = "haiku-b0246"
 commit = "96af4cda0"
 filed_during = "B-0226"
 
+[verified]
+answer = "yes"
+text = "Run on main at 96af4cda0 (fgraph 0.70.0 with the landing) by the coordinator, the steps as written in two throwaway repositories. With example.com in both Tasks: fgraph start S-0002 exit 2, \"fgraph: error: S-0002 cannot start: its Tasks name example.com, which the Tasks of S-0001, started, name too: land S-0001 first, or name example.com after Read only: in a Task that does not change it\", S-0002 in backlog; then fgraph amend T-0002 --description \"Changes f2.txt. Read only: example.com.\" exit 0 \"amended T-0002 of S-0002\", and fgraph start S-0002 exit 0, \"started S-0002\" and its branch. With report.csv, a file no Task has made, in both Tasks: fgraph start S-0002 exit 2 with the same line naming report.csv, S-0002 in backlog. Gate of the landing: 12657 passed."
+on = 2026-12-21 09:12:12+00:00
+
 [criterion]
 observed = "fgraph start S-0002 exits 2 with \"fgraph: error: S-0002 cannot start: its Tasks name example.com, which the Tasks of S-0001, started, name too: land S-0001 first\", and S-0002 stays in Backlog. The line names the landing alone, though neither Task changes example.com."
 expected = "fgraph start S-0002 exits 2 with \"fgraph: error: S-0002 cannot start: its Tasks name example.com, which the Tasks of S-0001, started, name too: land S-0001 first, or name example.com after Read only: in a Task that does not change it\", and S-0002 stays in Backlog. After fgraph amend T-0002 --description \"Changes f2.txt. Read only: example.com.\" the same fgraph start S-0002 exits 0 and prints \"started S-0002\" and its branch."

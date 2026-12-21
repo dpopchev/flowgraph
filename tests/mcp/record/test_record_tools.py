@@ -98,14 +98,11 @@ def test_a_config_set_of_a_held_key_is_refused(key: str) -> None:
         argv("config_set", key=key, value="x")
 
 
-def test_a_config_set_of_delivery_install_at_runs_config_set() -> None:
-    assert argv("config_set", key="delivery.install_at", value="release") == [
-        "config",
-        "set",
-        "--",
-        "delivery.install_at",
-        "release",
-    ]
+def test_a_config_set_of_delivery_install_at_is_refused_naming_the_key() -> None:
+    line = "refused: delivery.install_at is the developer's to set; "
+    line += "run `fgraph config set delivery.install_at VALUE` yourself"
+    with pytest.raises(ToolArgumentsError, match="^" + re.escape(line) + "$"):
+        argv("config_set", key="delivery.install_at", value="release")
 
 
 def test_a_config_set_of_development_parallel_runs_config_set() -> None:
@@ -136,6 +133,10 @@ def test_the_held_keys_are_those_of_development_delivery_and_tracker_then_main_t
         "tracker.area",
         "tracker.team",
         "tracker.iteration",
+        "development.enabled",
+        "development.merge",
+        "delivery.tag",
+        "delivery.install_at",
         "delivery.main",
         "delivery.approver",
     ]

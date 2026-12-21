@@ -34,21 +34,27 @@ output = "set, as today"
 
 [[tasks]]
 id = "T-2196"
-state = "backlog"
+state = "completed"
 title = "Refuse the four keys of landing and release in the tools config_set and config_unset"
 description = "Changes src/flowgraph/mcp/record.py, tests/mcp/record/test_record_held_development.py (new) and tests/mcp/record/test_record_tools.py.\nsrc/flowgraph/mcp/record.py: the enum HeldKey gains four members, the keys development.enabled, development.merge, delivery.tag and delivery.install_at, after those of the tracker, each from its constant of the configuration; nothing else changes, since config_set and config_unset both read that one list (S-0378#1, S-0380#1).\ntests/mcp/record/test_record_held_development.py: config_set of each of the four with a valid value is refused with the line the tool has for a held key, naming the key and the fgraph config set command to type; config_unset of each is refused with its line; config_set of development.parallel and of status.backlog still builds its command. Written first and seen failing.\ntests/mcp/record/test_record_tools.py: the test that expects config_set of delivery.install_at to run becomes a refusal that names the key; the test that lists the held keys in order lists the four after tracker.iteration.\nRead only: src/flowgraph/record/config.py, tests/mcp/record/test_config_unset.py, tests/functional/test_mcp_record_held.py\nOut of bounds: the descriptions of the two tools, which name no key and whose size is pinned; the keys of the states and of the tags of a tracker; development.mode, the key of the record commits and every other key the tool sets; fgraph config set on the command line."
 check = "uv run pytest -q tests/mcp/record/test_record_held_development.py tests/mcp/record/test_record_tools.py tests/mcp/record/test_config_unset.py"
 expected_output = "created: tests/mcp/record/test_record_held_development.py, its tests passing: the held keys of src/flowgraph/mcp/record.py hold development.enabled, development.merge, delivery.tag and delivery.install_at, so both tools refuse each"
 created = 2026-12-21 21:22:37+00:00
+started = 2026-12-21 21:23:25+00:00
+completed = 2026-12-21 21:24:50+00:00
+commit = "5c8b342136b88dedc42a07bda6937b3a7768a7ac"
 
 [[tasks]]
 id = "T-2197"
-state = "backlog"
+state = "completed"
 title = "Name the four keys in the pages that list the keys the tool config_set refuses"
 description = "Changes docs/agents.md, docs/domain-model.md and docs/reference.md. The last Task: its commit runs the gate, so it also names the files of the first Task, changed here only to fix what the gate refuses: src/flowgraph/mcp/record.py, tests/mcp/record/test_record_held_development.py and tests/mcp/record/test_record_tools.py.\ndocs/agents.md (the line of config_set, near line 89), docs/domain-model.md (near line 1858) and docs/reference.md (near line 5276): the list of the keys the tool refuses ends \"tracker.iteration, development.enabled, development.merge, delivery.tag and delivery.install_at\". docs/reference.md, the passage on delivery.install_at (near line 5527), says today that config_set of the tools takes that key: it says instead, after the sentence that ends \"naming the two.\", that config_set of the tools refuses it as the developer's to set. A count of the held keys written as a number anywhere in these three pages is corrected or cut.\nRun before the commit the tests that read these pages: tests/functional/test_page_links.py, tests/functional/test_agents.py and tests/across/test_keys_in_docs.py.\nRead only: tests/functional/test_page_links.py, tests/functional/test_agents.py, tests/across/test_keys_in_docs.py\nOut of bounds: README.md; the guides under docs/guides; the help of fgraph config."
 check = "tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"tracker.iteration, development.enabled, development.merge, delivery.tag and delivery.install_at\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"tracker.iteration, development.enabled, development.merge, delivery.tag and delivery.install_at\" && tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"tracker.iteration, development.enabled, development.merge, delivery.tag and delivery.install_at\" && tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"naming the two. config_set of the tools refuses it\""
 expected_output = "changed: docs/agents.md, docs/domain-model.md and docs/reference.md, whose lists of the keys config_set refuses name the four after tracker.iteration"
 created = 2026-12-21 21:22:38+00:00
+started = 2026-12-21 21:24:55+00:00
+completed = 2026-12-21 21:31:55+00:00
+commit = "1e0c36c6fdb485dc18a32116272549c9debf8554"
 
 [[knowledge]]
 kind = "finding"

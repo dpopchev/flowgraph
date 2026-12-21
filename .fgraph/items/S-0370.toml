@@ -36,12 +36,13 @@ commit = "ad65904ba28311c5ace7f833cca7ef8a40f6b363"
 
 [[tasks]]
 id = "T-2154"
-state = "backlog"
+state = "started"
 title = "Write the line of a Story an earlier release let through in the reference and the domain model"
 description = "Changes docs/reference.md: after the paragraph on the one Story let through with no answer (near line 5353), one paragraph and an example in the sh block style of the page: a Story an earlier release let through that still holds no answer of fgraph verify is named by the plan and by the run that tags, with the line as the code prints it, the release is not held by it, a yes or a no ends the line, and a Bug, an Upkeep and a Story with another When are not named. Changes docs/domain-model.md: near the words \"never with the plan\" (about line 5131), one sentence that the line of a Story an earlier release let through is another line and is said with the plan too. As the last Task it also names the files of the earlier Task, changed here only if the gate fails in one of them: src/flowgraph/development/release_since.py, src/flowgraph/development/release.py, tests/development/release/test_release_earlier.py. Read only: tests/functional/test_release_by_release.py. Out of bounds: every other file."
 check = "bash -c 'grep -qF \"let through by an earlier release\" docs/reference.md && grep -qF \"let through by an earlier release\" docs/domain-model.md'"
 expected_output = "docs/reference.md and docs/domain-model.md carry the result: each holds the words \"let through by an earlier release\" with the line fgraph release prints for such a Story and what ends it"
 created = 2026-12-21 09:01:58+00:00
+started = 2026-12-21 09:16:00+00:00
 
 [[knowledge]]
 kind = "finding"

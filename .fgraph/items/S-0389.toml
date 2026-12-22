@@ -112,9 +112,10 @@ commit = "d3ca6f0db10ffa01baaec700638ac928cdfdcbce"
 
 [[tasks]]
 id = "T-2226"
-state = "backlog"
+state = "started"
 title = "Describe the actions that change state in the agents page and the vocabulary guide"
 description = "Changes docs/agents.md and docs/guides/vocabulary-and-business-model.md, the guide in prose only with no command added. The last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/signatures.py, src/flowgraph/about/domains_moves.py, src/flowgraph/about/domains_moves_text.py, src/flowgraph/about/domains_text.py, src/flowgraph/about/domains_said.py, tests/about/test_signatures.py, tests/about/test_domains_moves.py, tests/about/test_domains_moves_text.py, tests/about/test_domains_text.py, tests/functional/test_about_domains.py, docs/reference.md and docs/domain-model.md.\nRead only: tests/functional/test_guides.py, tests/functional/test_agents.py, tests/functional/test_page_links.py\nOut of bounds: README.md; the other guides."
 check = "tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"under each domain its actions, the moves that change the state of the term\" && tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"the actions that change the state of the term are listed\""
 expected_output = "changed: docs/agents.md, whose line of the tool about names the actions of each domain, and docs/guides/vocabulary-and-business-model.md, whose paragraph on the flag says the actions are listed under each block."
 created = 2026-12-22 07:46:25+00:00
+started = 2026-12-22 07:57:12+00:00

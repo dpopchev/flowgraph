@@ -13,6 +13,7 @@ from flowgraph.task import (
 )
 from flowgraph.work_item import (
     Amendment,
+    Complexity,
     DeviationError,
     NoPartError,
     NoSuchPartError,
@@ -98,11 +99,11 @@ def test_a_blank_title_or_part_of_the_criterion_is_refused(amendment: Amendment,
 
 
 def test_an_amend_gives_the_complexity() -> None:
-    assert amended_work_item(ITEM, Amendment(complexity="high")).complexity == "high"
+    assert amended_work_item(ITEM, Amendment(complexity=Complexity.HIGH)).complexity == "high"
 
 
 def test_an_amend_of_another_part_keeps_the_complexity() -> None:
-    rated = replace(ITEM, complexity="low")
+    rated = replace(ITEM, complexity=Complexity.LOW)
     assert amended_work_item(rated, Amendment(title="another")).complexity == "low"
 
 

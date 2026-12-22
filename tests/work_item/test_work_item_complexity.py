@@ -11,6 +11,7 @@ from flowgraph.status import show_text
 from flowgraph.task import completed, make_task, make_task_id, started
 from flowgraph.work_item import (
     COMPLEXITIES,
+    Complexity,
     ComplexityError,
     WorkItem,
     WorkItemFileError,
@@ -38,7 +39,7 @@ ON = datetime(2026, 1, 2, 9, 0, 0, tzinfo=UTC)
 ID = make_work_item_id(CHORE, 1)
 SCENARIO = make_scenario("a", "b", "c")
 TASK = make_task(make_task_id(1), "a task title", "an output", "", CREATED)
-HIGH: WorkItem = make_work_item(ID, "a title", SCENARIO, "", CREATED, complexity="high")
+HIGH: WorkItem = make_work_item(ID, "a title", SCENARIO, "", CREATED, complexity=Complexity.HIGH)
 TASKED = append_task(HIGH, TASK)
 STARTED = started_work_item(TASKED, ON)
 DONE = completed(started(TASK, ON), ON, make_commit("abc1234"))

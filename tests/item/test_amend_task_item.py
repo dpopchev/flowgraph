@@ -26,6 +26,7 @@ from flowgraph.task import (
 )
 from flowgraph.work_item import (
     Amendment,
+    Complexity,
     NoSuchPartError,
     WorkItemState,
     append_task,
@@ -103,7 +104,7 @@ def test_the_output_and_the_check_reach_the_task() -> None:
     [
         (Amendment(given="a state"), None, "given"),
         (Amendment(parent=STANDALONE), None, "parent"),
-        (Amendment(complexity="high"), None, "complexity"),
+        (Amendment(complexity=Complexity.HIGH), None, "complexity"),
         (Amendment(depends_on=(make_story_id(2),)), None, "depends_on"),
         (Amendment(about=("a term",)), None, "about"),
         (Amendment(), ("a criterion",), "criteria"),

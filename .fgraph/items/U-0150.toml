@@ -1,5 +1,5 @@
 id = "U-0150"
-state = "started"
+state = "completed"
 title = "The examples of the regions and of the text folders are one small made-up repository of an order and an invoice, and no page names a repository of the developer"
 description = "Asked by the developer on 2026-12-22, after the release of 0.74.0: an example is sanitized, simpler and to the point, and never follows a real repository one to one; and, the same day, this should be fixed and things lightened. The Given of S-0391, written by the coordinator, took the shape of its example from a real repository of the developer, and the drafts of S-0395, S-0396 and S-0391 carried it into about 17 files, the reference page, the domain model, the vocabulary guide and the tests of the listing among them. Nothing of the contents of that repository is in a tracked file: the fault is the shape and the names. The domain model page also holds, since 2026-11-23, a survey of the records of board 1 that names repositories of the developer with counts and ids of their items, in 11 lines: it is made neutral and cut to what it concluded. The record keeps the text of the completed items as it was written, since a completed item is not rewritten; the standing lines that quote the example are replaced with this item. Governed by U-0150#1. main is released as the next patch once this item is verified. Left out: any change to what a command prints."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-22 17:43:27+00:00
 started = 2026-12-22 18:02:38+00:00
+completed = 2026-12-22 18:19:31+00:00
 agent = "sonnet-u0150"
+commit = "2459e6347"
 filed_during = "S-0391"
 
 [criterion]

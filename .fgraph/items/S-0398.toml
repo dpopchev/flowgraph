@@ -38,13 +38,15 @@ commit = "8cfb412f123fdd97531f6b21cee16751e61444a6"
 
 [[tasks]]
 id = "T-2298"
-state = "started"
+state = "completed"
 title = "Write the shapes two domains share as text and as JSON"
 description = "Adds src/flowgraph/about/domains_shared_text.py, pure. The text: a first line with the count of the shapes, then one block a shape, its field names in the order of their names with the count of its domains, and under it each class with its name, its domain and its file, the path once where the domain is the file, and the term the class is a type of after them; the first 10 shapes, then one line with the count of the rest; the first 5 classes of a shape, then one line with the count of the rest; and one line when no shape is shared, which names the regions. The JSON: the kind, the count, the count folded and the shapes, each with its fields, its count of domains, its classes (name, domain, path, terms) and its count of classes folded. The count of 10 is read from the module that holds it for the text folders, never written again. The module writes no quoted kind, state, bucket, format or edge word of the Enums.\nAdds tests/about/test_domains_shared_text.py, written first and seen failing: the lines of one shape, the term beside a class, a module that is its own domain, the fold of the shapes and of the classes, the one line of no shape, and the keys of the JSON, empty included.\nThis Task changes no text an existing command prints, so no page changes with it.\nRead only: src/flowgraph/about/domains_shared.py, src/flowgraph/about/domains_tex_text.py\nOut of bounds: the parser, the command and the tool (the next Task); the pages."
 check = "uv run pytest -q tests/about/test_domains_shared_text.py"
 expected_output = "new: src/flowgraph/about/domains_shared_text.py, which writes the listing of the shared shapes as text and as JSON; new: tests/about/test_domains_shared_text.py."
 created = 2026-12-22 23:23:06+00:00
 started = 2026-12-22 23:24:42+00:00
+completed = 2026-12-22 23:25:26+00:00
+commit = "1b940c7eba95ae2623068e01f72f74a0854d6ca7"
 
 [[tasks]]
 id = "T-2299"

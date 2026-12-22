@@ -1055,6 +1055,11 @@ its count and each linked item is one line, its id, its bucket and its title.
   Left out: a field set in a method, a type defined only in the init module of a package,
   and a type whose name matches a term while its module is named after another. A module
   that is not valid Python is left out and named on the error stream.
+  `fgraph about TERM --domains` reads the same name rule across the domains (S-0387, Q-0032#7,
+  Q-0033#2): the files git tracks under `src/` are read, a domain is the package that holds a
+  home, a folder named after the term is its own domain, and the definition a domain holds is the
+  class named after the term with its fields in order. It lists the first 10 domains and folds the
+  rest to a count, stores nothing, and a name that every package holds, as `model`, lists each.
   A work item lists, under `types (N)`, the types its commits added, changed or removed
   (S-0329): the net of its Task commits per Python file under `src/`, the text before the
   first commit that touched it against the text after the last, so a type changed and changed

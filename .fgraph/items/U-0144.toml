@@ -36,3 +36,12 @@ description = "Changes src/flowgraph/tracker/__init__.py, src/flowgraph/tracker/
 check = "uv run pytest -q tests/test_kinds_written_once.py::test_tracker_writes_no_kind"
 expected_output = "changed: the eight modules of src/flowgraph/tracker that compared to a quoted kind, which read the members of WorkKind, and tests/test_kinds_written_once.py with the test of the tracker."
 created = 2026-12-22 19:20:08+00:00
+
+[[tasks]]
+id = "T-2279"
+state = "backlog"
+title = "Read WorkKind in the parser package"
+description = "Changes src/flowgraph/parser/add.py (the name of each add command and the keys of their table are members; the word task stays a string, being no kind of item), src/flowgraph/parser/added.py, src/flowgraph/parser/command.py (250 lines with the change, not one more), src/flowgraph/parser/said.py (the keys of the paths) and src/flowgraph/parser/stated.py (the cases of its match read the members as value patterns).\nChanges tests/test_kinds_written_once.py: the test that no module of the parser writes a kind, written first and seen failing.\nThe help of fgraph add and what the commands print are unchanged.\nRead only: src/flowgraph/work_kind.py, src/flowgraph/parser/base.py, src/flowgraph/parser/arguments.py\nOut of bounds: the words of the command line that are no kind; the modules of about and of status (the next Task)."
+check = "uv run pytest -q tests/test_kinds_written_once.py::test_parser_writes_no_kind"
+expected_output = "changed: the five modules of src/flowgraph/parser that wrote a kind out, which read the members of WorkKind, and tests/test_kinds_written_once.py with the test of the parser."
+created = 2026-12-22 19:20:09+00:00

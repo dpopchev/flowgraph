@@ -1,5 +1,5 @@
 id = "U-0143"
-state = "started"
+state = "completed"
 title = "The complexity of a work item and the answer yes or no are each one Enum in the core"
 description = "Decided by the developer on 2026-12-22 (yes), from the review of the closed sets of flowgraph against the modeling rule of the developer (U-0142#1): an Enum for a closed set of words, a StrEnum where the member is also the word of a file; never a Literal of several members. These three are the breaks in core types. The answer of a Risk (RiskAnswer) is another set and stays. Whether Answer moves to the package of the criterion, so the core does not read a module of status, is for the drafter, shown with the imports. Left out: the arguments of the tools of fgraph mcp and the edge models of the held files that take these words as a Literal, which wait on a measurement of the size of the listed tools (U-0142#1); the fields of view rows, which stay str, since a view reads primitives."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-22 09:51:37+00:00
 started = 2026-12-22 19:01:42+00:00
+completed = 2026-12-22 19:25:57+00:00
 agent = "sonnet-u0143"
+commit = "4493c8f07"
 
 [criterion]
 given = "flowgraph on main, where the complexity is a Literal of three words (Complexity of src/flowgraph/work_item/complexity.py) and yes and no are a Literal twice (Verdict of src/flowgraph/work_item/verification.py, Reply of src/flowgraph/criterion/model.py) beside the Enum Answer of src/flowgraph/status/done.py, and a record with a Story in Backlog and a completed one"

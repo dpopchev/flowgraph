@@ -41,6 +41,21 @@ def _kept(parts: tuple[str, ...]) -> bool:
     return not any(part.startswith(("_", ".")) for part in parts)
 
 
+def kept_paths(texts: Mapping[str, str]) -> list[tuple[str, ...]]:
+    """The parts of the paths of the .py files under src/ that are read, sorted."""
+    return sorted(
+        parts
+        for parts in (PurePosixPath(path).parts for path in texts)
+        if parts[0] == SOURCE and parts[-1].endswith(".py") and _kept(parts)
+    )
+
+
+def top_package(paths: list[tuple[str, ...]]) -> tuple[str, ...] | None:
+    """The one folder of src/ that holds the files read, None when src/ holds none or several."""
+    folders = {parts[:2] for parts in paths if len(parts) > 2}
+    return next(iter(folders)) if len(folders) == 1 else None
+
+
 def _shaped(term: str, path: str, text: str) -> ModelFile | None:
     """The classes of a Python text named after the term; None for none or for no valid Python."""
     try:
@@ -66,14 +81,12 @@ def homes_of(term: str, texts: Mapping[str, str]) -> list[Domain]:
 
     The texts are by path from the top of the work tree, every file git tracks. Only .py files
     under src/ are read; a name starting with _ or . is skipped, a file in a folder named after
-    the term is read as that folder's, and a file that is not valid Python holds no class.
+    the term is read as that folder's, and a file that is not valid Python holds no class. A
+    loose module of the top package, or of src/ when it holds no one top package, is its own domain.
     """
     wanted = normal(term)
-    paths = sorted(
-        parts
-        for parts in (PurePosixPath(path).parts for path in texts)
-        if parts[0] == SOURCE and parts[-1].endswith(".py") and _kept(parts)
-    )
+    paths = kept_paths(texts)
+    top = top_package(paths)
     folders = _folders(wanted, paths)
     held: dict[str, list[Home]] = {}
     for folder in sorted(folders):
@@ -91,7 +104,9 @@ def homes_of(term: str, texts: Mapping[str, str]) -> list[Domain]:
             continue
         path = "/".join(parts)
         shaped = _shaped(term, path, texts[path])
-        held.setdefault("/".join(parts[:-1]), []).append(Home(path, (shaped,) if shaped else ()))
+        loose = parts[:-1] == top or len(parts) == 2
+        domain = path if loose else "/".join(parts[:-1])
+        held.setdefault(domain, []).append(Home(path, (shaped,) if shaped else ()))
     return [
         Domain(path, tuple(sorted(held[path], key=lambda each: each.path))) for path in sorted(held)
     ]

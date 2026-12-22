@@ -1,5 +1,5 @@
 id = "S-0397"
-state = "backlog"
+state = "started"
 title = "fgraph about TERM --domains lists a relation two terms hold in data, a field of a class of one that names a type of the other"
 description = "From the open finding F-0063#6, filed on the word of the developer of 2026-12-22 (go with all suggestions): the listing of S-0390 reads the signatures of functions, so a relation held in data alone is not found, and on flowgraph feature says it relates to no other term although a Feature groups work items. Governed by S-0390#1, which says what relates two terms through a function and which this Story adds to. For a relation the type of a term is its family with its ids, as in S-0390#1. Its criterion is rewritten in Backlog if the draft shows another form on flowgraph. Left out: a relation held as a plain string or an id typed str, which no annotation shows; the methods of a class; any change to the functions listed today."
 about = [
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-22 16:29:58+00:00
+started = 2026-12-22 22:49:11+00:00
+agent = "sonnet-s0397"
 filed_during = "S-0390"
 
 [criterion]

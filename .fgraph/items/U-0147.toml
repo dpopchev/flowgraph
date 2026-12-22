@@ -25,12 +25,13 @@ invariants = [
 
 [[tasks]]
 id = "T-2290"
-state = "backlog"
+state = "started"
 title = "Hold the parts of a Task as one StrEnum"
 description = "Changes src/flowgraph/task/amend.py (adds TaskPart, a StrEnum with the members title, description, output, check and guard, in that order), src/flowgraph/task/__init__.py (exports it), src/flowgraph/item/amend.py (its tuple of the parts is built from the members) and src/flowgraph/work_item/amend.py (its three parts are members, in the order of today, which is the order its refusal prints).\nAdds tests/test_small_sets_written_once.py, written first and seen failing: the order of the members, that the two tuples are built from them, and that the two amend modules write no part of a Task as a quoted word, the title of a work item aside; it reuses the helper of tests/test_kinds_written_once.py.\nNothing printed changes: the sentence of the parts only a Task states, the refusals and the usage stay. The label a blank refusal names stays a word where it is.\nRead only: tests/test_kinds_written_once.py, src/flowgraph/parser/amend.py, src/flowgraph/work_item/tasks.py, tests/test_subpackage_imports.py\nOut of bounds: the parts of a criterion (another item); the names of the fields of the parser of amend; the tools of fgraph mcp; every expected text of a test."
 check = "uv run pytest -q -p no:cacheprovider tests/test_small_sets_written_once.py::test_task_part_holds_title_description_output_check_and_guard_in_that_order tests/test_small_sets_written_once.py::test_the_parts_an_amend_takes_are_built_from_the_members_of_task_part tests/test_small_sets_written_once.py::test_the_amends_of_a_task_write_no_part_of_a_task"
 expected_output = "changed: src/flowgraph/task/amend.py, which holds the StrEnum TaskPart, exported by src/flowgraph/task/__init__.py and read by src/flowgraph/item/amend.py and src/flowgraph/work_item/amend.py; new: tests/test_small_sets_written_once.py."
 created = 2026-12-22 21:36:05+00:00
+started = 2026-12-22 21:36:47+00:00
 
 [[tasks]]
 id = "T-2291"

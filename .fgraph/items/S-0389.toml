@@ -64,12 +64,13 @@ commit = "77da29c4ac110829a594ea9ce18453388e75aa67"
 
 [[tasks]]
 id = "T-2222"
-state = "backlog"
+state = "started"
 title = "Add the lines of the actions of a domain"
 description = "Changes src/flowgraph/about/domains_moves_text.py (new) and tests/about/test_domains_moves_text.py (new), the tests written first and seen failing. The text, to stand under the block of a domain: a line changes state, then one line a move, its name, two spaces, the types it takes, an arrow and the types it returns; then a line updates and one line an update, its name and the types it takes. With no move, the line no change of state, then the updates if any. The first of each kind, up to the count given as first, are listed, then N more changes of state or N more updates. The JSON is null for None, else moves and updates, each with its actions (path, name, takes, gives) and the count folded. The fold count is a parameter, so the module imports nothing of the text of the listing, and the next Story adds the relating actions here.\nRead only: src/flowgraph/about/domains_moves.py\nOut of bounds: the wire into the listing (the next Task)."
 check = "uv run pytest -q tests/about/test_domains_moves_text.py"
 expected_output = "created: src/flowgraph/about/domains_moves_text.py, with actions_text(actions, first) and actions_json(actions, first), and tests/about/test_domains_moves_text.py, whose tests pass."
 created = 2026-12-22 07:45:53+00:00
+started = 2026-12-22 07:50:06+00:00
 
 [[tasks]]
 id = "T-2223"

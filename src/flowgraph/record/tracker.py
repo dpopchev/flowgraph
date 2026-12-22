@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 
 from flowgraph.record.config_file import Resolution, TrackerName, TrackerTable
 from flowgraph.record.config_key import TRACKER_BUCKETS, tracker_state, tracker_state_also
+from flowgraph.record.listing import Bucket
 from flowgraph.work_kind import WorkKind
 
 
@@ -102,10 +103,10 @@ def make_tracker(table: TrackerTable) -> Tracker:
         WorkKind.RISK: table.type_risk,
     }
     states = {
-        "backlog": table.state_backlog,
-        "in-progress": table.state_in_progress,
-        "completed": table.state_completed,
-        "removed": table.state_removed,
+        Bucket.BACKLOG: table.state_backlog,
+        Bucket.IN_PROGRESS: table.state_in_progress,
+        Bucket.COMPLETED: table.state_completed,
+        Bucket.REMOVED: table.state_removed,
     }
     tags = {
         WorkKind.FEATURE: table.tag_feature,

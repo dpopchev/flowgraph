@@ -3,6 +3,7 @@
 Split from `flowgraph.record.config`, which offers each under its name.
 """
 
+from flowgraph.record.listing import Bucket
 from flowgraph.work_kind import WorkKind
 
 # The key that turns the development on, as a refusal names it.
@@ -87,7 +88,7 @@ TRACKER_TEAM = "tracker.team"
 
 
 # The buckets of the flow a counterpart is in, as a key names each.
-TRACKER_BUCKETS = ("backlog", "in-progress", "completed", "removed")
+TRACKER_BUCKETS = tuple(Bucket)
 
 
 def tracker_state(bucket: str) -> str:

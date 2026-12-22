@@ -23,13 +23,15 @@ seen_on = "8eb2abb5e"
 
 [[tasks]]
 id = "T-2245"
-state = "started"
+state = "completed"
 title = "Read the return annotation of a private function in the read of the calls"
 description = "Changes src/flowgraph/about/signatures.py: the private read of one signature is made public as signature_of, nothing else. Changes src/flowgraph/about/calls.py: a private top-level function is read with its signature, where it carried one of no types. Changes tests/about/test_calls.py: one test, written first and seen failing, with annotated in its name: a private function has the type it returns read when it is annotated. Nothing printed changes.\nRead only: src/flowgraph/about/domains_moves.py\nOut of bounds: the calls that stand as a statement (the next Task)."
 check = "uv run pytest -q tests/about/test_calls.py -k annotated"
 expected_output = "changed: src/flowgraph/about/signatures.py, whose read of one signature is public as signature_of, src/flowgraph/about/calls.py, where a private function carries the names its return holds, and tests/about/test_calls.py, whose test with annotated in its name passes."
 created = 2026-12-22 12:02:45+00:00
 started = 2026-12-22 12:04:21+00:00
+completed = 2026-12-22 12:08:12+00:00
+commit = "050ac54f02e794fb7692afadd0efba6c9646e45e"
 
 [[tasks]]
 id = "T-2246"

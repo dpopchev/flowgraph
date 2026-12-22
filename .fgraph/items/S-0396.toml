@@ -19,6 +19,11 @@ depends_on = [
     "S-0395",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at e749d6867 in a throwaway repository with real git, the regions set to chapters, lib. 1: fgraph about search --domains prints domains (2): chapters/10_search with headings Search, The walk over candidates and labels fig:one, ch:search, sec:walk, sec:kept, in path order over its text files, and lib/mathlib/search.py with Search, query: str, depth: int. 2: a folder with 13 sections and 13 labels prints the first 10 of each, then 3 more headings and 3 more labels. 3: the folder of figures is no second domain and its label fig:one is listed with the domain; fgraph about image --domains, a folder named after the term with one image alone, prints no domain of chapters/, lib/ holds a home of the term image, exit 0. 4: the section and the label inside a comment, the paragraph heading and the text file the .gitignore names are not listed, and the label after an escaped percent sign is. 5: the folder with a text file and a Python file is one domain, its headings and labels first and then Method with name: str. 6: the two text domains print no line of states, and with the regions set to lib alone the listing of search is the one domain of lib, as before. With --format json the text home holds headings, labels, headings_folded 0 and labels_folded 0, and the Python home holds them empty. Gate: 13225 passed."
+on = 2026-12-22 17:06:40+00:00
+
 [criterion]
 given = "A repository with no source folder, whose folder chapters holds 10_search and 20_validity, each with text files that hold a heading and labels, 10_search holding a folder of figures with one text file and one image too, and whose folder lib holds a Python package with a module named search; a record whose vocabulary holds the terms search and validity; and the regions set to chapters and lib"
 when = "fgraph about TERM --domains is run"

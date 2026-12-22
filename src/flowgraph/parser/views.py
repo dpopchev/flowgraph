@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from flowgraph.about import about_said
+from flowgraph.about.domains_shared_said import NO_ID, shared_said
 from flowgraph.about.line import line_shown
 from flowgraph.about.several import SEVERAL_THROUGH, several_about
 from flowgraph.about.through import AboutThroughError, through_item
@@ -100,6 +101,10 @@ def view_said(
         case "graph":
             return Said(graph_text(args.format, store, args.side))
         case "about":
+            if not args.id:
+                if not args.domains:
+                    args.usage_error(NO_ID)
+                return shared_said(store, open_git, record, args.format, config.about.regions)
             if len(args.id) > 1:
                 if not args.through:
                     raise AboutThroughError(SEVERAL_THROUGH)

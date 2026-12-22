@@ -7,11 +7,9 @@ shapes and a shape under two names are only told. Pure: the files are given as t
 from collections.abc import Mapping
 from dataclasses import dataclass
 
-from flowgraph.about.domains import Domain, kept_paths, top_packages
-from flowgraph.about.model import types_of
+from flowgraph.about.domains import Domain
+from flowgraph.about.domains_shared import MIN_FIELDS, classes_of
 from flowgraph.shortfall.parts import matches
-
-MIN_FIELDS = 2
 
 
 @dataclass(frozen=True)
@@ -37,23 +35,7 @@ class Shapes:
 
 def _classes(texts: Mapping[str, str]) -> list[tuple[str, str, frozenset[str]]]:
     """Each public class of the regions with at least MIN_FIELDS fields: its domain, name, shape."""
-    paths = kept_paths(texts)
-    tops = top_packages(paths)
-    found = []
-    for parts in paths:
-        path = "/".join(parts)
-        try:
-            types = types_of(texts[path])
-        except SyntaxError, ValueError:
-            continue
-        loose = parts[:-1] in tops or len(parts) == 2
-        domain = path if loose else "/".join(parts[:-1])
-        found += [
-            (domain, kind.name, frozenset(one.name for one in kind.fields))
-            for kind in types
-            if not kind.name.startswith("_") and len(kind.fields) >= MIN_FIELDS
-        ]
-    return found
+    return [(each.domain, each.name, each.shape) for each in classes_of(texts)]
 
 
 def shapes_of(term: str, domains: tuple[Domain, ...], texts: Mapping[str, str]) -> Shapes:

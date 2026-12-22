@@ -44,7 +44,9 @@ class AboutArguments(ToolArguments):
         "its upper terms, their files and open work items",
     )
     domains: bool = Field(
-        default=False, description="true, of a term, for its homes in each domain of the source"
+        default=False,
+        description="true, of a term, for its homes in each domain of the source; with id [], "
+        "the shapes two domains hold under different names",
     )
 
 

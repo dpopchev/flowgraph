@@ -36,7 +36,8 @@ pytestmark = pytest.mark.view
 # 21849 with the tool place, S-0381 (raised by 417, B-0154#2)
 # 21938 with the argument unplaced of the tool knowledge, S-0381 (raised by 89, B-0154#2)
 # 22043 with the argument domains of the tool about, S-0387 (raised by 105, B-0154#2)
-CEILING = 22043
+# 22106 with the shapes of the argument domains of the tool about, S-0398 (raised by 63, B-0154#2)
+CEILING = 22106
 
 
 def test_the_compact_tools_array_is_within_its_ceiling() -> None:

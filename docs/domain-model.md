@@ -1084,6 +1084,12 @@ its count and each linked item is one line, its id, its bucket and its title.
   one line when the class named after the term has different field names in its domains, and one
   line a match when its fields in a domain are those of a class of another name in another domain,
   read from every Python file of `src/`; a class of fewer than 2 fields shares no shape.
+  With no term, `fgraph about --domains` starts from the code (S-0398, Q-0033#2): every public
+  class of 2 fields or more of the regions is grouped by its shape, the set of its field names, and
+  the shapes that two or more domains hold under different names are listed, the classes that hold
+  each with their domain and file and the term the class is a type of. A shape one domain holds, two
+  classes of one domain with one shape and a shape under one name alone are left out, the shapes of
+  most domains come first and the first 10 are listed; nothing is merged or renamed.
   A move of a domain is a public function that takes a type of the term and returns a kin type of
   it, the term in its next state; it changes nothing, and it is listed under `states` in the block
   of the domain with the types it takes and returns (S-0389, S-0393, Q-0033#2). What changes the

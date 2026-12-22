@@ -14,10 +14,13 @@ def about_command(commands: Commands) -> argparse.ArgumentParser:
     about.add_argument(
         "id",
         metavar="ID",
-        nargs="+",
+        nargs="*",
         help="the id of the work item or of the Feature, the name of the term or the path of "
-        "the file; several, with --through, give the lines of them all",
+        "the file; several, with --through, give the lines of them all; none, with --domains",
     )
+    # The command refuses a call with no id and no --domains through its own parser, which names
+    # the id as it did while the id was required.
+    about.set_defaults(usage_error=about.error)
     about.add_argument(
         "--format",
         default=OutputFormat.TEXT,
@@ -42,6 +45,9 @@ def about_command(commands: Commands) -> argparse.ArgumentParser:
         help="list in place of the links, of a term, each domain of the source region that holds "
         "a home of it: the path of the domain, the file or folder named after the term, and the "
         "class named after it with its fields in order; read from the files git tracks, the "
-        "first 10 domains listed and the rest folded to a count",
+        "first 10 domains listed and the rest folded to a count; with no ID, every shape of two "
+        "or more fields that two domains hold under different names, the classes that hold it "
+        "with their domain, file and term, the first 10 shapes listed and the rest folded to a "
+        "count",
     )
     return about

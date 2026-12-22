@@ -58,10 +58,12 @@ commit = "19b60c8032d44f9324310f9594d2bfe9cfbe9c5d"
 
 [[tasks]]
 id = "T-2273"
-state = "started"
+state = "completed"
 title = "Close the criterion match of the amend of a Spike with assert_never"
 description = "Changes src/flowgraph/work_item/amend_criterion.py: the match over the criterion of a Spike, a hypothesis or a comparison, ends in case _ as unreachable: assert_never(unreachable).\nChanges tests/test_closed_matches.py: the case spike_criterion, written first and seen failing.\nNothing printed changes.\nThe last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/across/term_document.py, src/flowgraph/shortfall/document.py and src/flowgraph/status/next.py.\nRead only: src/flowgraph/work_item/amend.py\nOut of bounds: the parser; the protocol of fgraph mcp; the 17 matches that end in a wildcard on purpose, which narrow one variant or parse a word at the edge."
 check = "uv run pytest -q tests/test_closed_matches.py -k spike_criterion"
 expected_output = "changed: src/flowgraph/work_item/amend_criterion.py, whose match over a hypothesis or a comparison is closed with assert_never, and tests/test_closed_matches.py with its case spike_criterion."
 created = 2026-12-22 18:32:57+00:00
 started = 2026-12-22 18:35:40+00:00
+completed = 2026-12-22 18:40:40+00:00
+commit = "6193ce9ab27f94022c1a82f7d0076e9f6d04170e"

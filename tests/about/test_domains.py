@@ -81,9 +81,28 @@ def test_a_name_starting_with_an_underscore_and_a_file_outside_src_are_no_home()
     assert homes_of("order", texts) == []
 
 
-def test_a_file_that_is_not_valid_python_is_a_home_with_no_class() -> None:
-    found = homes_of("order", {"src/billing/order.py": "class Order(:\n"})
-    assert found[0].homes == (Home("src/billing/order.py", ()),)
+def test_a_file_that_is_not_valid_python_is_a_home_with_no_class_and_is_named_unread() -> None:
+    found = homes_of("order", {"src/billing/order.py": "class Order(:\n"} | OTHER)
+    assert found[0].homes == (Home("src/billing/order.py", (), (), ("src/billing/order.py",)),)
+
+
+def test_a_home_with_no_class_named_after_the_term_holds_the_public_classes_it_defines() -> None:
+    texts = {"src/billing/order.py": "class Label: ...\nclass _Hidden: ...\nclass Parcel: ...\n"}
+    found = homes_of("order", texts | OTHER)
+    assert (found[0].homes[0].files, found[0].homes[0].defined) == ((), ("Label", "Parcel"))
+
+
+def test_a_folder_home_defines_the_classes_of_each_of_its_files_in_path_order() -> None:
+    texts = {
+        "src/shop/order/b.py": "class Beta: ...\n",
+        "src/shop/order/a.py": "class Alpha: ...\ndef run() -> None: ...\n",
+    }
+    assert homes_of("order", texts)[0].homes[0].defined == ("Alpha", "Beta")
+
+
+def test_a_home_with_a_class_named_after_the_term_lists_no_defined_class() -> None:
+    found = homes_of("order", {"src/billing/order.py": SOURCE + "class Line: ...\n"} | OTHER)
+    assert found[0].homes[0].defined == ()
 
 
 def test_a_file_that_is_no_python_is_no_home() -> None:

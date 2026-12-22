@@ -21,11 +21,15 @@ class Home:
     """A file or a folder named after the term, with the modules of it that define its class.
 
     A folder path ends with a slash; files holds, in path order, each module of the home with a
-    class named after the term, and none when the home defines no such class.
+    class named after the term, and none when the home defines no such class. Then defined holds,
+    in path order, the public classes its modules define, and unread the modules that are not valid
+    Python (S-0392).
     """
 
     path: str
     files: tuple[ModelFile, ...]
+    defined: tuple[str, ...] = ()
+    unread: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -56,13 +60,22 @@ def top_package(paths: list[tuple[str, ...]]) -> tuple[str, ...] | None:
     return next(iter(folders)) if len(folders) == 1 else None
 
 
-def _shaped(term: str, path: str, text: str) -> ModelFile | None:
-    """The classes of a Python text named after the term; None for none or for no valid Python."""
-    try:
-        types = tuple(each for each in types_of(text) if matches(each.name, term))
-    except SyntaxError, ValueError:
-        return None
-    return ModelFile(path, types) if types else None
+def _home(term: str, path: str, files: list[str], texts: Mapping[str, str]) -> Home:
+    """The home at the path: the classes named after the term, else those defined."""
+    shaped: list[ModelFile] = []
+    defined: list[str] = []
+    unread: list[str] = []
+    for each in files:
+        try:
+            types = types_of(texts[each])
+        except SyntaxError, ValueError:
+            unread.append(each)
+            continue
+        named = tuple(kind for kind in types if matches(kind.name, term))
+        if named:
+            shaped.append(ModelFile(each, named))
+        defined += [kind.name for kind in types if not kind.name.startswith("_")]
+    return Home(path, tuple(shaped), () if shaped else tuple(defined), tuple(unread))
 
 
 def _folders(wanted: str, paths: list[tuple[str, ...]]) -> set[tuple[str, ...]]:
@@ -90,23 +103,18 @@ def homes_of(term: str, texts: Mapping[str, str]) -> list[Domain]:
     folders = _folders(wanted, paths)
     held: dict[str, list[Home]] = {}
     for folder in sorted(folders):
-        files = [
-            _shaped(term, "/".join(parts), texts["/".join(parts)])
-            for parts in paths
-            if parts[: len(folder)] == folder
-        ]
-        home = Home("/".join(folder) + "/", tuple(each for each in files if each))
-        held.setdefault("/".join(folder), []).append(home)
+        files = ["/".join(parts) for parts in paths if parts[: len(folder)] == folder]
+        path = "/".join(folder)
+        held.setdefault(path, []).append(_home(term, path + "/", files, texts))
     for parts in paths:
         if normal(PurePosixPath(*parts).stem) != wanted:
             continue
         if any(parts[: len(folder)] == folder for folder in folders):
             continue
         path = "/".join(parts)
-        shaped = _shaped(term, path, texts[path])
         loose = parts[:-1] == top or len(parts) == 2
         domain = path if loose else "/".join(parts[:-1])
-        held.setdefault(domain, []).append(Home(path, (shaped,) if shaped else ()))
+        held.setdefault(domain, []).append(_home(term, path, [path], texts))
     return [
         Domain(path, tuple(sorted(held[path], key=lambda each: each.path))) for path in sorted(held)
     ]

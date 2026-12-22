@@ -35,12 +35,13 @@ commit = "050ac54f02e794fb7692afadd0efba6c9646e45e"
 
 [[tasks]]
 id = "T-2246"
-state = "backlog"
+state = "started"
 title = "Keep apart the calls that stand as a statement in the read of the calls"
 description = "Changes src/flowgraph/about/calls.py: a call that stands alone as a statement, awaited or not, is kept in two fields of its own, thrown and thrown_attributes, where it was dropped; the names and the attributes whose value is used are unchanged, so every case of S-0393 holds; a call that is only an operand of a comparison stays in neither. Its module docstring says so. Changes tests/about/test_calls.py: three tests, written first and seen failing, each with thrown in its name.\nRead only: src/flowgraph/about/signatures.py\nOut of bounds: the walk (the next Task)."
 check = "uv run pytest -q tests/about/test_calls.py -k thrown"
 expected_output = "changed: src/flowgraph/about/calls.py, whose Caller holds the names and the attributes it calls as a statement, apart from those whose value it uses, and tests/about/test_calls.py, whose three tests with thrown in their names pass."
 created = 2026-12-22 12:02:48+00:00
+started = 2026-12-22 12:08:19+00:00
 
 [[tasks]]
 id = "T-2247"

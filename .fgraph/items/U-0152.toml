@@ -16,5 +16,5 @@ invariants = [
     "Each command prints what it printed, in each format",
     "A --format word a command does not take is refused as today, with the same line, which names the formats of that command, and exit 2",
     "The formats are one StrEnum in a module beside the packages; TermsFormat and ShortfallFormat are gone, and no module writes text or json as a format outside it; a command that takes one format alone keeps its lone constant",
-    "The gate passes with no expected text of a test changed, the import of one test aside",
+    "The gate passes with no expected text of a test changed, the imports of two tests aside",
 ]

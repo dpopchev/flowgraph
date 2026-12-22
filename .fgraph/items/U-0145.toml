@@ -78,3 +78,13 @@ created = 2026-12-22 19:53:42+00:00
 started = 2026-12-22 19:59:44+00:00
 completed = 2026-12-22 20:07:36+00:00
 commit = "f4ae5b4a92e859eb1b53d103f506cc9f99363c59"
+
+[[knowledge]]
+kind = "finding"
+text = "Three closed sets the draft of U-0145 met that no item of the Backlog names, and nothing is filed for: the statuses of a pull request of the tracker (active, abandoned, completed), quoted in src/flowgraph/tracker/azure_pull.py with no Enum, words of a protocol that U-0143#1 allows; the names of the 22 terms of the process, one frozenset in src/flowgraph/term/process.py, the one place they are written; and StateName, which lives in the package of the Task though it names the states of a work item and of a Feature too, where a module beside the packages, as that of the kinds, would read cleaner and is not needed. The mark of a knowledge line, a Literal of two words in src/flowgraph/held/knowledge_file.py and in two tools of fgraph mcp, is put to the draft of U-0147 and to U-0149. Found by sonnet-u0145 on 2026-12-22 on fgraph 0.74.1; the developer decides whether any becomes an item."
+noted = 2026-12-22 20:17:59+00:00
+mark = "open"
+side = "project"
+about = [
+    "model",
+]

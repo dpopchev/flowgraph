@@ -50,13 +50,15 @@ commit = "dcd4338618d28269b427ad43ee65bf90eefe3e0b"
 
 [[tasks]]
 id = "T-2283"
-state = "started"
+state = "completed"
 title = "Read the states and the buckets of status from StateName and Bucket"
 description = "Changes src/flowgraph/status/under.py, src/flowgraph/status/waits.py, src/flowgraph/status/review.py, src/flowgraph/status/next.py, src/flowgraph/status/document.py and src/flowgraph/status/work_item_lines.py (each private constant of a state goes and the comparison reads the member), src/flowgraph/status/rows.py (its two names many modules import stay, each an alias of a member and no quoted word) and src/flowgraph/status/buckets.py (its four bucket names stay as the values of members, its table of the buckets is built from members of StateName, and the identity map goes).\nChanges tests/test_states_written_once.py: the test that no module of status writes a state or a bucket, written first and seen failing.\nNothing printed changes; the tests that import the bucket names stay unchanged.\nRead only: src/flowgraph/task/model.py, src/flowgraph/record/listing.py, tests/status/test_tops.py\nOut of bounds: the tools of fgraph mcp; the fields of view rows; every expected text of a test; src/flowgraph/status/frame.py (the Task before)."
 check = "uv run pytest -q tests/test_states_written_once.py::test_status_writes_no_state_nor_bucket"
 expected_output = "changed: eight modules of src/flowgraph/status, which read the members of StateName and Bucket, and tests/test_states_written_once.py with their test."
 created = 2026-12-22 19:53:41+00:00
 started = 2026-12-22 19:57:29+00:00
+completed = 2026-12-22 19:59:43+00:00
+commit = "1458c0129cc65c581b45c73997717da5908514a4"
 
 [[tasks]]
 id = "T-2284"

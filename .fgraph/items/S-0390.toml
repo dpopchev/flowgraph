@@ -64,13 +64,15 @@ commit = "d1b0aa3f313e6a38a89176b912f61411481bdc28"
 
 [[tasks]]
 id = "T-2229"
-state = "started"
+state = "completed"
 title = "Add the functions that relate two terms of the vocabulary"
 description = "Changes src/flowgraph/about/domains_world.py (new), src/flowgraph/about/domains_relations.py (new), src/flowgraph/about/domains_moves.py (the private function of the kin made public as kin_of, nothing else) and tests/about/test_domains_relations.py (new), the tests written first and seen failing. relations_of takes the term, the names of the terms of the vocabulary and the texts of the tracked files, reads no store, and returns for each domain of the term that holds a class named after it a Relation: its links, the domains it is related by, and the count of names left out. A Link is another term, the count of the distinct names the files of the domain import from the files of the homes of that term, and the public functions of the domain whose signature names a type of each of the two terms, with those types alone. A Relating is another domain with its functions that name a type of this term. A type of a term, for a relation, is its family as the actions have it (S-0389#1) with the classes and the aliases of its homes whose name holds the word of the term, as WorkItemId: an id carries the relation, where for a change of state it is noise. A name of a signature is resolved to the file that defines it: the module itself, or the file or the files of the package a from-import names, absolute from the source folder or relative; a name from outside the source folder or a builtin is a type of no term and is not counted; a name that nothing binds, or that is imported from a module of the source folder no file is found for, is left out and counted, for the functions that name a type of the term alone. A term with no file or folder named after it is skipped before its homes are read. Another term homed in the same domain is related, with 0 names imported. Tests: the given of S-0390 (the count of the names imported, the related domain, a term that relates to nothing, a function that names a type of a module that is the home of no term), the count left out, the builtin and outside names not counted, a domain with no class has no entry, the word rule.\nRead only: src/flowgraph/about/signatures.py, src/flowgraph/about/imports.py, src/flowgraph/about/domains.py, src/flowgraph/about/domains_role.py, src/flowgraph/about/model.py\nOut of bounds: the text and the command (the next Tasks); a relation held by a field or by an id in a row with no function; a relation term of the vocabulary."
 check = "uv run pytest -q tests/about/test_domains_relations.py"
 expected_output = "created: src/flowgraph/about/domains_world.py and src/flowgraph/about/domains_relations.py, with relations_of(term, vocabulary, texts), and tests/about/test_domains_relations.py, whose tests pass; changed: src/flowgraph/about/domains_moves.py, whose kin_of is public."
 created = 2026-12-22 09:02:45+00:00
 started = 2026-12-22 09:07:11+00:00
+completed = 2026-12-22 09:09:05+00:00
+commit = "efd1369a6643769c92c6e658863b1caeb5842f33"
 
 [[tasks]]
 id = "T-2230"

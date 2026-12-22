@@ -81,3 +81,15 @@ about = [
     "action",
     "domain",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A relation two terms hold in data alone is not found by the listing of S-0390, which reads the signatures of functions: fgraph about feature --domains says relates to no other term, though a Feature groups work items, by a field and by ids in rows with no function that names a type of each. Two more limits seen in the draft of S-0390 on flowgraph (sonnet-s0390, 2026-12-22): the criterion of a work item shows under the term invariant, since the package criterion is the home of that term; and no term names the package knowledge, so the 10 functions of work_item that take a knowledge line relate it to nothing. For the developer at the close of F-0063: read the fields of the classes for a type of another term, as a second kind of relation, or leave it."
+noted = 2026-12-22 09:33:42+00:00
+mark = "open"
+side = "project"
+about = [
+    "term",
+    "domain",
+    "action",
+]

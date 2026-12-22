@@ -4937,8 +4937,9 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   `src/flowgraph/criterion/run.py` and printed before every other line of the
   landing; it takes the place of the `run:` line of `board land` of board 1
   (S-0151). After the `run:` lines it prints one line
-  `governed: <ref> governs <path>, keep it or replace it: <first sentence>` for each live
-  standing decision and each path it governs that the landing changed, those noted on the landed
+  `governed: <ref> governs <paths>, keep it or replace it: <first sentence>` for each live
+  standing decision, <paths> the paths it governs that the landing changed, the first five and
+  then `and <n> more`, a folder named once as noted, those noted on the landed
   work item left out, read by `flowgraph.command.land_governed` (S-0330); a file the branch
   renamed counts by both its paths, so a decision on the old one is named too (B-0213). These are
   the steps of

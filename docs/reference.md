@@ -2511,9 +2511,10 @@ print no such line; a
 part written over several lines is printed on one.
 
 After the `run:` lines a landing prints one line,
-`governed: <ref> governs <path>, keep it or replace it: <first sentence>`, for each
-standing decision and each path it governs that the branch changed, the path as the decision
-holds it, a folder once; the decisions noted on the landed work item and those a line
+`governed: <ref> governs <paths>, keep it or replace it: <first sentence>`, for each
+standing decision that governs a file the branch changed, <paths> being the paths it governs
+that the branch changed, separated by commas, the first five and then `and <n> more`; each path
+is as the decision holds it, a folder named as the folder, once; the decisions noted on the landed work item and those a line
 supersedes are left out. A file the branch renamed counts by its old path and by its new one,
 so a decision that governs the old path is named too. Keep the decision or replace it with a
 new one; the landing is made either way.

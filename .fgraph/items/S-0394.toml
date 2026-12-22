@@ -89,12 +89,13 @@ commit = "b968e7c732a2f8579d58177b18c1538c047ade52"
 
 [[tasks]]
 id = "T-2242"
-state = "backlog"
+state = "started"
 title = "Walk from a move up to the commands that reach it"
 description = "Changes src/flowgraph/about/domains_callers.py: with_commands takes the states of every term; every top-level function of the region, public and private, is a node, with who calls it, the calls resolved as today and the private names of a module too; from a move the walk goes up through its callers: a private function, and a public one whose return names a state of any term, is passed through to its own callers; the first public function that returns no state is named as the command and its callers are not followed; a function met twice for one move is passed once, so a cycle ends; no depth limit. Its module docstring says the walk. Changes src/flowgraph/about/domains_said.py: it passes states_of of the world, the names of the terms read once for it and for the relations. Changes tests/about/test_domains_callers.py: its helper passes the states; its nine tests are otherwise unchanged. Changes tests/about/test_domains_walk.py (new, written first and seen failing): the given of S-0394 and its cases, a cycle of private functions, a value thrown away inside a private function and inside a move on the way. Changes tests/functional/test_about_run_by_through.py (new, plain, no xfail mark, written first and seen failing): the seven cases of the criterion of S-0394 on its given repository, was_sent, which only compares, and main, which calls a command, among them.\nRead only: src/flowgraph/about/calls.py, src/flowgraph/about/imports.py, src/flowgraph/about/domains_world.py, src/flowgraph/about/domains_moves.py, tests/functional/test_about_run_by.py\nOut of bounds: the pages (the next Tasks); the text of the lines and the fold, which do not change; a call through a method."
 check = "uv run pytest -q tests/about/test_domains_walk.py tests/functional/test_about_run_by_through.py"
 expected_output = "created: tests/about/test_domains_walk.py and tests/functional/test_about_run_by_through.py, whose tests pass; changed: src/flowgraph/about/domains_callers.py, whose with_commands names the command that reaches a move through a private function or another move and none that returns a state, and src/flowgraph/about/domains_said.py, which passes the states."
 created = 2026-12-22 11:05:48+00:00
+started = 2026-12-22 11:10:54+00:00
 
 [[tasks]]
 id = "T-2243"

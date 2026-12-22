@@ -48,7 +48,7 @@ def record(tmp_path: Path) -> tuple[Path, FakeGit]:
     repo = FakeGit(tmp_path / "project")
     (repo.checkout / ".fgraph").mkdir(parents=True, exist_ok=True)
     (repo.checkout / "lib").mkdir()
-    (repo.checkout / "lib" / "search.py").write_text("class Search: ...\n", encoding="utf-8")
+    (repo.checkout / "lib" / "order.py").write_text("class Order: ...\n", encoding="utf-8")
     return repo.checkout, repo
 
 

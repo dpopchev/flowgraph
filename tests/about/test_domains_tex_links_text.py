@@ -10,44 +10,44 @@ from flowgraph.about.domains_tex_links_text import links_json
 
 pytestmark = pytest.mark.view
 
-FILE = "chapters/10_search/bounds.tex"
+FILE = "handbook/10_order/a.tex"
 
 
 def test_a_term_is_a_line_with_the_count_of_its_labels_and_inputs_then_one_line_each() -> None:
-    found = TextRelation((TextLink("search", ("ch:a", "ch:b"), (FILE,)),), ())
+    found = TextRelation((TextLink("order", ("sec:a", "sec:b"), (FILE,)),), ())
     assert relation_text(None, found) == (
         "      relates\n"
-        "        search  2 labels referred, 1 input\n"
-        "          ch:a\n"
-        "          ch:b\n"
+        "        order  2 labels referred, 1 input\n"
+        "          sec:a\n"
+        "          sec:b\n"
         f"          input  {FILE}\n"
     )
 
 
 def test_one_label_alone_and_inputs_alone_are_said_in_the_singular_and_the_plural() -> None:
     found = TextRelation(
-        (TextLink("search", ("ch:a",), ()), TextLink("audit", (), (FILE, "b.tex"))), ()
+        (TextLink("order", ("sec:a",), ()), TextLink("invoice", (), (FILE, "b.tex"))), ()
     )
     lines = relation_text(None, found).splitlines()
-    assert lines[1] == "        search  1 label referred"
-    assert lines[3] == "        audit  2 inputs"
+    assert lines[1] == "        order  1 label referred"
+    assert lines[3] == "        invoice  2 inputs"
 
 
 def test_a_folder_that_relates_to_the_domain_is_a_line_with_its_labels_and_inputs() -> None:
-    found = TextRelation((), (TextRelating("chapters/20_validity", ("ch:a",), (FILE,)),))
+    found = TextRelation((), (TextRelating("handbook/20_invoice", ("sec:a",), (FILE,)),))
     assert relation_text(None, found) == (
-        f"      related by  chapters/20_validity\n        ch:a\n        input  {FILE}\n"
+        f"      related by  handbook/20_invoice\n        sec:a\n        input  {FILE}\n"
     )
 
 
 def test_past_ten_labels_ten_inputs_ten_terms_and_ten_folders_the_rest_is_one_line_each() -> None:
     many = tuple(f"l{place:02}" for place in range(13))
     links = tuple(TextLink(f"term{place:02}", (), (FILE,)) for place in range(12))
-    text = relation_text(None, TextRelation((TextLink("search", many, many),), ()))
+    text = relation_text(None, TextRelation((TextLink("order", many, many),), ()))
     assert "          3 more labels\n" in text and "          3 more inputs\n" in text
     text = relation_text(None, TextRelation(links, ()))
     assert text.splitlines()[-1] == "        2 more terms referred"
-    by = tuple(TextRelating(f"chapters/{place:02}_a", (), (FILE,)) for place in range(11))
+    by = tuple(TextRelating(f"handbook/{place:02}_a", (), (FILE,)) for place in range(11))
     assert relation_text(None, TextRelation((), by)).splitlines()[-1] == (
         "      1 more folder refer to it"
     )
@@ -67,17 +67,17 @@ def test_a_folder_with_both_reads_has_one_relates_line_the_python_terms_then_the
         0,
     )
     found = TextRelation(
-        (TextLink("search", ("ch:a",), ()),), (TextRelating("chapters/20_validity", (), (FILE,)),)
+        (TextLink("order", ("sec:a",), ()),), (TextRelating("handbook/20_invoice", (), (FILE,)),)
     )
     assert relation_text(python, found) == (
         "      relates\n"
         "        order  1 name imported\n"
         "          billed  Order\n"
-        "        search  1 label referred\n"
-        "          ch:a\n"
+        "        order  1 label referred\n"
+        "          sec:a\n"
         "      related by  lib/b\n"
         "        paid  Order\n"
-        "      related by  chapters/20_validity\n"
+        "      related by  handbook/20_invoice\n"
         f"        input  {FILE}\n"
     )
 
@@ -94,11 +94,11 @@ def test_json_holds_the_labels_and_inputs_with_their_folded_counts_and_empty_lis
     None
 ):
     many = tuple(f"l{place:02}" for place in range(12))
-    found = TextRelation((TextLink("search", many, (FILE,)),), ())
+    found = TextRelation((TextLink("order", many, (FILE,)),), ())
     said = links_json(found)
     assert said["relates"] == [
         {
-            "term": "search",
+            "term": "order",
             "labels": list(many[:10]),
             "labels_folded": 2,
             "inputs": [FILE],

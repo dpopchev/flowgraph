@@ -6,15 +6,15 @@ from flowgraph.about.regions import region_refusal
 
 pytestmark = pytest.mark.view
 
-FILES = ["chapters/10_search/a.tex", "lib/mathlib/search.py"]
+FILES = ["handbook/10_order/a.tex", "lib/shop/order.py"]
 
 
-@pytest.mark.parametrize("text", ["lib", "chapters, lib", " lib/ ,chapters/"])
+@pytest.mark.parametrize("text", ["lib", "handbook, lib", " lib/ ,handbook/"])
 def test_regions_that_each_hold_a_file_are_let_by(text: str) -> None:
     assert region_refusal(text, FILES) is None
 
 
-@pytest.mark.parametrize("name", ["nowhere", "chapters/10_search", "..", "lib/mathlib"])
+@pytest.mark.parametrize("name", ["nowhere", "handbook/10_order", "..", "lib/shop"])
 def test_a_region_that_is_no_folder_of_the_root_is_refused_naming_it(name: str) -> None:
     refusal = region_refusal(f"lib, {name}", FILES)
     assert refusal == (

@@ -15,7 +15,7 @@ def test_the_regions_are_the_source_folder_unless_the_file_names_them(text: str)
 
 @pytest.mark.parametrize(
     ("written", "regions"),
-    [("lib", ("lib",)), ("chapters, lib/", ("chapters", "lib"))],
+    [("lib", ("lib",)), ("handbook, lib/", ("handbook", "lib"))],
     ids=["one", "several"],
 )
 def test_the_regions_are_the_comma_split_of_the_text_written_without_a_closing_slash(

@@ -216,66 +216,59 @@ fgraph about coffee-order
 A term the code implements in several packages is read the same way, from the files git tracks:
 `fgraph about order --domains` lists each domain of the regions that hold a home of the term, the
 file or folder named after it, and the class named after it with its fields. The regions are the
-folder `src` until `fgraph config set about.regions lib` names the folders of the repository root
-to read instead, as in a repository whose code sits in a folder `lib`; a number prefix of a folder,
-as in `10_order`, is dropped to match the term, and a folder no file of which git holds is refused.
-With that set, a `lib/shipping/order.py` that defines `class Order` with the fields `total: int`
-is listed as:
+folder `src` until `fgraph config set about.regions "lib, tools"` names the folders of the
+repository root to read instead, as in a repository whose code sits in a folder `lib` and a folder
+`tools`; a number prefix of a folder, as in `10_order`, is dropped to match the term, and a folder no
+file of which git holds is refused. With that set, a `lib/shop/order.py` that defines `class Order`
+with the fields `id: str` and `total: int`, and a `tools/billing/invoice.py` whose `billed` takes an
+`Order` and returns an `Invoice`, list the term `order` as:
 
 ```text
 order
-  means  what is bought
+  means  what a customer asks for
   domains (1)
-    lib/shipping/order.py
-      home  lib/shipping/order.py
+    lib/shop/order.py
+      home  lib/shop/order.py
         Order
+          id: str
+          total: int
+      no other state
+      related by  tools/billing/invoice.py
+        billed  Order -> Invoice
+```
+
+A folder of text files named after the term, as `10_order` in a folder `handbook`, is a domain of
+it too, with the headings of its `.tex` files, a chapter, a section or a subsection, and then their
+labels, each in the order they stand and the first 10 of each. It relates to another folder by a
+reference to its labels, `\ref` or `\cref`, or by an input of one of its files, `\input`. With
+`fgraph config set about.regions "handbook, lib"`, a `10_order` that holds a section `Order`
+labelled `sec:order`, a `20_invoice` that refers to `sec:order`, and the module `lib/shop/order.py`,
+the term `order` is listed as:
+
+```text
+order
+  means  what a customer asks for
+  domains (2)
+    handbook/10_order
+      home  handbook/10_order/
+        headings
+          Order
+        labels
+          sec:order
+      related by  handbook/20_invoice
+        sec:order
+    lib/shop/order.py
+      home  lib/shop/order.py
+        Order
+          id: str
           total: int
       no other state
       relates to no other term
 ```
 
-A folder of text files named after the term, as
-`10_search` in a folder `chapters`, is a domain of it, with the headings of its `.tex` files, a
-chapter, a section or a subsection, and then their labels, each in the order they stand and the
-first 10 of each. With `fgraph config set about.regions "chapters, lib"`, a `10_search` that holds
-a chapter `Search` labelled `ch:search` and a section `The walk over candidates` labelled
-`sec:walk`, and a module `lib/mathlib/search.py` that defines `class Search`, is listed as:
-
-```text
-search
-  means  the walk over candidates
-  domains (2)
-    chapters/10_search
-      home  chapters/10_search/
-        headings
-          Search
-          The walk over candidates
-        labels
-          ch:search
-          sec:walk
-    lib/mathlib/search.py
-      home  lib/mathlib/search.py
-        Search
-          query: str
-          depth: int
-      no other state
-      relates to no other term
-```
-
-A folder of text files lists no states, and a folder inside it, as its figures, is no second
-domain. It relates to another folder by a reference to its labels, `\ref` or `\cref`, or by an
-input of one of its files, `\input`: if a file of `20_validity` refers to `ch:search` and
-`sec:walk`, `fgraph about validity --domains` lists under it
-
-```text
-      relates
-        search  2 labels referred
-          ch:search
-          sec:walk
-```
-
-and `fgraph about search --domains` lists `related by  chapters/20_validity` with the same two
-labels under `chapters/10_search`, so the chapter that leans on another is found from either side.
+and `fgraph about invoice --domains` lists under `handbook/20_invoice` a line `relates` with
+`order  1 label referred`, so the folder that leans on another is found from either side. A folder
+of text files lists no states, and a folder inside it is no second domain.
 
 Where neither `src` nor a region holds a file the answer is one line, `no region: no file in src/
 (about.regions lists the regions)`. Two domains that

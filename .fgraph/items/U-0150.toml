@@ -27,50 +27,65 @@ invariants = [
 
 [[tasks]]
 id = "T-2265"
-state = "backlog"
+state = "completed"
 title = "Replace the example of the regions in the tests of the key, the number prefix and the refusal"
 description = "Changes tests/about/test_domains_regions.py, tests/about/test_regions.py, tests/functional/test_about_regions.py, tests/functional/test_about_region_refused.py, tests/functional/test_mcp_config_regions.py, tests/record/config/test_config_regions.py and tests/across/test_show_config.py: each builds the spread example and nothing of the old one. The spread example: a folder lib with the package shop and its module order (the class Order with id: str and total: int), a folder tools with the package billing and its module invoice (the class Invoice with total: int and the function billed that takes an Order and returns an Invoice), the regions lib and tools, the terms order and invoice. The fixture of the functional test of the regions holds the term order alone and adds a second module or the numbered folder 10_order only where its case needs it; the test of the states and relations reads the regions lib and tools. Its domain line reads the module of order by its path where it read a package folder, since lib holds one package now: a change of the shape of the example, not of a behavior.\nChanges src/flowgraph/about/domains.py: the one line of the docstring of name_of that quotes the old example quotes 10_order; no other line of the source changes.\nA sample of the whole item is the patch the coordinator names in the spawn; it is read, never applied whole.\nRead only: src/flowgraph/about/regions.py, tests/functional/fake_git.py\nOut of bounds: the code under src beyond that docstring; the pages; the tests of the text folders and of the references (the next two Tasks); the record."
 check = "! grep -q -E 'mathlib|_search|_validity|chapters|Search|validity|\"search\"|sec:walk|ch:search|sec:bounds|sec:hidden|sec:built|fig:one|sec:kept' tests/about/test_domains_regions.py tests/about/test_regions.py tests/functional/test_about_regions.py tests/functional/test_about_region_refused.py tests/functional/test_mcp_config_regions.py tests/record/config/test_config_regions.py tests/across/test_show_config.py src/flowgraph/about/domains.py && uv run pytest -q tests/about/test_domains_regions.py tests/about/test_regions.py tests/functional/test_about_regions.py tests/functional/test_about_region_refused.py tests/functional/test_mcp_config_regions.py tests/record/config/test_config_regions.py tests/across/test_show_config.py"
 expected_output = "changed: tests/functional/test_about_regions.py and the six other test files of the regions, and the docstring of name_of in src/flowgraph/about/domains.py, which build and quote the spread example: the folders lib and tools, the packages shop and billing, the terms order and invoice."
 created = 2026-12-22 18:02:08+00:00
+started = 2026-12-22 18:03:08+00:00
+completed = 2026-12-22 18:05:08+00:00
+commit = "b86ad23bf92438fa0966d8f64d0a342ae8409241"
 
 [[tasks]]
 id = "T-2266"
-state = "backlog"
+state = "completed"
 title = "Replace the example of the text folders in the tests of the headings and the labels"
 description = "Changes tests/about/test_domains_tex.py, tests/about/test_domains_tex_homes.py, tests/about/test_domains_tex_text.py and tests/functional/test_about_text_domains.py: each builds the mixed example and nothing of the old one. The mixed example: a folder handbook with the folders of text 10_order and 20_invoice, one text file each with one heading and one label (Order with sec:order, Invoice with sec:invoice), beside the folder lib with the package shop and its module order; the regions handbook and lib; the terms order and invoice. The fixture of the functional test is those two folders and the module; the list of 11 headings, the comment, the ignored text file, the inner folder and the folder with both reads are each built inside the test of that case alone. A guard: it changes tests alone, so its check passes at the commit before it with these files taken from its commit.\nRead only: src/flowgraph/about/domains_tex.py, src/flowgraph/about/domains_tex_text.py, src/flowgraph/about/domains_role.py\nOut of bounds: every file of the source; the pages; the tests of the references (the next Task)."
 check = "! grep -q -E 'mathlib|_search|_validity|chapters|Search|validity|\"search\"|sec:walk|ch:search|sec:bounds|sec:hidden|sec:built|fig:one|sec:kept' tests/about/test_domains_tex.py tests/about/test_domains_tex_homes.py tests/about/test_domains_tex_text.py tests/functional/test_about_text_domains.py && uv run pytest -q tests/about/test_domains_tex.py tests/about/test_domains_tex_homes.py tests/about/test_domains_tex_text.py tests/functional/test_about_text_domains.py"
 guard = true
 expected_output = "changed: tests/about/test_domains_tex.py, tests/about/test_domains_tex_homes.py, tests/about/test_domains_tex_text.py and tests/functional/test_about_text_domains.py, which build the mixed example with one text file, one heading and one label a folder."
 created = 2026-12-22 18:02:09+00:00
+started = 2026-12-22 18:05:09+00:00
+completed = 2026-12-22 18:06:05+00:00
+commit = "b213d5bdb0a39deb305205661931bdd241b3a772"
 
 [[tasks]]
 id = "T-2267"
-state = "backlog"
+state = "completed"
 title = "Replace the example of the references in the tests of the relations between folders of text"
 description = "Changes tests/about/test_domains_tex_links.py, tests/about/test_domains_tex_links_text.py and tests/functional/test_about_regions_text.py: each builds the mixed example of the Task before and nothing of the old one. The fixture of the functional test is the two folders of text and the module, the text of the invoice referring to sec:order; the input of a file, the ignored folder, the comment and the folder with both reads (the function billed that takes an Order and returns an Invoice) are each built inside the test of that case alone; the third term of the test of the order of the terms is refund. A guard: it changes tests alone.\nRead only: src/flowgraph/about/domains_tex_links.py, src/flowgraph/about/domains_tex_links_text.py, tests/functional/fake_git.py\nOut of bounds: every file of the source; the pages."
 check = "! grep -q -E 'mathlib|_search|_validity|chapters|Search|validity|\"search\"|sec:walk|ch:search|sec:bounds|sec:hidden|sec:built|fig:one|sec:kept' tests/about/test_domains_tex_links.py tests/about/test_domains_tex_links_text.py tests/functional/test_about_regions_text.py && uv run pytest -q tests/about/test_domains_tex_links.py tests/about/test_domains_tex_links_text.py tests/functional/test_about_regions_text.py"
 guard = true
 expected_output = "changed: tests/about/test_domains_tex_links.py, tests/about/test_domains_tex_links_text.py and tests/functional/test_about_regions_text.py, which build the mixed example, the text of the invoice referring to the label of the order."
 created = 2026-12-22 18:02:23+00:00
+started = 2026-12-22 18:06:06+00:00
+completed = 2026-12-22 18:07:25+00:00
+commit = "b43776df3acb53fd07cb151d094905a3208d4e0c"
 
 [[tasks]]
 id = "T-2268"
-state = "backlog"
+state = "completed"
 title = "Replace the example of the regions in the reference page and the vocabulary guide"
 description = "Changes docs/reference.md: the part of fgraph about TERM --domains that shows a region and a folder of text names the example once and shows one block, the listing of order and of invoice on the mixed example as the sample prints it (the folder of text of the order with its heading, its label and related by; that of the invoice with relates and 1 label referred); the sentence of the number prefix quotes 10_order; the row of the key about.regions in the table of the keys quotes the regions of the example.\nChanges docs/guides/vocabulary-and-business-model.md: the section of the listing of the domains shows one block of the spread example (order, with related by the module of the invoice) and one of the mixed (order), each with one short paragraph; the second long block and the block of relates of its own are cut, one sentence telling the relates line of the invoice; the meaning of the term order reads what a customer asks for. Written as S-0348#2 has a guide.\nRead only: docs/agents.md, README.md, tests/functional/test_guides.py\nOut of bounds: the survey of the domain model page (the last Task); the tests; the source."
 check = "! grep -q -E 'mathlib|_search|_validity|chapters|sec:walk|ch:search|ch:validity|what is bought' docs/reference.md docs/guides/vocabulary-and-business-model.md && tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"a package lib/shop with a module order.py\" && uv run pytest -q tests/functional/test_page_links.py tests/functional/test_reference_headings.py tests/across/test_keys_in_docs.py"
 expected_output = "changed: docs/reference.md, which shows one block of the mixed example, and docs/guides/vocabulary-and-business-model.md, which shows one block of the spread example and one of the mixed."
 created = 2026-12-22 18:02:24+00:00
+started = 2026-12-22 18:07:27+00:00
+completed = 2026-12-22 18:10:20+00:00
+commit = "55709aa7d9b716715315379e49ae1f6c929e0a7a"
 
 [[tasks]]
 id = "T-2269"
-state = "backlog"
+state = "completed"
 title = "Cut the survey of the records of board 1 in the domain model page to what it concluded"
 description = "Changes docs/domain-model.md: the four sections of the study behind the answer of Q-0001 (the records measured, the field map, the probe, the gaps) are replaced by one section that keeps what the study concluded: the count of the records and of their Epics, work items and Tasks in one table with the records as letters, how their landing lines differ by kind and which key of the configuration closes each, why no record is converted, and what was left out on purpose. It names no repository of the developer, no abbreviation of one and no id of an item of one. The words that cite the old sections from the section of the archive above are reworded to the new heading. The text of the section is in the sample of the draft.\nThe last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: tests/about/test_domains_regions.py, tests/about/test_regions.py, tests/functional/test_about_regions.py, tests/functional/test_about_region_refused.py, tests/functional/test_mcp_config_regions.py, tests/record/config/test_config_regions.py, tests/across/test_show_config.py, src/flowgraph/about/domains.py, tests/about/test_domains_tex.py, tests/about/test_domains_tex_homes.py, tests/about/test_domains_tex_text.py, tests/functional/test_about_text_domains.py, tests/about/test_domains_tex_links.py, tests/about/test_domains_tex_links_text.py, tests/functional/test_about_regions_text.py, docs/reference.md and docs/guides/vocabulary-and-business-model.md.\nRead only: tests/functional/test_page_links.py, tests/functional/test_reference_headings.py, tests/across/test_keys_in_docs.py\nOut of bounds: the section of the archive itself and its decision; the path of the tool under the home folder that the page quotes elsewhere; the record."
 check = "grep -q '^### What the survey of the records of board 1 concluded' docs/domain-model.md && ! grep -q -E '^### (Records measured|Field map|Probe|Gaps)' docs/domain-model.md && uv run pytest -q tests/functional/test_page_links.py tests/functional/test_reference_headings.py"
 expected_output = "changed: docs/domain-model.md, which holds one section, What the survey of the records of board 1 concluded, of about 33 lines with the records as the letters A to G, in place of the four sections of the study, about 560 lines."
 created = 2026-12-22 18:02:35+00:00
+started = 2026-12-22 18:10:21+00:00
+completed = 2026-12-22 18:15:38+00:00
+commit = "0db020a40fbbd28c2ae025b9e39d0f0c9ed4752c"
 
 [[knowledge]]
 kind = "decision"

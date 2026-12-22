@@ -2,8 +2,8 @@
 as the source folder is, a folder of text files included, and the references and the inputs
 between the folders are listed as `relates` and `related by`.
 
-Run end to end on a record and a repository with no source folder, a folder chapters with 10_search
-and 20_validity of text files and a folder lib with a Python package, on the fake of the port of
+Run end to end on a record and a repository with no source folder, a folder handbook with 10_order
+and 20_invoice of text files beside a folder lib with a Python package, on the fake of the port of
 git, tests/functional/fake_git.py; no git process is started.
 """
 
@@ -19,9 +19,9 @@ from tests.functional.fake_git import FakeGit
 
 pytestmark = pytest.mark.functional
 
-SEARCH = ["add", "term", "search", "--means", "the walk over candidates"]
-VALIDITY = ["add", "term", "validity", "--means", "whether a result may be trusted"]
-LIB = "class Search:\n    query: str\n    depth: int\n"
+ORDER = ["add", "term", "order", "--means", "what a customer asks for"]
+INVOICE = ["add", "term", "invoice", "--means", "what a customer is asked to pay"]
+LIB = "class Order:\n    id: str\n    total: int\n"
 
 
 def fgraph(argv: Sequence[str], cwd: Path, repo: FakeGit) -> Outcome:
@@ -44,106 +44,95 @@ def repo(tmp_path: Path) -> FakeGit:
 
 @pytest.fixture
 def checkout(repo: FakeGit) -> Path:
-    """A record with the terms search and validity, a repository with no source folder, and the
-    regions set to chapters and lib: a file of 20_validity refers to labels of 10_search and inputs
-    one of its files, a file of 10_search inputs another of its own, and lib holds a module search.
-    """
+    """A record with the terms order and invoice, a repository with no source folder, and the
+    regions set to handbook and lib: the text of 20_invoice refers to the label of 10_order, and lib
+    holds a module order."""
     path = repo.checkout
-    for argv in (SEARCH, VALIDITY):
+    for argv in (ORDER, INVOICE):
         assert fgraph(argv, path, repo).status == 0
+    write(path, "handbook/10_order/a.tex", "\\section{Order}\\label{sec:order}\n")
     write(
         path,
-        "chapters/10_search/intro.tex",
-        "\\chapter{Search}\\label{ch:search}\n\\section{The walk}\\label{sec:walk}\n"
-        "\\input{chapters/10_search/bounds}\n",
+        "handbook/20_invoice/a.tex",
+        "\\section{Invoice}\\label{sec:invoice}\\ref{sec:order}\n",
     )
-    write(path, "chapters/10_search/bounds.tex", "\\section{Bounds}\\label{sec:bounds}\n")
-    write(
-        path,
-        "chapters/20_validity/rules.tex",
-        "\\chapter{Validity}\\label{ch:validity}\n"
-        "\\cref{ch:search,sec:walk} and \\ref{ch:validity}; \\input{bounds}\n% \\ref{sec:bounds}\n",
-    )
-    write(path, "lib/mathlib/search.py", LIB)
-    assert fgraph(["config", "set", "about.regions", "chapters, lib"], path, repo).status == 0
+    write(path, "lib/shop/order.py", LIB)
+    assert fgraph(["config", "set", "about.regions", "handbook, lib"], path, repo).status == 0
     return path
 
 
-def test_search_lists_the_folder_and_the_module_and_names_validity_as_the_domain_that_refers(
+def test_order_lists_the_folder_and_the_module_and_names_invoice_as_the_domain_that_refers(
     checkout: Path, repo: FakeGit
 ) -> None:
-    about = fgraph(["about", "search", "--domains"], checkout, repo)
+    about = fgraph(["about", "order", "--domains"], checkout, repo)
     assert (about.status, about.out) == (
         0,
-        "search\n"
-        "  means  the walk over candidates\n"
+        "order\n"
+        "  means  what a customer asks for\n"
         "  domains (2)\n"
-        "    chapters/10_search\n"
-        "      home  chapters/10_search/\n"
+        "    handbook/10_order\n"
+        "      home  handbook/10_order/\n"
         "        headings\n"
-        "          Bounds\n"
-        "          Search\n"
-        "          The walk\n"
+        "          Order\n"
         "        labels\n"
-        "          sec:bounds\n"
-        "          ch:search\n"
-        "          sec:walk\n"
-        "      related by  chapters/20_validity\n"
-        "        ch:search\n"
-        "        sec:walk\n"
-        "        input  chapters/10_search/bounds.tex\n"
-        "    lib/mathlib/search.py\n"
-        "      home  lib/mathlib/search.py\n"
-        "        Search\n"
-        "          query: str\n"
-        "          depth: int\n"
+        "          sec:order\n"
+        "      related by  handbook/20_invoice\n"
+        "        sec:order\n"
+        "    lib/shop/order.py\n"
+        "      home  lib/shop/order.py\n"
+        "        Order\n"
+        "          id: str\n"
+        "          total: int\n"
         "      no other state\n"
         "      relates to no other term\n",
     )
 
 
-def test_validity_names_search_as_the_domain_it_refers_to_by_the_labels_and_the_input(
+def test_invoice_names_order_as_the_domain_it_refers_to_by_the_label_and_the_input(
     checkout: Path, repo: FakeGit
 ) -> None:
-    about = fgraph(["about", "validity", "--domains"], checkout, repo)
+    write(checkout, "handbook/10_order/price.tex", "\\section{Price}\n")
+    write(
+        checkout,
+        "handbook/20_invoice/a.tex",
+        "\\section{Invoice}\\label{sec:invoice}\\ref{sec:order}\\input{price}\n",
+    )
+    about = fgraph(["about", "invoice", "--domains"], checkout, repo)
     assert (about.status, about.out) == (
         0,
-        "validity\n"
-        "  means  whether a result may be trusted\n"
+        "invoice\n"
+        "  means  what a customer is asked to pay\n"
         "  domains (1)\n"
-        "    chapters/20_validity\n"
-        "      home  chapters/20_validity/\n"
+        "    handbook/20_invoice\n"
+        "      home  handbook/20_invoice/\n"
         "        headings\n"
-        "          Validity\n"
+        "          Invoice\n"
         "        labels\n"
-        "          ch:validity\n"
+        "          sec:invoice\n"
         "      relates\n"
-        "        search  2 labels referred, 1 input\n"
-        "          ch:search\n"
-        "          sec:walk\n"
-        "          input  chapters/10_search/bounds.tex\n",
+        "        order  1 label referred, 1 input\n"
+        "          sec:order\n"
+        "          input  handbook/10_order/price.tex\n",
     )
 
 
 def test_the_json_listing_holds_the_references_of_each_domain(
     checkout: Path, repo: FakeGit
 ) -> None:
-    about = fgraph(["about", "validity", "--domains", "--format", "json"], checkout, repo)
+    about = fgraph(["about", "invoice", "--domains", "--format", "json"], checkout, repo)
     [domain] = json.loads(about.out)["domains"]
     assert domain["references"]["relates"] == [
         {
-            "term": "search",
-            "labels": ["ch:search", "sec:walk"],
+            "term": "order",
+            "labels": ["sec:order"],
             "labels_folded": 0,
-            "inputs": ["chapters/10_search/bounds.tex"],
+            "inputs": [],
             "inputs_folded": 0,
         }
     ]
-    by = json.loads(
-        fgraph(["about", "search", "--domains", "--format", "json"], checkout, repo).out
-    )
+    by = json.loads(fgraph(["about", "order", "--domains", "--format", "json"], checkout, repo).out)
     assert [one["domain"] for one in by["domains"][0]["references"]["related_by"]] == [
-        "chapters/20_validity"
+        "handbook/20_invoice"
     ]
 
 
@@ -151,32 +140,32 @@ def test_a_file_git_ignores_inside_a_region_is_in_no_listing_and_relates_nothing
     checkout: Path, repo: FakeGit
 ) -> None:
     repo.ignore("build")
-    write(checkout, "chapters/10_search/build/out.tex", "\\label{sec:built}\\ref{ch:validity}\n")
-    write(checkout, "chapters/20_validity/build/out.tex", "\\ref{sec:built}\n")
-    for term in ("search", "validity"):
+    write(checkout, "handbook/10_order/build/a.tex", "\\label{sec:draft}\\ref{sec:invoice}\n")
+    write(checkout, "handbook/20_invoice/build/a.tex", "\\ref{sec:draft}\n")
+    for term in ("order", "invoice"):
         about = fgraph(["about", term, "--domains"], checkout, repo)
-        assert "sec:built" not in about.out and "out.tex" not in about.out
-    about = fgraph(["about", "validity", "--domains"], checkout, repo)
+        assert "sec:draft" not in about.out and "build" not in about.out
+    about = fgraph(["about", "invoice", "--domains"], checkout, repo)
     assert "related by" not in about.out
 
 
 def test_with_the_key_not_set_the_source_folder_is_the_one_region(repo: FakeGit) -> None:
     path = repo.checkout
-    assert fgraph(SEARCH, path, repo).status == 0
-    write(path, "src/shop/search.py", LIB)
-    write(path, "chapters/10_search/intro.tex", "\\chapter{Search}\n")
-    about = fgraph(["about", "search", "--domains"], path, repo)
-    assert (about.status, about.out.splitlines()[3]) == (0, "    src/shop/search.py")
-    assert "chapters" not in about.out
+    assert fgraph(ORDER, path, repo).status == 0
+    write(path, "src/shop/order.py", LIB)
+    write(path, "handbook/10_order/a.tex", "\\section{Order}\n")
+    about = fgraph(["about", "order", "--domains"], path, repo)
+    assert (about.status, about.out.splitlines()[3]) == (0, "    src/shop/order.py")
+    assert "handbook" not in about.out
 
 
 def test_a_repository_with_no_source_folder_and_no_key_says_it_holds_no_region(
     repo: FakeGit,
 ) -> None:
     path = repo.checkout
-    assert fgraph(SEARCH, path, repo).status == 0
-    write(path, "chapters/10_search/intro.tex", "\\chapter{Search}\n")
-    about = fgraph(["about", "search", "--domains"], path, repo)
+    assert fgraph(ORDER, path, repo).status == 0
+    write(path, "handbook/10_order/a.tex", "\\section{Order}\n")
+    about = fgraph(["about", "order", "--domains"], path, repo)
     assert (about.status, about.out) == (
         0,
         "no region: no file in src/ (about.regions lists the regions)\n",
@@ -186,10 +175,10 @@ def test_a_repository_with_no_source_folder_and_no_key_says_it_holds_no_region(
 def test_a_region_that_is_no_folder_is_refused_and_the_key_is_not_written(
     checkout: Path, repo: FakeGit
 ) -> None:
-    refused = fgraph(["config", "set", "about.regions", "chapters, nowhere"], checkout, repo)
+    refused = fgraph(["config", "set", "about.regions", "handbook, nowhere"], checkout, repo)
     assert (refused.status, refused.err.splitlines()[-1]) == (
         2,
-        'fgraph: error: about.regions is "chapters, nowhere": nowhere is no folder of the'
+        'fgraph: error: about.regions is "handbook, nowhere": nowhere is no folder of the'
         " repository root",
     )
     assert "nowhere" not in (checkout / ".fgraph" / CONFIG).read_text(encoding="utf-8")
@@ -200,18 +189,18 @@ def test_a_folder_with_both_text_and_python_relates_by_both_under_one_relates_li
 ) -> None:
     write(
         checkout,
-        "chapters/20_validity/validity.py",
-        "from mathlib.search import Search\n\n\nclass Validity:\n    ok: bool\n\n\n"
-        "def trusted(found: Search) -> Validity: ...\n",
+        "handbook/20_invoice/invoice.py",
+        "from shop.order import Order\n\n\nclass Invoice:\n    total: int\n\n\n"
+        "def billed(order: Order) -> Invoice: ...\n",
     )
-    about = fgraph(["about", "validity", "--domains"], checkout, repo)
+    about = fgraph(["about", "invoice", "--domains"], checkout, repo)
     lines = about.out.splitlines()
     assert about.status == 0
     assert lines.count("      relates") == 1
     after = lines[lines.index("      relates") + 1 :]
-    assert after[0].startswith("        search  ") and "imported" in after[0]
-    assert "          trusted  Search -> Validity" in after
-    assert "        search  2 labels referred, 1 input" in after
-    assert lines.index("          trusted  Search -> Validity") < lines.index(
-        "        search  2 labels referred, 1 input"
+    assert after[0].startswith("        order  ") and "imported" in after[0]
+    assert "          billed  Order -> Invoice" in after
+    assert "        order  1 label referred" in after
+    assert lines.index("          billed  Order -> Invoice") < lines.index(
+        "        order  1 label referred"
     )

@@ -9,11 +9,9 @@ is no URL and does not end in a slash (B-0087), or is a name with an extension.
 
 from collections.abc import Iterable
 
-from flowgraph.task import TaskRow
+from flowgraph.task import StateName, TaskRow
 from flowgraph.work_item import IN_PROGRESS, WorkItemRow
 from flowgraph.work_item.paths import OUT_OF_BOUNDS, names_path, path_words
-
-_COMPLETED = "completed"
 
 
 def _is_file(word: str, shared: tuple[str, ...]) -> bool:
@@ -28,7 +26,7 @@ def _files(tasks: Iterable[TaskRow], shared: tuple[str, ...]) -> frozenset[str]:
     texts = (
         text.partition(OUT_OF_BOUNDS)[0]
         for task in tasks
-        if task.state != _COMPLETED
+        if task.state != StateName.COMPLETED
         for text in (task.title, task.expected_output, task.description)
     )
     words = frozenset().union(*(path_words(text) for text in texts))

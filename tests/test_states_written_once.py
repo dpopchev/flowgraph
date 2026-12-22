@@ -75,3 +75,15 @@ def test_a_member_a_docstring_a_dict_key_and_a_one_word_literal_are_no_quoted_st
 
 def test_the_record_writes_no_state_nor_bucket() -> None:
     assert in_modules("record/config_key.py", "record/tracker.py") == {}
+
+
+def test_feature_work_item_and_the_frame_write_no_state_nor_bucket() -> None:
+    assert (
+        in_modules(
+            "feature/views.py",
+            "feature/realizes.py",
+            "work_item/overlap.py",
+            "status/frame.py",
+        )
+        == {}
+    )

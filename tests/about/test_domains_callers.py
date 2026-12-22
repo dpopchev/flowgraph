@@ -21,6 +21,14 @@ SHIPPING = (
     "def rebuilt(raw: str) -> PackedOrder:\n    return packed(raw)\n"
     "def _quietly(id: str) -> None:\n    made = packed(id)\n    save(made)\n"
 )
+HELPERS = (
+    "def _toss(id: str) -> None:\n    made = packed(id)\n    save(made)\n"
+    "def _loaded(id: str) -> PackedOrder:\n    return packed(id)\n"
+    "def _asked(id: str) -> bool:\n    made = packed(id)\n    return made is not None\n"
+    "def toss_order(id: str) -> None:\n    _toss(id)\n"
+    "def load_order(id: str) -> None:\n    _loaded(id)\n"
+    "def ask_order(id: str) -> bool:\n    return _asked(id) == True\n"
+)
 DESK = "from shipping.order import sent\ndef send_parcel(id: str) -> str:\n    return sent(id)\n"
 
 
@@ -86,3 +94,18 @@ def test_a_call_of_a_name_another_module_binds_is_not_a_call_of_the_move() -> No
 def test_a_file_that_is_not_valid_python_holds_no_command() -> None:
     texts = {"src/shipping/order.py": SHIPPING, "src/desk/desk.py": "def (\n"}
     assert run_by(texts)["packed"] == (Command("pack_order", "src/shipping"),)
+
+
+def test_a_public_function_that_calls_a_helper_as_a_statement_is_a_command_of_its_move() -> None:
+    found = run_by({"src/shipping/order.py": SHIPPING + HELPERS})
+    assert Command("toss_order", "src/shipping") in found["packed"]
+
+
+def test_a_function_that_calls_a_helper_returning_a_state_as_a_statement_is_no_command() -> None:
+    found = run_by({"src/shipping/order.py": SHIPPING + HELPERS})
+    assert "load_order" not in [each.name for each in found["packed"]]
+
+
+def test_a_public_function_that_only_compares_what_a_helper_returns_is_no_command() -> None:
+    found = run_by({"src/shipping/order.py": SHIPPING + HELPERS})
+    assert "ask_order" not in [each.name for each in found["packed"]]

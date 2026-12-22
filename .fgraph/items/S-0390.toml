@@ -89,3 +89,12 @@ description = "Changes docs/reference.md: a paragraph after the sentence on the 
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"a line relates names, per other term\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"An action that relates two terms is a public function whose signature names a type of each\""
 expected_output = "changed: docs/reference.md, whose paragraph on the flag says what the lines relates and related by name, and docs/domain-model.md, which says what an action that relates two terms is."
 created = 2026-12-22 09:03:16+00:00
+
+[[tasks]]
+id = "T-2233"
+state = "backlog"
+title = "Describe the actions that relate two terms in the agents page and the vocabulary guide"
+description = "Changes docs/agents.md and docs/guides/vocabulary-and-business-model.md, the guide in prose only with no command added. The last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/signatures.py, src/flowgraph/about/imports.py, src/flowgraph/about/domains_moves.py, src/flowgraph/about/domains_world.py, src/flowgraph/about/domains_relations.py, src/flowgraph/about/domains_relations_text.py, src/flowgraph/about/domains_text.py, src/flowgraph/about/domains_said.py, tests/about/test_signatures.py, tests/about/test_imports.py, tests/about/test_domains_relations.py, tests/about/test_domains_relations_text.py, tests/functional/test_about_relations.py, tests/functional/test_about_domains.py, docs/reference.md and docs/domain-model.md.\nRead only: tests/functional/test_guides.py, tests/functional/test_agents.py, tests/functional/test_page_links.py\nOut of bounds: README.md; the other guides."
+check = "tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"the functions that relate the term to another term\" && tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"The second kind of action relates two terms\""
+expected_output = "changed: docs/agents.md, whose line of the tool about names the functions that relate the term to another, and docs/guides/vocabulary-and-business-model.md, whose paragraph on the flag says the second kind of action relates two terms."
+created = 2026-12-22 09:03:26+00:00

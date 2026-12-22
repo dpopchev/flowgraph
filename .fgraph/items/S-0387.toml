@@ -88,10 +88,12 @@ commit = "c3c5eb9c652e023cfa7aaf1959455875c0157be5"
 
 [[tasks]]
 id = "T-2207"
-state = "started"
+state = "completed"
 title = "Describe the argument domains of the tool about in the agents page and the vocabulary guide"
 description = "Changes docs/agents.md and docs/guides/vocabulary-and-business-model.md. The last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/domains.py, src/flowgraph/about/domains_text.py, src/flowgraph/about/domains_said.py, src/flowgraph/about/said.py, src/flowgraph/parser/about_command.py, src/flowgraph/parser/item_commands.py, src/flowgraph/parser/views.py, src/flowgraph/mcp/reads.py, tests/about/test_domains.py, tests/about/test_domains_text.py, tests/functional/test_about_domains.py, tests/mcp/reads/test_about_domains_tool.py, tests/mcp/tools/test_listed_size.py, docs/reference.md and docs/domain-model.md. No xfail mark is removed, since none is added.\nRead only: tests/functional/test_guides.py, tests/functional/test_agents.py, tests/functional/test_page_links.py\nOut of bounds: README.md; the other guides."
 check = "tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"domains true, of a term, each domain of the source that holds a home of it\" && tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"fgraph about order --domains lists each domain of the source that holds a home of the term\""
 expected_output = "changed: docs/agents.md, whose line of the tool about names the argument domains, and docs/guides/vocabulary-and-business-model.md, with a paragraph on the flag between its steps 6 and 7."
 created = 2026-12-22 05:15:46+00:00
 started = 2026-12-22 05:22:32+00:00
+completed = 2026-12-22 05:29:38+00:00
+commit = "926ba6097b150100b93bb1f6ece9707dbee85ec3"

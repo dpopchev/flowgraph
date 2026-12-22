@@ -35,6 +35,7 @@ from flowgraph.tracker.team import resolved
 from flowgraph.tracker.token import read_token
 from flowgraph.work_item.external import named_work_item
 from flowgraph.work_item.external_name import held_external_name
+from flowgraph.work_kind import WorkKind
 
 # The message of the commit of the names a push keeps.
 MESSAGE = "chore: keep the external names of the counterparts pushed"
@@ -89,19 +90,19 @@ def push_rows(store: Store) -> list[PushRow]:
             described(store, str(node["id"]), str(node["kind"])),
         )
         for node in nodes
-        if node["kind"] in KINDS and node["kind"] != "risk"
+        if node["kind"] in KINDS and node["kind"] != WorkKind.RISK
     ]
     buckets = {state: bucket for bucket, states in BUCKETS for state in states}
     rows += [
         PushRow(
             risk.id,
-            "risk",
+            WorkKind.RISK.value,
             buckets[risk.state],
             risk.title,
             risk.parent or None,
             names.get(risk.id),
             risk.id in blocked,
-            described(store, risk.id, "risk"),
+            described(store, risk.id, WorkKind.RISK),
         )
         for risk in store.find_work_item_rows(RISK)
     ]
@@ -116,7 +117,7 @@ def _keep_name(
     A work item elsewhere holds under its id is loaded from and saved to the store it gives, the
     record of the worktree its Tasks are written in; any other item to the store of the record.
     """
-    if each.kind == "feature":
+    if each.kind == WorkKind.FEATURE:
         feature = store.features.load_feature(parse_feature_id(each.id))
         store.features.save_feature(named_feature(feature, name))
         return

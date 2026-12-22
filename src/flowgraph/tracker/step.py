@@ -11,6 +11,7 @@ from flowgraph.tracker.last import Last
 from flowgraph.tracker.plan import PlanRow, plan_text
 from flowgraph.tracker.port import ExternalName, Step
 from flowgraph.tracker.push import PushRow
+from flowgraph.work_kind import WorkKind
 
 
 def _changed(before: Sequence[PushRow] | None, after: Sequence[PushRow]) -> list[PushRow]:
@@ -54,7 +55,9 @@ def steps_of(
     state it accepts, and leaves the counterpart in a state its
     bucket lists as read as it.
     """
-    changed = sorted(_changed(before, after), key=lambda row: (row.kind != "feature", row.id))
+    changed = sorted(
+        _changed(before, after), key=lambda row: (row.kind != WorkKind.FEATURE, row.id)
+    )
     plan_text((PlanRow(row.id, row.kind, row.bucket) for row in changed), tracker)
     return [
         Step(

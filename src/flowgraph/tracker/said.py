@@ -36,6 +36,7 @@ from flowgraph.tracker.step import steps_of
 from flowgraph.tracker.stepping import gone_lines
 from flowgraph.tracker.team import area_under
 from flowgraph.tracker.token import read_token
+from flowgraph.work_kind import WorkKind
 
 # The exit status of a push a failure ended after it named counterparts left or gone.
 FAILED = 2
@@ -49,7 +50,7 @@ def _written_in(store: Store, record: Path, open_git: OpenGit) -> dict[str, Path
     are written there."""
     places: dict[str, Path] = {}
     for row in push_rows(store):
-        started = row.kind != "feature" and row.bucket == Bucket.IN_PROGRESS.value
+        started = row.kind != WorkKind.FEATURE and row.bucket == Bucket.IN_PROGRESS.value
         if not started or row.external_name is not None:
             continue
         where = written_in(record, open_git, parse_work_item_id_of_any_kind(row.id, HELD_KINDS))

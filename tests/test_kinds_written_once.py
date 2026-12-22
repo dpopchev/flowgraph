@@ -82,3 +82,19 @@ def test_graph_shortfall_and_record_write_no_kind() -> None:
         )
         == {}
     )
+
+
+def test_tracker_writes_no_kind() -> None:
+    assert (
+        in_modules(
+            "tracker/__init__.py",
+            "tracker/description.py",
+            "tracker/new_lines.py",
+            "tracker/plan.py",
+            "tracker/pull_moves.py",
+            "tracker/push.py",
+            "tracker/said.py",
+            "tracker/step.py",
+        )
+        == {}
+    )

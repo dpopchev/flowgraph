@@ -6,10 +6,11 @@ from flowgraph.graph import Edge
 from flowgraph.graph.view import Node
 from flowgraph.shortfall.model import Finding
 from flowgraph.status.buckets import BUCKETS, REMOVED_BUCKET
+from flowgraph.work_kind import WorkKind
 
 # The kinds of node that are items: a Feature, the four work items and a Risk, never a Task or
 # a term.
-ITEM_KINDS = frozenset({"feature", "story", "upkeep", "bug", "spike", "risk"})
+ITEM_KINDS = frozenset(WorkKind)
 
 # The buckets listed, in the order of the flow; a removed item is no longer worked or read.
 LISTED = tuple(name for name, _ in BUCKETS if name != REMOVED_BUCKET)

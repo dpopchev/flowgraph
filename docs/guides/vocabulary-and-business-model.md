@@ -213,6 +213,11 @@ fgraph about coffee-order
 #     4  hand-over  by no actor
 ```
 
+A term the code implements in several packages is read the same way, from the files git tracks:
+`fgraph about order --domains` lists each domain of the source that holds a home of the term, the
+file or folder named after it, and the class named after it with its fields. Two domains that
+hold an `Order` stay two blocks, so the difference between them is read at a glance.
+
 ### Step 7: close the gap
 
 The barista hands the drink over. Say so, and read the workflow again.

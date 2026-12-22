@@ -7,6 +7,7 @@ empty list, the keys sorted, an indent of two and a newline.
 import json
 from collections.abc import Iterable, Sequence
 from enum import StrEnum
+from typing import assert_never
 
 from flowgraph.across.term_item import TermShown, terms_held, terms_text
 from flowgraph.across.term_mermaid import terms_mermaid
@@ -94,14 +95,19 @@ def terms_output(
     three formats when it is none of them.
     """
     asked = None if category is None else Category(category)
-    match format_:
+    try:
+        form = TermsFormat(format_)
+    except ValueError:
+        raise TermsFormatError(
+            f"--format {format_!r} is not {TermsFormat.TEXT}, {TermsFormat.JSON} or "
+            f"{TermsFormat.MERMAID}, the three formats of terms"
+        ) from None
+    match form:
         case TermsFormat.TEXT:
             return terms_text(store, names, asked)
         case TermsFormat.JSON:
             return terms_json(store, names, asked)
         case TermsFormat.MERMAID:
             return terms_mermaid(store, names, asked)
-    raise TermsFormatError(
-        f"--format {format_!r} is not {TermsFormat.TEXT}, {TermsFormat.JSON} or "
-        f"{TermsFormat.MERMAID}, the three formats of terms"
-    )
+        case _ as never:
+            assert_never(never)

@@ -1059,7 +1059,10 @@ its count and each linked item is one line, its id, its bucket and its title.
   Q-0033#2): the files git tracks under `src/` are read, a domain is the package that holds a
   home, a folder named after the term is its own domain, and the definition a domain holds is the
   class named after the term with its fields in order. It lists the first 10 domains and folds the
-  rest to a count, stores nothing, and a name that every package holds, as `model`, lists each.
+  rest to a count, stores nothing, and a name that more than half the packages of the region hold
+  as a file, with no class named after it, as `model`, is read as a role of a package and left
+  out with one line that says so (S-0392). A home with no class named after the term lists the
+  classes it defines, and a loose module of the top package is its own domain.
   A work item lists, under `types (N)`, the types its commits added, changed or removed
   (S-0329): the net of its Task commits per Python file under `src/`, the text before the
   first commit that touched it against the text after the last, so a type changed and changed

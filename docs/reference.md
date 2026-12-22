@@ -4547,18 +4547,26 @@ fgraph about src/gate.py --through
 
 Of a term, `fgraph about TERM --domains` lists each domain of the source region that holds a
 home of the term (S-0387). A domain is a package under `src/` at any depth, told from the files
-git tracks: the package that holds the home, a loose module of the top package included, and a
-folder named after the term is its own domain. A home is a `.py` file or a folder named after the
+git tracks: the package that holds the home, and a folder named after the term is its own domain;
+a loose module of the top package, the one folder of `src/` when it holds only one, is its own
+domain, printed as the path of its file. A home is a `.py` file or a folder named after the
 term by the name rule of `fgraph shortfall`, and the shape the term has there is the class named
 after it with its fields in their order, the members of an Enum in their place. The listing opens
 with the term and its meaning, then `domains (N)` and one block a domain: its path, the home, and
-the classes; a home that defines no class named after the term says so. Domains are sorted by
+the classes; a home that defines no class named after the term says so and lists by name the
+classes it defines, the first 10 and one line, `N more classes`. A name that more than half the
+packages of the region hold as a file, with no class named after it in any, is read as a role of
+a package and left out, with one line that says so, exit 0; where one package does hold a class
+named after the term, that domain is listed and the others are counted in one line. A file that is
+not valid Python is listed with no class and warned of on the error stream, as `fgraph about TERM`
+warns. Domains are sorted by
 path, the first 10 are listed and the rest are one line, `N more domains`. A term with no home in
 any domain is one line, exit 0. The names are never merged: two domains with one class name stay
 two blocks. It stores nothing and stops no landing. An id that is no term, a term the record does
 not hold and a record in no git work tree are refused, exit 2, as is `--through` beside it. Without
 the flag the command prints what it prints. `--format json` prints `kind` (`domains`), `name`,
-`meaning`, `count`, `folded` and `domains` (`path`, `homes` with `path` and `types`). The tool
+`meaning`, `count`, `folded`, `role` and `domains` (`path`, `homes` with `path`, `defined` and
+`types`). The tool
 `about` of `fgraph mcp` takes `domains` true for the same JSON:
 
 ```sh
@@ -4578,6 +4586,10 @@ fgraph about order --domains
 #           total: int
 fgraph about invoice --domains
 # no domain of src/ holds a home of the term invoice
+fgraph about type --domains
+# type
+#   means  a kind of thing
+#   type is a file in 4 of the 5 packages with no class named after it in any: read as a role of a package and left out
 ```
 
 Of a term, `fgraph about TERM --through` lists, of a term, the live lines that are not open

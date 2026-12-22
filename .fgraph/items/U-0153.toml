@@ -1,0 +1,21 @@
+id = "U-0153"
+state = "backlog"
+title = "The parts of a criterion are one Enum, written out nowhere else"
+description = "Found by the draft of U-0147 (sonnet-u0147, 2026-12-22, on fgraph 0.74.1): a closed set of about 18 words that the review of the closed sets (U-0142#1) and U-0147 do not name, larger than the small sets of U-0147, so an item of its own. Governed by U-0143#1. The drafter says first which of the places hold the words as a set of the domain and which as the keys of a file or the destinations of the parser, which stay. Left out: the tools of fgraph mcp (U-0149); the fields of view rows, which stay str."
+about = [
+    "model",
+    "criterion",
+]
+complexity = "medium"
+created = 2026-12-22 20:21:18+00:00
+filed_during = "U-0147"
+
+[criterion]
+given = "flowgraph on main, where the parts of a criterion (given, when, then, observed, expected, steps, seen on, test, hypothesis, options, measures, decision, answer, trigger, impact, response, invariants, cases) are written out as tuples and sets of quoted words in src/flowgraph/work_item/amend_criterion.py, src/flowgraph/work_item/views.py, src/flowgraph/tracker/new_lines.py, src/flowgraph/parser/amend.py and src/flowgraph/parser/add_warnings.py, and as the keys of src/flowgraph/criterion/parts.py; and a record with a Story, a Bug, a Spike and a Risk in Backlog"
+when = "fgraph amend of each part of each of the four, fgraph show and fgraph brief of each, and the gate are run"
+invariants = [
+    "Each command prints what it printed and writes the same item file",
+    "A part the kind of an item does not hold is refused as today, with the same line and exit status",
+    "The parts are one StrEnum of the criterion, read wherever they were written out; a set built from its members is allowed, and the names of the arguments of the command line stay where the parser needs them as words",
+    "The gate passes with no expected text of a test changed",
+]

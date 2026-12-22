@@ -15,12 +15,14 @@ from flowgraph.about.signatures import Signature, signatures_of
 
 @dataclass(frozen=True)
 class Caller:
-    """A public function of the top level: its signature, the names it calls and the attributes of
-    names it calls, as pairs of the name and the attribute, nested functions included."""
+    """A function of the top level, public or private: its signature (a private one has no types
+    read), the names it calls and the attributes of names it calls, as pairs of the name and the
+    attribute, nested functions included."""
 
     signature: Signature
     names: frozenset[str]
     attributes: frozenset[tuple[str, str]]
+    public: bool = True
 
 
 def _discarded(node: ast.AST) -> set[int]:
@@ -51,12 +53,16 @@ def _called(node: ast.AST) -> tuple[set[str], set[tuple[str, str]]]:
 
 
 def callers_of(source: str) -> tuple[Caller, ...]:
-    """The public functions at the top level of the source with what each calls, in its order."""
+    """The functions at the top level of the source with what each calls, in its order: the public
+    ones with their types, the private ones as walked through on the way to a command."""
     tree = ast.parse(source)
     signatures = {made.name: made for made in signatures_of(source).functions}
     found: list[Caller] = []
     for node in tree.body:
-        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef) and node.name in signatures:
+        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
             names, attributes = _called(node)
-            found.append(Caller(signatures[node.name], frozenset(names), frozenset(attributes)))
+            made = signatures.get(node.name) or Signature(node.name, node.lineno, (), ())
+            found.append(
+                Caller(made, frozenset(names), frozenset(attributes), node.name in signatures)
+            )
     return tuple(found)

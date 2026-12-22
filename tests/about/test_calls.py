@@ -18,12 +18,20 @@ def test_a_public_function_names_the_names_it_calls_and_the_attributes_of_names(
     ]
 
 
-def test_a_private_function_and_a_method_are_not_read() -> None:
+def test_a_private_function_is_flagged_not_public_and_a_method_is_not_read() -> None:
     source = (
         "def _hidden() -> None:\n    x = packed()\n"
         "class Box:\n    def put(self) -> None:\n        x = packed()\n"
     )
-    assert callers_of(source) == ()
+    found = callers_of(source)
+    assert [(each.signature.name, each.public, each.names) for each in found] == [
+        ("_hidden", False, frozenset({"packed"}))
+    ]
+
+
+def test_a_public_function_is_flagged_public_beside_a_private_one() -> None:
+    found = callers_of("def _a() -> None:\n    pass\ndef b(x: int) -> str:\n    pass\n")
+    assert [(each.signature.name, each.public) for each in found] == [("_a", False), ("b", True)]
 
 
 def test_a_call_inside_a_nested_function_counts_for_the_public_function() -> None:

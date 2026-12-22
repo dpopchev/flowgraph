@@ -79,7 +79,10 @@ def with_commands(
     """The actions, each move with the commands that run it, sorted by domain then name."""
     world = region_of(texts)
     reached: list[Reached] = [
-        (made, _calls(made, each, world), each.path) for each in read for made in each.callers
+        (made, _calls(made, each, world), each.path)
+        for each in read
+        for made in each.callers
+        if made.public
     ]
     return {
         key: held

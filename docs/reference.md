@@ -4555,16 +4555,25 @@ after it with its fields in their order, the members of an Enum in their place. 
 with the term and its meaning, then `domains (N)` and one block a domain: its path, the home, and
 the classes; a home that defines no class named after the term says so and lists by name the
 classes it defines, the first 10 and one line, `N more classes`. Under the block of a domain that
-holds a class named after the term, a line `changes state` names each public function of the
-domain that takes a type of the term and returns a kin type of it, one line a function with the
-type it takes and the type it returns, `packed  Order -> PackedOrder` (S-0389, Q-0033#2), and a
-line `updates` names a function that returns the type it takes, `renamed  Order`. A type of the
+holds a class named after the term, a line `states` names each move, a public function of the
+domain that takes a type of the term and returns a kin type of it, the term in its next state, one
+line a move with the type it takes and the type it returns, `packed  Order -> PackedOrder`
+(S-0389, S-0393, Q-0033#2), and a line `updates` names a function that returns the type it takes,
+`renamed  Order`. A move changes nothing: it returns the term in its next state, whether a command
+or the loader of a file builds it. Under a move a line `run by` names each command that runs it,
+with the folder that holds it, as `run by  pack_order  src/shipping`: a command is a public
+function of any file under `src/`, in any domain, that calls the move, by its name taken through a
+from-import of its module or by the attribute of a module or package a from-import names, and that
+returns no type of the family of the term, so a loader, or a move built of moves, is none; a
+function that calls the move as a statement and throws its value away, as a check that only
+refuses, and a private function are none too, and a move no such function calls has no line. The
+first 3 commands of a move are listed and the rest are one line, `N more commands`. A type of the
 term is a class named after it; a kin type is a class of the domain that shares a base of the
 domain with it or is joined with it in an alias union, the union itself too. The functions are
 those of the files of a folder home, of the package of a file home, and of the file of a loose
 module; a function that takes no such type, as a constructor, and a private one are in neither,
-methods of a class are not read, and a domain with none says `no change of state`. The first 10
-of each are listed and the rest are one line, `N more changes of state` or `N more updates`.
+methods of a class are not read, and a domain with none says `no other state`. The first 10
+of each are listed and the rest are one line, `N more states` or `N more updates`.
 After them a line `relates` names, per other term of the vocabulary that has a home, each public
 function of the domain whose signature names a type of the term and a type of the other term,
 with the types it takes and returns, `billed  Order -> Invoice` (S-0390, Q-0033#2), and the count
@@ -4599,7 +4608,8 @@ landing. An id that is no term, a term the record does
 not hold and a record in no git work tree are refused, exit 2, as is `--through` beside it. Without
 the flag the command prints what it prints. `--format json` prints `kind` (`domains`), `name`,
 `meaning`, `count`, `folded`, `role`, `shapes` (`differ`, `shared`, `shared_folded`) and `domains`
-(`path`, `actions`, null or `moves` and `updates` each with `actions` and `folded`, `relations`, null
+(`path`, `actions`, null or `moves` and `updates` each with `actions` and `folded`, a move with
+`run_by`, the `name` and the `domain` of each command, empty for none, `relations`, null
 or `relates` (`term`, `imports`, `functions`, `folded`), `relates_folded`, `related_by`,
 `related_by_folded` and `left_out`, `homes` with
 `path`, `defined` and `types`). The tool
@@ -4615,16 +4625,30 @@ fgraph about order --domains
 #         Order
 #           total: int
 #           paid: bool
-#       no change of state
+#       no other state
 #       relates to no other term
 #     src/shipping
 #       home  src/shipping/order.py
 #         Order
 #           address: str
 #           total: int
-#       no change of state
+#       no other state
 #       relates to no other term
 #   Order has 2 shapes: in src/billing and in src/shipping
+fgraph about shipment --domains
+# shipment
+#   means  what leaves the warehouse
+#   domains (1)
+#     src/shipping
+#       home  src/shipping/shipment.py
+#         Shipment
+#           total: int
+#       states
+#         packed  Shipment -> PackedShipment
+#           run by  pack_shipment  src/shipping
+#         sent  PackedShipment -> SentShipment
+#           run by  send_parcel  src/desk
+#       relates to no other term
 fgraph about invoice --domains
 # no domain of src/ holds a home of the term invoice
 fgraph about type --domains

@@ -113,10 +113,12 @@ commit = "ff50ddf21c1896e275e911440fc00ae63bcabd23"
 
 [[tasks]]
 id = "T-2244"
-state = "started"
+state = "completed"
 title = "Describe the walk from a move to its commands in the agents page and the vocabulary guide"
 description = "Changes docs/agents.md and docs/guides/vocabulary-and-business-model.md, the guide in prose only with no command added. The last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/calls.py, src/flowgraph/about/domains_callers.py, src/flowgraph/about/domains_said.py, src/flowgraph/about/domains_world.py, tests/about/test_calls.py, tests/about/test_domains_callers.py, tests/about/test_domains_states.py, tests/about/test_domains_walk.py, tests/functional/test_about_run_by_through.py, docs/reference.md and docs/domain-model.md.\nRead only: tests/functional/test_guides.py, tests/functional/test_agents.py, tests/functional/test_page_links.py\nOut of bounds: README.md; the other guides."
 check = "tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"themselves or through a private function or another move\" && tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"through a private function or another move; a function that returns a state is none\""
 expected_output = "changed: docs/agents.md, whose line of the tool about says the commands are named whether they call the move themselves or through a private function or another move, and docs/guides/vocabulary-and-business-model.md, whose paragraph on the states says the same and that a function that returns a state is none."
 created = 2026-12-22 11:05:55+00:00
 started = 2026-12-22 11:14:30+00:00
+completed = 2026-12-22 11:23:15+00:00
+commit = "4b820e289d38593944f222f590a641b9ad39f4c5"

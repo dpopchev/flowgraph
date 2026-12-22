@@ -62,3 +62,12 @@ description = "Changes src/flowgraph/about/domains_world.py (new), src/flowgraph
 check = "uv run pytest -q tests/about/test_domains_relations.py"
 expected_output = "created: src/flowgraph/about/domains_world.py and src/flowgraph/about/domains_relations.py, with relations_of(term, vocabulary, texts), and tests/about/test_domains_relations.py, whose tests pass; changed: src/flowgraph/about/domains_moves.py, whose kin_of is public."
 created = 2026-12-22 09:02:45+00:00
+
+[[tasks]]
+id = "T-2230"
+state = "backlog"
+title = "Add the text and the JSON of the relations of a domain"
+description = "Changes src/flowgraph/about/domains_relations_text.py (new) and tests/about/test_domains_relations_text.py (new), the tests written first and seen failing. The text, to stand under the block of a domain: a line relates, then for each other term its name with N names imported (1 name imported for one) and one line a function, its name, two spaces, the types it takes, and an arrow with the types it returns when it names one; a line related by with the path of the other domain and its functions; the line relates to no other term when it has neither; and the line N names not resolved to a domain: left out when the count is above 0. Folds: 10 other terms then N more terms, 5 functions a term or a domain then N more functions, 10 domains then N more domains relate to it. None gives an empty text and null. The JSON keys: relates (term, imports, functions, folded), relates_folded, related_by (domain, functions, folded), related_by_folded, left_out.\nRead only: src/flowgraph/about/domains_relations.py, src/flowgraph/about/domains_moves.py\nOut of bounds: the wire into the listing (the next Task)."
+check = "uv run pytest -q tests/about/test_domains_relations_text.py"
+expected_output = "created: src/flowgraph/about/domains_relations_text.py, with relation_text and relation_json, and tests/about/test_domains_relations_text.py, whose tests pass."
+created = 2026-12-22 09:02:56+00:00

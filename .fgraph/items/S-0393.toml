@@ -56,3 +56,12 @@ output = "the line reads no other state, where it read no change of state"
 [[criterion.cases]]
 input = "order with --format json"
 output = "each move holds a key run_by with the name and the domain of each command, an empty list for none"
+
+[[tasks]]
+id = "T-2234"
+state = "backlog"
+title = "Add the read of the calls of a module"
+description = "Changes src/flowgraph/about/calls.py (new) and tests/about/test_calls.py (new), the tests written first and seen failing. callers_of returns each public top-level function of the module with the names it calls and the attributes of names it calls, as work_item.completed_work_item; a call inside a nested function counts for the public function that holds it. A call whose value is thrown away, a call that stands alone as a statement, is left out: a check that only refuses runs no move. A private function and a method are not read; a call of a method on a value is no name; a source that is not valid Python raises SyntaxError. The sample of the draft holds every case but the one of the value thrown away, which is new here: its test is written first as the others.\nRead only: src/flowgraph/about/signatures.py\nOut of bounds: the resolution of a called name to a move (the next Task)."
+check = "uv run pytest -q tests/about/test_calls.py"
+expected_output = "created: src/flowgraph/about/calls.py, with callers_of(source), and tests/about/test_calls.py, whose tests pass."
+created = 2026-12-22 10:03:21+00:00

@@ -35,13 +35,15 @@ commit = "381a98eb4fc17cb5ca8cb848530dc0aa7e226ed5"
 
 [[tasks]]
 id = "T-2288"
-state = "started"
+state = "completed"
 title = "Read the formats of status, show and flow from OutputFormat"
 description = "Changes src/flowgraph/status/document.py and src/flowgraph/status/show_document.py (their two constants go; the functions that check a format keep their names, their error classes and their texts), src/flowgraph/status/flow_report.py, src/flowgraph/status/flow_term.py, src/flowgraph/status/view.py, src/flowgraph/store_views.py, src/flowgraph/about/line.py, src/flowgraph/across/feature_item.py (it must stay at 250 lines or fewer: the sample leaves it at 249), src/flowgraph/parser/flow.py and src/flowgraph/parser/item_commands.py: each comparison and each default reads a member.\nChanges tests/status/test_show_done_json.py: it imports OutputFormat in place of the constant; an import, no expected text.\nChanges tests/test_formats_written_once.py: the test that these ten modules write no format, written first and seen failing.\nNothing printed changes; the refusal lines the pages show stay.\nRead only: src/flowgraph/output_format.py, src/flowgraph/status/board.py, src/flowgraph/parser/board.py, src/flowgraph/parser/views.py, src/flowgraph/graph/view.py\nOut of bounds: the tools of fgraph mcp; every expected text of a test; the modules of the brief, the about and the knowledge (the next Task); the lone constant of the graph; the board format."
 check = "uv run pytest -q tests/test_formats_written_once.py::test_status_show_flow_and_the_modules_that_read_them_write_no_format tests/status/test_show_done_json.py"
 expected_output = "changed: ten modules of status, show and flow and of what reads them, with no constant of a format left in them; tests/status/test_show_done_json.py (its import); tests/test_formats_written_once.py with their test."
 created = 2026-12-22 21:01:14+00:00
 started = 2026-12-22 21:05:09+00:00
+completed = 2026-12-22 21:09:32+00:00
+commit = "96dfa3ea6a2b22a41da3eb5baa4c11970620cc97"
 
 [[tasks]]
 id = "T-2289"

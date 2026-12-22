@@ -47,7 +47,7 @@ def criterion_parts(criterion: Criterion) -> dict[str, str]:
             held = {"hypothesis": criterion.question, "decision": criterion.decision}
             if isinstance(criterion.answer, NoReply):
                 return held
-            return {**held, "answer": criterion.answer}
+            return {**held, "answer": criterion.answer.value}
         case Comparison():
             return {}
         case Chosen():

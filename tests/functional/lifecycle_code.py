@@ -201,7 +201,7 @@ def risk_answers() -> frozenset[str]:
 
 def spike_answers() -> tuple[str, ...]:
     """The answers of the hypothesis of a Spike, in the order the code lists them."""
-    return get_args(Reply)
+    return tuple(Reply)
 
 
 def verify_answers() -> tuple[str, ...]:

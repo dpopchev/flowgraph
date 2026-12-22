@@ -22,6 +22,7 @@ from flowgraph.criterion.model import (
     DecisionError,
     Defect,
     Hypothesis,
+    Reply,
     Reproduced,
     Scenario,
 )
@@ -41,11 +42,11 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
         case Hypothesis():
             given = _decided(criterion, decision, named)
             text = said("decision", given.text)
-            match given.answer:
-                case "yes" | "no" as reply:
-                    return Answer(criterion.question, text, reply)
-                case _:
-                    raise DecisionError(f"{named} is completed with its answer: yes or no")
+            try:
+                reply = Reply(given.answer)
+            except ValueError:
+                raise DecisionError(f"{named} is completed with its answer: yes or no") from None
+            return Answer(criterion.question, text, reply)
         case Comparison():
             given = _decided(criterion, decision, named)
             text = said("decision", given.text)

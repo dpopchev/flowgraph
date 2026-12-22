@@ -2,7 +2,7 @@
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Literal
+from enum import StrEnum
 
 from flowgraph.criterion.blank import said
 from flowgraph.criterion.cases import Cases
@@ -47,8 +47,12 @@ class Hypothesis:
     question: str
 
 
-# The answer to a hypothesis.
-Reply = Literal["yes", "no"]
+class Reply(StrEnum):
+    """The yes or no of a hypothesis, of a decision and of the closing of a work item; the member
+    is the word of its file."""
+
+    YES = "yes"
+    NO = "no"
 
 
 @dataclass(frozen=True)

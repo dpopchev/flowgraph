@@ -13,6 +13,7 @@ from flowgraph.criterion import (
     DecisionError,
     EmptyPartError,
     Hypothesis,
+    Reply,
     make_commit,
     make_hypothesis,
     make_scenario,
@@ -76,7 +77,7 @@ def test_a_blank_hypothesis_is_refused() -> None:
 
 @pytest.mark.model
 def test_a_work_item_that_states_a_hypothesis_is_completed_with_its_decision() -> None:
-    assert SETTLED.criterion == Answer("Can one file hold the record?", "yes, one file", "yes")
+    assert SETTLED.criterion == Answer("Can one file hold the record?", "yes, one file", Reply.YES)
 
 
 @pytest.mark.model
@@ -104,7 +105,7 @@ def test_a_work_item_with_another_criterion_takes_no_decision() -> None:
 
 @pytest.mark.model
 def test_a_work_item_built_with_an_answer_is_refused() -> None:
-    answer = Answer("Can one file hold the record?", "yes, one file", "yes")
+    answer = Answer("Can one file hold the record?", "yes, one file", Reply.YES)
     with pytest.raises(
         CriterionError, match=r"^a Probe states a hypothesis, not a hypothesis and its decision$"
     ):

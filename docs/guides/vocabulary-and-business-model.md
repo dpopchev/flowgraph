@@ -263,7 +263,19 @@ search
 ```
 
 A folder of text files lists no states, and a folder inside it, as its figures, is no second
-domain.
+domain. It relates to another folder by a reference to its labels, `\ref` or `\cref`, or by an
+input of one of its files, `\input`: if a file of `20_validity` refers to `ch:search` and
+`sec:walk`, `fgraph about validity --domains` lists under it
+
+```text
+      relates
+        search  2 labels referred
+          ch:search
+          sec:walk
+```
+
+and `fgraph about search --domains` lists `related by  chapters/20_validity` with the same two
+labels under `chapters/10_search`, so the chapter that leans on another is found from either side.
 
 Where neither `src` nor a region holds a file the answer is one line, `no region: no file in src/
 (about.regions lists the regions)`. Two domains that

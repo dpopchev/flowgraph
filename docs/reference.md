@@ -4681,13 +4681,36 @@ lists, in place of a class, its headings, `\chapter`, `\section` and `\subsectio
 path order, the first 10 of each and one line, `N more headings` or `N more labels`; a
 `\paragraph` and a `\subsubsection` are no heading, a heading or a label after a `%` that is not
 escaped is not listed, a `.tex` file git ignores is not read, and a folder with neither says `no
-heading and no label`. A folder of text files has no `states` and no `relates` line, and a folder
-that holds `.py` files too is one domain that shows its headings and labels and then the classes of
-its Python files. A repository whose regions hold no `.tex` file prints what it printed. In the
-JSON each home has the first 10 `headings` and `labels`, empty for a folder of Python alone, and
-`headings_folded` and `labels_folded`. For `fgraph config set about.regions "chapters, lib"` on a
-repository of text, a folder `chapters` that holds `10_search` of two `.tex` files and `20_validity`,
-and a package `lib/mathlib` with a module `search.py`:
+heading and no label`. A folder of text files has no `states` line, and a folder that holds `.py`
+files too is one domain that shows its headings and labels and then the classes of its Python
+files. A repository whose regions hold no `.tex` file prints what it printed. In the JSON each home
+has the first 10 `headings` and `labels`, empty for a folder of Python alone, and
+`headings_folded` and `labels_folded`.
+
+A folder of text files relates to another by a reference or an input (S-0391, Q-0033#2). A
+reference is `\ref`, `\eqref`, `\autoref`, `\cref` or `\Cref`, a comma list as `\cref{a,b}` split;
+it relates the folder that holds it to the domain folder that holds the `\label` of that name. An
+input is `\input` or `\include`: its target is read as a `.tex` file by its path from the
+repository root, then relative to the file that holds it, then by a file stem that is unique among
+the `.tex` files of the regions, and a target with a macro in it, or one that resolves to no file,
+is skipped. A comment is stripped first. Only a folder that is a domain of a term of the vocabulary
+is related, so a label of any other folder and a label nobody defines are left out, and a
+reference or an input into the same domain, a folder inside it included, is no relation. Under the
+block of the domain a line `relates` has a line a term, with the count of the labels it refers and
+of the files it inputs, `search  2 labels referred, 1 input`, then one line a label and
+`input  PATH` a file; a line `related by FOLDER` names each folder that refers to a label of this
+domain or inputs one of its files, with those labels and files. The first 10 terms, folders,
+labels and inputs of each list are shown and the rest are one line, `N more terms referred`, `N
+more folders refer to it`, `N more labels` or `N more inputs`. A folder that holds `.py` files and a
+class named after the term has one `relates` line, the terms its functions relate first, as
+`order  2 names imported`, then those it refers, and its `related by` lines of the Python before
+those of the text; `relates to no other term` is said when neither relates. A folder of text with
+no reference and no input prints no line. In the JSON each domain has `references`, with `relates`
+(`term`, `labels`, `labels_folded`, `inputs`, `inputs_folded`), `relates_folded`, `related_by`
+(`domain` and the same lists) and `related_by_folded`, every list empty for a domain with none.
+For `fgraph config set about.regions "chapters, lib"` on a repository of text, a folder `chapters`
+that holds `10_search` of two `.tex` files and `20_validity`, whose file refers to two labels of
+`10_search` and inputs one of its files, and a package `lib/mathlib` with a module `search.py`:
 
 ```sh
 fgraph about search --domains
@@ -4697,11 +4720,17 @@ fgraph about search --domains
 #     chapters/10_search
 #       home  chapters/10_search/
 #         headings
+#           Bounds
 #           Search
 #           The walk over candidates
 #         labels
+#           sec:bounds
 #           ch:search
 #           sec:walk
+#       related by  chapters/20_validity
+#         ch:search
+#         sec:walk
+#         input  chapters/10_search/bounds.tex
 #     lib/mathlib/search.py
 #       home  lib/mathlib/search.py
 #         Search
@@ -4709,6 +4738,21 @@ fgraph about search --domains
 #           depth: int
 #       no other state
 #       relates to no other term
+fgraph about validity --domains
+# validity
+#   means  whether a result may be trusted
+#   domains (1)
+#     chapters/20_validity
+#       home  chapters/20_validity/
+#         headings
+#           Validity
+#         labels
+#           ch:validity
+#       relates
+#         search  2 labels referred, 1 input
+#           ch:search
+#           sec:walk
+#           input  chapters/10_search/bounds.tex
 ```
 
 Of a term, `fgraph about TERM --through` lists, of a term, the live lines that are not open

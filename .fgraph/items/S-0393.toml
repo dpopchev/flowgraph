@@ -73,12 +73,13 @@ commit = "508d810492f98a96498edfe1010138d2a1a40382"
 
 [[tasks]]
 id = "T-2235"
-state = "backlog"
+state = "started"
 title = "Add the commands that run a move"
 description = "Changes src/flowgraph/about/domains_callers.py (new): a command of a move is a public top-level function of any kept file of the source region that calls the move and whose return annotation names no type of the family of the term; the called name is resolved to the file that defines it as S-0390 resolves a name, the module itself or the file or the files of the package a from-import names, and a call by an attribute of an imported package, as work_item.completed_work_item, through the files of that package; the domain of a command is the folder of its file. Changes src/flowgraph/about/domains_moves.py: Command(name, domain), the field run_by of an Action, empty by default, and the field family of the Actions, filled by actions_of. Changes src/flowgraph/about/domains_world.py: region_of(texts) taken out of world_of, which uses it. Changes tests/about/test_domains_callers.py (new, written first and seen failing): a command in the domain of the move and one in another package, a function that returns a state of the term is none, a private caller is none, a move nothing calls has none, the call by a package attribute, a name another module binds, a file that is not valid Python. Changes tests/about/test_domains_moves.py: the two expected Actions with no move gain the family.\nRead only: src/flowgraph/about/calls.py, src/flowgraph/about/imports.py, src/flowgraph/about/domains.py\nOut of bounds: the text and the command (the next Task); a command that calls a move through another function; a plain import of a module."
 check = "uv run pytest -q tests/about/test_domains_callers.py"
 expected_output = "created: src/flowgraph/about/domains_callers.py, with reading_of and with_commands, and tests/about/test_domains_callers.py, whose tests pass; changed: src/flowgraph/about/domains_moves.py (Command, the run_by of an Action, the family of the Actions) and src/flowgraph/about/domains_world.py (region_of)."
 created = 2026-12-22 10:03:23+00:00
+started = 2026-12-22 10:06:02+00:00
 
 [[tasks]]
 id = "T-2236"

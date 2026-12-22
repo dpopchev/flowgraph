@@ -1,5 +1,5 @@
 id = "Q-0033"
-state = "backlog"
+state = "started"
 title = "How fgraph reads a term across domains, with its definition and its actions in each, is decided"
 description = "The request as the developer confirmed it on 2026-12-22 (yes the rewrite is what I mean), which replaces the readings of Q-0032 on the naming cases and on what an action is: Given a vocabulary whose terms are implemented in several domains (a domain is a self-sufficient module: a subpackage of the source folder by default, or a folder of another region the developer configures, as a chapter of a paper), fgraph reads each domain and shows for a term which domains implement it and under what name; where two domains define the same term differently; where two domains share one definition under different terms; and the actions of each domain, those that change the state of a term and those that relate two terms. One command lists this, in flowgraph and in the paper repository, with nothing configured for the source folder. Q-0032 showed the finding of the modules, the regions and the read that stops no landing; it did not try a state change, a relation between two terms, one definition under two names, or a definition a domain. For this Spike to settle by trying each reading on both repositories, read only, and showing its listings: what a definition is (the meaning sentence of the vocabulary, or the shape of the code: the fields of a class, the signature of a function); how a domain is told (each folder at the top of a region, or each package at any depth); how an action that changes the state of a term is found (a function that takes a type of the term and returns another type of the same module); how an action that relates two terms is found (a function whose signature names types of two terms, an import between their modules, or a relation term of the vocabulary); what a variant of a term is (read by the coordinator as the version a domain holds of a term, not yet confirmed by the developer); how the vocabulary would hold a definition a domain where today a term holds one meaning; and which words become terms (domain, region, home, action, variant), each with its proposed meaning and relation. The paper repository is the unpublished work of the developer: nothing of its text, titles, authors, results or file contents enters the record or a commit, and the note of the Spike names it by shape alone. The Spike does not land by itself: the coordinator shows the developer the listings and the proposed decision, and the developer decides.\nfalsified by: no reading of a definition or of an action gives a listing the developer recognises, or the listings run past one screen a term, or the paper repository gives nothing for two of its three terms.\nbudget: three hours, two repositories, three terms each."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-22 02:44:02+00:00
+started = 2026-12-22 02:51:54+00:00
+agent = "sonnet-q0033"
 filed_during = "Q-0032"
 
 [criterion]

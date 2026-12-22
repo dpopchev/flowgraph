@@ -63,12 +63,13 @@ commit = "9877ddef051a1cf871f63a36216d13c5694733e4"
 
 [[tasks]]
 id = "T-2217"
-state = "backlog"
+state = "started"
 title = "Print the shapes lines from fgraph about TERM --domains"
 description = "Changes src/flowgraph/about/domains_said.py: it reads shapes_of over the tracked files and passes it to the text and to the JSON. Changes tests/functional/test_about_domains.py, five new tests added plain with no xfail mark, written first and seen failing, each with the word shape in its name: the four cases of the criterion of S-0388 on its given repository, the packages billing and shipping each with a class Order of other fields and returns whose class Parcel has the fields of the Order of shipping, with the terms order and parcel, and the JSON. Two tests of that file change with the wiring: the test of the block a domain gains the line Order has 2 shapes: in src/billing and in src/shipping in its expected text, and the test of the fold past ten domains reads its line of the folded domains anywhere in the text, since a shapes line may follow it. The tool about of fgraph mcp answers the JSON of the command, so it gains the key with no change of its own.\nRead only: src/flowgraph/about/domains_shape.py, src/flowgraph/about/domains_text.py, tests/mcp/reads/test_about_domains_tool.py\nOut of bounds: the pages (the next Tasks); the help line of the flag."
 check = "uv run pytest -q tests/functional/test_about_domains.py -k shape"
 expected_output = "changed: src/flowgraph/about/domains_said.py and tests/functional/test_about_domains.py, so the command prints the line of a name with several shapes and the lines of a shape held under another name."
 created = 2026-12-22 06:45:30+00:00
+started = 2026-12-22 06:50:06+00:00
 
 [[tasks]]
 id = "T-2218"

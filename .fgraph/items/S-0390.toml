@@ -1,5 +1,5 @@
 id = "S-0390"
-state = "backlog"
+state = "started"
 title = "fgraph about TERM --domains lists, a domain, the actions that relate the term to another term"
 description = "The second kind of action of the developer (Q-0033#2): a function whose signature names types of two terms, listed with the count of the imports between their modules, which Q-0032 read alone. Governed by Q-0032#7 and Q-0033#2. A type name is resolved to its domain through the imports of the module, and one that cannot be resolved is left out and counted in one line. A relation term of the vocabulary is not read: the record holds none. Its criterion is rewritten in Backlog if the listing of S-0387 shows another form. Left out: a graph of the relations; a relation written back to the vocabulary; a label reference between two text folders, which is the next Story."
 parent = "F-0063"
@@ -12,6 +12,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-22 04:56:59+00:00
+started = 2026-12-22 09:03:32+00:00
+agent = "sonnet-s0390"
 depends_on = [
     "S-0387",
 ]

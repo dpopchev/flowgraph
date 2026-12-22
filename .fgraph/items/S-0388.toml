@@ -51,12 +51,13 @@ commit = "44154ab01987752fb57587a2df5be286d0b3e543"
 
 [[tasks]]
 id = "T-2216"
-state = "backlog"
+state = "started"
 title = "Print the shapes lines of a term in the text and the JSON of the listing"
 description = "Changes src/flowgraph/about/domains_text.py: domains_text and domains_json take shapes as an optional argument, None by default, so the callers of today still work. After the blocks, the line of the folded domains and the role line, in that order: one line when the class named after the term has several shapes, as Order has 2 shapes: in src/billing and in src/shipping, the groups joined by and, the domains of one group by a comma; then one line a match, as the shape of Order in src/shipping is that of Parcel in src/returns, the first 10 listed and the rest folded to N more shapes held under another name. Neither line when shapes is None or holds nothing. The JSON gains the key shapes with differ, shared and shared_folded. Changes tests/about/test_domains_text.py, five new tests written first and seen failing, each with the word shapes in its name: a name with two shapes, a shape under another name, no line when the domains agree, the fold past ten, the JSON.\nRead only: src/flowgraph/about/domains_shape.py\nOut of bounds: the command and the pages (the next Tasks)."
 check = "uv run pytest -q tests/about/test_domains_text.py -k shapes"
 expected_output = "changed: src/flowgraph/about/domains_text.py and tests/about/test_domains_text.py, so the text and the JSON of the listing hold the line of a name with several shapes and one line a shape held under another name."
 created = 2026-12-22 06:45:22+00:00
+started = 2026-12-22 06:47:58+00:00
 
 [[tasks]]
 id = "T-2217"

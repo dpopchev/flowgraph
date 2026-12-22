@@ -84,12 +84,13 @@ commit = "5bb61cdb719dbfe0f4afe4b073d3f72efb349520"
 
 [[tasks]]
 id = "T-2211"
-state = "backlog"
+state = "started"
 title = "Print the classes a home defines and the role line in the text and the JSON of the listing"
 description = "Changes src/flowgraph/about/domains_text.py: domains_text and domains_json take role as an optional last argument, None by default, so the callers of today still work. Under a home with no class named after the term, after the line that says so, a line defines with the first 10 names and, past 10, one line with the count of the rest (N more classes). The role line reads NAME is a file in H of the P packages with no class named after it in any: read as a role of a package and left out; where some domains are kept, it reads N more domains hold NAME as a file with no class named after it: read as a role of a package and left out. The JSON gains the keys role, and for a home defined and defined_folded. Changes tests/about/test_domains_text.py, the new tests written first and seen failing, their names holding defined, defines or role. No page shows the text yet (the last two Tasks).\nRead only: src/flowgraph/about/domains.py, src/flowgraph/about/domains_role.py\nOut of bounds: the command and the warning (the next Task); the order of the classes of a folder home, which stays the order of the files."
 check = "uv run pytest -q tests/about/test_domains_text.py -k \"defined or role or defines\""
 expected_output = "changed: src/flowgraph/about/domains_text.py and tests/about/test_domains_text.py, so the text and the JSON of the listing hold the classes a home defines, folded after 10, and the line of a name read as a role."
 created = 2026-12-22 05:55:01+00:00
+started = 2026-12-22 06:01:12+00:00
 
 [[tasks]]
 id = "T-2212"

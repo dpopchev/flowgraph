@@ -12,3 +12,13 @@ filed_during = "Q-0032"
 
 [criterion]
 hypothesis = "If fgraph reads each domain, a self-sufficient module of a region, for the names, the types and the functions of the terms, then for three terms of flowgraph and three of the paper repository one listing a term shows the domains that implement it and its name in each, the terms two domains define differently, the definitions two domains share under different terms, and the actions of each domain, those that change the state of a term and those that relate two terms, each listing within one screen and recognised by the developer"
+
+[[tasks]]
+id = "T-2199"
+state = "backlog"
+title = "Write the progress note of the run on terms across domains"
+description = "Run each reading the description of Q-0033 names on three terms of flowgraph and three of the paper repository, both read only, with probes kept in the scratch folder of the worktree and never committed. The note names the paper repository by shape alone, its terms as A, B and C, and holds nothing of its text, titles, authors, results or file contents. The note proposes; the coordinator and the developer decide."
+check = "fgraph show Q-0033 --format json | jq -e '.progress[] | select(.text | startswith(\"Proposed answer: \"))'"
+guard = true
+expected_output = "A progress note on Q-0033 with the proposed answer and decision, the readings tried for a definition, a domain, the two kinds of action and a variant, the size of each listing, and the words proposed as terms with their meaning and relation"
+created = 2026-12-22 02:51:50+00:00

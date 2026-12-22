@@ -22,13 +22,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2270"
-state = "started"
+state = "completed"
 title = "Close the format match of fgraph terms with assert_never"
 description = "Changes src/flowgraph/across/term_document.py: terms_output turns its format word into the Enum TermsFormat once, a word that is no member raising TermsFormatError with the text of today (from None), then matches the Enum and ends in case _ as never: assert_never(never); its signature keeps the word, so no caller changes.\nAdds tests/test_closed_matches.py: one parametrized test that reads the source of a module with ast and asserts that the named function ends in a match whose last case is a capture handed to assert_never; this Task adds the case terms_format, written first and seen failing.\nNothing printed changes, and no page shows the refusal of a format word.\nRead only: src/flowgraph/parser/views.py\nOut of bounds: the Enums of the output formats (U-0147); the other three matches (the next Tasks); the parser and the protocol of fgraph mcp."
 check = "uv run pytest -q tests/test_closed_matches.py -k terms_format"
 expected_output = "changed: src/flowgraph/across/term_document.py, whose match of terms_output is closed with assert_never; new: tests/test_closed_matches.py with its case terms_format."
 created = 2026-12-22 18:32:54+00:00
 started = 2026-12-22 18:33:29+00:00
+completed = 2026-12-22 18:34:07+00:00
+commit = "25be2d357267439016133db84f39cc7ab78dd62e"
 
 [[tasks]]
 id = "T-2271"

@@ -4,9 +4,11 @@ One block a domain, up to FIRST of them; the rest are folded to one line with th
 """
 
 import json
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 
 from flowgraph.about.domains import Domain, Home
+from flowgraph.about.domains_moves import Actions
+from flowgraph.about.domains_moves_text import actions_json, actions_text
 from flowgraph.about.domains_role import Role
 from flowgraph.about.domains_shape import Shapes
 from flowgraph.about.model import ModelMember, ModelType
@@ -80,12 +82,19 @@ def _shapes_text(shapes: Shapes) -> str:
     return said + (f"  {folded} more shapes held under another name\n" if folded > 0 else "")
 
 
+def _actions_text(actions: Mapping[str, Actions | None] | None, path: str) -> str:
+    """The lines of the actions of the domain, empty when none were read or it holds no class."""
+    found = actions.get(path) if actions else None
+    return actions_text(found, FIRST) if found else ""
+
+
 def domains_text(
     term: str,
     meaning: str,
     domains: Sequence[Domain],
     role: Role | None = None,
     shapes: Shapes | None = None,
+    actions: Mapping[str, Actions | None] | None = None,
 ) -> str:
     """The term and its meaning, then `domains (N)` and a block of each of the first ten.
 
@@ -97,7 +106,9 @@ def domains_text(
     if not domains:
         return f"no domain of src/ holds a home of the term {term}\n"
     blocks = "".join(
-        f"    {each.path}\n" + "".join(_home_text(term, home) for home in each.homes)
+        f"    {each.path}\n"
+        + "".join(_home_text(term, home) for home in each.homes)
+        + _actions_text(actions, each.path)
         for each in domains[:FIRST]
     )
     folded = len(domains) - FIRST
@@ -113,6 +124,7 @@ def domains_json(
     domains: Sequence[Domain],
     role: Role | None = None,
     shapes: Shapes | None = None,
+    actions: Mapping[str, Actions | None] | None = None,
 ) -> str:
     """The same listing as a JSON document: the first ten domains and the count of the rest.
 
@@ -143,6 +155,7 @@ def domains_json(
         "domains": [
             {
                 "path": each.path,
+                "actions": actions_json(actions.get(each.path) if actions else None, FIRST),
                 "homes": [
                     {
                         "path": home.path,

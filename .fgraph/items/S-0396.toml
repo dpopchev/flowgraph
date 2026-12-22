@@ -16,13 +16,13 @@ depends_on = [
 ]
 
 [criterion]
-given = "A repository with no source folder, whose folder chapters holds 10_search and 20_validity, each with text files that hold a heading and labels, 10_search holding a folder of figures too, and whose folder lib holds a Python package with a module named search; a record whose vocabulary holds the terms search and validity; and the regions set to chapters and lib"
+given = "A repository with no source folder, whose folder chapters holds 10_search and 20_validity, each with text files that hold a heading and labels, 10_search holding a folder of figures with one text file and one image too, and whose folder lib holds a Python package with a module named search; a record whose vocabulary holds the terms search and validity; and the regions set to chapters and lib"
 when = "fgraph about TERM --domains is run"
 invariants = [
     "The listing of search names two domains, the folder 10_search of chapters and the module search of lib: the folder with its headings and then its labels, each in the order they appear over its text files in path order, the module with its class and fields",
     "A list of more than 10 headings or labels shows its first 10 and a count of the rest",
-    "A folder inside the folder of a domain, as its figures, is no second domain of the term",
+    "A folder inside the folder of a domain, as its figures, is no second domain of the term, and its text files count toward the headings and the labels of the domain; a folder named after the term that holds no text file and no Python file is no domain",
     "A heading or a label inside a comment is not listed, and a text file git ignores is not read",
-    "A folder that holds text files and Python files is one domain that shows both reads",
+    "A folder that holds text files and Python files is one domain that shows both reads, the text first",
     "A folder of text files prints no block of states, and a repository whose regions hold no text file lists what it listed",
 ]

@@ -93,3 +93,14 @@ about = [
     "domain",
     "action",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Each Story of F-0063 adds a read of the source to fgraph about TERM --domains, and none shares a parse with another: on flowgraph (424 files) the listing of work-item takes about 4 to 5 seconds of wall time on main after S-0390, against about 3.5 before it, and the draft of S-0393 adds 0.5 to 1.5 more. Measured in process by the drafts: the relations of S-0390 about 0.75 s, of which two thirds is the homes of each of the 44 terms read again; the callers of S-0393 about 1.1 s warm, each file parsed three times (its calls, its signatures, its imports), against 0.46 s for one parse of every file and 0.41 s for the same read with the parse kept (sonnet-s0390 and sonnet-s0393, 2026-12-22; the wall times are noisy, three runs differ by up to 3 s). For the developer at the close of F-0063: one parse a file kept for the run, filed as an Upkeep with the time of the listing as its measure, or left while a run stays under some seconds."
+noted = 2026-12-22 10:04:32+00:00
+mark = "open"
+side = "project"
+about = [
+    "domain",
+    "model",
+]

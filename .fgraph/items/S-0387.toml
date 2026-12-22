@@ -28,54 +28,72 @@ invariants = [
 
 [[tasks]]
 id = "T-2202"
-state = "backlog"
+state = "completed"
 title = "Add the read of the homes of a term in the domains of the source region"
 description = "Changes src/flowgraph/about/domains.py (new) and tests/about/test_domains.py (new), the tests written first and seen failing. homes_of takes the term and the texts of the tracked Python files of the source folder and returns the domains that hold a home of the term, sorted by path. A home is a Python file or a folder under the source folder named after the term by the name rule of shortfall (normal); only the outermost folder counts, and a file inside a folder home is read as that folder's. A domain is the package that holds the home: a file home gives its parent folder, so a loose module of the top package gives the top package; a folder home is its own domain. The shape is the class named after the term with its fields in order, and the members of an Enum; a home with no such class holds none. A name that opens with an underscore or a dot anywhere in the path is skipped, a file that is not valid Python is a home with no class, and a file that is not Python is no home. It reuses ModelFile and types_of. The read prints nothing, so no page shows it. Tests: a file home, two domains sorted by path, a folder home that is its own domain, a depth beyond the top package, a loose module of the top package, a class of another name, the name rule (a hyphen, a trailing s), names with an underscore and files outside the source folder, invalid Python, a file that is not Python.\nRead only: src/flowgraph/about/modelled.py, src/flowgraph/about/model.py, src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/parts.py\nOut of bounds: the text of the listing, the flag and the tool (the next Tasks); the functions that return the term; any change to the name matching of fgraph about with no flag."
 check = "uv run pytest -q tests/about/test_domains.py"
 expected_output = "created: src/flowgraph/about/domains.py, with the pure function homes_of(term, texts) and the types Home and Domain, and tests/about/test_domains.py, whose tests pass."
 created = 2026-12-22 05:15:03+00:00
+started = 2026-12-22 05:16:16+00:00
+completed = 2026-12-22 05:17:09+00:00
+commit = "90aa0fc8b6ac130c212696937180b9dbc8d742ee"
 
 [[tasks]]
 id = "T-2203"
-state = "backlog"
+state = "completed"
 title = "Add the text and the JSON of the listing of the domains of a term"
 description = "Changes src/flowgraph/about/domains_text.py (new) and tests/about/test_domains_text.py (new), the tests written first and seen failing. The text opens with the term and its one meaning, then a line with the count of the domains, then one block a domain: the path of the domain from the repository root, the home (a folder with a trailing slash), and the class named after the term with its fields in order, or the line that says the home holds no class named after the term. The first 10 domains are listed and the rest fold to one line with their count. A term with no home gives one line that says no domain of the source folder holds a home of it. The JSON holds the same listing: kind domains, name, meaning, count, folded, domains. No command prints either yet, so no page shows them (the pages are the last two Tasks).\nRead only: src/flowgraph/about/domains.py, src/flowgraph/about/text.py, src/flowgraph/about/model.py\nOut of bounds: the flag and the tool (the next Tasks); the shapes two domains share, the actions and other regions, which are other Stories."
 check = "uv run pytest -q tests/about/test_domains_text.py"
 expected_output = "created: src/flowgraph/about/domains_text.py, with domains_text, domains_json and the fold after 10 domains, and tests/about/test_domains_text.py, whose tests pass."
 created = 2026-12-22 05:15:10+00:00
+started = 2026-12-22 05:17:11+00:00
+completed = 2026-12-22 05:18:03+00:00
+commit = "379e29e7bdeab4f5e0d8a8b8ad7104bcb8a50887"
 
 [[tasks]]
 id = "T-2204"
-state = "backlog"
+state = "completed"
 title = "Add the flag --domains to fgraph about"
 description = "Changes src/flowgraph/about/domains_said.py (new): domains_said and the adapter read_listed, which reads the tracked files of the work tree, never the disk. Changes src/flowgraph/parser/about_command.py (new): the parser of about moved out of src/flowgraph/parser/item_commands.py unchanged, plus --domains in one mutually exclusive group with --through. Changes src/flowgraph/parser/item_commands.py: its about block is removed and about_command is called, which keeps the module under 250 lines. Changes src/flowgraph/parser/views.py: it passes the flag on. Changes src/flowgraph/about/said.py: a parameter domains, false by default, so fgraph about order with no flag prints what it prints today. Changes tests/functional/test_about_domains.py (new, written first and seen failing, no xfail mark): the criterion of S-0387 on its given repository, the packages billing and shipping each with a class Order of other fields and the terms order and invoice: the block a domain, the line of a term with no home at exit 0, the fold past 10 domains, the output with no flag unchanged, and the refusals at exit 2: an id that is no term name, a name the record holds no term of, a record in no git work tree, --through beside --domains, and several ids. --format json prints the same listing. No new refusal class is added, since src/flowgraph/parser/refusals.py is one line under its limit: ItemIdError and TermNotFoundError are reused.\nRead only: src/flowgraph/about/domains.py, src/flowgraph/about/domains_text.py, src/flowgraph/development/work_tree.py, src/flowgraph/parser/refusals.py, tests/functional/fake_git.py, tests/functional/command.py\nOut of bounds: the tool about of fgraph mcp and the pages (the next Tasks); the description of fgraph about in its help beyond the line of the flag."
 check = "uv run pytest -q tests/functional/test_about_domains.py"
 expected_output = "created: src/flowgraph/about/domains_said.py, src/flowgraph/parser/about_command.py and tests/functional/test_about_domains.py, whose tests pass; changed: src/flowgraph/about/said.py, src/flowgraph/parser/item_commands.py and src/flowgraph/parser/views.py, so fgraph about order --domains prints the listing."
 created = 2026-12-22 05:15:21+00:00
+started = 2026-12-22 05:18:05+00:00
+completed = 2026-12-22 05:20:19+00:00
+commit = "f0f023e11463f6b0db7af3bd2431a1c746928d6e"
 
 [[tasks]]
 id = "T-2205"
-state = "backlog"
+state = "completed"
 title = "Add the argument domains to the tool about of fgraph mcp"
 description = "Changes src/flowgraph/mcp/reads.py: the arguments of the tool about gain the field domains, and the tool appends --domains to its command, so the answer is the JSON of the listing; through and domains are both appended, so the command refuses the two together and the tool drops neither. The description of the tool is not changed, only that of the argument, kept short (true, of a term, for its homes in each domain of the source). Changes tests/mcp/tools/test_listed_size.py: the ceiling of the tool list is raised by the size measured, 105 characters in the draft, with its comment line (B-0154#2). Changes tests/mcp/reads/test_about_domains_tool.py (new, written first and seen failing): the tool with domains true answers the listing of the command for the given repository of S-0387, a term with no home, an id that is no term as an error of the tool, and through beside domains refused.\nRead only: src/flowgraph/mcp/tools.py, tests/functional/command.py, tests/mcp/reads/test_about_through_tool.py, tests/functional/test_mcp_risk.py\nOut of bounds: the agents page (the last Task); any other tool."
 check = "uv run pytest -q tests/mcp/reads/test_about_domains_tool.py tests/mcp/tools/test_listed_size.py"
 expected_output = "created: tests/mcp/reads/test_about_domains_tool.py, whose tests pass; changed: src/flowgraph/mcp/reads.py, whose tool about takes domains and answers the listing, and tests/mcp/tools/test_listed_size.py, whose ceiling is raised by the size of the argument."
 created = 2026-12-22 05:15:30+00:00
+started = 2026-12-22 05:20:21+00:00
+completed = 2026-12-22 05:21:45+00:00
+commit = "87c35f0c6792c925fb5a4c9bb6ad579914cbe421"
 
 [[tasks]]
 id = "T-2206"
-state = "backlog"
+state = "completed"
 title = "Describe fgraph about TERM --domains in the reference and the domain model"
 description = "Changes docs/reference.md and docs/domain-model.md. The reference says what the flag lists: each domain of the source folder that holds a home of the term, with the path of the domain, the home and the class named after the term with its fields; the fold past 10 domains; the line of a term with no home; that --through and --domains are not given together; and that the listing reads the files git tracks. The domain model says that fgraph about TERM --domains reads the same name rule as the model of a term, that a domain is the package that holds the home and a folder named after the term is its own domain, and cites the decisions Q-0032#7 and Q-0033#2 and the terms domain, region and home. The example quotes the lines the text of the listing prints.\nRead only: src/flowgraph/about/domains_text.py\nOut of bounds: the agents page and the guide (the last Task); README.md."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"fgraph about TERM --domains lists each domain\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"fgraph about TERM --domains reads the same name rule\""
 expected_output = "changed: docs/reference.md, with a paragraph and an example of the flag before the one on --through of a term, and docs/domain-model.md, with a paragraph in its section on about."
 created = 2026-12-22 05:15:37+00:00
+started = 2026-12-22 05:21:48+00:00
+completed = 2026-12-22 05:22:31+00:00
+commit = "c3c5eb9c652e023cfa7aaf1959455875c0157be5"
 
 [[tasks]]
 id = "T-2207"
-state = "backlog"
+state = "completed"
 title = "Describe the argument domains of the tool about in the agents page and the vocabulary guide"
 description = "Changes docs/agents.md and docs/guides/vocabulary-and-business-model.md. The last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/domains.py, src/flowgraph/about/domains_text.py, src/flowgraph/about/domains_said.py, src/flowgraph/about/said.py, src/flowgraph/parser/about_command.py, src/flowgraph/parser/item_commands.py, src/flowgraph/parser/views.py, src/flowgraph/mcp/reads.py, tests/about/test_domains.py, tests/about/test_domains_text.py, tests/functional/test_about_domains.py, tests/mcp/reads/test_about_domains_tool.py, tests/mcp/tools/test_listed_size.py, docs/reference.md and docs/domain-model.md. No xfail mark is removed, since none is added.\nRead only: tests/functional/test_guides.py, tests/functional/test_agents.py, tests/functional/test_page_links.py\nOut of bounds: README.md; the other guides."
 check = "tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"domains true, of a term, each domain of the source that holds a home of it\" && tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"fgraph about order --domains lists each domain of the source that holds a home of the term\""
 expected_output = "changed: docs/agents.md, whose line of the tool about names the argument domains, and docs/guides/vocabulary-and-business-model.md, with a paragraph on the flag between its steps 6 and 7."
 created = 2026-12-22 05:15:46+00:00
+started = 2026-12-22 05:22:32+00:00
+completed = 2026-12-22 05:29:38+00:00
+commit = "926ba6097b150100b93bb1f6ece9707dbee85ec3"

@@ -111,7 +111,14 @@ def view_said(
                     through_item(args.id[0], store, cwd, open_git, args.format, config.time.zone)
                 )
             return about_said(
-                args.id[0], store, cwd, open_git, record, args.format, config.time.zone
+                args.id[0],
+                store,
+                cwd,
+                open_git,
+                record,
+                args.format,
+                config.time.zone,
+                args.domains,
             )
         case "brief":
             return brief_output(

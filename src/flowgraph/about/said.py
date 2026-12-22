@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import assert_never
 
 from flowgraph.about.document import TEXT, about_json, chosen_about_format
+from flowgraph.about.domains_said import domains_said
 from flowgraph.about.links import FileLinks, ItemLinks, TermLinks
 from flowgraph.about.text import file_text, item_text, term_about_text
 from flowgraph.about.view import about_links
@@ -22,13 +23,17 @@ def about_said(
     record: Path,
     format_: str = TEXT,
     zone: tzinfo = UTC,
+    domains: bool = False,
 ) -> Said:
     """The answer of fgraph about of one id, and a warning for each module not valid Python.
 
     The links are read once, so the git reads of a file stay one. The warning goes on the error
     stream whatever the format, so the JSON stays the JSON alone. Raises what `about_links`
-    raises, the format first, before anything is warned.
+    raises, the format first, before anything is warned. With domains the answer is the listing of
+    the domains that hold a home of the term, read from the tracked files (S-0387).
     """
+    if domains:
+        return domains_said(item, store, open_git, record, format_)
     chosen = chosen_about_format(format_)
     links = about_links(item, store, directory, open_git, record)
     match links:

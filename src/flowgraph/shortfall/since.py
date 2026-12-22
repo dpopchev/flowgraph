@@ -9,7 +9,8 @@ import json
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 
-from flowgraph.shortfall.document import ShortfallFormat, ShortfallFormatError
+from flowgraph.output_format import OutputFormat
+from flowgraph.shortfall.document import ShortfallFormatError
 from flowgraph.shortfall.model import Finding, Kind
 from flowgraph.shortfall.modules import Modules, modules_of, packages_no_term, terms_no_module
 from flowgraph.store.store import Store
@@ -116,14 +117,14 @@ def since_output(format_: str, ref: str, now: State, then: State) -> tuple[str, 
     whatever they found. The status is 1 with a new gap and 0 with none.
     Raises ShortfallFormatError naming the word and the two formats when it is neither.
     """
-    if format_ not in tuple(ShortfallFormat):
+    if format_ not in (OutputFormat.TEXT, OutputFormat.JSON):
         raise ShortfallFormatError(
-            f"--format {format_!r} is not {ShortfallFormat.TEXT} or {ShortfallFormat.JSON}, "
+            f"--format {format_!r} is not {OutputFormat.TEXT} or {OutputFormat.JSON}, "
             "the two formats of shortfall"
         )
     found = new_gaps(now, then)
     status = 1 if any(found.values()) else 0
-    if format_ == ShortfallFormat.JSON:
+    if format_ == OutputFormat.JSON:
         document = {
             "kinds": [
                 {

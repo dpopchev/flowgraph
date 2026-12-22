@@ -2,8 +2,8 @@
 
 import argparse
 
+from flowgraph.output_format import OutputFormat
 from flowgraph.parser.base import Commands, WholeWordsFormatter, new_command
-from flowgraph.shortfall.document import ShortfallFormat
 
 
 def shortfall_command(commands: Commands) -> argparse.ArgumentParser:
@@ -23,11 +23,9 @@ def shortfall_command(commands: Commands) -> argparse.ArgumentParser:
     shortfall.formatter_class = WholeWordsFormatter
     shortfall.add_argument(
         "--format",
-        default=ShortfallFormat.TEXT,
+        default=OutputFormat.TEXT,
         metavar="FORMAT",
-        help=(
-            f"the format it prints: {ShortfallFormat.TEXT}, the default, or {ShortfallFormat.JSON}"
-        ),
+        help=(f"the format it prints: {OutputFormat.TEXT}, the default, or {OutputFormat.JSON}"),
     )
     shortfall.add_argument(
         "--since",

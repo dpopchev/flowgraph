@@ -2,7 +2,7 @@
 
 import argparse
 
-from flowgraph.across.term_document import TermsFormat
+from flowgraph.output_format import OutputFormat
 from flowgraph.parser.base import Commands, new_command
 from flowgraph.term.category import CATEGORIES
 
@@ -18,11 +18,11 @@ def terms_command(commands: Commands) -> argparse.ArgumentParser:
     )
     terms.add_argument(
         "--format",
-        default=TermsFormat.TEXT,
+        default=OutputFormat.TEXT,
         metavar="FORMAT",
         help=(
-            f"the format it prints: {TermsFormat.TEXT}, the default, {TermsFormat.JSON} "
-            f"or {TermsFormat.MERMAID}"
+            f"the format it prints: {OutputFormat.TEXT}, the default, {OutputFormat.JSON} "
+            f"or {OutputFormat.MERMAID}"
         ),
     )
     terms.add_argument(

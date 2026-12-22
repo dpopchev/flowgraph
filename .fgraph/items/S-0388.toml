@@ -103,3 +103,18 @@ created = 2026-12-22 06:45:48+00:00
 started = 2026-12-22 06:53:10+00:00
 completed = 2026-12-22 07:02:28+00:00
 commit = "e179bb04c9cd1888f944c2df2543c13a6af0b725"
+
+[[knowledge]]
+kind = "decision"
+text = "The shape of a class, for fgraph about TERM --domains, is the set of its field names, their order and their annotations left out: on flowgraph the set finds 15 pairs of one definition under two names, the ordered names miss one whose fields come in another order, and the annotations lose 9, since each names the classes of its own domain. After the blocks the listing prints one line when the class named after the term has several shapes in its domains, with no floor, and one line a match when its shape in a domain is that of a public class of another name in another domain, read from every tracked Python file of the source folder, the first 10 listed and the rest counted; a class of fewer than 2 fields shares no shape, since one field alone, as message, matches classes that share nothing. The names are never merged (Q-0033#2). Not taken: a view of every shared shape of the repository with no term, open in F-0063#4. Decided by the coordinator on 2026-12-22 from the draft of S-0388, for the review of the developer; landed with S-0388."
+noted = 2026-12-22 07:12:13+00:00
+mark = "standing"
+side = "project"
+about = [
+    "term",
+    "domain",
+    "model",
+]
+governs = [
+    "src/flowgraph/about/domains_shape.py",
+]

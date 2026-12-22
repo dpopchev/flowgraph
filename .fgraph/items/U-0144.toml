@@ -54,3 +54,13 @@ description = "Changes src/flowgraph/about/document.py, src/flowgraph/status/doc
 check = "uv run pytest -q tests/test_kinds_written_once.py::test_about_and_status_write_no_kind tests/test_kinds_written_once.py::test_no_module_of_the_source_writes_a_kind"
 expected_output = "changed: src/flowgraph/about/document.py, src/flowgraph/status/document.py and src/flowgraph/status/show_document.py, which write the kind of a Feature by the value of its member, and tests/test_kinds_written_once.py with the test that no module of the source writes a kind."
 created = 2026-12-22 19:20:11+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The kinds of item are held a second way that U-0144 leaves: as objects with a prefix, a noun and an article, built by make_kind in the module of each kind and listed in two tuples of src/flowgraph/store/store.py, from which about 15 places build a table of prefix to noun. They are values with fields and not the lowercase words, so U-0143#1 does not plainly name them, and nothing is filed: whether the Enum WorkKind should carry the prefix and the noun, so the kinds have one home, is the developer's to decide. Also left on purpose, named in the test of U-0144: the six add tools of src/flowgraph/mcp/adds.py (U-0149), one word of a seeded command line in src/flowgraph/command/seed.py, a module at its limit of 250 lines, and the names of the terms of the process in src/flowgraph/term/process.py, another set. Found by the draft of sonnet-u0144 on 2026-12-22 on fgraph 0.74.1."
+noted = 2026-12-22 19:20:18+00:00
+mark = "open"
+side = "project"
+about = [
+    "model",
+]

@@ -87,9 +87,10 @@ commit = "67f9f2f70cd8aaa139b4cfd093d0ec194f7ac44c"
 
 [[tasks]]
 id = "T-2219"
-state = "backlog"
+state = "started"
 title = "Describe the shapes lines in the domain model, the agents page and the vocabulary guide"
 description = "Changes docs/domain-model.md (the paragraph of the flag, citing S-0388), docs/agents.md (the line of the tool about) and docs/guides/vocabulary-and-business-model.md (the paragraph of the flag, prose only, no command added). The last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/domains_shape.py, src/flowgraph/about/domains_text.py, src/flowgraph/about/domains_said.py, tests/about/test_domains_shape.py, tests/about/test_domains_text.py, tests/functional/test_about_domains.py and docs/reference.md.\nRead only: tests/functional/test_guides.py, tests/functional/test_agents.py, tests/functional/test_page_links.py\nOut of bounds: README.md; the other guides."
 check = "tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"a class of fewer than 2 fields shares no shape\" && tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"with the shapes the domains differ in\" && tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"one line says Order has 2 shapes\""
 expected_output = "changed: docs/domain-model.md, docs/agents.md and docs/guides/vocabulary-and-business-model.md, each saying the two kinds of shapes line of the listing."
 created = 2026-12-22 06:45:48+00:00
+started = 2026-12-22 06:53:10+00:00

@@ -1,5 +1,6 @@
 """The tool about of fgraph mcp with domains true: the command it runs, and its listing."""
 
+import json
 from pathlib import Path
 
 import pytest
@@ -81,3 +82,28 @@ def test_the_tool_with_through_and_domains_true_is_an_error(tmp_path: Path) -> N
     arguments = {"directory": str(checkout), "id": "order", "through": True, "domains": True}
     result = session.request("tools/call", {"name": "about", "arguments": arguments})["result"]
     assert result["isError"] is True
+
+
+def test_about_with_an_empty_id_and_domains_ends_its_command_in_the_option() -> None:
+    command = command_of(ABOUT, {"directory": str(DIRECTORY), "id": [], "domains": True})
+    assert command == Command(DIRECTORY, ["about", "--format", "json", "--domains"])
+
+
+def test_the_argument_domains_says_an_empty_id_answers_the_shapes_two_domains_hold() -> None:
+    text = ABOUT.arguments.model_json_schema()["properties"]["domains"]["description"]
+    assert "with id []" in text and "shapes" in text
+
+
+def test_the_tool_with_an_empty_id_and_domains_true_answers_the_shapes_of_the_command(
+    tmp_path: Path,
+) -> None:
+    session, checkout, repo = served(tmp_path)
+    for path, name in (("src/billing/receipt.py", "Receipt"), ("src/shipping/slip.py", "Slip")):
+        target = checkout / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(f"class {name}:\n    id: int\n    total: int\n", encoding="utf-8")
+    arguments = {"directory": str(checkout), "id": [], "domains": True}
+    result = session.request("tools/call", {"name": "about", "arguments": arguments})["result"]
+    command = fgraph_on_fake(["about", "--domains", "--format", "json"], checkout, repo)
+    assert (result.get("isError", False), result["content"][0]["text"]) == (False, command.out)
+    assert json.loads(command.out)["count"] == 1

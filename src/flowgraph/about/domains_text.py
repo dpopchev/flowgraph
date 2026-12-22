@@ -13,6 +13,8 @@ from flowgraph.about.domains_relations import Relations
 from flowgraph.about.domains_relations_text import relation_json, relation_text
 from flowgraph.about.domains_role import Role
 from flowgraph.about.domains_shape import Shapes
+from flowgraph.about.domains_tex_links import TextRelations
+from flowgraph.about.domains_tex_links_text import links_json
 from flowgraph.about.domains_tex_text import FIRST, text_json, text_lines
 from flowgraph.about.model import ModelMember, ModelType
 
@@ -101,6 +103,7 @@ def domains_text(
     shapes: Shapes | None = None,
     actions: Mapping[str, Actions | None] | None = None,
     relations: Relations | None = None,
+    links: TextRelations | None = None,
     regions: Sequence[str] = ("src",),
 ) -> str:
     """The term and its meaning, then `domains (N)` and a block of each of the first ten.
@@ -117,7 +120,7 @@ def domains_text(
         f"    {each.path}\n"
         + "".join(_home_text(term, home) for home in each.homes)
         + _actions_text(actions, each.path)
-        + relation_text((relations or {}).get(each.path))
+        + relation_text((relations or {}).get(each.path), (links or {}).get(each.path))
         for each in domains[:FIRST]
     )
     folded = len(domains) - FIRST
@@ -135,6 +138,7 @@ def domains_json(
     shapes: Shapes | None = None,
     actions: Mapping[str, Actions | None] | None = None,
     relations: Relations | None = None,
+    links: TextRelations | None = None,
 ) -> str:
     """The same listing as a JSON document: the first ten domains and the count of the rest.
 
@@ -167,6 +171,7 @@ def domains_json(
                 "path": each.path,
                 "actions": actions_json(actions.get(each.path) if actions else None, FIRST),
                 "relations": relation_json((relations or {}).get(each.path)),
+                "references": links_json((links or {}).get(each.path)),
                 "homes": [
                     {
                         "path": home.path,

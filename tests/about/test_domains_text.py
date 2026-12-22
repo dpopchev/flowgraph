@@ -6,6 +6,7 @@ import pytest
 
 from flowgraph.about.domains import Domain, Home
 from flowgraph.about.domains_role import Role
+from flowgraph.about.domains_shape import Match, Shapes
 from flowgraph.about.domains_text import FIRST, domains_json, domains_text
 from flowgraph.about.model import ModelField, ModelMember, ModelType
 from flowgraph.about.modelled import ModelFile
@@ -165,3 +166,56 @@ def test_the_json_holds_the_defined_classes_and_the_role() -> None:
         0,
         {"held": 4, "packages": 5, "left_out": 3},
     )
+
+
+def test_a_name_with_two_shapes_has_one_shapes_line_after_the_blocks() -> None:
+    shapes = Shapes("Order", (("src/billing",), ("src/ship",)), ())
+    text = domains_text("order", MEANING, [domain("billing"), domain("ship")], None, shapes)
+    assert text.endswith("  Order has 2 shapes: in src/billing and in src/ship\n")
+
+
+def test_a_shape_held_under_another_name_is_one_shapes_line_a_match() -> None:
+    shapes = Shapes(
+        "Order",
+        (),
+        (
+            Match("src/ship", "Order", "src/returns", "Parcel"),
+            Match("src/ship", "Order", "src/stock", "Crate"),
+        ),
+    )
+    text = domains_text("order", MEANING, [domain("ship")], None, shapes)
+    assert text.endswith(
+        "  the shape of Order in src/ship is that of Parcel in src/returns\n"
+        "  the shape of Order in src/ship is that of Crate in src/stock\n"
+    )
+
+
+def test_no_shapes_line_is_printed_when_the_domains_agree_and_no_name_shares_it() -> None:
+    text = domains_text("order", MEANING, [domain("ship")], None, Shapes("Order", (), ()))
+    assert text == domains_text("order", MEANING, [domain("ship")])
+
+
+def test_past_ten_shapes_lines_the_rest_is_one_line_with_its_count() -> None:
+    held = tuple(Match("src/a", "Order", f"src/b{each:02}", f"Other{each}") for each in range(12))
+    text = domains_text("order", MEANING, [domain("a")], None, Shapes("Order", (), held))
+    assert (
+        text.count("the shape of"),
+        text.endswith("  2 more shapes held under another name\n"),
+    ) == (
+        FIRST,
+        True,
+    )
+
+
+def test_the_json_holds_the_shapes_the_domains_of_each_and_the_matches() -> None:
+    shapes = Shapes(
+        "Order", (("src/a",), ("src/b",)), (Match("src/b", "Order", "src/c", "Parcel"),)
+    )
+    document = json.loads(domains_json("order", MEANING, [domain("a")], None, shapes))
+    assert document["shapes"] == {
+        "differ": [["src/a"], ["src/b"]],
+        "shared": [
+            {"domain": "src/b", "name": "Order", "other_domain": "src/c", "other_name": "Parcel"}
+        ],
+        "shared_folded": 0,
+    }

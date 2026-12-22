@@ -8,6 +8,7 @@ from collections.abc import Sequence
 
 from flowgraph.about.domains import Domain, Home
 from flowgraph.about.domains_role import Role
+from flowgraph.about.domains_shape import Shapes
 from flowgraph.about.model import ModelMember, ModelType
 
 FIRST = 10
@@ -64,8 +65,27 @@ def _role_text(term: str, role: Role, listed: bool) -> str:
     )
 
 
+def _shapes_text(shapes: Shapes) -> str:
+    """The line of a name with several shapes, then a line a shape held under another name."""
+    said = ""
+    if shapes.groups:
+        each = " and ".join("in " + ", ".join(domains) for domains in shapes.groups)
+        said = f"  {shapes.name} has {len(shapes.groups)} shapes: {each}\n"
+    said += "".join(
+        f"  the shape of {one.name} in {one.domain} is that of {one.other_name} in"
+        f" {one.other_domain}\n"
+        for one in shapes.matches[:FIRST]
+    )
+    folded = len(shapes.matches) - FIRST
+    return said + (f"  {folded} more shapes held under another name\n" if folded > 0 else "")
+
+
 def domains_text(
-    term: str, meaning: str, domains: Sequence[Domain], role: Role | None = None
+    term: str,
+    meaning: str,
+    domains: Sequence[Domain],
+    role: Role | None = None,
+    shapes: Shapes | None = None,
 ) -> str:
     """The term and its meaning, then `domains (N)` and a block of each of the first ten.
 
@@ -83,11 +103,16 @@ def domains_text(
     folded = len(domains) - FIRST
     rest = f"    {folded} more domains\n" if folded > 0 else ""
     said = _role_text(term, role, True) if role else ""
+    said += _shapes_text(shapes) if shapes else ""
     return f"{term}\n  means  {meaning}\n  domains ({len(domains)})\n{blocks}{rest}{said}"
 
 
 def domains_json(
-    term: str, meaning: str, domains: Sequence[Domain], role: Role | None = None
+    term: str,
+    meaning: str,
+    domains: Sequence[Domain],
+    role: Role | None = None,
+    shapes: Shapes | None = None,
 ) -> str:
     """The same listing as a JSON document: the first ten domains and the count of the rest.
 
@@ -101,6 +126,20 @@ def domains_json(
         "count": len(domains),
         "folded": max(len(domains) - FIRST, 0),
         "role": role and {"held": role.held, "packages": role.packages, "left_out": role.left},
+        "shapes": shapes
+        and {
+            "differ": [list(each) for each in shapes.groups],
+            "shared": [
+                {
+                    "domain": one.domain,
+                    "name": one.name,
+                    "other_domain": one.other_domain,
+                    "other_name": one.other_name,
+                }
+                for one in shapes.matches[:FIRST]
+            ],
+            "shared_folded": max(len(shapes.matches) - FIRST, 0),
+        },
         "domains": [
             {
                 "path": each.path,

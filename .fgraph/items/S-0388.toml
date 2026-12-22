@@ -39,45 +39,60 @@ output = "never listed as sharing a shape"
 
 [[tasks]]
 id = "T-2215"
-state = "backlog"
+state = "completed"
 title = "Add the shapes of a term across its domains to the read of the source"
 description = "Changes src/flowgraph/about/domains_shape.py (new) and tests/about/test_domains_shape.py (new), the tests written first and seen failing. A shape is the set of the field names of a class, their order and their annotations left out: on flowgraph the ordered names miss a pair whose fields come in another order, and the annotations differ for one definition since each names the classes of its own domain. Shapes holds groups, the domains of each shape of the classes named after the term, empty when they agree on one, with no floor; and matches, one Match for each public class of another name, in another domain, with 2 fields or more (MIN_FIELDS), whose set of names is that of a class of the term. The matches are read from every tracked Python file of the source folder, the homes or not; a file that is not valid Python is skipped; the domain of such a class is its package, or its own path for a loose module, as homes_of has it. Tests: two shapes in two domains; a match; the match read from the other name; the order of the fields tells no two shapes apart; domains that agree give nothing; a class with no field or with one field never shares; a class of the same domain and a private name are no match; a file that is not valid Python is left out.\nRead only: src/flowgraph/about/domains.py, src/flowgraph/about/model.py, src/flowgraph/about/domains_role.py\nOut of bounds: the text, the command and the pages (the next Tasks); a view of every shared shape of the repository with no term."
 check = "uv run pytest -q tests/about/test_domains_shape.py"
 expected_output = "created: src/flowgraph/about/domains_shape.py, with the pure function shapes_of(term, domains, texts) and the types Shapes and Match, and tests/about/test_domains_shape.py, whose tests pass."
 created = 2026-12-22 06:45:14+00:00
+started = 2026-12-22 06:46:35+00:00
+completed = 2026-12-22 06:47:56+00:00
+commit = "44154ab01987752fb57587a2df5be286d0b3e543"
 
 [[tasks]]
 id = "T-2216"
-state = "backlog"
+state = "completed"
 title = "Print the shapes lines of a term in the text and the JSON of the listing"
 description = "Changes src/flowgraph/about/domains_text.py: domains_text and domains_json take shapes as an optional argument, None by default, so the callers of today still work. After the blocks, the line of the folded domains and the role line, in that order: one line when the class named after the term has several shapes, as Order has 2 shapes: in src/billing and in src/shipping, the groups joined by and, the domains of one group by a comma; then one line a match, as the shape of Order in src/shipping is that of Parcel in src/returns, the first 10 listed and the rest folded to N more shapes held under another name. Neither line when shapes is None or holds nothing. The JSON gains the key shapes with differ, shared and shared_folded. Changes tests/about/test_domains_text.py, five new tests written first and seen failing, each with the word shapes in its name: a name with two shapes, a shape under another name, no line when the domains agree, the fold past ten, the JSON.\nRead only: src/flowgraph/about/domains_shape.py\nOut of bounds: the command and the pages (the next Tasks)."
 check = "uv run pytest -q tests/about/test_domains_text.py -k shapes"
 expected_output = "changed: src/flowgraph/about/domains_text.py and tests/about/test_domains_text.py, so the text and the JSON of the listing hold the line of a name with several shapes and one line a shape held under another name."
 created = 2026-12-22 06:45:22+00:00
+started = 2026-12-22 06:47:58+00:00
+completed = 2026-12-22 06:50:04+00:00
+commit = "9877ddef051a1cf871f63a36216d13c5694733e4"
 
 [[tasks]]
 id = "T-2217"
-state = "backlog"
+state = "completed"
 title = "Print the shapes lines from fgraph about TERM --domains"
 description = "Changes src/flowgraph/about/domains_said.py: it reads shapes_of over the tracked files and passes it to the text and to the JSON. Changes tests/functional/test_about_domains.py, five new tests added plain with no xfail mark, written first and seen failing, each with the word shape in its name: the four cases of the criterion of S-0388 on its given repository, the packages billing and shipping each with a class Order of other fields and returns whose class Parcel has the fields of the Order of shipping, with the terms order and parcel, and the JSON. Two tests of that file change with the wiring: the test of the block a domain gains the line Order has 2 shapes: in src/billing and in src/shipping in its expected text, and the test of the fold past ten domains reads its line of the folded domains anywhere in the text, since a shapes line may follow it. The tool about of fgraph mcp answers the JSON of the command, so it gains the key with no change of its own.\nRead only: src/flowgraph/about/domains_shape.py, src/flowgraph/about/domains_text.py, tests/mcp/reads/test_about_domains_tool.py\nOut of bounds: the pages (the next Tasks); the help line of the flag."
 check = "uv run pytest -q tests/functional/test_about_domains.py -k shape"
 expected_output = "changed: src/flowgraph/about/domains_said.py and tests/functional/test_about_domains.py, so the command prints the line of a name with several shapes and the lines of a shape held under another name."
 created = 2026-12-22 06:45:30+00:00
+started = 2026-12-22 06:50:06+00:00
+completed = 2026-12-22 06:52:21+00:00
+commit = "ccfe7def9f787cdce0a2dd8fb4521278803ef154"
 
 [[tasks]]
 id = "T-2218"
-state = "backlog"
+state = "completed"
 title = "Describe the shapes lines in the reference of fgraph about"
 description = "Changes docs/reference.md: after the blocks, one line is printed when the class named after the term has different shapes in its domains, and one line a match when its shape in a domain is that of a class of another name in another domain; a shape is the set of the field names; a class of fewer than 2 fields shares no shape; the matches fold after 10; the names are never merged; the JSON key shapes; and an example line in the code block.\nRead only: src/flowgraph/about/domains_text.py\nOut of bounds: the other pages (the last Task)."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"has 2 shapes: in src/billing and in src/shipping\""
 expected_output = "changed: docs/reference.md, whose paragraph on fgraph about TERM --domains says the two kinds of shapes line, with an example line."
 created = 2026-12-22 06:45:40+00:00
+started = 2026-12-22 06:52:24+00:00
+completed = 2026-12-22 06:53:09+00:00
+commit = "67f9f2f70cd8aaa139b4cfd093d0ec194f7ac44c"
 
 [[tasks]]
 id = "T-2219"
-state = "backlog"
+state = "completed"
 title = "Describe the shapes lines in the domain model, the agents page and the vocabulary guide"
 description = "Changes docs/domain-model.md (the paragraph of the flag, citing S-0388), docs/agents.md (the line of the tool about) and docs/guides/vocabulary-and-business-model.md (the paragraph of the flag, prose only, no command added). The last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/domains_shape.py, src/flowgraph/about/domains_text.py, src/flowgraph/about/domains_said.py, tests/about/test_domains_shape.py, tests/about/test_domains_text.py, tests/functional/test_about_domains.py and docs/reference.md.\nRead only: tests/functional/test_guides.py, tests/functional/test_agents.py, tests/functional/test_page_links.py\nOut of bounds: README.md; the other guides."
 check = "tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"a class of fewer than 2 fields shares no shape\" && tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"with the shapes the domains differ in\" && tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"one line says Order has 2 shapes\""
 expected_output = "changed: docs/domain-model.md, docs/agents.md and docs/guides/vocabulary-and-business-model.md, each saying the two kinds of shapes line of the listing."
 created = 2026-12-22 06:45:48+00:00
+started = 2026-12-22 06:53:10+00:00
+completed = 2026-12-22 07:02:28+00:00
+commit = "e179bb04c9cd1888f944c2df2543c13a6af0b725"

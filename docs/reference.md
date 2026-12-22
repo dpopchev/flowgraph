@@ -4562,11 +4562,19 @@ not valid Python is listed with no class and warned of on the error stream, as `
 warns. Domains are sorted by
 path, the first 10 are listed and the rest are one line, `N more domains`. A term with no home in
 any domain is one line, exit 0. The names are never merged: two domains with one class name stay
-two blocks. It stores nothing and stops no landing. An id that is no term, a term the record does
+two blocks, and after the blocks two lines are told, and nothing is merged: one line, `Order has 2
+shapes: in src/billing and in src/shipping`, when the class named after the term has different
+field names, in any order, in its domains, and one line a match, `the shape of Order in
+src/shipping is that of Parcel in src/returns`, when the field names of its class in a domain are
+those of a class of another name in another domain, read across every Python file git tracks
+under `src/`; a class with fewer than 2 fields never shares a shape, and neither line is printed
+when the domains agree and no other name shares the shape. The first 10 matches are listed and the
+rest are one line, `N more shapes held under another name`. It stores nothing and stops no
+landing. An id that is no term, a term the record does
 not hold and a record in no git work tree are refused, exit 2, as is `--through` beside it. Without
 the flag the command prints what it prints. `--format json` prints `kind` (`domains`), `name`,
-`meaning`, `count`, `folded`, `role` and `domains` (`path`, `homes` with `path`, `defined` and
-`types`). The tool
+`meaning`, `count`, `folded`, `role`, `shapes` (`differ`, `shared`, `shared_folded`) and `domains`
+(`path`, `homes` with `path`, `defined` and `types`). The tool
 `about` of `fgraph mcp` takes `domains` true for the same JSON:
 
 ```sh
@@ -4584,6 +4592,7 @@ fgraph about order --domains
 #         Order
 #           address: str
 #           total: int
+#   Order has 2 shapes: in src/billing and in src/shipping
 fgraph about invoice --domains
 # no domain of src/ holds a home of the term invoice
 fgraph about type --domains

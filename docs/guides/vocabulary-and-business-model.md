@@ -221,6 +221,11 @@ home holds no class named after the term lists by name the classes it defines, a
 more than half the packages hold as a file, as `model` or `types`, is read as a role of a
 package and left out with one line that says so.
 
+Two lines follow the blocks when the code holds a naming case. When the `Order` of billing has other
+fields than the `Order` of shipping, one line says `Order has 2 shapes`, and when the fields of the
+`Order` of shipping are those of a `Parcel` of returns, one line says so. Both stay the names they
+are: two terms may share one definition, and one term may hold a different one in each domain.
+
 ### Step 7: close the gap
 
 The barista hands the drink over. Say so, and read the workflow again.

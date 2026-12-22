@@ -53,13 +53,15 @@ output = "under shipped a run by line names ship_order, as S-0393 prints it"
 
 [[tasks]]
 id = "T-2239"
-state = "started"
+state = "completed"
 title = "Read the private functions of a module in the read of its calls"
 description = "Changes src/flowgraph/about/calls.py: a Caller holds whether it is public, true by default; callers_of keeps the public functions with their signature and adds the private top-level ones, with a signature of no types and flagged not public; a method is still not read. Changes src/flowgraph/about/domains_callers.py: with_commands skips a caller that is not public, so the listing prints what it printed until the walk of a later Task. Changes tests/about/test_calls.py, the tests written first and seen failing: the test of the private function and the method is replaced by one whose name holds flagged, a private function is flagged not public and a method is not read, and one more, a public function is flagged public beside a private one.\nRead only: src/flowgraph/about/signatures.py\nOut of bounds: the walk through a private function (a later Task)."
 check = "uv run pytest -q tests/about/test_calls.py -k flagged"
 expected_output = "changed: src/flowgraph/about/calls.py, whose callers_of returns the private top-level functions too, each flagged not public, src/flowgraph/about/domains_callers.py, which skips them, and tests/about/test_calls.py, whose two tests with flagged in their names pass."
 created = 2026-12-22 11:05:35+00:00
 started = 2026-12-22 11:06:40+00:00
+completed = 2026-12-22 11:08:11+00:00
+commit = "674360ce2219d1e2f670382af2ad5824568081bf"
 
 [[tasks]]
 id = "T-2240"

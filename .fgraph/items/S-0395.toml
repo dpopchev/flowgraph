@@ -1,0 +1,29 @@
+id = "S-0395"
+state = "backlog"
+title = "fgraph about TERM --domains reads the Python of each region the key about.regions lists, as it reads the source folder"
+description = "The first interim leaf of S-0391, split on the word of the developer of 2026-12-22 (go): the key and the Python of a region, with no text folder yet. Governed by Q-0032#7 (a region is a folder the configuration lists, a number prefix is dropped). The three choices of the draft of S-0391, agreed by the developer: a region is a folder directly under the repository root, so the root itself is no region and a repository with no folder that holds its parts lists each; the files of a region are those of the source folder today, every file git does not ignore; the key set, only the listed regions are read, the source folder among them when it is listed. The key is named in the pages, and the tool config_set may set it, since it changes no landing. Left out: a folder of text files as a domain and the references between folders, which are the next two leaves; a region nested deeper than the root; two regions that hold a package of one name, where the first in path order is read."
+parent = "F-0063"
+about = [
+    "term",
+    "domain",
+    "region",
+    "home",
+    "configuration",
+]
+complexity = "medium"
+created = 2026-12-22 14:57:18+00:00
+depends_on = [
+    "S-0387",
+]
+
+[criterion]
+given = "A repository with no source folder, whose folder lib holds a Python package with a module named search, which holds the class Search with fields, and a folder named 10_search, and a record whose vocabulary holds the terms search and validity"
+when = "the regions are set to lib with fgraph config set, and fgraph about search --domains is run"
+invariants = [
+    "The listing names two domains of search, the folder 10_search with its number prefix dropped to match the term and the module search, each under its path from the repository root and with its shape",
+    "The states of a term, the commands that run each and its relations are listed for a package of a region as for one of the source folder",
+    "A file git ignores inside a region is in no listing",
+    "With the key not set the source folder is the one region, and a repository with neither says in one line that it holds no region, exit 0",
+    "A region that is no folder directly under the repository root is refused at fgraph config set, exit 2, and the key is not written",
+    "The tool config_set of fgraph mcp sets the key, and answers the same refusal as an error of the tool",
+]

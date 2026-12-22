@@ -8,7 +8,10 @@ first public function that returns no state is the command, and the walk stops t
 met twice is passed once, which cuts a cycle. The call is of the name, resolved as S-0390
 resolves a name: to the module that binds it, or to the files a from-import names; or of an
 attribute of a module a from-import names, as `work_item.completed_work_item(...)`, resolved to
-the files of that module or package. A call whose value is thrown away is no edge of the walk.
+the files of that module or package. A call whose value is thrown away, or only compared, is no
+edge of the walk, but for one: a call that stands as a statement is an edge from a private function
+that returns no state up to its caller, for a helper acts by its effects (B-0253); the move and a
+function that returns a state are checked by such a call and are not left through it.
 Pure: the files are given as their texts.
 """
 
@@ -64,12 +67,17 @@ def _reached_by_attribute(
     return found
 
 
-def _calls(made: Caller, reading: Reading, world: World) -> set[tuple[str, str]]:
-    """The files and names a public function may call."""
+def _calls(
+    names: frozenset[str],
+    attributes: frozenset[tuple[str, str]],
+    reading: Reading,
+    world: World,
+) -> set[tuple[str, str]]:
+    """The files and names a function may call, of the names and attributes it calls."""
     found: set[tuple[str, str]] = set()
-    for name in made.names:
+    for name in names:
         found |= _reached(name, reading, world)
-    for base, name in made.attributes:
+    for base, name in attributes:
         found |= _reached_by_attribute(base, name, reading, world)
     return found
 
@@ -78,18 +86,24 @@ type Key = tuple[str, str]
 type Node = tuple[Caller, str]
 
 
-def _callers_by(read: list[Reading], world: World) -> tuple[dict[Key, Node], dict[Key, set[Key]]]:
+type Callers = dict[Key, set[Key]]
+
+
+def _callers_by(read: list[Reading], world: World) -> tuple[dict[Key, Node], Callers, Callers]:
     """Each function of the region by its file and name, and for each function the functions that
-    call it."""
+    use its value and those that call it as a statement."""
     nodes: dict[Key, Node] = {}
-    callers: dict[Key, set[Key]] = {}
+    callers: Callers = {}
+    thrown: Callers = {}
     for each in read:
         for made in each.callers:
             here = (each.path, made.signature.name)
             nodes[here] = (made, each.path)
-            for called in _calls(made, each, world):
+            for called in _calls(made.names, made.attributes, each, world):
                 callers.setdefault(called, set()).add(here)
-    return nodes, callers
+            for called in _calls(made.thrown, made.thrown_attributes, each, world):
+                thrown.setdefault(called, set()).add(here)
+    return nodes, callers, thrown
 
 
 def with_commands(
@@ -99,23 +113,34 @@ def with_commands(
     states: frozenset[str],
 ) -> dict[str, Actions | None]:
     """The actions, each move with the commands that run it, sorted by domain then name."""
-    nodes, callers = _callers_by(read, region_of(texts))
+    nodes, callers, thrown = _callers_by(read, region_of(texts))
     return {
         key: held
-        and replace(held, moves=tuple(_run(move, nodes, callers, states) for move in held.moves))
+        and replace(
+            held, moves=tuple(_run(move, nodes, callers, thrown, states) for move in held.moves)
+        )
         for key, held in actions.items()
     }
 
 
+def _helper(made: Caller, states: frozenset[str]) -> bool:
+    """Whether the function is a private one that returns no state: one a caller runs for its
+    effects, as a statement."""
+    return not made.public and not states & set(made.signature.gives)
+
+
 def _run(
-    move: Action, nodes: dict[Key, Node], callers: dict[Key, set[Key]], states: frozenset[str]
+    move: Action, nodes: dict[Key, Node], callers: Callers, thrown: Callers, states: frozenset[str]
 ) -> Action:
     """The move with the commands that reach it, found by walking up through its callers."""
-    seen: set[Key] = {(move.path, move.name)}
-    todo = list(seen)
+    start = (move.path, move.name)
+    seen: set[Key] = {start}
+    todo = [start]
     commands: set[Command] = set()
     while todo:
-        for key in callers.get(todo.pop(), ()):
+        here = todo.pop()
+        helper = here != start and _helper(nodes[here][0], states)
+        for key in callers.get(here, set()) | (thrown.get(here, set()) if helper else set()):
             if key in seen:
                 continue
             seen.add(key)

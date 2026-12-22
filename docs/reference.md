@@ -4568,9 +4568,11 @@ reaches the move through a private function or through another move, and that re
 no type of the family of any term (S-0394); the walk goes up from the move through its callers,
 passes a private function and a function that returns a state, as a loader or a move, to what
 calls it, and stops at the first public function that returns no state, which is the command, so
-what calls the command is not named; a call whose value is thrown away, as a check that only
-refuses, or only compared, as `made(x) is not None`, leads nowhere, and a move no command
-reaches has no line. The
+what calls the command is not named; a call whose value is thrown away of the move itself or of a
+function that returns a state, as a check that only refuses, or only compared, as
+`made(x) is not None`, leads nowhere, but a call that stands as a statement of a private function
+that returns no state, a helper that acts by its effects, leads up to its caller, which is the
+command when it returns no state (B-0253), and a move no command reaches has no line. The
 first 3 commands of a move are listed and the rest are one line, `N more commands`. A type of the
 term is a class named after it; a kin type is a class of the domain that shares a base of the
 domain with it or is joined with it in an alias union, the union itself too. The functions are

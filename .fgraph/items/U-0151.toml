@@ -37,9 +37,10 @@ commit = "3ae7d78ae3ae276de2c33b4c17c337a6f9a5b8a3"
 
 [[tasks]]
 id = "T-2286"
-state = "backlog"
+state = "started"
 title = "Build the moves a tracker may ask from the members of Move"
 description = "Changes src/flowgraph/tracker/said.py: it imports Move of the Task package, holds the word land as one lone constant, and builds its set of the moves from the members of Move and that constant. The module must stay at 250 lines or fewer.\nChanges tests/test_tracker_words_written_once.py: the two tests, written first and seen failing: the set is the five moves and the land, and no module of the tracker nor of the Task package but the home of Move writes a move as a quoted word, the land in this module and one printed word of the list of the Tasks allowed by name.\nMove itself is not changed: it is the set of the moves the aggregates refuse, and the test of the lifecycle page loops over its members.\nThe last Task: its commit runs the gate, so it also names the files of the Task before, changed here only to fix what the gate refuses: src/flowgraph/tracker/drift_field.py, src/flowgraph/tracker/drift.py, src/flowgraph/tracker/pull.py, src/flowgraph/tracker/pull_moves.py, src/flowgraph/tracker/asked_text.py, src/flowgraph/tracker/step.py, src/flowgraph/tracker/stepping.py, src/flowgraph/tracker/__init__.py, src/flowgraph/command/tracker_pull.py and tests/test_states_written_once.py.\nRead only: src/flowgraph/task/refusal.py, src/flowgraph/task/list.py, tests/functional/lifecycle_code.py, tests/test_kinds_written_once.py, tests/test_subpackage_imports.py\nOut of bounds: the Enum Move; the tools of fgraph mcp; every expected text of a test; the pages."
 check = "uv run pytest -q tests/test_tracker_words_written_once.py::test_the_commands_that_move_an_item_are_the_five_moves_and_the_land tests/test_tracker_words_written_once.py::test_the_tracker_and_the_tasks_write_no_move_but_the_land"
 expected_output = "changed: src/flowgraph/tracker/said.py, whose set of the moves is built from the members of Move and the lone constant of the land, and tests/test_tracker_words_written_once.py with the two tests of the moves."
 created = 2026-12-22 20:21:57+00:00
+started = 2026-12-22 20:27:35+00:00

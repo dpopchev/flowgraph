@@ -21,3 +21,14 @@ invariants = [
     "fgraph about TERM --domains prints for any repository what it printed: no line of the source folder changes but a docstring or a comment that quotes the example",
     "The gate passes, and the count of the tests does not fall",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "An example in flowgraph is made up, small and to the point: a page, a test, the text of an item, a brief to an agent and a reply of the coordinator take no name of a folder, a file, a term, a label or a heading from a real repository of the developer, do not follow its layout one to one, and hold no more than the case they show needs. The examples of the listing of the domains use an order and an invoice. A real repository is read for its shape alone, as counts and kinds, and what is read stays in the scratch of the session: its names are shown in no reply, the developer knowing them, and a command handed to the developer names a placeholder where a real name would stand. The coordinator wrote the Given of S-0391 after the layout of a real repository and listed real folder names in a reply on 2026-12-22, which this rule ends; U-0150 replaces the example. Not taken: keeping the example because its words are common ones. Asked by the developer on 2026-12-22 (sanitized examples, simpler, to the point, never one to one)."
+noted = 2026-12-22 17:43:36+00:00
+mark = "standing"
+side = "process"
+about = [
+    "repository",
+    "record",
+]

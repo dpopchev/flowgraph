@@ -17,6 +17,11 @@ completed = 2026-12-22 05:37:16+00:00
 agent = "sonnet-s0387"
 commit = "1bb1b7b75"
 
+[verified]
+answer = "yes"
+text = "Run on main at 1bb1b7b75 (fgraph 0.73.0 of the checkout) in a throwaway repository with the packages billing and shipping, each with a module order and a class Order of other fields, twelve packages with a module widget, and the terms order, invoice and widget, by the coordinator on 2026-12-22. Invariant 1: fgraph about order --domains printed the term, its meaning, domains (2), then src/billing with home src/billing/order.py and Order (id: str, total: int), and src/shipping with home src/shipping/order.py and Order (id: str, address: str, weight: float), exit 0. Invariant 2: fgraph about widget --domains listed 10 domains and the line 2 more domains. Invariant 3: fgraph about invoice --domains printed no domain of src/ holds a home of the term invoice, exit 0. Invariant 4: fgraph about order with no flag printed the term, its meaning, added and model (2) as before, with no block of domains; --domains with a name that is no term, with an item id, and beside --through each exit 2. Invariant 5: the tool about of fgraph mcp with domains true answered the JSON of the same listing (count 2, the two domains with their homes and types), isError false. On flowgraph itself the listing of work-item is 20 lines and that of tracker 29, as the draft showed."
+on = 2026-12-22 05:38:09+00:00
+
 [criterion]
 given = "A repository whose source folder holds two packages, billing and shipping, each with a module named after the term order whose class Order has other fields in each, and a record whose vocabulary holds the terms order and invoice"
 when = "fgraph about order --domains is run"

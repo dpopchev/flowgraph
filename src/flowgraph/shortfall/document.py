@@ -9,6 +9,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import asdict
 from enum import StrEnum
 from itertools import groupby
+from typing import assert_never
 
 from flowgraph.across.knowledge_list import listed_knowledge
 from flowgraph.graph import nodes_and_edges
@@ -214,12 +215,17 @@ def shortfall_output(
     given, are asked only when a path is gone.
     Raises ShortfallFormatError naming the word and the two formats when it is neither.
     """
-    match format_:
+    try:
+        form = ShortfallFormat(format_)
+    except ValueError:
+        raise ShortfallFormatError(
+            f"--format {format_!r} is not {ShortfallFormat.TEXT} or {ShortfallFormat.JSON}, "
+            "the two formats of shortfall"
+        ) from None
+    match form:
         case ShortfallFormat.TEXT:
             return shortfall_text(store, exists, listing, renamed, modules=modules)
         case ShortfallFormat.JSON:
             return shortfall_json(store, exists, listing, renamed, modules=modules)
-    raise ShortfallFormatError(
-        f"--format {format_!r} is not {ShortfallFormat.TEXT} or {ShortfallFormat.JSON}, "
-        "the two formats of shortfall"
-    )
+        case _ as never:
+            assert_never(never)

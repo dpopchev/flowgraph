@@ -23,9 +23,9 @@ SENTENCE = "Keep hello.sh one line."
 DECISION = f"{SENTENCE} Why: the shell reads it."
 
 
-def governed(path: str) -> str:
-    """The line a landing prints for the decision S-0001#1 that governs the path."""
-    return f"governed: S-0001#1 governs {path}, keep it or replace it: {SENTENCE}"
+def governed(paths: str, ref: str = "S-0001#1") -> str:
+    """The line a landing prints for the decision of the ref, with the paths it names."""
+    return f"governed: {ref} governs {paths}, keep it or replace it: {SENTENCE}"
 
 
 def note(repo: FakeGit, item: str, cwd: Path, *words: str) -> None:
@@ -41,12 +41,14 @@ def landing(
     *changes: str,
     supersedes: bool = False,
     own: str = "",
+    also: str = "",
 ) -> Outcome:
     """Land S-0002, whose commit changes the files named, after S-0001 noted a decision.
 
-    The decision governs the path and carries the mark; with supersedes, a decision of S-0002
-    supersedes it before the landing; with own, S-0002 notes a standing decision governing that
-    path on itself.
+    The decision governs the paths (separated by a space) and carries the mark; with supersedes,
+    a decision of S-0002 supersedes it before the landing; with own, S-0002 notes a standing
+    decision governing that path on itself; with also, S-0001 notes a second standing decision
+    governing that path.
     """
     repo = FakeGit(tmp_path / "project")
     checkout = repo.checkout
@@ -54,11 +56,16 @@ def landing(
     (checkout / ".fgraph" / "config.toml").write_text(DEVELOPMENT, encoding="utf-8")
     (checkout / "hello.sh").write_text("echo hello\n", encoding="utf-8")
     (checkout / "src").mkdir()
-    (checkout / "src" / "old.sh").write_text("echo old\n", encoding="utf-8")
+    for each in "oabcdefg":
+        (checkout / "src" / f"{each}.sh").write_text("echo old\n", encoding="utf-8")
     repo.commit_all(checkout, "chore: the files before")
     fgraph(ADD_STORY, checkout, repo)
     marks: Sequence[str] = ["--mark", mark] if mark else []
-    note(repo, "S-0001", checkout, "--decision", DECISION, "--governs", governs, *marks)
+    paths = [word for each in governs.split() for word in ("--governs", each)]
+    note(repo, "S-0001", checkout, "--decision", DECISION, *paths, *marks)
+    if also:
+        mine = ("--decision", DECISION, "--governs", also, "--mark", "standing")
+        note(repo, "S-0001", checkout, *mine)
     fgraph(ADD_STORY, checkout, repo)
     task = ["add", "task", "a task title", "--parent", "S-0002", "--output", " and ".join(changes)]
     fgraph([*task, "--check", "make test"], checkout, repo)
@@ -124,6 +131,35 @@ def test_a_folder_a_decision_governs_prints_once_for_two_files_changed_under_it(
     assert (landed.status, shown(landed)) == (0, [RUN, governed("src")])
 
 
+def test_pathsnamed_once_for_a_decision_and_a_second_decision_names_its_file(
+    tmp_path: Path,
+) -> None:
+    changes = ("src/a.sh", "src/b.sh", "src/c.sh", "hello.sh")
+    landed = landing(tmp_path, "src/a.sh src/b.sh src/c.sh", "standing", *changes, also="hello.sh")
+    assert shown(landed) == [
+        RUN,
+        governed("hello.sh", "S-0001#2"),
+        governed("src/a.sh, src/b.sh, src/c.sh"),
+    ]
+
+
+def test_pathsnamed_are_the_first_five_and_the_count_of_the_rest(tmp_path: Path) -> None:
+    names = [f"src/{each}.sh" for each in "abcdefg"]
+    landed = landing(tmp_path, " ".join(names), "standing", *names)
+    assert shown(landed) == [RUN, governed(", ".join(names[:5]) + " and 2 more")]
+
+
+def test_pathsnamed_are_five_with_no_count(tmp_path: Path) -> None:
+    names = [f"src/{each}.sh" for each in "abcde"]
+    landed = landing(tmp_path, " ".join(names), "standing", *names)
+    assert shown(landed) == [RUN, governed(", ".join(names))]
+
+
+def test_pathsnamed_a_folder_beside_a_file_is_the_folder_once(tmp_path: Path) -> None:
+    landed = landing(tmp_path, "src hello.sh", "standing", "src/a.sh", "src/b.sh", "hello.sh")
+    assert shown(landed) == [RUN, governed("src, hello.sh")]
+
+
 def test_the_landing_is_made_when_a_decision_is_printed(tmp_path: Path) -> None:
     landed = landing(tmp_path, "hello.sh", "standing", "hello.sh")
     assert landed.out.startswith("landed S-0002 at ")
@@ -131,6 +167,6 @@ def test_the_landing_is_made_when_a_decision_is_printed(tmp_path: Path) -> None:
 
 def test_the_help_of_land_says_the_governed_line_comes_after_the_run_lines() -> None:
     helped = run_fgraph(["land", "--help"], Path("/work"), record=False, is_dir=lambda _: False)
-    assert "governed: REF governs PATH, keep it or replace it: FIRST SENTENCE" in " ".join(
+    assert "governed: REF governs PATHS, keep it or replace it: FIRST SENTENCE" in " ".join(
         helped.out.split()
     )

@@ -1,5 +1,5 @@
 id = "S-0396"
-state = "backlog"
+state = "started"
 title = "fgraph about TERM --domains lists a folder of text files named after the term as a domain, with its headings and its labels"
 description = "The second interim leaf of S-0391, split on the word of the developer of 2026-12-22 (go): the text folder as a domain, with no reference between folders yet. Governed by Q-0032#7 (a module outside Python is the folder named after the term) and Q-0033#2 (a text folder gives a thin definition, a heading and its labels). The text format is the one of the paper of the developer, read by its commands for a chapter, a section, a subsection and a label; a run-in heading of a paragraph is too fine for a shape and is left out. The shapes two domains share (S-0388) are read from classes and say nothing of a text folder. The pages show a repository of text. Its criterion is rewritten in Backlog if the draft shows another form. Left out: the references and the inputs between folders, which S-0391 lists; other text formats, until one is met; the contents of the paper repository, which never enter a test or a page."
 parent = "F-0063"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-22 14:57:31+00:00
+started = 2026-12-22 16:32:43+00:00
+agent = "sonnet-s0396"
 depends_on = [
     "S-0395",
 ]

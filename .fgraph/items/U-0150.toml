@@ -27,12 +27,13 @@ invariants = [
 
 [[tasks]]
 id = "T-2265"
-state = "backlog"
+state = "started"
 title = "Replace the example of the regions in the tests of the key, the number prefix and the refusal"
 description = "Changes tests/about/test_domains_regions.py, tests/about/test_regions.py, tests/functional/test_about_regions.py, tests/functional/test_about_region_refused.py, tests/functional/test_mcp_config_regions.py, tests/record/config/test_config_regions.py and tests/across/test_show_config.py: each builds the spread example and nothing of the old one. The spread example: a folder lib with the package shop and its module order (the class Order with id: str and total: int), a folder tools with the package billing and its module invoice (the class Invoice with total: int and the function billed that takes an Order and returns an Invoice), the regions lib and tools, the terms order and invoice. The fixture of the functional test of the regions holds the term order alone and adds a second module or the numbered folder 10_order only where its case needs it; the test of the states and relations reads the regions lib and tools. Its domain line reads the module of order by its path where it read a package folder, since lib holds one package now: a change of the shape of the example, not of a behavior.\nChanges src/flowgraph/about/domains.py: the one line of the docstring of name_of that quotes the old example quotes 10_order; no other line of the source changes.\nA sample of the whole item is the patch the coordinator names in the spawn; it is read, never applied whole.\nRead only: src/flowgraph/about/regions.py, tests/functional/fake_git.py\nOut of bounds: the code under src beyond that docstring; the pages; the tests of the text folders and of the references (the next two Tasks); the record."
 check = "! grep -q -E 'mathlib|_search|_validity|chapters|Search|validity|\"search\"|sec:walk|ch:search|sec:bounds|sec:hidden|sec:built|fig:one|sec:kept' tests/about/test_domains_regions.py tests/about/test_regions.py tests/functional/test_about_regions.py tests/functional/test_about_region_refused.py tests/functional/test_mcp_config_regions.py tests/record/config/test_config_regions.py tests/across/test_show_config.py src/flowgraph/about/domains.py && uv run pytest -q tests/about/test_domains_regions.py tests/about/test_regions.py tests/functional/test_about_regions.py tests/functional/test_about_region_refused.py tests/functional/test_mcp_config_regions.py tests/record/config/test_config_regions.py tests/across/test_show_config.py"
 expected_output = "changed: tests/functional/test_about_regions.py and the six other test files of the regions, and the docstring of name_of in src/flowgraph/about/domains.py, which build and quote the spread example: the folders lib and tools, the packages shop and billing, the terms order and invoice."
 created = 2026-12-22 18:02:08+00:00
+started = 2026-12-22 18:03:08+00:00
 
 [[tasks]]
 id = "T-2266"

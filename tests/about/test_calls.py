@@ -1,0 +1,53 @@
+"""The calls the public functions of a Python source make, read for the commands of a move."""
+
+import pytest
+
+from flowgraph.about.calls import callers_of
+
+pytestmark = pytest.mark.view
+
+
+def test_a_public_function_names_the_names_it_calls_and_the_attributes_of_names() -> None:
+    found = callers_of(
+        "def pack_order(id: str) -> None:\n"
+        "    made = packed(find(id))\n"
+        "    return shipping.sent(made)\n"
+    )
+    assert [(each.signature.name, each.names, each.attributes) for each in found] == [
+        ("pack_order", frozenset({"packed", "find"}), frozenset({("shipping", "sent")}))
+    ]
+
+
+def test_a_private_function_and_a_method_are_not_read() -> None:
+    source = (
+        "def _hidden() -> None:\n    x = packed()\n"
+        "class Box:\n    def put(self) -> None:\n        x = packed()\n"
+    )
+    assert callers_of(source) == ()
+
+
+def test_a_call_inside_a_nested_function_counts_for_the_public_function() -> None:
+    found = callers_of("def run() -> None:\n    def inner() -> None:\n        x = packed()\n")
+    assert found[0].names == frozenset({"packed"})
+
+
+def test_a_call_of_a_method_of_a_value_is_not_read_as_a_name() -> None:
+    found = callers_of(
+        "def run(order) -> None:\n    x = order.items.add(1)\n    y = order.sent()\n"
+    )
+    assert (found[0].names, found[0].attributes) == (frozenset(), frozenset({("order", "sent")}))
+
+
+def test_a_call_that_stands_alone_as_a_statement_is_left_out() -> None:
+    found = callers_of("def checked(id: str) -> None:\n    packed(id)\n    shipping.sent(id)\n")
+    assert (found[0].names, found[0].attributes) == (frozenset(), frozenset())
+
+
+def test_a_call_inside_the_arguments_of_a_statement_call_still_counts() -> None:
+    found = callers_of("def run(id: str) -> None:\n    log(packed(id))\n")
+    assert (found[0].names, found[0].attributes) == (frozenset({"packed"}), frozenset())
+
+
+def test_a_source_that_is_not_valid_python_raises_syntax_error() -> None:
+    with pytest.raises(SyntaxError):
+        callers_of("def (\n")

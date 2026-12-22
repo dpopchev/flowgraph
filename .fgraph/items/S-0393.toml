@@ -61,45 +61,60 @@ output = "each move holds a key run_by with the name and the domain of each comm
 
 [[tasks]]
 id = "T-2234"
-state = "backlog"
+state = "completed"
 title = "Add the read of the calls of a module"
 description = "Changes src/flowgraph/about/calls.py (new) and tests/about/test_calls.py (new), the tests written first and seen failing. callers_of returns each public top-level function of the module with the names it calls and the attributes of names it calls, as work_item.completed_work_item; a call inside a nested function counts for the public function that holds it. A call whose value is thrown away, a call that stands alone as a statement, is left out: a check that only refuses runs no move. A private function and a method are not read; a call of a method on a value is no name; a source that is not valid Python raises SyntaxError. The sample of the draft holds every case but the one of the value thrown away, which is new here: its test is written first as the others.\nRead only: src/flowgraph/about/signatures.py\nOut of bounds: the resolution of a called name to a move (the next Task)."
 check = "uv run pytest -q tests/about/test_calls.py"
 expected_output = "created: src/flowgraph/about/calls.py, with callers_of(source), and tests/about/test_calls.py, whose tests pass."
 created = 2026-12-22 10:03:21+00:00
+started = 2026-12-22 10:04:16+00:00
+completed = 2026-12-22 10:05:59+00:00
+commit = "508d810492f98a96498edfe1010138d2a1a40382"
 
 [[tasks]]
 id = "T-2235"
-state = "backlog"
+state = "completed"
 title = "Add the commands that run a move"
 description = "Changes src/flowgraph/about/domains_callers.py (new): a command of a move is a public top-level function of any kept file of the source region that calls the move and whose return annotation names no type of the family of the term; the called name is resolved to the file that defines it as S-0390 resolves a name, the module itself or the file or the files of the package a from-import names, and a call by an attribute of an imported package, as work_item.completed_work_item, through the files of that package; the domain of a command is the folder of its file. Changes src/flowgraph/about/domains_moves.py: Command(name, domain), the field run_by of an Action, empty by default, and the field family of the Actions, filled by actions_of. Changes src/flowgraph/about/domains_world.py: region_of(texts) taken out of world_of, which uses it. Changes tests/about/test_domains_callers.py (new, written first and seen failing): a command in the domain of the move and one in another package, a function that returns a state of the term is none, a private caller is none, a move nothing calls has none, the call by a package attribute, a name another module binds, a file that is not valid Python. Changes tests/about/test_domains_moves.py: the two expected Actions with no move gain the family.\nRead only: src/flowgraph/about/calls.py, src/flowgraph/about/imports.py, src/flowgraph/about/domains.py\nOut of bounds: the text and the command (the next Task); a command that calls a move through another function; a plain import of a module."
 check = "uv run pytest -q tests/about/test_domains_callers.py"
 expected_output = "created: src/flowgraph/about/domains_callers.py, with reading_of and with_commands, and tests/about/test_domains_callers.py, whose tests pass; changed: src/flowgraph/about/domains_moves.py (Command, the run_by of an Action, the family of the Actions) and src/flowgraph/about/domains_world.py (region_of)."
 created = 2026-12-22 10:03:23+00:00
+started = 2026-12-22 10:06:02+00:00
+completed = 2026-12-22 10:08:05+00:00
+commit = "3212cc8fb93f43d984e14bd429aebd6e89f22bc3"
 
 [[tasks]]
 id = "T-2236"
-state = "backlog"
+state = "completed"
 title = "Print the moves of a term under the heading states with the commands that run each"
 description = "Changes src/flowgraph/about/domains_moves_text.py: the heading reads states where it read changes state, the line no other state where it read no change of state, N more states where it read N more changes of state; under a move one line a command, run by, two spaces, its name, two spaces, the folder of its file, sorted by folder then name, 3 shown then N more commands; in the JSON each move holds run_by, a list of name and domain, empty for none; the updates gain nothing. Changes src/flowgraph/about/domains_said.py: it reads with_commands for the listed domains. Changes tests/functional/test_about_run_by.py (new, plain, no xfail mark, written first and seen failing): the nine cases of the criterion of S-0393 on its given repository, the function checked that throws the value away among them, the fold with 5 commands, and the JSON. Changes the expected texts of tests/about/test_domains_moves_text.py (with two new tests, of the run by lines and of the fold), tests/about/test_domains_text.py, tests/functional/test_about_domains.py and tests/functional/test_about_relations.py: the heading, the line no other state and N more states.\nRead only: src/flowgraph/about/domains_callers.py, src/flowgraph/about/domains_text.py\nOut of bounds: the pages (the next Tasks); the help of the flag and the description of the argument of the tool, which say neither phrase."
 check = "uv run pytest -q tests/functional/test_about_run_by.py"
 expected_output = "created: tests/functional/test_about_run_by.py, whose tests pass; changed: src/flowgraph/about/domains_moves_text.py (the heading states, the line no other state, N more states, the run by lines with their fold, run_by in the JSON of a move) and src/flowgraph/about/domains_said.py, which reads the commands."
 created = 2026-12-22 10:03:25+00:00
+started = 2026-12-22 10:08:07+00:00
+completed = 2026-12-22 10:13:07+00:00
+commit = "4c306b027a301ea439642bd06e6302ee381dd8a6"
 
 [[tasks]]
 id = "T-2237"
-state = "backlog"
+state = "completed"
 title = "Describe the states and the commands that run a move in the reference and the domain model"
 description = "Changes docs/reference.md: the paragraph of fgraph about TERM --domains says the moves of a term stand under the heading states, that a move changes nothing and returns the term in its next state, that a run by line names each command that calls it with the folder that holds it, which functions are no command (one that returns a state of the term, one that throws the value away, a private one), the folds of 10 states and 3 commands, the line no other state, and the key run_by of the JSON; its examples show the new lines. Changes docs/domain-model.md: what a move is and what the command of a move is, in the words of the terms move and action, citing S-0393; no sentence is left that says a function of the listing changes state.\nRead only: src/flowgraph/about/domains_moves_text.py, tests/functional/test_page_links.py\nOut of bounds: the agents page and the guide (the last Task)."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"run by pack_order src/shipping\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"returns no type of the family of the term\""
 expected_output = "changed: docs/reference.md, whose paragraph and example of the flag show the heading states and a run by line, and docs/domain-model.md, which says what a move and the command of a move are."
 created = 2026-12-22 10:03:29+00:00
+started = 2026-12-22 10:13:09+00:00
+completed = 2026-12-22 10:14:55+00:00
+commit = "92c58692e57bc8aafb7f249cc465ac04654b0e37"
 
 [[tasks]]
 id = "T-2238"
-state = "backlog"
+state = "completed"
 title = "Describe the states and the commands that run a move in the agents page and the vocabulary guide"
 description = "Changes docs/agents.md and docs/guides/vocabulary-and-business-model.md, the guide in prose only with no command added; neither page is left saying that a function of the listing changes state. The last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/calls.py, src/flowgraph/about/domains_callers.py, src/flowgraph/about/domains_moves.py, src/flowgraph/about/domains_world.py, src/flowgraph/about/domains_moves_text.py, src/flowgraph/about/domains_said.py, tests/about/test_calls.py, tests/about/test_domains_callers.py, tests/about/test_domains_moves.py, tests/about/test_domains_moves_text.py, tests/about/test_domains_text.py, tests/functional/test_about_run_by.py, tests/functional/test_about_domains.py, tests/functional/test_about_relations.py, docs/reference.md and docs/domain-model.md.\nRead only: tests/functional/test_guides.py, tests/functional/test_agents.py, tests/functional/test_page_links.py\nOut of bounds: README.md; the other guides."
 check = "tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"each with the commands that run it\" && tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"run by under the move names it with its domain\""
 expected_output = "changed: docs/agents.md, whose line of the tool about names the moves of the term each with the commands that run it, and docs/guides/vocabulary-and-business-model.md, whose paragraph on the flag says a run by line names the command of a move."
 created = 2026-12-22 10:03:31+00:00
+started = 2026-12-22 10:14:58+00:00
+completed = 2026-12-22 10:24:21+00:00
+commit = "749ba9287dd5427ad4fa73d62718995e4358999c"

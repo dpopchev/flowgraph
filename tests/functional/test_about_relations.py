@@ -62,7 +62,7 @@ def test_a_term_lists_the_other_term_its_functions_name_with_the_names_it_import
 ) -> None:
     out = fgraph(["about", "invoice", "--domains"], checkout, repo).out
     assert out.endswith(
-        "      no change of state\n"
+        "      no other state\n"
         "      relates\n"
         "        order  2 names imported\n"
         "          billed  Order -> Invoice\n"
@@ -74,9 +74,7 @@ def test_a_term_that_a_domain_relates_to_names_that_domain_and_has_no_line_relat
 ) -> None:
     out = fgraph(["about", "order", "--domains"], checkout, repo).out
     assert out.endswith(
-        "      no change of state\n"
-        "      related by  src/invoice\n"
-        "        billed  Order -> Invoice\n"
+        "      no other state\n      related by  src/invoice\n        billed  Order -> Invoice\n"
     )
 
 
@@ -84,7 +82,7 @@ def test_a_term_whose_functions_name_no_type_of_another_term_says_it_relates_to_
     checkout: Path, repo: FakeGit
 ) -> None:
     out = fgraph(["about", "parcel", "--domains"], checkout, repo).out
-    assert out.endswith("      no change of state\n      relates to no other term\n")
+    assert out.endswith("      no other state\n      relates to no other term\n")
 
 
 def test_a_function_that_names_a_type_of_a_module_that_is_the_home_of_no_term_is_not_listed(

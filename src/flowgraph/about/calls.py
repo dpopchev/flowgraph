@@ -1,0 +1,62 @@
+"""The calls of the public functions of a Python module, read from its text (S-0393).
+
+A call is of a name, as `started(order)`, or of an attribute of a name, as
+`shipping.started(order)`; a call of anything deeper, a method of a value or a chain, is not read.
+A call that stands alone as a statement throws its value away and is not read: a check that only
+refuses runs no move. Pure: the source is given as text, and a source that is not valid Python
+raises SyntaxError.
+"""
+
+import ast
+from dataclasses import dataclass
+
+from flowgraph.about.signatures import Signature, signatures_of
+
+
+@dataclass(frozen=True)
+class Caller:
+    """A public function of the top level: its signature, the names it calls and the attributes of
+    names it calls, as pairs of the name and the attribute, nested functions included."""
+
+    signature: Signature
+    names: frozenset[str]
+    attributes: frozenset[tuple[str, str]]
+
+
+def _discarded(node: ast.AST) -> set[int]:
+    """The ids of the calls under the node that stand alone as a statement, awaited or not."""
+    found: set[int] = set()
+    for each in ast.walk(node):
+        if isinstance(each, ast.Expr):
+            value = each.value.value if isinstance(each.value, ast.Await) else each.value
+            if isinstance(value, ast.Call):
+                found.add(id(value))
+    return found
+
+
+def _called(node: ast.AST) -> tuple[set[str], set[tuple[str, str]]]:
+    """The names called and the attributes of names called anywhere under the node, the calls
+    whose value is thrown away left out."""
+    names: set[str] = set()
+    attributes: set[tuple[str, str]] = set()
+    discarded = _discarded(node)
+    for each in ast.walk(node):
+        if not isinstance(each, ast.Call) or id(each) in discarded:
+            continue
+        if isinstance(each.func, ast.Name):
+            names.add(each.func.id)
+        elif isinstance(each.func, ast.Attribute) and isinstance(each.func.value, ast.Name):
+            attributes.add((each.func.value.id, each.func.attr))
+    return names, attributes
+
+
+def callers_of(source: str) -> tuple[Caller, ...]:
+    """The public functions at the top level of the source with what each calls, in its order."""
+    tree = ast.parse(source)
+    signatures = {made.name: made for made in signatures_of(source).functions}
+    found: list[Caller] = []
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef) and node.name in signatures:
+            names, attributes = _called(node)
+            found.append(Caller(signatures[node.name], frozenset(names), frozenset(attributes)))
+    return tuple(found)

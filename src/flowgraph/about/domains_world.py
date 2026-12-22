@@ -110,12 +110,18 @@ def _place(term: str, domain: Domain, texts: Mapping[str, str], world: World) ->
         world.by_file.setdefault(each, []).append((term, domain.path))
 
 
+def region_of(texts: Mapping[str, str]) -> World:
+    """The files of the region and the files of each package, with no place and no module read."""
+    world = World({}, frozenset("/".join(parts) for parts in kept_paths(texts)))
+    for each in sorted(world.paths):
+        world.packages.setdefault(each.rpartition("/")[0], []).append(each)
+    return world
+
+
 def world_of(vocabulary: Sequence[str], texts: Mapping[str, str]) -> World:
     """The places of the terms of the vocabulary that have a class named after them somewhere."""
     paths = kept_paths(texts)
-    world = World({}, frozenset("/".join(parts) for parts in paths))
-    for each in sorted(world.paths):
-        world.packages.setdefault(each.rpartition("/")[0], []).append(each)
+    world = region_of(texts)
     for term in _named_after(vocabulary, paths):
         for domain in listing_of(term, texts).domains:
             if any(home.files for home in domain.homes):

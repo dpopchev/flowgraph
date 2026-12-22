@@ -80,12 +80,12 @@ def test_a_class_of_another_base_or_of_none_is_no_kin_of_the_term() -> None:
         "def labelled(order: Order) -> Label: ...\n"
     )
     found = moves("order", {"src/shipping/order.py": text})
-    assert found == Actions((), ())
+    assert found == Actions((), (), frozenset({"Order"}))
 
 
 def test_a_domain_with_a_class_named_after_the_term_and_no_such_function_has_none() -> None:
     assert moves("order", {"src/shipping/order.py": "class Order:\n    total: int\n"}) == Actions(
-        (), ()
+        (), (), frozenset({"Order"})
     )
 
 

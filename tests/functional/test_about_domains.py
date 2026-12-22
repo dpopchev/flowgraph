@@ -62,14 +62,14 @@ def test_each_domain_is_a_block_with_its_path_its_home_and_the_fields_in_order(
         "        Order\n"
         "          total: int\n"
         "          paid: bool\n"
-        "      no change of state\n"
+        "      no other state\n"
         "      relates to no other term\n"
         "    src/shipping\n"
         "      home  src/shipping/order.py\n"
         "        Order\n"
         "          address: str\n"
         "          total: int\n"
-        "      no change of state\n"
+        "      no other state\n"
         "      relates to no other term\n"
         "  Order has 2 shapes: in src/billing and in src/shipping\n",
     )
@@ -174,7 +174,7 @@ def test_a_home_with_no_class_named_after_the_term_lists_the_classes_it_defines(
         "      home  src/shop/billing/order.py\n"
         "        Order\n"
         "          total: int\n"
-        "      no change of state\n"
+        "      no other state\n"
         "      relates to no other term\n"
         "    src/shop/shipping\n"
         "      home  src/shop/shipping/order.py\n"
@@ -232,7 +232,7 @@ def test_a_loose_module_of_the_top_package_is_its_own_domain_by_the_path_of_its_
         "      home  src/shop/ledger.py\n"
         "        Ledger\n"
         "          lines: int\n"
-        "      no change of state\n"
+        "      no other state\n"
         "      relates to no other term\n",
     )
 
@@ -358,7 +358,7 @@ def test_changes_state_names_each_move_with_its_types_and_updates_names_the_rest
         "      home  src/shipping/order.py\n"
         "        Order(Base)\n"
         "          total: int\n"
-        "      changes state\n"
+        "      states\n"
         "        packed  Order -> PackedOrder\n"
         "        sent  PackedOrder -> SentOrder\n"
         "      updates\n"
@@ -394,7 +394,7 @@ def test_a_domain_with_one_type_and_no_changes_state_function_says_no_change_of_
         "      home  src/billing/invoice.py\n"
         "        Invoice\n"
         "          total: int\n"
-        "      no change of state\n"
+        "      no other state\n"
         "      relates to no other term\n",
     )
 
@@ -405,7 +405,7 @@ def test_past_ten_changes_state_functions_the_rest_is_one_line_with_the_count(
     more = "".join(f"def step{n:02}(order: Order) -> PackedOrder: ...\n" for n in range(11))
     write(packing, "src/shipping/order.py", PACKING + more)
     about = fgraph(["about", "order", "--domains"], packing, repo)
-    assert "        3 more changes of state\n" in about.out
+    assert "        3 more states\n" in about.out
 
 
 def test_the_json_holds_the_changes_state_and_the_updates_of_each_domain(

@@ -1067,11 +1067,16 @@ its count and each linked item is one line, its id, its bucket and its title.
   one line when the class named after the term has different field names in its domains, and one
   line a match when its fields in a domain are those of a class of another name in another domain,
   read from every Python file of `src/`; a class of fewer than 2 fields shares no shape.
-  An action of a domain that changes the state of the term is a public function that takes a
-  type of the term and returns a kin type of it, listed under the block of the domain with the
-  types it takes and returns (S-0389, Q-0033#2); one that returns the type it takes is an update,
-  listed apart, and a domain with none says it has no change of state. A kin type is a class of
-  the domain of one base with the term or joined with it in an alias union; methods are not read.
+  A move of a domain is a public function that takes a type of the term and returns a kin type of
+  it, the term in its next state; it changes nothing, and it is listed under `states` in the block
+  of the domain with the types it takes and returns (S-0389, S-0393, Q-0033#2). What changes the
+  state is the command of the move, an action named with an active verb: a public function of any
+  domain that calls the move and returns no type of the family of the term, listed under the move
+  as `run by` with its domain; a loader of a file that rebuilds the term, a move built of moves,
+  a call whose value is thrown away and a private function are none. One that returns the type it
+  takes is an update, listed apart, and a domain with none says it has no other state. A kin type
+  is a class of the domain of one base with the term or joined with it in an alias union; methods
+  are not read.
   An action that relates two terms is a public function whose signature names a type of each, a
   class of the family of the term or a class of its home whose name holds its word, listed under
   the block of the domain with the count of the names the domain imports of the other term's

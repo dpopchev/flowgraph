@@ -45,6 +45,7 @@ from flowgraph.development.no_steps import (
     knows_no_commit,
     knows_no_commits,
     lists_no_change,
+    lists_no_region_files,
     lists_no_subject,
     lists_no_tracked_change,
     merges_nothing,
@@ -113,9 +114,9 @@ class WorkTree:
     ref, by path from the top, with the text of each Python file and term file and an empty one for
     any other file or link, in three git commands however many (S-0331); None for a ref git does
     not know."""
-    source_files: Callable[[], list[str]] = lists_no_change
-    """source_files() -> the paths under src/ from the top, sorted, once each, of the files git
-    tracks or could add that the disk holds, in one git command however many (S-0331#3)."""
+    source_files: Callable[[Sequence[str]], list[str]] = lists_no_region_files
+    """source_files(regions) -> the paths under the folders of the regions from the top, sorted,
+    once each, of the files git tracks or could add that the disk holds, in one command."""
     changes_since: Callable[[datetime], list[tuple[datetime, list[str]]]] = knows_no_changes
     """changes_since(since) -> the committer time in UTC and the paths from the top of each commit
     of the history of HEAD committed at or after since, a merge by what it brought to its first

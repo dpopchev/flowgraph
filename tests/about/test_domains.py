@@ -76,8 +76,8 @@ def test_the_name_rule_reads_a_hyphen_and_a_trailing_s_as_the_shortfall_does() -
     assert [each.path for each in homes_of("purchase-order", texts)] == ["src/billing"]
 
 
-def test_a_name_starting_with_an_underscore_and_a_file_outside_src_are_no_home() -> None:
-    texts = {"src/billing/_order.py": SOURCE, "tests/billing/order.py": SOURCE}
+def test_a_name_starting_with_an_underscore_is_no_home() -> None:
+    texts = {"src/billing/_order.py": SOURCE, "src/billing/.order.py": SOURCE}
     assert homes_of("order", texts) == []
 
 

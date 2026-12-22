@@ -71,6 +71,7 @@ _PATHS = "paths separated by commas"
 # What a key takes whatever the type of its error, by the dotted key; it wins over _TAKES.
 _TAKES_BY_KEY = {
     "archive.board": _PATH,
+    "about.regions": "folders of the repository root separated by commas",
     "development.test_paths": _PATHS,
     "development.shared_paths": _PATHS,
     "development.branch_max": "a whole number of days of 1 or more, as 1d",

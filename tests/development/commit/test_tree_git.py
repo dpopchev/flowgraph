@@ -167,31 +167,31 @@ def test_the_files_now_hold_those_git_tracks_and_those_it_could_add(checkout: Pa
     commit(checkout, {ORDER: b"class Order: ...\n"})
     (checkout / PAGE).parent.mkdir(parents=True)
     (checkout / PAGE).write_bytes(b"<p>\n")
-    assert work_tree(checkout).source_files() == [ORDER, PAGE]
+    assert work_tree(checkout).source_files(["src"]) == [ORDER, PAGE]
 
 
 def test_a_file_git_ignores_is_not_a_file_now(checkout: Path) -> None:
     commit(checkout, {ORDER: b"class Order: ...\n", ".gitignore": b"__pycache__/\n"})
     (checkout / "src/old/__pycache__").mkdir(parents=True)
     (checkout / "src/old/__pycache__/order.cpython-314.pyc").write_bytes(b"\x00")
-    assert work_tree(checkout).source_files() == [ORDER]
+    assert work_tree(checkout).source_files(["src"]) == [ORDER]
 
 
 def test_an_empty_folder_names_no_file_now(checkout: Path) -> None:
     commit(checkout, {ORDER: b"class Order: ...\n"})
     (checkout / "src/shop/stale").mkdir()
-    assert work_tree(checkout).source_files() == [ORDER]
+    assert work_tree(checkout).source_files(["src"]) == [ORDER]
 
 
 def test_a_tracked_file_deleted_from_the_disk_is_not_a_file_now(checkout: Path) -> None:
     commit(checkout, {ORDER: b"class Order: ...\n", PAGE: b"<p>\n"})
     (checkout / PAGE).unlink()
-    assert work_tree(checkout).source_files() == [ORDER]
+    assert work_tree(checkout).source_files(["src"]) == [ORDER]
 
 
 def test_a_file_outside_src_is_not_a_file_now(checkout: Path) -> None:
     commit(checkout, {"tools/run.py": b"x = 1\n", "srcs/run.py": b"x = 1\n"})
-    assert work_tree(checkout).source_files() == []
+    assert work_tree(checkout).source_files(["src"]) == []
 
 
 def test_a_link_and_a_submodule_are_files_now(checkout: Path) -> None:
@@ -200,18 +200,18 @@ def test_a_link_and_a_submodule_are_files_now(checkout: Path) -> None:
     commit(checkout, {ORDER: b"class Order: ...\n"})
     (checkout / SUBMODULE).mkdir(parents=True)
     (checkout / ALIAS).symlink_to("gone.py")
-    assert work_tree(checkout).source_files() == [ALIAS, ORDER, SUBMODULE]
+    assert work_tree(checkout).source_files(["src"]) == [ALIAS, ORDER, SUBMODULE]
 
 
 def test_a_file_a_sparse_checkout_leaves_off_the_disk_is_a_file_now(checkout: Path) -> None:
     commit(checkout, {ORDER: b"class Order: ...\n", PAGE: b"<p>\n"})
     git(checkout, "sparse-checkout", "set", "--no-cone", "/src/shop/templates/")
-    assert work_tree(checkout).source_files() == [ORDER, PAGE]
+    assert work_tree(checkout).source_files(["src"]) == [ORDER, PAGE]
 
 
 def test_a_name_that_is_not_utf_8_is_a_file_now_by_the_name_of_the_disk(checkout: Path) -> None:
     commit(checkout, {BYTES: b"x = 1\n"})
-    assert work_tree(checkout).source_files() == [BYTES]
+    assert work_tree(checkout).source_files(["src"]) == [BYTES]
 
 
 def test_a_name_that_is_not_utf_8_is_answered_at_the_ref_by_the_name_of_the_disk(
@@ -232,7 +232,7 @@ def commands_now(checkout: Path, count: int, monkeypatch: pytest.MonkeyPatch) ->
         return run(command, *args, **kwargs)  # type: ignore[call-overload]
 
     monkeypatch.setattr(subprocess, "run", counted)
-    tree.source_files()
+    tree.source_files(["src"])
     return len(started)
 
 

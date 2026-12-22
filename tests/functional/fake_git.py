@@ -381,13 +381,14 @@ class FakeGit:
             if name.startswith("src/") or (name.startswith(terms) and name.endswith(".toml"))
         }
 
-    def source_files(self, top: Path) -> list[str]:
-        """The files under src/ the folder holds that its commit holds or no rule ignores."""
+    def source_files(self, top: Path, regions: Sequence[str]) -> list[str]:
+        """The files under the folders of the regions the folder holds that its commit holds or no
+        rule ignores."""
         held = self.head(top).tree
         return [
             name
             for name in sorted(read_tree(top))
-            if name.startswith("src/")
+            if name.startswith(tuple(f"{each}/" for each in regions))
             and (name in held or self.ignore_rule(top, top / name) is None)
         ]
 

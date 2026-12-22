@@ -24,6 +24,7 @@ def about_said(
     format_: str = TEXT,
     zone: tzinfo = UTC,
     domains: bool = False,
+    regions: tuple[str, ...] = ("src",),
 ) -> Said:
     """The answer of fgraph about of one id, and a warning for each module not valid Python.
 
@@ -33,7 +34,7 @@ def about_said(
     the domains that hold a home of the term, read from the tracked files (S-0387).
     """
     if domains:
-        return domains_said(item, store, open_git, record, format_)
+        return domains_said(item, store, open_git, record, format_, regions)
     chosen = chosen_about_format(format_)
     links = about_links(item, store, directory, open_git, record)
     match links:

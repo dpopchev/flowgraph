@@ -1,5 +1,6 @@
 """What fgraph about TERM --domains says: the homes of the term in the tracked files (S-0387)."""
 
+from functools import partial
 from pathlib import Path
 
 from flowgraph.about.document import TEXT, chosen_about_format
@@ -10,6 +11,7 @@ from flowgraph.about.domains_role import listing_of
 from flowgraph.about.domains_shape import shapes_of
 from flowgraph.about.domains_text import domains_json, domains_text
 from flowgraph.about.domains_world import states_of, world_of
+from flowgraph.about.regions import no_region_line
 from flowgraph.development.commit import OpenGit, Said
 from flowgraph.item.id import ItemIdError
 from flowgraph.store.store import Store
@@ -41,14 +43,17 @@ def domains_said(
     open_git: OpenGit,
     record: Path,
     format_: str = TEXT,
+    regions: tuple[str, ...] = ("src",),
 ) -> Said:
-    """The domains of the source region that hold a home of the term, as text or as JSON.
+    """The domains of the regions that hold a home of the term, as text or as JSON.
 
-    The files are those git tracks under src/, read from the work tree of the record. Raises
+    The files are those git tracks under the regions, src/ unless about.regions lists others, read
+    from the work tree of the record. Raises
     AboutFormatError for a format that is none, ItemIdError for a text that is no term name,
     TermNotFoundError for a term the record holds none of, and ItemIdError too for a record in no
-    git work tree. A term with no home is one line, status 0; a name read as a role of a package
-    is left out, and a file that is not valid Python is warned of, one line each. Writes nothing.
+    git work tree. A term with no home is one line, status 0, and so is a repository whose regions
+    hold no file; a name read as a role of a package is left out, and a file that is not valid
+    Python is warned of, one line each. Writes nothing.
     """
     chosen = chosen_about_format(format_)
     if not is_term_name(item):
@@ -57,7 +62,9 @@ def domains_said(
     work_tree = open_git(record)
     if work_tree is None:
         raise ItemIdError("--domains reads the files git tracks: the record is in no git work tree")
-    texts = read_listed(work_tree.path, work_tree.source_files())
+    texts = read_listed(work_tree.path, work_tree.source_files(regions))
+    if not texts and chosen == TEXT:
+        return Said(no_region_line(regions))
     listing = listing_of(item, texts)
     warning = "".join(
         f"fgraph: warning: {path} is not valid Python: left out of the domains of {item}\n"
@@ -72,6 +79,6 @@ def domains_said(
         states_of(world_of(vocabulary, texts)),
     )
     relations = relations_of(item, vocabulary, texts)
-    shown = domains_text if chosen == TEXT else domains_json
+    shown = partial(domains_text, regions=regions) if chosen == TEXT else domains_json
     said = shown(term.name, term.meaning, listing.domains, listing.role, shapes, actions, relations)
     return Said(said, warning)

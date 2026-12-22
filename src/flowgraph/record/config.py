@@ -15,16 +15,12 @@ and holds one started work item, so its `parallel` is 1 left out and a number ab
 refused. `[development] branch_max` is an age in whole days, `1d`, with no default: left out no
 age is said. `[development] approver` names who approves a landing: `agent` unless it names
 `developer`, whose landing waits for the developer (`fgraph land --approved`).
-`[development] test_paths` names the paths of the tests, separated by commas: `tests/` unless it
-names others; the red proof of a Task takes the files under them from the Task's commit.
-`[development] shared_paths` names the paths two started work items may both name, separated by
-commas: `README.md, docs/` unless it names others. `[development] lint` is the command line a
-completion runs with the files of the Task in `{files}`, else appended; unset, it runs
-none. `[delivery]` is told at `Delivery`. `[archive] board` is the path of the
-`.board/` of board 1 the record points at. `[limits] started` and `agent` limit the work items
-started and the work items an agent holds. Each layer is a value (`flowgraph.record.layers`);
-`[status]` and `[watch]` list (`flowgraph.record.listing`). Refusals: `config_refusal`; file
-tables: `config_file`, `tracker`.
+`[development] test_paths`, `shared_paths` and `lint` are told in `config_text`; `[about] regions`
+is the folders `fgraph about` reads (`flowgraph.record.about`). `[delivery]` is told at `Delivery`.
+`[archive] board` is the path of the `.board/` of board 1 the record points at. `[limits] started`
+and `agent` limit the work items started and the work items an agent holds. Each layer is a value
+(`flowgraph.record.layers`); `[status]` and `[watch]` list (`flowgraph.record.listing`). Refusals:
+`config_refusal`; file tables: `config_file`, `tracker`.
 """
 
 import tomllib
@@ -35,6 +31,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 import flowgraph.record.config_key as config_key
+from flowgraph.record.about import About, make_about
 from flowgraph.record.archive import Archive, make_archive
 from flowgraph.record.config_file import ConfigFile
 from flowgraph.record.config_refusal import refusal
@@ -103,6 +100,7 @@ class Config:
     watch: WatchShows
     time: TimeZone
     tracker: Tracker
+    about: About
 
 
 # The configuration of the record in that directory; the defaults when it holds no config.toml.
@@ -190,6 +188,7 @@ def make_config(text: str) -> Config:
         watch=make_watch_shows(held.watch),
         time=make_time_zone(held.time),
         tracker=make_tracker(held.tracker),
+        about=make_about(held.about),
     )
 
 

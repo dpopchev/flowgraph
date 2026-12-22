@@ -56,7 +56,7 @@ def since_said(
     if work_tree is None:
         raise NoWorkTreeError
     folder = record.resolve().relative_to(work_tree.path.resolve()).as_posix()
-    now = state_now(store, listed_modules(work_tree.path, work_tree.source_files()))
+    now = state_now(store, listed_modules(work_tree.path, work_tree.source_files(["src"])))
     then = state_of(work_tree.tree_at(ref, folder), folder, ref)
     out, status = since_output(format_, ref, now, then)
     return Said(out, status=status)
@@ -119,6 +119,7 @@ def view_said(
                 args.format,
                 config.time.zone,
                 args.domains,
+                config.about.regions,
             )
         case "brief":
             return brief_output(

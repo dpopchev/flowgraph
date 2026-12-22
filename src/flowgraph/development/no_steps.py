@@ -70,8 +70,13 @@ def renames_nothing() -> dict[str, str]:
 
 
 def lists_no_change() -> list[str]:
-    """The `uncommitted_files`, `branch_files` or `source_files` of a work tree built without it:
-    it lists no file."""
+    """The `uncommitted_files` or `branch_files` of a work tree built without it: it lists no
+    file."""
+    return []
+
+
+def lists_no_region_files(regions: Sequence[str]) -> list[str]:
+    """The `source_files` of a work tree built without it: it lists no file."""
     return []
 
 

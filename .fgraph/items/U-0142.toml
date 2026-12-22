@@ -23,3 +23,13 @@ invariants = [
     "No two public functions of the source folder share one name with two meanings",
     "Every command of fgraph prints what it printed and exits as it did: the gate passes with no expected text of a test changed, the names of functions aside",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The sums of flowgraph follow the modeling rule of the developer and its closed sets of words do not: the states are variants (about 38 aliased unions, no Union, no Optional, 178 of 199 match closed with assert_never), but about 22 closed sets are held as a Literal of several members (17) or as a tuple, frozenset or group of str constants (about 17), beside the 28 Enums the source has, several of which they copy. Review of src by sonnet-u0142 on 2026-12-22 at main d017f6ba7, read-only, asked by the developer; a Literal of one member (16) and a lone str constant are allowed, on the word of the developer the same day. Worst first: (1) three Literals in core types, Complexity of src/flowgraph/work_item/complexity.py, Verdict of src/flowgraph/work_item/verification.py and Reply of src/flowgraph/criterion/model.py, so yes and no are held four ways beside the Enum Answer of src/flowgraph/status/done.py; (2) the six kinds of item written out in src/flowgraph/graph/read.py, src/flowgraph/shortfall/items.py, src/flowgraph/tracker/plan.py and src/flowgraph/record/config_key.py with about 25 comparisons to a quoted kind, while WorkKind of src/flowgraph/parser/untagged.py is used once; (3) the words of the states and the buckets as constants repeated in 8 modules of status, in src/flowgraph/status/buckets.py, src/flowgraph/feature/views.py and src/flowgraph/across/done_item.py, and as about 35 fields typed str in view rows and the tracker, while StateName and Bucket exist; (4) the kind, mark and side of a knowledge line as str and Literal at the file and the tools (the side left on purpose, U-0127#2); (5) the words of the tracker (its moves, the drift fields three times, keep and take); (6) text and json as constants in 6 modules beside two Enums of the same words; (7) small sets (the parts of a Task defined twice with other words, the kinds of edge of the graph); 15 arguments of the tools of fgraph mcp take a closed set and none is typed by an Enum; 4 match that dispatch are not closed with assert_never. Not checked: whether an Enum in the arguments of a tool changes the size of the listed tools; whether a view row is meant to carry primitives, as the rule of a view reads; the counts of fields and comparisons are from a search by pattern, not exact. Nothing is filed from it: the developer decides which to file."
+noted = 2026-12-22 09:48:36+00:00
+mark = "open"
+side = "project"
+about = [
+    "model",
+]

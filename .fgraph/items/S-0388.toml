@@ -34,3 +34,12 @@ output = "neither line is printed"
 [[criterion.cases]]
 input = "a class with no field"
 output = "never listed as sharing a shape"
+
+[[tasks]]
+id = "T-2215"
+state = "backlog"
+title = "Add the shapes of a term across its domains to the read of the source"
+description = "Changes src/flowgraph/about/domains_shape.py (new) and tests/about/test_domains_shape.py (new), the tests written first and seen failing. A shape is the set of the field names of a class, their order and their annotations left out: on flowgraph the ordered names miss a pair whose fields come in another order, and the annotations differ for one definition since each names the classes of its own domain. Shapes holds groups, the domains of each shape of the classes named after the term, empty when they agree on one, with no floor; and matches, one Match for each public class of another name, in another domain, with 2 fields or more (MIN_FIELDS), whose set of names is that of a class of the term. The matches are read from every tracked Python file of the source folder, the homes or not; a file that is not valid Python is skipped; the domain of such a class is its package, or its own path for a loose module, as homes_of has it. Tests: two shapes in two domains; a match; the match read from the other name; the order of the fields tells no two shapes apart; domains that agree give nothing; a class with no field or with one field never shares; a class of the same domain and a private name are no match; a file that is not valid Python is left out.\nRead only: src/flowgraph/about/domains.py, src/flowgraph/about/model.py, src/flowgraph/about/domains_role.py\nOut of bounds: the text, the command and the pages (the next Tasks); a view of every shared shape of the repository with no term."
+check = "uv run pytest -q tests/about/test_domains_shape.py"
+expected_output = "created: src/flowgraph/about/domains_shape.py, with the pure function shapes_of(term, domains, texts) and the types Shapes and Match, and tests/about/test_domains_shape.py, whose tests pass."
+created = 2026-12-22 06:45:14+00:00

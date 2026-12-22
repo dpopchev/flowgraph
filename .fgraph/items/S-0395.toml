@@ -1,5 +1,5 @@
 id = "S-0395"
-state = "backlog"
+state = "started"
 title = "fgraph about TERM --domains reads the Python of each region the key about.regions lists, as it reads the source folder"
 description = "The first interim leaf of S-0391, split on the word of the developer of 2026-12-22 (go): the key and the Python of a region, with no text folder yet. Governed by Q-0032#7 (a region is a folder the configuration lists, a number prefix is dropped). The three choices of the draft of S-0391, agreed by the developer: a region is a folder directly under the repository root, so the root itself is no region and a repository with no folder that holds its parts lists each; the files of a region are those of the source folder today, every file git does not ignore; the key set, only the listed regions are read, the source folder among them when it is listed. The key is named in the pages, and the tool config_set may set it, since it changes no landing. Left out: a folder of text files as a domain and the references between folders, which are the next two leaves; a region nested deeper than the root; two regions that hold a package of one name, where the first in path order is read."
 parent = "F-0063"
@@ -12,6 +12,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-22 14:57:18+00:00
+started = 2026-12-22 14:59:35+00:00
+agent = "sonnet-s0395"
 depends_on = [
     "S-0387",
 ]

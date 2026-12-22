@@ -13,6 +13,7 @@ from flowgraph.criterion import (
     Evidence,
     Hypothesis,
     OpenCriterion,
+    Reply,
     Reproduced,
     make_commit,
     make_defect,
@@ -77,12 +78,12 @@ FAULT_DONE = completed(FAULT, make_defect("it fails", "it works"))
 FAULT_FIXED = completed(SLIP, make_defect("it fails", "it works"), commit=SHA)
 SLIP_DONE = completed(SLIP, make_reproduced("it fails", "it works", "do it", "v1"), commit=SHA)
 PROBE_DONE = completed(PROBE, make_hypothesis("a question"), Decision("yes", "yes"))
-ANSWER_NO = Verification("no", TEXT, ON.replace(microsecond=0))
+ANSWER_NO = Verification(Reply.NO, TEXT, ON.replace(microsecond=0))
 
 
 @pytest.mark.model
 def test_a_completed_work_item_keeps_the_answer_no_with_the_text_and_the_time() -> None:
-    assert verified_work_item(CHORE_DONE, TEXT, ON, "no").verified == ANSWER_NO
+    assert verified_work_item(CHORE_DONE, TEXT, ON, Reply.NO).verified == ANSWER_NO
 
 
 def verify_no(
@@ -159,7 +160,7 @@ def test_a_no_on_a_bug_with_no_steps_files_a_bug_with_neither_even_with_a_commit
 @pytest.mark.command
 def test_the_work_item_is_saved_before_the_bug_with_the_answer_no() -> None:
     _, saved = verify_no(CHORE_DONE)
-    assert saved[:1] == [verified_work_item(CHORE_DONE, TEXT, ON, "no")]
+    assert saved[:1] == [verified_work_item(CHORE_DONE, TEXT, ON, Reply.NO)]
 
 
 @pytest.mark.command
@@ -186,19 +187,19 @@ def test_a_no_on_a_spike_is_refused_and_nothing_is_saved() -> None:
 def test_a_no_after_a_yes_is_refused() -> None:
     first = verified_work_item(CHORE_DONE, "make check: all checks passed", ON)
     with pytest.raises(VerifiedAlreadyError, match=r"^CH-0001 is verified already$"):
-        verified_work_item(first, TEXT, ON, "no")
+        verified_work_item(first, TEXT, ON, Reply.NO)
 
 
 @pytest.mark.edge
 def test_the_answer_no_is_read_back_whole(tmp_path: Path) -> None:
-    verified = verified_work_item(CHORE_DONE, TEXT, ON, "no")
+    verified = verified_work_item(CHORE_DONE, TEXT, ON, Reply.NO)
     write_work_item(tmp_path, verified)
     assert read_work_item(tmp_path, make_work_item_id(CHORE, 1)) == verified
 
 
 @pytest.mark.edge
 def test_a_file_with_another_answer_is_refused_naming_the_file(tmp_path: Path) -> None:
-    write_work_item(tmp_path, verified_work_item(CHORE_DONE, TEXT, ON, "no"))
+    write_work_item(tmp_path, verified_work_item(CHORE_DONE, TEXT, ON, Reply.NO))
     path = tmp_path / "items" / "CH-0001.toml"
     path.write_text(path.read_text("utf-8").replace('answer = "no"', 'answer = "maybe"'), "utf-8")
     with pytest.raises(WorkItemFileError, match=rf"^{re.escape(str(path))} holds no Chore: "):

@@ -59,7 +59,6 @@ from flowgraph.work_item import (
     unblocked_work_item,
 )
 from flowgraph.work_item import state_name as work_item_state_name
-from flowgraph.work_item.verification import Verdict
 
 NOW = datetime(2026, 1, 1, 12, 0, 0)
 REQUIRED = "required"
@@ -206,7 +205,7 @@ def spike_answers() -> tuple[str, ...]:
 
 def verify_answers() -> tuple[str, ...]:
     """The answers `fgraph verify` is given, in the order the code lists them."""
-    return get_args(Verdict)
+    return tuple(Reply)
 
 
 def task_attempts() -> list[Tried]:

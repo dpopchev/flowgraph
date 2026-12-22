@@ -7,12 +7,8 @@ the work item stays completed, and the no files a Bug that amends it.
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Literal
 
-from flowgraph.criterion import said
-
-# The answers a closing is kept with.
-Verdict = Literal["yes", "no"]
+from flowgraph.criterion import Reply, said
 
 # What the refusals of a verify say it takes.
 TAKES = "fgraph verify takes a completed Story, Bug or Upkeep"
@@ -22,7 +18,7 @@ TAKES = "fgraph verify takes a completed Story, Bug or Upkeep"
 class Verification:
     """The answer of a closing, the text the run of the criterion printed and the time of it."""
 
-    answer: Verdict
+    answer: Reply
     text: str
     on: datetime
 
@@ -47,7 +43,7 @@ class VerifiedAlreadyError(ValueError):
     """A work item to verify that holds the answer of its closing already."""
 
 
-def make_verification(answer: Verdict, text: str, on: datetime) -> Verification:
+def make_verification(answer: Reply, text: str, on: datetime) -> Verification:
     """The answer of a closing with the text the run printed, the time kept to the second.
 
     Raises EmptyPartError naming the text when it is blank.

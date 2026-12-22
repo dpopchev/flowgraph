@@ -83,7 +83,7 @@ def _verified_row(item: WorkItemState) -> VerifiedRow | None:
     """The answer of the closing of a completed work item as a row; none for any other."""
     match item:
         case CompletedWorkItem(verified=Verification() as answer):
-            return VerifiedRow(answer.answer, answer.text, answer.on)
+            return VerifiedRow(answer.answer.value, answer.text, answer.on)
         case _:
             return None
 

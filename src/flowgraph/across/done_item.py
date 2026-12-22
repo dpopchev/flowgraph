@@ -8,6 +8,7 @@ answer of the last fetch or push. With no git work tree every step read from git
 from collections.abc import Callable
 from pathlib import Path
 
+from flowgraph.criterion import Reply
 from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import OpenGit, WorkTree
 from flowgraph.development.git import GitError
@@ -90,7 +91,7 @@ def _facts(
         on_main=on_main,
         tasks_completed=sum(task.state == "completed" for task in detail.tasks),
         tasks_open=sum(task.state not in CLOSED for task in detail.tasks),
-        verified=detail.verified is not None and detail.verified.answer == "yes",
+        verified=detail.verified is not None and detail.verified.answer == Reply.YES,
         takes_answer=not detail.id.startswith((SPIKE, RISK_PREFIX)),
         gate=gate.command if isinstance(gate, Gated) else "",
         branch_mode=config.development.mode is Mode.BRANCH,

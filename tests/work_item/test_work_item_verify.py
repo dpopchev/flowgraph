@@ -13,6 +13,7 @@ from flowgraph.criterion import (
     EmptyPartError,
     Hypothesis,
     OpenCriterion,
+    Reply,
     make_defect,
     make_hypothesis,
     make_scenario,
@@ -66,7 +67,7 @@ def completed(
 CHORE_DONE = completed(CHORE, make_scenario("a", "b", "c"))
 FAULT_DONE = completed(FAULT, make_defect("it fails", "it works"))
 PROBE_DONE = completed(PROBE, make_hypothesis("a question"), Decision("yes", "yes"))
-ANSWER = Verification("yes", TEXT, ON.replace(microsecond=0))
+ANSWER = Verification(Reply.YES, TEXT, ON.replace(microsecond=0))
 
 
 @pytest.mark.model
@@ -79,13 +80,13 @@ def test_a_completed_work_item_keeps_the_answer_yes_with_the_text_and_the_time(
 
 @pytest.mark.model
 def test_the_time_of_the_answer_is_kept_to_the_second() -> None:
-    assert make_verification("yes", TEXT, ON).on == ON.replace(microsecond=0)
+    assert make_verification(Reply.YES, TEXT, ON).on == ON.replace(microsecond=0)
 
 
 @pytest.mark.model
 def test_a_blank_text_is_refused() -> None:
     with pytest.raises(EmptyPartError, match=r"^text is empty$"):
-        make_verification("yes", " ", ON)
+        make_verification(Reply.YES, " ", ON)
 
 
 @pytest.mark.model

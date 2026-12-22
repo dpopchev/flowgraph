@@ -62,7 +62,9 @@ def _verified_primitives(item: CompletedWorkItem) -> dict[str, object]:
     """The answer of the closing as its table, held only once the item has one."""
     match item.verified:
         case Verification() as answer:
-            return {"verified": {"answer": answer.answer, "text": answer.text, "on": answer.on}}
+            return {
+                "verified": {"answer": answer.answer.value, "text": answer.text, "on": answer.on}
+            }
         case NoVerification():
             return {}
         case _ as unreachable:

@@ -19,3 +19,16 @@ criteria = [
     "The same listing names, a domain, the actions that relate the term to another term, with the count of the imports between their modules",
     "A region the configuration lists is read as the source folder is, a folder of text files included, so the listing works in a repository that is no Python package",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The reading of a definition as the class named after the term gives an empty shape for most homes of a term that is no single aggregate: the sample of the draft of S-0387, run on flowgraph 0.73.0 by the drafter sonnet-s0387 on 2026-12-22, lists work-item whole (1 domain, WorkItem with 14 fields, 20 lines), but for tracker 3 of its 4 domains read no class named tracker (the package tracker of 32 files holds functions and the classes TrackerAccess and TrackerError; the modules of the tools and of the parser hold arguments), and for model all 18 homes read no class, since a file model in each package is a role, the types of that package, and no definition of the term. Three more things the draft left for a decision: a file that is not valid Python is a home with no class and no warning, where fgraph about with no flag warns; a loose module of the top package makes the top package a domain; and a name that opens with an underscore anywhere in the path is skipped, stricter than the name matching of today. S-0387 is built as drafted, the empty line kept. For the developer to decide before S-0388 to S-0391 start: what a home with no class of the name shows (the classes it defines, the functions that name the term, or the line as it is), and whether a name every package holds is left out. Kept open by the coordinator on 2026-12-22."
+noted = 2026-12-22 05:16:13+00:00
+mark = "open"
+side = "project"
+about = [
+    "term",
+    "model",
+    "domain",
+    "home",
+]

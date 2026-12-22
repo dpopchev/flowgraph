@@ -128,3 +128,19 @@ about = [
     "release",
     "feature",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as three work items in the Backlog: the cost of the listing as U-0148 (from F-0063#8), the relations two terms hold in data as S-0397 (from F-0063#6), and the definitions two domains share that no term names as S-0398, a view with no term (from F-0063#4). Each is a root of its own, built after the items already in the Backlog, so F-0063 closes without them. Decided by the developer on 2026-12-22 (go with all suggestions)."
+noted = 2026-12-22 16:30:25+00:00
+side = "project"
+about = [
+    "term",
+    "domain",
+    "model",
+]
+supersedes = [
+    "F-0063#8",
+    "F-0063#6",
+    "F-0063#4",
+]

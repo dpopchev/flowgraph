@@ -52,12 +52,13 @@ commit = "23f9908a8228a4f06734b30601d5a48fadb9248a"
 
 [[tasks]]
 id = "T-2221"
-state = "backlog"
+state = "started"
 title = "Add the actions of a domain that change the state of a term"
 description = "Changes src/flowgraph/about/domains_moves.py (new) and tests/about/test_domains_moves.py (new), the tests written first and seen failing. actions_of returns None for a domain with no class named after the term; else the moves, each a public function that takes a type of the family of the term and returns one of it that it does not take, and the updates, each a function that returns only types of the family that it takes. A function that takes no type of the family, as a constructor, and a private one are in neither. The family is the class named after the term with its kin, one step and no closure: the classes of the domain that share with it a base that is a class of the domain, or have it as their base; and the aliases that join it, with the classes and the aliases of the domain they join. A base from outside the domain makes no kin, and a class that only holds the term as a field is no kin. The files read: for a folder home every kept file of the folder, for a file home every kept file directly in its package, for a loose module the module alone; a file that is not valid Python holds nothing. Tests: the given of S-0389 with a base class (the moves packed and sent, the update renamed, make_order and a private function in neither), an alias union, a type parameter bounded by a union, a class of another base is no kin, no class named after the term gives None, a folder home, a file home that reads its package alone, a loose module that reads itself, an invalid file skipped.\nRead only: src/flowgraph/about/signatures.py, src/flowgraph/about/domains.py, src/flowgraph/about/model.py\nOut of bounds: the text and the command (the next Tasks); the methods of a class, which flowgraph does not use for a move."
 check = "uv run pytest -q tests/about/test_domains_moves.py"
 expected_output = "created: src/flowgraph/about/domains_moves.py, with Action, Actions, files_of and actions_of(domain, texts), and tests/about/test_domains_moves.py, whose tests pass."
 created = 2026-12-22 07:45:45+00:00
+started = 2026-12-22 07:48:25+00:00
 
 [[tasks]]
 id = "T-2222"

@@ -17,6 +17,11 @@ agent = "sonnet-b0253"
 commit = "9cce482ee"
 filed_during = "S-0394"
 
+[verified]
+answer = "yes"
+text = "Run on main at 9cce482ee (the code of the checkout, fgraph 0.73.0 by its version) in an empty throwaway repository, the steps of B-0253 as written, by the coordinator on 2026-12-22: fgraph about parcel --domains exited 0 and printed \"sent  Parcel -> SentParcel\" then \"run by  toss_parcel  src/desk\" then \"relates to no other term\", where it printed no run by line before. With one function more, check_parcel, which calls sent itself as a statement, the same run named it under no run by line. The gate of the landing passed with 13161 tests. On flowgraph, run by the lane in the worktree: reacted of src/flowgraph/command is new under removed of task and under started_work_item and removed_work_item of work-item, the listing of feature is unchanged, and none of completed_work_item, the completed_feature of land_checks, write_work_item, write_feature, tag_asked, check_not_closed, check_risk_state and check_complete_in_worktree is named."
+on = 2026-12-22 12:42:05+00:00
+
 [criterion]
 observed = "fgraph about parcel --domains exits 0 and prints under the line \"sent  Parcel -> SentParcel\" no run by line: the next line is \"relates to no other term\"."
 expected = "fgraph about parcel --domains exits 0 and prints under the line \"sent  Parcel -> SentParcel\" the line \"run by  toss_parcel  src/desk\". A function that calls the move sent itself as a statement and throws its value away is still named under no run by line."

@@ -47,13 +47,15 @@ commit = "9511bffe579e975bf94dba1b959ce4e906d2b635"
 
 [[tasks]]
 id = "T-2247"
-state = "started"
+state = "completed"
 title = "Walk from a helper called as a statement up to its caller"
 description = "Changes src/flowgraph/about/domains_callers.py: the walk follows a call that stands as a statement from a function up to its caller only when that function is not the move itself, is private, and returns no state of any term: a helper that acts by its effects. A statement call of the move, of a function that returns a state, and a call only compared lead nowhere, as before. Its module docstring says so. Changes tests/functional/test_about_run_by_helper.py (new, plain, no xfail mark, written first and seen failing): the steps of B-0253 as written, with the expected lines sent  Parcel -> SentParcel then run by  toss_parcel  src/desk; and a function that calls sent as a statement, named under no run by line. Changes tests/about/test_domains_callers.py: new tests with helper in their names: a helper called as a statement gives its caller as the command; a helper that returns a state gives none; a helper whose value is only compared gives none.\nRead only: src/flowgraph/about/calls.py, tests/functional/test_about_run_by_through.py\nOut of bounds: the pages (the last Task); a call only compared, which stays a check: the function that only tests what another returns asks and does not act."
 check = "uv run pytest -q tests/functional/test_about_run_by_helper.py"
 expected_output = "created: tests/functional/test_about_run_by_helper.py, whose tests pass; changed: src/flowgraph/about/domains_callers.py, whose walk follows a call that stands as a statement from a private function that returns no state up to its caller, and tests/about/test_domains_callers.py."
 created = 2026-12-22 12:02:54+00:00
 started = 2026-12-22 12:11:17+00:00
+completed = 2026-12-22 12:15:55+00:00
+commit = "e5230d0dffd42993169ce9cc7c8882a2d04fa755"
 
 [[tasks]]
 id = "T-2248"

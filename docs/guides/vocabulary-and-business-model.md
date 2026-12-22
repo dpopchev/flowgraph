@@ -221,6 +221,12 @@ home holds no class named after the term lists by name the classes it defines, a
 more than half the packages hold as a file, as `model` or `types`, is read as a role of a
 package and left out with one line that says so.
 
+Under the block of a domain, the actions that change the state of the term are listed: a function
+of the domain that takes an `Order` and returns a `PackedOrder` of one base with it, or joined
+with it in a union, is a line `packed  Order -> PackedOrder` under `changes state`, and one that
+returns the `Order` it takes, as a rename, is under `updates`. A constructor and a private function
+are listed in neither, and a domain with none says `no change of state`.
+
 Two lines follow the blocks when the code holds a naming case. When the `Order` of billing has other
 fields than the `Order` of shipping, one line says `Order has 2 shapes`, and when the fields of the
 `Order` of shipping are those of a `Parcel` of returns, one line says so. Both stay the names they

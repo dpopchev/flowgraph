@@ -1,0 +1,45 @@
+id = "S-0392"
+state = "backlog"
+title = "fgraph about TERM --domains shows the classes of a home that names none after the term, and leaves out a name most packages hold as a role"
+description = "Decided by the developer on 2026-12-22 (yes go with recommendations), from the open finding F-0063#1: the listing of S-0387, run on flowgraph, shows work-item whole but reads empty for 3 of the 4 domains of tracker, which define it by functions and by classes of other names, and for all 18 homes of model, a file every package holds for its own types. Two rules: a home with no class named after the term lists by name the classes it defines; and a name that more than half the packages of the region hold as a file, none with a class named after it, is a role of a package and is left out with one line that says so. A loose module can hold no file, so the share is counted over the packages: the drafter counts it on flowgraph for model and says whether the rule leaves it out (the run of Q-0033 counted 18 homes, 30 packages and 9 loose modules), and proposes another measure if it does not. Three smaller rules join it: the warning for a file that is not valid Python, the loose module of the top package as its own domain, and a name that opens with an underscore anywhere in its path skipped, as S-0387 has it. Governed by Q-0032#7 and Q-0033#2. Built right after S-0387 and before S-0388 to S-0391, whose listings rest on it. The pages that describe the flag say the two rules. Left out: the functions that take or return the term, which are the actions of S-0389 and S-0390; the fields of the classes of another name; a rule a developer sets by hand for which names are roles."
+parent = "F-0063"
+about = [
+    "term",
+    "model",
+    "domain",
+    "home",
+]
+complexity = "medium"
+created = 2026-12-22 05:24:24+00:00
+depends_on = [
+    "S-0387",
+]
+filed_during = "S-0387"
+
+[criterion]
+given = "A repository whose source folder holds one top package with five packages in it: billing, whose module order holds the class Order; shipping, whose module order holds the classes Label and Parcel, some functions and no class Order; and three more; where four of the five hold a module named types with no class named Types, and the top package holds a loose module named ledger; and a record whose vocabulary holds the terms order, type and ledger"
+when = "fgraph about TERM --domains is run"
+
+[[criterion.cases]]
+input = "order"
+output = "the block of billing shows Order with its fields, and the block of shipping says no class is named after the term and lists by name the classes its home defines, Label and Parcel"
+
+[[criterion.cases]]
+input = "a home that defines more than 10 classes and none named after the term"
+output = "the first 10 names and one line with the count of the rest"
+
+[[criterion.cases]]
+input = "type"
+output = "no block: one line says the name is a file in 4 of the 5 packages with no class named after it in any, read as a role of a package and left out; exit 0"
+
+[[criterion.cases]]
+input = "a name most packages hold where one of them does hold a class named after the term"
+output = "that domain is listed with its shape and the others are counted in one line"
+
+[[criterion.cases]]
+input = "ledger"
+output = "its domain is the loose module itself, printed as the path of its file, and the top package is no domain of it"
+
+[[criterion.cases]]
+input = "a home that is not valid Python"
+output = "listed with no class, and one warning on the error stream names the file, as fgraph about TERM with no flag warns"

@@ -56,13 +56,15 @@ commit = "e75f83027fdc94483738cdb7196a8583e3686ad9"
 
 [[tasks]]
 id = "T-2251"
-state = "started"
+state = "completed"
 title = "Add the refusal of a region that is no folder to fgraph config set"
 description = "Changes src/flowgraph/about/regions.py: region_refusal, pure, gives the line for the first listed region that is no folder directly under the repository root, a nested path such as a/b among them; refuse_regions raises the error of the configuration with that line. A folder counts when git holds a file under it or could add one, so a folder of ignored files alone is refused.\nChanges src/flowgraph/parser/command.py: the set of the key about.regions calls the refusal before the setting is written; the file stays at 249 lines or fewer.\nChanges the new tests, written first and seen failing: tests/about/test_regions.py (the pure refusal: a missing folder, a nested path, a folder of ignored files alone, a listed folder that exists), tests/functional/test_about_region_refused.py (the command: exit 2, the line, the key not written, and a good value set) and tests/functional/test_mcp_config_regions.py (the tool config_set sets the key and answers the same refusal as an error of the tool).\nRead only: src/flowgraph/mcp/record.py, src/flowgraph/record/about.py\nOut of bounds: the list of the keys the tool config_set holds; fgraph config unset, which clears the key as any other; the root of the repository as a region; the pages (the next two Tasks)."
 check = "uv run pytest -q tests/about/test_regions.py tests/functional/test_about_region_refused.py tests/functional/test_mcp_config_regions.py"
 expected_output = "changed: src/flowgraph/about/regions.py and src/flowgraph/parser/command.py, so fgraph config set about.regions \"lib, nowhere\" exits 2 with the line fgraph: error: about.regions is \"lib, nowhere\": nowhere is no folder of the repository root, the key not written, and the tool config_set answers the same; its tests pass in tests/about/test_regions.py."
 created = 2026-12-22 14:58:52+00:00
 started = 2026-12-22 15:18:23+00:00
+completed = 2026-12-22 15:21:08+00:00
+commit = "d8ec1f52e94f488524e177c844a8feb1ce5a7d7e"
 
 [[tasks]]
 id = "T-2252"

@@ -1,0 +1,22 @@
+id = "U-0147"
+state = "backlog"
+title = "The words of the tracker, the output formats and the small closed sets of the source are each one Enum"
+description = "Decided by the developer on 2026-12-22 (yes), from the review of the closed sets of flowgraph (U-0142#1), as one item for the sets that are small. Move of src/flowgraph/task/refusal.py holds five of the six moves of the tracker; whether land joins it or the tracker has its own Enum is for the drafter. If the draft shows the item is too big for one landing, it is broken down by set, each a nested Upkeep that lands alone. Left out: the words of the outside service in src/flowgraph/tracker/azure_policy.py, which are its protocol; the words of git and of the commands in src/flowgraph/development; the keys of the configuration; keep and take and the other arguments of the tools of fgraph mcp, which wait on the measurement of the size of the listed tools; the kind, mark and side of a knowledge line (U-0127#2)."
+about = [
+    "model",
+    "tracker",
+    "drift",
+    "resolution",
+]
+complexity = "medium"
+created = 2026-12-22 09:51:45+00:00
+
+[criterion]
+given = "flowgraph on main, where these closed sets are tuples, frozensets or groups of str constants: the moves a tracker may ask (src/flowgraph/tracker/said.py), the fields of a drift written three times (src/flowgraph/tracker/pull_moves.py, src/flowgraph/tracker/pull.py, src/flowgraph/tracker/asked_text.py), the formats text and json as two constants in 6 modules beside two Enums of the same words, the parts of a Task defined twice with other words (src/flowgraph/work_item/amend.py, src/flowgraph/item/amend.py), and the kinds of edge of the graph (src/flowgraph/graph/read.py)"
+when = "fgraph tracker drift and fgraph tracker pull are run on the fake tracker with a drift of each field, each listing command is run with --format text and --format json, fgraph amend of each part of a Task and fgraph graph are run, and the gate"
+invariants = [
+    "Each command prints what it printed",
+    "A --format word, a part of a Task and a field of a drift that is none of its set are each refused as today, with the same line and exit status",
+    "Each of the sets named is one Enum, read wherever its words were written out; a set built from the members of an Enum is allowed, and a lone str constant stays",
+    "The gate passes with no expected text of a test changed",
+]

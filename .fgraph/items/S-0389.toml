@@ -35,3 +35,12 @@ output = "the line says it has no change of state"
 [[criterion.cases]]
 input = "a private function, its name opening with an underscore"
 output = "not listed"
+
+[[tasks]]
+id = "T-2220"
+state = "backlog"
+title = "Add the read of the aliases and the public functions of a module"
+description = "Changes src/flowgraph/about/signatures.py (new) and tests/about/test_signatures.py (new), the tests written first and seen failing. signatures_of reads, from the text of a module, its aliases (A = B | C and type A = B | C, with the names they join) and its public top-level functions, async included. Each function carries its name, its line and the names of its annotated parameters and of its return, in order, each once; a type parameter is replaced by the names of its bound. A private function and a method are not read; a source that is not valid Python raises SyntaxError. Not read: Union and Optional written as subscripts, quoted annotations, nested functions.\nRead only: src/flowgraph/about/model.py\nOut of bounds: the kin rule and the listing (the next Tasks)."
+check = "uv run pytest -q tests/about/test_signatures.py"
+expected_output = "created: src/flowgraph/about/signatures.py, with Alias, Signature, Read and signatures_of(source), and tests/about/test_signatures.py, whose tests pass."
+created = 2026-12-22 07:45:35+00:00

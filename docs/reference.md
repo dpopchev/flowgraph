@@ -4672,6 +4672,45 @@ fgraph about type --domains
 #   type is a file in 4 of the 5 packages with no class named after it in any: read as a role of a package and left out
 ```
 
+A folder of text files is read too (S-0396, Q-0033#2). A folder of a region named after the term by
+the same rule, with a number prefix dropped, that holds a `.tex` file at any depth is a domain of the
+term, the outermost one only: a folder inside it, as its figures, is no second domain, and its
+files are read as the folder's. Its home is the folder, `home  chapters/10_search/`, and its block
+lists, in place of a class, its headings, `\chapter`, `\section` and `\subsection`, starred or with a
+`[short]` title, then its labels, `\label`, each in the order they stand over its `.tex` files in
+path order, the first 10 of each and one line, `N more headings` or `N more labels`; a
+`\paragraph` and a `\subsubsection` are no heading, a heading or a label after a `%` that is not
+escaped is not listed, a `.tex` file git ignores is not read, and a folder with neither says `no
+heading and no label`. A folder of text files has no `states` and no `relates` line, and a folder
+that holds `.py` files too is one domain that shows its headings and labels and then the classes of
+its Python files. A repository whose regions hold no `.tex` file prints what it printed. In the
+JSON each home has the first 10 `headings` and `labels`, empty for a folder of Python alone, and
+`headings_folded` and `labels_folded`. For `fgraph config set about.regions "chapters, lib"` on a
+repository of text, a folder `chapters` that holds `10_search` of two `.tex` files and `20_validity`,
+and a package `lib/mathlib` with a module `search.py`:
+
+```sh
+fgraph about search --domains
+# search
+#   means  the walk over candidates
+#   domains (2)
+#     chapters/10_search
+#       home  chapters/10_search/
+#         headings
+#           Search
+#           The walk over candidates
+#         labels
+#           ch:search
+#           sec:walk
+#     lib/mathlib/search.py
+#       home  lib/mathlib/search.py
+#         Search
+#           query: str
+#           depth: int
+#       no other state
+#       relates to no other term
+```
+
 Of a term, `fgraph about TERM --through` lists, of a term, the live lines that are not open
 about it and about each term it is a kind of or part of, to any depth, newest first, each with the
 files it governs `(governs PATH)`, under `Terms` the terms above it with their edges, and under

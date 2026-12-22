@@ -19,3 +19,13 @@ invariants = [
     "A landing that changes no governed file prints no governed line, and the lines keep their place after the run lines and before the push",
     "fgraph brief and fgraph about print the lines that govern a file as they did",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "S-0399 is built first after F-0063, before the Enum items, and the Risk R-0001 is closed by the coordinator with the answer mitigated once S-0399 is verified on main. Every later landing prints the governed lines, so the ten items behind it land with fewer of them; R-0001 names S-0399 as the item it depends on, and the developer reopens the matter with a new Risk if a landing still prints too much. Not taken: keeping S-0399 tenth in the Backlog; keeping R-0001 open after its answer landed. Decided by the developer on 2026-12-22 (yes move s399 to the front and close r-0001 when verified)."
+noted = 2026-12-22 17:18:04+00:00
+side = "process"
+about = [
+    "landing",
+    "risk",
+]

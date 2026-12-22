@@ -71,3 +71,12 @@ description = "Changes src/flowgraph/about/domains_relations_text.py (new) and t
 check = "uv run pytest -q tests/about/test_domains_relations_text.py"
 expected_output = "created: src/flowgraph/about/domains_relations_text.py, with relation_text and relation_json, and tests/about/test_domains_relations_text.py, whose tests pass."
 created = 2026-12-22 09:02:56+00:00
+
+[[tasks]]
+id = "T-2231"
+state = "backlog"
+title = "Print the relations of each domain from fgraph about TERM --domains"
+description = "Changes src/flowgraph/about/domains_text.py: domains_text and domains_json take an optional mapping of the relations by the path of the domain, none by default. Changes src/flowgraph/about/domains_said.py: it reads relations_of once, with the names of the terms the store finds, and passes them on. Changes tests/functional/test_about_relations.py (new, plain, no xfail mark, written first and seen failing): the four cases of the criterion of S-0390 on its given repository, the packages order and invoice each with a module named after its term, the function billed(Order) -> Invoice in invoice, two names of order imported by invoice, and a third package parcel that names no type of either, with the terms order, invoice and parcel: invoice shows order with 2 names imported and billed  Order -> Invoice; order shows related by with the domain of invoice and billed; parcel says it relates to no other term; a function that names a type of a module that is the home of no term is not listed; and the JSON. Changes tests/functional/test_about_domains.py: every block of a domain with a class now ends in the line relates to no other term or in its relation lines, so the expected text of five tests gains it: the block a domain, the loose module, the home with no class named after the term, the domain with no change of state, and the moves with their types.\nRead only: src/flowgraph/about/domains_relations_text.py, src/flowgraph/about/domains_relations.py, tests/about/test_domains_text.py, tests/mcp/reads/test_about_domains_tool.py\nOut of bounds: the pages (the next Tasks)."
+check = "uv run pytest -q tests/functional/test_about_relations.py"
+expected_output = "created: tests/functional/test_about_relations.py, whose tests pass; changed: src/flowgraph/about/domains_text.py and src/flowgraph/about/domains_said.py, so the listing prints the relation lines under the block of each domain and its JSON gains the key relations, and tests/functional/test_about_domains.py."
+created = 2026-12-22 09:03:07+00:00

@@ -43,6 +43,9 @@ class AboutArguments(ToolArguments):
         description="true for what several edges reach; of a term, the live lines about it and "
         "its upper terms, their files and open work items",
     )
+    domains: bool = Field(
+        default=False, description="true, of a term, for its homes in each domain of the source"
+    )
 
 
 class KnowledgeArguments(ToolArguments):
@@ -96,7 +99,11 @@ def _knowledge(arguments: KnowledgeArguments) -> list[str]:
 def _about(arguments: AboutArguments) -> list[str]:
     ids = [arguments.id] if isinstance(arguments.id, str) else arguments.id
     command = ["about", *ids, "--format", "json"]
-    return [*command, "--through"] if arguments.through else command
+    return [
+        *command,
+        *(["--through"] if arguments.through else []),
+        *(["--domains"] if arguments.domains else []),
+    ]
 
 
 def _context(_: ToolArguments) -> list[str]:

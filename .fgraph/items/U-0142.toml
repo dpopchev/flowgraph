@@ -47,3 +47,16 @@ about = [
 supersedes = [
     "U-0142#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A function of flowgraph is named by its role, in four rules. A move, the pure function that returns a term in its next state, is a participle with the noun of what it returns, always with the noun: started_task, never a bare started, since a call outside its module does not say what was started. A pure function that edits a term and keeps its state takes the same form: amended_task, noted_feature. A move of a part inside its whole, which returns the whole, is with, the participle and the part: with_started_task. A command, the function that loads, calls the move and saves, is an active verb with the term it changes, start_feature, and with item where it takes the id of any kind: block_item. A check that returns no state is no move and reads as a question: feature_is_completed. The table agreed for U-0142, old name then new. Moves: started, blocked, unblocked, removed and completed of the Task module become started_task, blocked_task, unblocked_task, removed_task and completed_task; amended becomes amended_task; all_completed becomes completed_tasks; started_task of the work item module becomes with_started_task; handed_over becomes handed_work_item; still_open becomes open_work_item; make_answered_hazard becomes answered_hazard. Commands: start_feature_item and complete_feature_item become start_feature and complete_feature; block_named, unblock_named and remove_named become block_item, unblock_item and remove_item; reacted becomes react; the second completed_feature, the check of a landing, becomes feature_is_completed. The moves the listing folds away and any name the table does not hold follow the four rules, proposed by the drafter and agreed by the coordinator. The words of the command line, the text a command prints and the members of the Enum Move do not change. Not taken: active verbs for the moves, about 1500 references in the tests and a clash with the names of the commands; a bare participle where the module names the noun. Lifts the halt of U-0142 before its start. Decided by the developer on 2026-12-22 (yes go with the rules and the tables)."
+noted = 2026-12-22 16:07:06+00:00
+mark = "standing"
+side = "project"
+about = [
+    "move",
+    "action",
+    "domain",
+    "model",
+]

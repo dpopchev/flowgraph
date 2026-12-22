@@ -58,3 +58,15 @@ about = [
     "development",
     "worktree",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Most shapes two domains share under different names sit in classes no term names, so the listing of a term reaches few of them: the sample of the draft of S-0388, run on flowgraph 0.73.0 by the drafter sonnet-s0388 on 2026-12-22, finds 15 groups of one shape under two names (the set of the field names, 2 fields or more), and of the 82 terms 2 print a line for one, relation (Relations = RelationsFile of work_item) and invariant (Invariants = InvariantsFile of held); the one public name with several shapes in several domains, Answer, has no home, so no term prints the line of several shapes there. A term with no class named after it, as criterion, gets no comparison. Three readings of a shape were counted: the ordered names 14 groups, the set of names 15, the names with their annotations 6, which loses 9 true pairs since each annotation names the classes of its own domain. The reading added about 0.2 to 0.3 seconds to a run of about 3.5. For the developer to decide: whether a view with no term, every group of the repository, is wanted as a Story of its own. S-0388 is built as drafted, on the term alone. Kept open by the coordinator on 2026-12-22."
+noted = 2026-12-22 06:46:23+00:00
+mark = "open"
+side = "project"
+about = [
+    "term",
+    "model",
+    "domain",
+]

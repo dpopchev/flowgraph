@@ -37,13 +37,15 @@ commit = "c96d5cea17385dd4a82d11610d5d8ef0d4e39554"
 
 [[tasks]]
 id = "T-2291"
-state = "started"
+state = "completed"
 title = "Hold the kinds of edge of the graph as one StrEnum"
 description = "Adds src/flowgraph/edge_kind.py, a module beside the packages that imports nothing of flowgraph: EdgeKind, a StrEnum of the fifteen fixed kinds of edge in the order the graph document prints them.\nChanges src/flowgraph/graph/view.py (its tuple of the kinds goes; the order is that of the members), src/flowgraph/graph/read.py (the table of the ends, the acyclic kinds and its comparisons read members), src/flowgraph/graph/rules.py, src/flowgraph/graph/declared.py (its constant of the declared relation goes for the member, its value written where a key or a kind is a str), src/flowgraph/across/term_reach.py (its three constants go), src/flowgraph/about/term.py, src/flowgraph/shortfall/terms.py, src/flowgraph/shortfall/items.py and src/flowgraph/tracker/__init__.py (it must stay at 250 lines or fewer; the sample leaves it at 245).\nAn edge a user declared keeps its form, the text of the fixed kind followed by its name, and stays a str: it is told from a fixed kind as today, and a declared relation named like a fixed kind is never read as one.\nChanges tests/test_small_sets_written_once.py: the six tests, written first and seen failing.\nNothing printed changes. The headings and the labels a printed list holds, as those of src/flowgraph/about/touched.py and src/flowgraph/across/term_item.py, stay words where they are.\nRead only: tests/test_kinds_written_once.py, tests/test_subpackage_imports.py, src/flowgraph/work_kind.py, src/flowgraph/graph/side.py, src/flowgraph/about/touched.py, src/flowgraph/about/view.py, src/flowgraph/across/term_item.py, src/flowgraph/term/model.py\nOut of bounds: the kinds of node of the graph; the relation words of the term file; the tools of fgraph mcp; an edge stays three str; every expected text of a test."
 check = "uv run pytest -q -p no:cacheprovider tests/test_small_sets_written_once.py::test_edge_kind_holds_the_fifteen_kinds_in_the_order_the_document_lists_them tests/test_small_sets_written_once.py::test_an_edge_a_user_declared_is_told_from_a_fixed_kind_by_its_name tests/test_small_sets_written_once.py::test_the_graph_modules_write_no_kind_of_edge tests/test_small_sets_written_once.py::test_the_readers_of_the_edges_write_no_kind_of_edge tests/test_small_sets_written_once.py::test_a_quoted_kind_of_edge_is_found_in_a_comparison_a_tuple_and_a_dict_of_kinds tests/test_small_sets_written_once.py::test_the_term_reach_keeps_no_constant_of_its_own_for_a_kind_of_edge"
 expected_output = "new: src/flowgraph/edge_kind.py, the StrEnum EdgeKind of the fifteen kinds in the order the document lists them; changed: the modules of the graph, the term reach, the about of a term, the shortfall and the tracker that read its members; tests/test_small_sets_written_once.py with the six tests of the set."
 created = 2026-12-22 21:36:07+00:00
 started = 2026-12-22 21:38:56+00:00
+completed = 2026-12-22 21:43:19+00:00
+commit = "f65c7b3f193676f83dbf2689420a72d9a9681758"
 
 [[tasks]]
 id = "T-2292"

@@ -85,12 +85,13 @@ commit = "3212cc8fb93f43d984e14bd429aebd6e89f22bc3"
 
 [[tasks]]
 id = "T-2236"
-state = "backlog"
+state = "started"
 title = "Print the moves of a term under the heading states with the commands that run each"
 description = "Changes src/flowgraph/about/domains_moves_text.py: the heading reads states where it read changes state, the line no other state where it read no change of state, N more states where it read N more changes of state; under a move one line a command, run by, two spaces, its name, two spaces, the folder of its file, sorted by folder then name, 3 shown then N more commands; in the JSON each move holds run_by, a list of name and domain, empty for none; the updates gain nothing. Changes src/flowgraph/about/domains_said.py: it reads with_commands for the listed domains. Changes tests/functional/test_about_run_by.py (new, plain, no xfail mark, written first and seen failing): the nine cases of the criterion of S-0393 on its given repository, the function checked that throws the value away among them, the fold with 5 commands, and the JSON. Changes the expected texts of tests/about/test_domains_moves_text.py (with two new tests, of the run by lines and of the fold), tests/about/test_domains_text.py, tests/functional/test_about_domains.py and tests/functional/test_about_relations.py: the heading, the line no other state and N more states.\nRead only: src/flowgraph/about/domains_callers.py, src/flowgraph/about/domains_text.py\nOut of bounds: the pages (the next Tasks); the help of the flag and the description of the argument of the tool, which say neither phrase."
 check = "uv run pytest -q tests/functional/test_about_run_by.py"
 expected_output = "created: tests/functional/test_about_run_by.py, whose tests pass; changed: src/flowgraph/about/domains_moves_text.py (the heading states, the line no other state, N more states, the run by lines with their fold, run_by in the JSON of a move) and src/flowgraph/about/domains_said.py, which reads the commands."
 created = 2026-12-22 10:03:25+00:00
+started = 2026-12-22 10:08:07+00:00
 
 [[tasks]]
 id = "T-2237"

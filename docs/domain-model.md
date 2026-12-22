@@ -1056,7 +1056,11 @@ its count and each linked item is one line, its id, its bucket and its title.
   and a type whose name matches a term while its module is named after another. A module
   that is not valid Python is left out and named on the error stream.
   `fgraph about TERM --domains` reads the same name rule across the domains (S-0387, Q-0032#7,
-  Q-0033#2): the files git tracks under `src/` are read, a domain is the package that holds a
+  Q-0033#2): the files git does not ignore under the regions of about.regions, `src/` while it is
+  not set, are read (S-0395), as the files of `src/` are, a number prefix of a folder or a file as
+  `10_` is dropped before it is matched to a term, a region that is no folder directly under the
+  repository root is refused at `fgraph config set`, a repository with no file in a region says so
+  in one line, a domain is the package that holds a
   home, a folder named after the term is its own domain, and the definition a domain holds is the
   class named after the term with its fields in order. It lists the first 10 domains and folds the
   rest to a count, stores nothing, and a name that more than half the packages of the region hold
@@ -4569,7 +4573,7 @@ development too.
   `git.commit`, `development.enabled`, `development.parallel`,
   `development.merge`, `development.gate`, `development.driver`,
   `development.mode`, `development.branch_max`, `development.approver`,
-  `development.test_paths`, `development.shared_paths`, `development.lint`,
+  `development.test_paths`, `development.shared_paths`, `development.lint`, `about.regions`,
   `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `delivery.install_at`, `delivery.main`, `delivery.approver`, `limits.started`, `limits.agent`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed`, `status.risks`, `status.inbox`,
   `status.outside`, `watch.buckets`, `time.zone`, `tracker.name` and the six `tracker.type-KIND`, the four `tracker.state-BUCKET`, `tracker.state-backlog-also`, `tracker.state-in-progress-also`, `tracker.state-completed-also` and `tracker.state-removed-also` (each none unless set: the further states read as that bucket), the six `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, `tracker.resolution-text` (by default `ask`), `tracker.team`, each named dotted, its

@@ -4545,10 +4545,19 @@ fgraph about src/gate.py --through
 #   lane  a path of work at one time  (gate part of lane)
 ```
 
-Of a term, `fgraph about TERM --domains` lists each domain of the source region that holds a
-home of the term (S-0387). A domain is a package under `src/` at any depth, told from the files
+Of a term, `fgraph about TERM --domains` lists each domain of the regions that hold a home of the
+term (S-0387). The regions are the folders `about.regions` lists, `src` while it is not set
+(S-0395): `fgraph config set about.regions "chapters, lib"` reads those two folders of the
+repository root as `src/` is read, with the files git does not ignore, `fgraph config show` lists
+the key as `about.regions = "src"` until it is set, and a region that is no folder directly under
+the repository root, or a folder of ignored files alone, is refused with exit 2, the key left
+unwritten. A number prefix of a folder or a file, as `10_`, `43-` or `01.`, is dropped before its
+name is matched to a term, so `10_search` is a home of `search`; a region folder named after the
+term is itself the home. Where no region holds a file the listing is one line, `no region: no file
+in src/ (about.regions lists the regions)`, with exit 0. The tool config_set of fgraph mcp sets
+the key. A domain is a package under a region at any depth, told from the files
 git tracks: the package that holds the home, and a folder named after the term is its own domain;
-a loose module of the top package, the one folder of `src/` when it holds only one, is its own
+a loose module of the top package, the one folder of a region when it holds only one, is its own
 domain, printed as the path of its file. A home is a `.py` file or a folder named after the
 term by the name rule of `fgraph shortfall`, and the shape the term has there is the class named
 after it with its fields in their order, the members of an Enum in their place. The listing opens
@@ -6739,6 +6748,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `development.test_paths` | paths of the tests, separated by commas                  | `fgraph config set development.test_paths "tests/, spec/"` |
 | `development.shared_paths` | paths two started work items may both name, separated by commas | `fgraph config set development.shared_paths "README.md, docs/"` |
 | `development.lint`     | a command line, run by a completion with the files of the Task put in place of `{files}`, else appended | `fgraph config set development.lint 'make lint FILES="{files}"'` |
+| `about.regions`        | folders of the repository root, separated by commas        | `fgraph config set about.regions "chapters, lib"` |
 | `delivery.push`        | `true` or `false`                                          | `fgraph config set delivery.push true`            |
 | `delivery.tag`         | `feature-close`, `close` or `none`                         | `fgraph config set delivery.tag close`            |
 | `delivery.bump`        | a command line that holds `{version}`                      | `fgraph config set delivery.bump "make bump V={version}"` |

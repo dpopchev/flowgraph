@@ -90,6 +90,8 @@ def _can_start(line: Line) -> bool:
             return line.held > 0 and not line.waits_for
         case WorkItemRow():
             return not line.waits_for
+        case _ as unreachable:
+            assert_never(unreachable)
 
 
 def _in_backlog(row: Line) -> bool:

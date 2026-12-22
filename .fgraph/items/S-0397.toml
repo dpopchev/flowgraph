@@ -41,3 +41,13 @@ description = "Changes src/flowgraph/about/domains_relations_text.py: under the 
 check = "uv run pytest -q tests/about/test_domains_relations_text.py -k field"
 expected_output = "changed: src/flowgraph/about/domains_relations_text.py, which writes a line a field, as the class, the field and its annotation, and the keys of the fields in the JSON; tests/about/test_domains_relations_text.py with their tests."
 created = 2026-12-22 22:49:05+00:00
+
+[[tasks]]
+id = "T-2295"
+state = "backlog"
+title = "Show the relation a field holds through the command"
+description = "Adds tests/functional/test_about_fields.py, a test alone, which passes on its first run since the two Tasks before it built what it shows. It builds the Given of the Story on the fake of git: a package order whose class Order holds the fields id, invoice and note, a package invoice with its class and its id, and a package parcel that nothing relates. It asserts, through the command: the listing of order line for line, with invoice under relates and the field under it; the listing of invoice line for line, with the domain of order under related by; that the id of its own term and the note list nothing; that a type inside a tuple, a list, an optional and a union is read; that a function and a field that relate the same two terms are one term line; that parcel prints its one line of no relation; and the keys of the fields in the JSON of both sides. The two line-for-line listings are the example block the reference page shows.\nRead only: src/flowgraph/about/domains_said.py, tests/functional/command.py, tests/functional/fake_git.py\nOut of bounds: the pages (the next Task); any file of the source."
+check = "uv run pytest -q tests/functional/test_about_fields.py"
+guard = true
+expected_output = "new: tests/functional/test_about_fields.py, which runs fgraph about TERM --domains on the made-up repository of an order and an invoice and asserts its lines."
+created = 2026-12-22 22:49:06+00:00

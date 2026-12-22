@@ -36,13 +36,15 @@ commit = "3f9c8d5ad189067abfdfe59ddacc29d7851bb50f"
 
 [[tasks]]
 id = "T-2264"
-state = "started"
+state = "completed"
 title = "Describe the governed line of a landing in the reference page and the domain model"
 description = "Changes docs/reference.md: the paragraph of the lines a landing prints after its run lines quotes the line as governed: <ref> governs <paths>, keep it or replace it: <first sentence>, one for each live standing decision, <paths> being the paths it governs that the landing changed, separated by commas, the first five and then and <n> more; a folder is named as the folder.\nChanges docs/domain-model.md: the sentence of the module of the governed lines says the same in its own words, with the same quoted line.\nThe last Task: its commit runs the gate, so it also names the files of the first Task, changed here only to fix what the gate refuses: src/flowgraph/command/land_governed.py, src/flowgraph/parser/land_command.py and tests/functional/test_land_governed.py.\nRead only: docs/agents.md, tests/functional/test_page_links.py, tests/functional/test_reference_headings.py\nOut of bounds: the guides and README.md, which do not quote the line; the skill of the agents, which lives outside this repository."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"governs <paths>, keep it or replace it\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"governs <paths>, keep it or replace it\""
 expected_output = "changed: docs/reference.md and docs/domain-model.md, which say a landing prints one governed line for each standing decision, with the paths it governs that the landing changed, the first five and then a count."
 created = 2026-12-22 17:50:22+00:00
 started = 2026-12-22 18:22:55+00:00
+completed = 2026-12-22 18:27:26+00:00
+commit = "fff39870a15b8064a13a525638ef24d83c75ec7e"
 
 [[knowledge]]
 kind = "decision"

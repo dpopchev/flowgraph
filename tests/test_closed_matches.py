@@ -31,6 +31,7 @@ def _closed(module: str, function: str) -> bool:
 
 CLOSED = [
     pytest.param("across/term_document.py", "terms_output", id="terms_format"),
+    pytest.param("shortfall/document.py", "shortfall_output", id="shortfall_format"),
 ]
 
 

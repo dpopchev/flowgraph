@@ -18,3 +18,12 @@ observed = "fgraph about parcel --domains exits 0 and prints under the line \"se
 expected = "fgraph about parcel --domains exits 0 and prints under the line \"sent  Parcel -> SentParcel\" the line \"run by  toss_parcel  src/desk\". A function that calls the move sent itself as a statement and throws its value away is still named under no run by line."
 steps = "git init -q -b main .\nmkdir -p src/parcel src/desk\nprintf 'class Base:\\n    id: str\\n\\n\\nclass Parcel(Base):\\n    weight: int\\n\\n\\nclass SentParcel(Base):\\n    at: str\\n\\n\\ndef sent(parcel: Parcel) -> SentParcel:\\n    return SentParcel()\\n' > src/parcel/parcel.py\nprintf 'from parcel.parcel import Parcel, sent\\n\\n\\ndef _toss(id: str) -> None:\\n    gone = sent(Parcel())\\n    print(gone)\\n\\n\\ndef toss_parcel(id: str) -> None:\\n    _toss(id)\\n' > src/desk/desk.py\ngit add -A\ngit commit -q -m init\nfgraph init\nfgraph add term parcel --means \"A parcel of the shop.\"\nfgraph about parcel --domains"
 seen_on = "8eb2abb5e"
+
+[[tasks]]
+id = "T-2245"
+state = "backlog"
+title = "Read the return annotation of a private function in the read of the calls"
+description = "Changes src/flowgraph/about/signatures.py: the private read of one signature is made public as signature_of, nothing else. Changes src/flowgraph/about/calls.py: a private top-level function is read with its signature, where it carried one of no types. Changes tests/about/test_calls.py: one test, written first and seen failing, with annotated in its name: a private function has the type it returns read when it is annotated. Nothing printed changes.\nRead only: src/flowgraph/about/domains_moves.py\nOut of bounds: the calls that stand as a statement (the next Task)."
+check = "uv run pytest -q tests/about/test_calls.py -k annotated"
+expected_output = "changed: src/flowgraph/about/signatures.py, whose read of one signature is public as signature_of, src/flowgraph/about/calls.py, where a private function carries the names its return holds, and tests/about/test_calls.py, whose test with annotated in its name passes."
+created = 2026-12-22 12:02:45+00:00

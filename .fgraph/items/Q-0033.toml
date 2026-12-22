@@ -1,5 +1,5 @@
 id = "Q-0033"
-state = "started"
+state = "completed"
 title = "How fgraph reads a term across domains, with its definition and its actions in each, is decided"
 description = "The request as the developer confirmed it on 2026-12-22 (yes the rewrite is what I mean), which replaces the readings of Q-0032 on the naming cases and on what an action is: Given a vocabulary whose terms are implemented in several domains (a domain is a self-sufficient module: a subpackage of the source folder by default, or a folder of another region the developer configures, as a chapter of a paper), fgraph reads each domain and shows for a term which domains implement it and under what name; where two domains define the same term differently; where two domains share one definition under different terms; and the actions of each domain, those that change the state of a term and those that relate two terms. One command lists this, in flowgraph and in the paper repository, with nothing configured for the source folder. Q-0032 showed the finding of the modules, the regions and the read that stops no landing; it did not try a state change, a relation between two terms, one definition under two names, or a definition a domain. For this Spike to settle by trying each reading on both repositories, read only, and showing its listings: what a definition is (the meaning sentence of the vocabulary, or the shape of the code: the fields of a class, the signature of a function); how a domain is told (each folder at the top of a region, or each package at any depth); how an action that changes the state of a term is found (a function that takes a type of the term and returns another type of the same module); how an action that relates two terms is found (a function whose signature names types of two terms, an import between their modules, or a relation term of the vocabulary); what a variant of a term is (read by the coordinator as the version a domain holds of a term, not yet confirmed by the developer); how the vocabulary would hold a definition a domain where today a term holds one meaning; and which words become terms (domain, region, home, action, variant), each with its proposed meaning and relation. The paper repository is the unpublished work of the developer: nothing of its text, titles, authors, results or file contents enters the record or a commit, and the note of the Spike names it by shape alone. The Spike does not land by itself: the coordinator shows the developer the listings and the proposed decision, and the developer decides.\nfalsified by: no reading of a definition or of an action gives a listing the developer recognises, or the listings run past one screen a term, or the paper repository gives nothing for two of its three terms.\nbudget: three hours, two repositories, three terms each."
 about = [
@@ -9,11 +9,15 @@ about = [
 complexity = "medium"
 created = 2026-12-22 02:44:02+00:00
 started = 2026-12-22 02:51:54+00:00
+completed = 2026-12-22 04:55:02+00:00
 agent = "sonnet-q0033"
+commit = "1a9ed1713"
 filed_during = "Q-0032"
 
 [criterion]
 hypothesis = "If fgraph reads each domain, a self-sufficient module of a region, for the names, the types and the functions of the terms, then for three terms of flowgraph and three of the paper repository one listing a term shows the domains that implement it and its name in each, the terms two domains define differently, the definitions two domains share under different terms, and the actions of each domain, those that change the state of a term and those that relate two terms, each listing within one screen and recognised by the developer"
+decision = "fgraph reads a term across domains from the code, and stores nothing a domain: a domain is a package of the source region, or a folder of a configured region, at any depth; the definition a domain holds of a term is the shape of its code there, the fields of the class named after the term and the signatures of the functions that return it, while the vocabulary keeps the one meaning of the term. Names are never merged: one shape under two names in two domains is listed together and stays two names, and one name with two shapes is listed apart and stays one term. An action belongs to a domain and is of two kinds: one that changes the state of a term is a function that takes a type of the domain and returns a kin type of it, and one that relates two terms is a function whose signature names types of both, listed with the count of the imports between their modules. A long list of homes is folded to a count, and no rule says yet whether a name every package holds, as model, is a role or a term. The run on three terms of flowgraph and three of a repository of text chapters gave each listing but one within a screen; a text folder gives a thin definition, a heading and its labels, and a term with no states lists no change of state. Not taken: a definition a domain kept in the vocabulary, added when a clash is met that the developer wants written down; the word variant as a term, which names nothing the listing a domain does not show. Decided by the developer on 2026-12-22 (yes)."
+answer = "yes"
 
 [[tasks]]
 id = "T-2199"
@@ -37,6 +41,19 @@ side = "project"
 about = [
     "term",
     "model",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph reads a term across domains from the code, and stores nothing a domain: a domain is a package of the source region, or a folder of a configured region, at any depth; the definition a domain holds of a term is the shape of its code there, the fields of the class named after the term and the signatures of the functions that return it, while the vocabulary keeps the one meaning of the term. Names are never merged: one shape under two names in two domains is listed together and stays two names, and one name with two shapes is listed apart and stays one term. An action belongs to a domain and is of two kinds: one that changes the state of a term is a function that takes a type of the domain and returns a kin type of it, and one that relates two terms is a function whose signature names types of both, listed with the count of the imports between their modules. A long list of homes is folded to a count, and no rule says yet whether a name every package holds, as model, is a role or a term. The run on three terms of flowgraph and three of a repository of text chapters gave each listing but one within a screen; a text folder gives a thin definition, a heading and its labels, and a term with no states lists no change of state. Not taken: a definition a domain kept in the vocabulary, added when a clash is met that the developer wants written down; the word variant as a term, which names nothing the listing a domain does not show. Decided by the developer on 2026-12-22 (yes). (answer yes)"
+noted = 2026-12-22 04:55:02+00:00
+mark = "standing"
+about = [
+    "term",
+    "model",
+]
+governs = [
+    "src/flowgraph/about/modelled.py",
 ]
 
 [[progress]]

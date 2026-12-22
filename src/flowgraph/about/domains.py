@@ -1,0 +1,97 @@
+"""The homes of a term in the domains of the source region: a pure read of the files (S-0387).
+
+A domain is a package of the region at any depth; a home is a file or a folder named after the
+term, read by the name rule of fgraph shortfall. The files are given as their texts.
+"""
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+from pathlib import PurePosixPath
+
+from flowgraph.about.model import types_of
+from flowgraph.about.modelled import ModelFile
+from flowgraph.shortfall.modules import normal
+from flowgraph.shortfall.parts import matches
+
+SOURCE = "src"
+
+
+@dataclass(frozen=True)
+class Home:
+    """A file or a folder named after the term, with the modules of it that define its class.
+
+    A folder path ends with a slash; files holds, in path order, each module of the home with a
+    class named after the term, and none when the home defines no such class.
+    """
+
+    path: str
+    files: tuple[ModelFile, ...]
+
+
+@dataclass(frozen=True)
+class Domain:
+    """A package of the region that holds homes of a term: its path from the top, its homes."""
+
+    path: str
+    homes: tuple[Home, ...]
+
+
+def _kept(parts: tuple[str, ...]) -> bool:
+    """A path whose every name is read: names starting with _ or . are skipped."""
+    return not any(part.startswith(("_", ".")) for part in parts)
+
+
+def _shaped(term: str, path: str, text: str) -> ModelFile | None:
+    """The classes of a Python text named after the term; None for none or for no valid Python."""
+    try:
+        types = tuple(each for each in types_of(text) if matches(each.name, term))
+    except SyntaxError, ValueError:
+        return None
+    return ModelFile(path, types) if types else None
+
+
+def _folders(wanted: str, paths: list[tuple[str, ...]]) -> set[tuple[str, ...]]:
+    """The outermost folders below src/ named after the term, by the parts of their paths."""
+    found = {
+        parts[:size]
+        for parts in paths
+        for size in range(2, len(parts))
+        if normal(parts[size - 1]) == wanted
+    }
+    return {each for each in found if not any(each[:size] in found for size in range(2, len(each)))}
+
+
+def homes_of(term: str, texts: Mapping[str, str]) -> list[Domain]:
+    """The domains that hold a home of the term, by path, each with its homes, from the texts.
+
+    The texts are by path from the top of the work tree, every file git tracks. Only .py files
+    under src/ are read; a name starting with _ or . is skipped, a file in a folder named after
+    the term is read as that folder's, and a file that is not valid Python holds no class.
+    """
+    wanted = normal(term)
+    paths = sorted(
+        parts
+        for parts in (PurePosixPath(path).parts for path in texts)
+        if parts[0] == SOURCE and parts[-1].endswith(".py") and _kept(parts)
+    )
+    folders = _folders(wanted, paths)
+    held: dict[str, list[Home]] = {}
+    for folder in sorted(folders):
+        files = [
+            _shaped(term, "/".join(parts), texts["/".join(parts)])
+            for parts in paths
+            if parts[: len(folder)] == folder
+        ]
+        home = Home("/".join(folder) + "/", tuple(each for each in files if each))
+        held.setdefault("/".join(folder), []).append(home)
+    for parts in paths:
+        if normal(PurePosixPath(*parts).stem) != wanted:
+            continue
+        if any(parts[: len(folder)] == folder for folder in folders):
+            continue
+        path = "/".join(parts)
+        shaped = _shaped(term, path, texts[path])
+        held.setdefault("/".join(parts[:-1]), []).append(Home(path, (shaped,) if shaped else ()))
+    return [
+        Domain(path, tuple(sorted(held[path], key=lambda each: each.path))) for path in sorted(held)
+    ]

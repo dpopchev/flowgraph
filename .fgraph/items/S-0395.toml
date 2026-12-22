@@ -96,3 +96,28 @@ created = 2026-12-22 14:59:26+00:00
 started = 2026-12-22 15:23:08+00:00
 completed = 2026-12-22 15:38:00+00:00
 commit = "6884c2b21b4a9b7f842ca43dccc78aa1894e3870"
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph about TERM --domains lists each domain of the regions that holds a home of the term, read from the files git does not ignore and never from the disk, and writes nothing. The regions are the folders the key about.regions lists, separated by commas, each a folder directly under the repository root; not set, the key reads as src, and set, only the listed regions are read, src among them when it is listed. fgraph config set and the tool config_set of fgraph mcp refuse a value that lists a folder that is not one, a nested path and a folder of ignored files alone among them, with the line about.regions is \"VALUE\": NAME is no folder of the repository root, exit 2, the key not written; the tool may set the key, since it changes no landing. A repository whose regions hold no file prints no region: no file in src/ (about.regions lists the regions), exit 0. A number prefix, digits and then one of _ . -, is dropped from a folder name and a file stem before it is matched to a term, never from a class or a term. A home is a Python file or the outermost folder named after the term by the name rule of shortfall; a file home makes its package the domain, a folder home is its own domain, and a loose module of the top package of a region, or of the region where it holds several folders, is its own domain by the path of its file. The shape of a home is the class named after the term with its fields; a home with none says so and lists by name the public classes it defines, the first 10 and then a count. A name that more than half the packages of the region hold as a file is read as a role of a package: each domain that holds it with no class named after the term is left out and counted in one line. An import is resolved under each region, and where two regions hold a package of one name the first in path order is read. A file that is not valid Python is warned of on the error stream. The domains are sorted by path and folded after 10; a term with no home prints one line at exit 0; the flag is not given beside --through; the tool about of fgraph mcp answers the same listing as JSON. Rests on Q-0032#7 and S-0391#1; replaces S-0392#1, which read the source folder alone. Not taken: the root of the repository as a region; a region nested below the root; strictly tracked files. Decided by the developer on 2026-12-22 (go); landed with S-0395."
+noted = 2026-12-22 15:48:55+00:00
+mark = "standing"
+side = "project"
+about = [
+    "term",
+    "domain",
+    "region",
+    "home",
+    "model",
+    "configuration",
+]
+governs = [
+    "src/flowgraph/about/domains.py",
+    "src/flowgraph/about/domains_text.py",
+    "src/flowgraph/about/domains_role.py",
+    "src/flowgraph/about/regions.py",
+    "src/flowgraph/record/about.py",
+]
+supersedes = [
+    "S-0392#1",
+]

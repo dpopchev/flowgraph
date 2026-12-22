@@ -1,5 +1,5 @@
 id = "S-0391"
-state = "backlog"
+state = "started"
 title = "A region the configuration lists is read by fgraph about TERM --domains as the source folder is, a folder of text files included"
 description = "The Story that makes the listing work in the paper repository of the developer, whose chapters are self-sufficient folders and whose code is a library beside them. Governed by Q-0032#7 (a region is a folder the configuration lists, a number prefix is dropped, the files are those git tracks, a module outside Python is the folder named after the term) and Q-0033#2 (a text folder gives a thin definition, a heading and its labels). The name of the key is the drafter's to propose with the keys of the configuration as they are. The tool config_set of fgraph mcp sets the key, since it changes no landing. The pages name the key and show a repository of text. Its criterion is rewritten in Backlog if the listing of S-0387 shows another form. Left out: other text formats than the one of the paper, until one is met; a make target as an action; the contents of the paper repository, which never enter a test or a page."
 parent = "F-0063"
@@ -13,6 +13,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-22 04:57:11+00:00
+started = 2026-12-22 17:19:07+00:00
+agent = "sonnet-s0391"
 depends_on = [
     "S-0387",
     "S-0395",

@@ -1,3 +1,6 @@
 name = "domain"
 meaning = "A self-sufficient module of a repository that implements terms: a package of the source region or a folder of a configured region."
 added = 2026-12-22 04:55:23.924753+00:00
+part_of = [
+    "region",
+]

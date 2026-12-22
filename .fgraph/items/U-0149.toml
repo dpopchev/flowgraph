@@ -1,0 +1,25 @@
+id = "U-0149"
+state = "backlog"
+title = "Every argument of a tool of fgraph mcp that takes a closed set of words is typed by its Enum, with the listed tools at the size they have"
+description = "From the open finding U-0142#2 and its measurement of 2026-12-22 (sonnet-u0142, read-only, samples kept as patches in the scratch folder of the session): an argument typed by an Enum grows the listed tools by about 143 characters a tool, since each tool carries its own definitions and the docstring of the Enum, about 2600 for all against a ceiling with no room; with the reference resolved inline where the tool is listed (about 15 lines in the module that lists the tools) the size is the same to the byte, measured on place, note and knowledge, and the refusal of a wrong word is unchanged. TermOf and Category are plain Enums today and become StrEnums first, since the commands are built from the word of the member. Governed by U-0143#1 (a closed set is one Enum) and B-0154#2 (the ceiling of the listed tools). Filed as the finding says, once the measurement showed the size holds; the developer asked for the measurement on 2026-12-22 (go with all suggestions). Left out: the edge models of the held files; the kind and mark of a knowledge line in the file itself; any new argument."
+about = [
+    "mcp-server",
+    "model",
+]
+complexity = "medium"
+created = 2026-12-22 16:35:31+00:00
+depends_on = [
+    "U-0143",
+]
+filed_during = "U-0142"
+
+[criterion]
+given = "flowgraph on main after U-0143, where 18 arguments of the tools of fgraph mcp take a closed set of words and are typed by a Literal or by str: the answer of verify and of tracker_pull, the kind, the mark and the side of note and of knowledge, the side of place and of amend, the complexity of the six tools that take it, and the category of amend and of terms; and the listed tools measure exactly their ceiling"
+when = "the tools are listed and each of those tools is called with a word of its set and with a word outside it, and the gate"
+invariants = [
+    "Each of the 18 arguments is typed by a StrEnum of the source, one Enum a set of words, and no Literal of more than one member is left in the arguments of the tools",
+    "The listed tools are the same text to the byte, since the schema of an Enum is written inline where the tool is listed, so the ceiling of their size is not raised",
+    "A call with a word of the set runs the command as today, and a call with a word outside it is refused with the line of today, as the arguments of place are refused: side: Input should be 'project' or 'process'",
+    "An argument that takes the words of a set and more, as the kind of relate, which takes the relation terms of the record too, keeps its type str and says so in one line of the test that lists the arguments",
+    "The gate passes with no expected text of a test changed",
+]

@@ -20,6 +20,11 @@ depends_on = [
     "S-0387",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at c4d0e1349 in two throwaway repositories, each invariant once. 1: with about.regions = \"lib\", fgraph about search --domains prints domains (2), lib/mathlib/10_search (home lib/mathlib/10_search/, no class named search, defines Step) and lib/mathlib/search.py (Search with query: str and depth: int). 2: fgraph about parcel --domains prints under lib/mathlib/parcel the states line sent  Parcel -> SentParcel with run by  toss_parcel  lib/mathlib/desk and related by  lib/mathlib/invoice with billed  Parcel -> Invoice; fgraph about invoice --domains prints relates, parcel  1 name imported, billed  Parcel -> Invoice. 3: lib/mathlib/build/search.py, ignored by the .gitignore, is in no listing. 4: with the key not set, fgraph config show prints about.regions = \"src\" and a repository with src/parcel and lib/parcel lists src/parcel alone; a repository with neither prints no region: no file in src/ (about.regions lists the regions), exit 0. 5: fgraph config set about.regions \"lib, nowhere\" prints fgraph: error: about.regions is \"lib, nowhere\": nowhere is no folder of the repository root, exit 2, and the nested lib/mathlib is refused the same way, exit 2; the key still reads \"src\" after both. 6: the tool config_set of the server of main answers the value nowhere with isError and the same line, and the value lib with set about.regions = \"lib\", which fgraph config show then prints. Gate: 13200 passed."
+on = 2026-12-22 15:48:33+00:00
+
 [criterion]
 given = "A repository with no source folder, whose folder lib holds a Python package with a module named search, which holds the class Search with fields, and a folder named 10_search, and a record whose vocabulary holds the terms search and validity"
 when = "the regions are set to lib with fgraph config set, and fgraph about search --domains is run"

@@ -72,12 +72,13 @@ commit = "5cf2efbd7acbf31fa22ce4825b952eebbf5420f2"
 
 [[tasks]]
 id = "T-2210"
-state = "backlog"
+state = "started"
 title = "Add the listing of a term with a name read as a role of a package left out"
 description = "Changes src/flowgraph/about/domains_role.py (new) and tests/about/test_domains_role.py (new), the tests written first and seen failing. listing_of(term, texts) returns the Listing: the domains, the Role when the rule applies, and the unread files. The rule: a name that more than half the packages of the region hold as a file is read as a role of a package, and each domain that holds it as a file with no class named after the term is dropped and counted; where no domain is dropped the role is None. A package of the region is a folder under the source folder that holds kept Python files directly in it; a file whose name opens with an underscore or a dot is not counted, and neither the source folder nor the top package is a package. Role holds the count of packages that hold the name, the count of the packages, and the count left out. Tests: a name in 4 of 5 packages with no class in any is left out whole; one in exactly half is kept; a name most packages hold where one holds the class keeps that domain and counts the others; a term in one package has no role.\nRead only: src/flowgraph/about/domains.py, src/flowgraph/shortfall/modules.py\nOut of bounds: the text and the command (the next Tasks); a list of roles a developer sets by hand."
 check = "uv run pytest -q tests/about/test_domains_role.py"
 expected_output = "created: src/flowgraph/about/domains_role.py, with the pure read listing_of and the types Role and Listing, and tests/about/test_domains_role.py, whose tests pass."
 created = 2026-12-22 05:54:40+00:00
+started = 2026-12-22 06:00:01+00:00
 
 [[tasks]]
 id = "T-2211"

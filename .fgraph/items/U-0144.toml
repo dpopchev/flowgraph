@@ -1,5 +1,5 @@
 id = "U-0144"
-state = "started"
+state = "completed"
 title = "The six kinds of item are written once, in the Enum WorkKind"
 description = "Decided by the developer on 2026-12-22 (yes), from the review of the closed sets of flowgraph (U-0142#1). The form to remove, as src/flowgraph/graph/read.py has it: WORK_ITEMS = frozenset of four quoted kinds, the same words as the members of an Enum that exists. A tuple built from the members of the Enum, for the choices of a parser or an order of printing, is allowed. The draft counts the comparisons exactly and says where a kind is a str of a view row, which stays. Left out: the fields of view rows and of the rows of the tracker typed str; the arguments of the tools of fgraph mcp; the keys of the configuration, whose names are the words of a file."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "medium"
 created = 2026-12-22 09:51:39+00:00
 started = 2026-12-22 19:27:36+00:00
+completed = 2026-12-22 19:52:01+00:00
 agent = "sonnet-u0144"
+commit = "50b08dd9e"
 
 [criterion]
 given = "flowgraph on main, where the kinds feature, story, upkeep, bug, spike and risk are written out as a tuple or a frozenset in src/flowgraph/graph/read.py, src/flowgraph/shortfall/items.py, src/flowgraph/tracker/plan.py and src/flowgraph/record/config_key.py, with about 25 comparisons to a quoted kind, while the Enum WorkKind of src/flowgraph/parser/untagged.py is used once; and a record that holds one item of each kind"

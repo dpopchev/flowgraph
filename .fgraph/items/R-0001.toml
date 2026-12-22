@@ -7,6 +7,9 @@ about = [
     "model",
 ]
 created = 2026-12-16 08:22:32+00:00
+depends_on = [
+    "S-0399",
+]
 
 [criterion]
 trigger = "most landings print a warning of an unsaid change or a governed file"

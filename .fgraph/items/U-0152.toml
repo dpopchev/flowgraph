@@ -1,0 +1,20 @@
+id = "U-0152"
+state = "backlog"
+title = "The output formats text, json and mermaid are one Enum, read by every command that takes --format"
+description = "The second nested Upkeep of U-0147, broken down by set as its description allows, after the draft of sonnet-u0147 on 2026-12-22. Governed by U-0143#1. The draft outlines three Tasks: the Enum with the terms and the shortfall; the family of status, show and flow; the brief, the about and the knowledge. The words text and json that name a part of a line and not a format (the said of a progress, of a verification and of a knowledge line, a key of the configuration, a file extension) stay, each allowed by name in the test that holds the source to it. Left out: the tools of fgraph mcp; the fields of a drift and the moves of the tracker (the nested Upkeep before); the parts of a Task, the kinds of edge and the answers of a Risk (U-0147)."
+about = [
+    "model",
+]
+complexity = "medium"
+created = 2026-12-22 20:21:16+00:00
+filed_during = "U-0147"
+
+[criterion]
+given = "flowgraph on main, where text and json are two constants in each of 6 modules (those of status, show, brief, about, knowledge and graph) beside the Enums TermsFormat and ShortfallFormat of the same words, and about 30 modules compare a format to them; and a record with a Feature, a Story with a Task, a term and a knowledge line"
+when = "each command that takes --format (status, flow, shortfall, terms, show, brief, about, knowledge, graph) is run with each format it takes and with one it does not, and the gate"
+invariants = [
+    "Each command prints what it printed, in each format",
+    "A --format word a command does not take is refused as today, with the same line, which names the formats of that command, and exit 2",
+    "The formats are one StrEnum in a module beside the packages; TermsFormat and ShortfallFormat are gone, and no module writes text or json as a format outside it; a command that takes one format alone keeps its lone constant",
+    "The gate passes with no expected text of a test changed, the import of one test aside",
+]

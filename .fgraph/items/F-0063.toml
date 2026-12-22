@@ -70,3 +70,14 @@ about = [
     "model",
     "domain",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A function that returns a term in its next state is a move, named for the state it returns, and the action that changes state is the command over it, named with an active verb; the listing of fgraph about TERM --domains heads the moves states and names under each the commands that run it. Why: a move as started_feature changes nothing, it is the one way the next state is built, by a command and by the loader of a file alike, so the heading changes state of S-0389 misleads. The term move is added, part of domain; action keeps its meaning. Filed as S-0393, which amends S-0389 and is built after S-0390 and before S-0391, and as U-0142 for the names of flowgraph that break the rule, which waits on the rule of the global rules and on a table of names the developer agrees. Not taken: renaming the moves of flowgraph to active verbs; the heading next states. Decided by the developer on 2026-12-22 (yes active verb is for the commands changing state; states is enough; looks good apply)."
+noted = 2026-12-22 09:21:43+00:00
+side = "project"
+about = [
+    "move",
+    "action",
+    "domain",
+]

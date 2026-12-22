@@ -1,0 +1,31 @@
+id = "S-0386"
+state = "backlog"
+title = "The tools config_set and config_unset of fgraph mcp refuse development.mode and git.commit"
+description = "Decided by the developer on 2026-12-22 (go with recommendations), from the open finding S-0385#1: after S-0385 the tool config_set still sets development.mode (branch or trunk) and git.commit (whether fgraph commits the record at all), which change how work lands as the 20 held keys do. The two join the one list of held keys both tools read, so the list holds 22. Governed by S-0385#2, S-0380#1 and S-0378#1, which stay but for the count. The agents page, the reference and the domain model name the two keys among the held ones. Left out: the borderline keys of S-0385#1, which stay with the tool: development.parallel, limits.started, development.branch_max, development.shared_paths, development.test_paths and development.driver; any change to the command line."
+about = [
+    "mcp-server",
+    "configuration",
+]
+complexity = "low"
+created = 2026-12-22 02:36:43+00:00
+filed_during = "S-0385"
+
+[criterion]
+given = "A record with the development on, development.mode branch and git.commit true, and a session connected to fgraph mcp"
+when = "the tool config_set or the tool config_unset is called with a key, or fgraph config set is typed with one"
+
+[[criterion.cases]]
+input = "the tool config_set with development.mode or git.commit and any value"
+output = "refused as an error of the tool, with the line of the held keys that says the key is the developer's to set and names fgraph config set; the value unchanged"
+
+[[criterion.cases]]
+input = "the tool config_unset with development.mode or git.commit"
+output = "refused as an error of the tool, with the line that says the key is the developer's to clear; the value unchanged"
+
+[[criterion.cases]]
+input = "the tool config_set with development.parallel, limits.started or status.backlog"
+output = "set, as today"
+
+[[criterion.cases]]
+input = "fgraph config set development.mode trunk on the command line"
+output = "set, as today"

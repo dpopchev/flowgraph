@@ -146,3 +146,17 @@ supersedes = [
     "F-0063#6",
     "F-0063#4",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled at the close of F-0063 on 2026-12-22: the environment of the checkout was not re-pointed again after the one draft of F-0063#3, since each of the seven drafts and builds after it ran uv with its own clone or worktree as the working directory and reported the path line of the checkout intact, a rule now in every spawn of the coordinator; and the word variant of Q-0033#3 stays out of the vocabulary until the developer needs it (the decision on F-0063 of the same day). Kept open on its item: S-0393#2, the old words in two docstrings and names of tests, which U-0142 renames. The cost of the listing, the relations held in data and the shapes no term names are the items U-0148, S-0397 and S-0398."
+noted = 2026-12-22 17:30:08+00:00
+side = "process"
+about = [
+    "feature",
+    "term",
+]
+supersedes = [
+    "F-0063#3",
+    "Q-0033#3",
+]

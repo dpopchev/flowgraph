@@ -32,13 +32,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2249"
-state = "started"
+state = "completed"
 title = "Add the key about.regions to the configuration"
 description = "Creates src/flowgraph/record/about.py: the frozen value About, its table AboutTable and the smart constructor make_about, for a new table [about] with the one key regions, a list of folders of the repository root separated by commas, spaces and a closing slash dropped; not set, it reads as src, a default and not none. It lives in a module of its own because src/flowgraph/record/config.py must stay at 249 lines or fewer.\nChanges src/flowgraph/record/config_key.py (the key ABOUT_REGIONS), src/flowgraph/record/config_file.py (the table about), src/flowgraph/record/config.py (the field about), src/flowgraph/record/config_text.py (its purpose line), src/flowgraph/record/config_refusal.py, src/flowgraph/record/config_none.py (a key of free text, so the value none is refused as S-0379 has it) and src/flowgraph/across/record_setting.py (its place in the keys fgraph config show lists, after development.lint and before delivery.push).\nChanges tests/record/config/test_config_regions.py (new, written first and seen failing), tests/across/test_show_config.py and tests/functional/test_config_command.py, whose lists of every key gain the new one.\nThe two tests of the keys named in the pages stay red until the Task of the reference page; they are not in this check.\nA sample of the whole Story is the patch the coordinator names in the spawn; it is read, never applied whole.\nRead only: src/flowgraph/mcp/record.py, tests/across/test_keys_in_docs.py\nOut of bounds: the list of the keys the tool config_set holds, which this key does not join; the read of the regions by the listing (the next Task); the refusal of a folder that does not exist (the third Task); the pages."
 check = "uv run pytest -q tests/record/config/test_config_regions.py tests/across/test_show_config.py tests/functional/test_config_command.py"
 expected_output = "created: src/flowgraph/record/about.py, which holds the table about and its one key; fgraph config show lists about.regions = \"src\" after development.lint and before delivery.push, and its tests pass in tests/record/config/test_config_regions.py."
 created = 2026-12-22 14:58:25+00:00
 started = 2026-12-22 15:00:13+00:00
+completed = 2026-12-22 15:05:54+00:00
+commit = "e2c41763af53a91b383de93080c7565dc70c50e0"
 
 [[tasks]]
 id = "T-2250"

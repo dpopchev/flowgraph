@@ -74,8 +74,9 @@ def _bound(
     return tuple(dict.fromkeys(name for each in wanted for name in bounds.get(each, (each,))))
 
 
-def _signature(node: ast.FunctionDef | ast.AsyncFunctionDef) -> Signature:
-    """The signature of a function: the names of its annotated parameters and of its return."""
+def signature_of(node: ast.FunctionDef | ast.AsyncFunctionDef) -> Signature:
+    """The signature of a function, public or private: the names of its annotated parameters and
+    of its return."""
     arguments = (*node.args.posonlyargs, *node.args.args, *node.args.kwonlyargs)
     taken = tuple(name for each in arguments for name in _names(each.annotation))
     return Signature(
@@ -88,7 +89,7 @@ def signatures_of(source: str) -> Read:
     body = ast.parse(source).body
     aliases = tuple(made for made in map(_alias, body) if made is not None)
     functions = tuple(
-        _signature(node)
+        signature_of(node)
         for node in body
         if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef)
         and not node.name.startswith("_")

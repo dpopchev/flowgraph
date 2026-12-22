@@ -11,13 +11,13 @@ text, and a source that is not valid Python raises SyntaxError.
 import ast
 from dataclasses import dataclass
 
-from flowgraph.about.signatures import Signature, signatures_of
+from flowgraph.about.signatures import Signature, signature_of, signatures_of
 
 
 @dataclass(frozen=True)
 class Caller:
-    """A function of the top level, public or private: its signature (a private one has no types
-    read), the names it calls and the attributes of names it calls, as pairs of the name and the
+    """A function of the top level, public or private: its signature, the types of a private one
+    read too, the names it calls and the attributes of names it calls, as pairs of the name and the
     attribute, nested functions included."""
 
     signature: Signature
@@ -67,7 +67,7 @@ def callers_of(source: str) -> tuple[Caller, ...]:
     for node in tree.body:
         if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
             names, attributes = _called(node)
-            made = signatures.get(node.name) or Signature(node.name, node.lineno, (), ())
+            made = signatures.get(node.name) or signature_of(node)
             found.append(
                 Caller(made, frozenset(names), frozenset(attributes), node.name in signatures)
             )

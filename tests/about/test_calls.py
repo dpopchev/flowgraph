@@ -75,6 +75,11 @@ def test_a_call_inside_the_arguments_of_a_compared_call_still_counts() -> None:
     assert (found[0].names, found[0].attributes) == (frozenset({"packed"}), frozenset())
 
 
+def test_a_private_function_has_the_type_it_returns_read_when_it_is_annotated() -> None:
+    found = callers_of("def _loaded(id: str) -> Parcel:\n    return packed(id)\n")
+    assert found[0].signature.gives == ("Parcel",)
+
+
 def test_a_source_that_is_not_valid_python_raises_syntax_error() -> None:
     with pytest.raises(SyntaxError):
         callers_of("def (\n")

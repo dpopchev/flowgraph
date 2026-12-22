@@ -77,6 +77,29 @@ def test_the_record_writes_no_state_nor_bucket() -> None:
     assert in_modules("record/config_key.py", "record/tracker.py") == {}
 
 
+def test_across_graph_item_tracker_and_development_write_no_state_nor_bucket() -> None:
+    assert (
+        in_modules(
+            "across/done_item.py",
+            "graph/view.py",
+            "item/risk_complete.py",
+            "tracker/__init__.py",
+            "tracker/new_lines.py",
+            "development/release_since.py",
+        )
+        == {}
+    )
+
+
+def test_no_module_of_the_source_writes_a_state_or_a_bucket() -> None:
+    names = sorted(
+        path.relative_to(PACKAGE).as_posix()
+        for path in PACKAGE.rglob("*.py")
+        if path.relative_to(PACKAGE).as_posix() not in OTHER
+    )
+    assert in_modules(*names) == {}
+
+
 def test_status_writes_no_state_nor_bucket() -> None:
     names = sorted(
         path.relative_to(PACKAGE).as_posix()

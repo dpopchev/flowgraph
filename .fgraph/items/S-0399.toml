@@ -1,0 +1,21 @@
+id = "S-0399"
+state = "backlog"
+title = "fgraph land prints one governed line for each standing line, with the files it governs"
+description = "Filed on the word of the developer of 2026-12-22 (go with all suggestions) as the answer to the Risk R-0001, the warnings of a landing are ignored because there are too many: the landing of S-0395 printed nine governed lines for seven standing lines, three of them one line repeated for three files, and the coordinator answers each by keep or replace. One line a rule is what is decided; a file is only where it shows. Left out: hiding a line; a limit to the count of the rules shown; the other warnings of a landing; any change to what a standing line governs."
+about = [
+    "landing",
+    "knowledge-line",
+]
+complexity = "medium"
+created = 2026-12-22 16:30:00+00:00
+
+[criterion]
+given = "A record whose started work item changed three files that one standing line governs and one file that a second standing line governs, every Task of it completed"
+when = "fgraph land of that work item is run"
+invariants = [
+    "The landing prints two governed lines, where it printed four: the first names the ref of the first standing line once, then its three files, then keep it or replace it and its summary",
+    "The second line reads as the line of one file reads today",
+    "A line that governs more than five changed files names the first five and a count of the rest",
+    "A landing that changes no governed file prints no governed line, and the lines keep their place after the run lines and before the push",
+    "fgraph brief and fgraph about print the lines that govern a file as they did",
+]

@@ -18,12 +18,10 @@ from flowgraph.record import Config, Parallel, Unlimited
 from flowgraph.record.layers import UNLIMITED, Development, Driver, Limit
 from flowgraph.status.buckets import BACKLOG_BUCKET
 from flowgraph.status.held_starts import Place, free_places, start_item
+from flowgraph.task import StateName
 from flowgraph.work_item import WorkItemRow
 
 type Line = WorkItemRow | FeatureRow
-
-# The state of a row in Backlog, as the record writes it.
-BACKLOG = "backlog"
 
 
 @dataclass(frozen=True)
@@ -100,7 +98,7 @@ def _in_backlog(row: Line) -> bool:
         case FeatureRow():
             return row.bucket == BACKLOG_BUCKET
         case WorkItemRow():
-            return row.state == BACKLOG
+            return row.state == StateName.BACKLOG
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -126,7 +124,7 @@ def _planned(line: Line, driver: Driver) -> bool:
         case WorkItemRow():
             return bool(line.tasks) and _asked(line, driver)
         case FeatureRow():
-            in_backlog = [item for item in line.work_items if item.state == BACKLOG]
+            in_backlog = [item for item in line.work_items if item.state == StateName.BACKLOG]
             return all(_asked(item, driver) for item in in_backlog) and all(
                 item.tasks for item in in_backlog[:1]
             )
@@ -145,7 +143,7 @@ def _startable_under(row: Line, driver: Driver) -> list[int]:
             return [
                 at
                 for at, item in enumerate(row.work_items)
-                if item.state == BACKLOG
+                if item.state == StateName.BACKLOG
                 and not item.waits_for
                 and item.tasks
                 and _asked(item, driver)

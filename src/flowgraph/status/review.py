@@ -9,27 +9,25 @@ from collections.abc import Iterable
 from typing import assert_never
 
 from flowgraph.feature import FeatureRow
-from flowgraph.task import TaskRow
+from flowgraph.task import StateName, TaskRow
 from flowgraph.work_item import STARTED, WorkItemRow
 
 type Line = WorkItemRow | FeatureRow
 
-# The state of a completed Task, as the record writes it.
-_COMPLETED = "completed"
-
-# The state of a removed Task, as the record writes it.
-_REMOVED = "removed"
-
 
 def counted(row: WorkItemRow) -> list[TaskRow]:
     """The Tasks of the row that count in its progress: every one that is not removed."""
-    return [task for task in row.tasks if task.state != _REMOVED]
+    return [task for task in row.tasks if task.state != StateName.REMOVED]
 
 
 def ready_for_review(row: WorkItemRow) -> bool:
     """True when the row is started, holds a Task not removed and each such Task is completed."""
     tasks = counted(row)
-    return row.state == STARTED and bool(tasks) and all(task.state == _COMPLETED for task in tasks)
+    return (
+        row.state == STARTED
+        and bool(tasks)
+        and all(task.state == StateName.COMPLETED for task in tasks)
+    )
 
 
 def review_ids(rows: Iterable[Line]) -> list[str]:

@@ -9,7 +9,7 @@ from collections.abc import Sequence
 from flowgraph.status.review import counted, ready_for_review
 from flowgraph.status.rows import BACKLOG
 from flowgraph.story import StoryRow
-from flowgraph.task import TaskRow
+from flowgraph.task import StateName, TaskRow
 from flowgraph.upkeep import UpkeepRow
 from flowgraph.work_item import BLOCKED, IN_PROGRESS, STARTED, FlowTimes, span_text
 
@@ -18,9 +18,6 @@ from flowgraph.work_item import BLOCKED, IN_PROGRESS, STARTED, FlowTimes, span_t
 # that can start the developer dropped on 2026-11-24 (S-0152).
 # A started work item whose Tasks are all completed.
 READY_FOR_REVIEW = "@"
-
-# The state of a completed Task, as the record writes it.
-COMPLETED = "completed"
 
 
 def work_item_lines(row: StoryRow | UpkeepRow) -> str:
@@ -101,7 +98,7 @@ def _held(row: StoryRow | UpkeepRow) -> str:
 def _progress(row: StoryRow | UpkeepRow) -> tuple[int, int]:
     """The Tasks completed of those that count in the progress of the row, and how many count."""
     tasks = counted(row)
-    return sum(task.state == COMPLETED for task in tasks), len(tasks)
+    return sum(task.state == StateName.COMPLETED for task in tasks), len(tasks)
 
 
 def waiting_line(line: str, waits_for: Sequence[str]) -> str:

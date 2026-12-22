@@ -77,6 +77,15 @@ def test_the_record_writes_no_state_nor_bucket() -> None:
     assert in_modules("record/config_key.py", "record/tracker.py") == {}
 
 
+def test_status_writes_no_state_nor_bucket() -> None:
+    names = sorted(
+        path.relative_to(PACKAGE).as_posix()
+        for path in (PACKAGE / "status").rglob("*.py")
+        if path.relative_to(PACKAGE).as_posix() not in OTHER
+    )
+    assert in_modules(*names) == {}
+
+
 def test_feature_work_item_and_the_frame_write_no_state_nor_bucket() -> None:
     assert (
         in_modules(

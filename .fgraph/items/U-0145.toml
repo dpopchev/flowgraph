@@ -1,5 +1,5 @@
 id = "U-0145"
-state = "backlog"
+state = "started"
 title = "The words of the states and of the buckets are read from StateName and Bucket and written out nowhere else"
 description = "Decided by the developer on 2026-12-22 (yes), from the review of the closed sets of flowgraph (U-0142#1). The form to remove, as src/flowgraph/across/done_item.py has it: CLOSED = a tuple of the quoted words completed and removed, used as task.state not in CLOSED, while StateName holds both words. A lone str constant is allowed by the developer; what this item removes is the same word set written again, and a group of constants that together are the set. The draft lists each constant and set with its uses and says which become a member of the Enum and which a set built from members. Left out: the about 35 fields of view rows and of the tracker typed str, which stay; the arguments of the tools of fgraph mcp."
 about = [
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-22 09:51:41+00:00
+started = 2026-12-22 19:53:46+00:00
+agent = "sonnet-u0145"
 
 [criterion]
 given = "flowgraph on main, where the words of the states and of the buckets are module-level constants repeated in 8 modules of src/flowgraph/status, sets of quoted words in src/flowgraph/status/buckets.py, src/flowgraph/feature/views.py and src/flowgraph/across/done_item.py, beside the Enums StateName of src/flowgraph/task/model.py and Bucket of src/flowgraph/record/listing.py; and a record with a work item in each state and a Feature"

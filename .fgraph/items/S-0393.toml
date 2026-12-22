@@ -125,3 +125,27 @@ created = 2026-12-22 10:03:31+00:00
 started = 2026-12-22 10:14:58+00:00
 completed = 2026-12-22 10:24:21+00:00
 commit = "749ba9287dd5427ad4fa73d62718995e4358999c"
+
+[[knowledge]]
+kind = "decision"
+text = "A move of a term is a public top-level function of a domain that takes a type of the family of the term and returns one of it that it does not take: it changes nothing and returns the term in its next state; the action that changes state is the command that runs it. fgraph about TERM --domains lists the moves of a domain under the heading states, 10 then N more states, and no other state for a domain with the class and no move; a function that returns only types it takes is an update, listed apart; one that takes no type of the family, as a constructor, a private function and a method are in neither. The family is the class named after the term with its kin, one step: the classes of the domain that share with it a base that is a class of the domain, or have it as base, and the aliases that join it with the classes they join; a base from outside the domain, a field that holds the term and a class whose name only holds the word of the term make no kin. The functions are read from the files of the home: a folder home every file of the folder, a file home every file of its package, a loose module itself. Under a move a line run by names each command with the folder of its file, 3 then N more commands: a command is a public top-level function of any kept file of the source region that calls the move, the name resolved through the from-imports of its module or through a package it imports, uses what the move returns, and returns no type of the family of the term; a call whose value is thrown away is a check and no run of the move. Read today: a direct call alone, so a command that reaches a move through a private function or another move is not named, and a function that returns a state of another term may be (S-0394). Replaces S-0389#1, whose heading changes state misled (F-0063#5). Decided by the developer on 2026-12-22 (states is enough; looks good apply); the rule of the thrown value added by the coordinator from the draft; landed with S-0393."
+noted = 2026-12-22 10:34:49+00:00
+mark = "standing"
+side = "project"
+about = [
+    "term",
+    "domain",
+    "move",
+    "action",
+    "model",
+]
+governs = [
+    "src/flowgraph/about/domains_moves.py",
+    "src/flowgraph/about/signatures.py",
+    "src/flowgraph/about/domains_moves_text.py",
+    "src/flowgraph/about/domains_callers.py",
+    "src/flowgraph/about/calls.py",
+]
+supersedes = [
+    "S-0389#1",
+]

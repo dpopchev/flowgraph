@@ -4604,6 +4604,16 @@ domain holds, a line `related by DOMAIN` names that domain and the functions, un
 the domain of the term, and the term has no line `relates` of its own for it. The first 10 other
 terms are listed with their first 5 functions, and the rest are one line, `N more terms` or `N more
 functions`.
+A relation held in data is listed with them (S-0397, S-0390): a field of a class of the home of a
+term, a class of its family or one whose name holds its word, whose annotation names a type of
+another term of the vocabulary, as `invoice: InvoiceId` of an `Order`, is a line `Order.invoice:
+InvoiceId` under the line of that other term, after its functions, and under `related by DOMAIN` of
+the other term, with the same line. A type is found inside a tuple, a list, an optional, a dict and
+a union, as `tuple[InvoiceId, ...]` or `InvoiceId | None`; a field typed `str`, a primitive, a type
+no term names and the type of the term itself list nothing, and so do a quoted name, a module
+attribute, a method and a field of a class that is no type of the term. Two terms that a function and a
+field both relate are one line of the term, with the functions then the fields under it. The first 5
+fields of a term are listed and the rest are one line, `N more fields`.
 A name that more than half the
 packages of the region hold as a file, with no class named after it in any, is read as a role of
 a package and left out, with one line that says so, exit 0; where one package does hold a class
@@ -4626,8 +4636,9 @@ the flag the command prints what it prints. `--format json` prints `kind` (`doma
 `meaning`, `count`, `folded`, `role`, `shapes` (`differ`, `shared`, `shared_folded`) and `domains`
 (`path`, `actions`, null or `moves` and `updates` each with `actions` and `folded`, a move with
 `run_by`, the `name` and the `domain` of each command, empty for none, `relations`, null
-or `relates` (`term`, `imports`, `functions`, `folded`), `relates_folded`, `related_by`,
-`related_by_folded` and `left_out`, `homes` with
+or `relates` (`term`, `imports`, `functions`, `folded`, `fields` and `fields_folded`, a field with
+`path`, `class`, `name` and `annotation`), `relates_folded`, `related_by` (`domain`, `functions`,
+`folded`, `fields`, `fields_folded`), `related_by_folded` and `left_out`, `homes` with
 `path`, `defined` and `types`). The tool
 `about` of `fgraph mcp` takes `domains` true for the same JSON:
 
@@ -4671,6 +4682,38 @@ fgraph about type --domains
 # type
 #   means  a kind of thing
 #   type is a file in 4 of the 5 packages with no class named after it in any: read as a role of a package and left out
+```
+
+With a package `src/order` whose module holds `class OrderId`, and `class Order` with the fields `id:
+OrderId`, `invoice: InvoiceId` and `note: str`, and a package `src/invoice` with `InvoiceId` and
+`Invoice`, where no function names a type of both, the field `invoice` is the relation:
+
+```sh
+fgraph about order --domains
+# order
+#   means  what a customer buys
+#   domains (1)
+#     src/order
+#       home  src/order/
+#         Order  src/order/order.py
+#           id: OrderId
+#           invoice: InvoiceId
+#           note: str
+#       no other state
+#       relates
+#         invoice  1 name imported
+#           Order.invoice: InvoiceId
+fgraph about invoice --domains
+# invoice
+#   means  what is billed
+#   domains (1)
+#     src/invoice
+#       home  src/invoice/
+#         Invoice  src/invoice/invoice.py
+#           id: InvoiceId
+#       no other state
+#       related by  src/order
+#         Order.invoice: InvoiceId
 ```
 
 A folder of text files is read too (S-0396, Q-0033#2). A folder of a region named after the term by

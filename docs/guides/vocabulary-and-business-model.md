@@ -291,6 +291,12 @@ The second kind of action relates two terms: a function of the domain that names
 imports of the other term, and the `Order` lists the domain of the `Invoice` as one that relates to
 it. A term whose functions name no type of another term says `relates to no other term`.
 
+A relation held in data counts too: an `Order` with the field `invoice: InvoiceId`, where the
+package of the invoice holds `InvoiceId`, is listed under `relates` as `Order.invoice: InvoiceId`
+below the line `invoice  1 name imported`, and `fgraph about invoice --domains` lists the domain of
+the order as `related by  src/order` with the same line. A field typed `str` is no relation, as an
+id with no type shows none.
+
 Two lines follow the blocks when the code holds a naming case. When the `Order` of billing has other
 fields than the `Order` of shipping, one line says `Order has 2 shapes`, and when the fields of the
 `Order` of shipping are those of a `Parcel` of returns, one line says so. Both stay the names they

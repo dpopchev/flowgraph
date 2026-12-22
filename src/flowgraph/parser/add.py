@@ -6,12 +6,15 @@ import argparse
 from flowgraph.parser.base import Commands, WholeWordsFormatter, new_command
 from flowgraph.parser.case import case_split
 from flowgraph.parser.renamed import refuse_renamed
+from flowgraph.work_kind import WorkKind
 
 
 def _risk(kinds: Commands) -> argparse.ArgumentParser:
     """The parser of the add of a Risk; the relations it does not take are left unset."""
     risk = new_command(
-        kinds, "risk", "an event that may happen, with what shows it, what it costs and the plan"
+        kinds,
+        WorkKind.RISK,
+        "an event that may happen, with what shows it, what it costs and the plan",
     )
     risk.add_argument("title", metavar="TITLE", help="the event that may happen")
     risk.add_argument(
@@ -31,7 +34,7 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
     """The parser of each kind of item `fgraph add` takes, under its name."""
     story = new_command(
         kinds,
-        "story",
+        WorkKind.STORY,
         "new behavior, with its Given / When and its Then, its invariants or its cases",
     )
     story.add_argument("title", metavar="TITLE", help="what is true once the Story is completed")
@@ -82,7 +85,7 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
         help="its check is meant to pass on its first run, so fgraph complete asks no red of it",
     )
     upkeep = new_command(
-        kinds, "upkeep", "work that keeps a behavior, with its one Given / When / Then"
+        kinds, WorkKind.UPKEEP, "work that keeps a behavior, with its one Given / When / Then"
     )
     upkeep.add_argument("title", metavar="TITLE", help="what is true once it is completed")
     upkeep.add_argument("--given", required=True, metavar="STATE", help="the initial state")
@@ -105,7 +108,7 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
         help="a case, an input and its output, in place of --then; once per case, 2 or more",
     )
     bug = new_command(
-        kinds, "bug", "a behavior that fails, with what is observed and what is expected"
+        kinds, WorkKind.BUG, "a behavior that fails, with what is observed and what is expected"
     )
     bug.add_argument("title", metavar="TITLE", help="what is true once the Bug is completed")
     bug.add_argument("--observed", required=True, metavar="TEXT", help="what happens")
@@ -129,7 +132,9 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
         "of 7 to 40 hex digits",
     )
     spike = new_command(
-        kinds, "spike", "a question to answer, with its hypothesis or the options it compares"
+        kinds,
+        WorkKind.SPIKE,
+        "a question to answer, with its hypothesis or the options it compares",
     )
     spike.add_argument("title", metavar="TITLE", help="what is settled once it is completed")
     question = spike.add_mutually_exclusive_group(required=True)
@@ -181,7 +186,7 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
                 help="the completed work item whose landed behavior it changes; once, at the add",
             )
     feature = new_command(
-        kinds, "feature", "a bigger outcome that groups work items, with its criteria"
+        kinds, WorkKind.FEATURE, "a bigger outcome that groups work items, with its criteria"
     )
     feature.add_argument("title", metavar="TITLE", help="what is true once it is completed")
     feature.add_argument(
@@ -202,13 +207,13 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
     term.add_argument("name", metavar="NAME", help="lowercase words joined by -; it is its id")
     term.add_argument("--means", required=True, metavar="TEXT", help="what the term means")
     made = {
-        "story": story,
+        WorkKind.STORY: story,
         "task": task,
-        "upkeep": upkeep,
-        "bug": bug,
-        "spike": spike,
-        "risk": risk,
-        "feature": feature,
+        WorkKind.UPKEEP: upkeep,
+        WorkKind.BUG: bug,
+        WorkKind.SPIKE: spike,
+        WorkKind.RISK: risk,
+        WorkKind.FEATURE: feature,
     }
     for kind in (story, upkeep, bug, spike, risk, feature):
         if kind is not risk:

@@ -3,6 +3,8 @@
 Split from `flowgraph.record.config`, which offers each under its name.
 """
 
+from flowgraph.work_kind import WorkKind
+
 # The key that turns the development on, as a refusal names it.
 DEVELOPMENT_ENABLED = "development.enabled"
 
@@ -43,7 +45,7 @@ ABOUT_REGIONS = "about.regions"
 TRACKER_NAME = "tracker.name"
 
 # The kinds of item of the record the tracker holds a counterpart of, as a key names each.
-TRACKER_KINDS = ("feature", "story", "bug", "spike", "upkeep", "risk")
+TRACKER_KINDS = tuple(WorkKind)
 
 
 def tracker_type(kind: str) -> str:

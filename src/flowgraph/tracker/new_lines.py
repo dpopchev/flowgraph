@@ -13,16 +13,17 @@ from flowgraph.spike.description import missing_lines
 from flowgraph.tracker.drift import Found, Gone, New
 from flowgraph.tracker.plain_text import taken_text
 from flowgraph.tracker.port import Seen
+from flowgraph.work_kind import WorkKind
 
 # The parts of the criterion of each kind an add takes, each left as TODO in the line.
-_PARTS = {
-    "story": ("given", "when", "then"),
-    "upkeep": ("given", "when", "then"),
-    "bug": ("observed", "expected", "steps", "seen-on"),
-    "spike": ("hypothesis",),
-    "feature": ("criterion",),
+_PARTS: dict[str, tuple[str, ...]] = {
+    WorkKind.STORY: ("given", "when", "then"),
+    WorkKind.UPKEEP: ("given", "when", "then"),
+    WorkKind.BUG: ("observed", "expected", "steps", "seen-on"),
+    WorkKind.SPIKE: ("hypothesis",),
+    WorkKind.FEATURE: ("criterion",),
 }
-FALLBACK = "story"
+FALLBACK = WorkKind.STORY
 
 
 def _tags(tags: str) -> list[str]:
@@ -48,7 +49,7 @@ def _description(kind: str, new: New) -> str:
     """The plain text of the counterpart; for a Spike, each line its text lacks, as its word with
     nothing after the colon, so fgraph add spike refuses the line until they are written."""
     text = taken_text(new.description)
-    if kind != "spike":
+    if kind != WorkKind.SPIKE:
         return text
     lacking = [line.value for line in missing_lines(text)]
     return "\n".join(part for part in [text, *lacking] if part)
@@ -82,7 +83,7 @@ def new_text(found: Iterable[Found], tracker: Tracker, removed: Container[str] =
             continue
         kind = kind_of(each.type, each.tags, tracker)
         line = [each.name, "new", each.title]
-        line = line if kind in (None, "risk") else [*line, add_line(kind, each)]
+        line = line if kind in (None, WorkKind.RISK) else [*line, add_line(kind, each)]
         lines.append("\t".join(line) + "\n")
     return "".join(lines)
 

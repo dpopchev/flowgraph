@@ -10,12 +10,13 @@ from dataclasses import dataclass
 from flowgraph.record.config import ConfigError
 from flowgraph.record.config_key import TRACKER_NAME, tracker_state, tracker_type
 from flowgraph.record.tracker import Tracker
+from flowgraph.work_kind import WorkKind
 
 # What a column holds when its key is unset.
 UNSET = "-"
 
 # The kinds of node of the record that have a counterpart, a Feature first.
-KINDS = ("feature", "story", "upkeep", "bug", "spike", "risk")
+KINDS = tuple(WorkKind)
 
 
 @dataclass(frozen=True)
@@ -62,5 +63,5 @@ def plan_text(rows: Iterable[PlanRow], tracker: Tracker) -> str:
     """
     if tracker.name is None:
         raise ConfigError(f"no tracker is set: set {TRACKER_NAME} with fgraph config set")
-    ordered = sorted(rows, key=lambda row: (row.kind != "feature", row.id))
+    ordered = sorted(rows, key=lambda row: (row.kind != WorkKind.FEATURE, row.id))
     return "".join(_line(row, tracker) for row in ordered)

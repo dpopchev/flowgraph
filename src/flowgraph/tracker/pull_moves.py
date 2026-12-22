@@ -21,6 +21,7 @@ from flowgraph.tracker.port import Seen, Step
 from flowgraph.tracker.pull import Pulled, answered
 from flowgraph.tracker.push import PushRow
 from flowgraph.tracker.step import steps_of
+from flowgraph.work_kind import WorkKind
 
 # The fields of a counterpart a pull moves its item by, in the order they are said.
 MOVED_FIELDS = ("state", "blocked")
@@ -82,7 +83,7 @@ def _removable(row: PushRow, rows: Iterable[PushRow]) -> bool:
     no work item of it started or blocked, and none completed under one in Backlog."""
     if row.bucket not in _OPEN:
         return False
-    if row.kind != "feature":
+    if row.kind != WorkKind.FEATURE:
         return True
     under = {each.bucket for each in rows if each.under == row.id}
     if Bucket.IN_PROGRESS.value in under:
@@ -99,7 +100,7 @@ def _taken(
     gone = drift.field == "state" and removed and _removable(row, rows)
     if gone and resolution is Resolution.TRACKER:
         return Removal(drift.id, drift.name, drift.tracker, drift.by, drift.at)
-    started = row.kind != "feature" and row.bucket == Bucket.IN_PROGRESS.value
+    started = row.kind != WorkKind.FEATURE and row.bucket == Bucket.IN_PROGRESS.value
     if drift.field == "blocked" and started:
         return Blocking(drift.id, drift.name, drift.tracker == flag(True), drift.by, drift.at)
     return None

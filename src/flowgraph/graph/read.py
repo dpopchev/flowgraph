@@ -25,18 +25,16 @@ from flowgraph.status.buckets import COMPLETED_BUCKET
 from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term import term_file
 from flowgraph.work_item import work_item_path
+from flowgraph.work_kind import HELD, WORK_ITEMS, WorkKind
 
 # The ids the work items of other worktrees hold, asked for only when an id is missing.
 Elsewhere = Callable[[], frozenset[str]]
 
-FEATURE = "feature"
 TERM = "term"
-WORK_ITEMS = frozenset({"story", "upkeep", "bug", "spike"})
-HELD = WORK_ITEMS | {"risk"}
 
 # What the end of each kind of edge must be, and what the refusal calls the relation.
 ENDS: dict[str, frozenset[str]] = {
-    "under": frozenset({FEATURE}),
+    "under": frozenset({WorkKind.FEATURE}),
     "depends on": WORK_ITEMS,
     "filed during": HELD,
     "superseded by": WORK_ITEMS,
@@ -88,7 +86,7 @@ def find_cycle(follows: Mapping[str, list[str]]) -> list[str] | None:
 def _file_of(record: Path, id_: str, kinds: Mapping[str, str]) -> Path:
     """The file of the Feature, the work item or the term of that id in the record."""
     match kinds.get(id_):
-        case "feature":
+        case WorkKind.FEATURE:
             return feature_file(record, parse_feature_id(id_))
         case "term":
             return term_file(record, id_)

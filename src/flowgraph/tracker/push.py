@@ -21,6 +21,7 @@ from flowgraph.record.config_key import (
 from flowgraph.record.tracker import Tracker
 from flowgraph.tracker.plan import PlanRow, plan_text
 from flowgraph.tracker.port import Counterpart, ExternalName, TokenRefusedError, TrackerAccess
+from flowgraph.work_kind import WorkKind
 
 # Read the token the file holds; raises TrackerError naming the file when it holds none.
 ReadToken = Callable[[Path], str]
@@ -125,7 +126,7 @@ def to_create(rows: Iterable[PushRow], tracker: Tracker) -> list[ToCreate]:
     plan_text((PlanRow(row.id, row.kind, row.bucket) for row in listed), tracker)
     place = place_of(tracker)
     unnamed = [row for row in listed if row.external_name is None]
-    ordered = sorted(unnamed, key=lambda row: (row.kind != "feature", row.id))
+    ordered = sorted(unnamed, key=lambda row: (row.kind != WorkKind.FEATURE, row.id))
     return [
         ToCreate(
             row.id,

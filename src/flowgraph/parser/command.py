@@ -68,6 +68,7 @@ from flowgraph.store.store import Store
 from flowgraph.term.process import TermOf
 from flowgraph.tracker.port import OpenTracker
 from flowgraph.tracker.said import before_move, followed
+from flowgraph.work_kind import WorkKind
 
 
 def _written(
@@ -95,7 +96,7 @@ def _written(
             return add_term_item(args.name, args.means, store, now)
         case "relate":
             return relate_term_item(args.first, args.kind, args.second, store, args.remove)
-        case "add" if args.kind == "feature":
+        case "add" if args.kind == WorkKind.FEATURE:
             about = about_asked(args.about, store) or ()
             named = external_name_asked(args.external_name, store)
             made = (args.title, args.criterion, args.description, store, now, about, named)

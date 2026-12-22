@@ -3,6 +3,8 @@
 One sentence each, in the words of docs/reference.md, under the path of the command.
 """
 
+from flowgraph.work_kind import WorkKind
+
 CommandPath = tuple[str, ...]
 
 SAID: dict[CommandPath, str] = {
@@ -17,22 +19,22 @@ SAID: dict[CommandPath, str] = {
     ("add",): (
         "fgraph add files a work item, a Feature, a Task or a term in the record, by its kind."
     ),
-    ("add", "bug"): (
+    ("add", WorkKind.BUG): (
         "fgraph add bug files a Bug, a behavior that fails, "
         "with what was observed, what was expected and how it is reproduced."
     ),
-    ("add", "feature"): (
+    ("add", WorkKind.FEATURE): (
         "fgraph add feature files a Feature, a bigger outcome that groups work items, "
         "with its criteria."
     ),
-    ("add", "risk"): (
+    ("add", WorkKind.RISK): (
         "fgraph add risk files a Risk, an event that may happen, with its trigger and its impact."
     ),
-    ("add", "spike"): (
+    ("add", WorkKind.SPIKE): (
         "fgraph add spike files a Spike, a question to answer, with a hypothesis answered "
         "yes or no, or with options compared on measures."
     ),
-    ("add", "story"): (
+    ("add", WorkKind.STORY): (
         "fgraph add story files a Story, the work whose end is a behavior the user runs "
         "and did not have, with its Given, When and Then."
     ),
@@ -40,7 +42,7 @@ SAID: dict[CommandPath, str] = {
         "fgraph add task files a Task under a work item, "
         "with its title, its expected output and its check."
     ),
-    ("add", "upkeep"): (
+    ("add", WorkKind.UPKEEP): (
         "fgraph add upkeep files an Upkeep, the work that keeps a behavior and changes "
         "its inside, with its Given, When and Then."
     ),

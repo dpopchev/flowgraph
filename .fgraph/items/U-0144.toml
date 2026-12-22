@@ -23,39 +23,51 @@ invariants = [
 
 [[tasks]]
 id = "T-2277"
-state = "backlog"
+state = "completed"
 title = "Move WorkKind to a module of its own and read it in the graph, the shortfall and the record"
 description = "Adds src/flowgraph/work_kind.py, beside the module of the sides and importing no package: the StrEnum WorkKind with its six members in the order of the keys of the configuration (feature, story, bug, spike, upkeep, risk), the set of the work items built from four members and the set of the held kinds built from it and the risk.\nChanges src/flowgraph/parser/untagged.py (its class goes, it imports the Enum), src/flowgraph/graph/read.py and src/flowgraph/graph/view.py (the sets and the quoted kind read the members), src/flowgraph/shortfall/items.py (the set of the kinds is built from the Enum), src/flowgraph/record/config_key.py (the tuple of the kinds is built from the Enum, its printed order unchanged) and src/flowgraph/record/tracker.py (the keys of the two tables are the members).\nAdds tests/test_kinds_written_once.py, written first and seen failing: the Enum and its order, the two sets, a helper that reads a module with ast and finds a quoted kind that is no docstring and no key of a dict, and the test that the modules of this Task write none.\nNothing printed changes, and no page shows the sets.\nRead only: tests/test_subpackage_imports.py, tests/across/test_keys_in_docs.py, src/flowgraph/side.py\nOut of bounds: src/flowgraph/mcp/adds.py and the other tools of fgraph mcp (U-0149); the kinds held as objects with a prefix and a noun in src/flowgraph/work_item/id.py and src/flowgraph/store/store.py, which are another representation; the tracker and the parser (the next Tasks)."
 check = "uv run pytest -q tests/test_kinds_written_once.py::test_work_kind_holds_the_six_words_in_the_order_of_the_configuration tests/test_kinds_written_once.py::test_the_work_items_are_the_members_of_work_kind_but_the_feature_and_the_risk tests/test_kinds_written_once.py::test_a_quoted_kind_is_found_in_a_comparison_a_tuple_and_a_pattern tests/test_kinds_written_once.py::test_a_member_a_docstring_and_the_key_of_a_dict_are_no_quoted_kind tests/test_kinds_written_once.py::test_graph_shortfall_and_record_write_no_kind"
 expected_output = "new: src/flowgraph/work_kind.py, which holds the Enum WorkKind of the six kinds and the sets built from its members, and tests/test_kinds_written_once.py; changed: the modules of the graph, the shortfall and the record that wrote the kinds out."
 created = 2026-12-22 19:20:07+00:00
+started = 2026-12-22 19:28:07+00:00
+completed = 2026-12-22 19:29:46+00:00
+commit = "b57e8ab4d73a68ad7b9873f1159256ec20e7a755"
 
 [[tasks]]
 id = "T-2278"
-state = "backlog"
+state = "completed"
 title = "Read WorkKind in the tracker package"
 description = "Changes src/flowgraph/tracker/__init__.py, src/flowgraph/tracker/description.py, src/flowgraph/tracker/new_lines.py, src/flowgraph/tracker/plan.py, src/flowgraph/tracker/pull_moves.py, src/flowgraph/tracker/push.py, src/flowgraph/tracker/said.py and src/flowgraph/tracker/step.py: each comparison to a quoted kind reads a member, the tuple of the kinds of the plan is built from the Enum, the table of the parts of a new line is keyed by members and its fallback is the member of a Story; a row keeps its kind as str, written by the value of the member where one is built.\nChanges tests/test_kinds_written_once.py: the test that no module of the tracker writes a kind, written first and seen failing.\nNothing printed changes.\nRead only: src/flowgraph/work_kind.py\nOut of bounds: src/flowgraph/tracker/last.py; the parser (the next Task)."
 check = "uv run pytest -q tests/test_kinds_written_once.py::test_tracker_writes_no_kind"
 expected_output = "changed: the eight modules of src/flowgraph/tracker that compared to a quoted kind, which read the members of WorkKind, and tests/test_kinds_written_once.py with the test of the tracker."
 created = 2026-12-22 19:20:08+00:00
+started = 2026-12-22 19:29:47+00:00
+completed = 2026-12-22 19:33:59+00:00
+commit = "065a90caaa387360a0c3cfada6b736652dc095ee"
 
 [[tasks]]
 id = "T-2279"
-state = "backlog"
+state = "completed"
 title = "Read WorkKind in the parser package"
 description = "Changes src/flowgraph/parser/add.py (the name of each add command and the keys of their table are members; the word task stays a string, being no kind of item), src/flowgraph/parser/added.py, src/flowgraph/parser/command.py (250 lines with the change, not one more), src/flowgraph/parser/said.py (the keys of the paths) and src/flowgraph/parser/stated.py (the cases of its match read the members as value patterns).\nChanges tests/test_kinds_written_once.py: the test that no module of the parser writes a kind, written first and seen failing.\nThe help of fgraph add and what the commands print are unchanged.\nRead only: src/flowgraph/work_kind.py, src/flowgraph/parser/base.py, src/flowgraph/parser/arguments.py\nOut of bounds: the words of the command line that are no kind; the modules of about and of status (the next Task)."
 check = "uv run pytest -q tests/test_kinds_written_once.py::test_parser_writes_no_kind"
 expected_output = "changed: the five modules of src/flowgraph/parser that wrote a kind out, which read the members of WorkKind, and tests/test_kinds_written_once.py with the test of the parser."
 created = 2026-12-22 19:20:09+00:00
+started = 2026-12-22 19:34:00+00:00
+completed = 2026-12-22 19:42:22+00:00
+commit = "d834c8ccd28d81b12ed25b01cbbe19bf2fd2db28"
 
 [[tasks]]
 id = "T-2280"
-state = "backlog"
+state = "completed"
 title = "Read WorkKind in the documents of about and status and hold the whole source to it"
 description = "Changes src/flowgraph/about/document.py, src/flowgraph/status/document.py and src/flowgraph/status/show_document.py: the kind a document prints for a Feature is the value of the member.\nChanges tests/test_kinds_written_once.py: the test of these three modules, and the test that reads every module of the source and finds no quoted kind, three modules named in it as left on purpose: src/flowgraph/mcp/adds.py (the tools, U-0149), src/flowgraph/command/seed.py (one word of a seeded command line, the module being at its limit of lines) and src/flowgraph/term/process.py (the names of the terms of the process, another set).\nThe last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/work_kind.py, src/flowgraph/parser/untagged.py, src/flowgraph/graph/read.py, src/flowgraph/graph/view.py, src/flowgraph/shortfall/items.py, src/flowgraph/record/config_key.py, src/flowgraph/record/tracker.py, src/flowgraph/tracker/__init__.py, src/flowgraph/tracker/description.py, src/flowgraph/tracker/new_lines.py, src/flowgraph/tracker/plan.py, src/flowgraph/tracker/pull_moves.py, src/flowgraph/tracker/push.py, src/flowgraph/tracker/said.py, src/flowgraph/tracker/step.py, src/flowgraph/parser/add.py, src/flowgraph/parser/added.py, src/flowgraph/parser/command.py, src/flowgraph/parser/said.py and src/flowgraph/parser/stated.py.\nRead only: src/flowgraph/term/process.py, src/flowgraph/mcp/adds.py, src/flowgraph/command/seed.py, tests/mcp/tools/test_listed_size.py\nOut of bounds: the fields of view rows, which stay str; the keys of the configuration; the pages, none of which shows a set of the kinds."
 check = "uv run pytest -q tests/test_kinds_written_once.py::test_about_and_status_write_no_kind tests/test_kinds_written_once.py::test_no_module_of_the_source_writes_a_kind"
 expected_output = "changed: src/flowgraph/about/document.py, src/flowgraph/status/document.py and src/flowgraph/status/show_document.py, which write the kind of a Feature by the value of its member, and tests/test_kinds_written_once.py with the test that no module of the source writes a kind."
 created = 2026-12-22 19:20:11+00:00
+started = 2026-12-22 19:42:24+00:00
+completed = 2026-12-22 19:47:45+00:00
+commit = "e5ce3e991bd83a1692dbc9d6ff997f229ed7de05"
 
 [[knowledge]]
 kind = "finding"

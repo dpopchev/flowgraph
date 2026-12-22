@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 
 from flowgraph.record.config_file import Resolution, TrackerName, TrackerTable
 from flowgraph.record.config_key import TRACKER_BUCKETS, tracker_state, tracker_state_also
+from flowgraph.work_kind import WorkKind
 
 
 @dataclass(frozen=True)
@@ -93,12 +94,12 @@ def make_tracker(table: TrackerTable) -> Tracker:
     """The tracker of the table: its name, and the type of each kind that has one."""
     named = _named(table)
     types = {
-        "feature": table.type_feature,
-        "story": table.type_story,
-        "bug": table.type_bug,
-        "spike": table.type_spike,
-        "upkeep": table.type_upkeep,
-        "risk": table.type_risk,
+        WorkKind.FEATURE: table.type_feature,
+        WorkKind.STORY: table.type_story,
+        WorkKind.BUG: table.type_bug,
+        WorkKind.SPIKE: table.type_spike,
+        WorkKind.UPKEEP: table.type_upkeep,
+        WorkKind.RISK: table.type_risk,
     }
     states = {
         "backlog": table.state_backlog,
@@ -107,12 +108,12 @@ def make_tracker(table: TrackerTable) -> Tracker:
         "removed": table.state_removed,
     }
     tags = {
-        "feature": table.tag_feature,
-        "story": table.tag_story,
-        "bug": table.tag_bug,
-        "spike": table.tag_spike,
-        "upkeep": table.tag_upkeep,
-        "risk": table.tag_risk,
+        WorkKind.FEATURE: table.tag_feature,
+        WorkKind.STORY: table.tag_story,
+        WorkKind.BUG: table.tag_bug,
+        WorkKind.SPIKE: table.tag_spike,
+        WorkKind.UPKEEP: table.tag_upkeep,
+        WorkKind.RISK: table.tag_risk,
     }
     return Tracker(
         name=table.name,

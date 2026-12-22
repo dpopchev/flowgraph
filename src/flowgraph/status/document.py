@@ -45,6 +45,7 @@ from flowgraph.status.tops import Tops, top_of
 from flowgraph.store.store import HELD_KINDS
 from flowgraph.task import TaskRow
 from flowgraph.work_item import FlowTimes, WorkItemRow
+from flowgraph.work_kind import WorkKind
 
 # The two formats of status; the first is the default.
 TEXT = "text"
@@ -200,7 +201,7 @@ def _feature(row: FeatureRow, short: bool = False) -> Item:
     block = {"reason": row.block_reason, "waiting_on": row.waiting_on} if row.waiting_on else None
     return {
         "id": row.id,
-        "kind": "feature",
+        "kind": WorkKind.FEATURE.value,
         "title": row.title,
         "commit": row.commit or None,
         "reason": row.reason or None,

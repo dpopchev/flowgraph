@@ -37,6 +37,7 @@ from flowgraph.store.store import Store
 from flowgraph.task import TaskRow
 from flowgraph.term.process import term_of
 from flowgraph.work_item import WorkItemId, WorkItemRow
+from flowgraph.work_kind import WorkKind
 
 # The one format of the graph, and the default.
 JSON = "json"
@@ -109,7 +110,7 @@ def _feature_parts(
         held = store.features.load_feature(parse_feature_id(text))
         named = feature_id_text(held.id)
         states = [row.state for row in rows.values() if row.parent == named]
-        nodes.append(_node(text, "feature", held.title, feature_bucket(held, states)))
+        nodes.append(_node(text, WorkKind.FEATURE.value, held.title, feature_bucket(held, states)))
         edges += [("about", text, term) for term in held.about]
         places = {row.realizes for row in rows.values() if row.parent == named and row.realizes}
         for place in sorted(places):

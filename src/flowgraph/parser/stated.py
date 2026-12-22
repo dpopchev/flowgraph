@@ -30,6 +30,7 @@ from flowgraph.spike.description import check_spike_description
 from flowgraph.spike.model import is_spike_id
 from flowgraph.store.store import Store
 from flowgraph.work_item import Amendment, make_complexity
+from flowgraph.work_kind import WorkKind
 
 
 def amend_description_checked(args: argparse.Namespace) -> None:
@@ -54,22 +55,22 @@ def criterion_added(args: argparse.Namespace) -> OpenCriterion:
     --measure is given with --hypothesis.
     """
     match args.kind:
-        case "bug":
+        case WorkKind.BUG:
             seen_on = make_seen_on(args.seen_on)
             if args.test is not None:
                 return make_failing(args.observed, args.expected, args.test, seen_on)
             return make_reproduced(args.observed, args.expected, args.steps, seen_on)
-        case "spike" if args.option is not None:
+        case WorkKind.SPIKE if args.option is not None:
             return make_comparison(args.option, args.measure or [])
-        case "spike":
+        case WorkKind.SPIKE:
             if args.measure is not None:
                 raise ComparisonError("--measure goes with --option, not --hypothesis")
             return make_hypothesis(args.hypothesis)
-        case "risk":
+        case WorkKind.RISK:
             return make_hazard(args.trigger, args.impact, args.response)
-        case "story" | "upkeep" if args.invariant is not None:
+        case WorkKind.STORY | WorkKind.UPKEEP if args.invariant is not None:
             return make_invariants(args.given, args.when, args.invariant)
-        case "story" | "upkeep" if args.case is not None:
+        case WorkKind.STORY | WorkKind.UPKEEP if args.case is not None:
             return make_cases(args.given, args.when, args.case)
         case _:
             return make_scenario(args.given, args.when, args.then)

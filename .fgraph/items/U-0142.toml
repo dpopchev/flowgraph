@@ -1,0 +1,25 @@
+id = "U-0142"
+state = "backlog"
+title = "Every move of flowgraph is named for the state it returns and every command over one with an active verb and its object"
+description = "Decided by the developer on 2026-12-22 (looks good apply), from the review of the names of the 28 moves of flowgraph (sonnet-f0063, 2026-12-22): 18 are a participle with its noun, 6 a bare participle, 4 named another way, none an active verb; the commands over them are active verbs already. The rule: a command that changes state is an active verb with its object; the pure function it calls, the move, is named for the state it returns. Not taken: renaming the 21 moves to active verbs, about 129 references in the source and about 1500 in the tests, which also meets names the commands hold (block_task, block_work_item). This item waits on two things, a halt before its start: the rule as the global rules of the developer word it, sent as a note to that repository on 2026-12-22, which leaves open the ending of a command and whether a move may stand with no noun where its module names it; and the table of names, old and new, that the drafter proposes from the listing of S-0393, agreed by the developer before the first Task is filed. Left out: any change to what a command prints, to the words of the command line and to the members of the Enum Move; the updates, as noted_feature, unless the rule names them."
+about = [
+    "move",
+    "action",
+    "domain",
+    "model",
+]
+complexity = "high"
+created = 2026-12-22 09:21:31+00:00
+depends_on = [
+    "S-0393",
+]
+
+[criterion]
+given = "flowgraph on main with the listing of S-0393, where one move has three spellings by level (started for a Task, started_task for a Task inside its work item, started_feature), four moves are named another way (handed_over, still_open, all_completed, make_answered_hazard), the commands over the moves carry mixed endings (start_feature_item, complete_item, block_named, block_task), and completed_feature is defined twice with two meanings"
+when = "fgraph about TERM --domains is run for feature, task, work-item and invariant, and the gate is run"
+invariants = [
+    "Every move the four listings name is a participle with the noun of what it returns in that state, one form at every level, and none of the four odd names is left",
+    "Every command named under a run by line is an active verb with its object, with one ending",
+    "No two public functions of the source folder share one name with two meanings",
+    "Every command of fgraph prints what it printed and exits as it did: the gate passes with no expected text of a test changed, the names of functions aside",
+]

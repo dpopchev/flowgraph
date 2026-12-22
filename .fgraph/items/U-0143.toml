@@ -48,13 +48,15 @@ commit = "6fbb4e78f865e0d2c499e71ad2a7bb672e7b456e"
 
 [[tasks]]
 id = "T-2276"
-state = "started"
+state = "completed"
 title = "Replace the Literal verdict of a verification with the Enum Reply"
 description = "Changes src/flowgraph/work_item/verification.py: the Literal Verdict is removed and the answer of a verification is a Reply.\nChanges src/flowgraph/work_item/completed_file.py (the held answer typed by Reply), src/flowgraph/work_item/moves.py and src/flowgraph/work_item/verify.py (the quoted word is the member), src/flowgraph/work_item/projection.py, src/flowgraph/work_item/primitives.py, src/flowgraph/work_item/detail_file.py and src/flowgraph/work_item/held_file.py (the word is written by its value where a row or a primitive is built) and src/flowgraph/across/done_item.py (the comparison reads the member).\nChanges docs/domain-model.md: the paragraph that names Verdict says Reply types the answer of fgraph verify too.\nAdds tests/work_item/test_closing_reply_enum.py, written first and seen failing; it reads src/flowgraph/work_item/complexity.py, src/flowgraph/work_item/verification.py and src/flowgraph/criterion/model.py with ast and asserts none holds a Literal of two or more members.\nChanges tests/command/test_reacted.py, tests/work_item/test_work_item_verified_row.py, tests/work_item/test_work_item_verify.py, tests/work_item/test_work_item_verify_no.py and tests/functional/lifecycle_code.py: a quoted word given to a constructor is the member and the import of Verdict goes; no expected text changes.\nThe last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/work_item/complexity.py, tests/work_item/test_complexity_enum.py, tests/work_item/test_work_item_complexity.py, tests/work_item/test_work_item_amend.py, tests/work_item/test_work_item_amend_started.py, tests/item/test_amend_task_item.py, src/flowgraph/criterion/model.py, src/flowgraph/criterion/settle.py, src/flowgraph/criterion/parts.py, src/flowgraph/held/criterion_file.py, src/flowgraph/status/done.py, src/flowgraph/tracker/last.py, tests/criterion/test_reply_enum.py, tests/criterion/test_run_line.py, tests/work_item/test_work_item_answer.py, tests/work_item/test_work_item_hypothesis.py and tests/work_item/test_work_item_evidence.py.\nRead only: src/flowgraph/mcp/closing.py, src/flowgraph/work_item/__init__.py, tests/mcp/tools/test_listed_size.py\nOut of bounds: the arguments of the tools of fgraph mcp (U-0149), whose listed size must not change; the fields of view rows, which stay str."
 check = "uv run pytest -q tests/work_item/test_closing_reply_enum.py"
 expected_output = "changed: src/flowgraph/work_item/verification.py, which takes Reply and holds no Verdict, with the modules of the work item that read the answer; new: tests/work_item/test_closing_reply_enum.py, which also asserts no Literal of two or more members is left in the three modules."
 created = 2026-12-22 19:01:39+00:00
 started = 2026-12-22 19:16:09+00:00
+completed = 2026-12-22 19:22:42+00:00
+commit = "8cbacfaa83d6026666e5bc65a396a41ac4dca139"
 
 [[knowledge]]
 kind = "decision"

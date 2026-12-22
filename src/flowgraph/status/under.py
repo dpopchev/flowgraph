@@ -6,10 +6,8 @@ Plain data read from the rows of the record, kept in one place for every view th
 from collections.abc import Mapping, Sequence
 
 from flowgraph.store.queue import Queue, queued
+from flowgraph.task import StateName
 from flowgraph.work_item import WorkItemId, WorkItemRow
-
-# The state of a row in Backlog, as the record writes it.
-_BACKLOG = "backlog"
 
 
 def in_show_order(
@@ -22,4 +20,6 @@ def in_show_order(
     """
     start_order = queued(queue, in_backlog)
     next_started = iter(sorted(in_backlog, key=start_order.index))
-    return [held[next(next_started)] if row.state == _BACKLOG else row for row in held.values()]
+    return [
+        held[next(next_started)] if row.state == StateName.BACKLOG else row for row in held.values()
+    ]

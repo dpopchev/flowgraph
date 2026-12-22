@@ -43,16 +43,13 @@ from flowgraph.status.outside import outside_json
 from flowgraph.status.review import counted, review_ids
 from flowgraph.status.tops import Tops, top_of
 from flowgraph.store.store import HELD_KINDS
-from flowgraph.task import TaskRow
+from flowgraph.task import StateName, TaskRow
 from flowgraph.work_item import FlowTimes, WorkItemRow
 from flowgraph.work_kind import WorkKind
 
 # The two formats of status; the first is the default.
 TEXT = "text"
 JSON = "json"
-
-# The state of a completed Task, as the record writes it.
-_COMPLETED = "completed"
 
 type Row = WorkItemRow | FeatureRow
 type Item = dict[str, Any]
@@ -161,7 +158,7 @@ def _work_item(row: WorkItemRow, short: bool = False) -> Item:
         "reason": row.reason or None,
         "superseded_by": row.superseded_by or None,
         "progress": {
-            "completed": sum(task.state == _COMPLETED for task in counted(row)),
+            "completed": sum(task.state == StateName.COMPLETED for task in counted(row)),
             "total": len(counted(row)),
         },
         "tasks": [_task(task) for task in row.tasks],

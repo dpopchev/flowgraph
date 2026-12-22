@@ -14,8 +14,10 @@ from flowgraph.development.commit import OpenGit, WorkTree
 from flowgraph.development.git import GitError
 from flowgraph.development.release import RELEASE_TAGS
 from flowgraph.development.version import VersionError, make_version
+from flowgraph.feature import DONE
 from flowgraph.record import Config, Gated, InstallAt, InstalledBy, Mode
 from flowgraph.status.done import DoneFacts, DoneStep, done_steps
+from flowgraph.task import StateName
 from flowgraph.work_item import WorkItemDetail
 
 # The steps of done of a work item, or None where it shows none.
@@ -27,7 +29,6 @@ FindInstall = Callable[[str], str | None]
 INSTALLED = "installed: "
 SPIKE = "Q-"
 RISK_PREFIX = "R-"
-CLOSED = ("completed", "removed")
 
 
 def no_done(detail: WorkItemDetail) -> None:
@@ -89,8 +90,8 @@ def _facts(
     return DoneFacts(
         commit=detail.commit,
         on_main=on_main,
-        tasks_completed=sum(task.state == "completed" for task in detail.tasks),
-        tasks_open=sum(task.state not in CLOSED for task in detail.tasks),
+        tasks_completed=sum(task.state == StateName.COMPLETED for task in detail.tasks),
+        tasks_open=sum(task.state not in DONE for task in detail.tasks),
         verified=detail.verified is not None and detail.verified.answer == Reply.YES,
         takes_answer=not detail.id.startswith((SPIKE, RISK_PREFIX)),
         gate=gate.command if isinstance(gate, Gated) else "",

@@ -26,16 +26,21 @@ WORDS = frozenset(kind.value for kind in WorkKind)
 OTHER = frozenset({"work_kind.py", "term/process.py", "mcp/adds.py", "command/seed.py"})
 
 
-def written(source: str) -> list[int]:
-    """The lines of the source that write a kind as a quoted word.
+def written(source: str, words: frozenset[str] = WORDS) -> list[int]:
+    """The lines of the source that write one of the words, the kinds by default, as a quoted word.
 
-    A docstring and the key of a dict (the name of a field a document prints) are not read.
+    A docstring, the key of a dict (the name of a field a document prints), the one word of a
+    Literal and the names an `__all__` exports are not read.
     """
     tree = ast.parse(source)
     skipped: set[int] = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Dict):
             skipped |= {id(key) for key in node.keys if key is not None}
+        if isinstance(node, ast.Subscript) and ast.unparse(node.value) == "Literal":
+            skipped.add(id(node.slice))
+        if isinstance(node, ast.Assign) and ast.unparse(node.targets[0]) == "__all__":
+            skipped |= {id(each) for each in ast.walk(node.value)}
         documented = isinstance(
             node, ast.Module | ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef
         )
@@ -45,7 +50,7 @@ def written(source: str) -> list[int]:
         {
             node.lineno
             for node in ast.walk(tree)
-            if isinstance(node, ast.Constant) and node.value in WORDS and id(node) not in skipped
+            if isinstance(node, ast.Constant) and node.value in words and id(node) not in skipped
         }
     )
 

@@ -34,7 +34,7 @@ from flowgraph.status import rows_by_id
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.status.rows import held_rows_by_id
 from flowgraph.store.store import Store
-from flowgraph.task import TaskRow
+from flowgraph.task import StateName, TaskRow
 from flowgraph.term.process import term_of
 from flowgraph.work_item import WorkItemId, WorkItemRow
 from flowgraph.work_kind import WorkKind
@@ -90,7 +90,7 @@ def task_node(task: TaskRow, item_state: str) -> Node:
     Its bucket is the one `fgraph show` lists it in, Removed with its work item; the state tells
     a started Task from a blocked one, both in InProgress.
     """
-    held = "removed" if item_state == "removed" else task.state
+    held = StateName.REMOVED if item_state == StateName.REMOVED else task.state
     bucket = next(name for name, states in BUCKETS if held in states)
     return {**_node(task.id, "task", task.title, bucket), "state": task.state}
 

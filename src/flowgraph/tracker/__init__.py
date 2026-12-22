@@ -15,6 +15,7 @@ from flowgraph.risk import RISK
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.status.rows import held_rows_by_id
 from flowgraph.store.store import HELD_KINDS, Store
+from flowgraph.task import StateName
 from flowgraph.tracker.description import described
 from flowgraph.tracker.drift import Gone
 from flowgraph.tracker.last import Last, merged
@@ -66,7 +67,7 @@ def _external_names(store: Store) -> dict[str, ExternalName]:
 
 def _blocked_ids(store: Store) -> frozenset[str]:
     """The id of every work item and Feature that is blocked."""
-    blocked = {row.id for row in held_rows_by_id(store).values() if row.state == "blocked"}
+    blocked = {row.id for row in held_rows_by_id(store).values() if row.state == StateName.BLOCKED}
     for text in store.features.find_feature_ids():
         if isinstance(store.features.load_feature(parse_feature_id(text)), BlockedFeature):
             blocked.add(text)

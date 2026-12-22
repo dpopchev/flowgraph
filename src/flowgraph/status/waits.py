@@ -7,13 +7,9 @@ for the refusal of a start, through _waited_for of flowgraph.across.relation_dep
 from collections.abc import Iterable, Mapping
 from dataclasses import replace
 
+from flowgraph.record.listing import Bucket
+from flowgraph.task import StateName
 from flowgraph.work_item import DependsRow, WorkItemRow
-
-# The state of a row in Backlog, as the record writes it.
-_BACKLOG = "backlog"
-
-# The state and the bucket of a completed row, as the record writes them alike.
-_COMPLETED = "completed"
 
 
 def waits_on(depends_on: Iterable[DependsRow]) -> list[str]:
@@ -21,7 +17,7 @@ def waits_on(depends_on: Iterable[DependsRow]) -> list[str]:
 
     A bucket other than completed waits.
     """
-    return [each.id for each in depends_on if each.bucket != _COMPLETED]
+    return [each.id for each in depends_on if each.bucket != Bucket.COMPLETED]
 
 
 def waits_for(row: WorkItemRow, rows: Mapping[str, WorkItemRow]) -> list[str]:
@@ -30,7 +26,7 @@ def waits_for(row: WorkItemRow, rows: Mapping[str, WorkItemRow]) -> list[str]:
     Only a work item in Backlog waits: a started one has been let start. An id the rows do not
     hold waits for nothing, as the refusal of a start reads it.
     """
-    if row.state != _BACKLOG:
+    if row.state != StateName.BACKLOG:
         return []
     return waits_on(
         DependsRow(named, rows[named].state) for named in row.depends_on if named in rows

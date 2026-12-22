@@ -4,7 +4,6 @@ from collections.abc import Iterable, Sequence
 from typing import assert_never
 
 from flowgraph.feature.model import LoadFeature
-from flowgraph.feature.views import COMPLETED, REMOVED
 from flowgraph.parent import (
     CriterionPlace,
     FeatureId,
@@ -16,6 +15,7 @@ from flowgraph.parent import (
     feature_id_text,
     parse_feature_id,
 )
+from flowgraph.task import StateName
 from flowgraph.work_item import WorkItemRow
 
 
@@ -75,17 +75,17 @@ def check_realized_kept(
     """
     named = feature_id_text(feature)
     for row in sorted(rows, key=lambda held: held.id):
-        if row.realizes is None or row.state == REMOVED:
+        if row.realizes is None or row.state == StateName.REMOVED:
             continue
         text = criterion_at(was, row.realizes)
-        if row.state == COMPLETED:
+        if row.state == StateName.COMPLETED:
             if text != criterion_at(now, row.realizes):
                 raise RealizesError(
                     f"{named} cannot change its criteria: {row.id} is completed for criterion "
                     f"{row.realizes}, {text} -- keep that text at place {row.realizes}"
                 )
         elif not criterion_at(now, row.realizes):
-            state = "in backlog" if row.state == "backlog" else "started"
+            state = "in backlog" if row.state == StateName.BACKLOG else StateName.STARTED
             raise RealizesError(
                 f"{named} cannot change its criteria: {row.id} is {state} for criterion "
                 f"{row.realizes}, {text} -- point it at another criterion first"

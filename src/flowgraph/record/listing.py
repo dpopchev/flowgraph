@@ -7,7 +7,7 @@ module cannot import `flowgraph.record.config`, which imports it.
 """
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from typing import assert_never
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -44,7 +44,7 @@ TAKES = {
 }
 
 
-class Bucket(Enum):
+class Bucket(StrEnum):
     """A bucket of the flow, in the order of the flow; each is its word in the file."""
 
     BACKLOG = "backlog"
@@ -122,7 +122,7 @@ class StatusTable(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
     backlog: int | str = 5
-    in_progress: int | str = Field(default=ALL, alias="in-progress")
+    in_progress: int | str = Field(default=ALL, alias=Bucket.IN_PROGRESS)
     completed: int | str = 5
     removed: int | str = 5
     risks: int | str = 5

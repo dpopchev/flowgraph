@@ -18,7 +18,7 @@ from flowgraph.knowledge import STANDING, UNMARKED, Mark
 from flowgraph.status.rows import held_rows_by_id
 from flowgraph.store.store import Store
 from flowgraph.story import STORY
-from flowgraph.task import CompletedTask, RemovedTask
+from flowgraph.task import CompletedTask, RemovedTask, StateName
 from flowgraph.work_item import (
     BlockedWorkItem,
     RemovedWorkItem,
@@ -92,7 +92,7 @@ def check_mitigated(held: WorkItemState, decision: Decision | None, store: Store
         work_item_id_text(each): str(state_name(store.load_work_item(each)))
         for each in held.relations.depends_on
     }
-    if "completed" in states.values():
+    if StateName.COMPLETED in states.values():
         return
     waits = ", ".join(f"{item} is {state}" for item, state in states.items())
     why = waits or "it depends on none, amend it with --depends-on ID"
@@ -116,7 +116,9 @@ def check_occurred(held: WorkItemState, decision: Decision | None, store: Store)
     live = [
         row.id
         for each, row in held_rows_by_id(store).items()
-        if row.filed_during == named and each.kind in (STORY, BUG) and row.state != "removed"
+        if row.filed_during == named
+        and each.kind in (STORY, BUG)
+        and row.state != StateName.REMOVED
     ]
     if live:
         return

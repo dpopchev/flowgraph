@@ -21,17 +21,15 @@ from flowgraph.feature.state import (
 )
 from flowgraph.knowledge import KnowledgeRow, knowledge_row
 from flowgraph.parent import feature_id_text
+from flowgraph.record.listing import Bucket
+from flowgraph.task import StateName
 from flowgraph.work_item import WorkItemRow
 
-# The states of a completed and of a removed work item, as the record writes them.
-COMPLETED = "completed"
-REMOVED = "removed"
-
 # The states of a work item that leave nothing more to do on it.
-DONE = frozenset({COMPLETED, REMOVED})
+DONE = frozenset({StateName.COMPLETED, StateName.REMOVED})
 
 # The states of a work item that say work on it has begun.
-BEGUN = frozenset({"started", "blocked", COMPLETED})
+BEGUN = frozenset({StateName.STARTED, StateName.BLOCKED, StateName.COMPLETED})
 
 
 @dataclass
@@ -123,13 +121,13 @@ def criteria_rows(criteria: Sequence[str], rows: Iterable[WorkItemRow]) -> list[
 
     A row that realizes no number, or one the criteria do not have, is on no criterion.
     """
-    held = [row for row in rows if row.realizes is not None and row.state != REMOVED]
+    held = [row for row in rows if row.realizes is not None and row.state != StateName.REMOVED]
     return [
         CriterionRow(
             number,
             text,
             [row.id for row in held if row.realizes == number],
-            any(row.realizes == number and row.state == COMPLETED for row in held),
+            any(row.realizes == number and row.state == StateName.COMPLETED for row in held),
         )
         for number, text in enumerate(criteria, 1)
     ]
@@ -142,10 +140,10 @@ def bucket_of(states: Collection[str]) -> str:
     while another is not; Backlog otherwise, as with no work item.
     """
     if states and all(state in DONE for state in states):
-        return "completed"
+        return Bucket.COMPLETED.value
     if any(state in BEGUN for state in states):
-        return "in-progress"
-    return "backlog"
+        return Bucket.IN_PROGRESS.value
+    return Bucket.BACKLOG.value
 
 
 def feature_bucket(feature: FeatureState, states: Collection[str]) -> str:
@@ -161,11 +159,11 @@ def feature_bucket(feature: FeatureState, states: Collection[str]) -> str:
         case Feature():
             return bucket_of(states)
         case StartedFeature() | BlockedFeature():
-            return "in-progress"
+            return Bucket.IN_PROGRESS.value
         case CompletedFeature():
-            return "completed"
+            return Bucket.COMPLETED.value
         case RemovedFeature():
-            return "removed"
+            return Bucket.REMOVED.value
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -175,8 +173,8 @@ def feature_row(feature: FeatureState, states: Collection[str]) -> FeatureRow:
 
     Its work items completed and held are counted from the same states, as the record writes them.
     """
-    completed = sum(state == COMPLETED for state in states)
-    held = sum(state != REMOVED for state in states)
+    completed = sum(state == StateName.COMPLETED for state in states)
+    held = sum(state != StateName.REMOVED for state in states)
     return FeatureRow(
         feature_id_text(feature.id),
         feature.title,

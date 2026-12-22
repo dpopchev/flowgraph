@@ -19,10 +19,8 @@ from flowgraph.development.commit import ReleaseSteps, Said
 from flowgraph.development.version import MINOR_KINDS, Bump, Version, is_released, version_text
 from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.story.model import STORY
+from flowgraph.task import StateName
 from flowgraph.work_item import Kind, WorkItemRow, make_work_item_id
-
-# The state a row of a completed work item is in.
-COMPLETED = "completed"
 
 # The flags that tag a release, as the plan says them.
 FLAGS = "--yes, --patch, --minor or --version"
@@ -32,7 +30,7 @@ def completed_kinds(store: Store) -> Iterator[tuple[Kind, WorkItemRow]]:
     """The kind and the row of each completed work item of the record."""
     for kind in HELD_KINDS:
         for row in store.find_work_item_rows(kind):
-            if row.state == COMPLETED and row.completed is not None:
+            if row.state == StateName.COMPLETED and row.completed is not None:
                 yield kind, row
 
 

@@ -4,16 +4,18 @@ The rows are read under their id by kind and then by number; the Backlog is in t
 """
 
 from collections.abc import Mapping
+from typing import Final
 
 from flowgraph.parent import FeatureId, feature_id_text
 from flowgraph.store.store import HELD_KINDS, KINDS, Store
+from flowgraph.task import StateName
 from flowgraph.work_item import WorkItemId, WorkItemRow, parse_work_item_id
 
 # The state of a row in Backlog, as the record writes it.
-BACKLOG = "backlog"
+BACKLOG: Final = StateName.BACKLOG
 
 # The state of a completed row, as the record writes it.
-COMPLETED = "completed"
+COMPLETED: Final = StateName.COMPLETED
 
 
 def rows_by_id(store: Store) -> dict[WorkItemId, WorkItemRow]:

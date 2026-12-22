@@ -12,8 +12,7 @@ from pathlib import Path
 from typing import assert_never
 
 from flowgraph.feature import FeatureRow
-from flowgraph.feature.views import REMOVED
-from flowgraph.status.rows import COMPLETED
+from flowgraph.task import StateName
 from flowgraph.work_item import WorkItemRow
 
 
@@ -38,8 +37,8 @@ def record_progress(rows: Iterable[WorkItemRow | FeatureRow]) -> Progress:
                 completed += row.completed
                 held += row.held
             case WorkItemRow():
-                held += row.state != REMOVED
-                completed += row.state == COMPLETED
+                held += row.state != StateName.REMOVED
+                completed += row.state == StateName.COMPLETED
             case unreachable:
                 assert_never(unreachable)
     return Progress(completed, held)

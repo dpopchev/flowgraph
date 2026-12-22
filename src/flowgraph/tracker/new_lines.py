@@ -8,6 +8,7 @@ nothing is written.
 import shlex
 from collections.abc import Container, Iterable
 
+from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker, reads_as
 from flowgraph.spike.description import missing_lines
 from flowgraph.tracker.drift import Found, Gone, New
@@ -70,7 +71,9 @@ def add_line(kind: str, new: New) -> str:
 def removed_names(seen: Iterable[Seen], tracker: Tracker) -> frozenset[str]:
     """The external name of each counterpart in a state read as removed: the one the key names
     or one its list holds."""
-    return frozenset(str(each.name) for each in seen if reads_as(tracker, each.state, "removed"))
+    return frozenset(
+        str(each.name) for each in seen if reads_as(tracker, each.state, Bucket.REMOVED)
+    )
 
 
 def new_text(found: Iterable[Found], tracker: Tracker, removed: Container[str] = ()) -> str:

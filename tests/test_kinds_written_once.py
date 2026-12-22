@@ -98,3 +98,17 @@ def test_tracker_writes_no_kind() -> None:
         )
         == {}
     )
+
+
+def test_parser_writes_no_kind() -> None:
+    assert (
+        in_modules(
+            "parser/add.py",
+            "parser/added.py",
+            "parser/command.py",
+            "parser/said.py",
+            "parser/stated.py",
+            "parser/untagged.py",
+        )
+        == {}
+    )

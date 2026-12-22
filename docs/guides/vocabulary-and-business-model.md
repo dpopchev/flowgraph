@@ -234,6 +234,37 @@ order
       relates to no other term
 ```
 
+A folder of text files named after the term, as
+`10_search` in a folder `chapters`, is a domain of it, with the headings of its `.tex` files, a
+chapter, a section or a subsection, and then their labels, each in the order they stand and the
+first 10 of each. With `fgraph config set about.regions "chapters, lib"`, a `10_search` that holds
+a chapter `Search` labelled `ch:search` and a section `The walk over candidates` labelled
+`sec:walk`, and a module `lib/mathlib/search.py` that defines `class Search`, is listed as:
+
+```text
+search
+  means  the walk over candidates
+  domains (2)
+    chapters/10_search
+      home  chapters/10_search/
+        headings
+          Search
+          The walk over candidates
+        labels
+          ch:search
+          sec:walk
+    lib/mathlib/search.py
+      home  lib/mathlib/search.py
+        Search
+          query: str
+          depth: int
+      no other state
+      relates to no other term
+```
+
+A folder of text files lists no states, and a folder inside it, as its figures, is no second
+domain.
+
 Where neither `src` nor a region holds a file the answer is one line, `no region: no file in src/
 (about.regions lists the regions)`. Two domains that
 hold an `Order` stay two blocks, so the difference between them is read at a glance. A domain whose

@@ -29,6 +29,15 @@ check = "uv run pytest -q tests/functional/test_land_governed.py -k pathsnamed"
 expected_output = "changed: src/flowgraph/command/land_governed.py, which prints one governed line a standing decision with the paths it governs that the landing changed, and src/flowgraph/parser/land_command.py, whose help says so; its tests named pathsnamed pass in tests/functional/test_land_governed.py."
 created = 2026-12-22 17:50:21+00:00
 
+[[tasks]]
+id = "T-2264"
+state = "backlog"
+title = "Describe the governed line of a landing in the reference page and the domain model"
+description = "Changes docs/reference.md: the paragraph of the lines a landing prints after its run lines quotes the line as governed: <ref> governs <paths>, keep it or replace it: <first sentence>, one for each live standing decision, <paths> being the paths it governs that the landing changed, separated by commas, the first five and then and <n> more; a folder is named as the folder.\nChanges docs/domain-model.md: the sentence of the module of the governed lines says the same in its own words, with the same quoted line.\nThe last Task: its commit runs the gate, so it also names the files of the first Task, changed here only to fix what the gate refuses: src/flowgraph/command/land_governed.py, src/flowgraph/parser/land_command.py and tests/functional/test_land_governed.py.\nRead only: docs/agents.md, tests/functional/test_page_links.py, tests/functional/test_reference_headings.py\nOut of bounds: the guides and README.md, which do not quote the line; the skill of the agents, which lives outside this repository."
+check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"governs <paths>, keep it or replace it\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"governs <paths>, keep it or replace it\""
+expected_output = "changed: docs/reference.md and docs/domain-model.md, which say a landing prints one governed line for each standing decision, with the paths it governs that the landing changed, the first five and then a count."
+created = 2026-12-22 17:50:22+00:00
+
 [[knowledge]]
 kind = "decision"
 text = "S-0399 is built first after F-0063, before the Enum items, and the Risk R-0001 is closed by the coordinator with the answer mitigated once S-0399 is verified on main. Every later landing prints the governed lines, so the ten items behind it land with fewer of them; R-0001 names S-0399 as the item it depends on, and the developer reopens the matter with a new Risk if a landing still prints too much. Not taken: keeping S-0399 tenth in the Backlog; keeping R-0001 open after its answer landed. Decided by the developer on 2026-12-22 (yes move s399 to the front and close r-0001 when verified)."

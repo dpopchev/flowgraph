@@ -60,3 +60,16 @@ about = [
     "domain",
     "model",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as U-0149: the arguments of the tools of fgraph mcp that take a closed set are typed by their Enum, since the measurement U-0142#2 waited on shows the size of the listed tools holds. Measured on 2026-12-22 by sonnet-u0142 in a plain clone, read-only: the listed tools are 22043 characters, exactly their ceiling; one argument typed by an Enum adds 143, each tool carrying its own definitions, so three tools with one Enum add 429 and all 18 arguments about 2600; with the reference written inline where the tool is listed the size is 22043 again, and the tests of the mcp package pass (484), the refusal of a wrong word unchanged. TermOf and Category are plain Enums and must be StrEnums first. Still open, nothing filed: the edge models of the held files, and the kind, mark and side of a knowledge line held as str and Literal in the file itself, the side on purpose (U-0127#2). The five items filed from the review stay U-0146, U-0143, U-0144, U-0145 and U-0147."
+noted = 2026-12-22 16:35:49+00:00
+side = "project"
+about = [
+    "model",
+    "mcp-server",
+]
+supersedes = [
+    "U-0142#2",
+]

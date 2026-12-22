@@ -67,13 +67,15 @@ commit = "8d3fae33140bd7a42f979717de70089366bc33e6"
 
 [[tasks]]
 id = "T-2257"
-state = "started"
+state = "completed"
 title = "Describe the text folder in the reference page, the domain model and the agents page"
 description = "Changes docs/reference.md: in the section of fgraph about TERM --domains, a paragraph that opens A folder of text files is read too, with the rule (the outermost folder of a region named after the term, the files that end in tex, the three heading commands and the label command, comments left out), the fold at 10, the keys of the JSON, the line of a folder with neither, and one example block of the listing of a made-up repository, cut to two headings and two labels.\nChanges docs/domain-model.md: in the paragraph of the listing of the domains, the sentences that open The folder of text files named after the term is its own domain too, with what counts toward it (the text files of a folder inside it) and what is no domain (a folder with no text file and no Python file).\nChanges docs/agents.md: the line of the tool about says that with domains true it gives for a folder of text files named after it its headings and its labels.\nRead only: tests/functional/test_agents.py, tests/functional/test_page_links.py, tests/across/test_keys_in_docs.py, tests/functional/test_reference_headings.py, src/flowgraph/about/domains_tex_text.py\nOut of bounds: README.md and the guides (the last Task); the references between folders (S-0391); the contents of any real repository, which never enter a page."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"A folder of text files is read too\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"The folder of text files named after the term is its own domain too\" && tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"for a folder of text files named after it its headings and its labels\""
 expected_output = "changed: docs/reference.md, docs/domain-model.md and docs/agents.md, which say a folder of text files named after the term is a domain shown with its headings and its labels."
 created = 2026-12-22 16:32:37+00:00
 started = 2026-12-22 16:43:54+00:00
+completed = 2026-12-22 16:45:52+00:00
+commit = "45fa0a7eb60e9c6cc725e5793b80ad4e5389fd75"
 
 [[tasks]]
 id = "T-2258"

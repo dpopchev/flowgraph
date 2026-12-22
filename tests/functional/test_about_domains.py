@@ -62,11 +62,13 @@ def test_each_domain_is_a_block_with_its_path_its_home_and_the_fields_in_order(
         "        Order\n"
         "          total: int\n"
         "          paid: bool\n"
+        "      no change of state\n"
         "    src/shipping\n"
         "      home  src/shipping/order.py\n"
         "        Order\n"
         "          address: str\n"
         "          total: int\n"
+        "      no change of state\n"
         "  Order has 2 shapes: in src/billing and in src/shipping\n",
     )
 
@@ -170,6 +172,7 @@ def test_a_home_with_no_class_named_after_the_term_lists_the_classes_it_defines(
         "      home  src/shop/billing/order.py\n"
         "        Order\n"
         "          total: int\n"
+        "      no change of state\n"
         "    src/shop/shipping\n"
         "      home  src/shop/shipping/order.py\n"
         "        no class named order\n"
@@ -225,7 +228,8 @@ def test_a_loose_module_of_the_top_package_is_its_own_domain_by_the_path_of_its_
         "    src/shop/ledger.py\n"
         "      home  src/shop/ledger.py\n"
         "        Ledger\n"
-        "          lines: int\n",
+        "          lines: int\n"
+        "      no change of state\n",
     )
 
 
@@ -310,3 +314,100 @@ def test_the_json_holds_the_shapes_the_domains_differ_in_and_the_classes_that_sh
         ],
         "shared_folded": 0,
     }
+
+
+PACKING = (
+    "class Base: ...\n"
+    "class Order(Base):\n    total: int\n"
+    "class PackedOrder(Base):\n    total: int\n"
+    "class SentOrder(Base):\n    total: int\n"
+    "def packed(order: Order) -> PackedOrder: ...\n"
+    "def sent(order: PackedOrder) -> SentOrder: ...\n"
+    "def make_order(total: str) -> Order: ...\n"
+    "def renamed(order: Order, name: str) -> Order: ...\n"
+    "def _hidden(order: Order) -> PackedOrder: ...\n"
+)
+
+
+@pytest.fixture
+def packing(repo: FakeGit) -> Path:
+    """The criterion of S-0389: the package shipping with Order, PackedOrder and SentOrder of one
+    base and its functions, the package billing with one Invoice, and the terms order, invoice."""
+    path = repo.checkout
+    for argv in (ORDER, INVOICE):
+        assert fgraph(argv, path, repo).status == 0
+    write(path, "src/shipping/order.py", PACKING)
+    write(path, "src/billing/invoice.py", "class Invoice:\n    total: int\n")
+    return path
+
+
+def test_changes_state_names_each_move_with_its_types_and_updates_names_the_rest(
+    packing: Path, repo: FakeGit
+) -> None:
+    about = fgraph(["about", "order", "--domains"], packing, repo)
+    assert (about.status, about.out) == (
+        0,
+        "order\n"
+        "  means  what a customer buys\n"
+        "  domains (1)\n"
+        "    src/shipping\n"
+        "      home  src/shipping/order.py\n"
+        "        Order(Base)\n"
+        "          total: int\n"
+        "      changes state\n"
+        "        packed  Order -> PackedOrder\n"
+        "        sent  PackedOrder -> SentOrder\n"
+        "      updates\n"
+        "        renamed  Order\n",
+    )
+
+
+def test_a_function_that_takes_no_type_of_the_domain_is_in_neither_changes_state_nor_updates(
+    packing: Path, repo: FakeGit
+) -> None:
+    out = fgraph(["about", "order", "--domains"], packing, repo).out
+    assert ("packed  Order" in out, "make_order" in out) == (True, False)
+
+
+def test_a_private_function_is_not_listed_among_the_changes_state(
+    packing: Path, repo: FakeGit
+) -> None:
+    out = fgraph(["about", "order", "--domains"], packing, repo).out
+    assert ("packed  Order" in out, "_hidden" in out) == (True, False)
+
+
+def test_a_domain_with_one_type_and_no_changes_state_function_says_no_change_of_state(
+    packing: Path, repo: FakeGit
+) -> None:
+    about = fgraph(["about", "invoice", "--domains"], packing, repo)
+    assert (about.status, about.out) == (
+        0,
+        "invoice\n"
+        "  means  what is billed\n"
+        "  domains (1)\n"
+        "    src/billing\n"
+        "      home  src/billing/invoice.py\n"
+        "        Invoice\n"
+        "          total: int\n"
+        "      no change of state\n",
+    )
+
+
+def test_past_ten_changes_state_functions_the_rest_is_one_line_with_the_count(
+    packing: Path, repo: FakeGit
+) -> None:
+    more = "".join(f"def step{n:02}(order: Order) -> PackedOrder: ...\n" for n in range(11))
+    write(packing, "src/shipping/order.py", PACKING + more)
+    about = fgraph(["about", "order", "--domains"], packing, repo)
+    assert "        3 more changes of state\n" in about.out
+
+
+def test_the_json_holds_the_changes_state_and_the_updates_of_each_domain(
+    packing: Path, repo: FakeGit
+) -> None:
+    about = fgraph(["about", "order", "--domains", "--format", "json"], packing, repo)
+    actions = json.loads(about.out)["domains"][0]["actions"]
+    assert (
+        [each["name"] for each in actions["moves"]["actions"]],
+        [each["name"] for each in actions["updates"]["actions"]],
+    ) == (["packed", "sent"], ["renamed"])

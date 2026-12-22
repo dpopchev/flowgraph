@@ -4554,7 +4554,18 @@ term by the name rule of `fgraph shortfall`, and the shape the term has there is
 after it with its fields in their order, the members of an Enum in their place. The listing opens
 with the term and its meaning, then `domains (N)` and one block a domain: its path, the home, and
 the classes; a home that defines no class named after the term says so and lists by name the
-classes it defines, the first 10 and one line, `N more classes`. A name that more than half the
+classes it defines, the first 10 and one line, `N more classes`. Under the block of a domain that
+holds a class named after the term, a line `changes state` names each public function of the
+domain that takes a type of the term and returns a kin type of it, one line a function with the
+type it takes and the type it returns, `packed  Order -> PackedOrder` (S-0389, Q-0033#2), and a
+line `updates` names a function that returns the type it takes, `renamed  Order`. A type of the
+term is a class named after it; a kin type is a class of the domain that shares a base of the
+domain with it or is joined with it in an alias union, the union itself too. The functions are
+those of the files of a folder home, of the package of a file home, and of the file of a loose
+module; a function that takes no such type, as a constructor, and a private one are in neither,
+methods of a class are not read, and a domain with none says `no change of state`. The first 10
+of each are listed and the rest are one line, `N more changes of state` or `N more updates`.
+A name that more than half the
 packages of the region hold as a file, with no class named after it in any, is read as a role of
 a package and left out, with one line that says so, exit 0; where one package does hold a class
 named after the term, that domain is listed and the others are counted in one line. A file that is
@@ -4574,7 +4585,8 @@ landing. An id that is no term, a term the record does
 not hold and a record in no git work tree are refused, exit 2, as is `--through` beside it. Without
 the flag the command prints what it prints. `--format json` prints `kind` (`domains`), `name`,
 `meaning`, `count`, `folded`, `role`, `shapes` (`differ`, `shared`, `shared_folded`) and `domains`
-(`path`, `homes` with `path`, `defined` and `types`). The tool
+(`path`, `actions`, null or `moves` and `updates` each with `actions` and `folded`, `homes` with
+`path`, `defined` and `types`). The tool
 `about` of `fgraph mcp` takes `domains` true for the same JSON:
 
 ```sh
@@ -4587,11 +4599,13 @@ fgraph about order --domains
 #         Order
 #           total: int
 #           paid: bool
+#       no change of state
 #     src/shipping
 #       home  src/shipping/order.py
 #         Order
 #           address: str
 #           total: int
+#       no change of state
 #   Order has 2 shapes: in src/billing and in src/shipping
 fgraph about invoice --domains
 # no domain of src/ holds a home of the term invoice

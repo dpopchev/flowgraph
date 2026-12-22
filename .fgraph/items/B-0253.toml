@@ -1,0 +1,20 @@
+id = "B-0253"
+state = "backlog"
+title = "A command that runs a move through a helper it calls as a statement is named under the move"
+description = "Found by the coordinator in the run of the criterion of S-0394 on main, with one function more than its given. The rule that a call whose value is thrown away is a check (S-0393) is right for the call of a move, which changes nothing, and wrong for the call of a helper that returns nothing and acts by its effects: the read of the calls leaves out every call that stands as a statement, so the walk never goes from the private function up to the command that calls it. On flowgraph the listings of feature, task and work-item miss no command by it, as far as the lane of S-0394 saw. Left out: what a helper does with what it gets from the move; a method."
+parent = "F-0063"
+about = [
+    "term",
+    "domain",
+    "move",
+    "action",
+]
+complexity = "medium"
+created = 2026-12-22 11:37:10+00:00
+filed_during = "S-0394"
+
+[criterion]
+observed = "fgraph about parcel --domains exits 0 and prints under the line \"sent  Parcel -> SentParcel\" no run by line: the next line is \"relates to no other term\"."
+expected = "fgraph about parcel --domains exits 0 and prints under the line \"sent  Parcel -> SentParcel\" the line \"run by  toss_parcel  src/desk\". A function that calls the move sent itself as a statement and throws its value away is still named under no run by line."
+steps = "git init -q -b main .\nmkdir -p src/parcel src/desk\nprintf 'class Base:\\n    id: str\\n\\n\\nclass Parcel(Base):\\n    weight: int\\n\\n\\nclass SentParcel(Base):\\n    at: str\\n\\n\\ndef sent(parcel: Parcel) -> SentParcel:\\n    return SentParcel()\\n' > src/parcel/parcel.py\nprintf 'from parcel.parcel import Parcel, sent\\n\\n\\ndef _toss(id: str) -> None:\\n    gone = sent(Parcel())\\n    print(gone)\\n\\n\\ndef toss_parcel(id: str) -> None:\\n    _toss(id)\\n' > src/desk/desk.py\ngit add -A\ngit commit -q -m init\nfgraph init\nfgraph add term parcel --means \"A parcel of the shop.\"\nfgraph about parcel --domains"
+seen_on = "8eb2abb5e"

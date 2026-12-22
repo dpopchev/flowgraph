@@ -48,3 +48,8 @@ def test_a_name_bound_to_one_type_or_to_a_call_is_no_alias() -> None:
 def test_a_source_that_is_not_valid_python_raises_syntax_error() -> None:
     with pytest.raises(SyntaxError):
         signatures_of("def (:\n")
+
+
+def test_a_type_parameter_with_no_bound_names_no_type() -> None:
+    read = signatures_of("def kept[Part](new: Part | None, order: Order) -> Part: ...\n")
+    assert read.functions == (Signature("kept", 1, ("Order",), ()),)

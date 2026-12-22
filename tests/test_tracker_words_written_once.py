@@ -7,12 +7,15 @@ call is the Enum written out again, and fails here naming the line.
 
 import pytest
 
+from flowgraph.task import Move
 from flowgraph.tracker.drift_field import DriftField
+from flowgraph.tracker.said import LAND, MOVES
 from tests.test_kinds_written_once import PACKAGE, written
 
 pytestmark = pytest.mark.edge  # each test reads the files of the package on the disk
 
 FIELDS = frozenset(field.value for field in DriftField)
+MOVE_WORDS = frozenset(move.value for move in Move)
 
 # A word a module holds that is no field of a drift: the key of the node of the graph, the word
 # the pull prints for what it did to a blocked item.
@@ -45,6 +48,12 @@ def test_a_drift_field_is_the_str_a_drift_line_and_the_file_of_the_last_push_wri
     assert {DriftField.TITLE: "a"} == {"title": "a"}
 
 
+def test_the_commands_that_move_an_item_are_the_five_moves_and_the_land() -> None:
+    assert sorted(MOVE_WORDS) == ["block", "complete", "remove", "start", "unblock"]
+    assert {*Move, LAND} == MOVES
+    assert sorted(MOVES) == ["block", "complete", "land", "remove", "start", "unblock"]
+
+
 def test_a_quoted_field_is_found_in_a_tuple_a_comparison_and_a_call() -> None:
     source = "A = ('title', 'state')\nb = x.field == 'blocked'\nc = last.get('description')\n"
     assert written(source, FIELDS) == [1, 2, 3]
@@ -63,3 +72,14 @@ def test_the_tracker_writes_no_field_of_a_drift() -> None:
         in_modules(FIELDS, OTHER_FIELDS, *(n for n in TRACKER if n != "tracker/drift_field.py"))
         == {}
     )
+
+
+def test_the_tracker_and_the_tasks_write_no_move_but_the_land() -> None:
+    names = [
+        path.relative_to(PACKAGE).as_posix()
+        for folder in ("tracker", "task")
+        for path in (PACKAGE / folder).glob("*.py")
+        if path.name != "refusal.py"
+    ]
+    other = {"task/list.py": {"start"}, "tracker/said.py": {"land"}}
+    assert in_modules(MOVE_WORDS, other, *names) == {}

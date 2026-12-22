@@ -1,0 +1,29 @@
+id = "S-0391"
+state = "backlog"
+title = "A region the configuration lists is read by fgraph about TERM --domains as the source folder is, a folder of text files included"
+description = "The Story that makes the listing work in the paper repository of the developer, whose chapters are self-sufficient folders and whose code is a library beside them. Governed by Q-0032#7 (a region is a folder the configuration lists, a number prefix is dropped, the files are those git tracks, a module outside Python is the folder named after the term) and Q-0033#2 (a text folder gives a thin definition, a heading and its labels). The name of the key is the drafter's to propose with the keys of the configuration as they are. The tool config_set of fgraph mcp sets the key, since it changes no landing. The pages name the key and show a repository of text. Its criterion is rewritten in Backlog if the listing of S-0387 shows another form. Left out: other text formats than the one of the paper, until one is met; a make target as an action; the contents of the paper repository, which never enter a test or a page."
+parent = "F-0063"
+realizes = 5
+about = [
+    "term",
+    "domain",
+    "region",
+    "home",
+    "configuration",
+]
+complexity = "medium"
+created = 2026-12-22 04:57:11+00:00
+depends_on = [
+    "S-0387",
+]
+
+[criterion]
+given = "A repository with no source folder, whose folder chapters holds 10_search and 20_validity, each with text files that hold a heading and labels, where a file of 20_validity refers to a label of 10_search, and whose folder lib holds a Python package with a module named search; and a record whose vocabulary holds the terms search and validity"
+when = "the regions are set to chapters and lib with fgraph config set, and fgraph about TERM --domains is run"
+invariants = [
+    "fgraph about search --domains lists two domains, the folder 10_search with its number prefix dropped to match the term and the module search of lib, each with its shape: for the text folder its headings and its labels, for the module its class and fields",
+    "The listing of search names validity as a domain that refers to it, by the label, and that of validity names search as one it refers to",
+    "A file git does not track, as build output inside a region, is in no listing",
+    "With the key not set, the source folder is the one region, and a repository with neither says in one line that it holds no region, exit 0",
+    "A region that is no folder of the repository is refused at fgraph config set, exit 2, and the key is not written",
+]

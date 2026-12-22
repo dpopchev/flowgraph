@@ -26,3 +26,12 @@ invariants = [
     "A folder that holds text files and Python files is one domain that shows both reads, the text first",
     "A folder of text files prints no block of states, and a repository whose regions hold no text file lists what it listed",
 ]
+
+[[tasks]]
+id = "T-2254"
+state = "backlog"
+title = "Add the read of the headings and labels of a text file"
+description = "Creates src/flowgraph/about/domains_tex.py, pure: uncommented (a percent sign to the end of the line is dropped, an escaped one is kept), headings_of (the commands chapter, section and subsection, starred or with a short title in brackets; a title keeps its inner braces and has its spaces folded; paragraph and subsubsection are no heading), labels_of (the command label) and text_read, which gives both for one text.\nCreates tests/about/test_domains_tex.py, written first and seen failing: one case for each of the above, a heading and a label inside a comment, a label after an escaped percent sign.\nA sample of the whole Story is the patch the coordinator names in the spawn; it is read, never applied whole.\nRead only: src/flowgraph/about/domains.py\nOut of bounds: every other file of the source; the references and the inputs between folders (S-0391); the pages."
+check = "uv run pytest -q tests/about/test_domains_tex.py"
+expected_output = "created: src/flowgraph/about/domains_tex.py, which gives the headings and the labels of the text of a file with its comments stripped; its tests pass in tests/about/test_domains_tex.py."
+created = 2026-12-22 16:32:01+00:00

@@ -101,12 +101,13 @@ commit = "8ea0596c9aa4a123f2a38d37fc9642a5931733c8"
 
 [[tasks]]
 id = "T-2243"
-state = "backlog"
+state = "started"
 title = "Describe the walk from a move to its commands in the reference and the domain model"
 description = "Changes docs/reference.md: the passage of fgraph about TERM --domains on the command of a move says a command calls the move or reaches it through a private function or another move and returns no state of any term; that the walk passes a private function and a function that returns a state to their callers and stops at the first public function that returns no state; and that a value thrown away or only compared leads nowhere. Changes docs/domain-model.md: the lines on a move of a domain and its command say the same in the words of the terms move and action, citing S-0394.\nRead only: src/flowgraph/about/domains_callers.py, tests/functional/test_page_links.py\nOut of bounds: the agents page and the guide (the last Task)."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"reaches the move through a private function or through another move\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"reaches it through a private function or through another move\""
 expected_output = "changed: docs/reference.md and docs/domain-model.md, which say a command is named whether it calls the move itself or reaches it through a private function or another move, and that a function that returns a state is none."
 created = 2026-12-22 11:05:52+00:00
+started = 2026-12-22 11:13:41+00:00
 
 [[tasks]]
 id = "T-2244"

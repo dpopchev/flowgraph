@@ -20,6 +20,11 @@ depends_on = [
 ]
 filed_during = "S-0387"
 
+[verified]
+answer = "yes"
+text = "Run on main at 712bf333f (fgraph 0.73.0 of the checkout) in a throwaway repository with one top package of six packages and a loose module, by the coordinator on 2026-12-22, each fgraph about TERM --domains at exit 0. Case 1: order listed src/shop/billing with Order (id: str, total: int) and src/shop/shipping with no class named order and defines Label, Parcel. Case 2: a home of 12 classes printed defines C01 to C10 and 2 more classes. Case 3: type printed no block and the line type is a file in 4 of the 6 packages with no class named after it in any: read as a role of a package and left out. Case 4: note listed src/shop/billing with Note (text: str) and the line 3 more domains hold note as a file with no class named after it: read as a role of a package and left out. Case 5: ledger listed one domain, src/shop/ledger.py, the path of its file, and not the top package. Case 6: draft, a file that is not valid Python, was listed with no class named draft, and the error stream held fgraph: warning: src/shop/pay/draft.py is not valid Python: left out of the domains of draft. On flowgraph itself, run by the lane in the worktree, model prints the role line alone (18 of the 30 packages) and tracker and term list the classes their homes define."
+on = 2026-12-22 06:25:50+00:00
+
 [criterion]
 given = "A repository whose source folder holds one top package with five packages in it: billing, whose module order holds the class Order; shipping, whose module order holds the classes Label and Parcel, some functions and no class Order; and three more; where four of the five hold a module named types with no class named Types, and the top package holds a loose module named ledger; and a record whose vocabulary holds the terms order, type and ledger"
 when = "fgraph about TERM --domains is run"

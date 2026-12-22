@@ -1070,10 +1070,13 @@ its count and each linked item is one line, its id, its bucket and its title.
   A move of a domain is a public function that takes a type of the term and returns a kin type of
   it, the term in its next state; it changes nothing, and it is listed under `states` in the block
   of the domain with the types it takes and returns (S-0389, S-0393, Q-0033#2). What changes the
-  state is the command of the move, an action named with an active verb: a public function of any
-  domain that calls the move and returns no type of the family of the term, listed under the move
-  as `run by` with its domain; a loader of a file that rebuilds the term, a move built of moves,
-  a call whose value is thrown away and a private function are none. One that returns the type it
+  state is the command of the move, an action named with an active verb (S-0394): a public
+  function of any domain that calls the move, or reaches it through a private function or through
+  another move, and returns no state, listed under the move as `run by` with its domain; a
+  function that returns a state of any term, as a loader of a file or a move, is none and is
+  passed through to what calls it, the first public function that returns no state is the command
+  and what calls it is not followed, and a call whose value is thrown away or only compared is no
+  call of the move. One that returns the type it
   takes is an update, listed apart, and a domain with none says it has no other state. A kin type
   is a class of the domain of one base with the term or joined with it in an alias union; methods
   are not read.

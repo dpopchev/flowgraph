@@ -1,6 +1,6 @@
 """A Task: one deliverable of a work item, and the Tasks of one work item among themselves."""
 
-from flowgraph.task.amend import TaskAmendment, amended
+from flowgraph.task.amend import TaskAmendment, TaskPart, amended
 from flowgraph.task.check import (
     NO_CHECK,
     Guard,
@@ -97,6 +97,7 @@ __all__ = [
     "TaskIdError",
     "TaskInProgressError",
     "TaskNotFoundError",
+    "TaskPart",
     "TaskRemovedError",
     "TaskRow",
     "TaskState",

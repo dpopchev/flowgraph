@@ -5,6 +5,7 @@ title and its check being amended in Backlog alone; a blocked one takes its desc
 """
 
 from dataclasses import dataclass, replace
+from enum import StrEnum
 from typing import assert_never
 
 from flowgraph.criterion import said
@@ -24,6 +25,17 @@ from flowgraph.task.refusal import completed_already, is_blocked, task_removed
 
 ALONE = "its title, its output and its check are amended in Backlog alone"
 STARTED_ALONE = "its title and its check are amended in Backlog alone"
+
+
+class TaskPart(StrEnum):
+    """The parts of a Task an amend names: each the word of its option, and of the field of an
+    amend that states it, in the order the parts are listed."""
+
+    TITLE = "title"
+    DESCRIPTION = "description"
+    OUTPUT = "output"
+    CHECK = "check"
+    GUARD = "guard"
 
 
 @dataclass(frozen=True)

@@ -8,13 +8,13 @@ from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.moves import load_holder
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.store.store import Store
-from flowgraph.task import TaskAmendment, parse_task_id, task_id_text
+from flowgraph.task import TaskAmendment, TaskPart, parse_task_id, task_id_text
 from flowgraph.work_item import Amendment, NoSuchPartError, work_item_id_text
 
 ONLY_A_TASK = "a Task is amended by its title, its output, its check, its guard and its description"
 
 # The parts of an amend that are a Task's.
-TASK_PARTS = ("title", "description", "output", "check", "guard")
+TASK_PARTS = tuple(TaskPart)
 
 
 def _of_task(named: str, parts: Amendment, criteria: Sequence[str] | None) -> TaskAmendment:

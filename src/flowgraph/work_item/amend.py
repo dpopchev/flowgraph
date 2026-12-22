@@ -13,7 +13,7 @@ from flowgraph.criterion import Hazard, said
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.parent import NO_CRITERION, Parent, Realizes, realizes_under
 from flowgraph.relation import with_depends_on
-from flowgraph.task import StartedAlreadyError, completed_already
+from flowgraph.task import StartedAlreadyError, TaskPart, completed_already
 from flowgraph.work_item.amend_criterion import (
     NoSuchPartError,
     amended_criterion,
@@ -86,7 +86,7 @@ CheckRealizes = Callable[[Parent, Realizes], None]
 
 
 # The parts of an amendment that only a Task states.
-TASK_PARTS = ("output", "check", "guard")
+TASK_PARTS = (TaskPart.OUTPUT, TaskPart.CHECK, TaskPart.GUARD)
 
 
 class NoPartError(ValueError):

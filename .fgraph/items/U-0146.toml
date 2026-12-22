@@ -1,0 +1,19 @@
+id = "U-0146"
+state = "backlog"
+title = "Every match that dispatches on a sum or an Enum is closed with assert_never"
+description = "Decided by the developer on 2026-12-22 (yes), from the review of the closed sets of flowgraph (U-0142#1): a sum is matched exhaustively and closed with assert_never. The other 17 match statements with a bare last case narrow one variant or parse text at an edge and are no dispatch; the draft reads each and says in one line why it stays, or adds it. Left out: a match on the words of the command line in the parser; the match of the protocol of fgraph mcp."
+about = [
+    "model",
+]
+complexity = "low"
+created = 2026-12-22 09:51:43+00:00
+
+[criterion]
+given = "flowgraph on main, where 178 of 199 match statements are closed with assert_never and four that dispatch on a sum or an Enum are not: the format of src/flowgraph/across/term_document.py and of src/flowgraph/shortfall/document.py, which end in a raise, and the rows of src/flowgraph/status/next.py and the criterion of src/flowgraph/work_item/amend_criterion.py, which end in nothing"
+when = "fgraph terms and fgraph shortfall are run with each --format they take, fgraph status and fgraph amend of the hypothesis of a Spike are run, and the gate"
+invariants = [
+    "Each command prints what it printed",
+    "A --format word the parser does not take is refused as today, exit 2",
+    "Each of the four match statements ends in a case that calls assert_never, so a member added to its sum or Enum is an error of the type check, which the draft shows once on a sample and does not keep",
+    "The gate passes with no expected text of a test changed",
+]

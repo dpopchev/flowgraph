@@ -79,3 +79,12 @@ description = "Changes src/flowgraph/about/domains_text.py: domains_text and dom
 check = "uv run pytest -q tests/about/test_domains_text.py -k \"defined or role or defines\""
 expected_output = "changed: src/flowgraph/about/domains_text.py and tests/about/test_domains_text.py, so the text and the JSON of the listing hold the classes a home defines, folded after 10, and the line of a name read as a role."
 created = 2026-12-22 05:55:01+00:00
+
+[[tasks]]
+id = "T-2212"
+state = "backlog"
+title = "Print the new listing from fgraph about TERM --domains, with a warning for a file that is not valid Python"
+description = "Changes src/flowgraph/about/domains_said.py: it calls listing_of, passes the role to the text and the JSON, and prints on the error stream one line a file that is not valid Python, fgraph: warning: PATH is not valid Python: left out of the domains of TERM, in the form fgraph about TERM with no flag uses. Changes tests/functional/test_about_domains.py, the new tests added plain with no xfail mark, written first and seen failing, their names holding defines, role, loose_module or not_valid_python: the criterion of S-0392 on its given repository, a top package with five packages, billing with a class Order, shipping with the classes Label and Parcel and no class Order, four of the five with a module types and no class Types, and a loose module ledger; cases 1, 3, 4, 5 and 6 of the criterion, and one test of case 2, more than 10 classes folded to a count. The tool about of fgraph mcp answers the JSON of the command, so it gains the new keys with no change of its own.\nRead only: src/flowgraph/about/domains_role.py, src/flowgraph/about/domains_text.py, tests/functional/command.py, tests/functional/fake_git.py, tests/mcp/reads/test_about_domains_tool.py\nOut of bounds: the pages (the next Tasks); any change to fgraph about TERM with no flag."
+check = "uv run pytest -q tests/functional/test_about_domains.py -k \"defines or role or loose_module or not_valid_python\""
+expected_output = "changed: src/flowgraph/about/domains_said.py and tests/functional/test_about_domains.py, so the command prints the classes a home defines and the role line, and warns on the error stream for each file that is not valid Python."
+created = 2026-12-22 05:55:10+00:00

@@ -46,6 +46,7 @@ from flowgraph.record.config import (
     Settings,
     make_config,
 )
+from flowgraph.record.config_key import ABOUT_REGIONS
 from flowgraph.record.config_none import none_refusal
 from flowgraph.record.config_text import settings_text
 from flowgraph.record.layers import age_text
@@ -119,6 +120,7 @@ KEYS = (
     Key(DEVELOPMENT_TEST_PATHS, Takes.TEXT, lambda c: ", ".join(c.development.test_paths)),
     Key(DEVELOPMENT_SHARED_PATHS, Takes.TEXT, lambda c: ", ".join(c.development.shared_paths)),
     Key(DEVELOPMENT_LINT, Takes.TEXT, lambda config: config.development.lint),
+    Key(ABOUT_REGIONS, Takes.TEXT, lambda c: ", ".join(c.about.regions)),
     Key(DELIVERY_PUSH, Takes.TRUTH, lambda config: config.delivery.push),
     Key(DELIVERY_TAG, Takes.TEXT, lambda config: config.delivery.tag.value),
     Key(DELIVERY_BUMP, Takes.TEXT, lambda config: bump(config.delivery.bump)),

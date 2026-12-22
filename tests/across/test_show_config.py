@@ -14,6 +14,7 @@ EVERY_KEY = (
     'test_paths = "tests/, spec/"\n'
     'shared_paths = "CHANGELOG.md, notes/"\n'
     'lint = "ruff check"\n'
+    '[about]\nregions = "chapters, lib/"\n'
     '[delivery]\npush = true\ntag = "feature-close"\n'
     '[archive]\nboard = ".board"\n'
     "[limits]\nstarted = 2\nagent = 1\n"
@@ -38,6 +39,7 @@ def test_a_configuration_without_a_key_written_lists_every_key_at_its_default() 
         'development.test_paths = "tests/"\n'
         'development.shared_paths = "README.md, docs/"\n'
         "development.lint = none\n"
+        'about.regions = "src"\n'
         "delivery.push = false\n"
         'delivery.tag = "none"\n'
         "delivery.bump = none\n"
@@ -104,6 +106,7 @@ def test_a_configuration_with_every_key_written_lists_each_as_the_file_writes_it
         'development.test_paths = "tests/, spec/"\n'
         'development.shared_paths = "CHANGELOG.md, notes/"\n'
         'development.lint = "ruff check"\n'
+        'about.regions = "chapters, lib"\n'
         "delivery.push = true\n"
         'delivery.tag = "feature-close"\n'
         "delivery.bump = none\n"

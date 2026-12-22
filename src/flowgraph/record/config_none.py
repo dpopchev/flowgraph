@@ -6,6 +6,7 @@ number or a boolean, are not here: they keep the refusal they have.
 
 from flowgraph.record.archive import ARCHIVE_BOARD
 from flowgraph.record.config_key import (
+    ABOUT_REGIONS,
     DELIVERY_INSTALL,
     DEVELOPMENT_GATE,
     DEVELOPMENT_LINT,
@@ -33,6 +34,7 @@ NONE_WORD = "none"
 # The keys of free text, each a key of the configuration whose value is a text of the developer.
 FREE_TEXT: frozenset[str] = frozenset(
     (
+        ABOUT_REGIONS,
         DEVELOPMENT_GATE,
         DEVELOPMENT_LINT,
         DELIVERY_INSTALL,

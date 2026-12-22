@@ -73,6 +73,7 @@ def test_show_lists_every_key_at_its_default_on_a_record_without_a_config_file(
         'development.test_paths = "tests/"\n'
         'development.shared_paths = "README.md, docs/"\n'
         "development.lint = none\n"
+        'about.regions = "src"\n'
         "delivery.push = false\n"
         'delivery.tag = "none"\n'
         "delivery.bump = none\n"

@@ -36,6 +36,9 @@ DEVELOPMENT_SHARED_PATHS = "development.shared_paths"
 # The key of the command a completion runs on the files of its Task, as a refusal names it.
 DEVELOPMENT_LINT = "development.lint"
 
+# The key that lists the folders the listing of fgraph about TERM --domains reads.
+ABOUT_REGIONS = "about.regions"
+
 # The key that names the tracker the record mirrors its items in, as a refusal names it.
 TRACKER_NAME = "tracker.name"
 

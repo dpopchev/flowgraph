@@ -8,6 +8,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from flowgraph.record.about import AboutTable
 from flowgraph.record.archive import ArchiveTable
 from flowgraph.record.layers import Approver, Driver, InstallAt, MainTakes, Merge, Mode, TagAt
 from flowgraph.record.limits import LimitsTable
@@ -155,6 +156,7 @@ class ConfigFile(_Table):
     git: _GitTable = _GitTable()
     development: _DevelopmentTable = _DevelopmentTable()
     delivery: _DeliveryTable = _DeliveryTable()
+    about: AboutTable = AboutTable()
     archive: ArchiveTable = ArchiveTable()
     limits: LimitsTable = LimitsTable()
     status: StatusTable = StatusTable()

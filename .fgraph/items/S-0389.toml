@@ -20,6 +20,11 @@ depends_on = [
     "S-0387",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at b34b149d3 (fgraph 0.73.0 of the checkout) in a throwaway repository whose package shipping holds Order, PackedOrder and SentOrder of one base with the functions packed, sent, make_order, renamed and a private one, and whose package billing holds Invoice and a constructor, by the coordinator on 2026-12-22, each fgraph about TERM --domains at exit 0. Case 1: order printed under the block of src/shipping the line changes state with packed  Order -> PackedOrder and sent  PackedOrder -> SentOrder, then the line updates with renamed  Order. Case 2: make_order, which takes no type of the domain, is in neither line. Case 3: invoice, whose domain holds one type and no such function, printed no change of state. Case 4: the private function, which takes Order and returns SentOrder, is not listed. On flowgraph itself, run by the lane in the worktree, feature lists its 5 moves and 2 updates and task its 7 moves and 7 updates."
+on = 2026-12-22 08:15:48+00:00
+
 [criterion]
 given = "A repository whose package shipping holds the classes Order, PackedOrder and SentOrder of one base, the functions packed(Order) -> PackedOrder and sent(PackedOrder) -> SentOrder, a function make_order(str) -> Order and a function renamed(Order, str) -> Order; and a record whose vocabulary holds the terms order and invoice"
 when = "fgraph about TERM --domains is run"

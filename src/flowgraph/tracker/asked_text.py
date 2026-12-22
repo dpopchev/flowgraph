@@ -10,9 +10,10 @@ from datetime import tzinfo
 from itertools import groupby
 
 from flowgraph.tracker.drift import Drift, shown_at
+from flowgraph.tracker.drift_field import DriftField
 
 # The fields of a counterpart in the order the blocks of one item are printed.
-ORDER = ("title", "description", "state", "blocked")
+ORDER = tuple(DriftField)
 
 RECORD = "<<<<<<< record"
 MIDDLE = "======="

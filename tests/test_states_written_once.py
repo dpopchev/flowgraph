@@ -25,9 +25,8 @@ FIELDS = {
     "about/changed.py": {"removed"},
     "record/config_file.py": {"blocked"},
     "record/limits.py": {"started"},
-    "tracker/asked_text.py": {"blocked"},
     "tracker/azure_pull.py": {"completed"},
-    "tracker/drift.py": {"blocked"},
+    "tracker/drift_field.py": {"blocked"},
     "tracker/pull_moves.py": {"blocked"},
 }
 

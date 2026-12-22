@@ -17,6 +17,7 @@ from flowgraph.record.config import ConfigError
 from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker
 from flowgraph.store.store import HELD_KINDS, OpenStore, Store, open_files
+from flowgraph.task import Move
 from flowgraph.tracker import MESSAGE, Left, push_rows, push_written
 from flowgraph.tracker.description import described
 from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, drift_text, drifts_of
@@ -41,8 +42,10 @@ from flowgraph.work_kind import WorkKind
 # The exit status of a push a failure ended after it named counterparts left or gone.
 FAILED = 2
 
-# The commands that move a work item or a Feature, after which its counterpart is stepped.
-MOVES = frozenset({"start", "block", "unblock", "complete", "land", "remove"})
+# The commands that move a work item or a Feature, after which its counterpart is stepped: its
+# moves and the land, which no state refuses of its own, so it is no member of Move.
+LAND = "land"
+MOVES = frozenset({*Move, LAND})
 
 
 def _written_in(store: Store, record: Path, open_git: OpenGit) -> dict[str, Path]:

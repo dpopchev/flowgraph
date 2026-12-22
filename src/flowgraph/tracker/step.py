@@ -6,6 +6,7 @@ Pure: the rows of the push are given, the steps come back; nothing is sent.
 from collections.abc import Sequence
 
 from flowgraph.record.tracker import Tracker
+from flowgraph.tracker.drift_field import DriftField
 from flowgraph.tracker.earlier import accepted_states
 from flowgraph.tracker.last import Last
 from flowgraph.tracker.plan import PlanRow, plan_text
@@ -34,7 +35,7 @@ def _accepted(row: PushRow, last: Last, tracker: Tracker) -> tuple[str, ...]:
     """The states besides its own a counterpart may hold and still be stepped: the one last
     written, those a move can have sent since and the lists of their buckets; none when it is
     not known."""
-    state = last.get(str(row.external_name), {}).get("state")
+    state = last.get(str(row.external_name), {}).get(DriftField.STATE)
     if state is None:
         return ()
     return accepted_states(state, row.bucket, tracker.states, tracker.states_also)

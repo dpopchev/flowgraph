@@ -14,11 +14,12 @@ from flowgraph.record.config_file import Resolution
 from flowgraph.record.listing import Bucket
 from flowgraph.tracker.asked_text import asked_text
 from flowgraph.tracker.drift import IN_STEP, Drift, DriftRow, Found, Gone
+from flowgraph.tracker.drift_field import DriftField
 from flowgraph.tracker.plain_text import taken_text
 from flowgraph.tracker.port import Seen
 
 # The fields of a counterpart a pull resolves, in the order they are said.
-TEXT_FIELDS = ("title", "description")
+TEXT_FIELDS = (DriftField.TITLE, DriftField.DESCRIPTION)
 
 # The buckets whose items keep their text: a drift of one is asked whatever the resolution.
 _CLOSED = frozenset({Bucket.COMPLETED.value, Bucket.REMOVED.value})
@@ -91,8 +92,12 @@ def pulled(
         match resolution:
             case Resolution.TRACKER if row.bucket not in _CLOSED:
                 now = seen_of[row.name]
-                title = now.title if "title" in fields else row.title
-                text = taken_text(now.description) if "description" in fields else row.description
+                title = now.title if DriftField.TITLE in fields else row.title
+                text = (
+                    taken_text(now.description)
+                    if DriftField.DESCRIPTION in fields
+                    else row.description
+                )
                 taken.append(
                     Taken(item, row.name, fields, title, text, now.changed_by, now.changed_at)
                 )

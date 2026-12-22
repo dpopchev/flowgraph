@@ -16,6 +16,7 @@ from flowgraph.record.config_file import Resolution
 from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker, reads_as
 from flowgraph.tracker.drift import Drift, DriftRow, Found, New, shown_at
+from flowgraph.tracker.drift_field import DriftField
 from flowgraph.tracker.last import Last, flag
 from flowgraph.tracker.port import Seen, Step
 from flowgraph.tracker.pull import Pulled, answered
@@ -24,7 +25,7 @@ from flowgraph.tracker.step import steps_of
 from flowgraph.work_kind import WorkKind
 
 # The fields of a counterpart a pull moves its item by, in the order they are said.
-MOVED_FIELDS = ("state", "blocked")
+MOVED_FIELDS = (DriftField.STATE, DriftField.BLOCKED)
 
 # The buckets whose items a removal in the tracker removes.
 _OPEN = frozenset({Bucket.BACKLOG.value, Bucket.IN_PROGRESS.value})
@@ -97,11 +98,11 @@ def _taken(
     """The move the record takes for the drift; none when it takes none. A removal is taken
     under the resolution tracker alone, the blocked tag under every one."""
     removed = reads_as(tracker, drift.tracker, Bucket.REMOVED.value)
-    gone = drift.field == "state" and removed and _removable(row, rows)
+    gone = drift.field == DriftField.STATE and removed and _removable(row, rows)
     if gone and resolution is Resolution.TRACKER:
         return Removal(drift.id, drift.name, drift.tracker, drift.by, drift.at)
     started = row.kind != WorkKind.FEATURE and row.bucket == Bucket.IN_PROGRESS.value
-    if drift.field == "blocked" and started:
+    if drift.field == DriftField.BLOCKED and started:
         return Blocking(drift.id, drift.name, drift.tracker == flag(True), drift.by, drift.at)
     return None
 
@@ -175,10 +176,13 @@ def block_reason(each: Blocking, tag: str, zone: tzinfo) -> str:
 
 def moves_last(moves: Moves, put_back: Iterable[StepBack]) -> Last:
     """What a pull last wrote or took of each counterpart it moved, or put back of those given."""
-    last: Last = {each.name: {"state": each.state} for each in moves.removed}
-    last |= {each.name: {"blocked": flag(each.blocked)} for each in moves.blocks}
+    last: Last = {each.name: {DriftField.STATE: each.state} for each in moves.removed}
+    last |= {each.name: {DriftField.BLOCKED: flag(each.blocked)} for each in moves.blocks}
     last |= {
-        str(each.step.name): {"state": each.step.state, "blocked": flag(each.step.blocked)}
+        str(each.step.name): {
+            DriftField.STATE: each.step.state,
+            DriftField.BLOCKED: flag(each.step.blocked),
+        }
         for each in put_back
     }
     return last
@@ -187,9 +191,10 @@ def moves_last(moves: Moves, put_back: Iterable[StepBack]) -> Last:
 def moves_lines(moves: Moves, put_back: Iterable[StepBack]) -> list[str]:
     """One tab-separated line per item removed, blocked, unblocked, or put back of those given:
     id, external name, what was done, the fields."""
-    lines = [f"{each.id}\t{each.name}\tremoved\tstate\n" for each in moves.removed]
+    field = DriftField
+    lines = [f"{each.id}\t{each.name}\tremoved\t{field.STATE}\n" for each in moves.removed]
     lines.extend(
-        f"{each.id}\t{each.name}\t{'blocked' if each.blocked else 'unblocked'}\tblocked\n"
+        f"{each.id}\t{each.name}\t{'blocked' if each.blocked else 'unblocked'}\t{field.BLOCKED}\n"
         for each in moves.blocks
     )
     lines.extend(

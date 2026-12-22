@@ -87,3 +87,16 @@ about = [
 governs = [
     "src/flowgraph/mcp/record.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as S-0386: development.mode and git.commit, the two keys the tool config_set of fgraph mcp still sets that change how work lands, join the keys it holds. Decided by the developer on 2026-12-22 (go with recommendations). Not taken: holding the borderline keys too (development.parallel, limits.started, development.branch_max, development.shared_paths, development.test_paths, development.driver), which stay with the tool."
+noted = 2026-12-22 02:36:59+00:00
+side = "project"
+about = [
+    "mcp-server",
+    "configuration",
+]
+supersedes = [
+    "S-0385#1",
+]

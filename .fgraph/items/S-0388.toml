@@ -1,5 +1,5 @@
 id = "S-0388"
-state = "started"
+state = "completed"
 title = "fgraph about TERM --domains names one shape under two names and one name with two shapes"
 description = "The two naming cases of the developer, read and never merged (Q-0033#2): two terms of two domains may share one definition and stay two terms, and one term may hold a different definition in each domain. A shape is the fields of a class, by name; the drafter says whether their types join the comparison, from what the run of flowgraph lists (Q-0033 found 15 groups of one shape under two names and 7 names with several shapes there). Governed by Q-0032#7 and Q-0033#2. Its criterion is rewritten in Backlog if the listing of S-0387 shows another form. Left out: a warning at a landing; a shape kept in the vocabulary."
 parent = "F-0063"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-22 04:56:39+00:00
 started = 2026-12-22 06:45:54+00:00
+completed = 2026-12-22 07:11:25+00:00
 agent = "sonnet-s0388"
+commit = "b1df0b0c6"
 depends_on = [
     "S-0387",
 ]

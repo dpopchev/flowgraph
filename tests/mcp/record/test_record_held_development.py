@@ -1,4 +1,4 @@
-"""The record tools config_set and config_unset refuse the four keys of landing and release."""
+"""The record tools config_set and config_unset refuse the keys of landing and release."""
 
 import re
 from typing import Any
@@ -14,6 +14,7 @@ DIRECTORY = "/src/project"
 HELD_SET = "refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself"
 HELD_UNSET = "refused: {key} is the developer's to clear; run `fgraph config unset {key}` yourself"
 LANDING_KEYS = ["development.enabled", "development.merge", "delivery.tag", "delivery.install_at"]
+MODE_OR_COMMIT_KEYS = ["development.mode", "git.commit"]
 
 
 def tool(name: str) -> Tool[Any]:
@@ -35,6 +36,20 @@ def test_a_config_set_of_a_landing_key_is_refused(key: str) -> None:
 
 @pytest.mark.parametrize("key", LANDING_KEYS)
 def test_a_config_unset_of_a_landing_key_is_refused(key: str) -> None:
+    message = "^" + re.escape(HELD_UNSET.format(key=key)) + "$"
+    with pytest.raises(ToolArgumentsError, match=message):
+        argv("config_unset", key=key)
+
+
+@pytest.mark.parametrize("key", MODE_OR_COMMIT_KEYS)
+def test_a_config_set_of_mode_or_commit_is_refused(key: str) -> None:
+    message = "^" + re.escape(HELD_SET.format(key=key)) + "$"
+    with pytest.raises(ToolArgumentsError, match=message):
+        argv("config_set", key=key, value="x")
+
+
+@pytest.mark.parametrize("key", MODE_OR_COMMIT_KEYS)
+def test_a_config_unset_of_mode_or_commit_is_refused(key: str) -> None:
     message = "^" + re.escape(HELD_UNSET.format(key=key)) + "$"
     with pytest.raises(ToolArgumentsError, match=message):
         argv("config_unset", key=key)

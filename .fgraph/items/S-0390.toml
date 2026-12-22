@@ -1,0 +1,37 @@
+id = "S-0390"
+state = "backlog"
+title = "fgraph about TERM --domains lists, a domain, the actions that relate the term to another term"
+description = "The second kind of action of the developer (Q-0033#2): a function whose signature names types of two terms, listed with the count of the imports between their modules, which Q-0032 read alone. Governed by Q-0032#7 and Q-0033#2. A type name is resolved to its domain through the imports of the module, and one that cannot be resolved is left out and counted in one line. A relation term of the vocabulary is not read: the record holds none. Its criterion is rewritten in Backlog if the listing of S-0387 shows another form. Left out: a graph of the relations; a relation written back to the vocabulary; a label reference between two text folders, which is the next Story."
+parent = "F-0063"
+realizes = 4
+about = [
+    "term",
+    "model",
+    "domain",
+    "action",
+]
+complexity = "medium"
+created = 2026-12-22 04:56:59+00:00
+depends_on = [
+    "S-0387",
+]
+
+[criterion]
+given = "A repository whose packages order and invoice each hold a module named after their term, where the function billed(Order) -> Invoice of invoice names a type of each, invoice imports two names of order, and a third package, parcel, names no type of either; and a record whose vocabulary holds the terms order, invoice and parcel"
+when = "fgraph about TERM --domains is run"
+
+[[criterion.cases]]
+input = "invoice"
+output = "a line relates that names order, with billed and the types it takes and returns, and the count of the names invoice imports of order, 2"
+
+[[criterion.cases]]
+input = "order"
+output = "a line that names invoice as a domain that relates to it, with billed, and no line of its own relating out"
+
+[[criterion.cases]]
+input = "parcel"
+output = "the line says it relates to no other term"
+
+[[criterion.cases]]
+input = "a function whose signature names a type of a module that is the home of no term"
+output = "not listed"

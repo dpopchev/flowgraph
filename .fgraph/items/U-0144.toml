@@ -35,12 +35,13 @@ commit = "b57e8ab4d73a68ad7b9873f1159256ec20e7a755"
 
 [[tasks]]
 id = "T-2278"
-state = "backlog"
+state = "started"
 title = "Read WorkKind in the tracker package"
 description = "Changes src/flowgraph/tracker/__init__.py, src/flowgraph/tracker/description.py, src/flowgraph/tracker/new_lines.py, src/flowgraph/tracker/plan.py, src/flowgraph/tracker/pull_moves.py, src/flowgraph/tracker/push.py, src/flowgraph/tracker/said.py and src/flowgraph/tracker/step.py: each comparison to a quoted kind reads a member, the tuple of the kinds of the plan is built from the Enum, the table of the parts of a new line is keyed by members and its fallback is the member of a Story; a row keeps its kind as str, written by the value of the member where one is built.\nChanges tests/test_kinds_written_once.py: the test that no module of the tracker writes a kind, written first and seen failing.\nNothing printed changes.\nRead only: src/flowgraph/work_kind.py\nOut of bounds: src/flowgraph/tracker/last.py; the parser (the next Task)."
 check = "uv run pytest -q tests/test_kinds_written_once.py::test_tracker_writes_no_kind"
 expected_output = "changed: the eight modules of src/flowgraph/tracker that compared to a quoted kind, which read the members of WorkKind, and tests/test_kinds_written_once.py with the test of the tracker."
 created = 2026-12-22 19:20:08+00:00
+started = 2026-12-22 19:29:47+00:00
 
 [[tasks]]
 id = "T-2279"

@@ -19,3 +19,13 @@ invariants = [
     "The complexity is one Enum and yes and no one Enum, each the type of the core fields that hold it; no Literal of more than one member is left in the three modules named",
     "The gate passes with no expected text of a test changed",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A closed set of two or more words of the domain is one Enum in flowgraph, a StrEnum where the member is also the word of a file, and its words are written out nowhere else: not as a Literal of several members, not as a tuple, a frozenset or a group of str constants that together name the set. Allowed: a Literal of one member and a lone module-level str constant, which are no set; a tuple or a set built from the members of the Enum, as the choices of a parser or an order of printing; a Literal of a constant of a protocol. A view row keeps its fields str, since a view reads primitives. Why: the review of 2026-12-22 found about 22 such sets held as strings beside 28 Enums, several copying an Enum that exists, three of them in core types (U-0142#1). It is the modeling rule of the developer's global rules as the developer read it for this repository. Filed from it: U-0146, U-0143, U-0144, U-0145 and U-0147, built in that order after F-0063. Not taken: typing the fields of view rows by the Enum; changing the arguments of the tools of fgraph mcp before the size of the listed tools is measured. Decided by the developer on 2026-12-22 (Literal is also fine when single; yes)."
+noted = 2026-12-22 09:52:21+00:00
+mark = "standing"
+side = "project"
+about = [
+    "model",
+]

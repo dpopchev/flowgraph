@@ -24,12 +24,13 @@ invariants = [
 
 [[tasks]]
 id = "T-2274"
-state = "backlog"
+state = "started"
 title = "Replace the Literal of the complexity with a StrEnum"
 description = "Changes src/flowgraph/work_item/complexity.py: Complexity becomes a StrEnum of the three words, the tuple of the complexities is built from its members, and make_complexity builds the member from a word, a word that is none of the three raising ComplexityError with the text of today.\nAdds tests/work_item/test_complexity_enum.py, written first and seen failing: the Enum, its three members and their words, the refusal of another word.\nChanges tests/work_item/test_work_item_complexity.py, tests/work_item/test_work_item_amend.py, tests/work_item/test_work_item_amend_started.py and tests/item/test_amend_task_item.py: a typed argument that was a quoted word is the member, for the type check alone; no expected text changes.\nThe fields of the core that hold a complexity take the new type through the name and are not edited. Nothing printed and nothing written to a file of the record changes: a member is written by its word.\nRead only: src/flowgraph/work_item/held_file.py, src/flowgraph/work_item/model.py, src/flowgraph/parser/added.py, src/flowgraph/parser/stated.py\nOut of bounds: the arguments of the tools of fgraph mcp (U-0149); the help texts that name the three words in prose; yes and no (the next two Tasks)."
 check = "uv run pytest -q tests/work_item/test_complexity_enum.py"
 expected_output = "changed: src/flowgraph/work_item/complexity.py, which holds the Enum Complexity of low, medium and high; new: tests/work_item/test_complexity_enum.py."
 created = 2026-12-22 19:01:37+00:00
+started = 2026-12-22 19:02:09+00:00
 
 [[tasks]]
 id = "T-2275"

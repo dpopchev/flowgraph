@@ -114,3 +114,28 @@ about = [
     "release",
     "repository",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A folder of text files named after a term is a domain of it, for fgraph about TERM --domains, shown with its headings, its labels and what it refers to; this adds to S-0395#1, which still holds for the regions, the names and the Python of a home. Text is a file whose name ends in tex. A heading is the title of a chapter, a section or a subsection command, starred or with a short title, its inner braces kept and its spaces folded; a paragraph and a subsubsection are no heading; a label is the name of a label command; a comment, a percent sign to the end of its line unless escaped, is dropped first. The headings and the labels are listed in the order they appear over the text files of the folder in path order, those of a folder inside it among them, and that inner folder is no second domain; each list shows its first 10 and a count of the rest, an empty list is left out, and a folder with neither says no heading and no label. A folder named after the term that holds no text file and no Python file is no domain. A folder of text relates to another by a reference or an input: a reference is one of the commands ref, eqref, autoref, cref and Cref, a comma list split, to a label a domain folder of another term defines; an input is the command input or include, resolved to a text file of the regions by its path, then relative to the file that holds it, then, with no slash, by a file stem one file alone holds. Left out: a link into its own domain, a label nobody defines, a folder that is no domain of a term, a target with a macro, a stem two files hold; a label two folders define belongs to the first in path order. The folder that refers prints relates, a line a term with its counts (order  1 label referred, 1 input), then its labels and input  PATH lines; the folder referred to prints related by with the other folder and the same lines; each list folds at 10, and with --format json each domain holds the key references. A folder with both text and Python is one home that prints its text lines first and then its classes, and one relates header with the relations of its functions (S-0390#1) first and then those of its text; a home of text alone with no reference prints no line of relates, and none of no class or of states; the role rule keeps a domain whose home holds text. The shapes two domains share (S-0388#1) read classes alone. The rule is that of S-0391#2, word for word but the example it quotes, which follows U-0150#1 now; nothing of the behavior changed. Rests on Q-0032#7 and Q-0033#2. Not taken: reading order from the inputs of a main file; the paragraph as a heading; other text formats, until one is met; a guard for a folder that is the domain of two terms of one normal name. Restated by the coordinator on 2026-12-22 at the landing of U-0150, on the word of the developer that the example be made up and small."
+noted = 2026-12-22 18:20:26+00:00
+mark = "standing"
+side = "project"
+about = [
+    "term",
+    "domain",
+    "region",
+    "home",
+    "relation",
+]
+governs = [
+    "src/flowgraph/about/domains_tex.py",
+    "src/flowgraph/about/domains_tex_text.py",
+    "src/flowgraph/about/domains_tex_links.py",
+    "src/flowgraph/about/domains_tex_links_text.py",
+    "src/flowgraph/about/domains.py",
+    "src/flowgraph/about/domains_role.py",
+]
+supersedes = [
+    "S-0391#2",
+]

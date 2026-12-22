@@ -1,0 +1,50 @@
+id = "S-0393"
+state = "backlog"
+title = "fgraph about TERM --domains lists the moves of a term under the heading states, each with the commands that run it"
+description = "Decided by the developer on 2026-12-22 (states is enough; looks good apply), after reading the listing of S-0389: the heading changes state misleads, since a function as started_feature changes nothing, it returns the term in its next state and is the one way that state is built, by a command and by the loader of a file alike; what changes state is the command over it, named with an active verb. The word of the vocabulary for the pure function is move, added on 2026-12-22; action stays the word for the command. A command of a move is a public top-level function of the source region that calls the move, the name resolved through the imports of its module as S-0390 resolves a name, and that returns no type of the family of the term; one that returns such a type, as a loader or a move built of moves, is none. The heading states and the line no other state are the words of this item; the fold of the commands a move and the form of the run by line past one command are for the drafter, shown on flowgraph for feature, task and work-item, with each run by line said true or not: start_feature_item must be named under started_feature and block_named under blocked_feature, and the loader of the file of a Feature under neither. Governed by S-0389#1, which this item replaces at its landing, and by S-0392#1 and Q-0033#2, which stay. Left out: any rename of a function of flowgraph (the Upkeep filed beside this item); a command that calls a move through another function; a method."
+parent = "F-0063"
+about = [
+    "term",
+    "domain",
+    "action",
+    "move",
+    "model",
+]
+complexity = "medium"
+created = 2026-12-22 09:21:03+00:00
+depends_on = [
+    "S-0390",
+]
+amends = "S-0389"
+
+[criterion]
+given = "A repository whose package shipping holds the classes Order, PackedOrder and SentOrder of one base and the moves packed(Order) -> PackedOrder and sent(PackedOrder) -> SentOrder; a public function pack_order(id: str) -> None of shipping that calls packed; a public function rebuilt(raw: str) -> PackedOrder of shipping that calls packed; a private function of shipping that calls packed; a second package desk whose public function send_parcel(id: str) -> str imports and calls sent; a package billing with the class Invoice and no move; and a record whose vocabulary holds the terms order and invoice"
+when = "fgraph about TERM --domains is run"
+
+[[criterion.cases]]
+input = "order"
+output = "under the block of shipping the heading reads states, where it read changes state, with packed  Order -> PackedOrder and sent  PackedOrder -> SentOrder as before, and the line updates is unchanged"
+
+[[criterion.cases]]
+input = "order"
+output = "under packed a line run by names pack_order with the domain that holds it, and under sent a line run by names send_parcel with the domain of desk: a command is named whichever domain holds it"
+
+[[criterion.cases]]
+input = "order"
+output = "rebuilt, which calls packed and returns a state of the term, is named under no run by line: a function that returns a state of the term is no command"
+
+[[criterion.cases]]
+input = "order"
+output = "the private function that calls packed is not named"
+
+[[criterion.cases]]
+input = "a move no public function calls"
+output = "listed with no run by line under it"
+
+[[criterion.cases]]
+input = "invoice, a term whose domain holds one type and no move"
+output = "the line reads no other state, where it read no change of state"
+
+[[criterion.cases]]
+input = "order with --format json"
+output = "each move holds a key run_by with the name and the domain of each command, an empty list for none"

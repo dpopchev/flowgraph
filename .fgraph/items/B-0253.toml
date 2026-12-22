@@ -1,5 +1,5 @@
 id = "B-0253"
-state = "started"
+state = "completed"
 title = "A command that runs a move through a helper it calls as a statement is named under the move"
 description = "Found by the coordinator in the run of the criterion of S-0394 on main, with one function more than its given. The rule that a call whose value is thrown away is a check (S-0393) is right for the call of a move, which changes nothing, and wrong for the call of a helper that returns nothing and acts by its effects: the read of the calls leaves out every call that stands as a statement, so the walk never goes from the private function up to the command that calls it. On flowgraph the listings of feature, task and work-item miss no command by it, as far as the lane of S-0394 saw. Left out: what a helper does with what it gets from the move; a method."
 parent = "F-0063"
@@ -12,7 +12,9 @@ about = [
 complexity = "medium"
 created = 2026-12-22 11:37:10+00:00
 started = 2026-12-22 12:03:32+00:00
+completed = 2026-12-22 12:41:11+00:00
 agent = "sonnet-b0253"
+commit = "9cce482ee"
 filed_during = "S-0394"
 
 [criterion]

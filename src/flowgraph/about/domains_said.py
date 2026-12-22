@@ -4,6 +4,7 @@ from pathlib import Path
 
 from flowgraph.about.document import TEXT, chosen_about_format
 from flowgraph.about.domains_role import listing_of
+from flowgraph.about.domains_shape import shapes_of
 from flowgraph.about.domains_text import domains_json, domains_text
 from flowgraph.development.commit import OpenGit, Said
 from flowgraph.item.id import ItemIdError
@@ -58,6 +59,6 @@ def domains_said(
         f"fgraph: warning: {path} is not valid Python: left out of the domains of {item}\n"
         for path in listing.unread
     )
-    if chosen == TEXT:
-        return Said(domains_text(term.name, term.meaning, listing.domains, listing.role), warning)
-    return Said(domains_json(term.name, term.meaning, listing.domains, listing.role), warning)
+    shapes = shapes_of(item, listing.domains, texts)
+    shown = domains_text if chosen == TEXT else domains_json
+    return Said(shown(term.name, term.meaning, listing.domains, listing.role, shapes), warning)

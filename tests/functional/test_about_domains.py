@@ -66,7 +66,8 @@ def test_each_domain_is_a_block_with_its_path_its_home_and_the_fields_in_order(
         "      home  src/shipping/order.py\n"
         "        Order\n"
         "          address: str\n"
-        "          total: int\n",
+        "          total: int\n"
+        "  Order has 2 shapes: in src/billing and in src/shipping\n",
     )
 
 
@@ -77,7 +78,7 @@ def test_past_ten_domains_the_rest_is_folded_to_a_count(checkout: Path, repo: Fa
     assert (
         about.status,
         "domains (13)" in about.out,
-        about.out.endswith("    3 more domains\n"),
+        "    3 more domains\n" in about.out,
     ) == (
         0,
         True,
@@ -239,3 +240,73 @@ def test_a_home_that_is_not_valid_python_is_listed_with_no_class_and_one_warning
         "fgraph: warning: src/shop/shipping/order.py is not valid Python: "
         "left out of the domains of order\n",
     )
+
+
+PARCEL = ["add", "term", "parcel", "--means", "what is sent back"]
+
+
+def test_a_name_with_two_shapes_and_a_shape_held_under_another_name_are_each_one_shapes_line(
+    checkout: Path, repo: FakeGit
+) -> None:
+    assert fgraph(PARCEL, checkout, repo).status == 0
+    write(checkout, "src/returns/parcel.py", "class Parcel:\n    address: str\n    total: int\n")
+    about = fgraph(["about", "order", "--domains"], checkout, repo)
+    assert (about.status, about.out.splitlines()[-2:]) == (
+        0,
+        [
+            "  Order has 2 shapes: in src/billing and in src/shipping",
+            "  the shape of Order in src/shipping is that of Parcel in src/returns",
+        ],
+    )
+
+
+def test_the_other_name_says_its_shape_is_that_of_the_class_of_the_other_domain(
+    checkout: Path, repo: FakeGit
+) -> None:
+    assert fgraph(PARCEL, checkout, repo).status == 0
+    write(checkout, "src/returns/parcel.py", "class Parcel:\n    address: str\n    total: int\n")
+    about = fgraph(["about", "parcel", "--domains"], checkout, repo)
+    assert (
+        about.status,
+        about.out.endswith(
+            "  the shape of Parcel in src/returns is that of Order in src/shipping\n"
+        ),
+    ) == (0, True)
+
+
+def test_domains_that_agree_and_a_shape_no_other_name_holds_print_no_shapes_line(
+    checkout: Path, repo: FakeGit
+) -> None:
+    write(checkout, "src/billing/order.py", "class Order:\n    address: str\n    total: int\n")
+    about = fgraph(["about", "order", "--domains"], checkout, repo)
+    assert (about.status, "shape" in about.out) == (0, False)
+
+
+def test_a_class_with_no_field_is_never_listed_as_sharing_a_shape(
+    checkout: Path, repo: FakeGit
+) -> None:
+    assert fgraph(PARCEL, checkout, repo).status == 0
+    write(checkout, "src/billing/order.py", "class Order:\n    pass\n")
+    write(checkout, "src/returns/parcel.py", "class Parcel:\n    pass\n")
+    about = fgraph(["about", "parcel", "--domains"], checkout, repo)
+    assert (about.status, "shape of" in about.out) == (0, False)
+
+
+def test_the_json_holds_the_shapes_the_domains_differ_in_and_the_classes_that_share_one(
+    checkout: Path, repo: FakeGit
+) -> None:
+    assert fgraph(PARCEL, checkout, repo).status == 0
+    write(checkout, "src/returns/parcel.py", "class Parcel:\n    address: str\n    total: int\n")
+    about = fgraph(["about", "order", "--domains", "--format", "json"], checkout, repo)
+    assert json.loads(about.out)["shapes"] == {
+        "differ": [["src/billing"], ["src/shipping"]],
+        "shared": [
+            {
+                "domain": "src/shipping",
+                "name": "Order",
+                "other_domain": "src/returns",
+                "other_name": "Parcel",
+            }
+        ],
+        "shared_folded": 0,
+    }

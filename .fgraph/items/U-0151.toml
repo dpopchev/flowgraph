@@ -1,5 +1,5 @@
 id = "U-0151"
-state = "backlog"
+state = "started"
 title = "The fields of a drift are one Enum, and the moves a tracker may ask are built from the Enum of the moves"
 description = "The first nested Upkeep of U-0147, broken down by set as its description allows, after the draft of sonnet-u0147 on 2026-12-22 counted about ten Tasks for the whole. Governed by U-0143#1. Decided by the coordinator on the draft: land stays a lone constant beside the members of Move and does not join that Enum, since Move is the set of the moves the aggregates refuse and the test of the lifecycle page loops over its members (adding land failed tests/functional/test_lifecycle_page.py in the draft). The command line cannot reach the fake tracker, so the run on main drives the commands in process through the fake of tests/tracker/moved.py, the released source against that of main. src/flowgraph/tracker/said.py comes to 247 lines. Left out: the output formats and the other small sets (the next nested Upkeep and U-0147); the words of the outside service; the tools of fgraph mcp."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-22 20:21:14+00:00
+started = 2026-12-22 20:22:01+00:00
+agent = "sonnet-u0151"
 filed_during = "U-0147"
 
 [criterion]

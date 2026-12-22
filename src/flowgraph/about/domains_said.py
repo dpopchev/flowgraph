@@ -1,0 +1,58 @@
+"""What fgraph about TERM --domains says: the homes of the term in the tracked files (S-0387)."""
+
+from pathlib import Path
+
+from flowgraph.about.document import TEXT, chosen_about_format
+from flowgraph.about.domains import homes_of
+from flowgraph.about.domains_text import domains_json, domains_text
+from flowgraph.development.commit import OpenGit, Said
+from flowgraph.item.id import ItemIdError
+from flowgraph.store.store import Store
+from flowgraph.term import is_term_name
+
+
+def read_listed(root: Path, paths: list[str]) -> dict[str, str]:
+    """Adapter: the text of each Python file listed, by path; a link or an unreadable file is "".
+
+    The paths are those git tracks, so build output the disk holds is never read.
+    """
+    texts: dict[str, str] = {}
+    for path in paths:
+        target = root / path
+        try:
+            texts[path] = (
+                target.read_text(encoding="utf-8")
+                if path.endswith(".py") and not target.is_symlink()
+                else ""
+            )
+        except OSError, ValueError:
+            texts[path] = ""
+    return texts
+
+
+def domains_said(
+    item: str,
+    store: Store,
+    open_git: OpenGit,
+    record: Path,
+    format_: str = TEXT,
+) -> Said:
+    """The domains of the source region that hold a home of the term, as text or as JSON.
+
+    The files are those git tracks under src/, read from the work tree of the record. Raises
+    AboutFormatError for a format that is none, ItemIdError for a text that is no term name,
+    TermNotFoundError for a term the record holds none of, and ItemIdError too for a record in no
+    git work tree. A term with no home is one line, status 0. Nothing is written.
+    """
+    chosen = chosen_about_format(format_)
+    if not is_term_name(item):
+        raise ItemIdError(f"--domains is answered for a term: {item!r} is not a term name")
+    term = store.terms.load_term(item)
+    work_tree = open_git(record)
+    if work_tree is None:
+        raise ItemIdError("--domains reads the files git tracks: the record is in no git work tree")
+    texts = read_listed(work_tree.path, work_tree.source_files())
+    domains = homes_of(item, texts)
+    if chosen == TEXT:
+        return Said(domains_text(term.name, term.meaning, domains))
+    return Said(domains_json(term.name, term.meaning, domains))

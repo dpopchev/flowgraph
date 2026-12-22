@@ -23,13 +23,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2277"
-state = "started"
+state = "completed"
 title = "Move WorkKind to a module of its own and read it in the graph, the shortfall and the record"
 description = "Adds src/flowgraph/work_kind.py, beside the module of the sides and importing no package: the StrEnum WorkKind with its six members in the order of the keys of the configuration (feature, story, bug, spike, upkeep, risk), the set of the work items built from four members and the set of the held kinds built from it and the risk.\nChanges src/flowgraph/parser/untagged.py (its class goes, it imports the Enum), src/flowgraph/graph/read.py and src/flowgraph/graph/view.py (the sets and the quoted kind read the members), src/flowgraph/shortfall/items.py (the set of the kinds is built from the Enum), src/flowgraph/record/config_key.py (the tuple of the kinds is built from the Enum, its printed order unchanged) and src/flowgraph/record/tracker.py (the keys of the two tables are the members).\nAdds tests/test_kinds_written_once.py, written first and seen failing: the Enum and its order, the two sets, a helper that reads a module with ast and finds a quoted kind that is no docstring and no key of a dict, and the test that the modules of this Task write none.\nNothing printed changes, and no page shows the sets.\nRead only: tests/test_subpackage_imports.py, tests/across/test_keys_in_docs.py, src/flowgraph/side.py\nOut of bounds: src/flowgraph/mcp/adds.py and the other tools of fgraph mcp (U-0149); the kinds held as objects with a prefix and a noun in src/flowgraph/work_item/id.py and src/flowgraph/store/store.py, which are another representation; the tracker and the parser (the next Tasks)."
 check = "uv run pytest -q tests/test_kinds_written_once.py::test_work_kind_holds_the_six_words_in_the_order_of_the_configuration tests/test_kinds_written_once.py::test_the_work_items_are_the_members_of_work_kind_but_the_feature_and_the_risk tests/test_kinds_written_once.py::test_a_quoted_kind_is_found_in_a_comparison_a_tuple_and_a_pattern tests/test_kinds_written_once.py::test_a_member_a_docstring_and_the_key_of_a_dict_are_no_quoted_kind tests/test_kinds_written_once.py::test_graph_shortfall_and_record_write_no_kind"
 expected_output = "new: src/flowgraph/work_kind.py, which holds the Enum WorkKind of the six kinds and the sets built from its members, and tests/test_kinds_written_once.py; changed: the modules of the graph, the shortfall and the record that wrote the kinds out."
 created = 2026-12-22 19:20:07+00:00
 started = 2026-12-22 19:28:07+00:00
+completed = 2026-12-22 19:29:46+00:00
+commit = "b57e8ab4d73a68ad7b9873f1159256ec20e7a755"
 
 [[tasks]]
 id = "T-2278"

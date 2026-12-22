@@ -3,8 +3,9 @@
 A call is of a name, as `started(order)`, or of an attribute of a name, as
 `shipping.started(order)`; a call of anything deeper, a method of a value or a chain, is not read.
 A call that stands alone as a statement throws its value away and is not read: a check that only
-refuses runs no move. Pure: the source is given as text, and a source that is not valid Python
-raises SyntaxError.
+refuses runs no move; nor is a call that is itself an operand of a comparison, whose value is only
+tested, as the read-back of a write or `made(x) is not None` (S-0394). Pure: the source is given as
+text, and a source that is not valid Python raises SyntaxError.
 """
 
 import ast
@@ -26,13 +27,18 @@ class Caller:
 
 
 def _discarded(node: ast.AST) -> set[int]:
-    """The ids of the calls under the node that stand alone as a statement, awaited or not."""
+    """The ids of the calls under the node that stand alone as a statement, awaited or not, and of
+    those that are an operand of a comparison."""
     found: set[int] = set()
     for each in ast.walk(node):
         if isinstance(each, ast.Expr):
             value = each.value.value if isinstance(each.value, ast.Await) else each.value
             if isinstance(value, ast.Call):
                 found.add(id(value))
+        if isinstance(each, ast.Compare):
+            found.update(
+                id(one) for one in (each.left, *each.comparators) if isinstance(one, ast.Call)
+            )
     return found
 
 

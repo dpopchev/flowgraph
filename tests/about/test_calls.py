@@ -56,6 +56,25 @@ def test_a_call_inside_the_arguments_of_a_statement_call_still_counts() -> None:
     assert (found[0].names, found[0].attributes) == (frozenset({"packed"}), frozenset())
 
 
+def test_a_call_only_compared_is_left_out() -> None:
+    found = callers_of(
+        "def asked(id: str) -> bool:\n    return packed(id) is not None and loaded(id) == 1\n"
+    )
+    assert (found[0].names, found[0].attributes) == (frozenset(), frozenset())
+
+
+def test_a_call_compared_inside_a_lambda_is_left_out() -> None:
+    found = callers_of(
+        "def run(rows) -> None:\n    x = [r for r in rows if (lambda: packed(r) == 1)()]\n"
+    )
+    assert (found[0].names, found[0].attributes) == (frozenset(), frozenset())
+
+
+def test_a_call_inside_the_arguments_of_a_compared_call_still_counts() -> None:
+    found = callers_of("def run(id: str) -> bool:\n    return loaded(packed(id)) == 1\n")
+    assert (found[0].names, found[0].attributes) == (frozenset({"packed"}), frozenset())
+
+
 def test_a_source_that_is_not_valid_python_raises_syntax_error() -> None:
     with pytest.raises(SyntaxError):
         callers_of("def (\n")

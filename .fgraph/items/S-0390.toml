@@ -52,12 +52,13 @@ commit = "ca2ee773125962a3ff2438cc72ccbe9e35a2499a"
 
 [[tasks]]
 id = "T-2228"
-state = "backlog"
+state = "started"
 title = "Add the read of the from-imports and the top-level names of a module"
 description = "Changes src/flowgraph/about/imports.py (new) and tests/about/test_imports.py (new), the tests written first and seen failing. bound_of returns every from-import of the module at any depth, a function body and a TYPE_CHECKING block included, as Import(module, level, name, local), a star import left out; and the names the module binds at its top level: a class, a function, an assignment, an annotated assignment and a type alias. A source that is not valid Python raises SyntaxError. A plain import of a module is not read.\nRead only: src/flowgraph/about/model.py\nOut of bounds: the resolution of a name to a domain (the next Task)."
 check = "uv run pytest -q tests/about/test_imports.py"
 expected_output = "created: src/flowgraph/about/imports.py, with Import, Bound and bound_of(source), and tests/about/test_imports.py, whose tests pass."
 created = 2026-12-22 09:02:31+00:00
+started = 2026-12-22 09:05:58+00:00
 
 [[tasks]]
 id = "T-2229"

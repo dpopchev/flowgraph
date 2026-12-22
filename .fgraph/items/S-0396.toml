@@ -79,9 +79,10 @@ commit = "45fa0a7eb60e9c6cc725e5793b80ad4e5389fd75"
 
 [[tasks]]
 id = "T-2258"
-state = "backlog"
+state = "started"
 title = "Describe the text folder in the vocabulary guide and name the listing in the README"
 description = "Changes docs/guides/vocabulary-and-business-model.md: in the section of the listing of the domains, a paragraph that opens A folder of text files named after the term, as 10_search, and a text block of what the listing prints for the made-up repository of the Story, written as S-0348#2 has a guide.\nChanges README.md: one short paragraph after the six bullets of the features and before the usage, no bullet of its own, which says fgraph about TERM --domains reads a term across the code and the text of a repository: where each domain defines it, its states with the commands that run them, and what relates it to other terms. The test of the README counts six bullets and plain ASCII, which a paragraph keeps.\nThe last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/domains_tex.py, src/flowgraph/about/domains.py, src/flowgraph/about/domains_role.py, src/flowgraph/about/domains_text.py, src/flowgraph/about/domains_tex_text.py, src/flowgraph/about/domains_said.py, tests/about/test_domains_tex.py, tests/about/test_domains_tex_homes.py, tests/about/test_domains_tex_text.py, tests/functional/test_about_text_domains.py, docs/reference.md, docs/domain-model.md and docs/agents.md.\nRead only: tests/functional/test_readme.py, tests/functional/test_guides.py\nOut of bounds: the other guides; the references between folders (S-0391); the contents of any real repository, which never enter a page."
 check = "tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"A folder of text files named after the term, as 10_search\" && tr -d \"\\140\" < README.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"fgraph about TERM --domains reads a term across the code and the text of a repository\""
 expected_output = "changed: docs/guides/vocabulary-and-business-model.md, which shows the listing of a made-up repository of text, and README.md, which names fgraph about TERM --domains among what fgraph does."
 created = 2026-12-22 16:32:38+00:00
+started = 2026-12-22 16:45:59+00:00

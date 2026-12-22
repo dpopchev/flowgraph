@@ -14,7 +14,7 @@ EVERY_KEY = (
     'test_paths = "tests/, spec/"\n'
     'shared_paths = "CHANGELOG.md, notes/"\n'
     'lint = "ruff check"\n'
-    '[about]\nregions = "chapters, lib/"\n'
+    '[about]\nregions = "handbook, lib/"\n'
     '[delivery]\npush = true\ntag = "feature-close"\n'
     '[archive]\nboard = ".board"\n'
     "[limits]\nstarted = 2\nagent = 1\n"
@@ -106,7 +106,7 @@ def test_a_configuration_with_every_key_written_lists_each_as_the_file_writes_it
         'development.test_paths = "tests/, spec/"\n'
         'development.shared_paths = "CHANGELOG.md, notes/"\n'
         'development.lint = "ruff check"\n'
-        'about.regions = "chapters, lib"\n'
+        'about.regions = "handbook, lib"\n'
         "delivery.push = true\n"
         'delivery.tag = "feature-close"\n'
         "delivery.bump = none\n"

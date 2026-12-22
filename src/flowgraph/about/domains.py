@@ -24,7 +24,7 @@ _PREFIX = re.compile(r"^[0-9]+[_.-]")
 def name_of(name: str) -> str:
     """The name compared to a term: its number prefix dropped, then lowercase and singular.
 
-    10_search, 43-search and 01.search are search; a name that is only digits is kept.
+    10_order, 43-order and 01.order are order; a name that is only digits is kept.
     """
     return normal(_PREFIX.sub("", name) or name)
 

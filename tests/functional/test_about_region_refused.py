@@ -26,7 +26,7 @@ def checkout(repo: FakeGit) -> Path:
     """A record and a folder lib holding one module."""
     path = repo.checkout
     (path / "lib").mkdir(parents=True)
-    (path / "lib" / "search.py").write_text("class Search: ...\n", encoding="utf-8")
+    (path / "lib" / "order.py").write_text("class Order: ...\n", encoding="utf-8")
     return path
 
 

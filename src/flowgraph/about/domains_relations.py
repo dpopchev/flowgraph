@@ -8,27 +8,31 @@ files are given as their texts and the vocabulary as the names of its terms.
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
+from flowgraph.about.domains_fields import Held, holdings_of
 from flowgraph.about.domains_moves import Action
 from flowgraph.about.domains_world import Place, World, resolved, target_of, world_of
 
 
 @dataclass(frozen=True)
 class Link:
-    """A term related to the term of a domain: the functions that name a type of each and the
-    count of the names the domain imports from the homes of the other."""
+    """A term related to the term of a domain: the functions that name a type of each, the fields
+    of its classes that name a type of the other (S-0397) and the count of the names the domain
+    imports from the homes of the other."""
 
     term: str
     imports: int
     functions: tuple[Action, ...]
+    fields: tuple[Held, ...] = ()
 
 
 @dataclass(frozen=True)
 class Relating:
-    """A domain other than the term's and the functions of it that name a type of the term and of
-    a term the domain holds."""
+    """A domain other than the term's and the functions and the fields of it that name a type of
+    the term and of a term the domain holds."""
 
     domain: str
     functions: tuple[Action, ...]
+    fields: tuple[Held, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -62,9 +66,12 @@ def _imported(world: World, place: Place, other: str) -> int:
     return len(names)
 
 
-def _order(pair: tuple[tuple[Place, str], dict[str, Action]]) -> tuple[int, str]:
-    """The terms of a domain by the count of their functions, the most first, then by name."""
-    return -len(pair[1]), pair[0][1]
+def _order(
+    pair: tuple[tuple[Place, str], dict[str, Action], dict[Held, None]],
+) -> tuple[int, int, str]:
+    """The terms of a domain by the count of their functions, the most first, then of their
+    fields, then by name."""
+    return -len(pair[1]), -len(pair[2]), pair[0][1]
 
 
 def relations_of(term: str, vocabulary: Sequence[str], texts: Mapping[str, str]) -> Relations:
@@ -78,6 +85,12 @@ def relations_of(term: str, vocabulary: Sequence[str], texts: Mapping[str, str])
     pairs: dict[tuple[Place, str], dict[str, Action]] = {}
     into: dict[Place, dict[str, dict[str, Action]]] = {}
     lost: dict[Place, set[str]] = {}
+    held: dict[tuple[Place, str], dict[Held, None]] = {}
+    into_held: dict[Place, dict[str, dict[Held, None]]] = {}
+    for home, other, one in holdings_of(world):
+        held.setdefault((home, other[0]), {})[one] = None
+        if other in mine:
+            into_held.setdefault(other, {}).setdefault(home[1], {})[one] = None
     for path, module in world.modules.items():
         for made in module.read.functions:
             named = {name: resolved(name, path, world) for name in (*made.takes, *made.gives)}
@@ -101,16 +114,23 @@ def relations_of(term: str, vocabulary: Sequence[str], texts: Mapping[str, str])
                     if other in mine:
                         by = into.setdefault(other, {}).setdefault(home[1], {})
                         by[f"{path}:{made.name}"] = action
+    links = {key: (pairs.get(key, {}), held.get(key, {})) for key in sorted({*pairs, *held})}
     return {
         place[1]: Relation(
             tuple(
-                Link(other, _imported(world, place, other), tuple(found.values()))
-                for (home, other), found in sorted(pairs.items(), key=_order)
+                Link(other, _imported(world, place, other), tuple(found.values()), tuple(fields))
+                for ((home, other), found, fields) in sorted(
+                    ((key, *each) for key, each in links.items()), key=_order
+                )
                 if home == place
             ),
             tuple(
-                Relating(domain, tuple(found.values()))
-                for domain, found in sorted(into.get(place, {}).items())
+                Relating(
+                    domain,
+                    tuple(into.get(place, {}).get(domain, {}).values()),
+                    tuple(into_held.get(place, {}).get(domain, {})),
+                )
+                for domain in sorted({*into.get(place, {}), *into_held.get(place, {})})
                 if domain != place[1]
             ),
             len(lost.get(place, ())),

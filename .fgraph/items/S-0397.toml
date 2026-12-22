@@ -28,37 +28,49 @@ invariants = [
 
 [[tasks]]
 id = "T-2293"
-state = "backlog"
+state = "completed"
 title = "Add the fields of a class to the relations of a domain"
 description = "Adds src/flowgraph/about/domains_fields.py, pure: for each class that is a type of a term in a domain and each of its fields, the types of other terms its annotation names, resolved as the names of a signature are resolved today; a field that names two types of one term counts once.\nChanges src/flowgraph/about/domains_relations.py: a link to a term and a domain that relates a term each hold their fields, an empty tuple by default so every caller of today stands; the fields are merged under the same two terms as the functions, so a function and a field that relate the same two terms are one link; the order counts the functions, then the fields, then the name.\nAdds tests/about/test_domains_fields.py, written first and seen failing: a type inside a tuple, a list, a dict, an optional or a union is found; a str, another primitive, a type no term names and a type of the field's own term relate nothing; a quoted name and a name reached through a module are not read; a method and a field of a class that is no type of the term are not read. The examples are an order and an invoice.\nRead only: src/flowgraph/about/domains_world.py, src/flowgraph/about/model.py, src/flowgraph/about/signatures.py, src/flowgraph/about/imports.py\nOut of bounds: the text and the JSON (the next Task); any change to the functions listed today; the line of the names left out."
 check = "uv run pytest -q tests/about/test_domains_fields.py"
 expected_output = "new: src/flowgraph/about/domains_fields.py, which finds the fields whose annotation names a type of another term; changed: src/flowgraph/about/domains_relations.py, whose relation of two terms holds those fields beside its functions; new: tests/about/test_domains_fields.py."
 created = 2026-12-22 22:49:04+00:00
+started = 2026-12-22 22:49:44+00:00
+completed = 2026-12-22 22:50:46+00:00
+commit = "53395f45806a5fba8950904bf2a917c0d94ca46c"
 
 [[tasks]]
 id = "T-2294"
-state = "backlog"
+state = "completed"
 title = "Print the fields of a relation as text and as JSON"
 description = "Changes src/flowgraph/about/domains_relations_text.py: under the line of a related term and under the line of a domain that relates the term, the fields are listed after the functions and their line of the functions folded, each as the class, a dot, the field, a colon and its annotation; the first 5 fields are shown, then one line with the count of the rest, said as field for one and fields for more; a term only a field relates has its line with no function under it. The JSON of a relation gains, in each entry of relates and of related by, the list of the fields (path, class, name, annotation) and the count folded, beside the functions.\nChanges tests/about/test_domains_relations_text.py: the tests of the field lines, of the fold and of the JSON keys, written first and seen failing, each with field in its name; and the expected JSON of the one existing test that asserts the whole JSON of a relation, which gains the two new keys, empty.\nRead only: src/flowgraph/about/domains_relations.py, src/flowgraph/about/domains_fields.py, src/flowgraph/about/domains_text.py, src/flowgraph/about/domains_said.py\nOut of bounds: the pages and the test through the command (the next Tasks); the lines of the functions, which stay as today."
 check = "uv run pytest -q tests/about/test_domains_relations_text.py -k field"
 expected_output = "changed: src/flowgraph/about/domains_relations_text.py, which writes a line a field, as the class, the field and its annotation, and the keys of the fields in the JSON; tests/about/test_domains_relations_text.py with their tests."
 created = 2026-12-22 22:49:05+00:00
+started = 2026-12-22 22:50:47+00:00
+completed = 2026-12-22 22:52:03+00:00
+commit = "20d6b10d7b31bec17a40659536001801ef91b2b0"
 
 [[tasks]]
 id = "T-2295"
-state = "backlog"
+state = "completed"
 title = "Show the relation a field holds through the command"
 description = "Adds tests/functional/test_about_fields.py, a test alone, which passes on its first run since the two Tasks before it built what it shows. It builds the Given of the Story on the fake of git: a package order whose class Order holds the fields id, invoice and note, a package invoice with its class and its id, and a package parcel that nothing relates. It asserts, through the command: the listing of order line for line, with invoice under relates and the field under it; the listing of invoice line for line, with the domain of order under related by; that the id of its own term and the note list nothing; that a type inside a tuple, a list, an optional and a union is read; that a function and a field that relate the same two terms are one term line; that parcel prints its one line of no relation; and the keys of the fields in the JSON of both sides. The two line-for-line listings are the example block the reference page shows.\nRead only: src/flowgraph/about/domains_said.py, tests/functional/command.py, tests/functional/fake_git.py\nOut of bounds: the pages (the next Task); any file of the source."
 check = "uv run pytest -q tests/functional/test_about_fields.py"
 guard = true
 expected_output = "new: tests/functional/test_about_fields.py, which runs fgraph about TERM --domains on the made-up repository of an order and an invoice and asserts its lines."
 created = 2026-12-22 22:49:06+00:00
+started = 2026-12-22 22:52:05+00:00
+completed = 2026-12-22 22:52:39+00:00
+commit = "92bf8b971b61d2f833200df23b17226f0950b763"
 
 [[tasks]]
 id = "T-2296"
-state = "backlog"
+state = "completed"
 title = "Describe the relations held by fields in the pages"
 description = "Changes docs/reference.md: after the sentence on the functions folded, one paragraph that begins with the phrase of the check and says what is read (a field of a class of the home of a term whose annotation names a type of another term, inside a tuple, a list, a dict, an optional or a union too), what is not (a str id, a quoted name, a name reached through a module, a method, a field of a class that is no type of the term), and the fold at 5 fields; the keys of the fields in the list of the JSON keys; and one short block of the two listings of an order and an invoice, line for line as tests/functional/test_about_fields.py asserts them.\nChanges docs/domain-model.md: after the sentence on the actions that relate two terms, one paragraph that begins with the phrase of the check and gives the rule.\nChanges docs/guides/vocabulary-and-business-model.md: one short paragraph that begins with the phrase of the check, with no block.\nChanges docs/agents.md: the sentence on the relations of the listing ends with the words of the check.\nThe examples are an order and an invoice, made up and small.\nThe last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/domains_fields.py, src/flowgraph/about/domains_relations.py, src/flowgraph/about/domains_relations_text.py, tests/about/test_domains_fields.py, tests/about/test_domains_relations_text.py and tests/functional/test_about_fields.py.\nRead only: tests/functional/test_guides.py\nOut of bounds: any change to the functions listed today; the other pages."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"A relation held in data is listed with them (S-0397, S-0390): a field of a class of the home of a term\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"A relation held in data relates two terms too (S-0397): a field of a class of a type of the term\" && tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"A relation held in data counts too: an Order with the field invoice: InvoiceId\" && tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"and the fields that name a type of another term\""
 expected_output = "changed: docs/reference.md, docs/domain-model.md, docs/guides/vocabulary-and-business-model.md and docs/agents.md, which say that a field of a class relates two terms and show the listing of an order and an invoice."
 created = 2026-12-22 22:49:07+00:00
+started = 2026-12-22 22:52:40+00:00
+completed = 2026-12-22 22:58:58+00:00
+commit = "29d70d2e0e2b6e0e2aea25d05f8659272b48f8ef"

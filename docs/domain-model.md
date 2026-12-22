@@ -1105,6 +1105,12 @@ its count and each linked item is one line, its id, its bucket and its title.
   homes, and under the block of the other term as a domain that relates to it (S-0390,
   Q-0033#2); a name is resolved to its domain through the imports of its module, and one that
   cannot be is left out and counted in one line.
+  A relation held in data relates two terms too (S-0397): a field of a class of a type of the
+  term, a class of its family or of its home whose name holds its word, whose annotation names a
+  type of another term, found inside a tuple, a list, an optional or a union, is listed as
+  `Class.field: annotation` in the same place as the functions, after them, one entry a term; a
+  field typed `str` or a primitive, a type no term names, the type of its own term, a method and a
+  field of a class that is no type of the term are not read.
   A work item lists, under `types (N)`, the types its commits added, changed or removed
   (S-0329): the net of its Task commits per Python file under `src/`, the text before the
   first commit that touched it against the text after the last, so a type changed and changed

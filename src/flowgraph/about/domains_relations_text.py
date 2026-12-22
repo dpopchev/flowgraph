@@ -4,6 +4,7 @@ Pure. The first OTHERS terms of a domain are listed with their first FUNCTIONS f
 rest are one line with their count.
 """
 
+from flowgraph.about.domains_fields import Held
 from flowgraph.about.domains_moves import Action
 from flowgraph.about.domains_relations import Link, Relating, Relation
 from flowgraph.about.domains_tex_links import TextRelation
@@ -11,6 +12,7 @@ from flowgraph.about.domains_tex_links_text import links_text, related_text
 
 OTHERS = 10
 FUNCTIONS = 5
+FIELDS = 5
 
 
 def _function_line(action: Action, indent: str) -> str:
@@ -28,15 +30,29 @@ def _functions_text(found: tuple[Action, ...], indent: str) -> str:
     )
 
 
+def _fields_text(found: tuple[Held, ...], indent: str) -> str:
+    """The first fields as `Class.name: annotation`, then the count of the rest."""
+    folded = len(found) - FIELDS
+    return "".join(
+        f"{indent}{each.owner}.{each.name}: {each.annotation}\n" for each in found[:FIELDS]
+    ) + (f"{indent}{folded} more field{'s' if folded > 1 else ''}\n" if folded > 0 else "")
+
+
 def _link_text(link: Link) -> str:
-    """The other term, the count of the names imported of it, then its functions."""
+    """The other term, the count of the names imported of it, then its functions and its fields."""
     names = "1 name" if link.imports == 1 else f"{link.imports} names"
-    return f"        {link.term}  {names} imported\n{_functions_text(link.functions, ' ' * 10)}"
+    return (
+        f"        {link.term}  {names} imported\n{_functions_text(link.functions, ' ' * 10)}"
+        + _fields_text(link.fields, " " * 10)
+    )
 
 
 def _related_text(related: Relating) -> str:
-    """A domain that relates to the term, with its functions."""
-    return f"      related by  {related.domain}\n{_functions_text(related.functions, ' ' * 8)}"
+    """A domain that relates to the term, with its functions and its fields."""
+    return (
+        f"      related by  {related.domain}\n{_functions_text(related.functions, ' ' * 8)}"
+        + _fields_text(related.fields, " " * 8)
+    )
 
 
 def relation_text(relation: Relation | None, found: TextRelation | None = None) -> str:
@@ -89,6 +105,22 @@ def _functions_json(found: tuple[Action, ...]) -> dict[str, object]:
     }
 
 
+def _fields_json(found: tuple[Held, ...]) -> dict[str, object]:
+    """The first fields and the count of the rest."""
+    return {
+        "fields": [
+            {
+                "path": each.path,
+                "class": each.owner,
+                "name": each.name,
+                "annotation": each.annotation,
+            }
+            for each in found[:FIELDS]
+        ],
+        "fields_folded": max(len(found) - FIELDS, 0),
+    }
+
+
 def relation_json(relation: Relation | None) -> dict[str, object] | None:
     """The terms a domain relates and the domains that relate to it; null for a domain with no
     class named after the term."""
@@ -96,12 +128,21 @@ def relation_json(relation: Relation | None) -> dict[str, object] | None:
         return None
     return {
         "relates": [
-            {"term": one.term, "imports": one.imports, **_functions_json(one.functions)}
+            {
+                "term": one.term,
+                "imports": one.imports,
+                **_functions_json(one.functions),
+                **_fields_json(one.fields),
+            }
             for one in relation.links[:OTHERS]
         ],
         "relates_folded": max(len(relation.links) - OTHERS, 0),
         "related_by": [
-            {"domain": one.domain, **_functions_json(one.functions)}
+            {
+                "domain": one.domain,
+                **_functions_json(one.functions),
+                **_fields_json(one.fields),
+            }
             for one in relation.related_by[:OTHERS]
         ],
         "related_by_folded": max(len(relation.related_by) - OTHERS, 0),

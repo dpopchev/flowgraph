@@ -21,3 +21,12 @@ invariants = [
     "A class a term names is listed with that term beside it",
     "fgraph about TERM --domains prints what it printed, and fgraph about with no term and no flag is refused as today",
 ]
+
+[[tasks]]
+id = "T-2297"
+state = "backlog"
+title = "Add the shapes two domains hold under different names"
+description = "Adds src/flowgraph/about/domains_shared.py, pure: the public classes of 2 fields or more of every kept Python file, each with its domain and its file, by the domain rule the listing of a term uses; grouped by shape, the set of the field names; a shape is kept when two or more domains hold it and its classes bear two or more names, with every class that holds it, the shapes of most domains first, then by field names; a class that is a type of a term of the vocabulary carries that term, read as the relations read the types of a term.\nChanges src/flowgraph/about/domains_shape.py: its private reading of the classes becomes a call of the new module, and the floor of 2 fields is imported from it, so the domain rule is written once; what fgraph about TERM --domains prints does not change.\nAdds tests/about/test_domains_shared.py, written first and seen failing: one shape under two names in two domains; the order of the fields no part of a shape; a shape one domain alone holds, two classes of one domain with one shape, and one name in two domains with one shape are not kept; a class of one field or of none has no shape; a private class, a private module and a file that is no valid Python are left out; the order; a module beside the packages is its own domain; a class that is a type of a term carries it, and a vocabulary that names none leaves none. The examples are a receipt, a slip and a note.\nRead only: src/flowgraph/about/domains.py, src/flowgraph/about/domains_world.py, src/flowgraph/about/model.py, tests/about/test_domains_shape.py\nOut of bounds: the text and the JSON, the parser and the tool (the next Tasks); the pages."
+check = "uv run pytest -q tests/about/test_domains_shared.py"
+expected_output = "new: src/flowgraph/about/domains_shared.py, which groups the public classes of the regions by shape and keeps the shapes two or more domains hold under two or more names; changed: src/flowgraph/about/domains_shape.py, which reads its classes from it; new: tests/about/test_domains_shared.py."
+created = 2026-12-22 23:23:05+00:00

@@ -52,7 +52,7 @@ commit = "b213d5bdb0a39deb305205661931bdd241b3a772"
 
 [[tasks]]
 id = "T-2267"
-state = "started"
+state = "completed"
 title = "Replace the example of the references in the tests of the relations between folders of text"
 description = "Changes tests/about/test_domains_tex_links.py, tests/about/test_domains_tex_links_text.py and tests/functional/test_about_regions_text.py: each builds the mixed example of the Task before and nothing of the old one. The fixture of the functional test is the two folders of text and the module, the text of the invoice referring to sec:order; the input of a file, the ignored folder, the comment and the folder with both reads (the function billed that takes an Order and returns an Invoice) are each built inside the test of that case alone; the third term of the test of the order of the terms is refund. A guard: it changes tests alone.\nRead only: src/flowgraph/about/domains_tex_links.py, src/flowgraph/about/domains_tex_links_text.py, tests/functional/fake_git.py\nOut of bounds: every file of the source; the pages."
 check = "! grep -q -E 'mathlib|_search|_validity|chapters|Search|validity|\"search\"|sec:walk|ch:search|sec:bounds|sec:hidden|sec:built|fig:one|sec:kept' tests/about/test_domains_tex_links.py tests/about/test_domains_tex_links_text.py tests/functional/test_about_regions_text.py && uv run pytest -q tests/about/test_domains_tex_links.py tests/about/test_domains_tex_links_text.py tests/functional/test_about_regions_text.py"
@@ -60,6 +60,8 @@ guard = true
 expected_output = "changed: tests/about/test_domains_tex_links.py, tests/about/test_domains_tex_links_text.py and tests/functional/test_about_regions_text.py, which build the mixed example, the text of the invoice referring to the label of the order."
 created = 2026-12-22 18:02:23+00:00
 started = 2026-12-22 18:06:06+00:00
+completed = 2026-12-22 18:07:25+00:00
+commit = "b43776df3acb53fd07cb151d094905a3208d4e0c"
 
 [[tasks]]
 id = "T-2268"

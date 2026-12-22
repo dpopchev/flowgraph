@@ -8,13 +8,13 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, PositiveInt, model_validator
 
+from flowgraph.criterion import Reply
 from flowgraph.held import AnyCriterionFile, DoneTask, HeldTime, KnowledgeFile
 from flowgraph.held.criterion_file import AnsweredHazardFile
 from flowgraph.held.task_file import RemovedTaskFile
 from flowgraph.work_item.complexity import Complexity
 from flowgraph.work_item.depends import RelationsFile
 from flowgraph.work_item.progress_file import ProgressTables
-from flowgraph.work_item.verification import Verdict
 
 
 class VerifiedFile(BaseModel):
@@ -22,7 +22,7 @@ class VerifiedFile(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    answer: Verdict
+    answer: Reply
     text: str
     on: HeldTime
 

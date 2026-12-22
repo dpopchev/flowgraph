@@ -1,12 +1,18 @@
 """The complexity of a work item: low, medium or high, kept for whoever hands it to an agent."""
 
-from typing import Literal, get_args
+from enum import StrEnum
 
-# How hard a work item is, as its author judged it.
-Complexity = Literal["low", "medium", "high"]
+
+class Complexity(StrEnum):
+    """How hard a work item is, as its author judged it; the member is the word of its file."""
+
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
+
 
 # The complexities, in order.
-COMPLEXITIES: tuple[Complexity, ...] = get_args(Complexity)
+COMPLEXITIES: tuple[Complexity, ...] = tuple(Complexity)
 
 
 class ComplexityError(ValueError):
@@ -15,7 +21,9 @@ class ComplexityError(ValueError):
 
 def make_complexity(word: str) -> Complexity:
     """The complexity the word names; raises ComplexityError naming the three when it is none."""
-    for each in COMPLEXITIES:
-        if word == each:
-            return each
-    raise ComplexityError(f"--complexity {word!r} is none of {', '.join(COMPLEXITIES)}")
+    try:
+        return Complexity(word)
+    except ValueError:
+        raise ComplexityError(
+            f"--complexity {word!r} is none of {', '.join(COMPLEXITIES)}"
+        ) from None

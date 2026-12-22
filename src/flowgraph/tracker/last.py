@@ -10,6 +10,7 @@ from pathlib import Path
 
 import tomli_w
 
+from flowgraph.criterion import Reply
 from flowgraph.record.config import ConfigError
 
 # The file of the record, relative to it.
@@ -41,7 +42,7 @@ def read_last(record: Path) -> Last:
 
 def flag(blocked: bool) -> str:
     """The text a blocked flag is kept and listed as: yes or no."""
-    return "yes" if blocked else "no"
+    return (Reply.YES if blocked else Reply.NO).value
 
 
 def merged(before: Last, written: Last) -> Last:

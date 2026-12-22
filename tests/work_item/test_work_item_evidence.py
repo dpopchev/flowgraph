@@ -13,6 +13,7 @@ from flowgraph.criterion import (
     Decision,
     Evidence,
     Hypothesis,
+    Reply,
     evidence_text,
     evidence_written,
     make_commit,
@@ -119,7 +120,7 @@ def test_a_work_item_completed_without_a_commit_names_no_sha() -> None:
 @pytest.mark.model
 def test_a_hypothesis_completed_without_a_commit_holds_its_decision_beside_none() -> None:
     assert (SETTLED.criterion, SETTLED.commit) == (
-        Answer("Can one file hold the record?", "yes, one file", "yes"),
+        Answer("Can one file hold the record?", "yes, one file", Reply.YES),
         NO_COMMIT,
     )
 

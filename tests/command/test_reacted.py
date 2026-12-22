@@ -11,7 +11,7 @@ from typing import Never
 import pytest
 
 from flowgraph.command.react import reacted
-from flowgraph.criterion import make_commit, make_scenario
+from flowgraph.criterion import Reply, make_commit, make_scenario
 from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import FeatureState, completed_feature, make_feature, started_feature
 from flowgraph.item.commands import ToBranch, Written
@@ -333,7 +333,7 @@ ANSWER = "status listed no reason"
 
 def answered_no() -> Written:
     """What a no on S-0002 says, as the move returns it."""
-    answered = verified_work_item(done(parent=STANDALONE), ANSWER, DAY[7], "no")
+    answered = verified_work_item(done(parent=STANDALONE), ANSWER, DAY[7], Reply.NO)
     return Written(
         "verified S-0002 no\n",
         "chore: verify S-0002 no in the record",

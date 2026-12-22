@@ -21,6 +21,7 @@ from flowgraph.task import (
 )
 from flowgraph.work_item import (
     Amendment,
+    Complexity,
     DeviationError,
     NoPartError,
     NoSuchPartError,
@@ -109,7 +110,11 @@ def test_an_amend_without_a_deviation_of_a_started_work_item_is_refused(
 @LINES
 @pytest.mark.parametrize(
     "amendment",
-    [Amendment(complexity="high"), Amendment(parent=STANDALONE), Amendment(depends_on=())],
+    [
+        Amendment(complexity=Complexity.HIGH),
+        Amendment(parent=STANDALONE),
+        Amendment(depends_on=()),
+    ],
     ids=["complexity", "parent", "depends-on"],
 )
 def test_the_complexity_the_parent_and_the_terms_are_of_the_backlog_alone(

@@ -21,6 +21,7 @@ from flowgraph.criterion import (
     Hazard,
     Hypothesis,
     Invariants,
+    Reply,
     Reproduced,
     Scenario,
     evidence_text,
@@ -117,7 +118,7 @@ def verify_work_item_no(
     It stays completed. Raises the refusals of the answer yes, and NotVerifiableError for a Spike,
     before anything is saved; the Bug the no files is added by `add_bug_of_no`.
     """
-    verified = verified_work_item(load_work_item(item_id), text, now(), "no")
+    verified = verified_work_item(load_work_item(item_id), text, now(), Reply.NO)
     _bug_criterion(verified, text)
     save_work_item(verified)
     return verified

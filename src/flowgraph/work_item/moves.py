@@ -13,6 +13,7 @@ from flowgraph.criterion import (
     Decision,
     Evidence,
     Hazard,
+    Reply,
     settled,
 )
 from flowgraph.knowledge import KnowledgeLine
@@ -42,7 +43,6 @@ from flowgraph.work_item.verification import (
     TAKES,
     NotVerifiableError,
     NoVerification,
-    Verdict,
     VerifiedAlreadyError,
     make_verification,
 )
@@ -179,7 +179,7 @@ def completed_work_item(
 
 
 def verified_work_item(
-    item: WorkItemState, text: str, on: datetime, answer: Verdict = "yes"
+    item: WorkItemState, text: str, on: datetime, answer: Reply = Reply.YES
 ) -> CompletedWorkItem:
     """The completed work item with the answer of its closing, yes by default, the text the run
     printed and the time; it stays completed whatever the answer.

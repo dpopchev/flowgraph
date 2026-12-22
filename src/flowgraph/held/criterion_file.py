@@ -4,6 +4,8 @@ from typing import Literal
 
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field
 
+from flowgraph.criterion import Reply
+
 
 class CriterionFile(BaseModel):
     """The criterion table of a work item file: its Given / When / Then."""
@@ -97,7 +99,7 @@ class AnswerFile(BaseModel):
 
     hypothesis: str
     decision: str
-    answer: Literal["yes", "no"] | None = None
+    answer: Reply | None = None
 
 
 class ComparisonFile(BaseModel):

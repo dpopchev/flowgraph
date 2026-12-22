@@ -2,11 +2,10 @@
 
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Literal
 
 import pytest
 
-from flowgraph.criterion import NO_COMMIT, OpenCriterion, make_scenario
+from flowgraph.criterion import NO_COMMIT, OpenCriterion, Reply, make_scenario
 from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (
     Kind,
@@ -50,8 +49,8 @@ def test_the_row_of_a_completed_work_item_with_no_answer_holds_none() -> None:
 
 
 @pytest.mark.model
-@pytest.mark.parametrize("answer", ["yes", "no"])
-def test_the_row_of_a_verified_work_item_holds_the_answer(answer: Literal["yes", "no"]) -> None:
+@pytest.mark.parametrize("answer", list(Reply))
+def test_the_row_of_a_verified_work_item_holds_the_answer(answer: Reply) -> None:
     item = verified_work_item(CHORE_DONE, TEXT, ON, answer)
     assert work_item_row(item).verified == answer
 
@@ -68,7 +67,7 @@ def test_the_row_of_a_started_work_item_holds_none() -> None:
 def test_the_row_read_from_a_file_of_a_verified_work_item_is_the_row_projected(
     tmp_path: Path,
 ) -> None:
-    item = verified_work_item(CHORE_DONE, TEXT, ON, "no")
+    item = verified_work_item(CHORE_DONE, TEXT, ON, Reply.NO)
     write_work_item(tmp_path, item)
     assert read_work_item_rows(tmp_path, CHORE) == [work_item_row(item)]
 

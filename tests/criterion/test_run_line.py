@@ -5,6 +5,7 @@ import pytest
 from flowgraph.criterion import (
     Answer,
     Criterion,
+    Reply,
     make_defect,
     make_hypothesis,
     make_scenario,
@@ -29,7 +30,7 @@ def test_a_hypothesis_has_no_run_line() -> None:
 
 
 def test_an_answered_hypothesis_has_no_run_line() -> None:
-    assert run_line(Answer("a question", "a decision", "yes")) == ""
+    assert run_line(Answer("a question", "a decision", Reply.YES)) == ""
 
 
 def test_a_when_over_two_lines_is_printed_on_one_line() -> None:

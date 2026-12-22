@@ -214,7 +214,7 @@ def block_held(held: HeldItemFile) -> tuple[str, str]:
 def closing_answer_held(held: HeldItemFile) -> str:
     """The answer of the closing a validated file holds as a text; empty for none."""
     answer = verified_held(held)
-    return "" if answer is None else answer.answer
+    return "" if answer is None else answer.answer.value
 
 
 def risk_answer_held(held: HeldItemFile) -> str:

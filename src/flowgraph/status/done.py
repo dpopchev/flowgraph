@@ -4,6 +4,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 
+from flowgraph.criterion import Reply
+
 SHORT = 7
 
 
@@ -21,8 +23,8 @@ class Step(StrEnum):
 class Answer(StrEnum):
     """What a step says: done, not done, or not asked by the configuration."""
 
-    YES = "yes"
-    NO = "no"
+    YES = Reply.YES.value
+    NO = Reply.NO.value
     OFF = "off"
 
 
@@ -76,7 +78,7 @@ def _tests(facts: DoneFacts) -> DoneStep:
 
 
 def _record(facts: DoneFacts) -> DoneStep:
-    answer = ("yes" if facts.verified else "no") if facts.takes_answer else "none"
+    answer = (Reply.YES if facts.verified else Reply.NO) if facts.takes_answer else "none"
     detail = f"{facts.tasks_completed} completed, {facts.tasks_open} open, verified {answer}"
     held = (
         facts.tasks_open == 0

@@ -12,6 +12,7 @@ from flowgraph.criterion import (
     Decision,
     DecisionError,
     Hypothesis,
+    Reply,
     make_commit,
     make_decision,
     make_hypothesis,
@@ -50,7 +51,7 @@ FILE = Path("items") / "PR-0001.toml"
 
 @pytest.mark.model
 def test_a_hypothesis_completed_with_the_answer_no_holds_it_beside_its_decision() -> None:
-    assert NO.criterion == Answer("Can one file hold the record?", "too big", "no")
+    assert NO.criterion == Answer("Can one file hold the record?", "too big", Reply.NO)
 
 
 @pytest.mark.model

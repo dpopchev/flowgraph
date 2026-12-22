@@ -73,3 +73,15 @@ about = [
 supersedes = [
     "U-0142#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The table of renames of U-0142#3 gives four names the source holds already, so U-0142 cannot be built as agreed and waits for the developer. One: the Task moves blocked, amended, unblocked, removed and completed become names that src/flowgraph/work_item/tasks.py defines for the same moves of a Task inside its work item, of which the table renames started_task alone; proposed, by the rule of a part inside its whole, with_blocked_task, with_amended_task, with_unblocked_task, with_removed_task and with_completed_task beside with_started_task. Two: handed_over becomes handed_work_item, which src/flowgraph/work_item/handed.py defines already as the edit of a started work item; proposed handed_started_work_item for that edit. Three: block_named, unblock_named and remove_named become block_item, unblock_item and remove_item, which the item package defines already for a work item or a Task id, where every command is a verb with item (start_item, complete_item, note_item); proposed by the draft, new names for those three of the item package; the other reading keeps that family and names the commands of any id another way. Four: the test helper react of tests/command/test_reacted.py is shadowed by the renamed command and takes another name. Also proposed, not in the table: settled of the criterion as settled_criterion and its held form with it. As worded, three invariants of the item do not hold after the renames: open_work_item is no participle and a with_ move names its part and not what it returns (1); react has no object and item means any id for three commands and a work item or a Task for the others (2); about 30 public names of the source are defined twice or more, of which this item touches two (3). The draft of opus-u0142 on 2026-12-22, on main 7429f4092: 87 names read from the listing of every term, 5 Tasks, 139 files (38 of the source, 100 tests, one page), 873 references renamed by a script that resolves each to its definition, never by text; the suite passes at each of the five commits, and a scenario of 156 commands and the hand of a work item print the same before and after; the diff of the four listings is the renamed functions alone."
+noted = 2026-12-22 22:31:57+00:00
+mark = "open"
+side = "project"
+about = [
+    "move",
+    "action",
+    "model",
+]

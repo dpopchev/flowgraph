@@ -43,13 +43,15 @@ commit = "0fcea2c087a498e85835973ad251b48d06984659"
 
 [[tasks]]
 id = "T-2255"
-state = "started"
+state = "completed"
 title = "Add the folder of text files to the homes of a term"
 description = "Changes src/flowgraph/about/domains.py: the value Home gains four fields, each with a default so no constructor of today breaks (its headings, its labels, whether it holds text, whether it holds code); a new read_paths gives the Python files and the text files of the regions, kept by the same rule of names, and homes_of finds the folders through it, so a folder of text files is seen; kept_paths stays Python alone, since the top packages, the shapes, the moves and the role read it. The text files of a folder inside the folder of a domain count toward that domain, in path order, and that inner folder is no second domain. A folder named after the term that holds no text file and no Python file is no domain. The file stays at 250 lines or fewer.\nChanges src/flowgraph/about/domains_role.py: a domain is left out as a role only when none of its homes holds a class named after the term and none holds text.\nCreates tests/about/test_domains_tex_homes.py, written first and seen failing: a folder of text as one domain with its headings then its labels, the inner folder, a folder of images alone, a folder with both text and Python as one home, and a domain of text alone kept by the role rule.\nRead only: src/flowgraph/about/domains_tex.py, src/flowgraph/about/domains_world.py, src/flowgraph/about/domains_shape.py, src/flowgraph/about/domains_moves.py\nOut of bounds: what the listing prints (the next Task); the pages; the references between folders (S-0391)."
 check = "uv run pytest -q tests/about/test_domains_tex_homes.py"
 expected_output = "changed: src/flowgraph/about/domains.py, whose homes list a folder of text files named after the term as one domain with its headings and labels, and src/flowgraph/about/domains_role.py, which keeps a domain of text alone; its tests pass in tests/about/test_domains_tex_homes.py."
 created = 2026-12-22 16:32:19+00:00
 started = 2026-12-22 16:34:48+00:00
+completed = 2026-12-22 16:39:32+00:00
+commit = "22e5554d63352ff4146cb0f2a889d454fbc53c6f"
 
 [[tasks]]
 id = "T-2256"

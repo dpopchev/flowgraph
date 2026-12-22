@@ -1,0 +1,36 @@
+id = "S-0388"
+state = "backlog"
+title = "fgraph about TERM --domains names one shape under two names and one name with two shapes"
+description = "The two naming cases of the developer, read and never merged (Q-0033#2): two terms of two domains may share one definition and stay two terms, and one term may hold a different definition in each domain. A shape is the fields of a class, by name; the drafter says whether their types join the comparison, from what the run of flowgraph lists (Q-0033 found 15 groups of one shape under two names and 7 names with several shapes there). Governed by Q-0032#7 and Q-0033#2. Its criterion is rewritten in Backlog if the listing of S-0387 shows another form. Left out: a warning at a landing; a shape kept in the vocabulary."
+parent = "F-0063"
+realizes = 2
+about = [
+    "term",
+    "model",
+    "domain",
+]
+complexity = "medium"
+created = 2026-12-22 04:56:39+00:00
+depends_on = [
+    "S-0387",
+]
+
+[criterion]
+given = "A repository whose source folder holds three packages: billing and shipping, each with a class Order of other fields, and returns, whose class Parcel has the fields of the Order of shipping; and a record whose vocabulary holds the terms order and parcel"
+when = "fgraph about TERM --domains is run"
+
+[[criterion.cases]]
+input = "order"
+output = "after the blocks of its domains, one line that says Order has 2 shapes, in billing and in shipping, and one line that says the shape of shipping is that of Parcel in returns; both stay the names they are"
+
+[[criterion.cases]]
+input = "parcel"
+output = "one line that says the shape of Parcel in returns is that of Order in shipping"
+
+[[criterion.cases]]
+input = "a term whose domains agree on its shape, and that shares it with no other name"
+output = "neither line is printed"
+
+[[criterion.cases]]
+input = "a class with no field"
+output = "never listed as sharing a shape"

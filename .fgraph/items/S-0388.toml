@@ -75,13 +75,15 @@ commit = "ccfe7def9f787cdce0a2dd8fb4521278803ef154"
 
 [[tasks]]
 id = "T-2218"
-state = "started"
+state = "completed"
 title = "Describe the shapes lines in the reference of fgraph about"
 description = "Changes docs/reference.md: after the blocks, one line is printed when the class named after the term has different shapes in its domains, and one line a match when its shape in a domain is that of a class of another name in another domain; a shape is the set of the field names; a class of fewer than 2 fields shares no shape; the matches fold after 10; the names are never merged; the JSON key shapes; and an example line in the code block.\nRead only: src/flowgraph/about/domains_text.py\nOut of bounds: the other pages (the last Task)."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"has 2 shapes: in src/billing and in src/shipping\""
 expected_output = "changed: docs/reference.md, whose paragraph on fgraph about TERM --domains says the two kinds of shapes line, with an example line."
 created = 2026-12-22 06:45:40+00:00
 started = 2026-12-22 06:52:24+00:00
+completed = 2026-12-22 06:53:09+00:00
+commit = "67f9f2f70cd8aaa139b4cfd093d0ec194f7ac44c"
 
 [[tasks]]
 id = "T-2219"

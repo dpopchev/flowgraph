@@ -37,6 +37,7 @@ from flowgraph.feature import (
 from flowgraph.item.commands import MESSAGE, Written
 from flowgraph.item.id import ItemIdError, id_spelled, is_task_id, parse_shown_id
 from flowgraph.item.moves import load_holder
+from flowgraph.output_format import OutputFormat
 from flowgraph.parent import (
     STANDALONE,
     FeatureId,
@@ -56,13 +57,7 @@ from flowgraph.status import (
 )
 from flowgraph.status.done import done_text
 from flowgraph.status.risks import risks_under
-from flowgraph.status.show_document import (
-    JSON,
-    TEXT,
-    chosen_show_format,
-    feature_json,
-    work_item_json,
-)
+from flowgraph.status.show_document import chosen_show_format, feature_json, work_item_json
 from flowgraph.status.show_task import task_json, task_text
 from flowgraph.store.queue import Placed
 from flowgraph.store.store import HELD_KINDS, Store
@@ -112,7 +107,9 @@ def add_feature_item(
     return Written(f"added {text}\n", MESSAGE.format(f"add {text}"))
 
 
-def show_feature_item(feature: str, store: Store, format_: str = TEXT, zone: tzinfo = UTC) -> str:
+def show_feature_item(
+    feature: str, store: Store, format_: str = OutputFormat.TEXT, zone: tzinfo = UTC
+) -> str:
     """The text of the Feature of that id: its criteria, then its work items with their buckets.
 
     The Risks under it, neither completed nor removed, follow in a block of their own.
@@ -132,7 +129,7 @@ def show_feature_item(feature: str, store: Store, format_: str = TEXT, zone: tzi
     rows = in_show_order(held, backlog_as_added(held), store.load_queue())
     bucket = feature_bucket(shown, [row.state for row in rows])
     risks = risks_under(store, feature_id_text(feature_id))
-    if format_ == JSON:
+    if format_ == OutputFormat.JSON:
         return feature_json(detail, rows, bucket, risks)
     return feature_text(detail, rows, bucket, zone, risks)
 
@@ -145,7 +142,9 @@ def _shown_id(item: str) -> Placed:
         raise ItemIdError(f"{error} nor the name of a term") from None
 
 
-def show_task_item(task_id: TaskId, store: Store, format_: str = TEXT, zone: tzinfo = UTC) -> str:
+def show_task_item(
+    task_id: TaskId, store: Store, format_: str = OutputFormat.TEXT, zone: tzinfo = UTC
+) -> str:
     """The text or JSON of the Task of that id, shown with the work item that holds it.
 
     Raises TaskNotFoundError when the record holds no Task of that id.
@@ -153,13 +152,15 @@ def show_task_item(task_id: TaskId, store: Store, format_: str = TEXT, zone: tzi
     holder = load_holder(store)(task_id)
     work_item = store.find_work_item_detail(holder.id)
     task = next(row for row in work_item.tasks if row.id == task_id_text(task_id))
-    return task_json(work_item, task) if format_ == JSON else task_text(work_item, task, zone)
+    if format_ == OutputFormat.JSON:
+        return task_json(work_item, task)
+    return task_text(work_item, task, zone)
 
 
 def show_any_item(
     item: str,
     store: Store,
-    format_: str = TEXT,
+    format_: str = OutputFormat.TEXT,
     done_of: DoneOf = no_done,
     zone: tzinfo = UTC,
 ) -> str:
@@ -176,7 +177,7 @@ def show_any_item(
     chosen = chosen_show_format(format_)
     if is_term_name(item):
         shown = term_shown(item, store)
-        return term_json(shown) if chosen == JSON else term_text(shown, zone)
+        return term_json(shown) if chosen == OutputFormat.JSON else term_text(shown, zone)
     spelled = id_spelled(item)
     if is_task_id(spelled):
         return show_task_item(parse_task_id(spelled), store, chosen, zone)
@@ -186,7 +187,7 @@ def show_any_item(
         case WorkItemId() as work_item:
             detail = bucketed(store.find_work_item_detail(work_item), store)
             steps = done_of(detail) if detail.state == COMPLETED else None
-            if chosen == JSON:
+            if chosen == OutputFormat.JSON:
                 return work_item_json(detail, steps)
             return show_text(detail, zone) + ("" if steps is None else done_text(steps))
         case _ as unreachable:

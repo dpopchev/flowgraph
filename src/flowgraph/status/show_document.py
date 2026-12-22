@@ -12,6 +12,7 @@ from typing import Any
 
 from flowgraph.feature import FeatureDetail, criteria_rows
 from flowgraph.knowledge import KnowledgeRow, knowledge_fields, with_refs
+from flowgraph.output_format import OutputFormat
 from flowgraph.status.buckets import BUCKETS
 from flowgraph.status.done import DoneStep
 from flowgraph.store.store import HELD_KINDS
@@ -19,10 +20,6 @@ from flowgraph.task import TaskRow
 from flowgraph.work_item import ProgressRow, WorkItemDetail, WorkItemRow
 from flowgraph.work_item.views import cases_stated, criterion_stated
 from flowgraph.work_kind import WorkKind
-
-# The two formats of show; the first is the default.
-TEXT = "text"
-JSON = "json"
 
 type Part = dict[str, Any]
 
@@ -36,9 +33,10 @@ def chosen_show_format(format_: str) -> str:
 
     Raises ShowFormatError naming the word and the two formats when it is neither.
     """
-    if format_ not in (TEXT, JSON):
+    if format_ not in (OutputFormat.TEXT, OutputFormat.JSON):
         raise ShowFormatError(
-            f"--format {format_!r} is not {TEXT} or {JSON}, the two formats of show"
+            f"--format {format_!r} is not {OutputFormat.TEXT} or {OutputFormat.JSON}, "
+            "the two formats of show"
         )
     return format_
 

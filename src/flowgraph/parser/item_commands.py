@@ -3,6 +3,7 @@
 import argparse
 
 from flowgraph.development.version import Bump
+from flowgraph.output_format import OutputFormat
 from flowgraph.parser.about_command import about_command
 from flowgraph.parser.amend import amend_command
 from flowgraph.parser.base import Commands, WholeWordsFormatter, new_command
@@ -16,7 +17,6 @@ from flowgraph.parser.knowledge import knowledge_command, note_command, place_co
 from flowgraph.parser.land_command import land_command
 from flowgraph.parser.start import start_command
 from flowgraph.parser.terms import terms_command
-from flowgraph.status import document, show_document
 from flowgraph.term import KINDS
 
 # The seconds watch waits between two frames, unless others are given.
@@ -34,9 +34,9 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
     )
     show.add_argument(
         "--format",
-        default=show_document.TEXT,
+        default=OutputFormat.TEXT,
         metavar="FORMAT",
-        help=f"the format it prints: {show_document.TEXT}, the default, or {show_document.JSON}",
+        help=f"the format it prints: {OutputFormat.TEXT}, the default, or {OutputFormat.JSON}",
     )
     about = about_command(commands)
     brief = brief_command(commands)
@@ -153,20 +153,20 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
         "--all",
         action="store_true",
         help="list every item of every heading, instead of the top of each; "
-        f"{document.JSON} lists every item whether or not it is given",
+        f"{OutputFormat.JSON} lists every item whether or not it is given",
     )
     status.add_argument("--backlog", action="store_true", help="list the whole Backlog")
     status.add_argument(
         "--format",
-        default=document.TEXT,
+        default=OutputFormat.TEXT,
         metavar="FORMAT",
-        help=f"the format it prints: {document.TEXT}, the default, or {document.JSON}",
+        help=f"the format it prints: {OutputFormat.TEXT}, the default, or {OutputFormat.JSON}",
     )
     status.add_argument(
         "--short",
         action="store_true",
-        help=f"with {document.JSON}, list the top of each heading and leave the Tasks out; "
-        f"{document.TEXT} lists the top of each anyway",
+        help=f"with {OutputFormat.JSON}, list the top of each heading and leave the Tasks out; "
+        f"{OutputFormat.TEXT} lists the top of each anyway",
     )
     status.add_argument(
         "--times",

@@ -48,6 +48,24 @@ def test_terms_and_shortfall_keep_no_enum_of_their_own() -> None:
     assert not hasattr(shortfall_document, "ShortfallFormat")
 
 
+def test_status_show_flow_and_the_modules_that_read_them_write_no_format() -> None:
+    assert (
+        in_modules(
+            "status/document.py",
+            "status/show_document.py",
+            "status/flow_report.py",
+            "status/flow_term.py",
+            "status/view.py",
+            "store_views.py",
+            "about/line.py",
+            "across/feature_item.py",
+            "parser/flow.py",
+            "parser/item_commands.py",
+        )
+        == {}
+    )
+
+
 def test_terms_shortfall_and_their_parsers_write_no_format() -> None:
     assert (
         in_modules(

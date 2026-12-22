@@ -11,6 +11,7 @@ from datetime import UTC, datetime, tzinfo
 from pathlib import Path
 
 from flowgraph.feature import FeatureRow
+from flowgraph.output_format import OutputFormat
 from flowgraph.parent import parse_feature_id
 from flowgraph.risk import is_risk_id
 from flowgraph.snapshot import Snapshot
@@ -21,7 +22,7 @@ from flowgraph.status.buckets import (
     IN_PROGRESS_BUCKET,
     REMOVED_BUCKET,
 )
-from flowgraph.status.document import JSON, chosen_format, status_json, status_short_json
+from flowgraph.status.document import chosen_format, status_json, status_short_json
 from flowgraph.status.frame import frame_head, record_progress
 from flowgraph.status.next import NEXT_ONLY, StartLimit, with_start_now
 from flowgraph.status.outside import Outside, outside_block
@@ -232,7 +233,7 @@ def status_output(
             store.find_inbox(),
             open_risks(store),
         )
-    if chosen_format(format_) == JSON:
+    if chosen_format(format_) == OutputFormat.JSON:
         rows, risks = status_rows(store, limit, risks=True), open_risks(store)
         held = None if outside is None else outside.snapshot
         return (

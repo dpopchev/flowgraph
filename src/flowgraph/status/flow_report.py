@@ -13,8 +13,8 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 from flowgraph.knowledge import KnowledgeLine
+from flowgraph.output_format import OutputFormat
 from flowgraph.parent import parse_feature_id
-from flowgraph.status.document import JSON, TEXT
 from flowgraph.status.rows import COMPLETED
 from flowgraph.status.timed import timed
 from flowgraph.store.store import KINDS, Store
@@ -158,9 +158,10 @@ def check_asked(weeks: int, last: int, format_: str) -> None:
     for name, count in (("--weeks", weeks), ("--last", last)):
         if count < 1:
             raise FlowAskedError(f"{name} {count} is below 1, the least it counts")
-    if format_ not in (TEXT, JSON):
+    if format_ not in (OutputFormat.TEXT, OutputFormat.JSON):
         raise FlowAskedError(
-            f"--format {format_!r} is not {TEXT} or {JSON}, the two formats of flow"
+            f"--format {format_!r} is not {OutputFormat.TEXT} or {OutputFormat.JSON}, "
+            "the two formats of flow"
         )
 
 
@@ -183,4 +184,4 @@ def flow_output(store: Store, now: datetime, weeks: int, last: int, format_: str
         noted=[line.noted for line in lines],
         superseded=superseded_times(lines),
     )
-    return report_text(report) if format_ == TEXT else report_json(report)
+    return report_text(report) if format_ == OutputFormat.TEXT else report_json(report)

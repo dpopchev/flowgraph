@@ -36,6 +36,7 @@ from collections.abc import Iterable
 from typing import Any, assert_never
 
 from flowgraph.feature import FeatureRow
+from flowgraph.output_format import OutputFormat
 from flowgraph.snapshot import Snapshot
 from flowgraph.status.buckets import BUCKETS, is_listed_in
 from flowgraph.status.next import start_now_ids
@@ -46,10 +47,6 @@ from flowgraph.store.store import HELD_KINDS
 from flowgraph.task import StateName, TaskRow
 from flowgraph.work_item import FlowTimes, WorkItemRow
 from flowgraph.work_kind import WorkKind
-
-# The two formats of status; the first is the default.
-TEXT = "text"
-JSON = "json"
 
 type Row = WorkItemRow | FeatureRow
 type Item = dict[str, Any]
@@ -64,9 +61,10 @@ def chosen_format(format_: str) -> str:
 
     Raises StatusFormatError naming the word and the two formats when it is neither.
     """
-    if format_ not in (TEXT, JSON):
+    if format_ not in (OutputFormat.TEXT, OutputFormat.JSON):
         raise StatusFormatError(
-            f"--format {format_!r} is not {TEXT} or {JSON}, the two formats of status"
+            f"--format {format_!r} is not {OutputFormat.TEXT} or {OutputFormat.JSON}, "
+            "the two formats of status"
         )
     return format_
 

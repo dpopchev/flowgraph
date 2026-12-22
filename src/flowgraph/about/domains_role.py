@@ -53,7 +53,7 @@ def listing_of(term: str, texts: Mapping[str, str]) -> Listing:
     }
     if not packages or 2 * len(held) <= len(packages):
         return Listing(tuple(found), None, unread)
-    shown = tuple(each for each in found if any(home.files for home in each.homes))
+    shown = tuple(each for each in found if any(home.files or home.text for home in each.homes))
     if len(shown) == len(found):
         return Listing(shown, None, unread)
     return Listing(shown, Role(len(held), len(packages), len(found) - len(shown)), unread)

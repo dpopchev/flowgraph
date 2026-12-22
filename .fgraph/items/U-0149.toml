@@ -35,3 +35,14 @@ about = [
     "mcp-server",
     "knowledge-line",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The invariants of U-0149 cannot all hold for eight of its 18 arguments, so it waits for the developer before its Tasks are filed. Nine arguments are a Literal today (the answer of verify and of tracker_pull, the kind, mark and side of note and of knowledge, the side of place): typed by a StrEnum they are listed the same to the byte and refuse a wrong word with the line of today, as measured. Eight are a str today (the complexity of the five add tools and of amend, the side of amend, the category of terms): a wrong word is refused today by the command, as --complexity 'extreme' is none of low, medium, high, and typed by an Enum it is refused before the command by the arguments, as the arguments of add_story are refused: complexity: Input should be 'low', 'medium' or 'high'; so invariant 3, the line of today, fails for them, 8 of 40 answers of the proof differing. Listed faithfully those eight also gain their words, 265 characters over the ceiling; the draft keeps the text the same to the byte by listing them as the string they were. One more of the 18, the category of amend, takes the four categories and the word none, so it keeps str beside the kind of relate (invariant 4), and 17 are typed. The kind has two sets of words, three for knowledge and four for note, so two Enums. Three ways: type the 17 and reword invariant 3 for the eight to the refusal by the arguments (the draft, 4 Tasks, 21 files, suite 13471); type the nine alone and leave the eight to the command, rewording invariant 1; or type the 17 and list the words of the eight, raising the ceiling by 265. Left as the item says: the kind and the mark in the held file of a knowledge line. The draft of sonnet-u0149 on 2026-12-23, on main eb878421a with the sample of S-0398; its sample and proof are in the scratch of the session."
+noted = 2026-12-22 23:47:17+00:00
+mark = "open"
+side = "project"
+about = [
+    "mcp-server",
+    "model",
+]

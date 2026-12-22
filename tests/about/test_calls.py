@@ -80,6 +80,26 @@ def test_a_private_function_has_the_type_it_returns_read_when_it_is_annotated() 
     assert found[0].signature.gives == ("Parcel",)
 
 
+def test_a_call_that_stands_alone_as_a_statement_is_kept_as_thrown() -> None:
+    found = callers_of(
+        "def checked(id: str) -> None:\n    packed(id)\n    await shipping.sent(id)\n"
+    )
+    assert (found[0].thrown, found[0].thrown_attributes) == (
+        frozenset({"packed"}),
+        frozenset({("shipping", "sent")}),
+    )
+
+
+def test_a_call_inside_the_arguments_of_a_statement_call_is_not_thrown() -> None:
+    found = callers_of("def run(id: str) -> None:\n    log(packed(id))\n")
+    assert found[0].thrown == frozenset({"log"})
+
+
+def test_a_call_only_compared_is_not_thrown() -> None:
+    found = callers_of("def asked(id: str) -> bool:\n    return packed(id) is not None\n")
+    assert (found[0].thrown, found[0].thrown_attributes) == (frozenset(), frozenset())
+
+
 def test_a_source_that_is_not_valid_python_raises_syntax_error() -> None:
     with pytest.raises(SyntaxError):
         callers_of("def (\n")

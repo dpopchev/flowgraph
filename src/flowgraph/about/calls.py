@@ -2,10 +2,11 @@
 
 A call is of a name, as `started(order)`, or of an attribute of a name, as
 `shipping.started(order)`; a call of anything deeper, a method of a value or a chain, is not read.
-A call that stands alone as a statement throws its value away and is not read: a check that only
-refuses runs no move; nor is a call that is itself an operand of a comparison, whose value is only
-tested, as the read-back of a write or `made(x) is not None` (S-0394). Pure: the source is given as
-text, and a source that is not valid Python raises SyntaxError.
+A call that stands alone as a statement throws its value away: it is kept apart, as thrown, for a
+helper that acts by its effects is called so (B-0253), and a check that only refuses runs no move.
+A call that is itself an operand of a comparison, whose value is only tested, as the read-back of a
+write or `made(x) is not None`, is not read (S-0394). Pure: the source is given as text, and a
+source that is not valid Python raises SyntaxError.
 """
 
 import ast
@@ -18,44 +19,57 @@ from flowgraph.about.signatures import Signature, signature_of, signatures_of
 class Caller:
     """A function of the top level, public or private: its signature, the types of a private one
     read too, the names it calls and the attributes of names it calls, as pairs of the name and the
-    attribute, nested functions included."""
+    attribute, nested functions included; the calls that stand alone as a statement are kept apart
+    in thrown and thrown_attributes."""
 
     signature: Signature
     names: frozenset[str]
     attributes: frozenset[tuple[str, str]]
     public: bool = True
+    thrown: frozenset[str] = frozenset()
+    thrown_attributes: frozenset[tuple[str, str]] = frozenset()
 
 
-def _discarded(node: ast.AST) -> set[int]:
-    """The ids of the calls under the node that stand alone as a statement, awaited or not, and of
-    those that are an operand of a comparison."""
+def _statements(node: ast.AST) -> set[int]:
+    """The ids of the calls under the node that stand alone as a statement, awaited or not."""
     found: set[int] = set()
     for each in ast.walk(node):
         if isinstance(each, ast.Expr):
             value = each.value.value if isinstance(each.value, ast.Await) else each.value
             if isinstance(value, ast.Call):
                 found.add(id(value))
-        if isinstance(each, ast.Compare):
-            found.update(
-                id(one) for one in (each.left, *each.comparators) if isinstance(one, ast.Call)
-            )
     return found
 
 
-def _called(node: ast.AST) -> tuple[set[str], set[tuple[str, str]]]:
-    """The names called and the attributes of names called anywhere under the node, the calls
-    whose value is thrown away left out."""
-    names: set[str] = set()
-    attributes: set[tuple[str, str]] = set()
-    discarded = _discarded(node)
+def _compared(node: ast.AST) -> set[int]:
+    """The ids of the calls under the node that are an operand of a comparison."""
+    return {
+        id(one)
+        for each in ast.walk(node)
+        if isinstance(each, ast.Compare)
+        for one in (each.left, *each.comparators)
+        if isinstance(one, ast.Call)
+    }
+
+
+type Names = tuple[set[str], set[tuple[str, str]]]
+
+
+def _called(node: ast.AST) -> tuple[Names, Names]:
+    """The names called and the attributes of names called anywhere under the node: the calls whose
+    value is used, then those that stand as a statement; a call only compared is in neither."""
+    used: Names = (set(), set())
+    thrown: Names = (set(), set())
+    statements, compared = _statements(node), _compared(node)
     for each in ast.walk(node):
-        if not isinstance(each, ast.Call) or id(each) in discarded:
+        if not isinstance(each, ast.Call) or id(each) in compared:
             continue
+        names, attributes = thrown if id(each) in statements else used
         if isinstance(each.func, ast.Name):
             names.add(each.func.id)
         elif isinstance(each.func, ast.Attribute) and isinstance(each.func.value, ast.Name):
             attributes.add((each.func.value.id, each.func.attr))
-    return names, attributes
+    return used, thrown
 
 
 def callers_of(source: str) -> tuple[Caller, ...]:
@@ -66,9 +80,15 @@ def callers_of(source: str) -> tuple[Caller, ...]:
     found: list[Caller] = []
     for node in tree.body:
         if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
-            names, attributes = _called(node)
-            made = signatures.get(node.name) or signature_of(node)
+            (names, attributes), (thrown, thrown_attributes) = _called(node)
             found.append(
-                Caller(made, frozenset(names), frozenset(attributes), node.name in signatures)
+                Caller(
+                    signatures.get(node.name) or signature_of(node),
+                    frozenset(names),
+                    frozenset(attributes),
+                    node.name in signatures,
+                    frozenset(thrown),
+                    frozenset(thrown_attributes),
+                )
             )
     return tuple(found)

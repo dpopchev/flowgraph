@@ -21,3 +21,12 @@ invariants = [
     "The fields of the view rows keep their type str: a view reads primitives",
     "The gate passes with no expected text of a test changed",
 ]
+
+[[tasks]]
+id = "T-2281"
+state = "backlog"
+title = "Hold the buckets as one StrEnum in the record"
+description = "Changes src/flowgraph/record/listing.py (Bucket becomes a StrEnum, so a key built from a member and a comparison to a word of a row hold as before; the alias of the in-progress field reads the member), src/flowgraph/record/config_key.py (the tuple of the buckets of the tracker is built from the Enum) and src/flowgraph/record/tracker.py (the table of the states is keyed by members).\nAdds tests/test_states_written_once.py, written first and seen failing: the words of the states and of the buckets, the modules left on purpose, the field-name words a module may hold, the tests of the helper, and the two tests the check names.\nChanges tests/test_kinds_written_once.py: its helper takes the words to look for as an argument and passes over a Literal of one member and the names of an __all__, so both test files share it; its own tests stay as they are and pass.\nNothing printed changes, and no page shows these sets.\nRead only: src/flowgraph/task/model.py, src/flowgraph/work_kind.py\nOut of bounds: the tools of fgraph mcp; the fields of view rows, which stay str; every expected text of a test; the Feature and the status (the next Tasks)."
+check = "uv run pytest -q tests/test_states_written_once.py::test_the_record_writes_no_state_nor_bucket tests/test_states_written_once.py::test_a_bucket_is_a_str_where_the_record_writes_it_and_a_tuple_of_them_is_the_keys"
+expected_output = "changed: src/flowgraph/record/listing.py, whose Enum Bucket is a StrEnum, with src/flowgraph/record/config_key.py and src/flowgraph/record/tracker.py, which write no bucket word; new: tests/test_states_written_once.py."
+created = 2026-12-22 19:53:39+00:00

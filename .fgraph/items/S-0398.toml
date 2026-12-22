@@ -78,3 +78,21 @@ created = 2026-12-22 23:23:08+00:00
 started = 2026-12-22 23:28:46+00:00
 completed = 2026-12-22 23:35:49+00:00
 commit = "cba11dfb0b3f8707e70560231763e7121e34e1da"
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph about --domains with no term lists each shape that two or more domains of the regions hold under two or more names, read from the code and from no term, and writes nothing. A shape is the set of the field names of a public class of 2 fields or more, as S-0388#1 has it; every class that holds a listed shape is shown with its domain and its file, and with the term it is a type of. Not listed: a shape one domain alone holds, two classes of one domain with one shape, and a shape whose classes all bear one name. The shapes of most domains come first, then by field names; the first 10 shapes and the first 5 classes of a shape are listed and the rest is a count; a repository with none prints one line, exit 0. The JSON holds kind shapes, count, folded and shapes. With no term and no flag of the domains the command is refused through its own parser, exit 2, with the line that the id is required. The tool about of fgraph mcp answers the view for an empty list of ids with domains true, the id staying required in its schema. Why: most shapes two domains share sit in classes no term names, so no listing of a term showed them (F-0063#4). Not taken: listing one name with one shape in several domains; a shape of one field, which matched 3 more on flowgraph and says little; merging or renaming anything. Decided by the coordinator on 2026-12-23 at the landing of S-0398, on the word of the developer of 2026-12-22 (go with all suggestions)."
+noted = 2026-12-22 23:43:24+00:00
+mark = "standing"
+side = "project"
+about = [
+    "term",
+    "domain",
+    "model",
+]
+governs = [
+    "src/flowgraph/about/domains_shared.py",
+    "src/flowgraph/about/domains_shared_text.py",
+    "src/flowgraph/about/domains_shared_said.py",
+    "src/flowgraph/parser/about_command.py",
+]

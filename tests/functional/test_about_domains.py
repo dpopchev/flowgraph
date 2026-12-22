@@ -130,3 +130,112 @@ def test_the_json_holds_the_same_listing(checkout: Path, repo: FakeGit) -> None:
     about = fgraph(["about", "order", "--domains", "--format", "json"], checkout, repo)
     document = json.loads(about.out)
     assert [each["path"] for each in document["domains"]] == ["src/billing", "src/shipping"]
+
+
+TYPE = ["add", "term", "type", "--means", "a kind of thing"]
+LEDGER = ["add", "term", "ledger", "--means", "the book of accounts"]
+PACKAGES = ("billing", "shipping", "stock", "tax", "users")
+
+
+@pytest.fixture
+def shop(repo: FakeGit) -> Path:
+    """The criterion of S-0392: the top package shop, five packages, four with a module types,
+    a loose module ledger, and the terms order, type and ledger."""
+    path = repo.checkout
+    for argv in (ORDER, TYPE, LEDGER):
+        assert fgraph(argv, path, repo).status == 0
+    write(path, "src/shop/billing/order.py", "class Order:\n    total: int\n")
+    write(
+        path, "src/shop/shipping/order.py", "class Label: ...\nclass Parcel: ...\ndef ship(): ...\n"
+    )
+    write(path, "src/shop/ledger.py", "class Ledger:\n    lines: int\n")
+    for each in PACKAGES:
+        write(path, f"src/shop/{each}/main.py", "x = 1\n")
+    for each in PACKAGES[:4]:
+        write(path, f"src/shop/{each}/types.py", "class Other: ...\n")
+    return path
+
+
+def test_a_home_with_no_class_named_after_the_term_lists_the_classes_it_defines(
+    shop: Path, repo: FakeGit
+) -> None:
+    about = fgraph(["about", "order", "--domains"], shop, repo)
+    assert (about.status, about.out) == (
+        0,
+        "order\n"
+        "  means  what a customer buys\n"
+        "  domains (2)\n"
+        "    src/shop/billing\n"
+        "      home  src/shop/billing/order.py\n"
+        "        Order\n"
+        "          total: int\n"
+        "    src/shop/shipping\n"
+        "      home  src/shop/shipping/order.py\n"
+        "        no class named order\n"
+        "        defines  Label, Parcel\n",
+    )
+
+
+def test_past_ten_classes_it_defines_the_rest_is_one_line_with_the_count(
+    shop: Path, repo: FakeGit
+) -> None:
+    write(shop, "src/shop/shipping/order.py", "".join(f"class C{n:02}: ...\n" for n in range(13)))
+    about = fgraph(["about", "order", "--domains"], shop, repo)
+    assert about.out.endswith(
+        "        defines  C00, C01, C02, C03, C04, C05, C06, C07, C08, C09\n"
+        "        3 more classes\n"
+    )
+
+
+def test_a_name_most_packages_hold_as_a_file_with_no_class_is_left_out_as_a_role_in_one_line(
+    shop: Path, repo: FakeGit
+) -> None:
+    about = fgraph(["about", "type", "--domains"], shop, repo)
+    assert (about.status, about.out) == (
+        0,
+        "type\n"
+        "  means  a kind of thing\n"
+        "  type is a file in 4 of the 5 packages with no class named after it in any: "
+        "read as a role of a package and left out\n",
+    )
+
+
+def test_a_role_where_one_package_holds_a_class_lists_it_and_counts_the_others(
+    shop: Path, repo: FakeGit
+) -> None:
+    write(shop, "src/shop/tax/types.py", "class Type:\n    id: int\n")
+    about = fgraph(["about", "type", "--domains"], shop, repo)
+    assert (about.status, "  domains (1)\n    src/shop/tax\n" in about.out) == (0, True)
+    assert about.out.endswith(
+        "    3 more domains hold type as a file with no class named after it:"
+        " read as a role of a package and left out\n"
+    )
+
+
+def test_a_loose_module_of_the_top_package_is_its_own_domain_by_the_path_of_its_file(
+    shop: Path, repo: FakeGit
+) -> None:
+    about = fgraph(["about", "ledger", "--domains"], shop, repo)
+    assert (about.status, about.out) == (
+        0,
+        "ledger\n"
+        "  means  the book of accounts\n"
+        "  domains (1)\n"
+        "    src/shop/ledger.py\n"
+        "      home  src/shop/ledger.py\n"
+        "        Ledger\n"
+        "          lines: int\n",
+    )
+
+
+def test_a_home_that_is_not_valid_python_is_listed_with_no_class_and_one_warning(
+    shop: Path, repo: FakeGit
+) -> None:
+    write(shop, "src/shop/shipping/order.py", "class Order(:\n")
+    about = fgraph(["about", "order", "--domains"], shop, repo)
+    assert (about.status, "        no class named order\n" in about.out, about.err) == (
+        0,
+        True,
+        "fgraph: warning: src/shop/shipping/order.py is not valid Python: "
+        "left out of the domains of order\n",
+    )

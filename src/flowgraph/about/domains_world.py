@@ -43,6 +43,7 @@ class World:
     paths: frozenset[str]
     packages: dict[str, list[str]] = field(default_factory=dict)
     types: dict[Place, set[str]] = field(default_factory=dict)
+    kin: dict[Place, set[str]] = field(default_factory=dict)
     by_file: dict[str, list[Place]] = field(default_factory=dict)
     files: dict[str, list[str]] = field(default_factory=dict)
 
@@ -104,6 +105,7 @@ def _place(term: str, domain: Domain, texts: Mapping[str, str], world: World) ->
     kinds = kin_of(
         named, [one for m in read for one in m.types], [one for m in read for one in m.read.aliases]
     )
+    world.kin[(term, domain.path)] = kinds
     world.types[(term, domain.path)] = kinds | _worded(term, domain, world.modules)
     world.files[domain.path] = held
     for each in held:
@@ -147,3 +149,9 @@ def resolved(name: str, path: str, world: World) -> tuple[set[Place], str | None
         for one in world.by_file.get(each, [])
         if found.name in world.types[one]
     }, None
+
+
+def states_of(world: World) -> frozenset[str]:
+    """The names of the family of every place, a class that only holds the word of a term left
+    out: a function that returns one returns a state."""
+    return frozenset(name for names in world.kin.values() for name in names)

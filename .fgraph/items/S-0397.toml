@@ -81,3 +81,21 @@ created = 2026-12-22 22:49:07+00:00
 started = 2026-12-22 22:52:40+00:00
 completed = 2026-12-22 22:58:58+00:00
 commit = "29d70d2e0e2b6e0e2aea25d05f8659272b48f8ef"
+
+[[knowledge]]
+kind = "decision"
+text = "A field relates two terms too, for fgraph about TERM --domains: a field of a class that is a type of one term in a domain, whose annotation names a type of another term; this adds to S-0390#1, which still holds for the functions. Any name inside the annotation counts, so a tuple, a list, a dict, an optional and a union are read as the type alone is. Not read: a str or another primitive, a type no term names, a type of the field's own term, a quoted name, a name reached through a module, a method, and a field of a class that is no type of the term. A function and a field that relate the same two terms are one entry, the functions first, then the fields, each as the class, a dot, the field, a colon and its annotation; the first 5 fields are listed, then a count of the rest; the JSON holds them under fields and fields_folded beside functions and folded. Why: a relation held only in data, as a Feature and its work items, was listed as no relation (F-0063#6). Not taken: reading a str id by its name; one line a field across the classes of one family, which the developer decides after seeing the listing of flowgraph. Decided by the coordinator on 2026-12-23 at the landing of S-0397, on the word of the developer of 2026-12-22 (go with all suggestions)."
+noted = 2026-12-22 23:04:14+00:00
+mark = "standing"
+side = "project"
+about = [
+    "term",
+    "domain",
+    "relation",
+    "model",
+]
+governs = [
+    "src/flowgraph/about/domains_fields.py",
+    "src/flowgraph/about/domains_relations.py",
+    "src/flowgraph/about/domains_relations_text.py",
+]

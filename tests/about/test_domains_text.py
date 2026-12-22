@@ -5,6 +5,7 @@ import json
 import pytest
 
 from flowgraph.about.domains import Domain, Home
+from flowgraph.about.domains_role import Role
 from flowgraph.about.domains_text import FIRST, domains_json, domains_text
 from flowgraph.about.model import ModelField, ModelMember, ModelType
 from flowgraph.about.modelled import ModelFile
@@ -101,4 +102,66 @@ def test_the_json_of_a_domain_holds_its_path_its_home_and_the_fields_in_order() 
         "src/billing",
         "Order",
         ["total", "paid"],
+    )
+
+
+def bare(name: str, defined: tuple[str, ...]) -> Domain:
+    """A domain src/NAME with a file home that holds no class named after the term."""
+    return Domain(f"src/{name}", (Home(f"src/{name}/order.py", (), defined),))
+
+
+def test_a_home_with_no_class_named_after_the_term_says_so_and_lists_the_classes_it_defines() -> (
+    None
+):
+    assert domains_text("order", MEANING, [bare("shipping", ("Label", "Parcel"))]) == (
+        "order\n"
+        "  means  what a customer buys\n"
+        "  domains (1)\n"
+        "    src/shipping\n"
+        "      home  src/shipping/order.py\n"
+        "        no class named order\n"
+        "        defines  Label, Parcel\n"
+    )
+
+
+def test_past_ten_defined_classes_the_rest_is_one_line_with_its_count() -> None:
+    names = tuple(f"C{place:02}" for place in range(FIRST + 3))
+    text = domains_text("order", MEANING, [bare("shipping", names)])
+    assert text.endswith(f"        defines  {', '.join(names[:FIRST])}\n        3 more classes\n")
+
+
+def test_a_home_that_defines_no_class_prints_only_the_line_that_none_is_named_after_the_term() -> (
+    None
+):
+    assert domains_text("order", MEANING, [bare("shipping", ())]).endswith(
+        "        no class named order\n"
+    )
+
+
+def test_a_name_read_as_a_role_with_no_domain_listed_is_one_line_that_says_so() -> None:
+    assert domains_text("type", MEANING, [], Role(4, 5, 4)) == (
+        "type\n"
+        "  means  what a customer buys\n"
+        "  type is a file in 4 of the 5 packages with no class named after it in any: "
+        "read as a role of a package and left out\n"
+    )
+
+
+def test_a_role_with_a_domain_listed_counts_the_others_in_one_line() -> None:
+    text = domains_text("order", MEANING, [domain("billing")], Role(4, 5, 3))
+    assert text.endswith(
+        "    3 more domains hold order as a file with no class named after it:"
+        " read as a role of a package and left out\n"
+    )
+
+
+def test_the_json_holds_the_defined_classes_and_the_role() -> None:
+    document = json.loads(
+        domains_json("order", MEANING, [bare("shipping", ("Label",))], Role(4, 5, 3))
+    )
+    home = document["domains"][0]["homes"][0]
+    assert (home["defined"], home["defined_folded"], document["role"]) == (
+        ["Label"],
+        0,
+        {"held": 4, "packages": 5, "left_out": 3},
     )

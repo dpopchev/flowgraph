@@ -216,7 +216,10 @@ fgraph about coffee-order
 A term the code implements in several packages is read the same way, from the files git tracks:
 `fgraph about order --domains` lists each domain of the source that holds a home of the term, the
 file or folder named after it, and the class named after it with its fields. Two domains that
-hold an `Order` stay two blocks, so the difference between them is read at a glance.
+hold an `Order` stay two blocks, so the difference between them is read at a glance. A domain whose
+home holds no class named after the term lists by name the classes it defines, and a name that
+more than half the packages hold as a file, as `model` or `types`, is read as a role of a
+package and left out with one line that says so.
 
 ### Step 7: close the gap
 

@@ -21,11 +21,15 @@ class Home:
     """A file or a folder named after the term, with the modules of it that define its class.
 
     A folder path ends with a slash; files holds, in path order, each module of the home with a
-    class named after the term, and none when the home defines no such class.
+    class named after the term, and none when the home defines no such class. Then defined holds,
+    in path order, the public classes its modules define, and unread the modules that are not valid
+    Python (S-0392).
     """
 
     path: str
     files: tuple[ModelFile, ...]
+    defined: tuple[str, ...] = ()
+    unread: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -41,13 +45,37 @@ def _kept(parts: tuple[str, ...]) -> bool:
     return not any(part.startswith(("_", ".")) for part in parts)
 
 
-def _shaped(term: str, path: str, text: str) -> ModelFile | None:
-    """The classes of a Python text named after the term; None for none or for no valid Python."""
-    try:
-        types = tuple(each for each in types_of(text) if matches(each.name, term))
-    except SyntaxError, ValueError:
-        return None
-    return ModelFile(path, types) if types else None
+def kept_paths(texts: Mapping[str, str]) -> list[tuple[str, ...]]:
+    """The parts of the paths of the .py files under src/ that are read, sorted."""
+    return sorted(
+        parts
+        for parts in (PurePosixPath(path).parts for path in texts)
+        if parts[0] == SOURCE and parts[-1].endswith(".py") and _kept(parts)
+    )
+
+
+def top_package(paths: list[tuple[str, ...]]) -> tuple[str, ...] | None:
+    """The one folder of src/ that holds the files read, None when src/ holds none or several."""
+    folders = {parts[:2] for parts in paths if len(parts) > 2}
+    return next(iter(folders)) if len(folders) == 1 else None
+
+
+def _home(term: str, path: str, files: list[str], texts: Mapping[str, str]) -> Home:
+    """The home at the path: the classes named after the term, else those defined."""
+    shaped: list[ModelFile] = []
+    defined: list[str] = []
+    unread: list[str] = []
+    for each in files:
+        try:
+            types = types_of(texts[each])
+        except SyntaxError, ValueError:
+            unread.append(each)
+            continue
+        named = tuple(kind for kind in types if matches(kind.name, term))
+        if named:
+            shaped.append(ModelFile(each, named))
+        defined += [kind.name for kind in types if not kind.name.startswith("_")]
+    return Home(path, tuple(shaped), () if shaped else tuple(defined), tuple(unread))
 
 
 def _folders(wanted: str, paths: list[tuple[str, ...]]) -> set[tuple[str, ...]]:
@@ -66,32 +94,27 @@ def homes_of(term: str, texts: Mapping[str, str]) -> list[Domain]:
 
     The texts are by path from the top of the work tree, every file git tracks. Only .py files
     under src/ are read; a name starting with _ or . is skipped, a file in a folder named after
-    the term is read as that folder's, and a file that is not valid Python holds no class.
+    the term is read as that folder's, and a file that is not valid Python holds no class. A
+    loose module of the top package, or of src/ when it holds no one top package, is its own domain.
     """
     wanted = normal(term)
-    paths = sorted(
-        parts
-        for parts in (PurePosixPath(path).parts for path in texts)
-        if parts[0] == SOURCE and parts[-1].endswith(".py") and _kept(parts)
-    )
+    paths = kept_paths(texts)
+    top = top_package(paths)
     folders = _folders(wanted, paths)
     held: dict[str, list[Home]] = {}
     for folder in sorted(folders):
-        files = [
-            _shaped(term, "/".join(parts), texts["/".join(parts)])
-            for parts in paths
-            if parts[: len(folder)] == folder
-        ]
-        home = Home("/".join(folder) + "/", tuple(each for each in files if each))
-        held.setdefault("/".join(folder), []).append(home)
+        files = ["/".join(parts) for parts in paths if parts[: len(folder)] == folder]
+        path = "/".join(folder)
+        held.setdefault(path, []).append(_home(term, path + "/", files, texts))
     for parts in paths:
         if normal(PurePosixPath(*parts).stem) != wanted:
             continue
         if any(parts[: len(folder)] == folder for folder in folders):
             continue
         path = "/".join(parts)
-        shaped = _shaped(term, path, texts[path])
-        held.setdefault("/".join(parts[:-1]), []).append(Home(path, (shaped,) if shaped else ()))
+        loose = parts[:-1] == top or len(parts) == 2
+        domain = path if loose else "/".join(parts[:-1])
+        held.setdefault(domain, []).append(_home(term, path, [path], texts))
     return [
         Domain(path, tuple(sorted(held[path], key=lambda each: each.path))) for path in sorted(held)
     ]

@@ -12,6 +12,11 @@ completed = 2026-12-22 18:44:42+00:00
 agent = "haiku-u0146"
 commit = "29f601e4a"
 
+[verified]
+answer = "yes"
+text = "Run on main at 29f601e4a by the coordinator on 2026-12-22, in a throwaway repository with real git, each command run by the released 0.74.1 and by the code of main and the two outputs compared byte for byte. Invariant 1: fgraph terms as text, json and mermaid, fgraph shortfall as text and json, fgraph status and fgraph status --all print the same and exit 0 with both; fgraph amend of the hypothesis of a Spike prints amended Q-0001, exit 0, with both, and fgraph show reads the new hypothesis. Invariant 2: --format csv is refused with both, exit 2, with the same lines: fgraph: error: --format 'csv' is not text, json or mermaid, the three formats of terms, and ... is not text or json, the two formats of shortfall. Invariant 3: the four match statements end in a case that calls assert_never (tests/test_closed_matches.py, 4 passed on main); the draft showed once, and did not keep, that a removed case and an added member are each an error of pyright. Invariant 4: the gate of the landing passed with no expected text of a test changed, the one test file added. The 17 other matches that end in a wildcard narrow one variant or parse a word at the edge and stay."
+on = 2026-12-22 18:45:52+00:00
+
 [criterion]
 given = "flowgraph on main, where 178 of 199 match statements are closed with assert_never and four that dispatch on a sum or an Enum are not: the format of src/flowgraph/across/term_document.py and of src/flowgraph/shortfall/document.py, which end in a raise, and the rows of src/flowgraph/status/next.py and the criterion of src/flowgraph/work_item/amend_criterion.py, which end in nothing"
 when = "fgraph terms and fgraph shortfall are run with each --format they take, fgraph status and fgraph amend of the hypothesis of a Spike are run, and the gate"

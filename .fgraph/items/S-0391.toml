@@ -46,12 +46,13 @@ commit = "ef4b26ba46e965e208d64ea25c37c9079fd7a7a0"
 
 [[tasks]]
 id = "T-2260"
-state = "backlog"
+state = "started"
 title = "Add the lines of the references and inputs to the block of a domain"
 description = "Creates src/flowgraph/about/domains_tex_links_text.py: links_text (under the line relates, one line a term with its counts, as search  2 labels referred, 1 input, a part of zero left out, then one line a label and one line input with the path of the file), related_text (a line related by with the folder, then the labels and the inputs it takes from this domain, no count line) and links_json. Each list shows its first 10 and a count: N more labels, N more inputs, N more terms referred, N more folders refer to it.\nChanges src/flowgraph/about/domains_relations_text.py: the text of the relations of a domain takes what was found for the text too, with a default, so a call of today prints as before. A folder with both reads prints one relates header, the lines of the functions first and then those of the text, and under related by the domains of Python first and then the folders of text; relates to no other term is said only when neither kind relates. A term both kinds relate is listed once for each kind.\nChanges src/flowgraph/about/domains_text.py: the text and the JSON of the listing take the references, and each domain of the JSON holds a key references with relates, related_by and their folded counts. A domain of text alone with no reference and no input prints no line, as today. The file stays at 250 lines or fewer.\nCreates tests/about/test_domains_tex_links_text.py, written first and seen failing, a folder with both reads among its cases.\nRead only: src/flowgraph/about/domains_tex_links.py\nOut of bounds: src/flowgraph/about/domains_said.py (the next Task); the pages; the lines of the relations of Python, which print as they did."
 check = "uv run pytest -q tests/about/test_domains_tex_links_text.py"
 expected_output = "created: src/flowgraph/about/domains_tex_links_text.py, which gives the lines and the JSON of the references of a domain, and changed: src/flowgraph/about/domains_relations_text.py and src/flowgraph/about/domains_text.py, which print them under relates and related by; its tests pass in tests/about/test_domains_tex_links_text.py."
 created = 2026-12-22 17:19:01+00:00
+started = 2026-12-22 17:20:37+00:00
 
 [[tasks]]
 id = "T-2261"

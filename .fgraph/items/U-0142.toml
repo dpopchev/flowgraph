@@ -33,3 +33,17 @@ side = "project"
 about = [
     "model",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed from the review of the closed sets of 2026-12-22 as U-0146, U-0143, U-0144, U-0145 and U-0147, under the rule the developer agreed (the standing line of U-0143). Left open, nothing filed: the 15 arguments of the tools of fgraph mcp that take a closed set and the edge models of the held files, none typed by an Enum, which wait on a measurement of what an Enum does to the size of the listed tools; and the kind, mark and side of a knowledge line held as str and Literal at the file and the tools, the side on purpose (U-0127#2). The measurement is one run of the size test of the tools with one argument changed; filed as an Upkeep once it shows the size holds, or on the word of the developer."
+noted = 2026-12-22 09:52:29+00:00
+mark = "open"
+side = "project"
+about = [
+    "model",
+    "mcp-server",
+]
+supersedes = [
+    "U-0142#1",
+]

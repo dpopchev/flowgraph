@@ -30,3 +30,12 @@ description = "Changes src/flowgraph/record/listing.py (Bucket becomes a StrEnum
 check = "uv run pytest -q tests/test_states_written_once.py::test_the_record_writes_no_state_nor_bucket tests/test_states_written_once.py::test_a_bucket_is_a_str_where_the_record_writes_it_and_a_tuple_of_them_is_the_keys"
 expected_output = "changed: src/flowgraph/record/listing.py, whose Enum Bucket is a StrEnum, with src/flowgraph/record/config_key.py and src/flowgraph/record/tracker.py, which write no bucket word; new: tests/test_states_written_once.py."
 created = 2026-12-22 19:53:39+00:00
+
+[[tasks]]
+id = "T-2282"
+state = "backlog"
+title = "Read the states of the Feature views, the frame and the overlap from StateName"
+description = "Changes src/flowgraph/feature/views.py (its two state constants go, its sets of done and begun states are built from members of StateName, its comparisons read members, and a bucket it returns for a row is the value of a member of Bucket, so the field stays str), src/flowgraph/feature/realizes.py, src/flowgraph/work_item/overlap.py and src/flowgraph/status/frame.py (the frame is here because it imported the constants of the Feature views).\nChanges tests/test_states_written_once.py: the test of these four modules, written first and seen failing.\nNothing printed changes.\nRead only: src/flowgraph/task/model.py, src/flowgraph/record/listing.py, src/flowgraph/feature/__init__.py\nOut of bounds: the tools of fgraph mcp; the fields of view rows; every expected text of a test; the other modules of status (the next Task)."
+check = "uv run pytest -q tests/test_states_written_once.py::test_feature_work_item_and_the_frame_write_no_state_nor_bucket"
+expected_output = "changed: src/flowgraph/feature/views.py, src/flowgraph/feature/realizes.py, src/flowgraph/work_item/overlap.py and src/flowgraph/status/frame.py, which read the members of StateName, and tests/test_states_written_once.py with their test."
+created = 2026-12-22 19:53:40+00:00

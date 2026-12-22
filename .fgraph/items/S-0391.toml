@@ -24,7 +24,7 @@ given = "A repository with no source folder, whose folder chapters holds 10_sear
 when = "the regions are set to chapters and lib with fgraph config set, and fgraph about TERM --domains is run"
 invariants = [
     "fgraph about search --domains lists two domains, the folder 10_search with its number prefix dropped to match the term and the module search of lib, each with its shape: for the text folder its headings and its labels, for the module its class and fields",
-    "The listing of search names validity as a domain that refers to it, by the label, and that of validity names search as one it refers to",
+    "The listing of search names validity as a domain that refers to it, by the labels it refers and the files it inputs, and that of validity names search as one it refers to",
     "A file git ignores, such as build output inside a region, is in no listing",
     "With the key not set, the source folder is the one region, and a repository with neither says in one line that it holds no region, exit 0",
     "A region that is no folder of the repository is refused at fgraph config set, exit 2, and the key is not written",

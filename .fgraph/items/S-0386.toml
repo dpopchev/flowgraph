@@ -29,3 +29,12 @@ output = "set, as today"
 [[criterion.cases]]
 input = "fgraph config set development.mode trunk on the command line"
 output = "set, as today"
+
+[[tasks]]
+id = "T-2200"
+state = "backlog"
+title = "Refuse development.mode and git.commit in the tools config_set and config_unset"
+description = "Changes src/flowgraph/mcp/record.py: the enum HeldKey gains two members, MODE = DEVELOPMENT_MODE and COMMIT = GIT_COMMIT, after INSTALL_AT and before MAIN; the two constants join the import block from flowgraph.record.config. Nothing else changes, since config_set and config_unset both read that one list (S-0378#1, S-0380#1, S-0385#2).\nChanges tests/mcp/record/test_record_held_development.py: two parametrized tests named mode_or_commit, one for config_set and one for config_unset, over development.mode and git.commit; written first and seen failing. config_set of each with any value is refused with the held line naming the key and the fgraph config set command; config_unset of each is refused with its line. The module docstring is shortened to the keys of landing and release.\nChanges tests/mcp/record/test_record_tools.py: the test that lists the held keys in order lists development.mode and git.commit after delivery.install_at.\nRead only: src/flowgraph/record/config.py, tests/mcp/record/test_config_unset.py\nOut of bounds: the descriptions of the two tools; the keys of the states and of the tags of a tracker; the borderline keys development.parallel, limits.started, development.branch_max, development.shared_paths, development.test_paths and development.driver, which stay with the tool; fgraph config set on the command line; the pages (the next Task)."
+check = "uv run pytest -q tests/mcp/record/test_record_held_development.py -k mode_or_commit"
+expected_output = "changed: src/flowgraph/mcp/record.py, whose held keys hold development.mode and git.commit, so the tools config_set and config_unset refuse each; its tests named mode_or_commit pass in tests/mcp/record/test_record_held_development.py."
+created = 2026-12-22 02:59:50+00:00

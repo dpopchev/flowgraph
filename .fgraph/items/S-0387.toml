@@ -104,3 +104,20 @@ created = 2026-12-22 05:15:46+00:00
 started = 2026-12-22 05:22:32+00:00
 completed = 2026-12-22 05:29:38+00:00
 commit = "926ba6097b150100b93bb1f6ece9707dbee85ec3"
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph about TERM --domains lists each domain of the source folder that holds a home of the term, read from the files git tracks and never from the disk, and writes nothing: a home is a Python file or the outermost folder named after the term by the name rule of shortfall, a file home makes its package the domain and a folder home is its own domain, and the shape of a home is the class named after the term with its fields in order. The domains are sorted by path, the first 10 listed and the rest folded to one line with their count; a term with no home prints one line at exit 0; the flag is not given beside --through, and fgraph about TERM with no flag prints what it printed before. The tool about of fgraph mcp takes domains and answers the same listing as JSON. Rests on Q-0032#7 and Q-0033#2. Not taken: a new command, which would leave the pages that quote fgraph about as they are but give the term two places to be read. Decided by the coordinator on 2026-12-22 for the review of the developer; landed with S-0387."
+noted = 2026-12-22 05:38:19+00:00
+mark = "standing"
+side = "project"
+about = [
+    "term",
+    "domain",
+    "home",
+    "model",
+]
+governs = [
+    "src/flowgraph/about/domains.py",
+    "src/flowgraph/about/domains_text.py",
+]

@@ -1,5 +1,5 @@
 id = "S-0387"
-state = "started"
+state = "completed"
 title = "fgraph about TERM --domains lists each domain that holds a home of the term, with its name and shape there"
 description = "The first Story of F-0063 and the test of the readings of Q-0033#2 on real code: a domain is a package of the source region at any depth, a home is the file or the folder of a domain named after the term, and the definition a domain holds is the shape of its code, the class named after the term with its fields. Governed by Q-0032#7 and Q-0033#2. The files of the region are those git tracks. The probes and the listings of the two Spikes are in the scratchpad of the session for the drafter, read only. The drafter runs its sample on flowgraph itself for work-item, tracker and model and reports each listing with its size, so the developer sees them before the later Stories start; where the name matching of today (a file or a folder named after a term at any depth) lists a home that is none, it says which. The reference, the domain model, the guide on the vocabulary and the agents page describe the flag and the argument. Left out: the functions that return the term as part of the shape, unless the listing reads empty without them; the shapes shared and the names that differ across domains, the actions, and other regions, which are the next Stories."
 parent = "F-0063"
@@ -13,7 +13,9 @@ about = [
 complexity = "medium"
 created = 2026-12-22 04:56:30+00:00
 started = 2026-12-22 05:15:50+00:00
+completed = 2026-12-22 05:37:16+00:00
 agent = "sonnet-s0387"
+commit = "1bb1b7b75"
 
 [criterion]
 given = "A repository whose source folder holds two packages, billing and shipping, each with a module named after the term order whose class Order has other fields in each, and a record whose vocabulary holds the terms order and invoice"

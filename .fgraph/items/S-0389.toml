@@ -128,3 +128,21 @@ created = 2026-12-22 07:46:25+00:00
 started = 2026-12-22 07:57:12+00:00
 completed = 2026-12-22 08:06:05+00:00
 commit = "f27c871664cf9a588daf3c74dcd8181e9bb3a857"
+
+[[knowledge]]
+kind = "decision"
+text = "An action of a domain that changes the state of a term is a public top-level function that takes a type of the family of the term and returns one of it that it does not take; one that returns only types it takes is an update, listed apart; one that takes no type of the family, as a constructor, a private function and a method are in neither. The family is the class named after the term with its kin, one step: the classes of the domain that share with it a base that is a class of the domain, or have it as base, and the aliases that join it with the classes they join; a base from outside the domain and a field that holds the term make no kin, and neither does a class whose name only holds the word of the term, which on flowgraph adds readers and ids (23 moves for work-item where the family gives 15). The functions are read from the files of the home: a folder home every file of the folder, a file home every file of its package, a loose module itself. fgraph about TERM --domains prints them under the block of each domain, changes state and updates, 10 of each then a count, and no change of state for a domain with the class and no move; a domain with no class named after the term has no type and prints no such line. By type alone a move of a part, as a Task changed inside its work item, is not told from a change of state of the whole. Rests on Q-0033#2. Decided by the coordinator on 2026-12-22 from the draft of S-0389, for the review of the developer; landed with S-0389."
+noted = 2026-12-22 08:15:58+00:00
+mark = "standing"
+side = "project"
+about = [
+    "term",
+    "domain",
+    "action",
+    "model",
+]
+governs = [
+    "src/flowgraph/about/domains_moves.py",
+    "src/flowgraph/about/signatures.py",
+    "src/flowgraph/about/domains_moves_text.py",
+]

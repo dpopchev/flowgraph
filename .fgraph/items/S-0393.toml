@@ -97,13 +97,15 @@ commit = "4c306b027a301ea439642bd06e6302ee381dd8a6"
 
 [[tasks]]
 id = "T-2237"
-state = "started"
+state = "completed"
 title = "Describe the states and the commands that run a move in the reference and the domain model"
 description = "Changes docs/reference.md: the paragraph of fgraph about TERM --domains says the moves of a term stand under the heading states, that a move changes nothing and returns the term in its next state, that a run by line names each command that calls it with the folder that holds it, which functions are no command (one that returns a state of the term, one that throws the value away, a private one), the folds of 10 states and 3 commands, the line no other state, and the key run_by of the JSON; its examples show the new lines. Changes docs/domain-model.md: what a move is and what the command of a move is, in the words of the terms move and action, citing S-0393; no sentence is left that says a function of the listing changes state.\nRead only: src/flowgraph/about/domains_moves_text.py, tests/functional/test_page_links.py\nOut of bounds: the agents page and the guide (the last Task)."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"run by pack_order src/shipping\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"returns no type of the family of the term\""
 expected_output = "changed: docs/reference.md, whose paragraph and example of the flag show the heading states and a run by line, and docs/domain-model.md, which says what a move and the command of a move are."
 created = 2026-12-22 10:03:29+00:00
 started = 2026-12-22 10:13:09+00:00
+completed = 2026-12-22 10:14:55+00:00
+commit = "92c58692e57bc8aafb7f249cc465ac04654b0e37"
 
 [[tasks]]
 id = "T-2238"

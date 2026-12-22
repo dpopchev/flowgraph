@@ -5,6 +5,7 @@ from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 
 from flowgraph.tracker.drift import Gone
+from flowgraph.tracker.drift_field import DriftField
 from flowgraph.tracker.last import Last, flag
 from flowgraph.tracker.port import ExternalName, GoneError, Port, Step, TrackerError
 
@@ -49,7 +50,10 @@ def step_each(port: Port, steps: Iterable[Step], ids: Mapping[str, str], into: S
         if held is not None:
             into.left.append(Left(ids[each.name], each.name, held, each.state))
             continue
-        written = {"state": each.state, "blocked": flag(each.blocked)}
+        written: dict[str, str] = {
+            DriftField.STATE: each.state,
+            DriftField.BLOCKED: flag(each.blocked),
+        }
         into.last.setdefault(each.name, {}).update(written)
 
 

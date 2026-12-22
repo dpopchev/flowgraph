@@ -31,6 +31,7 @@ from flowgraph.snapshot import Snapshot
 from flowgraph.store.store import HELD_KINDS, OpenStore, Store, open_files
 from flowgraph.tracker import push_rows
 from flowgraph.tracker.drift import New, drifts_of, shown_at
+from flowgraph.tracker.drift_field import DriftField
 from flowgraph.tracker.last import (
     LAST,
     Last,
@@ -109,8 +110,8 @@ def deviation_text(each: Taken, zone: tzinfo) -> str:
 def _amendment(each: Taken) -> Amendment:
     """The parts of the item the fields taken rewrite."""
     return Amendment(
-        title=each.title if "title" in each.fields else None,
-        description=each.description if "description" in each.fields else None,
+        title=each.title if DriftField.TITLE in each.fields else None,
+        description=each.description if DriftField.DESCRIPTION in each.fields else None,
     )
 
 
@@ -201,7 +202,7 @@ def pull_said(
     removals = removed_on_main(moves, store, now, config)
     done, stepped, failure = put_back(port, pull.put_back, moves.put_back, config.tracker)
     written: Last = {
-        each.name: {"title": each.title, "description": each.description}
+        each.name: {DriftField.TITLE: each.title, DriftField.DESCRIPTION: each.description}
         for each in (*pull.taken, *done)
     }
     last_text = read_last_text(record)

@@ -11,6 +11,7 @@ from datetime import datetime, tzinfo
 
 from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker, reads_as
+from flowgraph.tracker.drift_field import DriftField
 from flowgraph.tracker.earlier import accepted_states
 from flowgraph.tracker.last import flag
 from flowgraph.tracker.plain_text import taken_text
@@ -105,15 +106,15 @@ def _drifts_of_row(
     state = tracker.states.get(str(row.bucket))
     # field, its value in the record, its value in the tracker, what was last written of it
     fields = [
-        ("title", row.title, seen.title, written.get("title")),
+        (DriftField.TITLE, row.title, seen.title, written.get(DriftField.TITLE)),
         (
-            "description",
+            DriftField.DESCRIPTION,
             plain(row.description),
             plain(seen.description),
-            plain(written.get("description", "")),
+            plain(written.get(DriftField.DESCRIPTION, "")),
         ),
     ]
-    kept = written.get("state")
+    kept = written.get(DriftField.STATE)
     held_by_step = (
         ()
         if kept is None
@@ -124,10 +125,10 @@ def _drifts_of_row(
         and seen.state not in held_by_step
         and not reads_as(tracker, seen.state, str(row.bucket))
     ):
-        fields.append(("state", state, seen.state, kept))
+        fields.append((DriftField.STATE, state, seen.state, kept))
     held = flag(tracker.tag_blocked in _tags(seen.tags))
-    fields.append(("blocked", flag(row.blocked), held, written.get("blocked")))
-    whole = {"description": (taken_text(row.description), taken_text(seen.description))}
+    fields.append((DriftField.BLOCKED, flag(row.blocked), held, written.get(DriftField.BLOCKED)))
+    whole = {DriftField.DESCRIPTION: (taken_text(row.description), taken_text(seen.description))}
     return [
         Drift(
             *(row.id, row.name, name, record, held, seen.changed_by, seen.changed_at),

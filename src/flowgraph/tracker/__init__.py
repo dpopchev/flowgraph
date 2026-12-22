@@ -18,6 +18,7 @@ from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.task import StateName
 from flowgraph.tracker.description import described
 from flowgraph.tracker.drift import Gone
+from flowgraph.tracker.drift_field import DriftField
 from flowgraph.tracker.last import Last, merged
 from flowgraph.tracker.plan import KINDS, PlanRow, plan_text
 from flowgraph.tracker.port import ExternalName, OpenTracker, Port, TokenRefusedError, TrackerError
@@ -221,7 +222,10 @@ def push_written(
         except TrackerError as failure:
             return _pushed(created, last, failure)
         names[each.id] = created[each.id] = name
-        last[name] = {"title": each.counterpart.title, "state": each.counterpart.state}
+        last[name] = {
+            DriftField.TITLE: each.counterpart.title,
+            DriftField.STATE: each.counterpart.state,
+        }
         _keep_name(store, elsewhere, each, name)
     named = [replace(row, external_name=names.get(row.id)) for row in rows]
     ids = {str(row.external_name): row.id for row in named if row.external_name}

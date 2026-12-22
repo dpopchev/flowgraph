@@ -1,0 +1,22 @@
+id = "U-0151"
+state = "backlog"
+title = "The fields of a drift are one Enum, and the moves a tracker may ask are built from the Enum of the moves"
+description = "The first nested Upkeep of U-0147, broken down by set as its description allows, after the draft of sonnet-u0147 on 2026-12-22 counted about ten Tasks for the whole. Governed by U-0143#1. Decided by the coordinator on the draft: land stays a lone constant beside the members of Move and does not join that Enum, since Move is the set of the moves the aggregates refuse and the test of the lifecycle page loops over its members (adding land failed tests/functional/test_lifecycle_page.py in the draft). The command line cannot reach the fake tracker, so the run on main drives the commands in process through the fake of tests/tracker/moved.py, the released source against that of main. src/flowgraph/tracker/said.py comes to 247 lines. Left out: the output formats and the other small sets (the next nested Upkeep and U-0147); the words of the outside service; the tools of fgraph mcp."
+about = [
+    "model",
+    "tracker",
+    "drift",
+]
+complexity = "medium"
+created = 2026-12-22 20:21:14+00:00
+filed_during = "U-0147"
+
+[criterion]
+given = "flowgraph on main, where the four fields of a drift (title, description, state, blocked) are written out about 20 times in the modules of src/flowgraph/tracker and in src/flowgraph/command/tracker_pull.py, and the six moves a tracker may ask are a set of quoted words in src/flowgraph/tracker/said.py beside the Enum Move of src/flowgraph/task/refusal.py, which holds five of them"
+when = "fgraph tracker drift and fgraph tracker pull, with each answer it takes, are run on the fake tracker of the tests with a drift of each field, a block, a start and a remove are run with the tracker set, and the gate"
+invariants = [
+    "Each command prints what it printed and writes the same file of the last push",
+    "An answer the pull refuses, as --resolution ask, is refused as today, with the same line and exit status",
+    "The four fields of a drift are one StrEnum of the tracker, read wherever they were written out, and the moves a tracker may ask are a set built from the members of Move and the one word land, a lone constant; the field of a drift row keeps its type str",
+    "The gate passes with no expected text of a test changed",
+]

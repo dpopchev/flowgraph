@@ -11,8 +11,10 @@ source.
 import pytest
 
 from flowgraph.across import term_reach
+from flowgraph.criterion import RiskAnswer
 from flowgraph.edge_kind import EdgeKind
 from flowgraph.graph.declared import declared_kind, declared_name, kind_of
+from flowgraph.held.criterion_file import AnsweredHazardFile
 from flowgraph.item.amend import TASK_PARTS
 from flowgraph.task import TaskPart
 from flowgraph.work_item.amend import TASK_PARTS as TASK_ONLY_PARTS
@@ -22,6 +24,7 @@ pytestmark = pytest.mark.edge  # each test reads the files of the package on the
 
 PART_WORDS = frozenset(part.value for part in TaskPart)
 EDGE_WORDS = frozenset(kind.value for kind in EdgeKind)
+ANSWER_WORDS = frozenset(answer.value for answer in RiskAnswer)
 
 
 def in_modules(words: frozenset[str], *names: str) -> dict[str, list[int]]:
@@ -112,3 +115,16 @@ def test_a_quoted_kind_of_edge_is_found_in_a_comparison_a_tuple_and_a_dict_of_ki
 
 def test_the_term_reach_keeps_no_constant_of_its_own_for_a_kind_of_edge() -> None:
     assert not {"ABOUT", "IS_A_EDGE", "PART_OF_EDGE"} & set(vars(term_reach))
+
+
+def test_the_answer_of_a_risk_in_its_held_file_is_risk_answer() -> None:
+    assert AnsweredHazardFile.model_fields["answer"].annotation is RiskAnswer
+    assert in_modules(ANSWER_WORDS, "held/criterion_file.py") == {}
+
+
+def test_a_held_risk_answer_that_is_none_of_the_four_is_refused_as_before() -> None:
+    held = {"trigger": "t", "impact": "i", "decision": "d", "answer": "done"}
+    with pytest.raises(
+        ValueError, match="Input should be 'resolved', 'mitigated', 'accepted' or 'occurred'"
+    ):
+        AnsweredHazardFile.model_validate(held)

@@ -1,5 +1,5 @@
 id = "U-0152"
-state = "started"
+state = "completed"
 title = "The output formats text, json and mermaid are one Enum, read by every command that takes --format"
 description = "The second nested Upkeep of U-0147, broken down by set as its description allows, after the draft of sonnet-u0147 on 2026-12-22. Governed by U-0143#1. The draft outlines three Tasks: the Enum with the terms and the shortfall; the family of status, show and flow; the brief, the about and the knowledge. The words text and json that name a part of a line and not a format (the said of a progress, of a verification and of a knowledge line, a key of the configuration, a file extension) stay, each allowed by name in the test that holds the source to it. Left out: the tools of fgraph mcp; the fields of a drift and the moves of the tracker (the nested Upkeep before); the parts of a Task, the kinds of edge and the answers of a Risk (U-0147)."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "medium"
 created = 2026-12-22 20:21:16+00:00
 started = 2026-12-22 21:01:20+00:00
+completed = 2026-12-22 21:28:42+00:00
 agent = "sonnet-u0152"
+commit = "cf3fa3d9a"
 filed_during = "U-0147"
 
 [criterion]

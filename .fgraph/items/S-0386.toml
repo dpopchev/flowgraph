@@ -62,3 +62,20 @@ created = 2026-12-22 03:00:02+00:00
 started = 2026-12-22 03:02:13+00:00
 completed = 2026-12-22 03:09:00+00:00
 commit = "b0189204283c2b4637d5057c08cc888728d4711e"
+
+[[knowledge]]
+kind = "decision"
+text = "The tools config_set and config_unset of fgraph mcp refuse the six keys that say how work lands and is released: development.enabled, development.merge, delivery.tag, delivery.install_at, development.mode and git.commit, as members of the one list of held keys both tools read, which holds 22 keys; the command line sets and clears each. They change how every later item lands, so an agent session with the tools alone does not change them. Kept with the tool: development.parallel, limits.started, development.branch_max, development.shared_paths, development.test_paths, development.driver and the keys of the states and tags of a tracker. Replaces S-0385#2, which named four keys and a list of 20. Decided by the developer on 2026-12-21 and 2026-12-22 (go with suggestions, go with recommendations); landed with S-0385 and S-0386."
+noted = 2026-12-22 03:16:38+00:00
+mark = "standing"
+side = "project"
+about = [
+    "mcp-server",
+    "configuration",
+]
+governs = [
+    "src/flowgraph/mcp/record.py",
+]
+supersedes = [
+    "S-0385#2",
+]

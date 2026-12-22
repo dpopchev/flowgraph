@@ -85,3 +85,13 @@ about = [
     "model",
     "graph",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Two items of different kinds added within the same second are listed in the Backlog out of the order they were added: a Bug added just before a Story is listed after it when both hold the same second as their time, and before it when they are a second apart. Seen at the run of U-0147 on 2026-12-22, the same with fgraph 0.74.1 and with main at 22169ed6e, in two throwaway repositories built by one script; each version lists each record the same way, so it is the record and no change of the code. Not filed as a Bug: its steps cannot be written to show it every time, since two adds from a shell are usually more than a second apart; it would be met by a session that files several items in one turn through the tools of fgraph mcp. The same may hold for two Risks completed in one second, seen once by the drafter and not again. The developer decides whether the order of the Backlog should hold a finer time or a counter."
+noted = 2026-12-22 22:02:21+00:00
+mark = "open"
+side = "project"
+about = [
+    "backlog",
+]

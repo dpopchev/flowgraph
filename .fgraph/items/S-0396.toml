@@ -1,0 +1,28 @@
+id = "S-0396"
+state = "backlog"
+title = "fgraph about TERM --domains lists a folder of text files named after the term as a domain, with its headings and its labels"
+description = "The second interim leaf of S-0391, split on the word of the developer of 2026-12-22 (go): the text folder as a domain, with no reference between folders yet. Governed by Q-0032#7 (a module outside Python is the folder named after the term) and Q-0033#2 (a text folder gives a thin definition, a heading and its labels). The text format is the one of the paper of the developer, read by its commands for a chapter, a section, a subsection and a label; a run-in heading of a paragraph is too fine for a shape and is left out. The shapes two domains share (S-0388) are read from classes and say nothing of a text folder. The pages show a repository of text. Its criterion is rewritten in Backlog if the draft shows another form. Left out: the references and the inputs between folders, which S-0391 lists; other text formats, until one is met; the contents of the paper repository, which never enter a test or a page."
+parent = "F-0063"
+about = [
+    "term",
+    "domain",
+    "region",
+    "home",
+]
+complexity = "medium"
+created = 2026-12-22 14:57:31+00:00
+depends_on = [
+    "S-0395",
+]
+
+[criterion]
+given = "A repository with no source folder, whose folder chapters holds 10_search and 20_validity, each with text files that hold a heading and labels, 10_search holding a folder of figures too, and whose folder lib holds a Python package with a module named search; a record whose vocabulary holds the terms search and validity; and the regions set to chapters and lib"
+when = "fgraph about TERM --domains is run"
+invariants = [
+    "The listing of search names two domains, the folder 10_search of chapters and the module search of lib: the folder with its headings and then its labels, each in the order they appear over its text files in path order, the module with its class and fields",
+    "A list of more than 10 headings or labels shows its first 10 and a count of the rest",
+    "A folder inside the folder of a domain, as its figures, is no second domain of the term",
+    "A heading or a label inside a comment is not listed, and a text file git ignores is not read",
+    "A folder that holds text files and Python files is one domain that shows both reads",
+    "A folder of text files prints no block of states, and a repository whose regions hold no text file lists what it listed",
+]

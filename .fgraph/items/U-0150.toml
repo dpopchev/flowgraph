@@ -39,13 +39,14 @@ commit = "b86ad23bf92438fa0966d8f64d0a342ae8409241"
 
 [[tasks]]
 id = "T-2266"
-state = "backlog"
+state = "started"
 title = "Replace the example of the text folders in the tests of the headings and the labels"
 description = "Changes tests/about/test_domains_tex.py, tests/about/test_domains_tex_homes.py, tests/about/test_domains_tex_text.py and tests/functional/test_about_text_domains.py: each builds the mixed example and nothing of the old one. The mixed example: a folder handbook with the folders of text 10_order and 20_invoice, one text file each with one heading and one label (Order with sec:order, Invoice with sec:invoice), beside the folder lib with the package shop and its module order; the regions handbook and lib; the terms order and invoice. The fixture of the functional test is those two folders and the module; the list of 11 headings, the comment, the ignored text file, the inner folder and the folder with both reads are each built inside the test of that case alone. A guard: it changes tests alone, so its check passes at the commit before it with these files taken from its commit.\nRead only: src/flowgraph/about/domains_tex.py, src/flowgraph/about/domains_tex_text.py, src/flowgraph/about/domains_role.py\nOut of bounds: every file of the source; the pages; the tests of the references (the next Task)."
 check = "! grep -q -E 'mathlib|_search|_validity|chapters|Search|validity|\"search\"|sec:walk|ch:search|sec:bounds|sec:hidden|sec:built|fig:one|sec:kept' tests/about/test_domains_tex.py tests/about/test_domains_tex_homes.py tests/about/test_domains_tex_text.py tests/functional/test_about_text_domains.py && uv run pytest -q tests/about/test_domains_tex.py tests/about/test_domains_tex_homes.py tests/about/test_domains_tex_text.py tests/functional/test_about_text_domains.py"
 guard = true
 expected_output = "changed: tests/about/test_domains_tex.py, tests/about/test_domains_tex_homes.py, tests/about/test_domains_tex_text.py and tests/functional/test_about_text_domains.py, which build the mixed example with one text file, one heading and one label a folder."
 created = 2026-12-22 18:02:09+00:00
+started = 2026-12-22 18:05:09+00:00
 
 [[tasks]]
 id = "T-2267"

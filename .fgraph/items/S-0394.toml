@@ -21,6 +21,11 @@ depends_on = [
 ]
 filed_during = "S-0393"
 
+[verified]
+answer = "yes"
+text = "Run on main at 8eb2abb5e (fgraph 0.73.0 of the checkout) in a throwaway repository with the given of S-0394 (parcel with the move sent; order with the move shipped, which calls sent, and ship_order; desk with drop_parcel through a private function, last_sent and was_sent; cli with main; the terms parcel and order), by the coordinator on 2026-12-22, each fgraph about TERM --domains at exit 0. parcel printed under sent  Parcel -> SentParcel the lines run by  drop_parcel  src/desk and run by  ship_order  src/order, and nothing else: case 1 (through a private function) and case 2 (through shipped, a move of another term) hold; shipped is not named (case 3), last_sent is not (case 4), was_sent is not (case 5), main is not (case 6). order printed under shipped  Order -> ShippedOrder the line run by  ship_order  src/order (case 7). Beside the criterion the same run showed a miss, filed as a Bug: a command that calls a private function as a statement, the private one returning nothing, is not named. On flowgraph, run by the lane in the worktree: removed_feature names remove_named, each move of a Task names its command, and completed_work_item, the completed_feature of land_checks, write_work_item, write_feature and tag_asked are named under no move."
+on = 2026-12-22 11:36:50+00:00
+
 [criterion]
 given = "A repository whose package parcel holds Parcel and SentParcel of one base and the move sent(Parcel) -> SentParcel; whose package order holds Order and ShippedOrder of one base and the move shipped(Order) -> ShippedOrder, which calls sent on the parcel of the order; a public function ship_order(id: str) -> None of order that calls shipped; a public function drop_parcel(id: str) -> None of a package desk that calls a private function of desk, which calls sent; a public function last_sent(id: str) -> SentParcel | None of desk that calls sent; a public function was_sent(id: str) -> bool of desk that calls sent and only compares what it returns; and a public function main(argv: list[str]) -> int of a package cli that calls ship_order; with the terms parcel and order"
 when = "fgraph about TERM --domains is run"

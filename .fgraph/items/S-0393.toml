@@ -1,5 +1,5 @@
 id = "S-0393"
-state = "backlog"
+state = "started"
 title = "fgraph about TERM --domains lists the moves of a term under the heading states, each with the commands that run it"
 description = "Decided by the developer on 2026-12-22 (states is enough; looks good apply), after reading the listing of S-0389: the heading changes state misleads, since a function as started_feature changes nothing, it returns the term in its next state and is the one way that state is built, by a command and by the loader of a file alike; what changes state is the command over it, named with an active verb. The word of the vocabulary for the pure function is move, added on 2026-12-22; action stays the word for the command. A command of a move is a public top-level function of the source region that calls the move, the name resolved through the imports of its module as S-0390 resolves a name, and that returns no type of the family of the term; one that returns such a type, as a loader or a move built of moves, is none. The heading states and the line no other state are the words of this item; the fold of the commands a move and the form of the run by line past one command are for the drafter, shown on flowgraph for feature, task and work-item, with each run by line said true or not: start_feature_item must be named under started_feature and block_named under blocked_feature, and the loader of the file of a Feature under neither. Governed by S-0389#1, which this item replaces at its landing, and by S-0392#1 and Q-0033#2, which stay. Left out: any rename of a function of flowgraph (the Upkeep filed beside this item); a command that calls a move through another function; a method."
 parent = "F-0063"
@@ -12,6 +12,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-22 09:21:03+00:00
+started = 2026-12-22 10:03:38+00:00
+agent = "sonnet-s0393"
 depends_on = [
     "S-0390",
 ]

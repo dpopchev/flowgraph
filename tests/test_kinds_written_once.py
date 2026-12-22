@@ -19,6 +19,12 @@ PACKAGE = Path(__file__).parents[1] / "src" / "flowgraph"
 # The words of a kind: the one place a test writes them out is the Enum itself.
 WORDS = frozenset(kind.value for kind in WorkKind)
 
+# Modules that hold a kind word without writing the Enum out again: the Enum itself, the names of
+# the terms of the process, which are not kinds of item, and the tools of fgraph mcp, whose
+# arguments U-0149 owns, and the words of the command line a seeded record runs, a module at the
+# 250 lines the source allows.
+OTHER = frozenset({"work_kind.py", "term/process.py", "mcp/adds.py", "command/seed.py"})
+
 
 def written(source: str) -> list[int]:
     """The lines of the source that write a kind as a quoted word.
@@ -112,3 +118,23 @@ def test_parser_writes_no_kind() -> None:
         )
         == {}
     )
+
+
+def test_about_and_status_write_no_kind() -> None:
+    assert (
+        in_modules(
+            "about/document.py",
+            "status/document.py",
+            "status/show_document.py",
+        )
+        == {}
+    )
+
+
+def test_no_module_of_the_source_writes_a_kind() -> None:
+    names = sorted(
+        path.relative_to(PACKAGE).as_posix()
+        for path in PACKAGE.rglob("*.py")
+        if path.relative_to(PACKAGE).as_posix() not in OTHER
+    )
+    assert in_modules(*names) == {}

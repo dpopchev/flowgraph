@@ -25,6 +25,7 @@ from flowgraph.across.term_document import relations_json
 from flowgraph.knowledge.model import KnowledgeRow, knowledge_fields, with_refs
 from flowgraph.store.store import HELD_KINDS
 from flowgraph.term.workflow import Activity
+from flowgraph.work_kind import WorkKind
 
 # The two formats of about; the first is the default.
 TEXT = "text"
@@ -70,7 +71,7 @@ def _item(links: ItemLinks) -> Part:
     prefix = links.id.partition("-")[0]
     return {
         "id": links.id,
-        "kind": "feature" if prefix == "F" else kinds[prefix],
+        "kind": WorkKind.FEATURE.value if prefix == "F" else kinds[prefix],
         "title": links.title,
         **{
             heading.replace(" ", "_"): [_linked(each) for each in held]

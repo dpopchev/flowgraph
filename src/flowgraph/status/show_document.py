@@ -18,6 +18,7 @@ from flowgraph.store.store import HELD_KINDS
 from flowgraph.task import TaskRow
 from flowgraph.work_item import ProgressRow, WorkItemDetail, WorkItemRow
 from flowgraph.work_item.views import cases_stated, criterion_stated
+from flowgraph.work_kind import WorkKind
 
 # The two formats of show; the first is the default.
 TEXT = "text"
@@ -181,7 +182,7 @@ def feature_json(
             "description": detail.description or None,
             "external_name": detail.external_name,
             "id": detail.id,
-            "kind": "feature",
+            "kind": WorkKind.FEATURE.value,
             "knowledge": with_refs(detail.id, [_line(line) for line in detail.knowledge]),
             "reason": detail.reason or None,
             "risks": [

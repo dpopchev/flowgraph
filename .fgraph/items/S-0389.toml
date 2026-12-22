@@ -62,3 +62,12 @@ description = "Changes src/flowgraph/about/domains_moves_text.py (new) and tests
 check = "uv run pytest -q tests/about/test_domains_moves_text.py"
 expected_output = "created: src/flowgraph/about/domains_moves_text.py, with actions_text(actions, first) and actions_json(actions, first), and tests/about/test_domains_moves_text.py, whose tests pass."
 created = 2026-12-22 07:45:53+00:00
+
+[[tasks]]
+id = "T-2223"
+state = "backlog"
+title = "Add the actions to the text and the JSON of the listing of the domains"
+description = "Changes src/flowgraph/about/domains_text.py: domains_text and domains_json take an optional mapping of the actions by the path of the domain, none by default, so the callers of today still work; the lines of the actions of a domain stand under its block; a domain mapped to None prints no line, a folded domain prints no actions, and each domain of the JSON gains the key actions. Changes tests/about/test_domains_text.py: four new tests written first and seen failing, each with the words changes_state in its name. The standing line S-0392#1 governs the module and stays.\nRead only: src/flowgraph/about/domains_moves_text.py, src/flowgraph/about/domains_moves.py\nOut of bounds: the adapter and the pages (the next Tasks)."
+check = "uv run pytest -q tests/about/test_domains_text.py -k changes_state"
+expected_output = "changed: src/flowgraph/about/domains_text.py and tests/about/test_domains_text.py, so domains_text and domains_json take the actions of each domain and print their lines under the block of each listed domain."
+created = 2026-12-22 07:46:00+00:00

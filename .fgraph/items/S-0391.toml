@@ -34,39 +34,51 @@ invariants = [
 
 [[tasks]]
 id = "T-2259"
-state = "backlog"
+state = "completed"
 title = "Add the read of the references and inputs between folders of text"
 description = "Creates src/flowgraph/about/domains_tex_links.py, pure: a reference is one of the commands ref, eqref, autoref, cref and Cref, a comma list inside one split; it relates the folder that holds it to the domain folder that holds the label of that name. An input is the command input or include, its target resolved to a text file of the regions by its path, the extension added where it is missing, then relative to the file that holds it, then, for a target with no slash, by a file stem one file alone holds; a target with a macro in it, one that resolves to no file and a stem two files hold are skipped. Comments are dropped first by the function of the module of the text read. Only a reference or an input into a folder that is a domain of a term of the vocabulary counts; one into its own domain is no relation; a label nobody defines is left out; a label two domain folders define belongs to the first in path order. The terms are ordered by the count of their labels and inputs, most first, then by name; the labels and the inputs keep the order they are found, over the files in path order.\nChanges src/flowgraph/about/domains.py: the private function that gives the folders of the regions becomes the public folders_of, a rename alone, since the new module needs the same rule of folders.\nCreates tests/about/test_domains_tex_links.py, written first and seen failing, one case for each sentence above.\nA sample of the whole Story is the patch the coordinator names in the spawn; it is read, never applied whole.\nRead only: src/flowgraph/about/domains_tex.py, src/flowgraph/about/domains_role.py\nOut of bounds: src/flowgraph/about/domains_relations.py and src/flowgraph/about/domains_relations_text.py; what the listing prints (the next Task); the pages; a folder that is the domain of two terms of one normal name, which is read as the last and not guarded."
 check = "uv run pytest -q tests/about/test_domains_tex_links.py"
 expected_output = "created: src/flowgraph/about/domains_tex_links.py, whose pure text_relations_of gives for each domain of text the labels it refers and the files it inputs in the domains of other terms, and those that refer to it; its tests pass in tests/about/test_domains_tex_links.py."
 created = 2026-12-22 17:18:36+00:00
+started = 2026-12-22 17:19:36+00:00
+completed = 2026-12-22 17:20:36+00:00
+commit = "ef4b26ba46e965e208d64ea25c37c9079fd7a7a0"
 
 [[tasks]]
 id = "T-2260"
-state = "backlog"
+state = "completed"
 title = "Add the lines of the references and inputs to the block of a domain"
 description = "Creates src/flowgraph/about/domains_tex_links_text.py: links_text (under the line relates, one line a term with its counts, as search  2 labels referred, 1 input, a part of zero left out, then one line a label and one line input with the path of the file), related_text (a line related by with the folder, then the labels and the inputs it takes from this domain, no count line) and links_json. Each list shows its first 10 and a count: N more labels, N more inputs, N more terms referred, N more folders refer to it.\nChanges src/flowgraph/about/domains_relations_text.py: the text of the relations of a domain takes what was found for the text too, with a default, so a call of today prints as before. A folder with both reads prints one relates header, the lines of the functions first and then those of the text, and under related by the domains of Python first and then the folders of text; relates to no other term is said only when neither kind relates. A term both kinds relate is listed once for each kind.\nChanges src/flowgraph/about/domains_text.py: the text and the JSON of the listing take the references, and each domain of the JSON holds a key references with relates, related_by and their folded counts. A domain of text alone with no reference and no input prints no line, as today. The file stays at 250 lines or fewer.\nCreates tests/about/test_domains_tex_links_text.py, written first and seen failing, a folder with both reads among its cases.\nRead only: src/flowgraph/about/domains_tex_links.py\nOut of bounds: src/flowgraph/about/domains_said.py (the next Task); the pages; the lines of the relations of Python, which print as they did."
 check = "uv run pytest -q tests/about/test_domains_tex_links_text.py"
 expected_output = "created: src/flowgraph/about/domains_tex_links_text.py, which gives the lines and the JSON of the references of a domain, and changed: src/flowgraph/about/domains_relations_text.py and src/flowgraph/about/domains_text.py, which print them under relates and related by; its tests pass in tests/about/test_domains_tex_links_text.py."
 created = 2026-12-22 17:19:01+00:00
+started = 2026-12-22 17:20:37+00:00
+completed = 2026-12-22 17:21:53+00:00
+commit = "17d1a14ac65122a3c78cc9cd5e8308d8250bc305"
 
 [[tasks]]
 id = "T-2261"
-state = "backlog"
+state = "completed"
 title = "Wire the references between folders of text into fgraph about TERM --domains"
 description = "Changes src/flowgraph/about/domains_said.py: the view reads the references of the text files it already reads and hands them to the text and to the JSON of the listing.\nCreates tests/functional/test_about_regions_text.py, written first and seen failing: the made-up repository of the Given of S-0391 (a folder chapters with 10_search and 20_validity, where a text file of 20_validity refers to labels of 10_search and inputs one of its files; a folder lib with a Python package and its module search; a build folder git ignores that holds a text file with a label and a reference), with one test for each of the five invariants: the two domains of search with their shapes; related by in the listing of search and relates in that of validity, with the labels and the input; nothing of the ignored folder in a listing; the source folder as the one region with the key not set, and the one line with exit 0 with neither; the refusal of a region that is no folder, exit 2, the key not written. One more test for the key references of the JSON, and one for a folder that holds both text and Python and relates by both kinds, which the draft ran at the unit level alone.\nRead only: src/flowgraph/about/domains_tex_links.py, src/flowgraph/about/domains_tex_links_text.py, tests/functional/fake_git.py, tests/functional/command.py, tests/functional/test_about_text_domains.py\nOut of bounds: the pages (the last Task); any change to the listing of a repository with no text file."
 check = "uv run pytest -q tests/functional/test_about_regions_text.py"
 expected_output = "changed: src/flowgraph/about/domains_said.py, so fgraph about TERM --domains lists what a folder of text refers to and what refers to it; the whole criterion of S-0391 passes on its Given in tests/functional/test_about_regions_text.py."
 created = 2026-12-22 17:19:02+00:00
+started = 2026-12-22 17:21:54+00:00
+completed = 2026-12-22 17:22:51+00:00
+commit = "596bd373d16e413bf16c6d51d31f38de8e37e71b"
 
 [[tasks]]
 id = "T-2262"
-state = "backlog"
+state = "completed"
 title = "Describe the references between folders of text in the pages"
 description = "Changes docs/reference.md: in the part of the folder of text files, the sentence that says such a folder has no relates line is dropped, since it is false now; a paragraph that opens A folder of text files relates to another by a reference or an input says which commands are read, how an input is resolved, the fold at 10 and the key references of the JSON; the example shows the listing of search with related by and that of validity with relates, on the made-up repository.\nChanges docs/domain-model.md: the same rule in its own words, opening with the same sentence, with what is no relation (its own domain, a label nobody defines, a folder that is no domain of a term).\nChanges docs/guides/vocabulary-and-business-model.md: in the section of the listing of the domains, a sentence that opens It relates to another folder by a reference to its labels, and the lines added to the text block, written as S-0348#2 has a guide.\nChanges docs/agents.md: the line of the tool about names its references, the labels it refers and the files it inputs.\nThe last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/domains.py, src/flowgraph/about/domains_tex_links.py, src/flowgraph/about/domains_tex_links_text.py, src/flowgraph/about/domains_relations_text.py, src/flowgraph/about/domains_text.py, src/flowgraph/about/domains_said.py, tests/about/test_domains_tex_links.py, tests/about/test_domains_tex_links_text.py and tests/functional/test_about_regions_text.py.\nRead only: tests/functional/test_agents.py, tests/functional/test_page_links.py, tests/functional/test_guides.py, tests/functional/test_reference_headings.py\nOut of bounds: README.md, whose paragraph already names the listing; the other guides; the contents of any real repository, which never enter a page."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"A folder of text files relates to another by a reference or an input\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"A folder of text files relates to another by a reference or an input\" && tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"It relates to another folder by a reference to its labels\" && tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"its references, the labels it refers and the files it inputs\""
 expected_output = "changed: docs/reference.md, docs/domain-model.md, docs/guides/vocabulary-and-business-model.md and docs/agents.md, which say a folder of text files relates to another by a reference or an input and show the lines."
 created = 2026-12-22 17:19:03+00:00
+started = 2026-12-22 17:22:53+00:00
+completed = 2026-12-22 17:26:03+00:00
+commit = "a1909f0b9b5c041ed41ea7a54af7923fd008864b"
 
 [[knowledge]]
 kind = "decision"

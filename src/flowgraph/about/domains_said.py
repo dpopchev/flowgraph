@@ -9,6 +9,7 @@ from flowgraph.about.domains_moves import actions_of
 from flowgraph.about.domains_relations import relations_of
 from flowgraph.about.domains_role import listing_of
 from flowgraph.about.domains_shape import shapes_of
+from flowgraph.about.domains_tex_links import text_relations_of
 from flowgraph.about.domains_text import domains_json, domains_text
 from flowgraph.about.domains_world import states_of, world_of
 from flowgraph.about.regions import no_region_line
@@ -81,5 +82,8 @@ def domains_said(
     )
     relations = relations_of(item, vocabulary, texts)
     shown = partial(domains_text, regions=regions) if chosen == TEXT else domains_json
-    said = shown(term.name, term.meaning, listing.domains, listing.role, shapes, actions, relations)
+    links = text_relations_of(listing.domains, vocabulary, texts)
+    said = shown(
+        term.name, term.meaning, listing.domains, listing.role, shapes, actions, relations, links
+    )
     return Said(said, warning)

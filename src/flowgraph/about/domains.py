@@ -115,7 +115,7 @@ def _home(term: str, path: str, files: list[str], texts: Mapping[str, str]) -> H
     return Home(path, tuple(shaped), () if shaped else tuple(defined), tuple(unread))
 
 
-def _folders(wanted: str, paths: list[tuple[str, ...]]) -> set[tuple[str, ...]]:
+def folders_of(wanted: str, paths: list[tuple[str, ...]]) -> set[tuple[str, ...]]:
     """The outermost folders of the regions named after the term, by the parts of their paths.
 
     A region folder is one itself, but src, the source folder, which holds the packages.
@@ -142,7 +142,7 @@ def homes_of(term: str, texts: Mapping[str, str]) -> list[Domain]:
     paths = kept_paths(texts)
     tops = top_packages(paths)
     read = read_paths(texts)
-    folders = _folders(wanted, read)
+    folders = folders_of(wanted, read)
     held: dict[str, list[Home]] = {}
     for folder in sorted(folders):
         under = ["/".join(parts) for parts in read if parts[: len(folder)] == folder]

@@ -1072,6 +1072,13 @@ its count and each linked item is one line, its id, its bucket and its title.
   domain: its definition is thin, the headings of its `.tex` files, `\chapter`, `\section`,
   `\subsection`, then their `\label`, each in path order with a comment stripped and folded at 10,
   and it has no states. A folder with `.tex` and `.py` files is one domain that shows both reads.
+  A folder of text files relates to another by a reference or an input (S-0391, Q-0033#2): a
+  reference, `\ref`, `\eqref`, `\autoref`, `\cref` or `\Cref`, relates it to the domain folder that
+  holds the `\label` of that name, an input, `\input` or `\include`, to the folder that holds the
+  file it names, and only a folder that is a domain of a term of the vocabulary is related, one
+  into its own domain never, a label nobody defines never. It is listed as `relates` with the
+  labels referred and the files input, and as `related by` for a folder that refers to it, as the
+  functions of Python are.
   A folder named after the term that holds no `.tex` and no `.py` file is no domain.
   After the blocks, two lines tell what the names hide, and never merge them (S-0388, Q-0033#2):
   one line when the class named after the term has different field names in its domains, and one

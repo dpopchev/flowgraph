@@ -6,6 +6,8 @@ rest are one line with their count.
 
 from flowgraph.about.domains_moves import Action
 from flowgraph.about.domains_relations import Link, Relating, Relation
+from flowgraph.about.domains_tex_links import TextRelation
+from flowgraph.about.domains_tex_links_text import links_text, related_text
 
 OTHERS = 10
 FUNCTIONS = 5
@@ -37,28 +39,33 @@ def _related_text(related: Relating) -> str:
     return f"      related by  {related.domain}\n{_functions_text(related.functions, ' ' * 8)}"
 
 
-def relation_text(relation: Relation | None) -> str:
+def relation_text(relation: Relation | None, found: TextRelation | None = None) -> str:
     """The lines under the block of a domain: the terms it relates, the domains that relate to it,
-    that it relates to no other term, and the count of the names left out. Empty for None."""
-    if relation is None:
+    that it relates to no other term, and the count of the names left out. Empty for None.
+
+    The references and inputs of a folder of text files (found) follow the lines of the Python,
+    under the same `relates`, and the folders that refer to it after the domains that relate.
+    """
+    texted = found is not None and bool(found.links or found.related_by)
+    if relation is None and not texted:
         return ""
-    folded = len(relation.links) - OTHERS
-    out = "".join(_link_text(each) for each in relation.links[:OTHERS])
+    links = relation.links if relation else ()
+    by = relation.related_by if relation else ()
+    folded = len(links) - OTHERS
+    out = "".join(_link_text(each) for each in links[:OTHERS])
+    out += (f"        {folded} more term{'s' if folded > 1 else ''}\n" if folded > 0 else "") + (
+        links_text(found)
+    )
     if out:
-        out = (
-            "      relates\n"
-            + out
-            + (f"        {folded} more term{'s' if folded > 1 else ''}\n" if folded > 0 else "")
-        )
-    by = relation.related_by
+        out = "      relates\n" + out
     text = out + "".join(_related_text(each) for each in by[:OTHERS])
     text += (
         f"      {len(by) - OTHERS} more domain{'s' if len(by) - OTHERS > 1 else ''} relate to it\n"
         if len(by) > OTHERS
         else ""
-    )
+    ) + related_text(found)
     text = text or "      relates to no other term\n"
-    left = relation.left_out
+    left = relation.left_out if relation else 0
     return text + (
         f"      {left} name{'s' if left > 1 else ''} not resolved to a domain: left out\n"
         if left

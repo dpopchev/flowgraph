@@ -104,3 +104,17 @@ about = [
     "domain",
     "model",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph about TERM --domains grows slower with each Story of F-0063, since each adds a read of the source and none shares a parse or the world of the terms with another: on flowgraph (424 files) the listing of work-item took about 3.5 seconds of wall time after S-0389, about 4 to 5 after S-0390, 4 to 6 after S-0393, and the draft of S-0394 measures about 7 (three runs each, noisy by up to 3 s, the machine busy). In process, by the drafts of 2026-12-22: the relations of S-0390 about 0.75 s, two thirds of it the homes of each of the 44 terms read again; the callers of S-0393 about 1.0 s, each file parsed three times, against 0.46 s for one parse of every file and 0.41 s for the same read with the parse kept; the world of the terms about 0.8 s, built once for the relations and once more for the states of S-0394; the walk itself 0.014 s. What is known to help: one parse a file kept for the run, and one world shared by the relations and the commands. Not measured: what the rest of a run costs, so no target is set. For the developer at the close of F-0063: an Upkeep with the time of the listing as its measure, its first Task the measurement that sets the target."
+noted = 2026-12-22 11:06:33+00:00
+mark = "open"
+side = "project"
+about = [
+    "domain",
+    "model",
+]
+supersedes = [
+    "F-0063#7",
+]

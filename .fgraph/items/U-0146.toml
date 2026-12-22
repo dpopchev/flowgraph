@@ -35,3 +35,12 @@ description = "Changes src/flowgraph/shortfall/document.py: shortfall_output tur
 check = "uv run pytest -q tests/test_closed_matches.py -k shortfall_format"
 expected_output = "changed: src/flowgraph/shortfall/document.py, whose match of shortfall_output is closed with assert_never, and tests/test_closed_matches.py with its case shortfall_format."
 created = 2026-12-22 18:32:55+00:00
+
+[[tasks]]
+id = "T-2272"
+state = "backlog"
+title = "Close the row match of the next line of fgraph status with assert_never"
+description = "Changes src/flowgraph/status/next.py: the match over a row of a work item or of a Feature in the function that says whether a line can start ends in case _ as unreachable: assert_never(unreachable); the module is at 249 lines with it and stays under 250.\nChanges tests/test_closed_matches.py: the case next_row, written first and seen failing.\nNothing printed changes.\nRead only: src/flowgraph/status/rows.py\nOut of bounds: every other module of src/flowgraph/status; the last match (the next Task)."
+check = "uv run pytest -q tests/test_closed_matches.py -k next_row"
+expected_output = "changed: src/flowgraph/status/next.py, whose match of the rows is closed with assert_never, and tests/test_closed_matches.py with its case next_row."
+created = 2026-12-22 18:32:56+00:00

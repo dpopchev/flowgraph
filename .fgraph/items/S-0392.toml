@@ -136,3 +136,24 @@ created = 2026-12-22 05:55:26+00:00
 started = 2026-12-22 06:06:55+00:00
 completed = 2026-12-22 06:15:38+00:00
 commit = "f348747367a9bdc69b0cfdb95f71f859a127538a"
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph about TERM --domains lists each domain of the source folder that holds a home of the term, read from the files git tracks and never from the disk, and writes nothing. A home is a Python file or the outermost folder named after the term by the name rule of shortfall; a file home makes its package the domain, a folder home is its own domain, and a loose module of the top package, or of the source folder where it holds several folders, is its own domain by the path of its file. The shape of a home is the class named after the term with its fields; a home with none says so and lists by name the public classes it defines, the first 10 and then a count. A name that more than half the packages of the region hold as a file is read as a role of a package: each domain that holds it with no class named after the term is left out and counted in one line, so model prints that line alone in flowgraph (18 of 30 packages), the one term of 82 the rule leaves out. A file that is not valid Python is warned of on the error stream. The domains are sorted by path and folded after 10; a term with no home prints one line at exit 0; the flag is not given beside --through; the tool about of fgraph mcp answers the same listing as JSON. Rests on Q-0032#7 and Q-0033#2; replaces S-0387#1, which had the top package as the domain of a loose module and an empty line for a home with no class. Not taken: the functions that take or return the term in the shape, which are the actions; a vocabulary term always listed, which prints 18 empty blocks for model. Decided by the developer on 2026-12-22 (yes go with recommendations); landed with S-0392."
+noted = 2026-12-22 06:26:01+00:00
+mark = "standing"
+side = "project"
+about = [
+    "term",
+    "domain",
+    "home",
+    "model",
+]
+governs = [
+    "src/flowgraph/about/domains.py",
+    "src/flowgraph/about/domains_text.py",
+    "src/flowgraph/about/domains_role.py",
+]
+supersedes = [
+    "S-0387#1",
+]

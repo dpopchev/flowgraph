@@ -129,3 +129,27 @@ created = 2026-12-22 11:05:55+00:00
 started = 2026-12-22 11:14:30+00:00
 completed = 2026-12-22 11:23:15+00:00
 commit = "4b820e289d38593944f222f590a641b9ad39f4c5"
+
+[[knowledge]]
+kind = "decision"
+text = "A move of a term is a public top-level function of a domain that takes a type of the family of the term and returns one of it that it does not take: it changes nothing and returns the term in its next state; the action that changes state is the command that runs it. fgraph about TERM --domains lists the moves of a domain under the heading states, 10 then N more states, and no other state for a domain with the class and no move; a function that returns only types it takes is an update, listed apart; one that takes no type of the family, as a constructor, a private function and a method are in neither. The family is the class named after the term with its kin, one step: the classes of the domain that share with it a base that is a class of the domain, or have it as base, and the aliases that join it with the classes they join; a base from outside the domain, a field that holds the term and a class whose name only holds the word of the term make no kin. The functions are read from the files of the home: a folder home every file of the folder, a file home every file of its package, a loose module itself. Under a move a line run by names each command with the folder of its file, 3 then N more commands. A command is found by a walk up from the move through its callers, over every top-level function of the kept files of the source region, a called name resolved through the from-imports of its module or a package it imports: a private function, and a public one whose return names a state of any term (the family of any term with a class, never a class that only holds its word, as an id), is passed through to its own callers; the first public function that returns no state is the command, and what calls it is not followed; a function is passed once a move, so a cycle ends. A call whose value is thrown away, or is only an operand of a comparison, is a check and leads nowhere. Known limits: a call of a private function as a statement is thrown too, so a command that runs a helper for its effect is missed (the Bug filed during S-0394); a function that passes on unchanged what a move returns, as add_task with still_open, is named; a method and a plain import of a module are not read. Replaces S-0393#1, which read a direct call alone. Decided by the coordinator on 2026-12-22 from the drafts of S-0393 and S-0394 on the rule the developer agreed (F-0063#5), for the review of the developer; landed with S-0394."
+noted = 2026-12-22 11:36:55+00:00
+mark = "standing"
+side = "project"
+about = [
+    "term",
+    "domain",
+    "move",
+    "action",
+    "model",
+]
+governs = [
+    "src/flowgraph/about/domains_moves.py",
+    "src/flowgraph/about/signatures.py",
+    "src/flowgraph/about/domains_moves_text.py",
+    "src/flowgraph/about/domains_callers.py",
+    "src/flowgraph/about/calls.py",
+]
+supersedes = [
+    "S-0393#1",
+]

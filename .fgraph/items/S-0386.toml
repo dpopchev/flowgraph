@@ -14,6 +14,11 @@ agent = "haiku-s0386"
 commit = "b938e387b"
 filed_during = "S-0385"
 
+[verified]
+answer = "yes"
+text = "Run on main at b938e387b (fgraph 0.73.0 of the checkout) through the server in a throwaway repository with the development on, by the coordinator on 2026-12-22. Case 1: config_set development.mode trunk and config_set git.commit false each answered isError true with \"refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself\". Case 2: config_unset of each answered isError true with \"refused: KEY is the developer's to clear; run `fgraph config unset KEY` yourself\"; after the four calls fgraph config show printed development.mode = \"branch\" and git.commit = true, unchanged. Case 3: config_set development.parallel 2, limits.started 4 and status.backlog 7 each answered \"set KEY = VALUE\". Case 4: fgraph config set development.mode trunk on the command line printed set development.mode = \"trunk\", exit 0 (run with development.parallel 1, since the command refuses trunk beside a parallel of 2, a rule of its own). The server listed 39 tools."
+on = 2026-12-22 03:16:30+00:00
+
 [criterion]
 given = "A record with the development on, development.mode branch and git.commit true, and a session connected to fgraph mcp"
 when = "the tool config_set or the tool config_unset is called with a key, or fgraph config set is typed with one"

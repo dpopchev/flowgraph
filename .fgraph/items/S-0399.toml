@@ -13,6 +13,11 @@ completed = 2026-12-22 18:31:34+00:00
 agent = "sonnet-s0399"
 commit = "760963fa0"
 
+[verified]
+answer = "yes"
+text = "Run on main at 760963fa0 by the coordinator on 2026-12-22, real landings with real git in three throwaway repositories with the development on. Invariant 1: a work item that changed three files one standing line governs by their three paths and one file of a second line landed with two governed lines, governed: S-0001#2 governs docs/g.md, keep it or replace it: Keep the guide short. and governed: S-0001#1 governs src/a.py, src/b.py, src/c.py, keep it or replace it: Keep the sources one shape. Invariant 2: the line of one file reads as before; a line that governs the folder lib and a file, with two files changed under lib, printed governs lib, docs/g.md, the folder once. Invariant 3: seven paths printed src/a.py, src/b.py, src/c.py, src/d.py, src/e.py and 2 more; exactly five printed the five with no count. Invariant 4: a landing that changed no governed file printed landed and run and no governed line; the governed lines stood after the run line. Invariant 5: fgraph about of a governed file lists the line under Governed by as before, and the tests of brief and about are untouched. The gate of the landing passed, 13260 passed. Not run: a landing with a push, since the throwaway repositories have no remote; the landing of S-0399 itself printed its governed line before pushed main to origin."
+on = 2026-12-22 18:32:20+00:00
+
 [criterion]
 given = "A record whose started work item changed three files that one standing line governs by their three paths and one file that a second standing line governs, every Task of it completed"
 when = "fgraph land of that work item is run"

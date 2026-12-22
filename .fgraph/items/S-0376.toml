@@ -72,3 +72,15 @@ created = 2026-12-21 12:19:07+00:00
 started = 2026-12-21 12:19:42+00:00
 completed = 2026-12-21 12:24:28+00:00
 commit = "7881f7afccded95cb4996ee2f3660528e7590ef4"
+
+[[knowledge]]
+kind = "finding"
+text = "The three tracker tools of fgraph mcp hold on the real tracker: run on 2026-12-22 by sonnet-s0376 on the word of the developer, with the code of main (after 0.73.0), from a throwaway repository with the tracker keys of the tech-base repository under tracker.resolution-text ask. tracker_plan answered the lines of fgraph tracker plan to the byte; tracker_drift answered the record and the tracker are in step before an edit and the two title lines after, as the command; tracker_pull with no argument answered the block of each asked drift, its keep and take commands and the line 2 items asked, as the command, and wrote nothing; with the id of one Story and the answer keep it put the title of that counterpart back and left the other asked; with the id of the other and the answer take it took the title into the record; an answer with no id was refused (an answer needs the id of an item; an answer for every item is the developer's) and an answer that is neither word was refused by the arguments, nothing written by either. The run created one Feature and two Stories of its own, pushed as three items, and set the three to Removed at its end, each read back as Removed. Not run: the resolutions record and tracker, a drift of a state, a tag or a removal, several ids in one call, and a trace that tracker_plan calls no tracker (it answered in no measurable time). The token was passed by its path alone."
+noted = 2026-12-22 16:34:19+00:00
+side = "project"
+about = [
+    "mcp-server",
+    "tracker",
+    "drift",
+    "resolution",
+]

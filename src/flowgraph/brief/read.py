@@ -7,7 +7,7 @@ from flowgraph.across.knowledge_list import collected, newest_first
 from flowgraph.across.knowledge_settled import settled
 from flowgraph.across.knowledge_supersede import superseded_rows
 from flowgraph.across.relation_depends import bucketed
-from flowgraph.brief.document import JSON, brief_json, chosen_brief_format
+from flowgraph.brief.document import brief_json, chosen_brief_format
 from flowgraph.brief.model import Brief, FeatureBrief, TermLine, governing, superseded_since
 from flowgraph.brief.not_named import (
     dirty_checkout_document,
@@ -19,6 +19,7 @@ from flowgraph.brief.text import brief_text
 from flowgraph.development.commit import OpenGit, Said, kept_in
 from flowgraph.feature import feature_bucket, feature_detail
 from flowgraph.item.id import parse_work_item_id_of_any_kind
+from flowgraph.output_format import OutputFormat
 from flowgraph.parent import parse_feature_id
 from flowgraph.status import rows_under
 from flowgraph.store.store import HELD_KINDS, Store
@@ -123,4 +124,4 @@ def brief_output(
             not_named_document(not_named_of(brief, record, open_git), chosen),
             dirty_checkout_document(dirty_checkout_of(brief, record, open_git)),
         )
-    return Said(brief_json(brief) if chosen == JSON else brief_text(brief, zone))
+    return Said(brief_json(brief) if chosen == OutputFormat.JSON else brief_text(brief, zone))

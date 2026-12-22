@@ -23,13 +23,10 @@ from flowgraph.about.modelled import ModelFile
 from flowgraph.across.knowledge_list import KnowledgeEntry
 from flowgraph.across.term_document import relations_json
 from flowgraph.knowledge.model import KnowledgeRow, knowledge_fields, with_refs
+from flowgraph.output_format import OutputFormat
 from flowgraph.store.store import HELD_KINDS
 from flowgraph.term.workflow import Activity
 from flowgraph.work_kind import WorkKind
-
-# The two formats of about; the first is the default.
-TEXT = "text"
-JSON = "json"
 
 type Part = dict[str, Any]
 
@@ -43,9 +40,10 @@ def chosen_about_format(format_: str) -> str:
 
     Raises AboutFormatError naming the word and the two formats when it is neither.
     """
-    if format_ not in (TEXT, JSON):
+    if format_ not in (OutputFormat.TEXT, OutputFormat.JSON):
         raise AboutFormatError(
-            f"--format {format_!r} is not {TEXT} or {JSON}, the two formats of about"
+            f"--format {format_!r} is not {OutputFormat.TEXT} or {OutputFormat.JSON}, "
+            "the two formats of about"
         )
     return format_
 

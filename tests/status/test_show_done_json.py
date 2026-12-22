@@ -5,8 +5,8 @@ import json
 import pytest
 
 from flowgraph.across.feature_item import show_any_item
+from flowgraph.output_format import OutputFormat
 from flowgraph.status.done import Answer, DoneStep, Step
-from flowgraph.status.show_document import JSON
 from tests.status.show_done_store import store
 
 pytestmark = pytest.mark.view
@@ -23,7 +23,9 @@ STEPS = [
 
 def done(state: str) -> dict[str, dict[str, str | None]] | None:
     """The key done of the JSON of S-0001 in that state, given the steps STEPS."""
-    return json.loads(show_any_item("S-0001", store(state), JSON, lambda _: STEPS))["done"]
+    return json.loads(show_any_item("S-0001", store(state), OutputFormat.JSON, lambda _: STEPS))[
+        "done"
+    ]
 
 
 def test_done_is_null_for_an_item_of_the_backlog() -> None:

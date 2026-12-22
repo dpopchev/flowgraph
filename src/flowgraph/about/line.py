@@ -19,7 +19,8 @@ from flowgraph.knowledge import (
     superseded_text,
     zoned_day,
 )
-from flowgraph.status.show_document import JSON, TEXT, chosen_show_format
+from flowgraph.output_format import OutputFormat
+from flowgraph.status.show_document import chosen_show_format
 from flowgraph.store.store import Store
 
 
@@ -49,7 +50,9 @@ def _json(entry: KnowledgeEntry, superseding: list[str]) -> str:
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
 
 
-def line_shown(text: str, store: Store, format_: str = TEXT, zone: tzinfo = UTC) -> str:
+def line_shown(
+    text: str, store: Store, format_: str = OutputFormat.TEXT, zone: tzinfo = UTC
+) -> str:
     """The knowledge line of that ref as fgraph show prints it, in the format asked for.
 
     Its day is in the zone. Raises ShowFormatError when the format is neither text nor json,
@@ -64,6 +67,6 @@ def line_shown(text: str, store: Store, format_: str = TEXT, zone: tzinfo = UTC)
         named = "fgraph knowledge lists each line with its ref"
         raise LineRefError(f"{text} is no knowledge line of the record: {named}")
     superseding = superseded_by(lines).get(ref, [])
-    if chosen == JSON:
+    if chosen == OutputFormat.JSON:
         return _json(found[0], superseding)
     return _text(found[0], superseding, zone)

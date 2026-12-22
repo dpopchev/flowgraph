@@ -3,7 +3,7 @@
 from functools import partial
 from pathlib import Path
 
-from flowgraph.about.document import TEXT, chosen_about_format
+from flowgraph.about.document import chosen_about_format
 from flowgraph.about.domains_callers import reading_of, with_commands
 from flowgraph.about.domains_moves import actions_of
 from flowgraph.about.domains_relations import relations_of
@@ -15,6 +15,7 @@ from flowgraph.about.domains_world import states_of, world_of
 from flowgraph.about.regions import no_region_line
 from flowgraph.development.commit import OpenGit, Said
 from flowgraph.item.id import ItemIdError
+from flowgraph.output_format import OutputFormat
 from flowgraph.store.store import Store
 from flowgraph.term import is_term_name
 
@@ -44,7 +45,7 @@ def domains_said(
     store: Store,
     open_git: OpenGit,
     record: Path,
-    format_: str = TEXT,
+    format_: str = OutputFormat.TEXT,
     regions: tuple[str, ...] = ("src",),
 ) -> Said:
     """The domains of the regions that hold a home of the term, as text or as JSON.
@@ -65,7 +66,7 @@ def domains_said(
     if work_tree is None:
         raise ItemIdError("--domains reads the files git tracks: the record is in no git work tree")
     texts = read_listed(work_tree.path, work_tree.source_files(regions))
-    if not texts and chosen == TEXT:
+    if not texts and chosen == OutputFormat.TEXT:
         return Said(no_region_line(regions))
     listing = listing_of(item, texts)
     warning = "".join(
@@ -81,7 +82,7 @@ def domains_said(
         states_of(world_of(vocabulary, texts)),
     )
     relations = relations_of(item, vocabulary, texts)
-    shown = partial(domains_text, regions=regions) if chosen == TEXT else domains_json
+    shown = partial(domains_text, regions=regions) if chosen == OutputFormat.TEXT else domains_json
     links = text_relations_of(listing.domains, vocabulary, texts)
     said = shown(
         term.name, term.meaning, listing.domains, listing.role, shapes, actions, relations, links

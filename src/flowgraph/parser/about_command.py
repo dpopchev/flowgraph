@@ -2,7 +2,7 @@
 
 import argparse
 
-from flowgraph.about import document as about_document
+from flowgraph.output_format import OutputFormat
 from flowgraph.parser.base import Commands, new_command
 
 
@@ -20,9 +20,9 @@ def about_command(commands: Commands) -> argparse.ArgumentParser:
     )
     about.add_argument(
         "--format",
-        default=about_document.TEXT,
+        default=OutputFormat.TEXT,
         metavar="FORMAT",
-        help=f"the format it prints: {about_document.TEXT}, the default, or {about_document.JSON}",
+        help=f"the format it prints: {OutputFormat.TEXT}, the default, or {OutputFormat.JSON}",
     )
     reads = about.add_mutually_exclusive_group()
     reads.add_argument(

@@ -2,8 +2,8 @@
 
 import argparse
 
-from flowgraph.across.knowledge_document import JSON, TEXT
 from flowgraph.knowledge import SIDES
+from flowgraph.output_format import OutputFormat
 from flowgraph.parser.base import Commands, new_command
 
 # The summary of note, the help of its ID and of its --progress, each too long for its call.
@@ -104,8 +104,8 @@ def knowledge_command(commands: Commands) -> argparse.ArgumentParser:
     )
     knowledge.add_argument(
         "--format",
-        default=TEXT,
+        default=OutputFormat.TEXT,
         metavar="FORMAT",
-        help=f"the format it prints: {TEXT}, the default, or {JSON}",
+        help=f"the format it prints: {OutputFormat.TEXT}, the default, or {OutputFormat.JSON}",
     )
     return knowledge

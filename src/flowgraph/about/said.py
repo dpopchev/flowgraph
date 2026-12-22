@@ -5,13 +5,14 @@ from datetime import UTC, tzinfo
 from pathlib import Path
 from typing import assert_never
 
-from flowgraph.about.document import TEXT, about_json, chosen_about_format
+from flowgraph.about.document import about_json, chosen_about_format
 from flowgraph.about.domains_said import domains_said
 from flowgraph.about.links import FileLinks, ItemLinks, TermLinks
 from flowgraph.about.text import file_text, item_text, term_about_text
 from flowgraph.about.view import about_links
 from flowgraph.across.term_item import term_head
 from flowgraph.development.commit import OpenGit, Said
+from flowgraph.output_format import OutputFormat
 from flowgraph.store.store import Store
 
 
@@ -21,7 +22,7 @@ def about_said(
     directory: Path,
     open_git: OpenGit,
     record: Path,
-    format_: str = TEXT,
+    format_: str = OutputFormat.TEXT,
     zone: tzinfo = UTC,
     domains: bool = False,
     regions: tuple[str, ...] = ("src",),
@@ -39,14 +40,16 @@ def about_said(
     links = about_links(item, store, directory, open_git, record)
     match links:
         case ItemLinks():
-            out = about_json(links) if chosen != TEXT else item_text(links, zone)
+            out = about_json(links) if chosen != OutputFormat.TEXT else item_text(links, zone)
             return Said(out, _warned(links.types.unread if links.types else (), "types", item))
         case FileLinks():
-            return Said(about_json(links) if chosen != TEXT else file_text(links, zone))
+            return Said(
+                about_json(links) if chosen != OutputFormat.TEXT else file_text(links, zone)
+            )
         case TermLinks():
             out = (
                 about_json(links)
-                if chosen != TEXT
+                if chosen != OutputFormat.TEXT
                 else term_head(links.name, store, zone) + term_about_text(links, zone)
             )
             return Said(out, _warned(links.unread, "model", item))

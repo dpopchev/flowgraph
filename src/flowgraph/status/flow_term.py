@@ -11,7 +11,7 @@ from collections.abc import Callable, Collection, Iterable, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 
-from flowgraph.status.document import JSON
+from flowgraph.output_format import OutputFormat
 from flowgraph.status.flow_report import (
     WEEK,
     FlowAskedError,
@@ -128,4 +128,4 @@ def flow_term_output(
     rows = rows_by_id(store).values()
     start_now = start_now_ids(status_rows(store, limit))
     flow = term_flow(term, rows, start_now, files, changes, now, weeks)
-    return term_json(flow) if format_ == JSON else term_text(flow)
+    return term_json(flow) if format_ == OutputFormat.JSON else term_text(flow)

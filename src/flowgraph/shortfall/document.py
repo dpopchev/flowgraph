@@ -7,12 +7,12 @@ its heading with the count 0, so every kind of the read shows.
 import json
 from collections.abc import Callable, Mapping
 from dataclasses import asdict
-from enum import StrEnum
 from itertools import groupby
 from typing import assert_never
 
 from flowgraph.across.knowledge_list import listed_knowledge
 from flowgraph.graph import nodes_and_edges
+from flowgraph.output_format import OutputFormat
 from flowgraph.shortfall.disk import Listing
 from flowgraph.shortfall.docs import docs_no_standing_line
 from flowgraph.shortfall.items import items_about_no_term
@@ -23,13 +23,6 @@ from flowgraph.shortfall.paths import Exists, lines_path_gone
 from flowgraph.shortfall.terms import terms_nothing_is_about
 from flowgraph.store.store import Store
 from flowgraph.term.process import TermOf, term_of
-
-
-class ShortfallFormat(StrEnum):
-    """The two formats of fgraph shortfall."""
-
-    TEXT = "text"
-    JSON = "json"
 
 
 class ShortfallFormatError(ValueError):
@@ -199,6 +192,14 @@ def shortfall_json(
     return json.dumps(document, indent=2, sort_keys=True) + "\n"
 
 
+def _refused(format_: str) -> ShortfallFormatError:
+    """The refusal of a format that is neither text nor json, naming the word and the two."""
+    return ShortfallFormatError(
+        f"--format {format_!r} is not {OutputFormat.TEXT} or {OutputFormat.JSON}, "
+        "the two formats of shortfall"
+    )
+
+
 def shortfall_output(
     format_: str,
     store: Store,
@@ -216,16 +217,15 @@ def shortfall_output(
     Raises ShortfallFormatError naming the word and the two formats when it is neither.
     """
     try:
-        form = ShortfallFormat(format_)
+        form = OutputFormat(format_)
     except ValueError:
-        raise ShortfallFormatError(
-            f"--format {format_!r} is not {ShortfallFormat.TEXT} or {ShortfallFormat.JSON}, "
-            "the two formats of shortfall"
-        ) from None
+        raise _refused(format_) from None
     match form:
-        case ShortfallFormat.TEXT:
+        case OutputFormat.TEXT:
             return shortfall_text(store, exists, listing, renamed, modules=modules)
-        case ShortfallFormat.JSON:
+        case OutputFormat.JSON:
             return shortfall_json(store, exists, listing, renamed, modules=modules)
+        case OutputFormat.MERMAID:
+            raise _refused(format_)
         case _ as never:
             assert_never(never)

@@ -9,8 +9,8 @@ from flowgraph.development.commit import OpenGit
 from flowgraph.development.remembered_git import remembered
 from flowgraph.development.scope import scope_in, within, worktree_of_item
 from flowgraph.development.worktrees import across_worktrees
+from flowgraph.output_format import OutputFormat
 from flowgraph.record import Config, Now
-from flowgraph.status.document import JSON
 from flowgraph.status.started_days import day_counted
 from flowgraph.status.timed import timed
 from flowgraph.store.store import OpenStore, Store
@@ -31,6 +31,8 @@ def viewed(store: Store, args: argparse.Namespace, config: Config, now: Now) -> 
     store = aged(store, config.development, now)
     if args.command in ("status", "watch"):
         store = day_counted(store, config.limits.started, now)
-    if args.command == "status" and ((args.format == JSON and not args.short) or args.times):
+    if args.command == "status" and (
+        (args.format == OutputFormat.JSON and not args.short) or args.times
+    ):
         store = timed(store, now)
     return store

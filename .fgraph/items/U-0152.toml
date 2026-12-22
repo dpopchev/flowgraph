@@ -23,27 +23,36 @@ invariants = [
 
 [[tasks]]
 id = "T-2287"
-state = "backlog"
+state = "completed"
 title = "Replace the format Enums of terms and shortfall with one OutputFormat"
 description = "Adds src/flowgraph/output_format.py, a module beside the packages that imports nothing of flowgraph: OutputFormat, a StrEnum with the members text, json and mermaid.\nChanges src/flowgraph/across/term_document.py (the class TermsFormat goes and its match reads OutputFormat; the refusal and its text are as today), src/flowgraph/shortfall/document.py (ShortfallFormat goes; its match stays closed with assert_never, the member mermaid refused there with the text of today), src/flowgraph/shortfall/since.py (its tuple of the two members), src/flowgraph/parser/terms.py and src/flowgraph/parser/shortfall.py (the default and the help read the members).\nAdds tests/test_formats_written_once.py, written first and seen failing: the order of the members, the tests of its helper, that terms and shortfall keep no Enum of their own, and that these five modules write no format as a quoted word; it reuses the helper of tests/test_kinds_written_once.py and names the modules left on purpose.\nNothing printed changes; no page names these Enums, and the refusal lines the pages show stay.\nRead only: tests/test_kinds_written_once.py, tests/test_closed_matches.py, tests/test_subpackage_imports.py, src/flowgraph/parser/views.py, src/flowgraph/parser/refusals.py\nOut of bounds: the tools of fgraph mcp; every expected text of a test; the other commands (the next Tasks); the lone constant of the graph."
 check = "uv run pytest -q tests/test_formats_written_once.py::test_output_format_holds_text_json_and_mermaid_in_that_order tests/test_formats_written_once.py::test_a_quoted_format_is_found_in_a_constant_a_tuple_and_a_comparison tests/test_formats_written_once.py::test_a_member_a_docstring_a_dict_key_and_a_longer_word_are_no_quoted_format tests/test_formats_written_once.py::test_terms_and_shortfall_keep_no_enum_of_their_own tests/test_formats_written_once.py::test_terms_shortfall_and_their_parsers_write_no_format tests/test_closed_matches.py"
 expected_output = "new: src/flowgraph/output_format.py, the StrEnum OutputFormat with text, json and mermaid; changed: src/flowgraph/across/term_document.py, src/flowgraph/shortfall/document.py, src/flowgraph/shortfall/since.py, src/flowgraph/parser/terms.py and src/flowgraph/parser/shortfall.py, which read it, TermsFormat and ShortfallFormat gone; new: tests/test_formats_written_once.py."
 created = 2026-12-22 21:01:13+00:00
+started = 2026-12-22 21:02:16+00:00
+completed = 2026-12-22 21:05:07+00:00
+commit = "381a98eb4fc17cb5ca8cb848530dc0aa7e226ed5"
 
 [[tasks]]
 id = "T-2288"
-state = "backlog"
+state = "completed"
 title = "Read the formats of status, show and flow from OutputFormat"
 description = "Changes src/flowgraph/status/document.py and src/flowgraph/status/show_document.py (their two constants go; the functions that check a format keep their names, their error classes and their texts), src/flowgraph/status/flow_report.py, src/flowgraph/status/flow_term.py, src/flowgraph/status/view.py, src/flowgraph/store_views.py, src/flowgraph/about/line.py, src/flowgraph/across/feature_item.py (it must stay at 250 lines or fewer: the sample leaves it at 249), src/flowgraph/parser/flow.py and src/flowgraph/parser/item_commands.py: each comparison and each default reads a member.\nChanges tests/status/test_show_done_json.py: it imports OutputFormat in place of the constant; an import, no expected text.\nChanges tests/test_formats_written_once.py: the test that these ten modules write no format, written first and seen failing.\nNothing printed changes; the refusal lines the pages show stay.\nRead only: src/flowgraph/output_format.py, src/flowgraph/status/board.py, src/flowgraph/parser/board.py, src/flowgraph/parser/views.py, src/flowgraph/graph/view.py\nOut of bounds: the tools of fgraph mcp; every expected text of a test; the modules of the brief, the about and the knowledge (the next Task); the lone constant of the graph; the board format."
 check = "uv run pytest -q tests/test_formats_written_once.py::test_status_show_flow_and_the_modules_that_read_them_write_no_format tests/status/test_show_done_json.py"
 expected_output = "changed: ten modules of status, show and flow and of what reads them, with no constant of a format left in them; tests/status/test_show_done_json.py (its import); tests/test_formats_written_once.py with their test."
 created = 2026-12-22 21:01:14+00:00
+started = 2026-12-22 21:05:09+00:00
+completed = 2026-12-22 21:09:32+00:00
+commit = "96dfa3ea6a2b22a41da3eb5baa4c11970620cc97"
 
 [[tasks]]
 id = "T-2289"
-state = "backlog"
+state = "completed"
 title = "Read the formats of brief, about and knowledge from OutputFormat"
 description = "Changes src/flowgraph/brief/document.py, src/flowgraph/brief/read.py, src/flowgraph/brief/not_named.py, src/flowgraph/about/document.py, src/flowgraph/about/through.py, src/flowgraph/about/several.py, src/flowgraph/about/said.py, src/flowgraph/about/domains_said.py, src/flowgraph/across/knowledge_document.py, src/flowgraph/parser/brief.py, src/flowgraph/parser/about_command.py and src/flowgraph/parser/knowledge.py: the constants of a format go, and each comparison and default reads a member; the functions that check a format keep their names, their error classes and their texts.\nChanges tests/across/test_knowledge_output.py: it imports OutputFormat in place of the two constants; an import, no expected text.\nChanges tests/test_formats_written_once.py: the test of these twelve modules, and the test that reads every module of the source and finds no format written as a quoted word outside the module of the Enum and the places it names as left on purpose: the lone constant of the graph, the part name of a line in the knowledge, the progress and the verification, a mode of the configuration text, a file extension of the parser, and the tools of fgraph mcp.\nThe last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/output_format.py, src/flowgraph/across/term_document.py, src/flowgraph/shortfall/document.py, src/flowgraph/shortfall/since.py, src/flowgraph/parser/terms.py, src/flowgraph/parser/shortfall.py, src/flowgraph/status/document.py, src/flowgraph/status/show_document.py, src/flowgraph/status/flow_report.py, src/flowgraph/status/flow_term.py, src/flowgraph/status/view.py, src/flowgraph/store_views.py, src/flowgraph/about/line.py, src/flowgraph/across/feature_item.py, src/flowgraph/parser/flow.py, src/flowgraph/parser/item_commands.py and tests/status/test_show_done_json.py.\nRead only: src/flowgraph/graph/view.py, src/flowgraph/knowledge/model.py, src/flowgraph/work_item/progress.py, src/flowgraph/work_item/verification.py, src/flowgraph/record/config_text.py, src/flowgraph/parser/bare_name.py\nOut of bounds: the tools of fgraph mcp; every expected text of a test; the modules of the tracker; the pages, none of which changes."
 check = "uv run pytest -q tests/test_formats_written_once.py::test_brief_about_and_knowledge_write_no_format tests/test_formats_written_once.py::test_no_module_of_the_source_writes_a_format tests/across/test_knowledge_output.py"
 expected_output = "changed: twelve modules of the brief, the about and the knowledge and their parsers, with no constant of a format left in them; tests/across/test_knowledge_output.py (its import); tests/test_formats_written_once.py with the test that no module of the source writes a format."
 created = 2026-12-22 21:01:16+00:00
+started = 2026-12-22 21:09:35+00:00
+completed = 2026-12-22 21:22:45+00:00
+commit = "a46dbfe1228244ca400d18948da61cbe2d783882"

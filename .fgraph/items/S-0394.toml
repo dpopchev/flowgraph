@@ -65,13 +65,15 @@ commit = "674360ce2219d1e2f670382af2ad5824568081bf"
 
 [[tasks]]
 id = "T-2240"
-state = "started"
+state = "completed"
 title = "Leave out of the read of the calls a call whose value is only compared"
 description = "Changes src/flowgraph/about/calls.py: a call that is a direct operand of a comparison, as f(x) is not None or loaded(b) == item, is left out as a call whose value is thrown away is: its value is only tested, so it runs no move; the module docstring says so. Changes tests/about/test_calls.py, the tests written first and seen failing, each with compared in its name: a call only compared is left out; one compared inside a lambda is left out; a call inside the arguments of a compared call still counts. On flowgraph this is what keeps the function that reads back what it wrote, and the one that asks whether a Feature would be completed, out of the run by lines once the walk follows them.\nRead only: src/flowgraph/about/signatures.py\nOut of bounds: a value passed on unchanged, as add_task does with what still_open returns, which stays a call."
 check = "uv run pytest -q tests/about/test_calls.py -k compared"
 expected_output = "changed: src/flowgraph/about/calls.py, whose callers_of leaves out a call that is itself an operand of a comparison, and tests/about/test_calls.py, whose three tests with compared in their names pass."
 created = 2026-12-22 11:05:41+00:00
 started = 2026-12-22 11:08:13+00:00
+completed = 2026-12-22 11:09:26+00:00
+commit = "dff446735412a24eaa17d5315d3788ff3373199c"
 
 [[tasks]]
 id = "T-2241"

@@ -43,3 +43,12 @@ output = "its domain is the loose module itself, printed as the path of its file
 [[criterion.cases]]
 input = "a home that is not valid Python"
 output = "listed with no class, and one warning on the error stream names the file, as fgraph about TERM with no flag warns"
+
+[[tasks]]
+id = "T-2208"
+state = "backlog"
+title = "Make a loose module of the top package its own domain in the homes of a term"
+description = "Changes src/flowgraph/about/domains.py: the public helpers kept_paths and top_package; the top package is the one folder of the source folder when it holds exactly one, and there is none when it holds several; a module directly in the top package, or directly in the source folder when there is no top package, is a loose module and its own domain, whose path is the path of its file. Changes tests/about/test_domains.py, the new tests written first and seen failing: the test of the loose module is replaced, and two are added, for a source folder of several folders and for a module directly in the source folder; their names hold by_the_path_of_its_file. The fixtures with one lone package gain a second folder, since a lone folder is read as the top package: the tests of a file named after the term, of the loose module and of the name rule change with it. No page shows this text yet (the last two Tasks).\nRead only: src/flowgraph/shortfall/modules.py\nOut of bounds: the classes a home defines, the role rule, the text and the command (the next Tasks)."
+check = "uv run pytest -q tests/about/test_domains.py -k by_the_path_of_its_file"
+expected_output = "changed: src/flowgraph/about/domains.py and tests/about/test_domains.py, so a loose module of the top package is a domain by the path of its file."
+created = 2026-12-22 05:54:24+00:00

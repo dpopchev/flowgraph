@@ -4791,6 +4791,33 @@ fgraph about invoice --domains
 #           sec:order
 ```
 
+With no term, `fgraph about --domains` starts from the code, not from a term (S-0398): it lists each
+shape that two or more domains of the regions hold under different names, a term or not. The shape
+is the set of the field names of a class, as above, so a class of fewer than 2 fields has none, and
+only a public class is read. The listing opens with `shapes under different names (N)`, then one
+block a shape: its field names in the order of their names with `(N domains)`, and under it each
+class that holds it, its name, its domain and its file, with `type of TERM` after them when the class
+is a type of a term of the vocabulary. The shapes held by most domains come first, then by field
+names, the first 10 are listed and the rest are one line, `N more shapes`, and the first 5 classes
+of a shape are listed and the rest are one line, `N more classes`. A shape one domain alone holds,
+two classes of one domain that share one, and a shape whose classes all bear one name are not
+listed, and nothing is merged. A repository with no such shape prints one line, `no two domains of
+src/ hold a shape under different names`, exit 0. With no term and no flag the command is refused by
+its own parser, as before, with the line `fgraph about: error: the following arguments are required:
+ID` under the usage of `fgraph about`, exit 2. `--format json` prints `kind` (`shapes`),
+`count`, `folded` and `shapes` (`fields`, `domains`, `classes` with `name`, `domain`, `path` and
+`terms`, and `classes_folded`). The tool `about` of `fgraph mcp` takes `id` as `[]` and `domains`
+true for the same JSON. For a class `Invoice` of `src/billing` that is a type of the term `invoice`
+and a class `Slip` of `src/shipping` with the fields `id` and `total`:
+
+```sh
+fgraph about --domains
+# shapes under different names (1)
+#   id, total  (2 domains)
+#     Invoice  src/billing  src/billing/invoice.py  type of invoice
+#     Slip  src/shipping  src/shipping/slip.py
+```
+
 Of a term, `fgraph about TERM --through` lists, of a term, the live lines that are not open
 about it and about each term it is a kind of or part of, to any depth, newest first, each with the
 files it governs `(governs PATH)`, under `Terms` the terms above it with their edges, and under

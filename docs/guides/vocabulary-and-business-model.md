@@ -302,6 +302,12 @@ fields than the `Order` of shipping, one line says `Order has 2 shapes`, and whe
 `Order` of shipping are those of a `Parcel` of returns, one line says so. Both stay the names they
 are: two terms may share one definition, and one term may hold a different one in each domain.
 
+Two domains may also hold one definition under two names that no term names. `fgraph about
+--domains`, with no term, starts from the code: it lists each set of field names that two domains
+hold in classes of different names, as a `Receipt` of billing and a `Slip` of shipping that both
+have `id` and `total`, each class with its domain and its file, and the term beside it when it is
+a type of one. It only tells where one definition lives twice; it merges and renames nothing.
+
 ### Step 7: close the gap
 
 The barista hands the drink over. Say so, and read the workflow again.

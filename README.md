@@ -40,7 +40,8 @@ fgraph does six things. Each line says what you can do and links to where it is 
 Beyond the six, `fgraph about TERM --domains` reads a term across the code and the text of a
 repository: where each domain defines it, a module with its class and fields or a folder of text
 files with its headings and labels, its states with the commands that run them, and what relates it
-to other terms.
+to other terms; with no term it lists the shapes that two domains hold under different
+names.
 
 ## Usage
 

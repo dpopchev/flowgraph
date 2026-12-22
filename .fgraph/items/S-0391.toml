@@ -29,3 +29,14 @@ invariants = [
     "With the key not set, the source folder is the one region, and a repository with neither says in one line that it holds no region, exit 0",
     "A region that is no folder of the repository is refused at fgraph config set, exit 2, and the key is not written",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The criterion of S-0391 is broken down into three leaves that land in order, and S-0391 keeps the criterion and lands last: S-0395 reads the Python of the regions the key about.regions lists, S-0396 lists a folder of text files as a domain with its headings and labels, and S-0391 adds the references and inputs between folders. One landing held two kinds of reading and a graph of references, and the sample of the draft showed the first leaf runs alone (13191 tests passed with it). The third invariant of S-0391 now reads a file git ignores, where it read a file git does not track, since the listing reads every file git does not ignore, as it does under the source folder (S-0387). Agreed with it, the three choices of the draft: a region is a folder directly under the repository root; the root itself is no region, so a repository with no one folder for its parts lists each top folder; the files of a region are those git does not ignore. Not taken: one landing for the whole criterion; the root as a region; a region nested below the root; strictly tracked files. Drafted by sonnet-s0391 on fgraph 0.73.0; decided by the developer on 2026-12-22 (go)."
+noted = 2026-12-22 14:57:59+00:00
+side = "project"
+about = [
+    "region",
+    "domain",
+    "term",
+]

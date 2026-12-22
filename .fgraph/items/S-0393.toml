@@ -149,3 +149,14 @@ governs = [
 supersedes = [
     "S-0389#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Words of S-0389 are left in two docstrings and in names of tests after S-0393, none printed and none in a page: the module docstring of src/flowgraph/about/domains_moves.py and the title docstring of tests/about/test_domains_moves.py still say a function changes the state of a term, and tests of tests/about/test_domains_text.py, tests/about/test_domains_moves_text.py and tests/functional/test_about_domains.py still hold changes_state and no_change_of_state in their names (reported by the lane sonnet-s0393 on 2026-12-22, which left them as its briefs named no such change). Settled with the names of U-0142, or by a Task of S-0394 where it changes the module anyway."
+noted = 2026-12-22 10:35:00+00:00
+mark = "open"
+side = "project"
+about = [
+    "move",
+    "action",
+]

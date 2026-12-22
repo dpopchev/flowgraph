@@ -63,12 +63,14 @@ def test_each_domain_is_a_block_with_its_path_its_home_and_the_fields_in_order(
         "          total: int\n"
         "          paid: bool\n"
         "      no change of state\n"
+        "      relates to no other term\n"
         "    src/shipping\n"
         "      home  src/shipping/order.py\n"
         "        Order\n"
         "          address: str\n"
         "          total: int\n"
         "      no change of state\n"
+        "      relates to no other term\n"
         "  Order has 2 shapes: in src/billing and in src/shipping\n",
     )
 
@@ -173,6 +175,7 @@ def test_a_home_with_no_class_named_after_the_term_lists_the_classes_it_defines(
         "        Order\n"
         "          total: int\n"
         "      no change of state\n"
+        "      relates to no other term\n"
         "    src/shop/shipping\n"
         "      home  src/shop/shipping/order.py\n"
         "        no class named order\n"
@@ -229,7 +232,8 @@ def test_a_loose_module_of_the_top_package_is_its_own_domain_by_the_path_of_its_
         "      home  src/shop/ledger.py\n"
         "        Ledger\n"
         "          lines: int\n"
-        "      no change of state\n",
+        "      no change of state\n"
+        "      relates to no other term\n",
     )
 
 
@@ -358,7 +362,8 @@ def test_changes_state_names_each_move_with_its_types_and_updates_names_the_rest
         "        packed  Order -> PackedOrder\n"
         "        sent  PackedOrder -> SentOrder\n"
         "      updates\n"
-        "        renamed  Order\n",
+        "        renamed  Order\n"
+        "      relates to no other term\n",
     )
 
 
@@ -389,7 +394,8 @@ def test_a_domain_with_one_type_and_no_changes_state_function_says_no_change_of_
         "      home  src/billing/invoice.py\n"
         "        Invoice\n"
         "          total: int\n"
-        "      no change of state\n",
+        "      no change of state\n"
+        "      relates to no other term\n",
     )
 
 

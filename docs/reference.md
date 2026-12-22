@@ -4565,6 +4565,20 @@ those of the files of a folder home, of the package of a file home, and of the f
 module; a function that takes no such type, as a constructor, and a private one are in neither,
 methods of a class are not read, and a domain with none says `no change of state`. The first 10
 of each are listed and the rest are one line, `N more changes of state` or `N more updates`.
+After them a line `relates` names, per other term of the vocabulary that has a home, each public
+function of the domain whose signature names a type of the term and a type of the other term,
+with the types it takes and returns, `billed  Order -> Invoice` (S-0390, Q-0033#2), and the count
+of the names the domain imports from the homes of the other term, `order  2 names imported`; a
+term whose functions name no type of another term says `relates to no other term`. A type of a
+term for this line is a class of its family, as above, or a class of its home whose name holds the
+word of the term, as `OrderId`. A name in a signature is resolved to its domain through the
+imports of its module, a name the module defines being the domain's own, and a name nothing
+accounts for is left out of the line and counted in one line, `N names not resolved to a domain:
+left out`. For a term that a function of another domain names together with a type of a term that
+domain holds, a line `related by DOMAIN` names that domain and the functions, under the block of
+the domain of the term, and the term has no line `relates` of its own for it. The first 10 other
+terms are listed with their first 5 functions, and the rest are one line, `N more terms` or `N more
+functions`.
 A name that more than half the
 packages of the region hold as a file, with no class named after it in any, is read as a role of
 a package and left out, with one line that says so, exit 0; where one package does hold a class
@@ -4585,7 +4599,9 @@ landing. An id that is no term, a term the record does
 not hold and a record in no git work tree are refused, exit 2, as is `--through` beside it. Without
 the flag the command prints what it prints. `--format json` prints `kind` (`domains`), `name`,
 `meaning`, `count`, `folded`, `role`, `shapes` (`differ`, `shared`, `shared_folded`) and `domains`
-(`path`, `actions`, null or `moves` and `updates` each with `actions` and `folded`, `homes` with
+(`path`, `actions`, null or `moves` and `updates` each with `actions` and `folded`, `relations`, null
+or `relates` (`term`, `imports`, `functions`, `folded`), `relates_folded`, `related_by`,
+`related_by_folded` and `left_out`, `homes` with
 `path`, `defined` and `types`). The tool
 `about` of `fgraph mcp` takes `domains` true for the same JSON:
 
@@ -4600,12 +4616,14 @@ fgraph about order --domains
 #           total: int
 #           paid: bool
 #       no change of state
+#       relates to no other term
 #     src/shipping
 #       home  src/shipping/order.py
 #         Order
 #           address: str
 #           total: int
 #       no change of state
+#       relates to no other term
 #   Order has 2 shapes: in src/billing and in src/shipping
 fgraph about invoice --domains
 # no domain of src/ holds a home of the term invoice

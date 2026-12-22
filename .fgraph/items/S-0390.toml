@@ -40,63 +40,84 @@ output = "not listed"
 
 [[tasks]]
 id = "T-2227"
-state = "backlog"
+state = "completed"
 title = "Leave out the type parameters with no bound from the signatures of a module"
 description = "Changes src/flowgraph/about/signatures.py and tests/about/test_signatures.py, the test written first and seen failing. A type parameter with no bound, a ParamSpec and a TypeVarTuple included, names nothing in a signature; one with a bound still reads as its bound. Without it a name as the Id of Relations[Id] would be counted as a type no domain is found for.\nRead only: src/flowgraph/about/domains_moves.py\nOut of bounds: the imports and the relations (the next Tasks)."
 check = "uv run pytest -q tests/about/test_signatures.py -k no_bound"
 expected_output = "changed: src/flowgraph/about/signatures.py, whose signatures_of names no type for a type parameter with no bound, and tests/about/test_signatures.py, whose new test holds no_bound in its name and passes."
 created = 2026-12-22 09:02:24+00:00
+started = 2026-12-22 09:04:08+00:00
+completed = 2026-12-22 09:05:54+00:00
+commit = "ca2ee773125962a3ff2438cc72ccbe9e35a2499a"
 
 [[tasks]]
 id = "T-2228"
-state = "backlog"
+state = "completed"
 title = "Add the read of the from-imports and the top-level names of a module"
 description = "Changes src/flowgraph/about/imports.py (new) and tests/about/test_imports.py (new), the tests written first and seen failing. bound_of returns every from-import of the module at any depth, a function body and a TYPE_CHECKING block included, as Import(module, level, name, local), a star import left out; and the names the module binds at its top level: a class, a function, an assignment, an annotated assignment and a type alias. A source that is not valid Python raises SyntaxError. A plain import of a module is not read.\nRead only: src/flowgraph/about/model.py\nOut of bounds: the resolution of a name to a domain (the next Task)."
 check = "uv run pytest -q tests/about/test_imports.py"
 expected_output = "created: src/flowgraph/about/imports.py, with Import, Bound and bound_of(source), and tests/about/test_imports.py, whose tests pass."
 created = 2026-12-22 09:02:31+00:00
+started = 2026-12-22 09:05:58+00:00
+completed = 2026-12-22 09:07:09+00:00
+commit = "d1b0aa3f313e6a38a89176b912f61411481bdc28"
 
 [[tasks]]
 id = "T-2229"
-state = "backlog"
+state = "completed"
 title = "Add the functions that relate two terms of the vocabulary"
 description = "Changes src/flowgraph/about/domains_world.py (new), src/flowgraph/about/domains_relations.py (new), src/flowgraph/about/domains_moves.py (the private function of the kin made public as kin_of, nothing else) and tests/about/test_domains_relations.py (new), the tests written first and seen failing. relations_of takes the term, the names of the terms of the vocabulary and the texts of the tracked files, reads no store, and returns for each domain of the term that holds a class named after it a Relation: its links, the domains it is related by, and the count of names left out. A Link is another term, the count of the distinct names the files of the domain import from the files of the homes of that term, and the public functions of the domain whose signature names a type of each of the two terms, with those types alone. A Relating is another domain with its functions that name a type of this term. A type of a term, for a relation, is its family as the actions have it (S-0389#1) with the classes and the aliases of its homes whose name holds the word of the term, as WorkItemId: an id carries the relation, where for a change of state it is noise. A name of a signature is resolved to the file that defines it: the module itself, or the file or the files of the package a from-import names, absolute from the source folder or relative; a name from outside the source folder or a builtin is a type of no term and is not counted; a name that nothing binds, or that is imported from a module of the source folder no file is found for, is left out and counted, for the functions that name a type of the term alone. A term with no file or folder named after it is skipped before its homes are read. Another term homed in the same domain is related, with 0 names imported. Tests: the given of S-0390 (the count of the names imported, the related domain, a term that relates to nothing, a function that names a type of a module that is the home of no term), the count left out, the builtin and outside names not counted, a domain with no class has no entry, the word rule.\nRead only: src/flowgraph/about/signatures.py, src/flowgraph/about/imports.py, src/flowgraph/about/domains.py, src/flowgraph/about/domains_role.py, src/flowgraph/about/model.py\nOut of bounds: the text and the command (the next Tasks); a relation held by a field or by an id in a row with no function; a relation term of the vocabulary."
 check = "uv run pytest -q tests/about/test_domains_relations.py"
 expected_output = "created: src/flowgraph/about/domains_world.py and src/flowgraph/about/domains_relations.py, with relations_of(term, vocabulary, texts), and tests/about/test_domains_relations.py, whose tests pass; changed: src/flowgraph/about/domains_moves.py, whose kin_of is public."
 created = 2026-12-22 09:02:45+00:00
+started = 2026-12-22 09:07:11+00:00
+completed = 2026-12-22 09:09:05+00:00
+commit = "efd1369a6643769c92c6e658863b1caeb5842f33"
 
 [[tasks]]
 id = "T-2230"
-state = "backlog"
+state = "completed"
 title = "Add the text and the JSON of the relations of a domain"
 description = "Changes src/flowgraph/about/domains_relations_text.py (new) and tests/about/test_domains_relations_text.py (new), the tests written first and seen failing. The text, to stand under the block of a domain: a line relates, then for each other term its name with N names imported (1 name imported for one) and one line a function, its name, two spaces, the types it takes, and an arrow with the types it returns when it names one; a line related by with the path of the other domain and its functions; the line relates to no other term when it has neither; and the line N names not resolved to a domain: left out when the count is above 0. Folds: 10 other terms then N more terms, 5 functions a term or a domain then N more functions, 10 domains then N more domains relate to it. None gives an empty text and null. The JSON keys: relates (term, imports, functions, folded), relates_folded, related_by (domain, functions, folded), related_by_folded, left_out.\nRead only: src/flowgraph/about/domains_relations.py, src/flowgraph/about/domains_moves.py\nOut of bounds: the wire into the listing (the next Task)."
 check = "uv run pytest -q tests/about/test_domains_relations_text.py"
 expected_output = "created: src/flowgraph/about/domains_relations_text.py, with relation_text and relation_json, and tests/about/test_domains_relations_text.py, whose tests pass."
 created = 2026-12-22 09:02:56+00:00
+started = 2026-12-22 09:09:08+00:00
+completed = 2026-12-22 09:10:20+00:00
+commit = "2cf4035af1ff44a1f62a8fc834c6ac84e56fef5e"
 
 [[tasks]]
 id = "T-2231"
-state = "backlog"
+state = "completed"
 title = "Print the relations of each domain from fgraph about TERM --domains"
 description = "Changes src/flowgraph/about/domains_text.py: domains_text and domains_json take an optional mapping of the relations by the path of the domain, none by default. Changes src/flowgraph/about/domains_said.py: it reads relations_of once, with the names of the terms the store finds, and passes them on. Changes tests/functional/test_about_relations.py (new, plain, no xfail mark, written first and seen failing): the four cases of the criterion of S-0390 on its given repository, the packages order and invoice each with a module named after its term, the function billed(Order) -> Invoice in invoice, two names of order imported by invoice, and a third package parcel that names no type of either, with the terms order, invoice and parcel: invoice shows order with 2 names imported and billed  Order -> Invoice; order shows related by with the domain of invoice and billed; parcel says it relates to no other term; a function that names a type of a module that is the home of no term is not listed; and the JSON. Changes tests/functional/test_about_domains.py: every block of a domain with a class now ends in the line relates to no other term or in its relation lines, so the expected text of five tests gains it: the block a domain, the loose module, the home with no class named after the term, the domain with no change of state, and the moves with their types.\nRead only: src/flowgraph/about/domains_relations_text.py, src/flowgraph/about/domains_relations.py, tests/about/test_domains_text.py, tests/mcp/reads/test_about_domains_tool.py\nOut of bounds: the pages (the next Tasks)."
 check = "uv run pytest -q tests/functional/test_about_relations.py"
 expected_output = "created: tests/functional/test_about_relations.py, whose tests pass; changed: src/flowgraph/about/domains_text.py and src/flowgraph/about/domains_said.py, so the listing prints the relation lines under the block of each domain and its JSON gains the key relations, and tests/functional/test_about_domains.py."
 created = 2026-12-22 09:03:07+00:00
+started = 2026-12-22 09:10:21+00:00
+completed = 2026-12-22 09:13:27+00:00
+commit = "7a94ae4a2cc92dcc232d6f98f3fd54ac8e603af1"
 
 [[tasks]]
 id = "T-2232"
-state = "backlog"
+state = "completed"
 title = "Describe the actions that relate two terms in the reference and the domain model"
 description = "Changes docs/reference.md: a paragraph after the sentence on the fold of the changes of state: the lines relates and related by, the line relates to no other term, what a type of a term is for a relation, how a name is resolved through the imports, the names left out, the folds of 10 and 5; the example lines of the flag gain the line relates to no other term; the sentence on the JSON gains the key relations. Changes docs/domain-model.md: a paragraph on the action that relates two terms, citing S-0390 and the term action.\nRead only: src/flowgraph/about/domains_relations_text.py, tests/functional/test_page_links.py\nOut of bounds: the agents page and the guide (the last Task)."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"a line relates names, per other term\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"An action that relates two terms is a public function whose signature names a type of each\""
 expected_output = "changed: docs/reference.md, whose paragraph on the flag says what the lines relates and related by name, and docs/domain-model.md, which says what an action that relates two terms is."
 created = 2026-12-22 09:03:16+00:00
+started = 2026-12-22 09:13:29+00:00
+completed = 2026-12-22 09:14:42+00:00
+commit = "325c787405f4622d16dccf27c02b0ffd7688e4e1"
 
 [[tasks]]
 id = "T-2233"
-state = "backlog"
+state = "completed"
 title = "Describe the actions that relate two terms in the agents page and the vocabulary guide"
 description = "Changes docs/agents.md and docs/guides/vocabulary-and-business-model.md, the guide in prose only with no command added. The last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/signatures.py, src/flowgraph/about/imports.py, src/flowgraph/about/domains_moves.py, src/flowgraph/about/domains_world.py, src/flowgraph/about/domains_relations.py, src/flowgraph/about/domains_relations_text.py, src/flowgraph/about/domains_text.py, src/flowgraph/about/domains_said.py, tests/about/test_signatures.py, tests/about/test_imports.py, tests/about/test_domains_relations.py, tests/about/test_domains_relations_text.py, tests/functional/test_about_relations.py, tests/functional/test_about_domains.py, docs/reference.md and docs/domain-model.md.\nRead only: tests/functional/test_guides.py, tests/functional/test_agents.py, tests/functional/test_page_links.py\nOut of bounds: README.md; the other guides."
 check = "tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"the functions that relate the term to another term\" && tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"The second kind of action relates two terms\""
 expected_output = "changed: docs/agents.md, whose line of the tool about names the functions that relate the term to another, and docs/guides/vocabulary-and-business-model.md, whose paragraph on the flag says the second kind of action relates two terms."
 created = 2026-12-22 09:03:26+00:00
+started = 2026-12-22 09:14:45+00:00
+completed = 2026-12-22 09:23:27+00:00
+commit = "efe444299e6b7e07814f9bd74f10be1fd5f41d0a"

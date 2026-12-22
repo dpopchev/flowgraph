@@ -1072,6 +1072,12 @@ its count and each linked item is one line, its id, its bucket and its title.
   types it takes and returns (S-0389, Q-0033#2); one that returns the type it takes is an update,
   listed apart, and a domain with none says it has no change of state. A kin type is a class of
   the domain of one base with the term or joined with it in an alias union; methods are not read.
+  An action that relates two terms is a public function whose signature names a type of each, a
+  class of the family of the term or a class of its home whose name holds its word, listed under
+  the block of the domain with the count of the names the domain imports of the other term's
+  homes, and under the block of the other term as a domain that relates to it (S-0390,
+  Q-0033#2); a name is resolved to its domain through the imports of its module, and one that
+  cannot be is left out and counted in one line.
   A work item lists, under `types (N)`, the types its commits added, changed or removed
   (S-0329): the net of its Task commits per Python file under `src/`, the text before the
   first commit that touched it against the text after the last, so a type changed and changed

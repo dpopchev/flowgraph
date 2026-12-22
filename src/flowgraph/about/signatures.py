@@ -65,12 +65,12 @@ def _alias(node: ast.stmt) -> Alias | None:
 def _bound(
     node: ast.FunctionDef | ast.AsyncFunctionDef, wanted: tuple[str, ...]
 ) -> tuple[str, ...]:
-    """The names, a type parameter of the function replaced by the names of its bound."""
-    bounds = {
-        each.name: _names(each.bound)
-        for each in node.type_params
-        if isinstance(each, ast.TypeVar) and each.bound is not None
-    }
+    """The names, a type parameter of the function replaced by the names of its bound, none when it
+    has no bound."""
+    bounds: dict[str, tuple[str, ...]] = {}
+    for each in node.type_params:
+        if isinstance(each, ast.TypeVar | ast.ParamSpec | ast.TypeVarTuple):
+            bounds[each.name] = _names(each.bound) if isinstance(each, ast.TypeVar) else ()
     return tuple(dict.fromkeys(name for each in wanted for name in bounds.get(each, (each,))))
 
 

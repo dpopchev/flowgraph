@@ -4,6 +4,7 @@ from pathlib import Path
 
 from flowgraph.about.document import TEXT, chosen_about_format
 from flowgraph.about.domains_moves import actions_of
+from flowgraph.about.domains_relations import relations_of
 from flowgraph.about.domains_role import listing_of
 from flowgraph.about.domains_shape import shapes_of
 from flowgraph.about.domains_text import domains_json, domains_text
@@ -62,6 +63,7 @@ def domains_said(
     )
     shapes = shapes_of(item, listing.domains, texts)
     actions = {each.path: actions_of(each, texts) for each in listing.domains}
+    relations = relations_of(item, store.terms.find_term_names(), texts)
     shown = domains_text if chosen == TEXT else domains_json
-    said = shown(term.name, term.meaning, listing.domains, listing.role, shapes, actions)
+    said = shown(term.name, term.meaning, listing.domains, listing.role, shapes, actions, relations)
     return Said(said, warning)

@@ -51,7 +51,7 @@ def files_of(domain: Domain, texts: Mapping[str, str]) -> list[str]:
     return sorted(found)
 
 
-def _kin(named: set[str], types: list[ModelType], aliases: list[Alias]) -> set[str]:
+def kin_of(named: set[str], types: list[ModelType], aliases: list[Alias]) -> set[str]:
     """The named classes, the classes that share a base of the domain with one of them or have one
     as a base, and the aliases that join one of them, with the classes they join."""
     held = {each.name for each in types} | {each.name for each in aliases}
@@ -97,7 +97,7 @@ def actions_of(domain: Domain, texts: Mapping[str, str]) -> Actions | None:
             continue
         aliases += read.aliases
         functions += [(path, each) for each in read.functions]
-    kin = _kin(named, types, aliases)
+    kin = kin_of(named, types, aliases)
     found = [made for path, each in functions if (made := _action(path, each, kin))]
     return Actions(
         tuple(each for each, update in found if not update),

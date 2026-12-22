@@ -214,8 +214,28 @@ fgraph about coffee-order
 ```
 
 A term the code implements in several packages is read the same way, from the files git tracks:
-`fgraph about order --domains` lists each domain of the source that holds a home of the term, the
-file or folder named after it, and the class named after it with its fields. Two domains that
+`fgraph about order --domains` lists each domain of the regions that hold a home of the term, the
+file or folder named after it, and the class named after it with its fields. The regions are the
+folder `src` until `fgraph config set about.regions lib` names the folders of the repository root
+to read instead, as in a repository whose code sits in a folder `lib`; a number prefix of a folder,
+as in `10_order`, is dropped to match the term, and a folder no file of which git holds is refused.
+With that set, a `lib/shipping/order.py` that defines `class Order` with the fields `total: int`
+is listed as:
+
+```text
+order
+  means  what is bought
+  domains (1)
+    lib/shipping/order.py
+      home  lib/shipping/order.py
+        Order
+          total: int
+      no other state
+      relates to no other term
+```
+
+Where neither `src` nor a region holds a file the answer is one line, `no region: no file in src/
+(about.regions lists the regions)`. Two domains that
 hold an `Order` stay two blocks, so the difference between them is read at a glance. A domain whose
 home holds no class named after the term lists by name the classes it defines, and a name that
 more than half the packages hold as a file, as `model` or `types`, is read as a role of a

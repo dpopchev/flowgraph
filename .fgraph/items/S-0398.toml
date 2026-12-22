@@ -1,5 +1,5 @@
 id = "S-0398"
-state = "backlog"
+state = "started"
 title = "fgraph about --domains with no term lists each definition two domains hold under different names"
 description = "From the open finding F-0063#4, filed on the word of the developer of 2026-12-22 (go with all suggestions): most shapes two domains share under different names sit in classes no term names, so the listing of a term reaches few of the 15 pairs S-0388 found on flowgraph. This view starts from the code and not from a term, and shows the developer where one definition lives twice, a term or not. Governed by S-0388#1 (the shape of a class is the set of its field names) and S-0395#1 (the regions). The tool about of fgraph mcp answers it with domains true and no term, and the pages name it. Its criterion is rewritten in Backlog if the draft shows another form on flowgraph. Left out: a shape of text folders; merging or renaming anything; a shape of one field, if the draft shows it floods the listing."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-22 16:29:59+00:00
+started = 2026-12-22 23:23:11+00:00
+agent = "sonnet-s0398"
 filed_during = "S-0388"
 
 [criterion]

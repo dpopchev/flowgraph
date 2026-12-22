@@ -40,13 +40,15 @@ commit = "53395f45806a5fba8950904bf2a917c0d94ca46c"
 
 [[tasks]]
 id = "T-2294"
-state = "started"
+state = "completed"
 title = "Print the fields of a relation as text and as JSON"
 description = "Changes src/flowgraph/about/domains_relations_text.py: under the line of a related term and under the line of a domain that relates the term, the fields are listed after the functions and their line of the functions folded, each as the class, a dot, the field, a colon and its annotation; the first 5 fields are shown, then one line with the count of the rest, said as field for one and fields for more; a term only a field relates has its line with no function under it. The JSON of a relation gains, in each entry of relates and of related by, the list of the fields (path, class, name, annotation) and the count folded, beside the functions.\nChanges tests/about/test_domains_relations_text.py: the tests of the field lines, of the fold and of the JSON keys, written first and seen failing, each with field in its name; and the expected JSON of the one existing test that asserts the whole JSON of a relation, which gains the two new keys, empty.\nRead only: src/flowgraph/about/domains_relations.py, src/flowgraph/about/domains_fields.py, src/flowgraph/about/domains_text.py, src/flowgraph/about/domains_said.py\nOut of bounds: the pages and the test through the command (the next Tasks); the lines of the functions, which stay as today."
 check = "uv run pytest -q tests/about/test_domains_relations_text.py -k field"
 expected_output = "changed: src/flowgraph/about/domains_relations_text.py, which writes a line a field, as the class, the field and its annotation, and the keys of the fields in the JSON; tests/about/test_domains_relations_text.py with their tests."
 created = 2026-12-22 22:49:05+00:00
 started = 2026-12-22 22:50:47+00:00
+completed = 2026-12-22 22:52:03+00:00
+commit = "20d6b10d7b31bec17a40659536001801ef91b2b0"
 
 [[tasks]]
 id = "T-2295"

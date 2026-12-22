@@ -66,3 +66,12 @@ description = "Changes src/flowgraph/about/calls.py: a call that is a direct ope
 check = "uv run pytest -q tests/about/test_calls.py -k compared"
 expected_output = "changed: src/flowgraph/about/calls.py, whose callers_of leaves out a call that is itself an operand of a comparison, and tests/about/test_calls.py, whose three tests with compared in their names pass."
 created = 2026-12-22 11:05:41+00:00
+
+[[tasks]]
+id = "T-2241"
+state = "backlog"
+title = "Add the states of every term to the world of the terms"
+description = "Changes src/flowgraph/about/domains_world.py: the World gains the kin of each place, filled beside its types, which keep the family with the classes that hold the word of the term; states_of(world) returns the union of the kin, the names a function returns when it returns a state of some term. A class that only holds the word of a term, as an id, is no state: with it a command that returns the id of what it changed would be passed through as a move. Changes tests/about/test_domains_states.py (new, written first and seen failing): the family of every term is a state; a class that only holds the word of a term is none; a term with no class adds none.\nRead only: src/flowgraph/about/domains_moves.py\nOut of bounds: sharing the world with the read of the relations, which builds its own (F-0063#7)."
+check = "uv run pytest -q tests/about/test_domains_states.py"
+expected_output = "created: tests/about/test_domains_states.py, whose tests pass; changed: src/flowgraph/about/domains_world.py, whose World holds the kin of each place and whose states_of(world) returns the names of the family of every term."
+created = 2026-12-22 11:05:45+00:00

@@ -97,3 +97,12 @@ description = "Changes docs/reference.md: under fgraph about TERM --domains, the
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"is read as a role of a package and left out, with one line that says so\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"is read as a role of a package and left out with one line that says so (S-0392)\""
 expected_output = "changed: docs/reference.md and docs/domain-model.md, which say what a home with no class named after the term shows and which name is read as a role and left out."
 created = 2026-12-22 05:55:18+00:00
+
+[[tasks]]
+id = "T-2214"
+state = "backlog"
+title = "Describe the two rules of the listing in the agents page and the vocabulary guide"
+description = "Changes docs/agents.md and docs/guides/vocabulary-and-business-model.md. The last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/domains.py, src/flowgraph/about/domains_role.py, src/flowgraph/about/domains_text.py, src/flowgraph/about/domains_said.py, tests/about/test_domains.py, tests/about/test_domains_role.py, tests/about/test_domains_text.py, tests/functional/test_about_domains.py, docs/reference.md and docs/domain-model.md.\nRead only: tests/functional/test_guides.py, tests/functional/test_agents.py, tests/functional/test_page_links.py\nOut of bounds: README.md; the other guides."
+check = "tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"a name read as a role of a package left out\" && tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"is read as a role of a package and left out with one line that says so\""
+expected_output = "changed: docs/agents.md, whose line of the tool about says a name read as a role is left out, and docs/guides/vocabulary-and-business-model.md, whose paragraph on the flag says the two rules."
+created = 2026-12-22 05:55:26+00:00

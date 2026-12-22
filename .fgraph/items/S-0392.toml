@@ -1,5 +1,5 @@
 id = "S-0392"
-state = "backlog"
+state = "started"
 title = "fgraph about TERM --domains shows the classes of a home that names none after the term, and leaves out a name most packages hold as a role"
 description = "Decided by the developer on 2026-12-22 (yes go with recommendations), from the open finding F-0063#1: the listing of S-0387, run on flowgraph, shows work-item whole but reads empty for 3 of the 4 domains of tracker, which define it by functions and by classes of other names, and for all 18 homes of model, a file every package holds for its own types. Two rules: a home with no class named after the term lists by name the classes it defines; and a name that more than half the packages of the region hold as a file, none with a class named after it, is a role of a package and is left out with one line that says so. A loose module can hold no file, so the share is counted over the packages: the drafter counts it on flowgraph for model and says whether the rule leaves it out (the run of Q-0033 counted 18 homes, 30 packages and 9 loose modules), and proposes another measure if it does not. Three smaller rules join it: the warning for a file that is not valid Python, the loose module of the top package as its own domain, and a name that opens with an underscore anywhere in its path skipped, as S-0387 has it. Governed by Q-0032#7 and Q-0033#2. Built right after S-0387 and before S-0388 to S-0391, whose listings rest on it. The pages that describe the flag say the two rules. Left out: the functions that take or return the term, which are the actions of S-0389 and S-0390; the fields of the classes of another name; a rule a developer sets by hand for which names are roles."
 parent = "F-0063"
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-22 05:24:24+00:00
+started = 2026-12-22 05:55:31+00:00
+agent = "sonnet-s0392"
 depends_on = [
     "S-0387",
 ]

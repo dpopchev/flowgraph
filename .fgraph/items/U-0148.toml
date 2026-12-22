@@ -1,0 +1,23 @@
+id = "U-0148"
+state = "backlog"
+title = "Cut the time of fgraph about work-item --domains on flowgraph from about 7 seconds to 3 or less"
+description = "From the open finding F-0063#8, filed on the word of the developer of 2026-12-22 (go with all suggestions): the listing was about 3.5 seconds for work-item after S-0389 and about 7 with S-0394, of which about 1.9 is the start of the process. The first Task is a measurement that says where the time goes (the parses of a file, the two builds of the world of the terms, the read of the files of git), and the target is rewritten in Backlog if it shows 3 seconds cannot be met by reading each file once. Left out: a cache kept between two runs; any change to what the listing prints; the start time of fgraph itself."
+about = [
+    "term",
+    "domain",
+    "model",
+]
+complexity = "medium"
+created = 2026-12-22 16:29:34+00:00
+filed_during = "S-0394"
+
+[criterion]
+given = "flowgraph on main after F-0063, where fgraph about work-item --domains takes about 7 seconds, since each Story of the Feature added a read of the source: a file is parsed several times in one run and the world of the terms is built twice"
+when = "fgraph about TERM --domains is run for work-item, task, feature and tracker, as text and with --format json, and the gate"
+invariants = [
+    "Each of the eight runs prints what it printed, to the byte",
+    "fgraph about work-item --domains on flowgraph takes 3 seconds or less, the median of five runs on this machine, measured by the first Task before any change and by the last after",
+    "Each file of the regions is read and parsed at most once in a run, shown by a test that counts the reads through the injected reader",
+    "A repository with no home of the term still answers in the time of a plain fgraph about, with no file parsed",
+    "The gate passes with no expected text of a test changed",
+]

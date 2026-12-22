@@ -15,22 +15,33 @@ from flowgraph.about.signatures import Alias, Signature, signatures_of
 
 
 @dataclass(frozen=True)
+class Command:
+    """A public function that runs a move: its name and the folder of the module that holds it."""
+
+    name: str
+    domain: str
+
+
+@dataclass(frozen=True)
 class Action:
     """A public function of a domain over the types of a term: its module, its name, the types
-    it takes and the types it returns."""
+    it takes and the types it returns, and for a move the commands that run it (S-0393)."""
 
     path: str
     name: str
     takes: tuple[str, ...]
     gives: tuple[str, ...]
+    run_by: tuple[Command, ...] = ()
 
 
 @dataclass(frozen=True)
 class Actions:
-    """The moves of a domain, that return a type they do not take, and its updates."""
+    """The moves of a domain, that return a type they do not take, and its updates, with the family
+    of the term the domain holds: the names of its types (S-0393)."""
 
     moves: tuple[Action, ...]
     updates: tuple[Action, ...]
+    family: frozenset[str] = frozenset()
 
 
 def files_of(domain: Domain, texts: Mapping[str, str]) -> list[str]:
@@ -102,4 +113,5 @@ def actions_of(domain: Domain, texts: Mapping[str, str]) -> Actions | None:
     return Actions(
         tuple(each for each, update in found if not update),
         tuple(each for each, update in found if update),
+        frozenset(kin),
     )

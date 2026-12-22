@@ -1,0 +1,25 @@
+id = "S-0397"
+state = "backlog"
+title = "fgraph about TERM --domains lists a relation two terms hold in data, a field of a class of one that names a type of the other"
+description = "From the open finding F-0063#6, filed on the word of the developer of 2026-12-22 (go with all suggestions): the listing of S-0390 reads the signatures of functions, so a relation held in data alone is not found, and on flowgraph feature says it relates to no other term although a Feature groups work items. Governed by S-0390#1, which says what relates two terms through a function and which this Story adds to. For a relation the type of a term is its family with its ids, as in S-0390#1. Its criterion is rewritten in Backlog if the draft shows another form on flowgraph. Left out: a relation held as a plain string or an id typed str, which no annotation shows; the methods of a class; any change to the functions listed today."
+about = [
+    "term",
+    "domain",
+    "relation",
+    "model",
+]
+complexity = "medium"
+created = 2026-12-22 16:29:58+00:00
+filed_during = "S-0390"
+
+[criterion]
+given = "A repository whose package order holds the class Order with the fields id: OrderId, invoice: InvoiceId and note: str, whose package invoice holds the classes Invoice and InvoiceId, where no function names a type of both, and a record whose vocabulary holds the terms order and invoice"
+when = "fgraph about TERM --domains is run"
+invariants = [
+    "The listing of order names invoice under relates, with the field that holds it as Order.invoice: InvoiceId",
+    "The listing of invoice names the domain of order as one that holds it, with the same field",
+    "A field of a primitive type, or of a type no term names, lists nothing, and a field that names the type of its own term is no relation",
+    "A type inside a tuple, a list or a union of the annotation of a field is found as the type alone is",
+    "Two terms a function relates and a field relates are listed once, with the function and the field under it",
+    "A term no function and no field relates still prints relates to no other term, and --format json holds the fields under a key of their own",
+]

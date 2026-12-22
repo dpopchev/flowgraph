@@ -9,12 +9,8 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from flowgraph.across.knowledge_list import KnowledgeEntry
+from flowgraph.edge_kind import EdgeKind
 from flowgraph.term.model import Term
-
-# The relation of a term to what reaches it, spelled as fgraph graph spells its edges.
-ABOUT = "about"
-IS_A_EDGE = "is a"
-PART_OF_EDGE = "part of"
 
 
 @dataclass(frozen=True)
@@ -48,12 +44,12 @@ def terms_reached(
 
     for entry in entries:
         for name in entry.about:
-            reach(name, ABOUT, entry.ref or entry.item)
+            reach(name, EdgeKind.ABOUT, entry.ref or entry.item)
     for each in reached:  # the list grows while it is read: the walk goes up, nearest first
         term = terms.get(each.name)
         if term is not None:
             for other in term.is_a:
-                reach(other, IS_A_EDGE, each.name)
+                reach(other, EdgeKind.IS_A, each.name)
             for other in term.part_of:
-                reach(other, PART_OF_EDGE, each.name)
+                reach(other, EdgeKind.PART_OF, each.name)
     return reached

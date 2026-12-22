@@ -16,8 +16,9 @@ from collections.abc import Callable, Mapping
 from pathlib import Path
 
 from flowgraph.across.knowledge_list import collected
+from flowgraph.edge_kind import EdgeKind
 from flowgraph.feature.file import feature_file
-from flowgraph.graph.declared import DECLARED, declared_name
+from flowgraph.graph.declared import declared_name
 from flowgraph.graph.view import Edge, nodes_and_edges
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.parent import parse_feature_id
@@ -34,20 +35,20 @@ TERM = "term"
 
 # What the end of each kind of edge must be, and what the refusal calls the relation.
 ENDS: dict[str, frozenset[str]] = {
-    "under": frozenset({WorkKind.FEATURE}),
-    "depends on": WORK_ITEMS,
-    "filed during": HELD,
-    "superseded by": WORK_ITEMS,
-    "amends": WORK_ITEMS,
-    "is a": frozenset({TERM}),
-    "part of": frozenset({TERM}),
-    "about": frozenset({TERM}),
-    DECLARED: frozenset({TERM}),
+    EdgeKind.UNDER: frozenset({WorkKind.FEATURE}),
+    EdgeKind.DEPENDS_ON: WORK_ITEMS,
+    EdgeKind.FILED_DURING: HELD,
+    EdgeKind.SUPERSEDED_BY: WORK_ITEMS,
+    EdgeKind.AMENDS: WORK_ITEMS,
+    EdgeKind.IS_A: frozenset({TERM}),
+    EdgeKind.PART_OF: frozenset({TERM}),
+    EdgeKind.ABOUT: frozenset({TERM}),
+    EdgeKind.RELATION: frozenset({TERM}),
 }
-NAMED = {"under": "parent"}
+NAMED: dict[str, str] = {EdgeKind.UNDER: "parent"}
 
 # The kinds of edge that must not close a cycle.
-ACYCLIC = ("depends on", "is a", "part of")
+ACYCLIC = (EdgeKind.DEPENDS_ON, EdgeKind.IS_A, EdgeKind.PART_OF)
 
 
 class RelationReadError(ValueError):
@@ -105,7 +106,7 @@ def _names(
     kind, _, end = edge
     ends = ENDS[kind]
     if kinds.get(end) in ends:
-        if kind == "amends" and buckets.get(end) != COMPLETED_BUCKET:
+        if kind == EdgeKind.AMENDS and buckets.get(end) != COMPLETED_BUCKET:
             return f"amends names {end}, which is not completed"
         return None
     if end not in kinds:
@@ -131,9 +132,9 @@ def check_relations(record: Path, store: Store, elsewhere: Elsewhere) -> None:
     buckets = {str(node["id"]): node["bucket"] for node in nodes}
     every = collected(store)
     entries = [entry for entry in every if entry.item in kinds]
-    lines = [("about", entry.item, term) for entry in entries for term in entry.about]
+    lines = [(EdgeKind.ABOUT, entry.item, term) for entry in entries for term in entry.about]
     declared = [
-        (DECLARED, start, each)
+        (EdgeKind.RELATION, start, each)
         for kind, start, end in edges
         if (name := declared_name(kind)) is not None
         for each in (name, end)

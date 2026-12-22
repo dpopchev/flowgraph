@@ -8,6 +8,7 @@ from collections.abc import Mapping, Sequence
 
 from flowgraph.across.knowledge_list import KnowledgeEntry, live_entries
 from flowgraph.brief.model import named_paths
+from flowgraph.edge_kind import EdgeKind
 from flowgraph.work_item import WorkItemId, WorkItemRow
 
 type Node = dict[str, str | None]
@@ -37,14 +38,14 @@ def rule_parts(
         nodes.append(
             {"id": entry.ref, "kind": "line", "title": entry.text, "bucket": bucket, "side": side}
         )
-        edges.append(("noted on", entry.ref, entry.item))
-        edges += [("about", entry.ref, term) for term in entry.about]
-        edges += [("supersedes", entry.ref, each) for each in entry.supersedes]
+        edges.append((EdgeKind.NOTED_ON, entry.ref, entry.item))
+        edges += [(EdgeKind.ABOUT, entry.ref, term) for term in entry.about]
+        edges += [(EdgeKind.SUPERSEDES, entry.ref, each) for each in entry.supersedes]
         if bucket is None:
-            edges += [("governs", entry.ref, path) for path in entry.governs]
+            edges += [(EdgeKind.GOVERNS, entry.ref, path) for path in entry.governs]
             paths += [path for path in entry.governs if path not in paths]
     nodes += [{"id": path, "kind": "file", "title": path, "bucket": None} for path in paths]
     for row in rows.values():
         for task in row.tasks:
-            edges += [("names", task.id, path) for path in named_paths(paths, [task])]
+            edges += [(EdgeKind.NAMES, task.id, path) for path in named_paths(paths, [task])]
     return nodes, edges

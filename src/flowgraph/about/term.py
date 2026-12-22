@@ -13,8 +13,8 @@ from flowgraph.about.document import entry_part
 from flowgraph.about.rules import RuleTerm
 from flowgraph.about.touched import bucket_of
 from flowgraph.across.knowledge_list import KnowledgeEntry, newest_first
-from flowgraph.across.term_reach import IS_A_EDGE, PART_OF_EDGE
 from flowgraph.brief.model import named_paths
+from flowgraph.edge_kind import EdgeKind
 from flowgraph.knowledge import mark_text, side_text, zoned_day
 from flowgraph.status.buckets import BACKLOG_BUCKET, IN_PROGRESS_BUCKET
 from flowgraph.term.model import Term
@@ -50,7 +50,7 @@ def terms_above(name: str, terms: Mapping[str, Term]) -> list[RuleTerm]:
         term = terms.get(current)
         if term is None:
             continue
-        for relation, others in ((IS_A_EDGE, term.is_a), (PART_OF_EDGE, term.part_of)):
+        for relation, others in ((EdgeKind.IS_A, term.is_a), (EdgeKind.PART_OF, term.part_of)):
             for other in others:
                 if other not in seen and other in terms:
                     seen.add(other)

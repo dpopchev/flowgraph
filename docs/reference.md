@@ -4547,12 +4547,12 @@ fgraph about src/gate.py --through
 
 Of a term, `fgraph about TERM --domains` lists each domain of the regions that hold a home of the
 term (S-0387). The regions are the folders `about.regions` lists, `src` while it is not set
-(S-0395): `fgraph config set about.regions "chapters, lib"` reads those two folders of the
+(S-0395): `fgraph config set about.regions "handbook, lib"` reads those two folders of the
 repository root as `src/` is read, with the files git does not ignore, `fgraph config show` lists
 the key as `about.regions = "src"` until it is set, and a region that is no folder directly under
 the repository root, or a folder of ignored files alone, is refused with exit 2, the key left
 unwritten. A number prefix of a folder or a file, as `10_`, `43-` or `01.`, is dropped before its
-name is matched to a term, so `10_search` is a home of `search`; a region folder named after the
+name is matched to a term, so `10_order` is a home of `order`; a region folder named after the
 term is itself the home. Where no region holds a file the listing is one line, `no region: no file
 in src/ (about.regions lists the regions)`, with exit 0. The tool config_set of fgraph mcp sets
 the key. A domain is a package under a region at any depth, told from the files
@@ -4675,7 +4675,7 @@ fgraph about type --domains
 A folder of text files is read too (S-0396, Q-0033#2). A folder of a region named after the term by
 the same rule, with a number prefix dropped, that holds a `.tex` file at any depth is a domain of the
 term, the outermost one only: a folder inside it, as its figures, is no second domain, and its
-files are read as the folder's. Its home is the folder, `home  chapters/10_search/`, and its block
+files are read as the folder's. Its home is the folder, `home  handbook/10_order/`, and its block
 lists, in place of a class, its headings, `\chapter`, `\section` and `\subsection`, starred or with a
 `[short]` title, then its labels, `\label`, each in the order they stand over its `.tex` files in
 path order, the first 10 of each and one line, `N more headings` or `N more labels`; a
@@ -4697,7 +4697,7 @@ is skipped. A comment is stripped first. Only a folder that is a domain of a ter
 is related, so a label of any other folder and a label nobody defines are left out, and a
 reference or an input into the same domain, a folder inside it included, is no relation. Under the
 block of the domain a line `relates` has a line a term, with the count of the labels it refers and
-of the files it inputs, `search  2 labels referred, 1 input`, then one line a label and
+of the files it inputs, `order  1 label referred, 1 input`, then one line a label and
 `input  PATH` a file; a line `related by FOLDER` names each folder that refers to a label of this
 domain or inputs one of its files, with those labels and files. The first 10 terms, folders,
 labels and inputs of each list are shown and the rest are one line, `N more terms referred`, `N
@@ -4708,51 +4708,43 @@ those of the text; `relates to no other term` is said when neither relates. A fo
 no reference and no input prints no line. In the JSON each domain has `references`, with `relates`
 (`term`, `labels`, `labels_folded`, `inputs`, `inputs_folded`), `relates_folded`, `related_by`
 (`domain` and the same lists) and `related_by_folded`, every list empty for a domain with none.
-For `fgraph config set about.regions "chapters, lib"` on a repository of text, a folder `chapters`
-that holds `10_search` of two `.tex` files and `20_validity`, whose file refers to two labels of
-`10_search` and inputs one of its files, and a package `lib/mathlib` with a module `search.py`:
+For `fgraph config set about.regions "handbook, lib"` on a repository of text, a folder `handbook`
+that holds `10_order` and `20_invoice`, whose file refers to the label of `10_order`, and a package
+`lib/shop` with a module `order.py`:
 
 ```sh
-fgraph about search --domains
-# search
-#   means  the walk over candidates
+fgraph about order --domains
+# order
+#   means  what a customer asks for
 #   domains (2)
-#     chapters/10_search
-#       home  chapters/10_search/
+#     handbook/10_order
+#       home  handbook/10_order/
 #         headings
-#           Bounds
-#           Search
-#           The walk over candidates
+#           Order
 #         labels
-#           sec:bounds
-#           ch:search
-#           sec:walk
-#       related by  chapters/20_validity
-#         ch:search
-#         sec:walk
-#         input  chapters/10_search/bounds.tex
-#     lib/mathlib/search.py
-#       home  lib/mathlib/search.py
-#         Search
-#           query: str
-#           depth: int
+#           sec:order
+#       related by  handbook/20_invoice
+#         sec:order
+#     lib/shop/order.py
+#       home  lib/shop/order.py
+#         Order
+#           id: str
+#           total: int
 #       no other state
 #       relates to no other term
-fgraph about validity --domains
-# validity
-#   means  whether a result may be trusted
+fgraph about invoice --domains
+# invoice
+#   means  what a customer is asked to pay
 #   domains (1)
-#     chapters/20_validity
-#       home  chapters/20_validity/
+#     handbook/20_invoice
+#       home  handbook/20_invoice/
 #         headings
-#           Validity
+#           Invoice
 #         labels
-#           ch:validity
+#           sec:invoice
 #       relates
-#         search  2 labels referred, 1 input
-#           ch:search
-#           sec:walk
-#           input  chapters/10_search/bounds.tex
+#         order  1 label referred
+#           sec:order
 ```
 
 Of a term, `fgraph about TERM --through` lists, of a term, the live lines that are not open
@@ -6831,7 +6823,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `development.test_paths` | paths of the tests, separated by commas                  | `fgraph config set development.test_paths "tests/, spec/"` |
 | `development.shared_paths` | paths two started work items may both name, separated by commas | `fgraph config set development.shared_paths "README.md, docs/"` |
 | `development.lint`     | a command line, run by a completion with the files of the Task put in place of `{files}`, else appended | `fgraph config set development.lint 'make lint FILES="{files}"'` |
-| `about.regions`        | folders of the repository root, separated by commas        | `fgraph config set about.regions "chapters, lib"` |
+| `about.regions`        | folders of the repository root, separated by commas        | `fgraph config set about.regions "handbook, lib"` |
 | `delivery.push`        | `true` or `false`                                          | `fgraph config set delivery.push true`            |
 | `delivery.tag`         | `feature-close`, `close` or `none`                         | `fgraph config set delivery.tag close`            |
 | `delivery.bump`        | a command line that holds `{version}`                      | `fgraph config set delivery.bump "make bump V={version}"` |

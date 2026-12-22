@@ -109,10 +109,12 @@ commit = "92c58692e57bc8aafb7f249cc465ac04654b0e37"
 
 [[tasks]]
 id = "T-2238"
-state = "started"
+state = "completed"
 title = "Describe the states and the commands that run a move in the agents page and the vocabulary guide"
 description = "Changes docs/agents.md and docs/guides/vocabulary-and-business-model.md, the guide in prose only with no command added; neither page is left saying that a function of the listing changes state. The last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/calls.py, src/flowgraph/about/domains_callers.py, src/flowgraph/about/domains_moves.py, src/flowgraph/about/domains_world.py, src/flowgraph/about/domains_moves_text.py, src/flowgraph/about/domains_said.py, tests/about/test_calls.py, tests/about/test_domains_callers.py, tests/about/test_domains_moves.py, tests/about/test_domains_moves_text.py, tests/about/test_domains_text.py, tests/functional/test_about_run_by.py, tests/functional/test_about_domains.py, tests/functional/test_about_relations.py, docs/reference.md and docs/domain-model.md.\nRead only: tests/functional/test_guides.py, tests/functional/test_agents.py, tests/functional/test_page_links.py\nOut of bounds: README.md; the other guides."
 check = "tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"each with the commands that run it\" && tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"run by under the move names it with its domain\""
 expected_output = "changed: docs/agents.md, whose line of the tool about names the moves of the term each with the commands that run it, and docs/guides/vocabulary-and-business-model.md, whose paragraph on the flag says a run by line names the command of a move."
 created = 2026-12-22 10:03:31+00:00
 started = 2026-12-22 10:14:58+00:00
+completed = 2026-12-22 10:24:21+00:00
+commit = "749ba9287dd5427ad4fa73d62718995e4358999c"

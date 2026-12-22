@@ -60,12 +60,13 @@ commit = "d4ab72c4da812d7803c1e6198596ebad2ab329d3"
 
 [[tasks]]
 id = "T-2209"
-state = "backlog"
+state = "started"
 title = "Add the classes a home defines and its unread files to the homes of a term"
 description = "Changes src/flowgraph/about/domains.py: Home gains defined, the public classes (no leading underscore) of the modules of the home in path order, filled only when no class is named after the term, for a folder home the classes of each kept file of the folder; and unread, the files of the home that are not valid Python. Changes tests/about/test_domains.py, the new tests written first and seen failing, their names holding public_classes_it_defines, defines_the_classes_of_each and named_unread; the test of a file that is not valid Python is renamed to end in and_is_named_unread, since the home now holds unread.\nRead only: src/flowgraph/about/model.py\nOut of bounds: the role rule, the text and the command (the next Tasks); the fields of the classes of another name."
 check = "uv run pytest -q tests/about/test_domains.py -k \"named_unread or public_classes_it_defines or defines_the_classes_of_each\""
 expected_output = "changed: src/flowgraph/about/domains.py and tests/about/test_domains.py, so a Home carries the public classes it defines when none is named after the term, and the files of it that are not valid Python."
 created = 2026-12-22 05:54:31+00:00
+started = 2026-12-22 05:58:10+00:00
 
 [[tasks]]
 id = "T-2210"

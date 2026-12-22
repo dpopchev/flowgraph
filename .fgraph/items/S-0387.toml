@@ -64,12 +64,13 @@ commit = "f0f023e11463f6b0db7af3bd2431a1c746928d6e"
 
 [[tasks]]
 id = "T-2205"
-state = "backlog"
+state = "started"
 title = "Add the argument domains to the tool about of fgraph mcp"
 description = "Changes src/flowgraph/mcp/reads.py: the arguments of the tool about gain the field domains, and the tool appends --domains to its command, so the answer is the JSON of the listing; through and domains are both appended, so the command refuses the two together and the tool drops neither. The description of the tool is not changed, only that of the argument, kept short (true, of a term, for its homes in each domain of the source). Changes tests/mcp/tools/test_listed_size.py: the ceiling of the tool list is raised by the size measured, 105 characters in the draft, with its comment line (B-0154#2). Changes tests/mcp/reads/test_about_domains_tool.py (new, written first and seen failing): the tool with domains true answers the listing of the command for the given repository of S-0387, a term with no home, an id that is no term as an error of the tool, and through beside domains refused.\nRead only: src/flowgraph/mcp/tools.py, tests/functional/command.py, tests/mcp/reads/test_about_through_tool.py, tests/functional/test_mcp_risk.py\nOut of bounds: the agents page (the last Task); any other tool."
 check = "uv run pytest -q tests/mcp/reads/test_about_domains_tool.py tests/mcp/tools/test_listed_size.py"
 expected_output = "created: tests/mcp/reads/test_about_domains_tool.py, whose tests pass; changed: src/flowgraph/mcp/reads.py, whose tool about takes domains and answers the listing, and tests/mcp/tools/test_listed_size.py, whose ceiling is raised by the size of the argument."
 created = 2026-12-22 05:15:30+00:00
+started = 2026-12-22 05:20:21+00:00
 
 [[tasks]]
 id = "T-2206"

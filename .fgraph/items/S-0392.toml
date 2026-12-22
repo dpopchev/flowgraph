@@ -108,13 +108,15 @@ commit = "ca3e580b166b883ecba052327f7e908275ea06e9"
 
 [[tasks]]
 id = "T-2213"
-state = "started"
+state = "completed"
 title = "Describe the two rules of the listing in the reference and the domain model"
 description = "Changes docs/reference.md: under fgraph about TERM --domains, the loose module as its own domain, the classes a home defines with the fold at 10, the rule of a name that more than half the packages hold as a file with no class named after it, the warning for a file that is not valid Python, the JSON keys role and defined, and an example of a name left out. Changes docs/domain-model.md: the same two rules in its section on about, citing S-0392, and the sentence that says a name every package holds, as model, lists each is removed, since it is no longer true.\nRead only: src/flowgraph/about/domains_text.py\nOut of bounds: the agents page and the guide (the last Task); README.md."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"is read as a role of a package and left out, with one line that says so\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"is read as a role of a package and left out with one line that says so (S-0392)\""
 expected_output = "changed: docs/reference.md and docs/domain-model.md, which say what a home with no class named after the term shows and which name is read as a role and left out."
 created = 2026-12-22 05:55:18+00:00
 started = 2026-12-22 06:05:32+00:00
+completed = 2026-12-22 06:06:53+00:00
+commit = "34f9c1740a391e03e4ac5475987c11b9e1843917"
 
 [[tasks]]
 id = "T-2214"

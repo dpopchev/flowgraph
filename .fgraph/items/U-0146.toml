@@ -34,12 +34,13 @@ commit = "25be2d357267439016133db84f39cc7ab78dd62e"
 
 [[tasks]]
 id = "T-2271"
-state = "backlog"
+state = "started"
 title = "Close the format match of fgraph shortfall with assert_never"
 description = "Changes src/flowgraph/shortfall/document.py: shortfall_output turns its format word into the Enum ShortfallFormat once, a word that is no member raising ShortfallFormatError with the text of today (from None), then matches the Enum and ends in case _ as never: assert_never(never); its signature keeps the word.\nChanges tests/test_closed_matches.py: the case shortfall_format, written first and seen failing.\nNothing printed changes.\nRead only: src/flowgraph/parser/views.py\nOut of bounds: the Enums of the output formats (U-0147); src/flowgraph/across/term_document.py; the other two matches."
 check = "uv run pytest -q tests/test_closed_matches.py -k shortfall_format"
 expected_output = "changed: src/flowgraph/shortfall/document.py, whose match of shortfall_output is closed with assert_never, and tests/test_closed_matches.py with its case shortfall_format."
 created = 2026-12-22 18:32:55+00:00
+started = 2026-12-22 18:34:10+00:00
 
 [[tasks]]
 id = "T-2272"

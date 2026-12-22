@@ -5,6 +5,7 @@ import pytest
 from flowgraph.about.domains import homes_of
 from flowgraph.about.domains_callers import reading_of, with_commands
 from flowgraph.about.domains_moves import Command, actions_of
+from flowgraph.about.domains_world import states_of, world_of
 
 pytestmark = pytest.mark.view
 
@@ -26,7 +27,10 @@ DESK = "from shipping.order import sent\ndef send_parcel(id: str) -> str:\n    r
 def run_by(texts: dict[str, str]) -> dict[str, tuple[Command, ...]]:
     """The commands of each move of the first domain of the term order, by move name."""
     domain = homes_of("order", texts)[0]
-    found = with_commands({domain.path: actions_of(domain, texts)}, reading_of(texts), texts)
+    states = states_of(world_of(["order"], texts))
+    found = with_commands(
+        {domain.path: actions_of(domain, texts)}, reading_of(texts), texts, states
+    )
     held = found[domain.path]
     assert held is not None
     return {each.name: each.run_by for each in held.moves}

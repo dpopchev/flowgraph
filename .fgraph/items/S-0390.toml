@@ -20,6 +20,11 @@ depends_on = [
     "S-0387",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at 7b4ad5d01 (the fgraph of the checkout) in a throwaway repository with the packages order (Order, OrderId), invoice (Invoice, the function billed(Order) -> Invoice, the function stamped(Invoice, Clock) -> Invoice, two names of order imported), parcel (Parcel and one update) and util (Clock, the home of no term), and the terms order, invoice and parcel, by the coordinator on 2026-12-22, each fgraph about TERM --domains at exit 0 with nothing on the error stream. Case 1: invoice printed under the block of src/invoice the line relates, then order  2 names imported, then billed  Order -> Invoice. Case 2: order printed related by  src/invoice with billed  Order -> Invoice. Case 3: parcel printed relates to no other term. Case 4: stamped, which names Clock of a module that is the home of no term, is under no relates line; it stands under updates alone. The JSON of invoice holds relations with relates (term order, imports 2, the function billed with takes Order and gives Invoice), related_by empty and left_out 0. On flowgraph itself, run by the lane in the worktree: work-item relates task (41 names imported, 17 functions, 5 shown), agent, invariant and relation; task is related by src/flowgraph/work_item."
+on = 2026-12-22 09:33:31+00:00
+
 [criterion]
 given = "A repository whose packages order and invoice each hold a module named after their term, where the function billed(Order) -> Invoice of invoice names a type of each, invoice imports two names of order, and a third package, parcel, names no type of either; and a record whose vocabulary holds the terms order, invoice and parcel"
 when = "fgraph about TERM --domains is run"

@@ -2,6 +2,7 @@
 
 from collections.abc import Iterable
 
+from flowgraph.edge_kind import EdgeKind
 from flowgraph.graph import Edge
 from flowgraph.graph.view import Node
 from flowgraph.shortfall.model import Finding
@@ -18,7 +19,7 @@ LISTED = tuple(name for name, _ in BUCKETS if name != REMOVED_BUCKET)
 
 def items_about_no_term(nodes: Iterable[Node], edges: Iterable[Edge]) -> list[Finding]:
     """The Features, work items and Risks of a listed bucket with no `about` edge, by bucket."""
-    tagged = {start for kind, start, _ in edges if kind == "about"}
+    tagged = {start for kind, start, _ in edges if kind == EdgeKind.ABOUT}
     found = [
         node
         for node in nodes

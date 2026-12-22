@@ -1,10 +1,8 @@
 """The criterion tables of the file of a work item, one for each form its kind takes."""
 
-from typing import Literal
-
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field
 
-from flowgraph.criterion import Reply
+from flowgraph.criterion import Reply, RiskAnswer
 
 
 class CriterionFile(BaseModel):
@@ -145,7 +143,7 @@ class AnsweredHazardFile(BaseModel):
     impact: str
     response: str | None = None
     decision: str
-    answer: Literal["resolved", "mitigated", "accepted", "occurred"]
+    answer: RiskAnswer
 
 
 # The criterion table of a work item file, in the form its kind takes.

@@ -25,30 +25,39 @@ invariants = [
 
 [[tasks]]
 id = "T-2290"
-state = "backlog"
+state = "completed"
 title = "Hold the parts of a Task as one StrEnum"
 description = "Changes src/flowgraph/task/amend.py (adds TaskPart, a StrEnum with the members title, description, output, check and guard, in that order), src/flowgraph/task/__init__.py (exports it), src/flowgraph/item/amend.py (its tuple of the parts is built from the members) and src/flowgraph/work_item/amend.py (its three parts are members, in the order of today, which is the order its refusal prints).\nAdds tests/test_small_sets_written_once.py, written first and seen failing: the order of the members, that the two tuples are built from them, and that the two amend modules write no part of a Task as a quoted word, the title of a work item aside; it reuses the helper of tests/test_kinds_written_once.py.\nNothing printed changes: the sentence of the parts only a Task states, the refusals and the usage stay. The label a blank refusal names stays a word where it is.\nRead only: tests/test_kinds_written_once.py, src/flowgraph/parser/amend.py, src/flowgraph/work_item/tasks.py, tests/test_subpackage_imports.py\nOut of bounds: the parts of a criterion (another item); the names of the fields of the parser of amend; the tools of fgraph mcp; every expected text of a test."
 check = "uv run pytest -q -p no:cacheprovider tests/test_small_sets_written_once.py::test_task_part_holds_title_description_output_check_and_guard_in_that_order tests/test_small_sets_written_once.py::test_the_parts_an_amend_takes_are_built_from_the_members_of_task_part tests/test_small_sets_written_once.py::test_the_amends_of_a_task_write_no_part_of_a_task"
 expected_output = "changed: src/flowgraph/task/amend.py, which holds the StrEnum TaskPart, exported by src/flowgraph/task/__init__.py and read by src/flowgraph/item/amend.py and src/flowgraph/work_item/amend.py; new: tests/test_small_sets_written_once.py."
 created = 2026-12-22 21:36:05+00:00
+started = 2026-12-22 21:36:47+00:00
+completed = 2026-12-22 21:38:54+00:00
+commit = "c96d5cea17385dd4a82d11610d5d8ef0d4e39554"
 
 [[tasks]]
 id = "T-2291"
-state = "backlog"
+state = "completed"
 title = "Hold the kinds of edge of the graph as one StrEnum"
 description = "Adds src/flowgraph/edge_kind.py, a module beside the packages that imports nothing of flowgraph: EdgeKind, a StrEnum of the fifteen fixed kinds of edge in the order the graph document prints them.\nChanges src/flowgraph/graph/view.py (its tuple of the kinds goes; the order is that of the members), src/flowgraph/graph/read.py (the table of the ends, the acyclic kinds and its comparisons read members), src/flowgraph/graph/rules.py, src/flowgraph/graph/declared.py (its constant of the declared relation goes for the member, its value written where a key or a kind is a str), src/flowgraph/across/term_reach.py (its three constants go), src/flowgraph/about/term.py, src/flowgraph/shortfall/terms.py, src/flowgraph/shortfall/items.py and src/flowgraph/tracker/__init__.py (it must stay at 250 lines or fewer; the sample leaves it at 245).\nAn edge a user declared keeps its form, the text of the fixed kind followed by its name, and stays a str: it is told from a fixed kind as today, and a declared relation named like a fixed kind is never read as one.\nChanges tests/test_small_sets_written_once.py: the six tests, written first and seen failing.\nNothing printed changes. The headings and the labels a printed list holds, as those of src/flowgraph/about/touched.py and src/flowgraph/across/term_item.py, stay words where they are.\nRead only: tests/test_kinds_written_once.py, tests/test_subpackage_imports.py, src/flowgraph/work_kind.py, src/flowgraph/graph/side.py, src/flowgraph/about/touched.py, src/flowgraph/about/view.py, src/flowgraph/across/term_item.py, src/flowgraph/term/model.py\nOut of bounds: the kinds of node of the graph; the relation words of the term file; the tools of fgraph mcp; an edge stays three str; every expected text of a test."
 check = "uv run pytest -q -p no:cacheprovider tests/test_small_sets_written_once.py::test_edge_kind_holds_the_fifteen_kinds_in_the_order_the_document_lists_them tests/test_small_sets_written_once.py::test_an_edge_a_user_declared_is_told_from_a_fixed_kind_by_its_name tests/test_small_sets_written_once.py::test_the_graph_modules_write_no_kind_of_edge tests/test_small_sets_written_once.py::test_the_readers_of_the_edges_write_no_kind_of_edge tests/test_small_sets_written_once.py::test_a_quoted_kind_of_edge_is_found_in_a_comparison_a_tuple_and_a_dict_of_kinds tests/test_small_sets_written_once.py::test_the_term_reach_keeps_no_constant_of_its_own_for_a_kind_of_edge"
 expected_output = "new: src/flowgraph/edge_kind.py, the StrEnum EdgeKind of the fifteen kinds in the order the document lists them; changed: the modules of the graph, the term reach, the about of a term, the shortfall and the tracker that read its members; tests/test_small_sets_written_once.py with the six tests of the set."
 created = 2026-12-22 21:36:07+00:00
+started = 2026-12-22 21:38:56+00:00
+completed = 2026-12-22 21:43:19+00:00
+commit = "f65c7b3f193676f83dbf2689420a72d9a9681758"
 
 [[tasks]]
 id = "T-2292"
-state = "backlog"
+state = "completed"
 title = "Read the answer of a Risk in its held file as RiskAnswer"
 description = "Changes src/flowgraph/held/criterion_file.py: the answer of the held file of an answered Risk is typed by RiskAnswer of the criterion package, which the module imports already, and the Literal of the four words goes. A held file with another answer is refused with the line of today.\nChanges tests/test_small_sets_written_once.py: the two tests, written first and the first seen failing: the field is RiskAnswer, and a held answer that is none of the four is refused as before.\nThe last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/task/amend.py, src/flowgraph/task/__init__.py, src/flowgraph/item/amend.py, src/flowgraph/work_item/amend.py, src/flowgraph/edge_kind.py, src/flowgraph/graph/view.py, src/flowgraph/graph/read.py, src/flowgraph/graph/rules.py, src/flowgraph/graph/declared.py, src/flowgraph/across/term_reach.py, src/flowgraph/about/term.py, src/flowgraph/shortfall/terms.py, src/flowgraph/shortfall/items.py and src/flowgraph/tracker/__init__.py.\nRead only: src/flowgraph/criterion/hazard.py, src/flowgraph/criterion/settle.py, src/flowgraph/held/file.py, tests/test_kinds_written_once.py\nOut of bounds: the printed sentence of the four answers; the line a refused answer prints; the tools of fgraph mcp; every expected text of a test."
 check = "uv run pytest -q -p no:cacheprovider tests/test_small_sets_written_once.py::test_the_answer_of_a_risk_in_its_held_file_is_risk_answer tests/test_small_sets_written_once.py::test_a_held_risk_answer_that_is_none_of_the_four_is_refused_as_before"
 expected_output = "changed: src/flowgraph/held/criterion_file.py, where the answer of an answered Risk is the Enum RiskAnswer and no Literal of the four words; tests/test_small_sets_written_once.py with its two tests."
 created = 2026-12-22 21:36:08+00:00
+started = 2026-12-22 21:43:20+00:00
+completed = 2026-12-22 21:48:31+00:00
+commit = "ebe6c9a503ff29e4c3fe29cf5c11d985c5bfc62c"
 
 [[knowledge]]
 kind = "decision"

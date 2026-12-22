@@ -24,9 +24,10 @@ from collections.abc import Iterable, Mapping, Sequence
 
 from flowgraph.across.knowledge_list import KnowledgeEntry, collected
 from flowgraph.across.relation_depends import record_standing
+from flowgraph.edge_kind import EdgeKind
 from flowgraph.feature import feature_bucket
 from flowgraph.feature.realizes import criterion_at
-from flowgraph.graph.declared import DECLARED, declared_kind, edge_part, kind_of
+from flowgraph.graph.declared import declared_kind, edge_part, kind_of
 from flowgraph.graph.rules import rule_parts
 from flowgraph.graph.side import cut_to_side, lines_of_side
 from flowgraph.parent import feature_id_text, parse_feature_id
@@ -41,25 +42,6 @@ from flowgraph.work_kind import WorkKind
 
 # The one format of the graph, and the default.
 JSON = "json"
-
-# The kinds of edge, in the order the document lists them.
-EDGES = (
-    "under",
-    "realizes",
-    "task of",
-    "depends on",
-    "filed during",
-    "superseded by",
-    "supersedes",
-    "amends",
-    "is a",
-    "part of",
-    DECLARED,
-    "about",
-    "noted on",
-    "governs",
-    "names",
-)
 
 type Node = dict[str, str | None]
 type Edge = tuple[str, str, str]
@@ -111,7 +93,7 @@ def _feature_parts(
         named = feature_id_text(held.id)
         states = [row.state for row in rows.values() if row.parent == named]
         nodes.append(_node(text, WorkKind.FEATURE.value, held.title, feature_bucket(held, states)))
-        edges += [("about", text, term) for term in held.about]
+        edges += [(EdgeKind.ABOUT, text, term) for term in held.about]
         places = {row.realizes for row in rows.values() if row.parent == named and row.realizes}
         for place in sorted(places):
             criterion = criterion_at(held.criteria, place)
@@ -141,18 +123,18 @@ def _item_parts(
     for item_id, row in rows.items():
         nodes.append(_node(row.id, item_id.kind.noun.lower(), row.title, standing[row.id].bucket))
         named = [
-            ("under", row.parent),
-            ("realizes", criterion_id(row.parent, row.realizes) if row.realizes else ""),
-            *(("depends on", each) for each in row.depends_on),
-            ("filed during", row.filed_during),
-            ("superseded by", row.superseded_by),
-            ("amends", row.amends),
-            *(("about", term) for term in row.about),
+            (EdgeKind.UNDER, row.parent),
+            (EdgeKind.REALIZES, criterion_id(row.parent, row.realizes) if row.realizes else ""),
+            *((EdgeKind.DEPENDS_ON, each) for each in row.depends_on),
+            (EdgeKind.FILED_DURING, row.filed_during),
+            (EdgeKind.SUPERSEDED_BY, row.superseded_by),
+            (EdgeKind.AMENDS, row.amends),
+            *((EdgeKind.ABOUT, term) for term in row.about),
         ]
         edges += [(kind, row.id, to) for kind, to in named if to]
         for task in row.tasks:
             nodes.append(task_node(task, row.state))
-            edges.append(("task of", task.id, row.id))
+            edges.append((EdgeKind.TASK_OF, task.id, row.id))
     return nodes, edges
 
 
@@ -167,8 +149,8 @@ def _term_parts(store: Store) -> tuple[list[Node], list[Edge]]:
         if term.category is not None:
             held["category"] = term.category.value
         nodes.append(held)
-        edges += [("is a", name, each) for each in term.is_a]
-        edges += [("part of", name, each) for each in term.part_of]
+        edges += [(EdgeKind.IS_A, name, each) for each in term.is_a]
+        edges += [(EdgeKind.PART_OF, name, each) for each in term.part_of]
         edges += [(declared_kind(by), name, to) for by, to in term.relations]
     return nodes, edges
 
@@ -193,7 +175,7 @@ def _edges_in_order(edges: Iterable[Edge]) -> list[dict[str, str]]:
     An edge a user declared is of the kind relation, its name under the key relation; two of one
     pair of terms are in the order of their names.
     """
-    place = {kind: at for at, kind in enumerate(EDGES)}
+    place: dict[str, int] = {kind: at for at, kind in enumerate(EdgeKind)}
     ordered = sorted(set(edges), key=lambda edge: (place[kind_of(edge[0])], *edge[1:], edge[0]))
     return [edge_part(kind, start, end) for kind, start, end in ordered]
 
@@ -211,7 +193,7 @@ def nodes_and_edges(store: Store) -> tuple[list[Node], list[Edge]]:
     nodes = [node for part in parts for node in part[0]]
     held = {str(node["id"]) for node in nodes}
     edges = [edge for part in parts for edge in part[1]]
-    return nodes, [edge for edge in edges if edge[0] != "realizes" or edge[2] in held]
+    return nodes, [edge for edge in edges if edge[0] != EdgeKind.REALIZES or edge[2] in held]
 
 
 def graph_text(format_: str, store: Store, side: str | None = None) -> str:

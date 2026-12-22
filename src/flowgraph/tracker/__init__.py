@@ -3,6 +3,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
 
+from flowgraph.edge_kind import EdgeKind
 from flowgraph.feature import BlockedFeature
 from flowgraph.feature.state import named_feature
 from flowgraph.graph import nodes_and_edges
@@ -78,7 +79,7 @@ def _blocked_ids(store: Store) -> frozenset[str]:
 def push_rows(store: Store) -> list[PushRow]:
     """Every Feature and work item of the record as a row of the push, in no order."""
     nodes, edges = nodes_and_edges(store)
-    under = {start: end for kind, start, end in edges if kind == "under"}
+    under = {start: end for kind, start, end in edges if kind == EdgeKind.UNDER}
     names, blocked = _external_names(store), _blocked_ids(store)
     rows = [
         PushRow(

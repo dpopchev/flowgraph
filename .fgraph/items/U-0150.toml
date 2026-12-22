@@ -139,3 +139,14 @@ governs = [
 supersedes = [
     "S-0391#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Two things the lane of U-0150 met and nothing is filed for. The vocabulary guide still shows, in its sentence of the run by line, an older made-up example of the states (a function that packs an order, in a package of the source folder): it follows no real repository and uses an order, so it stands, and it is not the spread or the mixed example. The functional test of the text folders no longer builds a comment, a paragraph and an inner folder of figures: the unit tests of the headings and of the homes hold those cases, and no test function was removed (13256 passed before and after). The text of the completed items S-0391, S-0395 and S-0396 keeps the old example, as a completed item is not rewritten. Noted by the coordinator on 2026-12-22 from the hand-back of sonnet-u0150."
+noted = 2026-12-22 18:20:33+00:00
+mark = "open"
+side = "project"
+about = [
+    "domain",
+    "term",
+]

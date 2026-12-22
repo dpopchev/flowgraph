@@ -1,0 +1,46 @@
+id = "S-0394"
+state = "backlog"
+title = "A run by line names the command that reaches a move through a private function or through another move, and no function that returns a state"
+description = "From the draft of S-0393 on flowgraph (sonnet-s0393, 2026-12-22), which reads a direct call alone, as its criterion says: of its 25 run by lines 6 name no command and several moves get none. What is missed: removed_feature, called by a private function of src/flowgraph/command/remove.py that the public command calls; and every move of a Task (started, blocked, unblocked, removed, completed, amended), each called by a move of the work item that holds it, as started_task, which the command start_task calls, so the block of task names no true command at all. What is named and is none, after the calls with a thrown value are left out by S-0393: completed_work_item under all_completed of task, itself a move of another term; completed_feature of src/flowgraph/command/land_checks.py under completed_work_item, which reads the Feature a completion would complete and returns it or nothing; and add_task under still_open, which calls the move only to refuse a closed work item and uses what it returns. The draft shows the listing of feature, task and work-item on flowgraph before and after, each run by line said true or not, and says whether add_task can be told from a command that builds the state. Rests on F-0063#5. Left out: a call through a method; a plain import of a module; any rename."
+parent = "F-0063"
+about = [
+    "term",
+    "domain",
+    "action",
+    "move",
+    "model",
+]
+complexity = "medium"
+created = 2026-12-22 10:04:18+00:00
+depends_on = [
+    "S-0393",
+]
+filed_during = "S-0393"
+
+[criterion]
+given = "A repository whose package parcel holds Parcel and SentParcel of one base and the move sent(Parcel) -> SentParcel; whose package order holds Order and ShippedOrder of one base and the move shipped(Order) -> ShippedOrder, which calls sent on the parcel of the order; a public function ship_order(id: str) -> None of order that calls shipped; a public function drop_parcel(id: str) -> None of a package desk that calls a private function of desk, which calls sent; a public function last_sent(id: str) -> SentParcel | None of desk that calls sent; and a public function main(argv: list[str]) -> int of a package cli that calls ship_order; with the terms parcel and order"
+when = "fgraph about TERM --domains is run"
+
+[[criterion.cases]]
+input = "parcel"
+output = "under sent a run by line names drop_parcel, which reaches the move through a private function"
+
+[[criterion.cases]]
+input = "parcel"
+output = "under sent a run by line names ship_order, which reaches the move through shipped, a move of another term"
+
+[[criterion.cases]]
+input = "parcel"
+output = "shipped is named under no run by line of sent: a function that returns a state of any term is a move or a read of one, not a command"
+
+[[criterion.cases]]
+input = "parcel"
+output = "last_sent, which returns a state of the term or nothing, is named under no run by line"
+
+[[criterion.cases]]
+input = "parcel and order"
+output = "main, which calls a command, is named under no run by line: the first public function that returns no state is the command, and what calls it is not followed"
+
+[[criterion.cases]]
+input = "order"
+output = "under shipped a run by line names ship_order, as S-0393 prints it"

@@ -98,6 +98,7 @@ def domains_text(
     shapes: Shapes | None = None,
     actions: Mapping[str, Actions | None] | None = None,
     relations: Relations | None = None,
+    regions: Sequence[str] = ("src",),
 ) -> str:
     """The term and its meaning, then `domains (N)` and a block of each of the first ten.
 
@@ -107,7 +108,8 @@ def domains_text(
     if role and not domains:
         return f"{term}\n  means  {meaning}\n{_role_text(term, role, False)}"
     if not domains:
-        return f"no domain of src/ holds a home of the term {term}\n"
+        where = ", ".join(f"{each}/" for each in regions)
+        return f"no domain of {where} holds a home of the term {term}\n"
     blocks = "".join(
         f"    {each.path}\n"
         + "".join(_home_text(term, home) for home in each.homes)

@@ -1,9 +1,10 @@
-"""The homes of a term in the domains of the source region: a pure read of the files (S-0387).
+"""The homes of a term in the domains of the regions: a pure read of the files (S-0387, S-0391).
 
-A domain is a package of the region at any depth; a home is a file or a folder named after the
+A domain is a package of a region at any depth; a home is a file or a folder named after the
 term, read by the name rule of fgraph shortfall. The files are given as their texts.
 """
 
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import PurePosixPath
@@ -14,6 +15,17 @@ from flowgraph.shortfall.modules import normal
 from flowgraph.shortfall.parts import matches
 
 SOURCE = "src"
+
+# The number a folder or a file is ordered by, with the one mark that joins it to its name.
+_PREFIX = re.compile(r"^[0-9]+[_.-]")
+
+
+def name_of(name: str) -> str:
+    """The name compared to a term: its number prefix dropped, then lowercase and singular.
+
+    10_search, 43-search and 01.search are search; a name that is only digits is kept.
+    """
+    return normal(_PREFIX.sub("", name) or name)
 
 
 @dataclass(frozen=True)
@@ -46,11 +58,14 @@ def _kept(parts: tuple[str, ...]) -> bool:
 
 
 def kept_paths(texts: Mapping[str, str]) -> list[tuple[str, ...]]:
-    """The parts of the paths of the .py files under src/ that are read, sorted."""
+    """The parts of the paths of the .py files of the regions that are read, sorted.
+
+    The texts are by path from the top of the work tree, those of the files of the regions alone.
+    """
     return sorted(
         parts
         for parts in (PurePosixPath(path).parts for path in texts)
-        if parts[0] == SOURCE and parts[-1].endswith(".py") and _kept(parts)
+        if len(parts) > 1 and parts[-1].endswith(".py") and _kept(parts)
     )
 
 
@@ -58,6 +73,13 @@ def top_package(paths: list[tuple[str, ...]]) -> tuple[str, ...] | None:
     """The one folder of src/ that holds the files read, None when src/ holds none or several."""
     folders = {parts[:2] for parts in paths if len(parts) > 2}
     return next(iter(folders)) if len(folders) == 1 else None
+
+
+def top_packages(paths: list[tuple[str, ...]]) -> frozenset[tuple[str, ...]]:
+    """The top package of each region: the one folder that holds the files read in the region."""
+    regions = {parts[0] for parts in paths}
+    tops = (top_package([parts for parts in paths if parts[0] == one]) for one in regions)
+    return frozenset(top for top in tops if top is not None)
 
 
 def _home(term: str, path: str, files: list[str], texts: Mapping[str, str]) -> Home:
@@ -79,27 +101,31 @@ def _home(term: str, path: str, files: list[str], texts: Mapping[str, str]) -> H
 
 
 def _folders(wanted: str, paths: list[tuple[str, ...]]) -> set[tuple[str, ...]]:
-    """The outermost folders below src/ named after the term, by the parts of their paths."""
+    """The outermost folders of the regions named after the term, by the parts of their paths.
+
+    A region folder is one itself, but src, the source folder, which holds the packages.
+    """
     found = {
         parts[:size]
         for parts in paths
-        for size in range(2, len(parts))
-        if normal(parts[size - 1]) == wanted
+        for size in range(2 if parts[0] == SOURCE else 1, len(parts))
+        if name_of(parts[size - 1]) == wanted
     }
-    return {each for each in found if not any(each[:size] in found for size in range(2, len(each)))}
+    return {each for each in found if not any(each[:size] in found for size in range(1, len(each)))}
 
 
 def homes_of(term: str, texts: Mapping[str, str]) -> list[Domain]:
     """The domains that hold a home of the term, by path, each with its homes, from the texts.
 
-    The texts are by path from the top of the work tree, every file git tracks. Only .py files
-    under src/ are read; a name starting with _ or . is skipped, a file in a folder named after
+    The texts are by path from the top of the work tree, every file git tracks in a region. Only
+    .py files are read; a name starting with _ or . is skipped, a file in a folder named after
     the term is read as that folder's, and a file that is not valid Python holds no class. A
-    loose module of the top package, or of src/ when it holds no one top package, is its own domain.
+    loose module of the top package, or of a region when it holds no one top package, is its own
+    domain.
     """
-    wanted = normal(term)
+    wanted = name_of(term)
     paths = kept_paths(texts)
-    top = top_package(paths)
+    tops = top_packages(paths)
     folders = _folders(wanted, paths)
     held: dict[str, list[Home]] = {}
     for folder in sorted(folders):
@@ -107,12 +133,12 @@ def homes_of(term: str, texts: Mapping[str, str]) -> list[Domain]:
         path = "/".join(folder)
         held.setdefault(path, []).append(_home(term, path + "/", files, texts))
     for parts in paths:
-        if normal(PurePosixPath(*parts).stem) != wanted:
+        if name_of(PurePosixPath(*parts).stem) != wanted:
             continue
         if any(parts[: len(folder)] == folder for folder in folders):
             continue
         path = "/".join(parts)
-        loose = parts[:-1] == top or len(parts) == 2
+        loose = parts[:-1] in tops or len(parts) == 2
         domain = path if loose else "/".join(parts[:-1])
         held.setdefault(domain, []).append(_home(term, path, [path], texts))
     return [

@@ -10,6 +10,7 @@ The count of commands never grows with the count of files (B-0139).
 
 import os
 import subprocess
+from collections.abc import Sequence
 from pathlib import Path
 
 from flowgraph.development.git_command import GitError, run_git
@@ -20,8 +21,8 @@ TERMS = "terms"
 _LINK = "120000"
 # The tag git ls-files -t gives a tracked file a sparse checkout leaves off the disk.
 _SPARSE = "S"
-# The files under src/ git tracks or could add, each after its tag.
-_FILES_NOW = ("ls-files", "-t", "--cached", "--others", "--exclude-standard", "-z", "--", SOURCE)
+# The files git tracks or could add, each after its tag; the folders are given after it.
+_FILES_NOW = ("ls-files", "-t", "--cached", "--others", "--exclude-standard", "-z", "--")
 
 
 def _read(path: str, mode: str) -> bool:
@@ -62,20 +63,20 @@ def tree_at(work_tree: Path, ref: str, record: str) -> dict[str, str] | None:
     return dict(sorted({**dict.fromkeys(named, ""), **read}.items()))
 
 
-def source_files(work_tree: Path) -> list[str]:
-    """Adapter: the paths under src/ from the top of the work tree of each file git tracks or
-    could add and the disk holds, sorted, each once, listed by one git command.
+def source_files(work_tree: Path, regions: Sequence[str]) -> list[str]:
+    """Adapter: the paths under the folders of the regions from the top of the work tree of each
+    file git tracks or could add and the disk holds, sorted, each once, listed by one git command.
 
     A tracked file deleted from the disk is left out, but one a sparse checkout leaves off it is
     kept, as git still tracks it; a file git ignores is not listed, and a link or a submodule is
     listed by its path, as git holds it.
     """
-    listed = _listed(work_tree, *_FILES_NOW)
+    listed = _listed(work_tree, *_FILES_NOW, *(f"{each}/" for each in regions))
     return sorted(
         {
             path
             for tag, _, path in (entry.partition(" ") for entry in listed)
-            if path.startswith(f"{SOURCE}/")
+            if path.startswith(tuple(f"{each}/" for each in regions))
             and (tag == _SPARSE or (work_tree / path).exists(follow_symlinks=False))
         }
     )

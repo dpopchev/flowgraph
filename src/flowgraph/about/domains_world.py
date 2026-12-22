@@ -12,13 +12,12 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import PurePosixPath
 
-from flowgraph.about.domains import SOURCE, Domain, kept_paths
+from flowgraph.about.domains import Domain, kept_paths, name_of
 from flowgraph.about.domains_moves import files_of, kin_of
 from flowgraph.about.domains_role import listing_of
 from flowgraph.about.imports import Bound, Import, bound_of
 from flowgraph.about.model import ModelType, types_of
 from flowgraph.about.signatures import Read, signatures_of
-from flowgraph.shortfall.modules import normal
 from flowgraph.shortfall.parts import squashed
 
 BUILTINS = frozenset(dir(builtins))
@@ -59,22 +58,35 @@ def _parsed(text: str) -> Module | None:
 def target_of(imported: Import, here: str, world: World) -> list[str]:
     """The files a from-import names: the module, or the files of the package it names."""
     folder = here.split("/")[:-1]
-    base = folder[: len(folder) - (imported.level - 1)] if imported.level else [SOURCE]
-    stem = "/".join([*base, *filter(None, imported.module.split("."))])
-    return [f"{stem}.py"] if f"{stem}.py" in world.paths else world.packages.get(stem, [])
+    named = list(filter(None, imported.module.split(".")))
+    if imported.level:
+        stems = ["/".join([*folder[: len(folder) - (imported.level - 1)], *named])]
+    else:
+        stems = [
+            "/".join([region, *named])
+            for region in sorted({each.split("/")[0] for each in world.paths})
+        ]
+    for stem in stems:
+        if f"{stem}.py" in world.paths:
+            return [f"{stem}.py"]
+        if world.packages.get(stem):
+            return world.packages[stem]
+    return []
 
 
 def _outside(imported: Import, paths: frozenset[str]) -> bool:
     """Whether the import names a module that is not of the region at all."""
     first = imported.module.split(".")[0]
-    return not imported.level and not any(each.startswith(f"{SOURCE}/{first}") for each in paths)
+    return not imported.level and not any(
+        each.partition("/")[2].startswith(first) for each in paths
+    )
 
 
 def _named_after(vocabulary: Sequence[str], paths: list[tuple[str, ...]]) -> list[str]:
     """The terms some file or folder of the region is named after: the others have no home."""
-    held = {normal(PurePosixPath(*parts).stem) for parts in paths}
-    held |= {normal(part) for parts in paths for part in parts[1:-1]}
-    return [term for term in vocabulary if normal(term) in held]
+    held = {name_of(PurePosixPath(*parts).stem) for parts in paths}
+    held |= {name_of(part) for parts in paths for part in parts[1:-1]}
+    return [term for term in vocabulary if name_of(term) in held]
 
 
 def _homed(domain: Domain, modules: Mapping[str, Module]) -> list[Module]:

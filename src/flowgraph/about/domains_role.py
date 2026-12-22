@@ -9,8 +9,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
-from flowgraph.about.domains import Domain, homes_of, kept_paths, top_package
-from flowgraph.shortfall.modules import normal
+from flowgraph.about.domains import Domain, homes_of, kept_paths, name_of, top_packages
 
 
 @dataclass(frozen=True)
@@ -44,13 +43,13 @@ def listing_of(term: str, texts: Mapping[str, str]) -> Listing:
     found = homes_of(term, texts)
     unread = tuple(path for each in found for home in each.homes for path in home.unread)
     paths = kept_paths(texts)
-    top = top_package(paths)
-    packages = {parts[:-1] for parts in paths if len(parts) > 2 and parts[:-1] != top}
-    wanted = normal(term)
+    tops = top_packages(paths)
+    packages = {parts[:-1] for parts in paths if len(parts) > 2 and parts[:-1] not in tops}
+    wanted = name_of(term)
     held = {
         parts[:-1]
         for parts in paths
-        if parts[:-1] in packages and normal(PurePosixPath(*parts).stem) == wanted
+        if parts[:-1] in packages and name_of(PurePosixPath(*parts).stem) == wanted
     }
     if not packages or 2 * len(held) <= len(packages):
         return Listing(tuple(found), None, unread)

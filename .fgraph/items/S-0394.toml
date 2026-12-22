@@ -1,5 +1,5 @@
 id = "S-0394"
-state = "started"
+state = "completed"
 title = "A run by line names the command that reaches a move through a private function or through another move, and no function that returns a state"
 description = "From the draft of S-0393 on flowgraph (sonnet-s0393, 2026-12-22), which reads a direct call alone, as its criterion says: of its 25 run by lines 6 name no command and several moves get none. What is missed: removed_feature, called by a private function of src/flowgraph/command/remove.py that the public command calls; and every move of a Task (started, blocked, unblocked, removed, completed, amended), each called by a move of the work item that holds it, as started_task, which the command start_task calls, so the block of task names no true command at all. What is named and is none, after the calls with a thrown value are left out by S-0393: completed_work_item under all_completed of task, itself a move of another term; completed_feature of src/flowgraph/command/land_checks.py under completed_work_item, which reads the Feature a completion would complete and returns it or nothing; and add_task under still_open, which calls the move only to refuse a closed work item and uses what it returns. The draft shows the listing of feature, task and work-item on flowgraph before and after, each run by line said true or not, and says whether add_task can be told from a command that builds the state. Rests on F-0063#5. Left out: a call through a method; a plain import of a module; any rename."
 parent = "F-0063"
@@ -13,7 +13,9 @@ about = [
 complexity = "medium"
 created = 2026-12-22 10:04:18+00:00
 started = 2026-12-22 11:06:00+00:00
+completed = 2026-12-22 11:34:55+00:00
 agent = "sonnet-s0394"
+commit = "8eb2abb5e"
 depends_on = [
     "S-0393",
 ]

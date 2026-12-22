@@ -40,12 +40,13 @@ commit = "90aa0fc8b6ac130c212696937180b9dbc8d742ee"
 
 [[tasks]]
 id = "T-2203"
-state = "backlog"
+state = "started"
 title = "Add the text and the JSON of the listing of the domains of a term"
 description = "Changes src/flowgraph/about/domains_text.py (new) and tests/about/test_domains_text.py (new), the tests written first and seen failing. The text opens with the term and its one meaning, then a line with the count of the domains, then one block a domain: the path of the domain from the repository root, the home (a folder with a trailing slash), and the class named after the term with its fields in order, or the line that says the home holds no class named after the term. The first 10 domains are listed and the rest fold to one line with their count. A term with no home gives one line that says no domain of the source folder holds a home of it. The JSON holds the same listing: kind domains, name, meaning, count, folded, domains. No command prints either yet, so no page shows them (the pages are the last two Tasks).\nRead only: src/flowgraph/about/domains.py, src/flowgraph/about/text.py, src/flowgraph/about/model.py\nOut of bounds: the flag and the tool (the next Tasks); the shapes two domains share, the actions and other regions, which are other Stories."
 check = "uv run pytest -q tests/about/test_domains_text.py"
 expected_output = "created: src/flowgraph/about/domains_text.py, with domains_text, domains_json and the fold after 10 domains, and tests/about/test_domains_text.py, whose tests pass."
 created = 2026-12-22 05:15:10+00:00
+started = 2026-12-22 05:17:11+00:00
 
 [[tasks]]
 id = "T-2204"

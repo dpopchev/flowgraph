@@ -1,5 +1,5 @@
 id = "S-0399"
-state = "started"
+state = "completed"
 title = "fgraph land prints one governed line for each standing line, with the files it governs"
 description = "Filed on the word of the developer of 2026-12-22 (go with all suggestions) as the answer to the Risk R-0001, the warnings of a landing are ignored because there are too many: the landing of S-0395 printed nine governed lines for seven standing lines, three of them one line repeated for three files, and the coordinator answers each by keep or replace. One line a rule is what is decided; a file is only where it shows. Left out: hiding a line; a limit to the count of the rules shown; the other warnings of a landing; any change to what a standing line governs."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-22 16:30:00+00:00
 started = 2026-12-22 18:21:09+00:00
+completed = 2026-12-22 18:31:34+00:00
 agent = "sonnet-s0399"
+commit = "760963fa0"
 
 [criterion]
 given = "A record whose started work item changed three files that one standing line governs by their three paths and one file that a second standing line governs, every Task of it completed"

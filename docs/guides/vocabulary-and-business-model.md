@@ -226,7 +226,8 @@ that takes an `Order` and returns a `PackedOrder` of one base with it, or joined
 union, is a line `packed  Order -> PackedOrder` under `states`, and one that returns the `Order`
 it takes, as a rename, is under `updates`. A move changes nothing, it returns the next state; the
 command that runs it does the change, and a line `run by` under the move names it with its domain,
-as `pack_order  src/shipping`. A constructor and a private function are listed in neither, and a
+as `pack_order  src/shipping`, whether it calls the move itself or
+through a private function or another move; a function that returns a state is none. A constructor and a private function are listed in neither, and a
 domain with none says `no other state`.
 
 The second kind of action relates two terms: a function of the domain that names an `Order` and an

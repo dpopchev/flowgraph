@@ -9,6 +9,7 @@ from flowgraph.about.domains_relations import relations_of
 from flowgraph.about.domains_role import listing_of
 from flowgraph.about.domains_shape import shapes_of
 from flowgraph.about.domains_text import domains_json, domains_text
+from flowgraph.about.domains_world import states_of, world_of
 from flowgraph.development.commit import OpenGit, Said
 from flowgraph.item.id import ItemIdError
 from flowgraph.store.store import Store
@@ -63,10 +64,14 @@ def domains_said(
         for path in listing.unread
     )
     shapes = shapes_of(item, listing.domains, texts)
+    vocabulary = store.terms.find_term_names()
     actions = with_commands(
-        {each.path: actions_of(each, texts) for each in listing.domains}, reading_of(texts), texts
+        {each.path: actions_of(each, texts) for each in listing.domains},
+        reading_of(texts),
+        texts,
+        states_of(world_of(vocabulary, texts)),
     )
-    relations = relations_of(item, store.terms.find_term_names(), texts)
+    relations = relations_of(item, vocabulary, texts)
     shown = domains_text if chosen == TEXT else domains_json
     said = shown(term.name, term.meaning, listing.domains, listing.role, shapes, actions, relations)
     return Said(said, warning)

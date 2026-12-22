@@ -4563,10 +4563,14 @@ line a move with the type it takes and the type it returns, `packed  Order -> Pa
 or the loader of a file builds it. Under a move a line `run by` names each command that runs it,
 with the folder that holds it, as `run by  pack_order  src/shipping`: a command is a public
 function of any file under `src/`, in any domain, that calls the move, by its name taken through a
-from-import of its module or by the attribute of a module or package a from-import names, and that
-returns no type of the family of the term, so a loader, or a move built of moves, is none; a
-function that calls the move as a statement and throws its value away, as a check that only
-refuses, and a private function are none too, and a move no such function calls has no line. The
+from-import of its module or by the attribute of a module or package a from-import names, or that
+reaches the move through a private function or through another move, and that returns no state,
+no type of the family of any term (S-0394); the walk goes up from the move through its callers,
+passes a private function and a function that returns a state, as a loader or a move, to what
+calls it, and stops at the first public function that returns no state, which is the command, so
+what calls the command is not named; a call whose value is thrown away, as a check that only
+refuses, or only compared, as `made(x) is not None`, leads nowhere, and a move no command
+reaches has no line. The
 first 3 commands of a move are listed and the rest are one line, `N more commands`. A type of the
 term is a class named after it; a kin type is a class of the domain that shares a base of the
 domain with it or is joined with it in an alias union, the union itself too. The functions are

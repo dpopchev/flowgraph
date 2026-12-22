@@ -3,8 +3,9 @@
 A call is of a name, as `started(order)`, or of an attribute of a name, as
 `shipping.started(order)`; a call of anything deeper, a method of a value or a chain, is not read.
 A call that stands alone as a statement throws its value away and is not read: a check that only
-refuses runs no move. Pure: the source is given as text, and a source that is not valid Python
-raises SyntaxError.
+refuses runs no move; nor is a call that is itself an operand of a comparison, whose value is only
+tested, as the read-back of a write or `made(x) is not None` (S-0394). Pure: the source is given as
+text, and a source that is not valid Python raises SyntaxError.
 """
 
 import ast
@@ -15,22 +16,29 @@ from flowgraph.about.signatures import Signature, signatures_of
 
 @dataclass(frozen=True)
 class Caller:
-    """A public function of the top level: its signature, the names it calls and the attributes of
-    names it calls, as pairs of the name and the attribute, nested functions included."""
+    """A function of the top level, public or private: its signature (a private one has no types
+    read), the names it calls and the attributes of names it calls, as pairs of the name and the
+    attribute, nested functions included."""
 
     signature: Signature
     names: frozenset[str]
     attributes: frozenset[tuple[str, str]]
+    public: bool = True
 
 
 def _discarded(node: ast.AST) -> set[int]:
-    """The ids of the calls under the node that stand alone as a statement, awaited or not."""
+    """The ids of the calls under the node that stand alone as a statement, awaited or not, and of
+    those that are an operand of a comparison."""
     found: set[int] = set()
     for each in ast.walk(node):
         if isinstance(each, ast.Expr):
             value = each.value.value if isinstance(each.value, ast.Await) else each.value
             if isinstance(value, ast.Call):
                 found.add(id(value))
+        if isinstance(each, ast.Compare):
+            found.update(
+                id(one) for one in (each.left, *each.comparators) if isinstance(one, ast.Call)
+            )
     return found
 
 
@@ -51,12 +59,16 @@ def _called(node: ast.AST) -> tuple[set[str], set[tuple[str, str]]]:
 
 
 def callers_of(source: str) -> tuple[Caller, ...]:
-    """The public functions at the top level of the source with what each calls, in its order."""
+    """The functions at the top level of the source with what each calls, in its order: the public
+    ones with their types, the private ones as walked through on the way to a command."""
     tree = ast.parse(source)
     signatures = {made.name: made for made in signatures_of(source).functions}
     found: list[Caller] = []
     for node in tree.body:
-        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef) and node.name in signatures:
+        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
             names, attributes = _called(node)
-            found.append(Caller(signatures[node.name], frozenset(names), frozenset(attributes)))
+            made = signatures.get(node.name) or Signature(node.name, node.lineno, (), ())
+            found.append(
+                Caller(made, frozenset(names), frozenset(attributes), node.name in signatures)
+            )
     return tuple(found)

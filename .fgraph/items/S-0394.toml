@@ -53,54 +53,72 @@ output = "under shipped a run by line names ship_order, as S-0393 prints it"
 
 [[tasks]]
 id = "T-2239"
-state = "backlog"
+state = "completed"
 title = "Read the private functions of a module in the read of its calls"
 description = "Changes src/flowgraph/about/calls.py: a Caller holds whether it is public, true by default; callers_of keeps the public functions with their signature and adds the private top-level ones, with a signature of no types and flagged not public; a method is still not read. Changes src/flowgraph/about/domains_callers.py: with_commands skips a caller that is not public, so the listing prints what it printed until the walk of a later Task. Changes tests/about/test_calls.py, the tests written first and seen failing: the test of the private function and the method is replaced by one whose name holds flagged, a private function is flagged not public and a method is not read, and one more, a public function is flagged public beside a private one.\nRead only: src/flowgraph/about/signatures.py\nOut of bounds: the walk through a private function (a later Task)."
 check = "uv run pytest -q tests/about/test_calls.py -k flagged"
 expected_output = "changed: src/flowgraph/about/calls.py, whose callers_of returns the private top-level functions too, each flagged not public, src/flowgraph/about/domains_callers.py, which skips them, and tests/about/test_calls.py, whose two tests with flagged in their names pass."
 created = 2026-12-22 11:05:35+00:00
+started = 2026-12-22 11:06:40+00:00
+completed = 2026-12-22 11:08:11+00:00
+commit = "674360ce2219d1e2f670382af2ad5824568081bf"
 
 [[tasks]]
 id = "T-2240"
-state = "backlog"
+state = "completed"
 title = "Leave out of the read of the calls a call whose value is only compared"
 description = "Changes src/flowgraph/about/calls.py: a call that is a direct operand of a comparison, as f(x) is not None or loaded(b) == item, is left out as a call whose value is thrown away is: its value is only tested, so it runs no move; the module docstring says so. Changes tests/about/test_calls.py, the tests written first and seen failing, each with compared in its name: a call only compared is left out; one compared inside a lambda is left out; a call inside the arguments of a compared call still counts. On flowgraph this is what keeps the function that reads back what it wrote, and the one that asks whether a Feature would be completed, out of the run by lines once the walk follows them.\nRead only: src/flowgraph/about/signatures.py\nOut of bounds: a value passed on unchanged, as add_task does with what still_open returns, which stays a call."
 check = "uv run pytest -q tests/about/test_calls.py -k compared"
 expected_output = "changed: src/flowgraph/about/calls.py, whose callers_of leaves out a call that is itself an operand of a comparison, and tests/about/test_calls.py, whose three tests with compared in their names pass."
 created = 2026-12-22 11:05:41+00:00
+started = 2026-12-22 11:08:13+00:00
+completed = 2026-12-22 11:09:26+00:00
+commit = "dff446735412a24eaa17d5315d3788ff3373199c"
 
 [[tasks]]
 id = "T-2241"
-state = "backlog"
+state = "completed"
 title = "Add the states of every term to the world of the terms"
 description = "Changes src/flowgraph/about/domains_world.py: the World gains the kin of each place, filled beside its types, which keep the family with the classes that hold the word of the term; states_of(world) returns the union of the kin, the names a function returns when it returns a state of some term. A class that only holds the word of a term, as an id, is no state: with it a command that returns the id of what it changed would be passed through as a move. Changes tests/about/test_domains_states.py (new, written first and seen failing): the family of every term is a state; a class that only holds the word of a term is none; a term with no class adds none.\nRead only: src/flowgraph/about/domains_moves.py\nOut of bounds: sharing the world with the read of the relations, which builds its own (F-0063#7)."
 check = "uv run pytest -q tests/about/test_domains_states.py"
 expected_output = "created: tests/about/test_domains_states.py, whose tests pass; changed: src/flowgraph/about/domains_world.py, whose World holds the kin of each place and whose states_of(world) returns the names of the family of every term."
 created = 2026-12-22 11:05:45+00:00
+started = 2026-12-22 11:09:28+00:00
+completed = 2026-12-22 11:10:53+00:00
+commit = "b968e7c732a2f8579d58177b18c1538c047ade52"
 
 [[tasks]]
 id = "T-2242"
-state = "backlog"
+state = "completed"
 title = "Walk from a move up to the commands that reach it"
 description = "Changes src/flowgraph/about/domains_callers.py: with_commands takes the states of every term; every top-level function of the region, public and private, is a node, with who calls it, the calls resolved as today and the private names of a module too; from a move the walk goes up through its callers: a private function, and a public one whose return names a state of any term, is passed through to its own callers; the first public function that returns no state is named as the command and its callers are not followed; a function met twice for one move is passed once, so a cycle ends; no depth limit. Its module docstring says the walk. Changes src/flowgraph/about/domains_said.py: it passes states_of of the world, the names of the terms read once for it and for the relations. Changes tests/about/test_domains_callers.py: its helper passes the states; its nine tests are otherwise unchanged. Changes tests/about/test_domains_walk.py (new, written first and seen failing): the given of S-0394 and its cases, a cycle of private functions, a value thrown away inside a private function and inside a move on the way. Changes tests/functional/test_about_run_by_through.py (new, plain, no xfail mark, written first and seen failing): the seven cases of the criterion of S-0394 on its given repository, was_sent, which only compares, and main, which calls a command, among them.\nRead only: src/flowgraph/about/calls.py, src/flowgraph/about/imports.py, src/flowgraph/about/domains_world.py, src/flowgraph/about/domains_moves.py, tests/functional/test_about_run_by.py\nOut of bounds: the pages (the next Tasks); the text of the lines and the fold, which do not change; a call through a method."
 check = "uv run pytest -q tests/about/test_domains_walk.py tests/functional/test_about_run_by_through.py"
 expected_output = "created: tests/about/test_domains_walk.py and tests/functional/test_about_run_by_through.py, whose tests pass; changed: src/flowgraph/about/domains_callers.py, whose with_commands names the command that reaches a move through a private function or another move and none that returns a state, and src/flowgraph/about/domains_said.py, which passes the states."
 created = 2026-12-22 11:05:48+00:00
+started = 2026-12-22 11:10:54+00:00
+completed = 2026-12-22 11:13:39+00:00
+commit = "8ea0596c9aa4a123f2a38d37fc9642a5931733c8"
 
 [[tasks]]
 id = "T-2243"
-state = "backlog"
+state = "completed"
 title = "Describe the walk from a move to its commands in the reference and the domain model"
 description = "Changes docs/reference.md: the passage of fgraph about TERM --domains on the command of a move says a command calls the move or reaches it through a private function or another move and returns no state of any term; that the walk passes a private function and a function that returns a state to their callers and stops at the first public function that returns no state; and that a value thrown away or only compared leads nowhere. Changes docs/domain-model.md: the lines on a move of a domain and its command say the same in the words of the terms move and action, citing S-0394.\nRead only: src/flowgraph/about/domains_callers.py, tests/functional/test_page_links.py\nOut of bounds: the agents page and the guide (the last Task)."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"reaches the move through a private function or through another move\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"reaches it through a private function or through another move\""
 expected_output = "changed: docs/reference.md and docs/domain-model.md, which say a command is named whether it calls the move itself or reaches it through a private function or another move, and that a function that returns a state is none."
 created = 2026-12-22 11:05:52+00:00
+started = 2026-12-22 11:13:41+00:00
+completed = 2026-12-22 11:14:27+00:00
+commit = "ff50ddf21c1896e275e911440fc00ae63bcabd23"
 
 [[tasks]]
 id = "T-2244"
-state = "backlog"
+state = "completed"
 title = "Describe the walk from a move to its commands in the agents page and the vocabulary guide"
 description = "Changes docs/agents.md and docs/guides/vocabulary-and-business-model.md, the guide in prose only with no command added. The last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/calls.py, src/flowgraph/about/domains_callers.py, src/flowgraph/about/domains_said.py, src/flowgraph/about/domains_world.py, tests/about/test_calls.py, tests/about/test_domains_callers.py, tests/about/test_domains_states.py, tests/about/test_domains_walk.py, tests/functional/test_about_run_by_through.py, docs/reference.md and docs/domain-model.md.\nRead only: tests/functional/test_guides.py, tests/functional/test_agents.py, tests/functional/test_page_links.py\nOut of bounds: README.md; the other guides."
 check = "tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"themselves or through a private function or another move\" && tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"through a private function or another move; a function that returns a state is none\""
 expected_output = "changed: docs/agents.md, whose line of the tool about says the commands are named whether they call the move themselves or through a private function or another move, and docs/guides/vocabulary-and-business-model.md, whose paragraph on the states says the same and that a function that returns a state is none."
 created = 2026-12-22 11:05:55+00:00
+started = 2026-12-22 11:14:30+00:00
+completed = 2026-12-22 11:23:15+00:00
+commit = "4b820e289d38593944f222f590a641b9ad39f4c5"

@@ -1,11 +1,15 @@
-"""The commands that run a move: public functions of the region that call it (S-0393).
+"""The commands that run a move: public functions of the region that reach it (S-0393, S-0394).
 
 A command of a move is a public top-level function of any file of the source region that calls the
-move and returns no type of the family of the term. The call is of the name, resolved as S-0390
+move, directly or through other functions, and returns no state. The walk goes up from the move
+through its callers: a private function and a public one that returns a state of any term (a type of
+the family of a term, as the world of S-0390 has them) are passed through to what calls them; the
+first public function that returns no state is the command, and the walk stops there. A function
+met twice is passed once, which cuts a cycle. The call is of the name, resolved as S-0390
 resolves a name: to the module that binds it, or to the files a from-import names; or of an
 attribute of a module a from-import names, as `work_item.completed_work_item(...)`, resolved to
-the files of that module or package. A function that returns a type of the family, as a loader or a
-move built of moves, is none. Pure: the files are given as their texts.
+the files of that module or package. A call whose value is thrown away is no edge of the walk.
+Pure: the files are given as their texts.
 """
 
 from collections.abc import Mapping
@@ -70,29 +74,54 @@ def _calls(made: Caller, reading: Reading, world: World) -> set[tuple[str, str]]
     return found
 
 
-type Reached = tuple[Caller, set[tuple[str, str]], str]
+type Key = tuple[str, str]
+type Node = tuple[Caller, str]
+
+
+def _callers_by(read: list[Reading], world: World) -> tuple[dict[Key, Node], dict[Key, set[Key]]]:
+    """Each function of the region by its file and name, and for each function the functions that
+    call it."""
+    nodes: dict[Key, Node] = {}
+    callers: dict[Key, set[Key]] = {}
+    for each in read:
+        for made in each.callers:
+            here = (each.path, made.signature.name)
+            nodes[here] = (made, each.path)
+            for called in _calls(made, each, world):
+                callers.setdefault(called, set()).add(here)
+    return nodes, callers
 
 
 def with_commands(
-    actions: Mapping[str, Actions | None], read: list[Reading], texts: Mapping[str, str]
+    actions: Mapping[str, Actions | None],
+    read: list[Reading],
+    texts: Mapping[str, str],
+    states: frozenset[str],
 ) -> dict[str, Actions | None]:
     """The actions, each move with the commands that run it, sorted by domain then name."""
-    world = region_of(texts)
-    reached: list[Reached] = [
-        (made, _calls(made, each, world), each.path) for each in read for made in each.callers
-    ]
+    nodes, callers = _callers_by(read, region_of(texts))
     return {
         key: held
-        and replace(held, moves=tuple(_run(move, held.family, reached) for move in held.moves))
+        and replace(held, moves=tuple(_run(move, nodes, callers, states) for move in held.moves))
         for key, held in actions.items()
     }
 
 
-def _run(move: Action, family: frozenset[str], reached: list[Reached]) -> Action:
-    """The move with the commands that call it."""
-    commands = {
-        Command(made.signature.name, path.rpartition("/")[0])
-        for made, calls, path in reached
-        if (move.path, move.name) in calls and not family & set(made.signature.gives)
-    }
+def _run(
+    move: Action, nodes: dict[Key, Node], callers: dict[Key, set[Key]], states: frozenset[str]
+) -> Action:
+    """The move with the commands that reach it, found by walking up through its callers."""
+    seen: set[Key] = {(move.path, move.name)}
+    todo = list(seen)
+    commands: set[Command] = set()
+    while todo:
+        for key in callers.get(todo.pop(), ()):
+            if key in seen:
+                continue
+            seen.add(key)
+            made, path = nodes[key]
+            if not made.public or states & set(made.signature.gives):
+                todo.append(key)
+            else:
+                commands.add(Command(made.signature.name, path.rpartition("/")[0]))
     return replace(move, run_by=tuple(sorted(commands, key=lambda each: (each.domain, each.name))))

@@ -35,3 +35,12 @@ output = "the line says it relates to no other term"
 [[criterion.cases]]
 input = "a function whose signature names a type of a module that is the home of no term"
 output = "not listed"
+
+[[tasks]]
+id = "T-2227"
+state = "backlog"
+title = "Leave out the type parameters with no bound from the signatures of a module"
+description = "Changes src/flowgraph/about/signatures.py and tests/about/test_signatures.py, the test written first and seen failing. A type parameter with no bound, a ParamSpec and a TypeVarTuple included, names nothing in a signature; one with a bound still reads as its bound. Without it a name as the Id of Relations[Id] would be counted as a type no domain is found for.\nRead only: src/flowgraph/about/domains_moves.py\nOut of bounds: the imports and the relations (the next Tasks)."
+check = "uv run pytest -q tests/about/test_signatures.py -k no_bound"
+expected_output = "changed: src/flowgraph/about/signatures.py, whose signatures_of names no type for a type parameter with no bound, and tests/about/test_signatures.py, whose new test holds no_bound in its name and passes."
+created = 2026-12-22 09:02:24+00:00

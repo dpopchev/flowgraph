@@ -28,12 +28,13 @@ invariants = [
 
 [[tasks]]
 id = "T-2202"
-state = "backlog"
+state = "started"
 title = "Add the read of the homes of a term in the domains of the source region"
 description = "Changes src/flowgraph/about/domains.py (new) and tests/about/test_domains.py (new), the tests written first and seen failing. homes_of takes the term and the texts of the tracked Python files of the source folder and returns the domains that hold a home of the term, sorted by path. A home is a Python file or a folder under the source folder named after the term by the name rule of shortfall (normal); only the outermost folder counts, and a file inside a folder home is read as that folder's. A domain is the package that holds the home: a file home gives its parent folder, so a loose module of the top package gives the top package; a folder home is its own domain. The shape is the class named after the term with its fields in order, and the members of an Enum; a home with no such class holds none. A name that opens with an underscore or a dot anywhere in the path is skipped, a file that is not valid Python is a home with no class, and a file that is not Python is no home. It reuses ModelFile and types_of. The read prints nothing, so no page shows it. Tests: a file home, two domains sorted by path, a folder home that is its own domain, a depth beyond the top package, a loose module of the top package, a class of another name, the name rule (a hyphen, a trailing s), names with an underscore and files outside the source folder, invalid Python, a file that is not Python.\nRead only: src/flowgraph/about/modelled.py, src/flowgraph/about/model.py, src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/parts.py\nOut of bounds: the text of the listing, the flag and the tool (the next Tasks); the functions that return the term; any change to the name matching of fgraph about with no flag."
 check = "uv run pytest -q tests/about/test_domains.py"
 expected_output = "created: src/flowgraph/about/domains.py, with the pure function homes_of(term, texts) and the types Home and Domain, and tests/about/test_domains.py, whose tests pass."
 created = 2026-12-22 05:15:03+00:00
+started = 2026-12-22 05:16:16+00:00
 
 [[tasks]]
 id = "T-2203"

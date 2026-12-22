@@ -33,6 +33,7 @@ CLOSED = [
     pytest.param("across/term_document.py", "terms_output", id="terms_format"),
     pytest.param("shortfall/document.py", "shortfall_output", id="shortfall_format"),
     pytest.param("status/next.py", "_can_start", id="next_row"),
+    pytest.param("work_item/amend_criterion.py", "_spike_amended", id="spike_criterion"),
 ]
 
 

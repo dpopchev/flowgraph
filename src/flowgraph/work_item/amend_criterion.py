@@ -138,6 +138,8 @@ def _spike_amended(was: Hypothesis | Comparison, amendment: CriterionParts) -> C
             return was if options is None else make_comparison(options, measures or [])
         case Comparison():
             return make_comparison(kept(options, was.options), kept(measures, was.measures))
+        case _ as unreachable:
+            assert_never(unreachable)
 
 
 def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> Criterion:

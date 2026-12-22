@@ -6,9 +6,10 @@ term, read by the name rule of fgraph shortfall. The files are given as their te
 
 import re
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import PurePosixPath
 
+from flowgraph.about.domains_tex import TEXT, text_read
 from flowgraph.about.model import types_of
 from flowgraph.about.modelled import ModelFile
 from flowgraph.shortfall.modules import normal
@@ -35,13 +36,18 @@ class Home:
     A folder path ends with a slash; files holds, in path order, each module of the home with a
     class named after the term, and none when the home defines no such class. Then defined holds,
     in path order, the public classes its modules define, and unread the modules that are not valid
-    Python (S-0392).
+    Python (S-0392). A folder that holds text files has text set, with the headings then the labels
+    of its files, and code is False for one that holds no Python file (S-0396).
     """
 
     path: str
     files: tuple[ModelFile, ...]
     defined: tuple[str, ...] = ()
     unread: tuple[str, ...] = ()
+    headings: tuple[str, ...] = ()
+    labels: tuple[str, ...] = ()
+    text: bool = False
+    code: bool = True
 
 
 @dataclass(frozen=True)
@@ -66,6 +72,15 @@ def kept_paths(texts: Mapping[str, str]) -> list[tuple[str, ...]]:
         parts
         for parts in (PurePosixPath(path).parts for path in texts)
         if len(parts) > 1 and parts[-1].endswith(".py") and _kept(parts)
+    )
+
+
+def read_paths(texts: Mapping[str, str]) -> list[tuple[str, ...]]:
+    """The parts of the paths of the .py and .tex files of the regions that are read, sorted."""
+    return sorted(
+        parts
+        for parts in (PurePosixPath(path).parts for path in texts)
+        if len(parts) > 1 and parts[-1].endswith((".py", TEXT)) and _kept(parts)
     )
 
 
@@ -118,20 +133,26 @@ def homes_of(term: str, texts: Mapping[str, str]) -> list[Domain]:
     """The domains that hold a home of the term, by path, each with its homes, from the texts.
 
     The texts are by path from the top of the work tree, every file git tracks in a region. Only
-    .py files are read; a name starting with _ or . is skipped, a file in a folder named after
-    the term is read as that folder's, and a file that is not valid Python holds no class. A
-    loose module of the top package, or of a region when it holds no one top package, is its own
-    domain.
+    .py files are read, and the .tex files of a folder named after the term; a name starting with
+    _ or . is skipped, a file in a folder named after the term is read as that folder's, and a
+    file that is not valid Python holds no class. A loose module of the top package, or of a region
+    when it holds no one top package, is its own domain.
     """
     wanted = name_of(term)
     paths = kept_paths(texts)
     tops = top_packages(paths)
-    folders = _folders(wanted, paths)
+    read = read_paths(texts)
+    folders = _folders(wanted, read)
     held: dict[str, list[Home]] = {}
     for folder in sorted(folders):
-        files = ["/".join(parts) for parts in paths if parts[: len(folder)] == folder]
+        under = ["/".join(parts) for parts in read if parts[: len(folder)] == folder]
+        files = [each for each in under if each.endswith(".py")]
         path = "/".join(folder)
-        held.setdefault(path, []).append(_home(term, path + "/", files, texts))
+        home = _home(term, path + "/", files, texts)
+        if len(files) < len(under):
+            headings, labels = text_read([each for each in under if each.endswith(TEXT)], texts)
+            home = replace(home, headings=headings, labels=labels, text=True, code=bool(files))
+        held.setdefault(path, []).append(home)
     for parts in paths:
         if name_of(PurePosixPath(*parts).stem) != wanted:
             continue

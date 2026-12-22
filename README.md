@@ -37,6 +37,11 @@ fgraph does six things. Each line says what you can do and links to where it is 
 - [Working with AI agents](docs/guides/working-with-ai-agents.md): hand a work item to an agent as a brief, and give it fgraph as tools.
 - [Teams and releases](docs/guides/teams-and-releases.md): compute the next version of `main` from the work completed, tag it, and share the record of a team through git.
 
+Beyond the six, `fgraph about TERM --domains` reads a term across the code and the text of a
+repository: where each domain defines it, a module with its class and fields or a folder of text
+files with its headings and labels, its states with the commands that run them, and what relates it
+to other terms.
+
 ## Usage
 
 Everything below runs in order, in one shell, in an empty directory, and a test

@@ -19,7 +19,8 @@ from flowgraph.term import is_term_name
 
 
 def read_listed(root: Path, paths: list[str]) -> dict[str, str]:
-    """Adapter: the text of each Python file listed, by path; a link or an unreadable file is "".
+    """Adapter: the text of each .py and .tex file listed, by path; "" for a link or a file that
+    cannot be read.
 
     The paths are those git tracks, so build output the disk holds is never read.
     """
@@ -29,7 +30,7 @@ def read_listed(root: Path, paths: list[str]) -> dict[str, str]:
         try:
             texts[path] = (
                 target.read_text(encoding="utf-8")
-                if path.endswith(".py") and not target.is_symlink()
+                if path.endswith((".py", ".tex")) and not target.is_symlink()
                 else ""
             )
         except OSError, ValueError:

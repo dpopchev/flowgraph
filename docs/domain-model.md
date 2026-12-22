@@ -1067,6 +1067,12 @@ its count and each linked item is one line, its id, its bucket and its title.
   as a file, with no class named after it, as `model`, is read as a role of a package and left
   out with one line that says so (S-0392). A home with no class named after the term lists the
   classes it defines, and a loose module of the top package is its own domain.
+  The folder of text files named after the term is its own domain too (S-0396, Q-0033#2), the
+  outermost one of a region, with a number prefix dropped, and a folder inside it is no second
+  domain: its definition is thin, the headings of its `.tex` files, `\chapter`, `\section`,
+  `\subsection`, then their `\label`, each in path order with a comment stripped and folded at 10,
+  and it has no states. A folder with `.tex` and `.py` files is one domain that shows both reads.
+  A folder named after the term that holds no `.tex` and no `.py` file is no domain.
   After the blocks, two lines tell what the names hide, and never merge them (S-0388, Q-0033#2):
   one line when the class named after the term has different field names in its domains, and one
   line a match when its fields in a domain are those of a class of another name in another domain,

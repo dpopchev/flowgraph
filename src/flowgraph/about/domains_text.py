@@ -13,9 +13,8 @@ from flowgraph.about.domains_relations import Relations
 from flowgraph.about.domains_relations_text import relation_json, relation_text
 from flowgraph.about.domains_role import Role
 from flowgraph.about.domains_shape import Shapes
+from flowgraph.about.domains_tex_text import FIRST, text_json, text_lines
 from flowgraph.about.model import ModelMember, ModelType
-
-FIRST = 10
 
 
 def _member_text(member: ModelMember) -> str:
@@ -36,13 +35,17 @@ def _type_lines(path: str, made: ModelType, home: Home) -> str:
 
 
 def _home_text(term: str, home: Home) -> str:
-    """The home, then its classes named after the term, or the line that it holds none."""
+    """The home, its headings and labels when it holds text files, then its classes named after
+    the term, or the line that it holds none; a folder of text alone has no line about classes."""
+    said = f"      home  {home.path}\n{text_lines(home)}"
+    if not home.code:
+        return said
     classes = "".join(
         _type_lines(each.path, made, home) for each in home.files for made in each.types
     )
     if classes:
-        return f"      home  {home.path}\n{classes}"
-    return f"      home  {home.path}\n        no class named {term}\n{_defined_text(home)}"
+        return said + classes
+    return f"{said}        no class named {term}\n{_defined_text(home)}"
 
 
 def _defined_text(home: Home) -> str:
@@ -167,6 +170,7 @@ def domains_json(
                 "homes": [
                     {
                         "path": home.path,
+                        **text_json(home),
                         "defined": list(home.defined[:FIRST]),
                         "defined_folded": max(len(home.defined) - FIRST, 0),
                         "types": [

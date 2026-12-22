@@ -31,45 +31,60 @@ invariants = [
 
 [[tasks]]
 id = "T-2254"
-state = "backlog"
+state = "completed"
 title = "Add the read of the headings and labels of a text file"
 description = "Creates src/flowgraph/about/domains_tex.py, pure: uncommented (a percent sign to the end of the line is dropped, an escaped one is kept), headings_of (the commands chapter, section and subsection, starred or with a short title in brackets; a title keeps its inner braces and has its spaces folded; paragraph and subsubsection are no heading), labels_of (the command label) and text_read, which gives both for one text.\nCreates tests/about/test_domains_tex.py, written first and seen failing: one case for each of the above, a heading and a label inside a comment, a label after an escaped percent sign.\nA sample of the whole Story is the patch the coordinator names in the spawn; it is read, never applied whole.\nRead only: src/flowgraph/about/domains.py\nOut of bounds: every other file of the source; the references and the inputs between folders (S-0391); the pages."
 check = "uv run pytest -q tests/about/test_domains_tex.py"
 expected_output = "created: src/flowgraph/about/domains_tex.py, which gives the headings and the labels of the text of a file with its comments stripped; its tests pass in tests/about/test_domains_tex.py."
 created = 2026-12-22 16:32:01+00:00
+started = 2026-12-22 16:33:13+00:00
+completed = 2026-12-22 16:34:40+00:00
+commit = "0fcea2c087a498e85835973ad251b48d06984659"
 
 [[tasks]]
 id = "T-2255"
-state = "backlog"
+state = "completed"
 title = "Add the folder of text files to the homes of a term"
 description = "Changes src/flowgraph/about/domains.py: the value Home gains four fields, each with a default so no constructor of today breaks (its headings, its labels, whether it holds text, whether it holds code); a new read_paths gives the Python files and the text files of the regions, kept by the same rule of names, and homes_of finds the folders through it, so a folder of text files is seen; kept_paths stays Python alone, since the top packages, the shapes, the moves and the role read it. The text files of a folder inside the folder of a domain count toward that domain, in path order, and that inner folder is no second domain. A folder named after the term that holds no text file and no Python file is no domain. The file stays at 250 lines or fewer.\nChanges src/flowgraph/about/domains_role.py: a domain is left out as a role only when none of its homes holds a class named after the term and none holds text.\nCreates tests/about/test_domains_tex_homes.py, written first and seen failing: a folder of text as one domain with its headings then its labels, the inner folder, a folder of images alone, a folder with both text and Python as one home, and a domain of text alone kept by the role rule.\nRead only: src/flowgraph/about/domains_tex.py, src/flowgraph/about/domains_world.py, src/flowgraph/about/domains_shape.py, src/flowgraph/about/domains_moves.py\nOut of bounds: what the listing prints (the next Task); the pages; the references between folders (S-0391)."
 check = "uv run pytest -q tests/about/test_domains_tex_homes.py"
 expected_output = "changed: src/flowgraph/about/domains.py, whose homes list a folder of text files named after the term as one domain with its headings and labels, and src/flowgraph/about/domains_role.py, which keeps a domain of text alone; its tests pass in tests/about/test_domains_tex_homes.py."
 created = 2026-12-22 16:32:19+00:00
+started = 2026-12-22 16:34:48+00:00
+completed = 2026-12-22 16:39:32+00:00
+commit = "22e5554d63352ff4146cb0f2a889d454fbc53c6f"
 
 [[tasks]]
 id = "T-2256"
-state = "backlog"
+state = "completed"
 title = "Print the headings and labels of a text folder in the listing of the domains"
 description = "Creates src/flowgraph/about/domains_tex_text.py: the lines of a text home under its home line, the word headings and then each heading on a line of its own, a line N more headings after the first 10, then the word labels and its lines the same way; a list that is empty is left out, and a folder with neither says no heading and no label.\nChanges src/flowgraph/about/domains_text.py (it calls the new module for a home that holds text; in a folder with both reads the text lines come first, then the classes as today or the line of no class with what the home defines; a home of text alone prints no line of no class, no states and no relates; the file stays at 250 lines or fewer) and src/flowgraph/about/domains_said.py (the text files of the regions are read beside the Python ones; with --format json every home holds the keys headings, labels, headings_folded and labels_folded, empty for a home of Python alone).\nCreates tests/about/test_domains_tex_text.py and tests/functional/test_about_text_domains.py, written first and seen failing. The functional test builds the made-up repository of the Given (a folder chapters with 10_search, which holds a folder of figures with one text file and one image, and 20_validity; a folder lib with a package and its module search; the regions set to chapters and lib) and holds one test for each of the six invariants of S-0396, the fold at 10, the comment and the ignored text file among them.\nRead only: src/flowgraph/about/domains.py, src/flowgraph/about/domains_tex.py, tests/functional/test_about_regions.py, tests/functional/fake_git.py\nOut of bounds: the pages and README.md (the next two Tasks); the references and the inputs between folders (S-0391); the shapes two domains share, which read classes alone."
 check = "uv run pytest -q tests/about/test_domains_tex_text.py tests/functional/test_about_text_domains.py"
 expected_output = "created: src/flowgraph/about/domains_tex_text.py, and changed: src/flowgraph/about/domains_text.py and src/flowgraph/about/domains_said.py, so fgraph about TERM --domains prints the block of a text folder, as text and as JSON, and reads the text files of the regions; its tests pass in tests/about/test_domains_tex_text.py and tests/functional/test_about_text_domains.py."
 created = 2026-12-22 16:32:20+00:00
+started = 2026-12-22 16:39:39+00:00
+completed = 2026-12-22 16:43:46+00:00
+commit = "8d3fae33140bd7a42f979717de70089366bc33e6"
 
 [[tasks]]
 id = "T-2257"
-state = "backlog"
+state = "completed"
 title = "Describe the text folder in the reference page, the domain model and the agents page"
 description = "Changes docs/reference.md: in the section of fgraph about TERM --domains, a paragraph that opens A folder of text files is read too, with the rule (the outermost folder of a region named after the term, the files that end in tex, the three heading commands and the label command, comments left out), the fold at 10, the keys of the JSON, the line of a folder with neither, and one example block of the listing of a made-up repository, cut to two headings and two labels.\nChanges docs/domain-model.md: in the paragraph of the listing of the domains, the sentences that open The folder of text files named after the term is its own domain too, with what counts toward it (the text files of a folder inside it) and what is no domain (a folder with no text file and no Python file).\nChanges docs/agents.md: the line of the tool about says that with domains true it gives for a folder of text files named after it its headings and its labels.\nRead only: tests/functional/test_agents.py, tests/functional/test_page_links.py, tests/across/test_keys_in_docs.py, tests/functional/test_reference_headings.py, src/flowgraph/about/domains_tex_text.py\nOut of bounds: README.md and the guides (the last Task); the references between folders (S-0391); the contents of any real repository, which never enter a page."
 check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"A folder of text files is read too\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"The folder of text files named after the term is its own domain too\" && tr -d \"\\140\" < docs/agents.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"for a folder of text files named after it its headings and its labels\""
 expected_output = "changed: docs/reference.md, docs/domain-model.md and docs/agents.md, which say a folder of text files named after the term is a domain shown with its headings and its labels."
 created = 2026-12-22 16:32:37+00:00
+started = 2026-12-22 16:43:54+00:00
+completed = 2026-12-22 16:45:52+00:00
+commit = "45fa0a7eb60e9c6cc725e5793b80ad4e5389fd75"
 
 [[tasks]]
 id = "T-2258"
-state = "backlog"
+state = "completed"
 title = "Describe the text folder in the vocabulary guide and name the listing in the README"
 description = "Changes docs/guides/vocabulary-and-business-model.md: in the section of the listing of the domains, a paragraph that opens A folder of text files named after the term, as 10_search, and a text block of what the listing prints for the made-up repository of the Story, written as S-0348#2 has a guide.\nChanges README.md: one short paragraph after the six bullets of the features and before the usage, no bullet of its own, which says fgraph about TERM --domains reads a term across the code and the text of a repository: where each domain defines it, its states with the commands that run them, and what relates it to other terms. The test of the README counts six bullets and plain ASCII, which a paragraph keeps.\nThe last Task: its commit runs the gate, so it also names the files of the earlier Tasks, changed here only to fix what the gate refuses: src/flowgraph/about/domains_tex.py, src/flowgraph/about/domains.py, src/flowgraph/about/domains_role.py, src/flowgraph/about/domains_text.py, src/flowgraph/about/domains_tex_text.py, src/flowgraph/about/domains_said.py, tests/about/test_domains_tex.py, tests/about/test_domains_tex_homes.py, tests/about/test_domains_tex_text.py, tests/functional/test_about_text_domains.py, docs/reference.md, docs/domain-model.md and docs/agents.md.\nRead only: tests/functional/test_readme.py, tests/functional/test_guides.py\nOut of bounds: the other guides; the references between folders (S-0391); the contents of any real repository, which never enter a page."
 check = "tr -d \"\\140\" < docs/guides/vocabulary-and-business-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"A folder of text files named after the term, as 10_search\" && tr -d \"\\140\" < README.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"fgraph about TERM --domains reads a term across the code and the text of a repository\""
 expected_output = "changed: docs/guides/vocabulary-and-business-model.md, which shows the listing of a made-up repository of text, and README.md, which names fgraph about TERM --domains among what fgraph does."
 created = 2026-12-22 16:32:38+00:00
+started = 2026-12-22 16:45:59+00:00
+completed = 2026-12-22 16:59:37+00:00
+commit = "e816fc7a33ead1c0546b0d131ded2ac4aeb86b85"

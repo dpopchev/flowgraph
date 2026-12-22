@@ -36,13 +36,15 @@ commit = "acd409c964021182a13c01ed7711249c6cb0f817"
 
 [[tasks]]
 id = "T-2275"
-state = "started"
+state = "completed"
 title = "Replace the Literal reply of a Spike with a StrEnum of the criterion"
 description = "Changes src/flowgraph/criterion/model.py: Reply becomes a StrEnum of yes and no; the union with no reply stays. The Enum lives in the package of the criterion, which imports no other package, so every package that needs it reads it with no cycle.\nChanges src/flowgraph/criterion/settle.py (the answer given is built as a member, the refusal text of today kept), src/flowgraph/criterion/parts.py (the word is written by its value), src/flowgraph/held/criterion_file.py (the answer of the held file is typed by the Enum), src/flowgraph/status/done.py (the set Answer of a step keeps its three words, yes and no read from Reply) and src/flowgraph/tracker/last.py (the flag reads its two words from Reply).\nAdds tests/criterion/test_reply_enum.py, written first and seen failing.\nChanges tests/criterion/test_run_line.py, tests/work_item/test_work_item_answer.py, tests/work_item/test_work_item_hypothesis.py, tests/work_item/test_work_item_evidence.py (a quoted word given to a constructor is the member) and tests/functional/lifecycle_code.py (the answers of a Spike are read from the members); no expected text changes.\nNothing printed and nothing written to a file of the record changes.\nRead only: src/flowgraph/held/file.py, src/flowgraph/work_item/held_settle.py, src/flowgraph/criterion/__init__.py\nOut of bounds: the arguments of the tools of fgraph mcp (U-0149); src/flowgraph/work_item/verification.py (the next Task); the answer of a Risk, which is another set."
 check = "uv run pytest -q tests/criterion/test_reply_enum.py"
 expected_output = "changed: src/flowgraph/criterion/model.py, which holds the Enum Reply of yes and no, used by the settling of a Spike, its held file, the done step and the flag of the tracker; new: tests/criterion/test_reply_enum.py."
 created = 2026-12-22 19:01:38+00:00
 started = 2026-12-22 19:04:21+00:00
+completed = 2026-12-22 19:16:07+00:00
+commit = "6fbb4e78f865e0d2c499e71ad2a7bb672e7b456e"
 
 [[tasks]]
 id = "T-2276"

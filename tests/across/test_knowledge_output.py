@@ -7,8 +7,6 @@ from typing import NoReturn
 import pytest
 
 from flowgraph.across.knowledge_document import (
-    JSON,
-    TEXT,
     KnowledgeFormatError,
     knowledge_json,
     knowledge_output,
@@ -16,6 +14,7 @@ from flowgraph.across.knowledge_document import (
 from flowgraph.across.knowledge_list import listed_knowledge, show_knowledge
 from flowgraph.criterion import make_scenario
 from flowgraph.knowledge import DECISION, make_knowledge_line
+from flowgraph.output_format import OutputFormat
 from flowgraph.store.queue import make_queue
 from flowgraph.store.store import FeatureStore, Store, TermStore
 from flowgraph.story import (
@@ -103,10 +102,10 @@ def test_the_lines_of_two_decisions_noted_at_one_time_are_listed_newest_first() 
 
 
 def test_the_json_output_is_the_json_of_the_lines_listed_for_the_same_options() -> None:
-    assert knowledge_output(JSON, "decision", None, HELD) == knowledge_json(
+    assert knowledge_output(OutputFormat.JSON, "decision", None, HELD) == knowledge_json(
         listed_knowledge("decision", None, HELD)
     )
 
 
 def test_the_text_output_is_the_text_show_knowledge_prints() -> None:
-    assert knowledge_output(TEXT, None, None, HELD) == show_knowledge(None, None, HELD)
+    assert knowledge_output(OutputFormat.TEXT, None, None, HELD) == show_knowledge(None, None, HELD)

@@ -14,11 +14,8 @@ from flowgraph.across.knowledge_list import KnowledgeEntry, listed_knowledge, sh
 from flowgraph.across.knowledge_sided import chosen_side
 from flowgraph.across.knowledge_unreached import pending_items, unreached_entries, unreached_text
 from flowgraph.knowledge.model import knowledge_fields
+from flowgraph.output_format import OutputFormat
 from flowgraph.store.store import Store
-
-# The two formats of knowledge; the first is the default.
-TEXT = "text"
-JSON = "json"
 
 type Part = dict[str, Any]
 
@@ -32,9 +29,10 @@ def chosen_knowledge_format(format_: str) -> str:
 
     Raises KnowledgeFormatError naming the word and the two formats when it is neither.
     """
-    if format_ not in (TEXT, JSON):
+    if format_ not in (OutputFormat.TEXT, OutputFormat.JSON):
         raise KnowledgeFormatError(
-            f"--format {format_!r} is not {TEXT} or {JSON}, the two formats of knowledge"
+            f"--format {format_!r} is not {OutputFormat.TEXT} or {OutputFormat.JSON}, "
+            "the two formats of knowledge"
         )
     return format_
 
@@ -77,9 +75,11 @@ def knowledge_output(
             listed_knowledge(kind, about, store, search, True, mark), pending_items(store)
         )
         return (
-            knowledge_json(found) if chosen == JSON else unreached_text(found, kind, search, zone)
+            knowledge_json(found)
+            if chosen == OutputFormat.JSON
+            else unreached_text(found, kind, search, zone)
         )
-    if chosen == JSON:
+    if chosen == OutputFormat.JSON:
         return knowledge_json(
             listed_knowledge(kind, about, store, search, live, mark, side, unplaced)
         )

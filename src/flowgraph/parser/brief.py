@@ -2,7 +2,7 @@
 
 import argparse
 
-from flowgraph.brief.document import JSON, TEXT
+from flowgraph.output_format import OutputFormat
 from flowgraph.parser.base import Commands, new_command
 
 
@@ -16,9 +16,9 @@ def brief_command(commands: Commands) -> argparse.ArgumentParser:
     brief.add_argument("id", metavar="ID", help="the id of the work item, in any state")
     brief.add_argument(
         "--format",
-        default=TEXT,
+        default=OutputFormat.TEXT,
         metavar="FORMAT",
-        help=f"the format it prints: {TEXT}, the default, or {JSON}",
+        help=f"the format it prints: {OutputFormat.TEXT}, the default, or {OutputFormat.JSON}",
     )
     brief.add_argument(
         "--not-named",

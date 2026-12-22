@@ -18,6 +18,22 @@ pytestmark = pytest.mark.edge  # each test reads the files of the package on the
 # The words of the formats: the one place a test writes them out is the Enum itself.
 WORDS = frozenset(member.value for member in OutputFormat)
 
+# The Enum itself, the lone constant json of the graph, which takes no other format, and the words
+# text and json that name no format: the part of a line a said() names, a key of the configuration
+# and the word of a name that is no term. The tools of fgraph mcp stay as they are (another item).
+OTHER = frozenset(
+    {
+        "output_format.py",
+        "graph/view.py",
+        "knowledge/model.py",
+        "work_item/progress.py",
+        "work_item/verification.py",
+        "record/config_text.py",
+        "parser/bare_name.py",
+    }
+)
+OUTSIDE = ("mcp/",)
+
 
 def in_modules(*names: str) -> dict[str, list[int]]:
     """The lines that write a format in each of the modules under src/flowgraph, by module."""
@@ -64,6 +80,36 @@ def test_status_show_flow_and_the_modules_that_read_them_write_no_format() -> No
         )
         == {}
     )
+
+
+def test_brief_about_and_knowledge_write_no_format() -> None:
+    assert (
+        in_modules(
+            "brief/document.py",
+            "brief/read.py",
+            "brief/not_named.py",
+            "about/document.py",
+            "about/through.py",
+            "about/several.py",
+            "about/said.py",
+            "about/domains_said.py",
+            "across/knowledge_document.py",
+            "parser/brief.py",
+            "parser/about_command.py",
+            "parser/knowledge.py",
+        )
+        == {}
+    )
+
+
+def test_no_module_of_the_source_writes_a_format() -> None:
+    names = sorted(
+        path.relative_to(PACKAGE).as_posix()
+        for path in PACKAGE.rglob("*.py")
+        if path.relative_to(PACKAGE).as_posix() not in OTHER
+        and not path.relative_to(PACKAGE).as_posix().startswith(OUTSIDE)
+    )
+    assert in_modules(*names) == {}
 
 
 def test_terms_shortfall_and_their_parsers_write_no_format() -> None:

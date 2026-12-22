@@ -11,11 +11,11 @@ import json
 from collections.abc import Sequence
 from pathlib import Path
 
-from flowgraph.brief.document import JSON
 from flowgraph.brief.model import Brief
 from flowgraph.development.checkout_dirty import dirty_checkout
 from flowgraph.development.commit import OpenGit
 from flowgraph.development.named_files import files_not_named
+from flowgraph.output_format import OutputFormat
 from flowgraph.work_item import STARTED
 
 NO_STARTED_TASK = "{id} has no started Task: --not-named reads the brief of the Task started"
@@ -56,7 +56,7 @@ def not_named_of(brief: Brief, record: Path, open_git: OpenGit) -> list[str]:
 
 def not_named_document(files: Sequence[str], format_: str) -> str:
     """The files each on its line, empty for none, or as a JSON list when the format is json."""
-    if format_ == JSON:
+    if format_ == OutputFormat.JSON:
         return json.dumps(list(files)) + "\n"
     return "".join(f"{file}\n" for file in files)
 

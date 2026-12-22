@@ -10,7 +10,7 @@ data and writes nothing.
 from datetime import UTC, tzinfo
 from pathlib import Path
 
-from flowgraph.about.document import JSON, TEXT, chosen_about_format
+from flowgraph.about.document import chosen_about_format
 from flowgraph.about.file import is_file_here, is_governed
 from flowgraph.about.rules import Rules, RuleTerm, rules_json, rules_text
 from flowgraph.about.term import term_json, term_rules, term_text
@@ -23,6 +23,7 @@ from flowgraph.across.relation_depends import record_standing
 from flowgraph.across.term_reach import terms_reached
 from flowgraph.development.commit import OpenGit
 from flowgraph.item.id import ItemIdError, id_spelled, parse_shown_id
+from flowgraph.output_format import OutputFormat
 from flowgraph.relation import waits_through
 from flowgraph.status.rows import held_rows_by_id
 from flowgraph.store.store import HELD_KINDS, Store
@@ -46,7 +47,7 @@ def through_item(
     store: Store,
     directory: Path,
     open_git: OpenGit,
-    format_: str = TEXT,
+    format_: str = OutputFormat.TEXT,
     zone: tzinfo = UTC,
 ) -> str:
     """What the work item waits for through depends on, as text or as JSON.
@@ -78,7 +79,7 @@ def through_item(
     )
     kinds = {kind.prefix: kind.noun.lower() for kind in HELD_KINDS}
     waits = Waits(detail.id, kinds[detail.id.partition("-")[0]], detail.title, waiting)
-    return waits_json(waits) if chosen == JSON else waits_text(waits)
+    return waits_json(waits) if chosen == OutputFormat.JSON else waits_text(waits)
 
 
 def _is_file(text: str, store: Store, directory: Path, open_git: OpenGit) -> bool:
@@ -97,7 +98,7 @@ def _term(name: str, store: Store, chosen: str, zone: tzinfo) -> str:
     """The live lines that are not open about the term and the terms above it, as text or JSON."""
     held = {each: store.terms.load_term(each) for each in store.terms.find_term_names()}
     rules = term_rules(name, settled(collected(store)), held, held_rows_by_id(store).values())
-    return term_json(rules) if chosen == JSON else term_text(rules, zone)
+    return term_json(rules) if chosen == OutputFormat.JSON else term_text(rules, zone)
 
 
 def _rules(
@@ -120,7 +121,7 @@ def _rules(
         if each.name in held
     )
     rules = Rules(text, tuple(governed), reached)
-    return rules_json(rules) if chosen == JSON else rules_text(rules, zone)
+    return rules_json(rules) if chosen == OutputFormat.JSON else rules_text(rules, zone)
 
 
 def _line_touched(text: str, store: Store, chosen: str, zone: tzinfo) -> str:
@@ -133,4 +134,4 @@ def _line_touched(text: str, store: Store, chosen: str, zone: tzinfo) -> str:
             f"{text} is no knowledge line of the record: "
             "fgraph knowledge lists each line with its ref"
         )
-    return touched_json(touched) if chosen == JSON else touched_text(touched, zone)
+    return touched_json(touched) if chosen == OutputFormat.JSON else touched_text(touched, zone)

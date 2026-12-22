@@ -13,7 +13,7 @@ from datetime import UTC, tzinfo
 from pathlib import Path
 from textwrap import indent
 
-from flowgraph.about.document import JSON, chosen_about_format, entry_part
+from flowgraph.about.document import chosen_about_format, entry_part
 from flowgraph.about.file import is_governed, is_touched
 from flowgraph.about.rules import Rules, RuleTerm
 from flowgraph.about.term import terms_above
@@ -24,6 +24,7 @@ from flowgraph.across.knowledge_settled import settled
 from flowgraph.across.term_reach import terms_reached
 from flowgraph.development.commit import OpenGit
 from flowgraph.item.id import ItemIdError, parse_shown_id
+from flowgraph.output_format import OutputFormat
 from flowgraph.store.store import HELD_KINDS, Store
 from flowgraph.term import is_term_name
 
@@ -128,7 +129,11 @@ def several_about(
     """
     chosen = chosen_about_format(format_)
     read, rules = several_rules(ids, store, directory, open_git)
-    return several_json(ids, read, rules) if chosen == JSON else several_text(read, rules, zone)
+    return (
+        several_json(ids, read, rules)
+        if chosen == OutputFormat.JSON
+        else several_text(read, rules, zone)
+    )
 
 
 def several_text(read: Asked, rules: Rules, zone: tzinfo = UTC) -> str:

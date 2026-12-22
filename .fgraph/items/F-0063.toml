@@ -118,3 +118,13 @@ about = [
 supersedes = [
     "F-0063#7",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "main is released as the next minor once F-0063 is closed, by the coordinator from the checkout: the tag pushed with main to origin and the program installed on this machine. Its open findings are answered before the close: the cost of the listing (F-0063#8), the relations held in data (F-0063#6) and the shapes no term names (F-0063#4) are each filed as a work item in the Backlog, after the items already there; the word variant (Q-0033#3) stays out of the vocabulary until the developer needs it. One run of the tracker tools of fgraph mcp on the real tracker, from a throwaway repository with the keys of the tech-base repository and its own item set to Removed after, is asked the same day. Not taken: holding the release for the Enum items and U-0142, which change nothing a command prints. Decided by the developer on 2026-12-22 (go with all suggestions)."
+noted = 2026-12-22 16:29:33+00:00
+side = "process"
+about = [
+    "release",
+    "feature",
+]

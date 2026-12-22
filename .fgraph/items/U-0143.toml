@@ -1,0 +1,21 @@
+id = "U-0143"
+state = "backlog"
+title = "The complexity of a work item and the answer yes or no are each one Enum in the core"
+description = "Decided by the developer on 2026-12-22 (yes), from the review of the closed sets of flowgraph against the modeling rule of the developer (U-0142#1): an Enum for a closed set of words, a StrEnum where the member is also the word of a file; never a Literal of several members. These three are the breaks in core types. The answer of a Risk (RiskAnswer) is another set and stays. Whether Answer moves to the package of the criterion, so the core does not read a module of status, is for the drafter, shown with the imports. Left out: the arguments of the tools of fgraph mcp and the edge models of the held files that take these words as a Literal, which wait on a measurement of the size of the listed tools (U-0142#1); the fields of view rows, which stay str, since a view reads primitives."
+about = [
+    "model",
+    "complexity",
+    "answer",
+]
+complexity = "medium"
+created = 2026-12-22 09:51:37+00:00
+
+[criterion]
+given = "flowgraph on main, where the complexity is a Literal of three words (Complexity of src/flowgraph/work_item/complexity.py) and yes and no are a Literal twice (Verdict of src/flowgraph/work_item/verification.py, Reply of src/flowgraph/criterion/model.py) beside the Enum Answer of src/flowgraph/status/done.py, and a record with a Story in Backlog and a completed one"
+when = "fgraph add story with --complexity, fgraph amend ID --complexity WORD, fgraph verify ID --yes TEXT and --no TEXT, and fgraph show ID are run, and the gate"
+invariants = [
+    "Each command prints what it printed and writes the same content of the files of the record, for low, medium and high and for yes and no",
+    "A complexity that is none of the three words, and an answer that is neither yes nor no, are refused with the line of today and exit 2, nothing written",
+    "The complexity is one Enum and yes and no one Enum, each the type of the core fields that hold it; no Literal of more than one member is left in the three modules named",
+    "The gate passes with no expected text of a test changed",
+]

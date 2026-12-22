@@ -128,3 +128,22 @@ created = 2026-12-22 09:03:26+00:00
 started = 2026-12-22 09:14:45+00:00
 completed = 2026-12-22 09:23:27+00:00
 commit = "efe444299e6b7e07814f9bd74f10be1fd5f41d0a"
+
+[[knowledge]]
+kind = "decision"
+text = "A function relates two terms when its signature names a type of each, and for a relation a type of a term is its family (S-0389#1) with the classes and aliases of its homes whose name holds the word of the term, as WorkItemId: an id carries the relation, where for a change of state it is noise. Why: on flowgraph the class named after the term alone finds no relation at all, the family finds 6 functions for work-item and misses the 14 that carry ids, and every class of the home adds false ones (a type shared from another folder); the family with the word rule finds 25, the ones a developer names. A name of a signature is resolved to the file that defines it through the from-imports of its module; a name from outside the source folder or a builtin is a type of no term; a name nothing binds is left out and counted. fgraph about TERM --domains prints under the block of a domain with a class named after the term the line relates, a term with the count of the names imported from its homes and its functions, the line related by for each other domain whose functions name a type of this term, and relates to no other term for neither; 10 terms, 5 functions a term and 10 domains are shown, then a count; another term homed in the same domain is related with 0 names imported. Not read: a relation held by a field or by an id in a row with no function, as a Feature to its work items; a plain import of a module; a relation term of the vocabulary. The word rule may match a longer class name by accident; none is found on flowgraph. Rests on Q-0033#2. Decided by the coordinator on 2026-12-22 from the draft of S-0390, for the review of the developer; landed with S-0390."
+noted = 2026-12-22 09:33:34+00:00
+mark = "standing"
+side = "project"
+about = [
+    "term",
+    "domain",
+    "action",
+    "model",
+]
+governs = [
+    "src/flowgraph/about/domains_relations.py",
+    "src/flowgraph/about/domains_world.py",
+    "src/flowgraph/about/domains_relations_text.py",
+    "src/flowgraph/about/imports.py",
+]

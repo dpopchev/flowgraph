@@ -10,12 +10,12 @@ complexity = "medium"
 created = 2026-12-22 16:30:00+00:00
 
 [criterion]
-given = "A record whose started work item changed three files that one standing line governs and one file that a second standing line governs, every Task of it completed"
+given = "A record whose started work item changed three files that one standing line governs by their three paths and one file that a second standing line governs, every Task of it completed"
 when = "fgraph land of that work item is run"
 invariants = [
-    "The landing prints two governed lines, where it printed four: the first names the ref of the first standing line once, then its three files, then keep it or replace it and its summary",
-    "The second line reads as the line of one file reads today",
-    "A line that governs more than five changed files names the first five and a count of the rest",
+    "The landing prints two governed lines, where it printed four: the first names the ref of the first standing line once, then the three paths it governs that the work changed, then keep it or replace it and its summary",
+    "The second line reads as the line of one file reads today, and a folder a standing line governs is named as the folder, once, as today",
+    "A line with more than five such paths names the first five and a count of the rest, as and 2 more, and one with exactly five names no count",
     "A landing that changes no governed file prints no governed line, and the lines keep their place after the run lines and before the push",
     "fgraph brief and fgraph about print the lines that govern a file as they did",
 ]

@@ -59,3 +59,12 @@ description = "Changes src/flowgraph/mcp/reads.py: the arguments of the tool abo
 check = "uv run pytest -q tests/mcp/reads/test_about_domains_tool.py tests/mcp/tools/test_listed_size.py"
 expected_output = "created: tests/mcp/reads/test_about_domains_tool.py, whose tests pass; changed: src/flowgraph/mcp/reads.py, whose tool about takes domains and answers the listing, and tests/mcp/tools/test_listed_size.py, whose ceiling is raised by the size of the argument."
 created = 2026-12-22 05:15:30+00:00
+
+[[tasks]]
+id = "T-2206"
+state = "backlog"
+title = "Describe fgraph about TERM --domains in the reference and the domain model"
+description = "Changes docs/reference.md and docs/domain-model.md. The reference says what the flag lists: each domain of the source folder that holds a home of the term, with the path of the domain, the home and the class named after the term with its fields; the fold past 10 domains; the line of a term with no home; that --through and --domains are not given together; and that the listing reads the files git tracks. The domain model says that fgraph about TERM --domains reads the same name rule as the model of a term, that a domain is the package that holds the home and a folder named after the term is its own domain, and cites the decisions Q-0032#7 and Q-0033#2 and the terms domain, region and home. The example quotes the lines the text of the listing prints.\nRead only: src/flowgraph/about/domains_text.py\nOut of bounds: the agents page and the guide (the last Task); README.md."
+check = "tr -d \"\\140\" < docs/reference.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"fgraph about TERM --domains lists each domain\" && tr -d \"\\140\" < docs/domain-model.md | tr \"\\n\" \" \" | tr -s \" \" | grep -q \"fgraph about TERM --domains reads the same name rule\""
+expected_output = "changed: docs/reference.md, with a paragraph and an example of the flag before the one on --through of a term, and docs/domain-model.md, with a paragraph in its section on about."
+created = 2026-12-22 05:15:37+00:00

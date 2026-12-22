@@ -1075,8 +1075,10 @@ its count and each linked item is one line, its id, its bucket and its title.
   another move, and returns no state, listed under the move as `run by` with its domain; a
   function that returns a state of any term, as a loader of a file or a move, is none and is
   passed through to what calls it, the first public function that returns no state is the command
-  and what calls it is not followed, and a call whose value is thrown away or only compared is no
-  call of the move. One that returns the type it
+  and what calls it is not followed, and a call whose value is thrown away of the move itself or of
+  a function that returns a state, or only compared, is no call of the move, but a call that stands
+  as a statement of a private function that returns no state, a helper that acts by its effects,
+  leads up to its caller (B-0253). One that returns the type it
   takes is an update, listed apart, and a domain with none says it has no other state. A kin type
   is a class of the domain of one base with the term or joined with it in an alias union; methods
   are not read.

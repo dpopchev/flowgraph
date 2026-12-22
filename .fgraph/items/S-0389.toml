@@ -88,13 +88,15 @@ commit = "5598bc9a615bec3e9b83e320c243325ad43ee6e0"
 
 [[tasks]]
 id = "T-2224"
-state = "started"
+state = "completed"
 title = "Print the actions of each domain from fgraph about TERM --domains"
 description = "Changes src/flowgraph/about/domains_said.py: it reads actions_of for each listed domain and gives them to the text or to the JSON. Changes tests/functional/test_about_domains.py: six new tests added plain with no xfail mark, written first and seen failing, each with the words changes_state in its name: the four cases of the criterion of S-0389 on its given repository, the package shipping with the classes Order, PackedOrder and SentOrder of one base, the functions packed and sent, make_order and renamed, with the terms order and invoice; the JSON; and the fold past 10. Each test of a function that must not be listed also asserts a move line that is, so none passes on main. Three tests of that file gain the line no change of state after a block with a class: the test of the block a domain, the test of a home with no class named after the term, and the test of the loose module.\nRead only: src/flowgraph/about/domains_moves.py, src/flowgraph/about/domains_text.py, tests/mcp/reads/test_about_domains_tool.py\nOut of bounds: the pages (the next Tasks); the help line of the flag and the description of the argument of the tool."
 check = "uv run pytest -q tests/functional/test_about_domains.py -k changes_state"
 expected_output = "changed: src/flowgraph/about/domains_said.py and tests/functional/test_about_domains.py, so the command prints under each domain the actions that change the state of the term."
 created = 2026-12-22 07:46:08+00:00
 started = 2026-12-22 07:53:24+00:00
+completed = 2026-12-22 07:56:03+00:00
+commit = "d3e89f8e652512a49f12a84c5750af4ee92d9694"
 
 [[tasks]]
 id = "T-2225"

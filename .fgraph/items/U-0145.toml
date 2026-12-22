@@ -39,3 +39,12 @@ description = "Changes src/flowgraph/feature/views.py (its two state constants g
 check = "uv run pytest -q tests/test_states_written_once.py::test_feature_work_item_and_the_frame_write_no_state_nor_bucket"
 expected_output = "changed: src/flowgraph/feature/views.py, src/flowgraph/feature/realizes.py, src/flowgraph/work_item/overlap.py and src/flowgraph/status/frame.py, which read the members of StateName, and tests/test_states_written_once.py with their test."
 created = 2026-12-22 19:53:40+00:00
+
+[[tasks]]
+id = "T-2283"
+state = "backlog"
+title = "Read the states and the buckets of status from StateName and Bucket"
+description = "Changes src/flowgraph/status/under.py, src/flowgraph/status/waits.py, src/flowgraph/status/review.py, src/flowgraph/status/next.py, src/flowgraph/status/document.py and src/flowgraph/status/work_item_lines.py (each private constant of a state goes and the comparison reads the member), src/flowgraph/status/rows.py (its two names many modules import stay, each an alias of a member and no quoted word) and src/flowgraph/status/buckets.py (its four bucket names stay as the values of members, its table of the buckets is built from members of StateName, and the identity map goes).\nChanges tests/test_states_written_once.py: the test that no module of status writes a state or a bucket, written first and seen failing.\nNothing printed changes; the tests that import the bucket names stay unchanged.\nRead only: src/flowgraph/task/model.py, src/flowgraph/record/listing.py, tests/status/test_tops.py\nOut of bounds: the tools of fgraph mcp; the fields of view rows; every expected text of a test; src/flowgraph/status/frame.py (the Task before)."
+check = "uv run pytest -q tests/test_states_written_once.py::test_status_writes_no_state_nor_bucket"
+expected_output = "changed: eight modules of src/flowgraph/status, which read the members of StateName and Bucket, and tests/test_states_written_once.py with their test."
+created = 2026-12-22 19:53:41+00:00

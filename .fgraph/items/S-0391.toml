@@ -34,13 +34,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2259"
-state = "started"
+state = "completed"
 title = "Add the read of the references and inputs between folders of text"
 description = "Creates src/flowgraph/about/domains_tex_links.py, pure: a reference is one of the commands ref, eqref, autoref, cref and Cref, a comma list inside one split; it relates the folder that holds it to the domain folder that holds the label of that name. An input is the command input or include, its target resolved to a text file of the regions by its path, the extension added where it is missing, then relative to the file that holds it, then, for a target with no slash, by a file stem one file alone holds; a target with a macro in it, one that resolves to no file and a stem two files hold are skipped. Comments are dropped first by the function of the module of the text read. Only a reference or an input into a folder that is a domain of a term of the vocabulary counts; one into its own domain is no relation; a label nobody defines is left out; a label two domain folders define belongs to the first in path order. The terms are ordered by the count of their labels and inputs, most first, then by name; the labels and the inputs keep the order they are found, over the files in path order.\nChanges src/flowgraph/about/domains.py: the private function that gives the folders of the regions becomes the public folders_of, a rename alone, since the new module needs the same rule of folders.\nCreates tests/about/test_domains_tex_links.py, written first and seen failing, one case for each sentence above.\nA sample of the whole Story is the patch the coordinator names in the spawn; it is read, never applied whole.\nRead only: src/flowgraph/about/domains_tex.py, src/flowgraph/about/domains_role.py\nOut of bounds: src/flowgraph/about/domains_relations.py and src/flowgraph/about/domains_relations_text.py; what the listing prints (the next Task); the pages; a folder that is the domain of two terms of one normal name, which is read as the last and not guarded."
 check = "uv run pytest -q tests/about/test_domains_tex_links.py"
 expected_output = "created: src/flowgraph/about/domains_tex_links.py, whose pure text_relations_of gives for each domain of text the labels it refers and the files it inputs in the domains of other terms, and those that refer to it; its tests pass in tests/about/test_domains_tex_links.py."
 created = 2026-12-22 17:18:36+00:00
 started = 2026-12-22 17:19:36+00:00
+completed = 2026-12-22 17:20:36+00:00
+commit = "ef4b26ba46e965e208d64ea25c37c9079fd7a7a0"
 
 [[tasks]]
 id = "T-2260"

@@ -1,0 +1,20 @@
+id = "F-0063"
+state = "backlog"
+title = "A developer reads from one command how each domain of a repository implements a term"
+description = "Asked by the developer on 2026-12-21 and confirmed in their words on 2026-12-22: terms are implemented in several domains; two terms of two domains may share one definition and stay two terms, one term may hold a different definition in each domain, and the actions, those that change the state of a term and those that relate two terms, belong to a domain. Decided by Q-0032#7 (regions, tracked files, a folder as a module outside Python) and Q-0033#2 (a domain at any depth, the definition as the shape of the code, names never merged, the two kinds of action by signatures, nothing stored a domain), which govern src/flowgraph/about/modelled.py. The listing is a read: it stops no landing and writes nothing. The first Story is the test of the readings on real code, since the run of Q-0033 read module-level functions alone with a probe: where its listing for work-item or tracker names what the developer does not recognise, the reading comes back to the developer before the later Stories are built. Left out: a definition a domain kept in the vocabulary; a rule that tells a role every package plays, as model, from a term; the word variant, open in Q-0033#3; a warning or a refusal at a landing for a clash of names; the methods of a class as actions, until a Story shows they are missed."
+about = [
+    "term",
+    "model",
+    "domain",
+    "region",
+    "home",
+    "action",
+]
+created = 2026-12-22 04:56:18+00:00
+criteria = [
+    "fgraph about TERM --domains lists each domain that holds a home of the term, with the name and the shape the term has there",
+    "The same listing names the shapes two domains share under different names, and the names two domains give different shapes",
+    "The same listing names, a domain, the actions that change the state of the term",
+    "The same listing names, a domain, the actions that relate the term to another term, with the count of the imports between their modules",
+    "A region the configuration lists is read as the source folder is, a folder of text files included, so the listing works in a repository that is no Python package",
+]

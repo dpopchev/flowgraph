@@ -28,12 +28,13 @@ invariants = [
 
 [[tasks]]
 id = "T-2293"
-state = "backlog"
+state = "started"
 title = "Add the fields of a class to the relations of a domain"
 description = "Adds src/flowgraph/about/domains_fields.py, pure: for each class that is a type of a term in a domain and each of its fields, the types of other terms its annotation names, resolved as the names of a signature are resolved today; a field that names two types of one term counts once.\nChanges src/flowgraph/about/domains_relations.py: a link to a term and a domain that relates a term each hold their fields, an empty tuple by default so every caller of today stands; the fields are merged under the same two terms as the functions, so a function and a field that relate the same two terms are one link; the order counts the functions, then the fields, then the name.\nAdds tests/about/test_domains_fields.py, written first and seen failing: a type inside a tuple, a list, a dict, an optional or a union is found; a str, another primitive, a type no term names and a type of the field's own term relate nothing; a quoted name and a name reached through a module are not read; a method and a field of a class that is no type of the term are not read. The examples are an order and an invoice.\nRead only: src/flowgraph/about/domains_world.py, src/flowgraph/about/model.py, src/flowgraph/about/signatures.py, src/flowgraph/about/imports.py\nOut of bounds: the text and the JSON (the next Task); any change to the functions listed today; the line of the names left out."
 check = "uv run pytest -q tests/about/test_domains_fields.py"
 expected_output = "new: src/flowgraph/about/domains_fields.py, which finds the fields whose annotation names a type of another term; changed: src/flowgraph/about/domains_relations.py, whose relation of two terms holds those fields beside its functions; new: tests/about/test_domains_fields.py."
 created = 2026-12-22 22:49:04+00:00
+started = 2026-12-22 22:49:44+00:00
 
 [[tasks]]
 id = "T-2294"

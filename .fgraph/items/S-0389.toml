@@ -1,5 +1,5 @@
 id = "S-0389"
-state = "backlog"
+state = "started"
 title = "fgraph about TERM --domains lists, a domain, the actions that change the state of the term"
 description = "The first kind of action of the developer (Q-0033#2): a function of a domain that takes a type of it and returns a kin type, one of the same base or of one union; a function that returns the type it takes is an update, listed apart. Governed by Q-0032#7 and Q-0033#2. The run of Q-0033 found 17 such moves and 8 updates for work-item and none for tracker. The drafter says whether the methods of a class are missed in flowgraph, which the run did not read. Its criterion is rewritten in Backlog if the listing of S-0387 shows another form. Left out: the actions that relate two terms, which is the next Story; a table of the moves; a make target of a text folder as an action."
 parent = "F-0063"
@@ -12,6 +12,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-22 04:56:49+00:00
+started = 2026-12-22 07:46:30+00:00
+agent = "sonnet-s0389"
 depends_on = [
     "S-0387",
 ]

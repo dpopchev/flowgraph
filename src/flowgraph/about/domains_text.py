@@ -7,6 +7,7 @@ import json
 from collections.abc import Sequence
 
 from flowgraph.about.domains import Domain, Home
+from flowgraph.about.domains_role import Role
 from flowgraph.about.model import ModelMember, ModelType
 
 FIRST = 10
@@ -34,14 +35,45 @@ def _home_text(term: str, home: Home) -> str:
     classes = "".join(
         _type_lines(each.path, made, home) for each in home.files for made in each.types
     )
-    return f"      home  {home.path}\n" + (classes or f"        no class named {term}\n")
+    if classes:
+        return f"      home  {home.path}\n{classes}"
+    return f"      home  {home.path}\n        no class named {term}\n{_defined_text(home)}"
 
 
-def domains_text(term: str, meaning: str, domains: Sequence[Domain]) -> str:
+def _defined_text(home: Home) -> str:
+    """The first ten classes a home defines, and the count of the rest; empty for none."""
+    if not home.defined:
+        return ""
+    names = ", ".join(home.defined[:FIRST])
+    folded = len(home.defined) - FIRST
+    return f"        defines  {names}\n" + (
+        f"        {folded} more classes\n" if folded > 0 else ""
+    )
+
+
+def _role_text(term: str, role: Role, listed: bool) -> str:
+    """The line that says a name is read as a role of a package and left out of the listing."""
+    if listed:
+        return (
+            f"    {role.left} more domains hold {term} as a file with no class named after it:"
+            " read as a role of a package and left out\n"
+        )
+    return (
+        f"  {term} is a file in {role.held} of the {role.packages} packages with no class named "
+        "after it in any: read as a role of a package and left out\n"
+    )
+
+
+def domains_text(
+    term: str, meaning: str, domains: Sequence[Domain], role: Role | None = None
+) -> str:
     """The term and its meaning, then `domains (N)` and a block of each of the first ten.
 
-    A term with no home in any domain is one line that says so.
+    A term with no home in any domain is one line that says so. A name read as a role of a
+    package has one line that says it, after the blocks, or alone when no domain is listed.
     """
+    if role and not domains:
+        return f"{term}\n  means  {meaning}\n{_role_text(term, role, False)}"
     if not domains:
         return f"no domain of src/ holds a home of the term {term}\n"
     blocks = "".join(
@@ -50,23 +82,33 @@ def domains_text(term: str, meaning: str, domains: Sequence[Domain]) -> str:
     )
     folded = len(domains) - FIRST
     rest = f"    {folded} more domains\n" if folded > 0 else ""
-    return f"{term}\n  means  {meaning}\n  domains ({len(domains)})\n{blocks}{rest}"
+    said = _role_text(term, role, True) if role else ""
+    return f"{term}\n  means  {meaning}\n  domains ({len(domains)})\n{blocks}{rest}{said}"
 
 
-def domains_json(term: str, meaning: str, domains: Sequence[Domain]) -> str:
-    """The same listing as a JSON document: the first ten domains and the count of the rest."""
+def domains_json(
+    term: str, meaning: str, domains: Sequence[Domain], role: Role | None = None
+) -> str:
+    """The same listing as a JSON document: the first ten domains and the count of the rest.
+
+    The role is null, or the packages that hold the name as a file, the packages of the region
+    and the domains left out.
+    """
     document = {
         "name": term,
         "kind": "domains",
         "meaning": meaning,
         "count": len(domains),
         "folded": max(len(domains) - FIRST, 0),
+        "role": role and {"held": role.held, "packages": role.packages, "left_out": role.left},
         "domains": [
             {
                 "path": each.path,
                 "homes": [
                     {
                         "path": home.path,
+                        "defined": list(home.defined[:FIRST]),
+                        "defined_folded": max(len(home.defined) - FIRST, 0),
                         "types": [
                             {
                                 "path": file.path,

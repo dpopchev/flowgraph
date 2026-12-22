@@ -23,6 +23,11 @@ depends_on = [
     "S-0396",
 ]
 
+[verified]
+answer = "yes"
+text = "Run on main at f34750fcd in two throwaway repositories with real git. 1: with the regions set to chapters, lib, fgraph about search --domains prints domains (2): chapters/10_search with headings Bounds, Search, The walk over candidates and labels sec:bounds, ch:search, sec:walk, and lib/mathlib/search.py with Search, query: str, depth: int. 2: under chapters/10_search it prints related by  chapters/20_validity with ch:search, sec:walk and input  chapters/10_search/bounds.tex, and fgraph about validity --domains prints relates, search  2 labels referred, 1 input, the two labels and the same input; the reference of validity to its own label, the one to a label nobody defines, the one inside a comment and the input of search into its own folder are not listed; the bare input name was resolved by its file stem; with --format json each domain holds the key references with relates and related_by. 3: the folder chapters/build, ignored by the .gitignore, with a label and a reference, shows in no listing (the suite holds the same on a file named after the term, tests/functional/test_about_regions_text.py). 4: with the key not set fgraph config show prints about.regions = \"src\" and a repository with src/search and a folder of text under chapters lists src/search alone; a repository with neither prints no region: no file in src/ (about.regions lists the regions), exit 0. 5: fgraph config set about.regions \"chapters, nowhere\" prints fgraph: error: about.regions is \"chapters, nowhere\": nowhere is no folder of the repository root, exit 2, and the key still reads \"src\". Gate: 13256 passed."
+on = 2026-12-22 17:29:48+00:00
+
 [criterion]
 given = "A repository with no source folder, whose folder chapters holds 10_search and 20_validity, each with text files that hold a heading and labels, where a file of 20_validity refers to a label of 10_search, and whose folder lib holds a Python package with a module named search; and a record whose vocabulary holds the terms search and validity"
 when = "the regions are set to chapters and lib with fgraph config set, and fgraph about TERM --domains is run"

@@ -1,0 +1,23 @@
+id = "U-0150"
+state = "backlog"
+title = "The examples of the regions and of the text folders in the pages and the tests are one small made-up repository of an order and an invoice"
+description = "Asked by the developer on 2026-12-22, after the release of 0.74.0: an example is sanitized, simpler and to the point, and never follows a real repository one to one. The Given of S-0391, written by the coordinator, took the shape of its example from a real repository of the developer, and the drafts of S-0395, S-0396 and S-0391 carried it into about 17 files, the reference page, the domain model, the vocabulary guide and the tests of the listing among them. Nothing of the contents of that repository is in a tracked file: the fault is the shape and the names. The record keeps the text of the three completed Stories as it was written, since a completed item is not rewritten; the standing lines that quote the example are replaced with this item. Left out: the survey of the records of board 1 in the domain model page, which names repositories of the developer since 2026-11-23 and is the developer's to decide; any change to what a command prints."
+about = [
+    "region",
+    "domain",
+    "term",
+]
+complexity = "medium"
+created = 2026-12-22 17:43:27+00:00
+filed_during = "S-0391"
+
+[criterion]
+given = "flowgraph on main at 0.74.0, where the pages and the tests of S-0395, S-0396 and S-0391 build their example from a layout the coordinator shaped after a real repository of the developer, with more names and files than the cases need"
+when = "the tests of fgraph about TERM --domains are run, the pages that show a region or a folder of text are read, and the gate"
+invariants = [
+    "Every such page and test builds its example from one made-up repository the pages name once: a folder handbook with 10_order and 20_invoice, a folder lib with a package shop and its module order, and the terms order and invoice, the names the other examples of the listing already use",
+    "No name of a folder, a file, a term, a label or a heading of the examples of those three Stories is left in a tracked page or test, the words of the command line of fgraph aside",
+    "An example holds no more than its case needs: one text file with one heading and one label where one shows the case, and a second file, a comment or a list of 11 only in the test of that case",
+    "fgraph about TERM --domains prints for any repository what it printed: no line of the source folder changes but a docstring or a comment that quotes the example",
+    "The gate passes, and the count of the tests does not fall",
+]

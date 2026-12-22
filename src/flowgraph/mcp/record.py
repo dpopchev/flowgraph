@@ -27,6 +27,8 @@ from flowgraph.record.config import (
     DEVELOPMENT_GATE,
     DEVELOPMENT_LINT,
     DEVELOPMENT_MERGE,
+    DEVELOPMENT_MODE,
+    GIT_COMMIT,
 )
 from flowgraph.record.config_key import (
     TRACKER_AREA,
@@ -67,6 +69,8 @@ class HeldKey(StrEnum):
     MERGE = DEVELOPMENT_MERGE
     TAG = DELIVERY_TAG
     INSTALL_AT = DELIVERY_INSTALL_AT
+    MODE = DEVELOPMENT_MODE
+    COMMIT = GIT_COMMIT
     MAIN = DELIVERY_MAIN
     RELEASE_APPROVER = DELIVERY_APPROVER
 

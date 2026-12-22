@@ -18,7 +18,7 @@ depends_on = [
 amends = "S-0389"
 
 [criterion]
-given = "A repository whose package shipping holds the classes Order, PackedOrder and SentOrder of one base and the moves packed(Order) -> PackedOrder and sent(PackedOrder) -> SentOrder; a public function pack_order(id: str) -> None of shipping that calls packed; a public function rebuilt(raw: str) -> PackedOrder of shipping that calls packed; a private function of shipping that calls packed; a second package desk whose public function send_parcel(id: str) -> str imports and calls sent; a package billing with the class Invoice and no move; and a record whose vocabulary holds the terms order and invoice"
+given = "A repository whose package shipping holds the classes Order, PackedOrder and SentOrder of one base and the moves packed(Order) -> PackedOrder and sent(PackedOrder) -> SentOrder; a public function pack_order(id: str) -> None of shipping that calls packed and uses what it returns; a public function rebuilt(raw: str) -> PackedOrder of shipping that calls packed; a public function checked(id: str) -> None of shipping that calls packed as a statement and throws its value away; a private function of shipping that calls packed; a second package desk whose public function send_parcel(id: str) -> str imports and calls sent; a package billing with the class Invoice and no move; and a record whose vocabulary holds the terms order and invoice"
 when = "fgraph about TERM --domains is run"
 
 [[criterion.cases]]
@@ -27,11 +27,15 @@ output = "under the block of shipping the heading reads states, where it read ch
 
 [[criterion.cases]]
 input = "order"
-output = "under packed a line run by names pack_order with the domain that holds it, and under sent a line run by names send_parcel with the domain of desk: a command is named whichever domain holds it"
+output = "under packed a line run by names pack_order with the folder that holds it, and under sent a line run by names send_parcel with the folder of desk: a command is named whichever domain holds it"
 
 [[criterion.cases]]
 input = "order"
 output = "rebuilt, which calls packed and returns a state of the term, is named under no run by line: a function that returns a state of the term is no command"
+
+[[criterion.cases]]
+input = "order"
+output = "checked, which calls packed and throws its value away, is named under no run by line: a check that only refuses runs no move"
 
 [[criterion.cases]]
 input = "order"
@@ -40,6 +44,10 @@ output = "the private function that calls packed is not named"
 [[criterion.cases]]
 input = "a move no public function calls"
 output = "listed with no run by line under it"
+
+[[criterion.cases]]
+input = "a move more than 3 commands run"
+output = "3 run by lines, then a line N more commands"
 
 [[criterion.cases]]
 input = "invoice, a term whose domain holds one type and no move"

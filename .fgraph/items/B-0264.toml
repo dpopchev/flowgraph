@@ -100,3 +100,18 @@ about = [
 supersedes = [
     "B-0264#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "An amend of the criteria of a Feature is refused, exit 2, with nothing written, when it takes away the text a work item in Backlog, started or blocked realizes and the text now at its place stood at another place of the old list: \"F-0001 cannot change its criteria: S-0001 is in backlog for criterion 1, A seller sends an invoice -- that text is taken away and another takes its place; point it at none first, then at another criterion\", and for a started or blocked one its state and \"point it at none first with its deviation, then, after fgraph sync in its worktree, at another criterion\". This adds to B-0263#1 (a text that moves, asked first) and B-0245#1 (a text taken away with its place gone, asked second), which both still hold; the three exclude one another, so the cases refused for a work item that is not completed are three. A criterion reworded at its place, the new text standing at no place of the old list, stays amended. Why none first: pointing the work item at the other criterion and then dropping its own is refused as a text that moves. Why: the work item kept its number and read a criterion it never realized, with no line printed (a session of another repository on 0.77.0). Known limit, kept and said on the reference page: one amend that drops the criterion and rewords the text at its place is not told from a rewording and is let by. Not taken: amending with a line that says the work item reads another text; naming the case as a rewording by design. Decided by the developer on 2026-12-23 (yes refuse and hold the release until both land); landed with B-0264 at cb1125088."
+noted = 2026-12-23 20:27:00+00:00
+mark = "standing"
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "work-item",
+]
+governs = [
+    "src/flowgraph/feature/realizes.py",
+]

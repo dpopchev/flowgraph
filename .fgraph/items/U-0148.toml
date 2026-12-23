@@ -33,3 +33,17 @@ about = [
     "domain",
     "model",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The target of U-0148 is the count of the reads and no time: each file of the regions parsed at most once in a run, the map of the terms built once, and no file parsed for a term with no home; the times of the four terms are measured before and after and kept with the answer of fgraph verify. Why: 3 seconds or less is not shown reachable by reading each file once, the trial giving 4.4 to 3.1 seconds for work-item on a loaded machine with a floor of about 2.5 for a plain fgraph about, so a time would fail or pass by the load of the day. Its title, its given and its invariants are rewritten in Backlog. Not taken: keeping the 3 seconds; a cache between two runs. Decided by the developer on 2026-12-23 (looks nice go with suggestions as well)."
+noted = 2026-12-23 01:40:39+00:00
+side = "project"
+about = [
+    "term",
+    "domain",
+    "model",
+]
+supersedes = [
+    "U-0148#1",
+]

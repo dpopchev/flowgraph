@@ -141,9 +141,9 @@ one work item for a Task.
 under a Feature may name, by its place in the list counted from 1, the reading
 of F-0013. Naming none is a value of it, as standing alone is one of `parent`,
 never a missing field. It is set by `fgraph add --realizes N` and by `fgraph
-amend --realizes N` or `none`, the latter in Backlog alone, and every move
-carries it: the start, the block, the unblock, the completion and the removal
-keep the criterion the item named. A work item that stands alone names none, so
+amend --realizes N` or `none`, the latter in Backlog and, once started or
+blocked, with its deviation, and every move carries it: the start, the block,
+the unblock, the completion and the removal keep the criterion the item named. A work item that stands alone names none, so
 a place given to one is refused. It is built by `make_criterion_place`, which
 refuses a place below 1.
 
@@ -736,9 +736,9 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   commit, `fgraph: amend S-0001 in the record`, and the amend still says
   `amended S-0001`.
 - The parts taken once started are the title, the description, the parts of
-  the criterion and the terms; the complexity, the parent and what it depends
-  on are of the Backlog alone, refused with their line, `S-0001 is started:
-  its complexity, its parent and what it depends on are amended in Backlog
+  the criterion, the criterion it realizes and the terms; the complexity, the
+  parent and what it depends on are of the Backlog alone, refused with their
+  line, `S-0001 is started: its complexity, its parent and what it depends on are amended in Backlog
   alone`. A blocked item counts as started.
 - Two lines of `DeviationError` refuse it: without the text, `S-0001 is
   started: amend it with --deviation TEXT, what changes in what it was agreed
@@ -773,9 +773,10 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   has.
 - The criterion it realizes is a part too, the reading of S-0100: `--realizes
   N` gives it in place of the one it had, and `--realizes none` takes it away,
-  in Backlog alone, alone or beside the other parts. It is refused, exit 2,
-  nothing written: for a work item that stands alone, `--realizes names a
-  criterion of the Feature a work item is under: this one stands alone`; for a
+  in Backlog, alone or beside the other parts; the criterion it realizes is taken once
+  started, with its deviation, and a Risk is refused it started as in Backlog.
+  It is refused, exit 2, nothing written: for a work item that stands alone,
+  `--realizes names a criterion of the Feature a work item is under: this one stands alone`; for a
   number the Feature does not have, `F-0001 has no criterion 3: its criteria
   count from 1 to 2`; for `0`, `a criterion is counted from 1: 0 is below 1`;
   for a text that is neither, `--realizes 'two' is neither the number of a

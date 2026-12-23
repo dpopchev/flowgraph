@@ -65,3 +65,12 @@ governs = [
 supersedes = [
     "S-0397#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "main is released as v0.76.0 once the review of the features, the tools of fgraph mcp and the pages (sonnet-f0063, started 2026-12-23) comes back clean, by the coordinator from the checkout: the tag pushed with main to origin and the program installed on this machine. A review that finds a gap is shown to the developer first, and nothing is tagged until the developer says how the gap ships. Why: a gap between a command, a tool and a page belongs in the release that carries the command. Not taken: releasing before the review. Decided by the developer on 2026-12-23 (yes release 0.76.0 when the review is clean)."
+noted = 2026-12-23 05:48:44+00:00
+side = "process"
+about = [
+    "release",
+]

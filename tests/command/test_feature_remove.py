@@ -59,13 +59,13 @@ from flowgraph.work_item import (
     WorkItemState,
     append_task,
     blocked_work_item,
-    completed_task,
     completed_work_item,
     make_work_item,
-    removed_task,
     removed_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_removed_task,
+    with_started_task,
     work_item_row,
 )
 
@@ -122,7 +122,9 @@ def blocked(number: int) -> WorkItemState:
 def completed(number: int) -> WorkItemState:
     """The Story of that number under the Feature, completed with its one Task."""
     task = make_task_id(number)
-    done = completed_task(started_task(started(number), task, BEGUN), task, BEGUN, NO_COMMIT)
+    done = with_completed_task(
+        with_started_task(started(number), task, BEGUN), task, BEGUN, NO_COMMIT
+    )
     return completed_work_item(done, BEGUN, NO_COMMIT)
 
 
@@ -513,7 +515,7 @@ def test_any_other_id_is_removed_as_a_work_item() -> None:
 def test_a_task_of_a_started_story_is_removed_and_its_story_saved() -> None:
     saved = Saved()
     remove_named("T-0001", REASON, store([started(1)], saved=saved), lambda: ON)
-    assert saved.items == [removed_task(started(1), make_task_id(1), REASON, ON)]
+    assert saved.items == [with_removed_task(started(1), make_task_id(1), REASON, ON)]
 
 
 @pytest.mark.command

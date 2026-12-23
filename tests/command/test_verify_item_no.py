@@ -20,11 +20,11 @@ from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (
     WorkItemState,
     append_task,
-    completed_task,
     completed_work_item,
     make_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
 )
 
 pytestmark = pytest.mark.command
@@ -47,8 +47,10 @@ def story(parent: Parent) -> WorkItemState:
     criterion = make_scenario("a state", "an action", "another")
     made = make_work_item(make_story_id(1), "a title", criterion, "", ON, parent)
     task = make_task(make_task_id(1), "a task title", "an output", "", ON)
-    begun = started_task(started_work_item(append_task(made, task), ON), make_task_id(1), ON)
-    return completed_work_item(completed_task(begun, make_task_id(1), ON, NO_COMMIT), ON, NO_COMMIT)
+    begun = with_started_task(started_work_item(append_task(made, task), ON), make_task_id(1), ON)
+    return completed_work_item(
+        with_completed_task(begun, make_task_id(1), ON, NO_COMMIT), ON, NO_COMMIT
+    )
 
 
 class Record:

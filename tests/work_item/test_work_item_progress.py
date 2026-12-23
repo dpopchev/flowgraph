@@ -15,7 +15,6 @@ from flowgraph.work_item import (
     amended_work_item,
     append_task,
     blocked_work_item,
-    completed_task,
     completed_work_item,
     make_kind,
     make_progress_line,
@@ -24,9 +23,10 @@ from flowgraph.work_item import (
     progress_row,
     progressed_work_item,
     removed_work_item,
-    started_task,
     started_work_item,
     unblocked_work_item,
+    with_completed_task,
+    with_started_task,
 )
 
 pytestmark = pytest.mark.model
@@ -39,9 +39,9 @@ SCENARIO = make_scenario("a state", "an action", "another state")
 BARE = make_work_item(make_work_item_id(CHORE, 1), "a title", SCENARIO, "", CREATED)
 TASK = make_task(make_task_id(3), "a task title", "an output", "", CREATED)
 ITEM = append_task(BARE, TASK)
-HALF = started_task(started_work_item(ITEM, ON), make_task_id(3), ON)
+HALF = with_started_task(started_work_item(ITEM, ON), make_task_id(3), ON)
 STUCK = blocked_work_item(HALF, "no key", "developer", ON)
-DONE = completed_task(HALF, make_task_id(3), ON, COMMIT)
+DONE = with_completed_task(HALF, make_task_id(3), ON, COMMIT)
 
 
 @pytest.fixture

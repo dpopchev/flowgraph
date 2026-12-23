@@ -17,7 +17,7 @@ from flowgraph.story import (
     read_story_detail,
     read_story_rows,
     started_story,
-    started_task,
+    with_started_task,
     write_story,
 )
 from flowgraph.task import TaskRow, make_task, make_task_id
@@ -34,7 +34,7 @@ TASKS = [
 STORY = append_task(
     append_task(make_story(make_story_id(1), "a title", SCENARIO, "", CREATED), TASKS[0]), TASKS[1]
 )
-STARTED = started_task(started_story(STORY, ON), make_task_id(1), ON)
+STARTED = with_started_task(started_story(STORY, ON), make_task_id(1), ON)
 FILE = Path("items") / "S-0001.toml"
 
 

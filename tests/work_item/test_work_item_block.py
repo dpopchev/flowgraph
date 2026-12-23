@@ -20,18 +20,18 @@ from flowgraph.task import (
 from flowgraph.work_item import (
     WorkItemFileError,
     append_task,
-    blocked_task,
     commit_sha,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
     make_work_item_id,
     read_work_item,
     read_work_item_detail,
-    started_task,
     started_work_item,
     state_name,
+    with_blocked_task,
+    with_completed_task,
+    with_started_task,
     work_item_detail,
     write_work_item,
 )
@@ -45,8 +45,8 @@ COMMIT = make_commit("abc1234")
 SCENARIO = make_scenario("a state", "an action", "another state")
 TASK = make_task(make_task_id(3), "a task title", "an output", "", CREATED)
 ITEM = append_task(make_work_item(ONE, "a title", SCENARIO, "", CREATED), TASK)
-HALF = started_task(started_work_item(ITEM, ON), make_task_id(3), ON)
-STUCK = blocked_task(HALF, make_task_id(3), "a reason", "someone", LATER)
+HALF = with_started_task(started_work_item(ITEM, ON), make_task_id(3), ON)
+STUCK = with_blocked_task(HALF, make_task_id(3), "a reason", "someone", LATER)
 BLOCKED = blocked(started(TASK, ON), "a reason", "someone", LATER)
 FILE = Path("items") / "CH-0001.toml"
 
@@ -59,20 +59,20 @@ def test_a_task_of_a_started_work_item_is_blocked() -> None:
 @pytest.mark.model
 def test_a_task_of_a_work_item_in_backlog_is_not_blocked() -> None:
     with pytest.raises(NotStartedError, match=r"^T-0003 is in Backlog: start it first$"):
-        blocked_task(ITEM, make_task_id(3), "a reason", "someone", LATER)
+        with_blocked_task(ITEM, make_task_id(3), "a reason", "someone", LATER)
 
 
 @pytest.mark.model
 def test_a_task_of_a_completed_work_item_is_not_blocked() -> None:
-    whole = completed_work_item(completed_task(HALF, make_task_id(3), ON, COMMIT), ON, COMMIT)
+    whole = completed_work_item(with_completed_task(HALF, make_task_id(3), ON, COMMIT), ON, COMMIT)
     with pytest.raises(CompletedAlreadyError, match=r"^T-0003 is completed already$"):
-        blocked_task(whole, make_task_id(3), "a reason", "someone", LATER)
+        with_blocked_task(whole, make_task_id(3), "a reason", "someone", LATER)
 
 
 @pytest.mark.model
 def test_a_task_the_work_item_does_not_hold_is_not_blocked() -> None:
     with pytest.raises(TaskNotFoundError, match=r"^no Task T-0009 in the record$"):
-        blocked_task(HALF, make_task_id(9), "a reason", "someone", LATER)
+        with_blocked_task(HALF, make_task_id(9), "a reason", "someone", LATER)
 
 
 @pytest.mark.model

@@ -27,12 +27,12 @@ from flowgraph.work_item import (
     WorkItem,
     WorkItemState,
     append_task,
-    completed_task,
     completed_work_item,
     make_complexity,
     make_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_row,
 )
 
@@ -89,8 +89,8 @@ def started(number: int, parent: Parent = F1) -> WorkItemState:
 def completed(number: int, parent: Parent = F1) -> WorkItemState:
     """The Story of that number, completed with its one Task on the day after it was added."""
     on = DAY[number + 1]
-    begun = started_task(started(number, parent), make_task_id(number), on)
-    done = completed_task(begun, make_task_id(number), on, NO_COMMIT)
+    begun = with_started_task(started(number, parent), make_task_id(number), on)
+    done = with_completed_task(begun, make_task_id(number), on, NO_COMMIT)
     return completed_work_item(done, on, NO_COMMIT)
 
 

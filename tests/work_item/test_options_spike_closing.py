@@ -11,11 +11,11 @@ from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (
     WorkItemFileError,
     append_task,
-    completed_task,
     completed_work_item,
     read_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     write_work_item,
 )
 
@@ -31,8 +31,8 @@ OPTIONS = make_spike(
     CREATED,
 )
 COMPLETED = completed_work_item(
-    completed_task(
-        started_task(started_work_item(append_task(OPTIONS, TASK), ON), make_task_id(1), ON),
+    with_completed_task(
+        with_started_task(started_work_item(append_task(OPTIONS, TASK), ON), make_task_id(1), ON),
         make_task_id(1),
         ON,
         NO_COMMIT,

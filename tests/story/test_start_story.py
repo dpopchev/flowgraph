@@ -12,8 +12,8 @@ from flowgraph.story import (
     make_story_id,
     parse_story_id,
     started_story,
-    started_task,
     story_id_text,
+    with_started_task,
 )
 from flowgraph.task import TaskNotFoundError, make_task, make_task_id
 from flowgraph.work_item import holder_of, start_task, start_work_item
@@ -69,7 +69,7 @@ def test_a_started_task_returns_the_id_of_the_story_that_holds_it() -> None:
 def test_a_started_task_saves_its_story_whole_with_the_task_started_now() -> None:
     saved: list[StoryState] = []
     start(2, saved)
-    assert saved == [started_task(RECORD["S-0002"], make_task_id(2), NOW)]
+    assert saved == [with_started_task(RECORD["S-0002"], make_task_id(2), NOW)]
 
 
 def test_a_task_no_story_holds_is_refused_by_its_id() -> None:

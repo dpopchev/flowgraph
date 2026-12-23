@@ -18,12 +18,12 @@ from flowgraph.work_item.model import WorkItemState, append_task
 from flowgraph.work_item.moves import still_open
 from flowgraph.work_item.ports import FindTaskIds, LoadWorkItem, SaveWorkItem
 from flowgraph.work_item.tasks import (
-    amended_task,
-    blocked_task,
-    completed_task,
-    removed_task,
-    started_task,
-    unblocked_task,
+    with_amended_task,
+    with_blocked_task,
+    with_completed_task,
+    with_removed_task,
+    with_started_task,
+    with_unblocked_task,
 )
 
 # The work item that holds the Task of that id, whole; raises TaskNotFoundError when none does.
@@ -80,7 +80,7 @@ def start_task(
     completed; nothing is saved.
     """
     item = load_holder(task_id)
-    save_work_item(started_task(item, task_id, now()))
+    save_work_item(with_started_task(item, task_id, now()))
     return item.id
 
 
@@ -100,7 +100,7 @@ def block_task(
     EmptyPartError when the reason or what it waits on is blank; nothing is saved.
     """
     item = load_holder(task_id)
-    save_work_item(blocked_task(item, task_id, reason, waiting_on, now()))
+    save_work_item(with_blocked_task(item, task_id, reason, waiting_on, now()))
     return item.id
 
 
@@ -113,7 +113,7 @@ def unblock_task(
     blocked; nothing is saved.
     """
     item = load_holder(task_id)
-    save_work_item(unblocked_task(item, task_id))
+    save_work_item(with_unblocked_task(item, task_id))
     return item.id
 
 
@@ -129,11 +129,11 @@ def amend_task(
 
     A started or blocked Task takes its description with its deviation, kept on the work item.
 
-    Raises TaskNotFoundError when no item holds the Task, or the refusal of `amended_task`;
+    Raises TaskNotFoundError when no item holds the Task, or the refusal of `with_amended_task`;
     nothing is saved.
     """
     item = load_holder(task_id)
-    save_work_item(amended_task(item, task_id, amendment, deviation))
+    save_work_item(with_amended_task(item, task_id, amendment, deviation))
     return item.id
 
 
@@ -147,11 +147,11 @@ def remove_task(
 ) -> WorkItemId:
     """Remove the Task of that id now for the reason, save its work item whole, return its id.
 
-    Raises TaskNotFoundError when no item holds the Task, or the refusal of `removed_task`;
+    Raises TaskNotFoundError when no item holds the Task, or the refusal of `with_removed_task`;
     nothing is saved.
     """
     item = load_holder(task_id)
-    save_work_item(removed_task(item, task_id, reason, now()))
+    save_work_item(with_removed_task(item, task_id, reason, now()))
     return item.id
 
 
@@ -169,5 +169,5 @@ def complete_task(
     and CompletedAlreadyError when it is completed; nothing is saved.
     """
     item = load_holder(task_id)
-    save_work_item(completed_task(item, task_id, now(), commit))
+    save_work_item(with_completed_task(item, task_id, now(), commit))
     return item.id

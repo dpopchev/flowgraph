@@ -35,7 +35,6 @@ from flowgraph.work_item import (
     append_task,
     blocked_work_item,
     commit_sha,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
@@ -44,10 +43,11 @@ from flowgraph.work_item import (
     read_work_item_detail,
     read_work_item_rows,
     removed_work_item,
-    started_task,
     started_work_item,
     state_name,
     still_open,
+    with_completed_task,
+    with_started_task,
     work_item_detail,
     work_item_row,
     write_work_item,
@@ -194,7 +194,9 @@ def test_the_row_of_a_started_work_item_removed_holds_its_task_states() -> None:
 
 @pytest.mark.model
 def test_a_completed_work_item_is_not_removed() -> None:
-    done = completed_task(started_task(BEGUN, make_task_id(3), ON), make_task_id(3), ON, COMMIT)
+    done = with_completed_task(
+        with_started_task(BEGUN, make_task_id(3), ON), make_task_id(3), ON, COMMIT
+    )
     with pytest.raises(CompletedAlreadyError, match=r"^CH-0001 is completed already$"):
         removed_work_item(completed_work_item(done, ON, COMMIT), "a reason", ON)
 

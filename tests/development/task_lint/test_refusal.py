@@ -23,8 +23,8 @@ from flowgraph.work_item import (
     WorkItemState,
     append_task,
     make_work_item,
-    started_task,
     started_work_item,
+    with_started_task,
     work_item_row,
 )
 
@@ -42,7 +42,7 @@ def started_with_check() -> WorkItemState:
     task = make_task(make_task_id(1), "a task", "an output", "", CREATED, "make test")
     story = make_work_item(make_story_id(1), "a title", make_scenario("a", "b", "c"), "", CREATED)
     started = started_work_item(append_task(story, task), CREATED)
-    return started_task(started, make_task_id(1), CREATED)
+    return with_started_task(started, make_task_id(1), CREATED)
 
 
 STARTED = started_with_check()

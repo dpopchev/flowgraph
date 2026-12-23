@@ -26,8 +26,8 @@ from flowgraph.work_item import (
     WorkItemState,
     append_task,
     make_work_item,
-    started_task,
     started_work_item,
+    with_started_task,
     work_item_row,
 )
 
@@ -57,7 +57,7 @@ FELL_BACK = REFUSED.replace("b2", AT)
 def started_with(task: Task) -> WorkItemState:
     """A started Story holding the Task, started."""
     story = make_work_item(make_story_id(1), "a title", make_scenario("a", "b", "c"), "", CREATED)
-    return started_task(started_work_item(append_task(story, task), CREATED), task.id, CREATED)
+    return with_started_task(started_work_item(append_task(story, task), CREATED), task.id, CREATED)
 
 
 STARTED = started_with(make_task(make_task_id(1), "a task", "an output", "", CREATED, "make test"))

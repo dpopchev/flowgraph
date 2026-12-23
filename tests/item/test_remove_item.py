@@ -18,11 +18,11 @@ from flowgraph.work_item import (
     WorkItemState,
     append_task,
     blocked_work_item,
-    completed_task,
     make_work_item,
     removed_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_row,
 )
 
@@ -41,7 +41,9 @@ QUEUED = append_task(
     make_task(SECOND, "another task", "an output", "", CREATED),
 )
 STARTED = started_work_item(QUEUED, BEGUN)
-WORKED = completed_task(started_task(STARTED, FIRST, BEGUN), FIRST, ON, make_commit("abc1234"))
+WORKED = with_completed_task(
+    with_started_task(STARTED, FIRST, BEGUN), FIRST, ON, make_commit("abc1234")
+)
 BLOCKED = blocked_work_item(WORKED, "no key", "developer", ON)
 
 

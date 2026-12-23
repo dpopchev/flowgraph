@@ -18,16 +18,16 @@ from flowgraph.work_item import (
     WorkItemState,
     append_task,
     blocked_work_item,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
     make_work_item_id,
     removed_work_item,
-    started_task,
     started_work_item,
     unblocked_work_item,
     verified_work_item,
+    with_completed_task,
+    with_started_task,
 )
 from flowgraph.work_item.agent import make_agent
 from flowgraph.work_item.handed import handed_over
@@ -43,8 +43,11 @@ TASK = make_task(make_task_id(1), "a task title", "an output", "", CREATED)
 SCENARIO = make_scenario("a", "b", "c")
 BARE = make_work_item(make_work_item_id(CHORE, 1), "a title", SCENARIO, "", CREATED)
 ITEM = append_task(BARE, TASK)
-FINISHED = completed_task(
-    started_task(started_work_item(ITEM, ON), make_task_id(1), ON), make_task_id(1), DONE, COMMIT
+FINISHED = with_completed_task(
+    with_started_task(started_work_item(ITEM, ON), make_task_id(1), ON),
+    make_task_id(1),
+    DONE,
+    COMMIT,
 )
 STATES: dict[str, WorkItemState] = {
     "backlog": ITEM,

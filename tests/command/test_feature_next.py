@@ -24,13 +24,13 @@ from flowgraph.work_item import (
     WorkItemId,
     WorkItemState,
     append_task,
-    completed_task,
     completed_work_item,
     make_complexity,
     make_work_item,
     removed_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_row,
 )
 from flowgraph.work_item.slug import make_slug
@@ -84,12 +84,14 @@ def story(
 def started(number: int, parent: Parent = F1) -> WorkItemState:
     """The Story of that number, started on the day after it was added, its Task started."""
     on = DAY[number + 1]
-    return started_task(started_work_item(story(number, parent), on), make_task_id(number), on)
+    return with_started_task(started_work_item(story(number, parent), on), make_task_id(number), on)
 
 
 def ready(number: int, parent: Parent = F1) -> WorkItemState:
     """The Story of that number, started, its one Task completed."""
-    return completed_task(started(number, parent), make_task_id(number), DAY[number + 1], COMMIT)
+    return with_completed_task(
+        started(number, parent), make_task_id(number), DAY[number + 1], COMMIT
+    )
 
 
 def removed(number: int) -> WorkItemState:

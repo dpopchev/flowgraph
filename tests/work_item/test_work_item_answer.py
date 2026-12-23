@@ -21,15 +21,15 @@ from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (
     WorkItemFileError,
     append_task,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
     make_work_item_id,
     read_work_item,
     read_work_item_detail,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_detail,
     write_work_item,
 )
@@ -42,8 +42,8 @@ COMMIT = make_commit("abc1234")
 QUESTION = make_hypothesis("Can one file hold the record?")
 TASK = make_task(make_task_id(3), "a task title", "an output", "", CREATED)
 ITEM = append_task(make_work_item(ONE, "a title", QUESTION, "", CREATED), TASK)
-READY = completed_task(
-    started_task(started_work_item(ITEM, ON), make_task_id(3), ON), make_task_id(3), ON, COMMIT
+READY = with_completed_task(
+    with_started_task(started_work_item(ITEM, ON), make_task_id(3), ON), make_task_id(3), ON, COMMIT
 )
 NO = completed_work_item(READY, ON, COMMIT, Decision("too big", "no"))
 FILE = Path("items") / "PR-0001.toml"

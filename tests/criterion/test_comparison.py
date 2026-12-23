@@ -28,11 +28,11 @@ from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (
     Amendment,
     append_task,
-    completed_task,
     completed_work_item,
-    started_task,
     started_work_item,
     verified_work_item,
+    with_completed_task,
+    with_started_task,
 )
 from flowgraph.work_item.amend_criterion import NoSuchPartError, amended_criterion
 from flowgraph.work_item.verification import NotVerifiableError
@@ -202,11 +202,11 @@ def test_a_chosen_comparison_is_not_amended() -> None:
 
 def test_a_completed_spike_of_options_is_not_verified() -> None:
     made = make_spike(make_spike_id(1), "a title", COMPARISON, "", CREATED)
-    begun = started_task(
+    begun = with_started_task(
         started_work_item(append_task(made, TASK), CREATED), make_task_id(1), CREATED
     )
     done = completed_work_item(
-        completed_task(begun, make_task_id(1), CREATED, NO_COMMIT),
+        with_completed_task(begun, make_task_id(1), CREATED, NO_COMMIT),
         CREATED,
         NO_COMMIT,
         make_decision("take it", "one way"),

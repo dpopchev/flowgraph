@@ -20,8 +20,8 @@ from flowgraph.work_item import (
     make_progress_line,
     make_work_item,
     progressed_work_item,
-    started_task,
     started_work_item,
+    with_started_task,
     work_item_row,
 )
 
@@ -34,7 +34,7 @@ TASK = make_task(make_task_id(1), "a task", "an output", "", CREATED)
 STORY_ITEM = append_task(
     make_work_item(make_story_id(1), "a title", make_scenario("a", "b", "c"), "", CREATED), TASK
 )
-STARTED = started_task(started_work_item(STORY_ITEM, BEGUN), make_task_id(1), BEGUN)
+STARTED = with_started_task(started_work_item(STORY_ITEM, BEGUN), make_task_id(1), BEGUN)
 NOT_KNOWLEDGE = "a progress line takes no --about and no --governs: it is no knowledge line"
 NO_FEATURE = (
     "F-0001 keeps no progress line: fgraph note --progress takes a work item or a Task of it"

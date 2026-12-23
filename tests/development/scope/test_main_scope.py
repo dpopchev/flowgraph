@@ -17,10 +17,10 @@ from flowgraph.work_item import (
     WorkItemState,
     append_task,
     blocked_work_item,
-    completed_task,
     completed_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
 )
 
 pytestmark = pytest.mark.command
@@ -33,8 +33,8 @@ ONE = make_story_id(1)
 TASK = make_task(make_task_id(1), "a task", "an output", "", CREATED)
 STORY = append_task(make_story(ONE, "a title", make_scenario("a", "b", "c"), "", CREATED), TASK)
 BEGUN = started_work_item(STORY, NOW)
-MOVED = started_task(BEGUN, make_task_id(1), NOW)
-DONE = completed_task(MOVED, make_task_id(1), NOW, make_commit("abc1234"))
+MOVED = with_started_task(BEGUN, make_task_id(1), NOW)
+DONE = with_completed_task(MOVED, make_task_id(1), NOW, make_commit("abc1234"))
 LANDED = completed_work_item(DONE, NOW, make_commit("3e9ae5c"))
 
 

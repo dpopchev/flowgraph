@@ -11,7 +11,6 @@ from flowgraph.upkeep import (
     UpkeepRow,
     UpkeepState,
     append_task,
-    completed_task,
     completed_upkeep,
     make_upkeep,
     make_upkeep_id,
@@ -19,8 +18,9 @@ from flowgraph.upkeep import (
     read_upkeep,
     read_upkeep_detail,
     read_upkeep_rows,
-    started_task,
     started_upkeep,
+    with_completed_task,
+    with_started_task,
     write_upkeep,
 )
 
@@ -31,8 +31,8 @@ ON = datetime(2026, 1, 2, 9, 0, 0, tzinfo=UTC)
 SCENARIO = make_scenario("a behavior", "it runs", "it still holds")
 TASK = make_task(make_task_id(3), "a task", "an output", "", CREATED)
 UPKEEP = append_task(make_upkeep(make_upkeep_id(1), "a title", SCENARIO, "", CREATED), TASK)
-BEGUN = started_task(started_upkeep(UPKEEP, ON), make_task_id(3), ON)
-HALF = completed_task(BEGUN, make_task_id(3), ON, make_commit("abc1234"))
+BEGUN = with_started_task(started_upkeep(UPKEEP, ON), make_task_id(3), ON)
+HALF = with_completed_task(BEGUN, make_task_id(3), ON, make_commit("abc1234"))
 WHOLE = completed_upkeep(HALF, ON, make_commit("def5678"))
 
 

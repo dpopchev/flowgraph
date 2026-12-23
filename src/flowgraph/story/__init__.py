@@ -43,10 +43,10 @@ from flowgraph.work_item import (
     FindTaskIds,
     append_task,
     commit_sha,
-    completed_task,
-    started_task,
     state_name,
     still_open,
+    with_completed_task,
+    with_started_task,
 )
 
 __all__ = [
@@ -75,7 +75,6 @@ __all__ = [
     "append_task",
     "commit_sha",
     "completed_story",
-    "completed_task",
     "make_story",
     "make_story_id",
     "next_story_id",
@@ -85,11 +84,12 @@ __all__ = [
     "read_story_rows",
     "read_task_ids",
     "started_story",
-    "started_task",
     "state_name",
     "still_open",
     "story_detail",
     "story_id_text",
     "story_row",
+    "with_completed_task",
+    "with_started_task",
     "write_story",
 ]

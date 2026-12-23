@@ -11,16 +11,16 @@ from flowgraph.work_item import (
     WorkItemState,
     add_task,
     append_task,
-    blocked_task,
-    completed_task,
     make_kind,
     make_work_item,
     make_work_item_id,
     read_work_item,
     read_work_item_detail,
-    removed_task,
-    started_task,
     started_work_item,
+    with_blocked_task,
+    with_completed_task,
+    with_removed_task,
+    with_started_task,
     write_work_item,
 )
 
@@ -33,10 +33,10 @@ ON = datetime(2026, 1, 2, 9, 0, 0, tzinfo=UTC)
 SCENARIO = make_scenario("a state", "an action", "another state")
 TASK = make_task(make_task_id(3), "a task title", "an output", "", CREATED, "make test")
 BARE = append_task(make_work_item(ID, "a title", SCENARIO, "", CREATED), TASK)
-HALF = started_task(started_work_item(BARE, ON), make_task_id(3), ON)
-STUCK = blocked_task(HALF, make_task_id(3), "a reason", "someone", ON)
-WHOLE = completed_task(HALF, make_task_id(3), ON, make_commit("abc1234"))
-GONE = removed_task(HALF, make_task_id(3), "a reason", ON)
+HALF = with_started_task(started_work_item(BARE, ON), make_task_id(3), ON)
+STUCK = with_blocked_task(HALF, make_task_id(3), "a reason", "someone", ON)
+WHOLE = with_completed_task(HALF, make_task_id(3), ON, make_commit("abc1234"))
+GONE = with_removed_task(HALF, make_task_id(3), "a reason", ON)
 OLD = """id = "CH-0001"
 state = "backlog"
 title = "a title"

@@ -12,12 +12,12 @@ from flowgraph.work_item import (
     WorkItemState,
     append_task,
     block_task,
-    blocked_task,
     make_kind,
     make_work_item,
     make_work_item_id,
-    started_task,
     started_work_item,
+    with_blocked_task,
+    with_started_task,
 )
 
 CHORE = make_kind("Chore", "a", "CH")
@@ -26,8 +26,8 @@ CREATED = datetime(2026, 1, 1, tzinfo=UTC)
 NOW = datetime(2026, 1, 3, tzinfo=UTC)
 TASK = make_task(make_task_id(4), "a task", "an output", "", CREATED)
 ITEM = append_task(make_work_item(ONE, "a title", make_scenario("a", "b", "c"), "", CREATED), TASK)
-HALF = started_task(started_work_item(ITEM, NOW), make_task_id(4), NOW)
-STUCK = blocked_task(HALF, make_task_id(4), "a reason", "someone", NOW)
+HALF = with_started_task(started_work_item(ITEM, NOW), make_task_id(4), NOW)
+STUCK = with_blocked_task(HALF, make_task_id(4), "a reason", "someone", NOW)
 
 
 @pytest.mark.command

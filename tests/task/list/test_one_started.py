@@ -27,8 +27,8 @@ from flowgraph.work_item import (
     make_work_item,
     make_work_item_id,
     read_work_item,
-    started_task,
     started_work_item,
+    with_started_task,
     write_work_item,
 )
 
@@ -84,7 +84,7 @@ def test_tasks_with_two_started_among_them_are_refused_naming_them() -> None:
 def test_a_file_holding_two_started_tasks_is_refused_naming_them(tmp_path: Path) -> None:
     bare = make_work_item(ONE, "a title", make_scenario("a", "b", "c"), "", CREATED)
     item = append_task(append_task(bare, FIRST), SECOND)
-    write_work_item(tmp_path, started_task(started_work_item(item, ON), make_task_id(1), ON))
+    write_work_item(tmp_path, with_started_task(started_work_item(item, ON), make_task_id(1), ON))
     path = tmp_path / "items" / "CH-0001.toml"
     held = tomllib.loads(path.read_text("utf-8"))
     held["tasks"][1] |= {"state": "started", "started": ON}

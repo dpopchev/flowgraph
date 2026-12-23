@@ -9,13 +9,13 @@ from flowgraph.story import (
     StoryRow,
     append_task,
     completed_story,
-    completed_task,
     make_story,
     make_story_id,
     started_story,
-    started_task,
     story_detail,
     story_row,
+    with_completed_task,
+    with_started_task,
 )
 from flowgraph.task import TaskRow, make_task, make_task_id
 
@@ -24,8 +24,8 @@ pytestmark = pytest.mark.view
 CREATED = datetime(2026, 1, 1, tzinfo=UTC)
 BARE = make_story(make_story_id(1), "a title", make_scenario("a", "b", "c"), "", CREATED)
 STORY = append_task(BARE, make_task(make_task_id(1), "a task", "an output", "", CREATED))
-BEGUN = started_task(started_story(STORY, CREATED), make_task_id(1), CREATED)
-HALF = completed_task(BEGUN, make_task_id(1), CREATED, make_commit("abc1234"))
+BEGUN = with_started_task(started_story(STORY, CREATED), make_task_id(1), CREATED)
+HALF = with_completed_task(BEGUN, make_task_id(1), CREATED, make_commit("abc1234"))
 WHOLE = completed_story(HALF, CREATED, make_commit("def5678"))
 DONE = [TaskRow("T-0001", "a task", "an output", "", "completed", "abc1234")]
 

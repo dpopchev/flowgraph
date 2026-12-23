@@ -16,11 +16,11 @@ from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (
     WorkItemState,
     append_task,
-    blocked_task,
     blocked_work_item,
     make_work_item,
-    started_task,
     started_work_item,
+    with_blocked_task,
+    with_started_task,
     work_item_row,
 )
 
@@ -33,7 +33,7 @@ TASK = make_task(make_task_id(1), "a task", "an output", "", CREATED)
 STORY_ITEM = append_task(
     make_work_item(make_story_id(1), "a title", make_scenario("a", "b", "c"), "", CREATED), TASK
 )
-STARTED = started_task(started_work_item(STORY_ITEM, BEGUN), make_task_id(1), BEGUN)
+STARTED = with_started_task(started_work_item(STORY_ITEM, BEGUN), make_task_id(1), BEGUN)
 BLOCKED = blocked_work_item(STARTED, "no key", "developer", ON)
 
 
@@ -87,5 +87,5 @@ def test_a_task_is_still_blocked_through_the_task() -> None:
     written = block_item("T-0001", "no review", "the reviewer", store([STARTED], saved), lambda: ON)
     assert (written.out, saved) == (
         "blocked T-0001 of S-0001\n",
-        [blocked_task(STARTED, make_task_id(1), "no review", "the reviewer", ON)],
+        [with_blocked_task(STARTED, make_task_id(1), "no review", "the reviewer", ON)],
     )

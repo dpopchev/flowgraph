@@ -34,13 +34,13 @@ from flowgraph.work_item import (
     WorkItemState,
     append_task,
     blocked_work_item,
-    completed_task,
     completed_work_item,
     make_work_item,
     removed_work_item,
-    started_task,
     started_work_item,
     verified_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_row,
 )
 from flowgraph.work_item.agent import NO_AGENT, Agent
@@ -81,8 +81,10 @@ def story(number: int, parent: Parent = F1, *, tasks: int = 1) -> WorkItem:
 def done(number: int = 2, parent: Parent = F1) -> CompletedWorkItem:
     """The Story of that number, its one Task completed, completed now in the commit."""
     on = DAY[number + 1]
-    begun = started_task(started_work_item(story(number, parent), on), make_task_id(number), on)
-    ready = completed_task(begun, make_task_id(number), on, COMMIT)
+    begun = with_started_task(
+        started_work_item(story(number, parent), on), make_task_id(number), on
+    )
+    ready = with_completed_task(begun, make_task_id(number), on, COMMIT)
     return completed_work_item(ready, NOW, COMMIT)
 
 

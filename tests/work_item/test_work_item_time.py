@@ -16,9 +16,7 @@ from flowgraph.work_item import (
     WorkItemFileError,
     WorkItemState,
     append_task,
-    blocked_task,
     blocked_work_item,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
@@ -28,9 +26,11 @@ from flowgraph.work_item import (
     read_work_item_detail,
     read_work_item_rows,
     removed_work_item,
-    started_task,
     started_work_item,
     verified_work_item,
+    with_blocked_task,
+    with_completed_task,
+    with_started_task,
     write_work_item,
 )
 
@@ -44,10 +44,10 @@ SCENARIO = make_scenario("a state", "an action", "another state")
 BARE = make_work_item(make_work_item_id(CHORE, 1), "a title", SCENARIO, "", CREATED)
 TASK = make_task(make_task_id(3), "a task title", "an output", "", CREATED)
 ITEM = append_task(BARE, TASK)
-HALF = started_task(started_work_item(ITEM, ON), make_task_id(3), ON)
+HALF = with_started_task(started_work_item(ITEM, ON), make_task_id(3), ON)
 STUCK = blocked_work_item(HALF, "no key", "developer", ON)
-STUCK_TASK = blocked_task(HALF, make_task_id(3), "no key", "developer", ON)
-WHOLE = completed_work_item(completed_task(HALF, make_task_id(3), ON, COMMIT), ON, COMMIT)
+STUCK_TASK = with_blocked_task(HALF, make_task_id(3), "no key", "developer", ON)
+WHOLE = completed_work_item(with_completed_task(HALF, make_task_id(3), ON, COMMIT), ON, COMMIT)
 VERIFIED = verified_work_item(WHOLE, "it ran", ON)
 REMOVED = removed_work_item(BARE, "a reason", ON)
 NOTED = noted_work_item(BARE, make_knowledge_line(FINDING, "a line", ON))

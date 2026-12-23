@@ -30,22 +30,22 @@ from flowgraph.work_item import (
     append_task,
     block_of,
     block_work_item,
-    blocked_task,
     blocked_work_item,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
     make_work_item_id,
     noted_work_item,
     removed_work_item,
-    started_task,
     started_work_item,
     still_open,
     unblock_work_item,
-    unblocked_task,
     unblocked_work_item,
     verified_work_item,
+    with_blocked_task,
+    with_completed_task,
+    with_started_task,
+    with_unblocked_task,
     work_item_row,
 )
 from flowgraph.work_item.agent import Agent
@@ -65,7 +65,7 @@ BACKLOG: WorkItem = append_task(
     OTHER,
 )
 AGENT = Agent("sonnet-a1")
-STARTED = started_task(handed_work_item(started_work_item(BACKLOG, ON), AGENT), FIRST, ON)
+STARTED = with_started_task(handed_work_item(started_work_item(BACKLOG, ON), AGENT), FIRST, ON)
 BLOCKED = blocked_work_item(STARTED, "no key", "developer", LATER)
 DONE = completed(started(TASK, ON), ON, make_commit("abc1234"))
 COMPLETED = completed_work_item(replace(STARTED, tasks=(DONE,)), ON, make_commit("abc1234"))
@@ -166,25 +166,25 @@ def test_a_blocked_work_item_is_not_verified() -> None:
 @pytest.mark.model
 def test_a_task_of_a_blocked_work_item_is_not_started() -> None:
     with pytest.raises(BlockedError, match=rf"^T-0002 cannot start: {HELD}$"):
-        started_task(BLOCKED, SECOND, LATER)
+        with_started_task(BLOCKED, SECOND, LATER)
 
 
 @pytest.mark.model
 def test_a_task_of_a_blocked_work_item_is_not_blocked() -> None:
     with pytest.raises(BlockedError, match=rf"^T-0001 cannot be blocked: {HELD}$"):
-        blocked_task(BLOCKED, FIRST, "no review", "the reviewer", LATER)
+        with_blocked_task(BLOCKED, FIRST, "no review", "the reviewer", LATER)
 
 
 @pytest.mark.model
 def test_a_task_of_a_blocked_work_item_is_not_unblocked() -> None:
     with pytest.raises(BlockedError, match=rf"^T-0001 cannot be unblocked: {HELD}$"):
-        unblocked_task(BLOCKED, FIRST)
+        with_unblocked_task(BLOCKED, FIRST)
 
 
 @pytest.mark.model
 def test_a_task_of_a_blocked_work_item_is_not_completed() -> None:
     with pytest.raises(BlockedError, match=rf"^T-0001 cannot complete: {HELD}$"):
-        completed_task(BLOCKED, FIRST, LATER, make_commit("abc1234"))
+        with_completed_task(BLOCKED, FIRST, LATER, make_commit("abc1234"))
 
 
 @pytest.mark.model

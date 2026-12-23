@@ -21,8 +21,8 @@ from flowgraph.work_item import (
     WorkItemState,
     append_task,
     make_work_item,
-    started_task,
     started_work_item,
+    with_started_task,
     work_item_row,
 )
 
@@ -41,7 +41,7 @@ def two_tasks() -> WorkItemState:
     second = make_task(make_task_id(2), "b title", "changed: README.md", "", CREATED, "true")
     story = make_work_item(make_story_id(1), "a title", make_scenario("a", "b", "c"), "", CREATED)
     started = started_work_item(append_task(append_task(story, first), second), CREATED)
-    return started_task(started, make_task_id(1), CREATED)
+    return with_started_task(started, make_task_id(1), CREATED)
 
 
 def never(*_: object) -> Never:

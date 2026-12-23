@@ -18,7 +18,6 @@ from flowgraph.work_item import (
     WorkItemState,
     amended_work_item,
     append_task,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
@@ -27,8 +26,9 @@ from flowgraph.work_item import (
     read_work_item_detail,
     read_work_item_rows,
     removed_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_path,
     write_work_item,
 )
@@ -48,7 +48,7 @@ DEPENDING = make_work_item(TWO, "a title", SCENARIO, "", CREATED, depends_on=[ON
 TASKED = append_task(DEPENDING, TASK)
 STARTED = started_work_item(TASKED, ON)
 REMOVED = removed_work_item(DEPENDING, "a reason", ON)
-DONE = completed_task(started_task(STARTED, TASK.id, ON), TASK.id, ON, NO_COMMIT)
+DONE = with_completed_task(with_started_task(STARTED, TASK.id, ON), TASK.id, ON, NO_COMMIT)
 COMPLETED = completed_work_item(DONE, ON, NO_COMMIT)
 KINDS = (CHORE, ERRAND)
 IDS = ("CH-0001", "ER-0001")

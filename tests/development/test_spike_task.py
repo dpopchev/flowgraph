@@ -21,10 +21,10 @@ from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (
     WorkItemState,
     append_task,
-    completed_task,
-    removed_task,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_removed_task,
+    with_started_task,
 )
 
 pytestmark = pytest.mark.command
@@ -112,13 +112,13 @@ def test_a_second_task_of_a_spike_is_refused() -> None:
 
 def test_a_removed_task_is_not_counted() -> None:
     item = started_with_task()
-    removed = removed_task(item, make_task_id(1), "a wrong brief", CREATED)
+    removed = with_removed_task(item, make_task_id(1), "a wrong brief", CREATED)
     assert check_one_task("Q-0001", True, holding(removed)) is None
 
 
 def test_a_completed_task_is_counted() -> None:
-    item = started_task(started_with_task(), make_task_id(1), CREATED)
-    done = completed_task(item, make_task_id(1), CREATED, make_commit("3e9ae5c"))
+    item = with_started_task(started_with_task(), make_task_id(1), CREATED)
+    done = with_completed_task(item, make_task_id(1), CREATED, make_commit("3e9ae5c"))
     with pytest.raises(SpikeTaskError, match=HOLDS):
         check_one_task("Q-0001", True, holding(done))
 

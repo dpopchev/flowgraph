@@ -20,13 +20,13 @@ from flowgraph.work_item import (
     WorkItem,
     amended_work_item,
     append_task,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
     make_work_item_id,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
 )
 
 pytestmark = pytest.mark.model
@@ -39,7 +39,9 @@ SCENARIO = make_scenario("a state", "an action", "another state")
 BARE = make_work_item(make_work_item_id(CHORE, 1), "a title", SCENARIO, "why", CREATED)
 ITEM = append_task(BARE, make_task(make_task_id(1), "a task title", "an output", "how", CREATED))
 BEGUN = started_work_item(ITEM, ON)
-FINISHED = completed_task(started_task(BEGUN, make_task_id(1), ON), make_task_id(1), ON, COMMIT)
+FINISHED = with_completed_task(
+    with_started_task(BEGUN, make_task_id(1), ON), make_task_id(1), ON, COMMIT
+)
 WHOLE = completed_work_item(FINISHED, ON, COMMIT)
 
 

@@ -2324,8 +2324,11 @@ Spike, and a later line supersedes it as it does any line, `fgraph note R-0001 -
 --supersedes R-0001#1`. `mitigated` is taken once an item the Risk depends on is completed, one of
 several is enough, and a removed one is none: with none completed it exits 2 and the Risk stays
 open, `R-0001 is completed as mitigated once an item it depends on is completed: S-0001 is
-backlog`, or `it depends on none, amend it with --depends-on ID`. No answer, no decision or another
-word exits 2 naming the four answers, `resolved, mitigated, accepted or occurred`. `occurred` is
+backlog`, or `it depends on none, amend it with --depends-on ID`. No answer and no decision exits 2 with
+`R-0001 is completed with its decision: it states a trigger and an impact`; an answer with no
+decision exits 2 with `an answer is given beside its decision`; a decision with no answer, or with
+another word, exits 2 with `R-0001 is completed with its answer: resolved, mitigated, accepted or
+occurred`. `occurred` is
 taken once a Bug or a Story is filed during the Risk, `fgraph add bug ... --filed-during R-0001`
 (S-0321): the Risk is listed as completed with the answer `occurred` and that item stays in
 Backlog. A Spike, an Upkeep or a Risk filed during it is none, and a Bug or a Story removed

@@ -28,3 +28,14 @@ about = [
     "criterion",
     "work-item",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The second unknown of the note B-0264 is filed from is answered: the fgraph sync in the way out of a started work item is on main alone at the time of the note, landed with B-0262 at 4171f6fff after the tag v0.77.0, so no line printed by 0.77.0 holds it while docs/reference.md on main does; it is released with the next minor. The sender, the session of myclaude, is told by a note in its inbox once B-0264 is decided."
+noted = 2026-12-23 19:33:58+00:00
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "release",
+]

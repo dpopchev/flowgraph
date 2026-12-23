@@ -69,3 +69,18 @@ commit = "d67edfb6e9031d13df64c3fa733e95013d1a8d6a"
 kind = "deviation"
 text = "T-2305 also changes src/flowgraph/held/file_refusal.py, which the draft did not name: B-0254 landed on 2026-12-23, after the draft, a comparison of the key answer of a refused held file to the quoted word, and the scan of T-2305 over the whole source finds it. The comparison is to the member, as the criterion of the item asks; the check of the Task and what a command prints are unchanged. Not taken: allowing the module in the table of the test, since the word is compared and so is a word of the set. Amended by the coordinator on 2026-12-23, after the drafter of B-0256 met the failing scan."
 noted = 2026-12-23 01:20:53+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The parts of a criterion are the members of the StrEnum CriterionPart of src/flowgraph/criterion/part.py, in the order fgraph show prints them, and no module of the source writes one out as a quoted word; this applies U-0143#1 to the 18 parts. A word stays quoted only where it is no part or where a file or a view needs the word itself, each listed by module with its reason in the table of tests/test_criterion_parts_written_once.py, which scans the whole source: the destinations of the parser of amend, the alias of a held field, the kind decision of a knowledge line, which is another set that shares the word, the keys of the JSON a view prints, and a key of the error data of the validator. A new part is added as a member, and a new quoted use fails that test until it reads the member or is listed with its reason. The functions that return the parts of a criterion keep a mapping of str, since a member is its word. Not taken: typing those mappings by the Enum, which changes an existing test; exempting a module whole. Decided by the coordinator on 2026-12-23 at the landing of U-0153, under the rule of the developer of 2026-12-22 (U-0143#1)."
+noted = 2026-12-23 02:15:03+00:00
+mark = "standing"
+side = "project"
+about = [
+    "criterion",
+    "model",
+]
+governs = [
+    "src/flowgraph/criterion/part.py",
+    "tests/test_criterion_parts_written_once.py",
+]

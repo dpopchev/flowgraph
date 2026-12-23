@@ -53,7 +53,7 @@ def check_not_closed(item_id: WorkItemId, store: Store) -> None:
     Raises CompletedAlreadyError for one completed and RemovedAlreadyError for one removed, as
     every other move says them, so a branch left or gone changes nothing of what is said.
     """
-    work_item.still_open(store.load_work_item(item_id))
+    work_item.open_work_item(store.load_work_item(item_id))
 
 
 def branch_to_land(item: str, found: Sequence[str]) -> str:

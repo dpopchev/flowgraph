@@ -18,12 +18,12 @@ from flowgraph.task import (
     Task,
     TaskRow,
     TaskState,
-    blocked,
-    completed,
+    blocked_task,
+    completed_task,
     make_task,
     parse_task_id,
-    removed,
-    started,
+    removed_task,
+    started_task,
     task_id_text,
     task_state_name,
 )
@@ -197,15 +197,15 @@ def task_held(held: AnyTaskFile) -> TaskState:
         case TaskFile():
             return task
         case StartedTaskFile():
-            return started(task, held.started)
+            return started_task(task, held.started)
         case BlockedTaskFile():
-            begun = started(task, held.started)
-            return blocked(begun, held.reason, held.waiting_on, held.since)
+            begun = started_task(task, held.started)
+            return blocked_task(begun, held.reason, held.waiting_on, held.since)
         case CompletedTaskFile():
             evidence = evidence_written(held.commit)
-            return completed(started(task, held.started), held.completed, evidence)
+            return completed_task(started_task(task, held.started), held.completed, evidence)
         case RemovedTaskFile():
-            return removed(task, held.reason, held.removed)
+            return removed_task(task, held.reason, held.removed)
         case _ as unreachable:
             assert_never(unreachable)
 

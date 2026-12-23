@@ -68,8 +68,8 @@ from flowgraph.work_item.model import (
 )
 from flowgraph.work_item.moves import (
     completed_work_item,
+    open_work_item,
     started_work_item,
-    still_open,
     verified_work_item,
 )
 from flowgraph.work_item.ports import FindTaskIds, FindWorkItemRows, LoadWorkItem, SaveWorkItem
@@ -189,6 +189,7 @@ __all__ = [
     "next_work_item_id",
     "note_work_item",
     "noted_work_item",
+    "open_work_item",
     "parse_work_item_id",
     "progress_row",
     "progressed_work_item",
@@ -204,7 +205,6 @@ __all__ = [
     "start_work_item",
     "started_work_item",
     "state_name",
-    "still_open",
     "unblock_task",
     "unblock_work_item",
     "unblocked_work_item",

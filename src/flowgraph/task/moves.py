@@ -24,7 +24,7 @@ def _refusal(move: Move, task: TaskState) -> Exception:
     return refused(move, task_state_name(task), named, task_removed(named))
 
 
-def started(task: TaskState, on: datetime) -> StartedTask:
+def started_task(task: TaskState, on: datetime) -> StartedTask:
     """The Task started on that time.
 
     Raises StartedAlreadyError when it is started, BlockedError when it is blocked,
@@ -47,7 +47,7 @@ def started(task: TaskState, on: datetime) -> StartedTask:
             assert_never(unreachable)
 
 
-def blocked(task: TaskState, reason: str, waiting_on: str, on: datetime) -> BlockedTask:
+def blocked_task(task: TaskState, reason: str, waiting_on: str, on: datetime) -> BlockedTask:
     """The started Task blocked on that time, kept to the second, for the reason given.
 
     Raises NotStartedError when it is in Backlog, BlockedError when it is blocked already,
@@ -74,7 +74,7 @@ def blocked(task: TaskState, reason: str, waiting_on: str, on: datetime) -> Bloc
             assert_never(unreachable)
 
 
-def unblocked(task: TaskState) -> StartedTask:
+def unblocked_task(task: TaskState) -> StartedTask:
     """The blocked Task started again, with the started time it had; its block is dropped.
 
     Raises NotBlockedError when it is in Backlog, started, completed or removed.
@@ -96,7 +96,7 @@ def unblocked(task: TaskState) -> StartedTask:
             assert_never(unreachable)
 
 
-def removed(task: TaskState, reason: str, on: datetime) -> RemovedTask:
+def removed_task(task: TaskState, reason: str, on: datetime) -> RemovedTask:
     """The Task removed on that time, kept to the second, for the reason given.
 
     One in Backlog, started or blocked is removed alike: its started time and its block are
@@ -121,7 +121,7 @@ def removed(task: TaskState, reason: str, on: datetime) -> RemovedTask:
             assert_never(unreachable)
 
 
-def completed(task: TaskState, on: datetime, commit: Evidence) -> CompletedTask:
+def completed_task(task: TaskState, on: datetime, commit: Evidence) -> CompletedTask:
     """The Task completed on that time in that commit, or without one.
 
     Raises NotStartedError when it is in Backlog, BlockedError when it is blocked,

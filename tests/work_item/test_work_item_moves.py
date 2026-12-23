@@ -13,13 +13,13 @@ from flowgraph.task import (
     NotStartedError,
     OpenTaskError,
     StartedAlreadyError,
-    completed,
+    completed_task,
     make_started_tasks,
     make_task,
     make_task_id,
-    removed,
     removed_among,
-    started,
+    removed_task,
+    started_task,
 )
 from flowgraph.work_item import (
     CompletedWorkItem,
@@ -32,9 +32,9 @@ from flowgraph.work_item import (
     make_kind,
     make_work_item,
     make_work_item_id,
+    open_work_item,
     started_work_item,
     state_name,
-    still_open,
     with_completed_task,
     with_started_task,
 )
@@ -116,7 +116,7 @@ def test_a_work_item_with_every_task_completed_completes_in_its_commit() -> None
         started=ON.replace(microsecond=0),
         completed=DONE.replace(microsecond=0),
         commit=COMMIT,
-        tasks=(completed(started(TASK, ON), DONE, COMMIT),),
+        tasks=(completed_task(started_task(TASK, ON), DONE, COMMIT),),
     )
 
 
@@ -128,8 +128,8 @@ def test_a_work_item_whose_tasks_are_completed_or_removed_completes_holding_both
     )
     gone = replace(done, tasks=removed_among(done.tasks, make_task_id(2), "a reason", DONE))
     assert completed_work_item(gone, DONE, COMMIT).tasks == (
-        completed(started(TASK, ON), DONE, COMMIT),
-        removed(other, "a reason", DONE),
+        completed_task(started_task(TASK, ON), DONE, COMMIT),
+        removed_task(other, "a reason", DONE),
     )
 
 
@@ -150,7 +150,7 @@ def test_a_completed_work_item_is_not_completed_again() -> None:
 
 def test_a_completed_work_item_takes_no_task() -> None:
     with pytest.raises(CompletedAlreadyError, match=r"^CH-0001 is completed already$"):
-        still_open(WHOLE)
+        open_work_item(WHOLE)
 
 
 @pytest.mark.parametrize(

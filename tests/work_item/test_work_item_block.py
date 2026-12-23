@@ -12,10 +12,10 @@ from flowgraph.task import (
     NotStartedError,
     TaskNotFoundError,
     TaskRow,
-    blocked,
+    blocked_task,
     make_task,
     make_task_id,
-    started,
+    started_task,
 )
 from flowgraph.work_item import (
     WorkItemFileError,
@@ -47,7 +47,7 @@ TASK = make_task(make_task_id(3), "a task title", "an output", "", CREATED)
 ITEM = append_task(make_work_item(ONE, "a title", SCENARIO, "", CREATED), TASK)
 HALF = with_started_task(started_work_item(ITEM, ON), make_task_id(3), ON)
 STUCK = with_blocked_task(HALF, make_task_id(3), "a reason", "someone", LATER)
-BLOCKED = blocked(started(TASK, ON), "a reason", "someone", LATER)
+BLOCKED = blocked_task(started_task(TASK, ON), "a reason", "someone", LATER)
 FILE = Path("items") / "CH-0001.toml"
 
 

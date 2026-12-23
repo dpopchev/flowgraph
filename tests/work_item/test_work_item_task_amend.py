@@ -12,10 +12,10 @@ from flowgraph.task import (
     StartedAlreadyError,
     TaskAmendment,
     TaskNotFoundError,
-    completed,
+    completed_task,
     make_task,
     make_task_id,
-    started,
+    started_task,
 )
 from flowgraph.work_item import (
     DeviationError,
@@ -49,7 +49,7 @@ BACKLOG: WorkItem = append_task(
 )
 STARTED = with_started_task(started_work_item(BACKLOG, ON), FIRST, ON)
 BLOCKED = blocked_work_item(STARTED, "no key", "developer", ON)
-DONE = completed(started(TASK, ON), ON, make_commit("abc1234"))
+DONE = completed_task(started_task(TASK, ON), ON, make_commit("abc1234"))
 COMPLETED = completed_work_item(replace(STARTED, tasks=(DONE,)), ON, make_commit("abc1234"))
 REMOVED = removed_work_item(BACKLOG, "filed by mistake", ON)
 AMENDMENT = TaskAmendment(title="a new title")
@@ -66,13 +66,13 @@ def test_a_task_of_a_work_item_in_backlog_is_amended_and_every_other_part_stays(
 @pytest.mark.model
 def test_a_task_in_backlog_of_a_started_work_item_is_amended_and_every_other_part_stays() -> None:
     assert with_amended_task(STARTED, SECOND, AMENDMENT) == replace(
-        STARTED, tasks=(started(TASK, ON), AMENDED)
+        STARTED, tasks=(started_task(TASK, ON), AMENDED)
     )
 
 
 @pytest.mark.model
 def test_a_task_in_backlog_of_a_blocked_work_item_is_amended_and_every_other_part_stays() -> None:
-    assert with_amended_task(BLOCKED, SECOND, AMENDMENT).tasks == (started(TASK, ON), AMENDED)
+    assert with_amended_task(BLOCKED, SECOND, AMENDMENT).tasks == (started_task(TASK, ON), AMENDED)
 
 
 @pytest.mark.model
@@ -113,7 +113,7 @@ def test_the_started_task_is_amended_with_a_deviation_kept_last_on_the_work_item
 ) -> None:
     amended = with_amended_task(item, FIRST, HOW, LINE)
     assert (amended.tasks[0], amended.knowledge[-1]) == (
-        replace(started(TASK, ON), description="a new how"),
+        replace(started_task(TASK, ON), description="a new how"),
         LINE,
     )
 

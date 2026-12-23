@@ -28,7 +28,7 @@ from flowgraph.work_item.agent import agent_written
 from flowgraph.work_item.block import blocked_work_item
 from flowgraph.work_item.depends import id_held, relations_held, relations_primitives
 from flowgraph.work_item.external_name import held_external_name_or_none
-from flowgraph.work_item.handed import agent_text, handed_work_item
+from flowgraph.work_item.handed import agent_text, handed_started_work_item
 from flowgraph.work_item.held_file import (
     BlockedItemFile,
     CompletedItemFile,
@@ -37,7 +37,7 @@ from flowgraph.work_item.held_file import (
     RemovedItemFile,
     StartedItemFile,
 )
-from flowgraph.work_item.held_settle import settled_as_held
+from flowgraph.work_item.held_settle import settled_criterion_as_held
 from flowgraph.work_item.id import Kind, parse_work_item_id, work_item_id_text
 from flowgraph.work_item.model import (
     BlockedWorkItem,
@@ -210,7 +210,9 @@ def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> Wor
         case CompletedItemFile(started=None):
             commit = evidence_written(held.commit)
             bare = replace(item, tasks=())  # a Risk closed from Backlog holds its Tasks removed
-            done = completed_work_item(bare, held.completed, commit, decision, settled_as_held)
+            done = completed_work_item(
+                bare, held.completed, commit, decision, settled_criterion_as_held
+            )
             kept = replace(done, tasks=tuple(task_held(task) for task in held.tasks))
             return _verified(kept, held)
         case StartedItemFile() | BlockedItemFile() | CompletedItemFile():
@@ -220,14 +222,14 @@ def item_held(held: HeldItemFile, kind: Kind, kinds: Sequence[Kind] = ()) -> Wor
             if began is None:  # the case above took a Risk never started
                 raise CriterionError("a completed item holds a started time unless it is a Risk")
             begun = replace(started_work_item(item, began), tasks=tasks)
-            begun = handed_work_item(begun, agent_written(held.agent))
+            begun = handed_started_work_item(begun, agent_written(held.agent))
             match held:
                 case BlockedItemFile():
                     return blocked_work_item(begun, held.reason, held.waiting_on, held.since)
                 case CompletedItemFile():
                     commit = evidence_written(held.commit)
                     done = completed_work_item(
-                        begun, held.completed, commit, decision, settled_as_held
+                        begun, held.completed, commit, decision, settled_criterion_as_held
                     )
                     return _verified(done, held)
                 case StartedItemFile():

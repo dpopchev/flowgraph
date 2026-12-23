@@ -11,7 +11,7 @@ from flowgraph.criterion import (
     criterion_parts,
     make_hazard,
     run_line,
-    settled,
+    settled_criterion,
 )
 
 pytestmark = pytest.mark.model
@@ -51,4 +51,4 @@ def test_a_hazard_states_no_invariant_and_compares_nothing_and_has_no_run_line()
 
 def test_a_hazard_settled_with_no_decision_is_refused_naming_what_it_states() -> None:
     with pytest.raises(DecisionError, match=r"^R-0001 is completed with its decision: it states a"):
-        settled(BARE, None, "R-0001")
+        settled_criterion(BARE, None, "R-0001")

@@ -12,11 +12,11 @@ from flowgraph.task import (
     CompletedAlreadyError,
     NotBlockedError,
     NotStartedError,
-    completed,
+    completed_task,
     make_task,
     make_task_id,
-    removed,
-    started,
+    removed_task,
+    started_task,
 )
 from flowgraph.work_item import (
     Amendment,
@@ -36,9 +36,9 @@ from flowgraph.work_item import (
     make_work_item,
     make_work_item_id,
     noted_work_item,
+    open_work_item,
     removed_work_item,
     started_work_item,
-    still_open,
     unblock_work_item,
     unblocked_work_item,
     verified_work_item,
@@ -49,7 +49,7 @@ from flowgraph.work_item import (
     work_item_row,
 )
 from flowgraph.work_item.agent import Agent
-from flowgraph.work_item.handed import handed_over, handed_work_item
+from flowgraph.work_item.handed import handed_started_work_item, handed_work_item
 from flowgraph.work_item.primitives import item_primitives
 
 CHORE = make_kind("Chore", "a", "CH")
@@ -65,9 +65,11 @@ BACKLOG: WorkItem = append_task(
     OTHER,
 )
 AGENT = Agent("sonnet-a1")
-STARTED = with_started_task(handed_work_item(started_work_item(BACKLOG, ON), AGENT), FIRST, ON)
+STARTED = with_started_task(
+    handed_started_work_item(started_work_item(BACKLOG, ON), AGENT), FIRST, ON
+)
 BLOCKED = blocked_work_item(STARTED, "no key", "developer", LATER)
-DONE = completed(started(TASK, ON), ON, make_commit("abc1234"))
+DONE = completed_task(started_task(TASK, ON), ON, make_commit("abc1234"))
 COMPLETED = completed_work_item(replace(STARTED, tasks=(DONE,)), ON, make_commit("abc1234"))
 REMOVED = removed_work_item(BACKLOG, "filed by mistake", ON)
 HELD = "CH-0001 is blocked, waiting on developer: unblock it first"
@@ -190,7 +192,7 @@ def test_a_task_of_a_blocked_work_item_is_not_completed() -> None:
 @pytest.mark.model
 def test_a_blocked_work_item_is_removed_with_its_open_tasks() -> None:
     assert removed_work_item(BLOCKED, "not wanted", LATER).tasks == tuple(
-        removed(task, "not wanted", LATER) for task in BLOCKED.tasks
+        removed_task(task, "not wanted", LATER) for task in BLOCKED.tasks
     )
 
 
@@ -204,13 +206,13 @@ def test_a_blocked_work_item_is_not_amended_without_its_deviation() -> None:
 @pytest.mark.model
 def test_a_blocked_work_item_is_not_handed() -> None:
     with pytest.raises(BlockedError, match=r"^CH-0001 is blocked: unblock it first$"):
-        handed_over(BLOCKED, Agent("opus-b2"))
+        handed_work_item(BLOCKED, Agent("opus-b2"))
 
 
 @pytest.mark.model
 def test_a_blocked_work_item_still_takes_a_task() -> None:
     task = make_task(make_task_id(3), "a third task", "an output", "", LATER)
-    assert append_task(still_open(BLOCKED), task).tasks == (*BLOCKED.tasks, task)
+    assert append_task(open_work_item(BLOCKED), task).tasks == (*BLOCKED.tasks, task)
 
 
 @pytest.mark.model

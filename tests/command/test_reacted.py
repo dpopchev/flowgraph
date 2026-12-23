@@ -44,7 +44,7 @@ from flowgraph.work_item import (
     work_item_row,
 )
 from flowgraph.work_item.agent import NO_AGENT, Agent
-from flowgraph.work_item.handed import handed_work_item
+from flowgraph.work_item.handed import handed_started_work_item
 from flowgraph.work_item.slug import make_slug
 
 pytestmark = pytest.mark.command
@@ -294,7 +294,7 @@ def test_the_first_work_item_is_handed_to_the_agent_the_start_names() -> None:
     saved_items: list[WorkItemState] = []
     react([story(3)], feature_start(Agent("sonnet-a1")), saved_items=saved_items)
     assert saved_items == [
-        handed_work_item(started_work_item(story(3), DAY[7]), Agent("sonnet-a1"))
+        handed_started_work_item(started_work_item(story(3), DAY[7]), Agent("sonnet-a1"))
     ]
 
 

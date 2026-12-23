@@ -12,12 +12,12 @@ from flowgraph.task import (
     TaskInProgressError,
     TaskState,
     at_most_one_started,
-    blocked,
-    completed,
+    blocked_task,
+    completed_task,
     make_task,
     make_task_id,
-    started,
     started_among,
+    started_task,
     unblocked_among,
 )
 from flowgraph.work_item import (
@@ -36,9 +36,9 @@ CREATED = datetime(2026, 1, 1, tzinfo=UTC)
 ON = datetime(2026, 1, 2, 9, 0, 0, tzinfo=UTC)
 FIRST = make_task(make_task_id(1), "a task", "an output", "", CREATED)
 SECOND = make_task(make_task_id(2), "another task", "another output", "", CREATED)
-BEGUN = started(FIRST, ON)
-STUCK = blocked(BEGUN, "a reason", "someone", ON)
-DONE = completed(BEGUN, ON, make_commit("abc1234"))
+BEGUN = started_task(FIRST, ON)
+STUCK = blocked_task(BEGUN, "a reason", "someone", ON)
+DONE = completed_task(BEGUN, ON, make_commit("abc1234"))
 CHORE = make_kind("Chore", "a", "CH")
 ONE = make_work_item_id(CHORE, 1)
 
@@ -55,7 +55,7 @@ def test_a_task_is_not_started_beside_a_started_one() -> None:
 @pytest.mark.model
 @pytest.mark.parametrize("first", [STUCK, DONE], ids=["blocked", "completed"])
 def test_a_task_is_started_beside_one_that_is_not_started(first: TaskState) -> None:
-    assert started_among((first, SECOND), make_task_id(2), ON) == (first, started(SECOND, ON))
+    assert started_among((first, SECOND), make_task_id(2), ON) == (first, started_task(SECOND, ON))
 
 
 @pytest.mark.model
@@ -64,7 +64,7 @@ def test_a_task_is_not_unblocked_beside_a_started_one() -> None:
         TaskInProgressError,
         match=r"^T-0001 cannot be unblocked: T-0002 is started -- complete or block it first$",
     ):
-        unblocked_among((STUCK, started(SECOND, ON)), make_task_id(1))
+        unblocked_among((STUCK, started_task(SECOND, ON)), make_task_id(1))
 
 
 @pytest.mark.model
@@ -77,7 +77,7 @@ def test_tasks_with_two_started_among_them_are_refused_naming_them() -> None:
     with pytest.raises(
         TaskInProgressError, match=r"^more than one Task is started: T-0001, T-0002$"
     ):
-        at_most_one_started((BEGUN, started(SECOND, ON)))
+        at_most_one_started((BEGUN, started_task(SECOND, ON)))
 
 
 @pytest.mark.edge

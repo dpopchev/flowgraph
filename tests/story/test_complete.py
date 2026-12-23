@@ -11,8 +11,8 @@ from flowgraph.story import (
     completed_story,
     make_story,
     make_story_id,
+    open_work_item,
     started_story,
-    still_open,
     with_completed_task,
     with_started_task,
 )
@@ -130,9 +130,9 @@ def test_a_task_of_a_completed_story_does_not_start_again() -> None:
 
 
 def test_a_started_story_is_still_open() -> None:
-    assert still_open(BEGUN) == BEGUN
+    assert open_work_item(BEGUN) == BEGUN
 
 
 def test_a_completed_story_is_open_no_more() -> None:
     with pytest.raises(CompletedAlreadyError, match=r"^S-0001 is completed already$"):
-        still_open(completed_story(FINISHED, DONE, COMMIT))
+        open_work_item(completed_story(FINISHED, DONE, COMMIT))

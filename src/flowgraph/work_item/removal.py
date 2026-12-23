@@ -20,7 +20,7 @@ from flowgraph.task import (
     StartedTask,
     Task,
     TaskState,
-    removed,
+    removed_task,
 )
 from flowgraph.work_item.id import (
     NO_SUCCESSOR,
@@ -65,7 +65,7 @@ def _removed_with(
             case CompletedTask() | RemovedTask():
                 kept.append(task)
             case Task() | StartedTask() | BlockedTask():
-                kept.append(removed(task, why, on))
+                kept.append(removed_task(task, why, on))
             case _ as unreachable:
                 assert_never(unreachable)
     return tuple(kept)

@@ -30,7 +30,7 @@ from flowgraph.work_item import (
     with_started_task,
 )
 from flowgraph.work_item.agent import make_agent
-from flowgraph.work_item.handed import handed_over
+from flowgraph.work_item.handed import handed_work_item
 
 pytestmark = pytest.mark.model
 
@@ -62,7 +62,7 @@ MOVES: dict[str, Callable[[WorkItemState], object]] = {
     "unblock": lambda s: unblocked_work_item(s),
     "complete": lambda s: completed_work_item(s, DONE, COMMIT),
     "remove": lambda s: removed_work_item(s, "a reason", ON),
-    "hand": lambda s: handed_over(s, make_agent("sonnet-a1")),
+    "hand": lambda s: handed_work_item(s, make_agent("sonnet-a1")),
     "verify": lambda s: verified_work_item(s, "make check: all checks passed", DONE),
 }
 NOT_VERIFIABLE = "is {}: fgraph verify takes a completed Story, Bug or Upkeep"

@@ -12,11 +12,11 @@ from flowgraph.task import (
     NotStartedError,
     OpenTaskError,
     StartedAlreadyError,
-    completed,
+    completed_task,
     make_started_tasks,
     make_task,
     make_task_id,
-    started,
+    started_task,
 )
 from flowgraph.upkeep import (
     CompletedUpkeep,
@@ -25,8 +25,8 @@ from flowgraph.upkeep import (
     completed_upkeep,
     make_upkeep,
     make_upkeep_id,
+    open_work_item,
     started_upkeep,
-    still_open,
     with_completed_task,
     with_started_task,
 )
@@ -77,7 +77,7 @@ def test_a_task_of_an_upkeep_in_backlog_does_not_complete() -> None:
 
 
 def test_a_started_task_of_a_started_upkeep_completes_in_its_commit() -> None:
-    assert HALF.tasks == (completed(started(TASK, ON), ON, COMMIT),)
+    assert HALF.tasks == (completed_task(started_task(TASK, ON), ON, COMMIT),)
 
 
 def test_an_upkeep_whose_tasks_are_completed_completes_in_its_commit() -> None:
@@ -90,7 +90,7 @@ def test_an_upkeep_whose_tasks_are_completed_completes_in_its_commit() -> None:
         ON,
         ON,
         make_commit("def5678"),
-        (completed(started(TASK, ON), ON, COMMIT),),
+        (completed_task(started_task(TASK, ON), ON, COMMIT),),
     )
 
 
@@ -106,4 +106,4 @@ def test_an_upkeep_in_backlog_does_not_complete() -> None:
 
 def test_a_completed_upkeep_takes_no_new_task() -> None:
     with pytest.raises(CompletedAlreadyError, match=r"^U-0001 is completed already$"):
-        still_open(completed_upkeep(HALF, ON, COMMIT))
+        open_work_item(completed_upkeep(HALF, ON, COMMIT))

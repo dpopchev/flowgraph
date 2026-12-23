@@ -5,7 +5,14 @@ from enum import StrEnum
 import pytest
 from pydantic import ValidationError
 
-from flowgraph.criterion import Answer, Hypothesis, Reply, criterion_parts, make_decision, settled
+from flowgraph.criterion import (
+    Answer,
+    Hypothesis,
+    Reply,
+    criterion_parts,
+    make_decision,
+    settled_criterion,
+)
 from flowgraph.held.criterion_file import AnswerFile
 
 pytestmark = pytest.mark.model
@@ -19,7 +26,7 @@ def test_the_reply_is_an_enum_of_yes_and_no() -> None:
 @pytest.mark.parametrize("word", ["yes", "no"])
 def test_settled_holds_the_member_of_the_word_given(word: str) -> None:
     decision = make_decision("it is so", word)
-    answered = settled(Hypothesis("is it so?"), decision, "Q-0001")
+    answered = settled_criterion(Hypothesis("is it so?"), decision, "Q-0001")
     assert isinstance(answered, Answer)
     assert answered.answer is Reply(word)
 

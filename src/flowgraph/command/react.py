@@ -32,7 +32,7 @@ from flowgraph.record import Config, Now
 from flowgraph.risk import RISK
 from flowgraph.store.store import Store
 from flowgraph.work_item import CompletedWorkItem, WorkItemId, work_item_id_text
-from flowgraph.work_item.handed import handed_work_item
+from flowgraph.work_item.handed import handed_started_work_item
 
 
 def _feature_completed(
@@ -121,7 +121,7 @@ def _first_started(started: FeatureStarted, store: Store) -> None:
     try:
         held = store.load_work_item(started.first)
         begun = work_item.started_work_item(held, started.on)
-        store.save_work_item(handed_work_item(begun, started.agent))
+        store.save_work_item(handed_started_work_item(begun, started.agent))
     except Exception:
         store.restore_files()
         raise

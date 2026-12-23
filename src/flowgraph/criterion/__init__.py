@@ -27,7 +27,7 @@ from flowgraph.criterion.hazard import (
     AnsweredHazard,
     Hazard,
     RiskAnswer,
-    make_answered_hazard,
+    answered_hazard,
     make_hazard,
 )
 from flowgraph.criterion.invariants import (
@@ -66,7 +66,7 @@ from flowgraph.criterion.parts import (
     criterion_parts,
 )
 from flowgraph.criterion.run import run_line
-from flowgraph.criterion.settle import settled
+from flowgraph.criterion.settle import settled_criterion
 
 __all__ = [
     "ANSWERS_LISTED",
@@ -111,12 +111,12 @@ __all__ = [
     "RiskAnswer",
     "Scenario",
     "answered_before",
+    "answered_hazard",
     "criterion_compared",
     "criterion_invariants",
     "criterion_parts",
     "evidence_text",
     "evidence_written",
-    "make_answered_hazard",
     "make_cases",
     "make_commit",
     "make_comparison",
@@ -130,5 +130,5 @@ __all__ = [
     "make_scenario",
     "run_line",
     "said",
-    "settled",
+    "settled_criterion",
 ]

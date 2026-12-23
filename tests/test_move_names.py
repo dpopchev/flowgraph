@@ -30,3 +30,27 @@ def test_a_move_of_a_task_inside_its_work_item_is_with_its_participle_and_the_ta
     names = defined("work_item/tasks")
     assert {f"with_{move}_task" for move in moves} <= names
     assert not {f"{move}_task" for move in moves} & names
+
+
+def test_a_move_of_a_task_is_a_participle_with_the_task() -> None:
+    moves = {"started", "blocked", "unblocked", "removed", "completed"}
+    assert {f"{move}_task" for move in moves} <= defined("task/moves")
+    assert not moves & defined("task/moves")
+    assert "amended_task" in defined("task/amend")
+    assert "amended" not in defined("task/amend")
+    assert "completed_tasks" in defined("task/list")
+    assert "all_completed" not in defined("task/list")
+
+
+def test_a_move_of_a_work_item_and_of_a_criterion_holds_its_noun() -> None:
+    handed = defined("work_item/handed")
+    assert {"handed_work_item", "handed_started_work_item"} <= handed
+    assert "handed_over" not in handed
+    assert "open_work_item" in defined("work_item/moves")
+    assert "still_open" not in defined("work_item/moves")
+    assert "answered_hazard" in defined("criterion/hazard")
+    assert "make_answered_hazard" not in defined("criterion/hazard")
+    assert "settled_criterion" in defined("criterion/settle")
+    assert "settled" not in defined("criterion/settle")
+    assert "settled_criterion_as_held" in defined("work_item/held_settle")
+    assert "settled_as_held" not in defined("work_item/held_settle")

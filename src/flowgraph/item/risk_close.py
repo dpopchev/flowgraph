@@ -26,7 +26,7 @@ from flowgraph.item.risk_complete import check_answer, decision_mark
 from flowgraph.knowledge import DECISION, KnowledgeLine, Mark, make_knowledge_line
 from flowgraph.risk import RISK, is_risk_id
 from flowgraph.store.store import Store
-from flowgraph.task import CompletedTask, RemovedTask, removed
+from flowgraph.task import CompletedTask, RemovedTask, removed_task
 from flowgraph.work_item import (
     BlockedWorkItem,
     CompletedWorkItem,
@@ -79,7 +79,7 @@ def _closed(held: WorkItemState, decision: Decision, when: datetime) -> Complete
     named = work_item_id_text(held.id)
     reason = f"{named} is closed as {decision.answer}"
     tasks = tuple(
-        task if isinstance(task, CompletedTask | RemovedTask) else removed(task, reason, when)
+        task if isinstance(task, CompletedTask | RemovedTask) else removed_task(task, reason, when)
         for task in held.tasks
     )
     line = decision_line(decision, when, decision_mark(held, decision))

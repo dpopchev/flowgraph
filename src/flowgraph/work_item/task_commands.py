@@ -15,7 +15,7 @@ from flowgraph.task import (
 )
 from flowgraph.work_item.id import WorkItemId
 from flowgraph.work_item.model import WorkItemState, append_task
-from flowgraph.work_item.moves import still_open
+from flowgraph.work_item.moves import open_work_item
 from flowgraph.work_item.ports import FindTaskIds, LoadWorkItem, SaveWorkItem
 from flowgraph.work_item.tasks import (
     with_amended_task,
@@ -63,7 +63,7 @@ def add_task(
     it is completed, GuardError when a guard has no check, and EmptyPartError when the title, the
     expected output or a check given is blank; nothing is saved.
     """
-    item = still_open(load_work_item(parent))
+    item = open_work_item(load_work_item(parent))
     taken = [parse_task_id(text) for text in find_task_ids()]
     task = make_task(next_task_id(taken), title, expected_output, description, now(), check, guard)
     save_work_item(append_task(item, task))

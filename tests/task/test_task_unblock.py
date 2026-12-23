@@ -9,13 +9,13 @@ from flowgraph.task import (
     NotBlockedError,
     TaskNotFoundError,
     TaskState,
-    blocked,
-    completed,
+    blocked_task,
+    completed_task,
     make_task,
     make_task_id,
-    started,
-    unblocked,
+    started_task,
     unblocked_among,
+    unblocked_task,
 )
 
 pytestmark = pytest.mark.model
@@ -25,22 +25,22 @@ ON = datetime(2026, 1, 2, 9, 0, 0, tzinfo=UTC)
 LATER = datetime(2026, 1, 3, 9, 0, 0, tzinfo=UTC)
 FIRST = make_task(make_task_id(1), "a task", "an output", "", CREATED)
 SECOND = make_task(make_task_id(2), "another task", "another output", "", CREATED)
-BEGUN = started(FIRST, ON)
-STUCK = blocked(BEGUN, "a reason", "someone", LATER)
+BEGUN = started_task(FIRST, ON)
+STUCK = blocked_task(BEGUN, "a reason", "someone", LATER)
 
 
 def test_a_blocked_task_is_started_again_with_the_started_time_it_had() -> None:
-    assert unblocked(STUCK) == BEGUN
+    assert unblocked_task(STUCK) == BEGUN
 
 
 @pytest.mark.parametrize(
     "task",
-    [FIRST, BEGUN, completed(BEGUN, LATER, make_commit("abc1234"))],
+    [FIRST, BEGUN, completed_task(BEGUN, LATER, make_commit("abc1234"))],
     ids=["backlog", "started", "completed"],
 )
 def test_a_task_that_is_not_blocked_is_not_unblocked(task: TaskState) -> None:
     with pytest.raises(NotBlockedError, match=r"^T-0001 is not blocked$"):
-        unblocked(task)
+        unblocked_task(task)
 
 
 def test_one_task_among_them_is_unblocked_and_the_rest_stay() -> None:

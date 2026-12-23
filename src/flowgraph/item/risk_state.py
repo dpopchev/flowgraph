@@ -7,7 +7,7 @@ stale while the worktree holds them.
 """
 
 from flowgraph.store.store import Store
-from flowgraph.task import Move, all_completed
+from flowgraph.task import Move, completed_tasks
 from flowgraph.work_item import (
     BlockedWorkItem,
     CompletedWorkItem,
@@ -33,4 +33,4 @@ def check_risk_state(held: WorkItemState, store: Store) -> None:
         if isinstance(written, BlockedWorkItem):
             raise work_item_refusal(Move.COMPLETE, written)
         if isinstance(written, StartedWorkItem):
-            all_completed(written.tasks, work_item_id_text(written.id))
+            completed_tasks(written.tasks, work_item_id_text(written.id))

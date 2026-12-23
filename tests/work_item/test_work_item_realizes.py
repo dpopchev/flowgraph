@@ -38,7 +38,7 @@ from flowgraph.work_item import (
     write_work_item,
 )
 from flowgraph.work_item.agent import make_agent
-from flowgraph.work_item.handed import handed_work_item
+from flowgraph.work_item.handed import handed_started_work_item
 
 CHORE = make_kind("Chore", "a", "CH")
 ONE = make_work_item_id(CHORE, 1)
@@ -95,7 +95,7 @@ def test_an_unblocked_work_item_keeps_its_place() -> None:
 
 @pytest.mark.model
 def test_a_work_item_handed_to_an_agent_keeps_its_place() -> None:
-    assert handed_work_item(BEGUN, make_agent("sonnet-a1")).realizes == SECOND
+    assert handed_started_work_item(BEGUN, make_agent("sonnet-a1")).realizes == SECOND
 
 
 @pytest.mark.model

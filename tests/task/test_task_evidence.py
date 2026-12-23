@@ -8,13 +8,13 @@ from flowgraph.criterion import NO_COMMIT, make_commit
 from flowgraph.task import (
     CompletedTask,
     TaskRow,
-    all_completed,
-    completed,
     completed_among,
+    completed_task,
+    completed_tasks,
     make_task,
     make_task_id,
     row_of,
-    started,
+    started_task,
 )
 
 CREATED = datetime(2026, 1, 1, tzinfo=UTC)
@@ -23,13 +23,13 @@ LATER = datetime(2026, 1, 3, 9, 0, 0, 500, tzinfo=UTC)
 COMMIT = make_commit("abc1234")
 FIRST = make_task(make_task_id(1), "a task", "an output", "", CREATED)
 SECOND = make_task(make_task_id(2), "another task", "another output", "", CREATED)
-BEGUN = started(FIRST, ON)
-DONE = completed(BEGUN, LATER, NO_COMMIT)
+BEGUN = started_task(FIRST, ON)
+DONE = completed_task(BEGUN, LATER, NO_COMMIT)
 
 
 @pytest.mark.model
 def test_a_started_task_is_completed_on_the_second_without_a_commit() -> None:
-    assert completed(BEGUN, LATER, NO_COMMIT) == CompletedTask(
+    assert completed_task(BEGUN, LATER, NO_COMMIT) == CompletedTask(
         make_task_id(1),
         "a task",
         "an output",
@@ -48,8 +48,8 @@ def test_one_task_among_them_is_completed_without_a_commit_and_the_rest_stay() -
 
 @pytest.mark.model
 def test_the_tasks_completed_with_a_commit_or_without_one_are_all_completed() -> None:
-    done = (DONE, completed(started(SECOND, ON), LATER, COMMIT))
-    assert all_completed(done, "S-0001") == done
+    done = (DONE, completed_task(started_task(SECOND, ON), LATER, COMMIT))
+    assert completed_tasks(done, "S-0001") == done
 
 
 @pytest.mark.view

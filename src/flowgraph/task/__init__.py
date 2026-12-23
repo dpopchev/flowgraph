@@ -1,6 +1,6 @@
 """A Task: one deliverable of a work item, and the Tasks of one work item among themselves."""
 
-from flowgraph.task.amend import TaskAmendment, TaskPart, amended
+from flowgraph.task.amend import TaskAmendment, TaskPart, amended_task
 from flowgraph.task.check import (
     NO_CHECK,
     Guard,
@@ -22,10 +22,10 @@ from flowgraph.task.id import (
 )
 from flowgraph.task.list import (
     StartedTasks,
-    all_completed,
     at_most_one_started,
     blocked_among,
     completed_among,
+    completed_tasks,
     make_started_tasks,
     removed_among,
     started_among,
@@ -56,7 +56,13 @@ from flowgraph.task.model import (
     row_of,
     task_state_name,
 )
-from flowgraph.task.moves import blocked, completed, removed, started, unblocked
+from flowgraph.task.moves import (
+    blocked_task,
+    completed_task,
+    removed_task,
+    started_task,
+    unblocked_task,
+)
 from flowgraph.task.refusal import (
     Move,
     completed_already,
@@ -101,15 +107,15 @@ __all__ = [
     "TaskRemovedError",
     "TaskRow",
     "TaskState",
-    "all_completed",
-    "amended",
+    "amended_task",
     "at_most_one_started",
-    "blocked",
     "blocked_among",
+    "blocked_task",
     "check_command",
-    "completed",
     "completed_already",
     "completed_among",
+    "completed_task",
+    "completed_tasks",
     "in_backlog",
     "is_blocked",
     "is_guard",
@@ -121,17 +127,17 @@ __all__ = [
     "not_blocked",
     "parse_task_id",
     "refused",
-    "removed",
     "removed_among",
+    "removed_task",
     "row_of",
-    "started",
     "started_already",
     "started_among",
+    "started_task",
     "task_id_text",
     "task_of",
     "task_removed",
     "task_state_name",
     "unblock_first",
-    "unblocked",
     "unblocked_among",
+    "unblocked_task",
 ]

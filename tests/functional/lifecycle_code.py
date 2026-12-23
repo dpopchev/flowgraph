@@ -40,11 +40,11 @@ from flowgraph.task import (
     make_task_id,
     task_state_name,
 )
-from flowgraph.task import blocked as task_blocked
-from flowgraph.task import completed as task_completed
-from flowgraph.task import removed as task_removed
-from flowgraph.task import started as task_started
-from flowgraph.task import unblocked as task_unblocked
+from flowgraph.task import blocked_task as task_blocked
+from flowgraph.task import completed_task as task_completed
+from flowgraph.task import removed_task as task_removed
+from flowgraph.task import started_task as task_started
+from flowgraph.task import unblocked_task as task_unblocked
 from flowgraph.upkeep import UPKEEP
 from flowgraph.work_item import (
     WorkItemState,

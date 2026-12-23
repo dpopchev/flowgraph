@@ -48,7 +48,7 @@ class AnsweredHazard:
     """The criterion of a completed Risk: its trigger, its impact, its response, its decision and
     the answer, one of the four words of RiskAnswer.
 
-    Built only by make_answered_hazard: the decision says something.
+    Built only by answered_hazard: the decision says something.
     """
 
     trigger: str
@@ -58,7 +58,7 @@ class AnsweredHazard:
     answer: RiskAnswer
 
 
-def make_answered_hazard(hazard: Hazard, decision: str, answer: RiskAnswer) -> AnsweredHazard:
+def answered_hazard(hazard: Hazard, decision: str, answer: RiskAnswer) -> AnsweredHazard:
     """The criterion of the Risk of that hazard once completed; raises EmptyPartError when the
     decision is blank."""
     held = said(CriterionPart.DECISION, decision)

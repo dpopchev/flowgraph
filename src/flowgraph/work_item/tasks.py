@@ -20,7 +20,7 @@ from flowgraph.task import (
     TaskAmendment,
     TaskId,
     TaskState,
-    amended,
+    amended_task,
     blocked_among,
     completed_already,
     completed_among,
@@ -113,7 +113,7 @@ def _amended_named(
 
     Raises NoPartError when the amendment is empty, as the last of the refusals.
     """
-    new = amended(task, amendment)
+    new = amended_task(task, amendment)
     started = isinstance(task, StartedTask | BlockedTask)
     check_deviation(task_id_text(task.id), started, deviation)
     if amendment == TaskAmendment():
@@ -132,7 +132,7 @@ def with_amended_task(
     A work item in Backlog, started or blocked takes it, as it takes a new Task. A Task in Backlog
     is amended without a deviation; a started or blocked one with its description alone and its
     deviation, kept on the work item after the lines it had. Raises TaskNotFoundError when the
-    item holds no such Task, the refusal of `amended` for a Task that is not in Backlog,
+    item holds no such Task, the refusal of `amended_task` for a Task that is not in Backlog,
     DeviationError when a started Task has no deviation or one in Backlog has one,
     CompletedAlreadyError when the item is completed, RemovedAlreadyError when it is removed and
     NoPartError when the amendment names no part.

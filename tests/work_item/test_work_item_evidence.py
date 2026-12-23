@@ -21,7 +21,7 @@ from flowgraph.criterion import (
     make_scenario,
 )
 from flowgraph.status import show_text, status_text
-from flowgraph.task import TaskRow, completed, make_task, make_task_id, started
+from flowgraph.task import TaskRow, completed_task, make_task, make_task_id, started_task
 from flowgraph.work_item import (
     WorkItemState,
     append_task,
@@ -104,7 +104,7 @@ def test_an_evidence_written_as_no_sha_is_refused() -> None:
 
 @pytest.mark.model
 def test_a_task_completed_without_a_commit_in_its_work_item_holds_none() -> None:
-    assert READY.tasks == (completed(started(TASK, ON), ON, NO_COMMIT),)
+    assert READY.tasks == (completed_task(started_task(TASK, ON), ON, NO_COMMIT),)
 
 
 @pytest.mark.model

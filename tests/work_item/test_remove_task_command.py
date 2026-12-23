@@ -15,7 +15,7 @@ from flowgraph.task import (
     TaskState,
     make_task,
     make_task_id,
-    removed,
+    removed_task,
 )
 from flowgraph.work_item import (
     RemovedAlreadyError,
@@ -57,9 +57,9 @@ GONE = removed_work_item(ITEM, "filed by mistake", NOW)
 @pytest.mark.parametrize(
     ("item", "task_id", "tasks"),
     [
-        (HALF, 5, (HALF.tasks[0], removed(SECOND, "a reason", NOW))),
-        (HALF, 4, (removed(FIRST, "a reason", NOW), SECOND)),
-        (STUCK, 4, (removed(FIRST, "a reason", NOW), SECOND)),
+        (HALF, 5, (HALF.tasks[0], removed_task(SECOND, "a reason", NOW))),
+        (HALF, 4, (removed_task(FIRST, "a reason", NOW), SECOND)),
+        (STUCK, 4, (removed_task(FIRST, "a reason", NOW), SECOND)),
     ],
     ids=["in-backlog", "started", "blocked"],
 )

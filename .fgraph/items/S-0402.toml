@@ -18,8 +18,8 @@ when = "the key about.exclude is set with fgraph config set, and fgraph about TE
 invariants = [
     "With the key not set, fgraph config show prints it as none, fgraph shortfall lists plumbing under package-no-term, and every command prints what it printed before the key existed",
     "With the key set to the path of the package plumbing from the repository root, fgraph shortfall lists it under package-no-term no more, the count one lower, and fgraph shortfall --since REF names no new gap for a package added under an excluded path since REF, exit 0",
-    "With the key set to the paths of plumbing and of the package invoice, separated by a comma, fgraph about invoice --domains prints the line of a term with no home, exit 0, and fgraph about order --domains prints what it printed: a folder covers every file below it, and a path may name one file",
+    "With the key set to the paths of plumbing and of the package invoice, separated by a comma, fgraph about invoice --domains prints the line of a term with no home, exit 0, and fgraph about order --domains prints what it printed: a folder covers every file below it, a path may name one file, and fgraph about --domains with no term leaves the same files out",
     "A term whose only module is under an excluded path is listed under term-no-module by fgraph shortfall: an excluded path is not read, and hides no term that lacks its module",
-    "fgraph config set about.exclude with a path that names no file and no folder git does not ignore, a path outside the repository among them, is refused, exit 2, with one line that names the path, and the key is not written; fgraph config unset about.exclude clears it",
-    "The tool config_set of fgraph mcp sets the key, and answers the same refusal as an error of the tool",
+    "fgraph config set about.exclude with a path that names no file and no folder git does not ignore, a path outside the repository and the root itself among them, is refused, exit 2, with one line that names the path, and the key is not written; fgraph config unset about.exclude clears it",
+    "The tools config_set and config_unset of fgraph mcp refuse the key as the developer's to set and to clear, each as an error of the tool, and the key stays as it was",
 ]

@@ -65,7 +65,7 @@ def item_commands(commands: Commands) -> dict[str, argparse.ArgumentParser]:
             " outside the record"
         ),
     )
-    add_decision(complete)
+    add_decision(complete, risk=True)
     land = land_command(commands)
     remove = new_command(
         commands,

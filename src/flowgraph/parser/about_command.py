@@ -42,10 +42,12 @@ def about_command(commands: Commands) -> argparse.ArgumentParser:
     reads.add_argument(
         "--domains",
         action="store_true",
-        help="list in place of the links, of a term, each domain of the source region that holds "
-        "a home of it: the path of the domain, the file or folder named after the term, and the "
-        "class named after it with its fields in order; read from the files git tracks, the "
-        "first 10 domains listed and the rest folded to a count; with no ID, every shape of two "
+        help="list in place of the links, of a term, each domain of the regions of the key "
+        "about.regions that holds a home of it: the path of the domain, the file or folder named "
+        "after the term, the class named after it with its fields in order, its states with the "
+        "command that runs each, what relates it to another term by a function or a field, and a "
+        "folder of text as its own domain; read from the files git tracks, the first 10 domains "
+        "listed and the rest folded to a count; with no ID, every shape of two "
         "or more fields that two domains hold under different names, the classes that hold it "
         "with their domain, file and term, the first 10 shapes listed and the rest folded to a "
         "count",

@@ -23,9 +23,12 @@ seen_on = "3688d8254"
 
 [[tasks]]
 id = "T-2350"
-state = "backlog"
+state = "completed"
 title = "Name a blocked work item blocked in the refusal of an amend that takes away the last criterion"
 description = "Changes src/flowgraph/feature/realizes.py, one line of check_realized_kept, in the branch for a work item whose place is past the end of the criteria: the state is the row's own state (row.state) where it was StateName.STARTED, so the line reads \"is blocked\" for a blocked work item; \"in backlog\" for one in Backlog is kept, and a started one reads \"is started\" as before. Nothing else of that line or of the function changes; the moved-text and replaced-text lines already read the row's state and stay as they are. Adds tests/feature/test_feature_realized_past_end_blocked.py (new file, one assert a test): a blocked work item whose criterion is taken away reads blocked; a started one still reads started; one in Backlog still reads in backlog. Changes tests/functional/test_amend_refuses_backlog_realized.py: in test_a_story_started_and_blocked_is_refused_naming_it the assert expects refusal_line(\"blocked\") in place of refusal_line(\"started\"), since that test pins the defect. Failing tests under the edit of src/flowgraph/feature/realizes.py alone, before the change of tests/functional/test_amend_refuses_backlog_realized.py: the file tests/functional/test_amend_refuses_backlog_realized.py, its test test_a_story_started_and_blocked_is_refused_naming_it. No other test file fails. No doc shows the state word of this line for a blocked work item, so no page changes. Read only: tests/feature/test_feature_realized_past_end.py and tests/feature/test_feature_realized_replaced.py, which keep passing unchanged. Out of bounds: docs/reference.md, docs/domain-model.md."
 check = "uv run pytest -q tests/feature/test_feature_realized_past_end_blocked.py tests/functional/test_amend_refuses_backlog_realized.py"
 expected_output = "src/flowgraph/feature/realizes.py: the refusal check_realized_kept raises for a work item whose place falls past the end names the state the row holds, so a blocked work item reads \"is blocked\", a started one still reads \"is started\" and one in Backlog \"is in backlog\"."
 created = 2026-12-23 20:43:14+00:00
+started = 2026-12-23 20:43:40+00:00
+completed = 2026-12-23 20:49:37+00:00
+commit = "e06775276b2c32d814e4b876301265c150a5fafd"

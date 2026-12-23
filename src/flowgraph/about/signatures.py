@@ -8,6 +8,8 @@ Pure: the source is given as text, and a source that is not valid Python raises 
 import ast
 from dataclasses import dataclass
 
+from flowgraph.about.source import tree_of
+
 
 @dataclass(frozen=True)
 class Alias:
@@ -86,7 +88,7 @@ def signature_of(node: ast.FunctionDef | ast.AsyncFunctionDef) -> Signature:
 
 def signatures_of(source: str) -> Read:
     """The aliases and the public functions at the top level of the source, in its order."""
-    body = ast.parse(source).body
+    body = tree_of(source).body
     aliases = tuple(made for made in map(_alias, body) if made is not None)
     functions = tuple(
         signature_of(node)

@@ -7,6 +7,8 @@ import ast
 from collections.abc import Collection
 from dataclasses import dataclass
 
+from flowgraph.about.source import tree_of
+
 ENUM_BASES = frozenset({"Enum", "StrEnum", "IntEnum", "Flag", "IntFlag"})
 
 
@@ -91,7 +93,7 @@ def types_of(source: str) -> list[ModelType]:
     A class with a base that is an Enum is an Enum, and so is a subclass of an Enum above it.
     A source that is not valid Python raises SyntaxError, left to the caller.
     """
-    tree = ast.parse(source)
+    tree = tree_of(source)
     enum_names = _enum_names(tree)
     types: list[ModelType] = []
     for node in tree.body:

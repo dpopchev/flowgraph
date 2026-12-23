@@ -26,30 +26,39 @@ invariants = [
 
 [[tasks]]
 id = "T-2310"
-state = "backlog"
+state = "completed"
 title = "Share the parse of a file across the readers of one about domains run"
 description = "Add src/flowgraph/about/source.py with Source, a str that keeps its syntax tree, parsed the first time through the parse it is given (the SyntaxError or ValueError it raised is kept too), and tree_of, which returns the tree a Source holds and parses any other text afresh. Change src/flowgraph/about/model.py (types_of), src/flowgraph/about/signatures.py (signatures_of), src/flowgraph/about/imports.py (bound_of) and src/flowgraph/about/calls.py (callers_of) to take their tree from tree_of in place of ast.parse. Change src/flowgraph/about/domains_said.py: read_listed and domains_said take a parse, default ast.parse, and read_listed makes each text a Source with it, so the one parse of a file per run is the first reader to ask, kept in the texts the shell of the command builds and in nothing at module level. Add tests/functional/test_about_domains_read_once.py with the test of this Task, which calls domains_said with a parse that counts, on a made-up repository of an order and an invoice in the domains sales and billing. No doc shows what the command prints, and what it prints does not change. Failing tests under the sample edit: none, tests/functional/test_about_domains_read_once.py is the only file that fails on the base, by the new parse argument.\nRead only: src/flowgraph/about/domains.py, src/flowgraph/about/domains_world.py, src/flowgraph/about/domains_moves.py, src/flowgraph/about/domains_callers.py, src/flowgraph/about/domains_shape.py, src/flowgraph/about/domains_shared.py, src/flowgraph/store/store.py, tests/functional/command.py, tests/functional/fake_git.py.\nOut of bounds: the cache of the parse of the record in src/flowgraph/record/parse_memo.py, src/flowgraph/about/said.py, any cache kept between two runs, any change to what the listing prints."
 check = "uv run pytest -q tests/functional/test_about_domains_read_once.py::test_each_file_of_the_regions_is_parsed_at_most_once_in_a_run"
 expected_output = "src/flowgraph/about/source.py holds Source and tree_of; the readers in src/flowgraph/about/model.py, src/flowgraph/about/signatures.py, src/flowgraph/about/imports.py and src/flowgraph/about/calls.py take the tree from tree_of; src/flowgraph/about/domains_said.py makes each text a Source through an injected parse; tests/functional/test_about_domains_read_once.py shows each file of an order and an invoice in two domains parsed at most once in a run, as text and as JSON"
 created = 2026-12-23 02:48:24+00:00
+started = 2026-12-23 02:49:33+00:00
+completed = 2026-12-23 02:52:23+00:00
+commit = "e825d12543df5d3ab1c38d97f026026739103d95"
 
 [[tasks]]
 id = "T-2311"
-state = "backlog"
+state = "completed"
 title = "Build the map of the terms once in a run of about domains"
 description = "Change src/flowgraph/about/domains_relations.py: relations_of takes the world as an optional fourth argument and builds it with world_of only when none is given, so its other callers and tests stay as they are. Change src/flowgraph/about/domains_said.py: domains_said builds the world once and hands it to states_of and to relations_of. Add to tests/functional/test_about_domains_read_once.py the test of this Task, which counts the calls of world_of in domains_said and domains_relations in one run. No doc shows what the command prints, and what it prints does not change. Failing tests under the sample edit: none.\nRead only: src/flowgraph/about/domains_world.py, src/flowgraph/about/source.py, tests/functional/command.py, tests/functional/fake_git.py.\nOut of bounds: src/flowgraph/about/domains_shared.py, which builds its own map for fgraph about --domains with no term, any cache kept between two runs, any change to what the listing prints."
 check = "uv run pytest -q tests/functional/test_about_domains_read_once.py::test_the_map_of_the_terms_is_built_once_in_a_run"
 expected_output = "src/flowgraph/about/domains_said.py builds the map of the terms with world_of once and hands it to relations_of, which takes it as an optional fourth argument in src/flowgraph/about/domains_relations.py; tests/functional/test_about_domains_read_once.py shows one build in a run"
 created = 2026-12-23 02:48:26+00:00
+started = 2026-12-23 02:52:25+00:00
+completed = 2026-12-23 02:53:24+00:00
+commit = "7976c75c6992a5d7ecb0b22b693562d03ba02e22"
 
 [[tasks]]
 id = "T-2312"
-state = "backlog"
+state = "completed"
 title = "Answer a term with no home with no file parsed"
 description = "Change src/flowgraph/about/domains_said.py: when listing_of finds no domain for the term, the shapes, the world, the commands, the relations and the links are read from no text, so no file is parsed for it, and the answer is the same. Add to tests/functional/test_about_domains_read_once.py the test of this Task. The files of the earlier Tasks of this work item are also changed here, so a failure of the gate in one of them is fixed in this Task: src/flowgraph/about/source.py, src/flowgraph/about/model.py, src/flowgraph/about/signatures.py, src/flowgraph/about/imports.py, src/flowgraph/about/calls.py, src/flowgraph/about/domains_relations.py, src/flowgraph/about/domains_said.py, tests/functional/test_about_domains_read_once.py. No doc shows what the command prints, and what it prints does not change. Its commit runs the gate. Failing tests under the sample edit: none.\nRead only: src/flowgraph/about/domains_shape.py, src/flowgraph/about/domains_tex_links.py, tests/functional/command.py, tests/functional/fake_git.py.\nOut of bounds: any cache kept between two runs, any change to what the listing prints."
 check = "uv run pytest -q tests/functional/test_about_domains_read_once.py::test_a_term_with_no_home_is_answered_with_no_file_parsed"
 expected_output = "src/flowgraph/about/domains_said.py hands the readers of the files no text when the listing holds no domain; tests/functional/test_about_domains_read_once.py shows no parse for a term with no home, as text and as JSON; the last Task, it also holds the files of the two before it"
 created = 2026-12-23 02:48:29+00:00
+started = 2026-12-23 02:53:25+00:00
+completed = 2026-12-23 03:23:13+00:00
+commit = "8a369a1045b124ef3be22a07341d520aaf7a28f3"
 
 [[knowledge]]
 kind = "finding"

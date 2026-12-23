@@ -13,6 +13,7 @@ import ast
 from dataclasses import dataclass
 
 from flowgraph.about.signatures import Signature, signature_of, signatures_of
+from flowgraph.about.source import tree_of
 
 
 @dataclass(frozen=True)
@@ -75,7 +76,7 @@ def _called(node: ast.AST) -> tuple[Names, Names]:
 def callers_of(source: str) -> tuple[Caller, ...]:
     """The functions at the top level of the source with what each calls, in its order: the public
     ones with their types, the private ones as walked through on the way to a command."""
-    tree = ast.parse(source)
+    tree = tree_of(source)
     signatures = {made.name: made for made in signatures_of(source).functions}
     found: list[Caller] = []
     for node in tree.body:

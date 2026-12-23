@@ -92,3 +92,19 @@ about = [
 supersedes = [
     "U-0148#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A run of fgraph about TERM --domains parses each file of the regions at most once, builds the map of the terms once, and parses no file for a term with no home. The text of a file is a Source of src/flowgraph/about/source.py, made by the shell of the command with the parse it is given, which keeps its syntax tree once the first reader asks; every reader of the core takes its tree from tree_of, and a reader added later does the same and never parses a text itself. A Source lives for the one run: no cache at module level, none between two runs. tests/functional/test_about_domains_read_once.py counts the parses and the builds and fails on a second parse of a file. No time is a condition: the times are measured and kept with the answer of the item. Not taken: parsing every file as it is read, which parses all for a term with no home; a ContextVar or a module-level cache, which hides the parse from the signature. Decided by the coordinator on 2026-12-23 at the landing of U-0148, the target by the developer on 2026-12-23 (U-0148#2)."
+noted = 2026-12-23 03:50:24+00:00
+mark = "standing"
+side = "project"
+about = [
+    "term",
+    "domain",
+    "model",
+]
+governs = [
+    "src/flowgraph/about/source.py",
+    "src/flowgraph/about/domains_said.py",
+]

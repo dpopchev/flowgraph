@@ -1,5 +1,5 @@
 id = "U-0153"
-state = "backlog"
+state = "started"
 title = "The parts of a criterion are one Enum, written out nowhere else"
 description = "Found by the draft of U-0147 (sonnet-u0147, 2026-12-22, on fgraph 0.74.1): a closed set of about 18 words that the review of the closed sets (U-0142#1) and U-0147 do not name, larger than the small sets of U-0147, so an item of its own. Governed by U-0143#1. The drafter says first which of the places hold the words as a set of the domain and which as the keys of a file or the destinations of the parser, which stay. Left out: the tools of fgraph mcp (U-0149); the fields of view rows, which stay str."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-22 20:21:18+00:00
+started = 2026-12-23 01:02:29+00:00
+agent = "sonnet-u0153"
 filed_during = "U-0147"
 
 [criterion]

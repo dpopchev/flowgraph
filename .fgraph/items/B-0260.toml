@@ -92,3 +92,14 @@ governs = [
 supersedes = [
     "B-0260#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Two sentences of docs/domain-model.md still say what a work item realizes is amended in Backlog alone, false since B-0260: near line 191, \"by fgraph add and by fgraph amend, the latter in Backlog alone\", and near line 715, \"gives it in place of the one it had, in Backlog alone, alone or beside the\". They were outside the list of the Task of B-0260, so its lane left them (sonnet-b0260, 2026-12-23). They are corrected with the page Task of B-0259, which rewrites the sentences of the same rule, and this line is settled then."
+noted = 2026-12-23 09:07:06+00:00
+mark = "open"
+side = "process"
+about = [
+    "work-item",
+    "criterion",
+]

@@ -24,13 +24,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2303"
-state = "started"
+state = "completed"
 title = "Hold the parts of a criterion as one StrEnum"
 description = "Adds src/flowgraph/criterion/part.py: the StrEnum CriterionPart, its 18 members in the order fgraph show prints the parts, then the four a view holds apart; it imports nothing of flowgraph. Changes src/flowgraph/criterion/__init__.py, which exports it.\nChanges src/flowgraph/criterion/cases.py, src/flowgraph/criterion/failing.py, src/flowgraph/criterion/hazard.py, src/flowgraph/criterion/invariants.py, src/flowgraph/criterion/model.py and src/flowgraph/criterion/settle.py: the label of a blank part is the member. Changes src/flowgraph/criterion/parts.py: the keys of the parts are members, its return types staying a mapping of str. Changes src/flowgraph/item/risk_close.py: the one label it writes.\nAdds tests/test_criterion_parts_written_once.py, written first and seen failing, a sibling of tests/test_kinds_written_once.py whose reader it reuses, with a reader of the keys of a dict beside it: the order of the members; a member is the str that a line, a JSON document and a toml file write; the criterion package writes no part.\nNothing a command prints or writes changes, and no page shows these words as a type.\nRead only: tests/test_kinds_written_once.py, tests/test_subpackage_imports.py, tests/criterion/test_reply_enum.py, src/flowgraph/criterion/blank.py\nOut of bounds: the destinations of the parser of amend; the kind decision of a knowledge line; the tools of fgraph mcp; every expected text of an existing test."
 check = "uv run pytest -q -p no:cacheprovider tests/test_criterion_parts_written_once.py::test_criterion_part_holds_the_eighteen_words_in_the_order_show_prints_them tests/test_criterion_parts_written_once.py::test_a_part_is_the_str_a_line_a_json_document_and_a_toml_file_write tests/test_criterion_parts_written_once.py::test_the_parts_a_criterion_is_stated_in_are_the_members_by_name tests/test_criterion_parts_written_once.py::test_a_quoted_part_is_found_in_a_tuple_a_comparison_a_call_a_dict_key_and_a_subscript tests/test_criterion_parts_written_once.py::test_a_member_a_docstring_and_a_word_inside_a_text_are_no_quoted_part tests/test_criterion_parts_written_once.py::test_the_criterion_package_writes_no_part"
 expected_output = "new: src/flowgraph/criterion/part.py, which holds the StrEnum CriterionPart, exported by src/flowgraph/criterion/__init__.py; changed: the modules of the criterion package and src/flowgraph/item/risk_close.py, which read its members where they quoted a part; new: tests/test_criterion_parts_written_once.py."
 created = 2026-12-23 01:02:23+00:00
 started = 2026-12-23 01:02:57+00:00
+completed = 2026-12-23 01:07:12+00:00
+commit = "c561efe60954b8a890ec60dd86662f63a2bd37fc"
 
 [[tasks]]
 id = "T-2304"

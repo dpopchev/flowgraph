@@ -59,13 +59,15 @@ commit = "24bbc2d2c4f78da4e837bbf5a4c7cee14bd3b22a"
 
 [[tasks]]
 id = "T-2344"
-state = "started"
+state = "completed"
 title = "Ask check_synced in amend_work_item for a place given to a started work item"
 description = "Define CheckSynced in src/flowgraph/work_item/amend.py, a callable of the id, the state and the parent of the work item, export it from src/flowgraph/work_item/__init__.py and give amend_work_item in src/flowgraph/work_item/commands.py the keyword check_synced, which by default asks nothing so the callers that read no main stay as they are. It is asked, after the refusals of amended_work_item and the check of a move, when the amendment gives a place (not none) to a work item that is started or blocked; never for none, for Backlog, or for another part. A refusal of the check saves nothing. Files changed: src/flowgraph/work_item/amend.py, src/flowgraph/work_item/commands.py, src/flowgraph/work_item/__init__.py and the new test file tests/work_item/test_work_item_amend_synced.py. Read only: tests/work_item/test_work_item_amend_realizes.py, tests/work_item/test_work_item_amend_started.py and tests/work_item/test_work_item_amend_parent.py, which keep passing unchanged. No doc shows a text this Task prints. Failing tests under the sample edit: none; the test file is new."
 check = "uv run pytest -q tests/work_item/test_work_item_amend_synced.py"
 expected_output = "amend_work_item in src/flowgraph/work_item/commands.py asks a CheckSynced, defined in src/flowgraph/work_item/amend.py, for a place given to a started or blocked work item before the save, shown by tests/work_item/test_work_item_amend_synced.py"
 created = 2026-12-23 19:27:24+00:00
 started = 2026-12-23 19:33:47+00:00
+completed = 2026-12-23 19:36:51+00:00
+commit = "4e37031d37374be1966fdcbcda50f05359f5ac76"
 
 [[tasks]]
 id = "T-2345"

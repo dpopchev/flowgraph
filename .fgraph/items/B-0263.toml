@@ -1,0 +1,20 @@
+id = "B-0263"
+state = "backlog"
+title = "An amend of what a started work item realizes is refused while its worktree holds older criteria of its Feature than main, and a work item past the end whose text moved is told its new place"
+description = "From the open findings B-0262#1 and B-0262#3, filed as one Bug on the word of the developer of 2026-12-23 (yes): both are the same gap, the place a work item realizes read against a list of criteria that is not the one main holds. The steps were run by the coordinator on main at a9a8f8d9c, the code of 4171f6fff, in a throwaway repository with real git. Two parts. First, the check of a text that moves runs before the check of a place past the end, so a work item on the last criterion gets the line of B-0262#2 with its new place; a text that is gone keeps the line of B-0245#1. Second, an amend of --realizes N in a worktree is refused while the criteria of its Feature there differ from those main holds, with a line worded as its neighbours in src/flowgraph/work_item/amend.py; the draft fixes the exact line and how the worktree reads the criteria of main, and the coordinator amends the expected with it before the start. Governed by B-0262#2, B-0260#3 and B-0245#1. Released with B-0262 as the next minor once verified. Left out: a sync run by the amend itself; fgraph show saying that its copy of the Feature is behind; the usage line printed before an error line; one amend that drops the criterion ahead and rewords the one realized (the known limit of B-0262#2)."
+about = [
+    "feature",
+    "criterion",
+    "work-item",
+    "worktree",
+]
+complexity = "medium"
+created = 2026-12-23 19:05:23+00:00
+filed_during = "B-0262"
+amends = "B-0260"
+
+[criterion]
+observed = "The first amend of F-0001 on main exits 2 with \"F-0001 cannot change its criteria: S-0001 is started for criterion 3, A user gets receipts -- point it at another criterion first\", which names neither place 2, where that text now is, nor the way out through none. After S-0001 is pointed at none and F-0001 is amended, fgraph amend S-0001 --realizes 2 --deviation \"pointed\", run in the worktree with no fgraph sync, prints \"amended S-0001\", exit 0; fgraph show S-0001 then reads \"realizes     2  A user pays by card\" in the worktree and \"realizes     2  A user gets receipts\" on main."
+expected = "The first amend of F-0001 on main exits 2 with \"F-0001 cannot change its criteria: S-0001 is started for criterion 3, A user gets receipts -- that text moves to place 2; point it at none first with its deviation, then, after fgraph sync in its worktree, at that place\", nothing written. The amend of S-0001 at place 2, run in the worktree with no fgraph sync, exits 2 with one line that says the criteria of F-0001 in this worktree are behind main and names fgraph sync, nothing written; after fgraph sync there the same amend exits 0 and fgraph show S-0001 reads \"realizes     2  A user gets receipts\" in the worktree and on main alike. The amend at none is let by with no sync, as now."
+steps = "fgraph init; fgraph config set development.enabled true; fgraph add feature with the criteria \"A user sees invoices\", \"A user pays by card\", \"A user gets receipts\"; fgraph add story --parent F-0001 --realizes 3 with one Task; fgraph start F-0001; in the worktree fgraph start T-0001; on main fgraph amend F-0001 --criterion \"A user pays by card\" --criterion \"A user gets receipts\" --deviation \"drop 1\"; in the worktree fgraph amend S-0001 --realizes none --deviation \"unpointed\"; on main the same amend of F-0001 again; in the worktree, with no fgraph sync, fgraph amend S-0001 --realizes 2 --deviation \"pointed\"; fgraph show S-0001 in the worktree and on main"
+seen_on = "4171f6fff"

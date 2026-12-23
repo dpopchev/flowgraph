@@ -1,5 +1,5 @@
 id = "B-0261"
-state = "backlog"
+state = "removed"
 title = "Two work items whose Tasks both write a phrase with a slash that is no path, as and/or, can both be started"
 description = "From the open finding B-0226#4, filed on the word of the developer of 2026-12-23 (yes) after the triage of the open findings (sonnet-s0401) reproduced it in a throwaway repository: a word with a slash and no extension in the prose of two Tasks is read as a file by the start overlap, so a common phrase refuses a start. The draft must find a rule that tells such a phrase from a path a Task will make, and try it on the Tasks of the last 100 completed work items: none of their real paths may stop being read as a file. If no rule keeps a new path refused, the drafter says so and the developer decides before the start, as for B-0246, whose way out (name the word after Read only:) already applies here. Governed by B-0226#2 and the decision of B-0246. Left out: a file with neither a dot nor a slash, as Makefile; the unguarded warning; what fgraph commit allows."
 about = [
@@ -8,6 +8,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-23 08:15:05+00:00
+removed = 2026-12-23 14:31:09+00:00
+reason = "Not worth its fix: the one rule that tells a prose phrase with a slash, as and/or, from a new folder is a list of words a person keeps, the kind of list the developer did not take for B-0246 (B-0246#2), and the phrase stands in none of the Tasks of the 100 newest completed items (B-0261#1, which stays as the record of what was tried). A session that meets the refusal rewords the Task, as and or, in one amend. Not taken: the list of eleven function words the draft showed to work (list). Filed again when a real pair of work items is refused a start for such a phrase. Removed on the word of the developer of 2026-12-23 (refuse and leave)."
 filed_during = "B-0226"
 
 [criterion]
@@ -22,6 +24,15 @@ text = "No rule of shape tells a prose phrase with a slash from a new folder, an
 noted = 2026-12-23 09:37:41+00:00
 mark = "open"
 side = "process"
+about = [
+    "task",
+    "development",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "Not worth its fix: the one rule that tells a prose phrase with a slash, as and/or, from a new folder is a list of words a person keeps, the kind of list the developer did not take for B-0246 (B-0246#2), and the phrase stands in none of the Tasks of the 100 newest completed items (B-0261#1, which stays as the record of what was tried). A session that meets the refusal rewords the Task, as and or, in one amend. Not taken: the list of eleven function words the draft showed to work (list). Filed again when a real pair of work items is refused a start for such a phrase. Removed on the word of the developer of 2026-12-23 (refuse and leave)."
+noted = 2026-12-23 14:31:09+00:00
 about = [
     "task",
     "development",

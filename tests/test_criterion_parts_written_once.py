@@ -20,6 +20,8 @@ from flowgraph.criterion import (
     make_comparison,
     make_scenario,
 )
+from flowgraph.work_item.amend_criterion import PARTS
+from flowgraph.work_item.views import CRITERION_PARTS
 from tests.test_kinds_written_once import PACKAGE, written
 
 pytestmark = pytest.mark.edge  # each test reads the files of the package on the disk
@@ -114,3 +116,52 @@ def test_the_criterion_package_writes_no_part() -> None:
         if path.name != "part.py"
     )
     assert in_modules(*names) == {}
+
+
+def test_the_projection_of_a_work_item_reads_the_options_and_measures_as_members() -> None:
+    assert in_modules("work_item/projection.py") == {}
+
+
+def test_the_views_the_amend_the_held_file_and_the_show_write_no_part() -> None:
+    assert in_modules("work_item/views.py", "work_item/amend_criterion.py", "held/file.py") == {}
+    shown = (PACKAGE / "status/show.py").read_text(encoding="utf-8")
+    assert [line for line in found(shown) if "row.kind" not in shown.splitlines()[line - 1]] == []
+
+
+def test_the_parts_the_show_prints_are_the_members_but_those_a_detail_holds_apart() -> None:
+    assert [str(part) for part in CRITERION_PARTS] == [
+        "given",
+        "when",
+        "then",
+        "observed",
+        "expected",
+        "steps",
+        "test",
+        "seen_on",
+        "hypothesis",
+        "decision",
+        "answer",
+        "trigger",
+        "impact",
+        "response",
+    ]
+    assert all(isinstance(part, CriterionPart) for part in CRITERION_PARTS)
+    assert set(CriterionPart) - set(CRITERION_PARTS) == {
+        CriterionPart.OPTIONS,
+        CriterionPart.MEASURES,
+        CriterionPart.INVARIANTS,
+        CriterionPart.CASES,
+    }
+
+
+def test_the_parts_each_form_of_criterion_takes_are_members_in_the_order_a_refusal_lists_them() -> (
+    None
+):
+    assert [", ".join(parts) for parts in PARTS.values()] == [
+        "given, when, then",
+        "observed, expected, steps, seen_on",
+        "test",
+        "hypothesis, options, measures",
+        "trigger, impact, response",
+    ]
+    assert all(isinstance(part, CriterionPart) for parts in PARTS.values() for part in parts)

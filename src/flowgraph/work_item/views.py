@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 from datetime import datetime
 
+from flowgraph.criterion import CriterionPart
 from flowgraph.knowledge import KnowledgeRow
 from flowgraph.task import TaskRow
 from flowgraph.work_item.flow import FlowTimes
@@ -150,22 +151,12 @@ class WorkItemDetail:
     external_name: str | None = None
 
 
-CRITERION_PARTS = (
-    "given",
-    "when",
-    "then",
-    "observed",
-    "expected",
-    "steps",
-    "test",
-    "seen_on",
-    "hypothesis",
-    "decision",
-    "answer",
-    "trigger",
-    "impact",
-    "response",
+# The parts a detail states by name, in the order `fgraph show` prints them: the options, the
+# measures, the invariants and the cases are held apart in a detail of their own.
+APART = frozenset(
+    {CriterionPart.OPTIONS, CriterionPart.MEASURES, CriterionPart.INVARIANTS, CriterionPart.CASES}
 )
+CRITERION_PARTS = tuple(part for part in CriterionPart if part not in APART)
 
 
 def cases_stated(detail: WorkItemDetail) -> list[dict[str, str]] | None:

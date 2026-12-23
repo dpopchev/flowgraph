@@ -12,6 +12,7 @@ from flowgraph.criterion import (
     Comparison,
     ComparisonError,
     Criterion,
+    CriterionPart,
     Defect,
     Failing,
     Hazard,
@@ -70,12 +71,21 @@ class CriterionParts(Protocol):
 
 
 # The parts of an amendment that belong to each form of criterion a work item in Backlog states.
-PARTS: Mapping[tuple[type[Criterion], ...], tuple[str, ...]] = {
-    (Scenario, Invariants, Cases): ("given", "when", "then"),
-    (Defect, Reproduced, Failing): ("observed", "expected", "steps", "seen_on"),
-    (Failing,): ("test",),
-    (Hypothesis, Comparison): ("hypothesis", "options", "measures"),
-    (Hazard,): ("trigger", "impact", "response"),
+PARTS: Mapping[tuple[type[Criterion], ...], tuple[CriterionPart, ...]] = {
+    (Scenario, Invariants, Cases): (CriterionPart.GIVEN, CriterionPart.WHEN, CriterionPart.THEN),
+    (Defect, Reproduced, Failing): (
+        CriterionPart.OBSERVED,
+        CriterionPart.EXPECTED,
+        CriterionPart.STEPS,
+        CriterionPart.SEEN_ON,
+    ),
+    (Failing,): (CriterionPart.TEST,),
+    (Hypothesis, Comparison): (
+        CriterionPart.HYPOTHESIS,
+        CriterionPart.OPTIONS,
+        CriterionPart.MEASURES,
+    ),
+    (Hazard,): (CriterionPart.TRIGGER, CriterionPart.IMPACT, CriterionPart.RESPONSE),
 }
 
 
@@ -157,7 +167,9 @@ def amended_criterion(named: str, was: Criterion, amendment: CriterionParts) -> 
             raise NoSuchPartError(f"{named} has no {listed(parts)}: it states {STATES[type(was)]}")
     if not isinstance(was, Scenario | Invariants | Cases):
         stated = tuple(
-            part for part in ("invariants", "cases") if getattr(amendment, part) is not None
+            part
+            for part in (CriterionPart.INVARIANTS, CriterionPart.CASES)
+            if getattr(amendment, part) is not None
         )
         if stated:
             raise NoSuchPartError(f"{named} has no {listed(stated)}: it states {STATES[type(was)]}")

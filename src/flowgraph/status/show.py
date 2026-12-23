@@ -3,6 +3,7 @@
 from collections.abc import Iterable, Sequence
 from datetime import UTC, tzinfo
 
+from flowgraph.criterion import CriterionPart
 from flowgraph.feature import CriterionRow, FeatureDetail, criteria_rows
 from flowgraph.knowledge import KnowledgeRow, line_text, superseded_text, zoned_day
 from flowgraph.status.buckets import BUCKETS
@@ -184,7 +185,7 @@ def show_text(detail: StoryDetail | UpkeepDetail, zone: tzinfo = UTC) -> str:
     stated = {
         part.replace("_", " "): text
         for part, text in criterion_stated(detail).items()
-        if not (part == "decision" and kept)
+        if not (part == CriterionPart.DECISION and kept)
     }
     named = [] if detail.external_name is None else [f"  external name {detail.external_name}\n"]
     lines = [

@@ -814,8 +814,8 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   amendment that names no part is refused, and so is a Feature the record
   does not hold. The parts of a work item are not those of a Feature:
   `--given`, `--when`, `--then`, `--observed`, `--expected`, `--steps`, `--seen-on`,
-  `--hypothesis` and `--parent` given to one are refused naming them, `F-0001 has no given,
-  then: a Feature is amended by its title, its description, its criteria and its terms`,
+  `--hypothesis` and `--parent` given to one are refused naming them, `F-0001 has no given or then:
+  a Feature is amended by its title, its description, its criteria and its terms`,
   and `--criterion` given to a work item is refused the other way round,
   `S-0001 has no criteria: only a Feature states them`. Nothing is written
   then, the other parts named beside it neither.

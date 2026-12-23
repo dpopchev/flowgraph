@@ -20,9 +20,12 @@ seen_on = "0.74.1"
 
 [[tasks]]
 id = "T-2306"
-state = "backlog"
+state = "completed"
 title = "Join the parts a Feature refusal names with or before the last"
 description = "Changes src/flowgraph/command/amend.py: the refusal of a part a Feature does not take joins the parts through the helper that the refusal of a Story uses, read from src/flowgraph/work_item/amend_criterion.py and not written a second time, so two or more parts read as observed, expected, steps or seen_on; one part alone reads as today, and the refusals of the other kinds do not pass this line.\nAdds tests/functional/test_amend_feature_refusal_parts.py, written first and seen failing: the steps of the Bug through the command, with exit status 2 and the expected line asserted, and one case that the line of a Story is unchanged.\nChanges tests/command/test_feature_amend.py: the one case that asserts the old join of two parts, given and then, asserts them joined with or.\nChanges docs/domain-model.md: the sentence on amending a Feature quotes the line with given or then, as the check reads it.\nIts commit runs the gate, being the one Task.\nRead only: src/flowgraph/work_item/amend_criterion.py, tests/functional/command.py\nOut of bounds: the word seen_on in the refusals, which the Bug leaves to the developer; the refusals of a Story, a Bug, a Spike, a Risk and a Task; the other pages."
 check = "uv run pytest -q tests/functional/test_amend_feature_refusal_parts.py && tr \"\\n\" \" \" < docs/domain-model.md | tr -s \" \" | grep -q \"has no given or then:\""
 expected_output = "changed: src/flowgraph/command/amend.py, so the refusal of fgraph amend for two or more parts a Feature does not take lists them with or before the last; tests/command/test_feature_amend.py and docs/domain-model.md, which quote the line; new: tests/functional/test_amend_feature_refusal_parts.py."
 created = 2026-12-23 01:21:13+00:00
+started = 2026-12-23 01:50:11+00:00
+completed = 2026-12-23 01:56:14+00:00
+commit = "c97c42a72385a559676a94be71f0bb0eb9efeedd"

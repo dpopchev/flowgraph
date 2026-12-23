@@ -160,3 +160,16 @@ about = [
     "move",
     "action",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled by U-0142 (46a870553): the words of S-0389 left in a docstring and in twelve names of tests after S-0393 were renamed with the last Task of U-0142, and its test fails where a page, a docstring or a test names a function by an old name. Settled by the coordinator on 2026-12-23 at the verification of U-0142."
+noted = 2026-12-23 03:28:45+00:00
+side = "project"
+about = [
+    "move",
+    "action",
+]
+supersedes = [
+    "S-0393#2",
+]

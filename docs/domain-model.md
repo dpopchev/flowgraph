@@ -802,8 +802,9 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   take its criterion away or move its text to another place, and may have it
   reworded at its place; no work item follows its criterion on its own, and
   the line names the place the text moves to, then the way out: point the work
-  item at none first, then at that place, a started one with its deviation
-  (B-0259#3); a removed one is not asked.
+  item at none first, then at that place, a started one with its deviation,
+  then, after fgraph sync in its worktree, at that place (B-0259#3, B-0262); a
+  removed one is not asked.
 - It is no move of the Feature: its state stays, and so do its id, its
   created time, its work items and its place in the queue, which the amend
   never writes. It is one write of the file of the Feature, committed as

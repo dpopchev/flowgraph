@@ -95,11 +95,12 @@ def check_realized_kept(
             )
         if here != text and text in now:
             state = "in backlog" if row.state == StateName.BACKLOG else row.state
-            way = "point it at none first"
+            way, then = "point it at none first", "then at that place"
             if row.state != StateName.BACKLOG:
                 way += " with its deviation"
+                then = "then, after fgraph sync in its worktree, at that place"
             raise RealizesError(
                 f"{named} cannot change its criteria: {row.id} is {state} for criterion "
                 f"{row.realizes}, {text} -- that text moves to place {list(now).index(text) + 1}; "
-                f"{way}, then at that place"
+                f"{way}, {then}"
             )

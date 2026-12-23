@@ -767,7 +767,7 @@ realizes stays in the list at another place, as when the first criterion is
 dropped: no work item follows its criterion on its own. The line names the work
 item, its state, its place, its text and the place the text moves to, and the
 way out: point the work item at none first, then at that place, a started one
-with its deviation.
+with its deviation, then, after fgraph sync in its worktree, at that place.
 
 ```sh
 fgraph amend F-0001 --criterion "A buyer pays by card" --criterion "A buyer gets a receipt"
@@ -775,8 +775,8 @@ fgraph amend F-0001 --criterion "A buyer pays by card" --criterion "A buyer gets
 ```
 
 A started work item reads `is started for criterion 2, A buyer pays by card --
-that text moves to place 1; point it at none first with its deviation, then at
-that place`.
+that text moves to place 1; point it at none first with its deviation, then,
+after fgraph sync in its worktree, at that place`.
 
 A Feature file without a state line reads as a Feature in Backlog: every
 Feature written before it had a state is such a file. `fgraph status` and

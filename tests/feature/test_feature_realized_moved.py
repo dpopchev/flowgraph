@@ -51,7 +51,8 @@ def test_a_started_or_blocked_work_item_is_told_to_point_it_at_none_with_its_dev
 ) -> None:
     with pytest.raises(
         RealizesError,
-        match=rf"is {state} for.*point it at none first with its deviation, then at that place$",
+        match=rf"is {state} for.*point it at none first with its deviation, "
+        r"then, after fgraph sync in its worktree, at that place$",
     ):
         check_realized_kept(ONE, WAS, ("card", "receipts"), [row(state)])
 

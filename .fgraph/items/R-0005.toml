@@ -1,5 +1,5 @@
 id = "R-0005"
-state = "backlog"
+state = "completed"
 title = "A criterion of a Feature is marked met by a work item that never realized it"
 description = "From the Risk line of the inbox note of the coordinator session of the repository myclaude of 2026-12-23 that B-0259 is filed from; the event as the sender wrote it, its trigger, impact and response written by the coordinator of flowgraph from that note. It is mitigated once B-0259 is completed."
 about = [
@@ -8,6 +8,7 @@ about = [
     "risk",
 ]
 created = 2026-12-23 07:56:24+00:00
+completed = 2026-12-23 15:00:24+00:00
 depends_on = [
     "B-0259",
 ]
@@ -17,3 +18,15 @@ filed_during = "B-0259"
 trigger = "The criteria of a Feature are amended so that a criterion ahead of the one a work item realizes is taken away, and fgraph show of the work item reads another criterion under the same number"
 impact = "The Feature closes with a criterion counted as met that no work item realized, and the one that was realized shows as not met"
 response = "B-0259 makes the change of the criteria say what it does to each work item; until it lands, a session reads fgraph show of each work item of a Feature after an amend of its criteria"
+decision = "Mitigated by B-0259, completed and verified on main at 2e157fabe: an amend of the criteria of a Feature that would move the text an open work item realizes to another place is refused, so a criterion can no longer be read as met by a work item that never realized it through a change of the list (B-0259#4). What stays possible, and is said there as a known limit: one amend that drops the criterion ahead and rewords the one realized. Closed by the coordinator on 2026-12-23, as the Risk said at its filing."
+answer = "mitigated"
+
+[[knowledge]]
+kind = "decision"
+text = "Mitigated by B-0259, completed and verified on main at 2e157fabe: an amend of the criteria of a Feature that would move the text an open work item realizes to another place is refused, so a criterion can no longer be read as met by a work item that never realized it through a change of the list (B-0259#4). What stays possible, and is said there as a known limit: one amend that drops the criterion ahead and rewords the one realized. Closed by the coordinator on 2026-12-23, as the Risk said at its filing. (answer mitigated)"
+noted = 2026-12-23 15:00:24+00:00
+about = [
+    "feature",
+    "criterion",
+    "risk",
+]

@@ -26,13 +26,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2310"
-state = "started"
+state = "completed"
 title = "Share the parse of a file across the readers of one about domains run"
 description = "Add src/flowgraph/about/source.py with Source, a str that keeps its syntax tree, parsed the first time through the parse it is given (the SyntaxError or ValueError it raised is kept too), and tree_of, which returns the tree a Source holds and parses any other text afresh. Change src/flowgraph/about/model.py (types_of), src/flowgraph/about/signatures.py (signatures_of), src/flowgraph/about/imports.py (bound_of) and src/flowgraph/about/calls.py (callers_of) to take their tree from tree_of in place of ast.parse. Change src/flowgraph/about/domains_said.py: read_listed and domains_said take a parse, default ast.parse, and read_listed makes each text a Source with it, so the one parse of a file per run is the first reader to ask, kept in the texts the shell of the command builds and in nothing at module level. Add tests/functional/test_about_domains_read_once.py with the test of this Task, which calls domains_said with a parse that counts, on a made-up repository of an order and an invoice in the domains sales and billing. No doc shows what the command prints, and what it prints does not change. Failing tests under the sample edit: none, tests/functional/test_about_domains_read_once.py is the only file that fails on the base, by the new parse argument.\nRead only: src/flowgraph/about/domains.py, src/flowgraph/about/domains_world.py, src/flowgraph/about/domains_moves.py, src/flowgraph/about/domains_callers.py, src/flowgraph/about/domains_shape.py, src/flowgraph/about/domains_shared.py, src/flowgraph/store/store.py, tests/functional/command.py, tests/functional/fake_git.py.\nOut of bounds: the cache of the parse of the record in src/flowgraph/record/parse_memo.py, src/flowgraph/about/said.py, any cache kept between two runs, any change to what the listing prints."
 check = "uv run pytest -q tests/functional/test_about_domains_read_once.py::test_each_file_of_the_regions_is_parsed_at_most_once_in_a_run"
 expected_output = "src/flowgraph/about/source.py holds Source and tree_of; the readers in src/flowgraph/about/model.py, src/flowgraph/about/signatures.py, src/flowgraph/about/imports.py and src/flowgraph/about/calls.py take the tree from tree_of; src/flowgraph/about/domains_said.py makes each text a Source through an injected parse; tests/functional/test_about_domains_read_once.py shows each file of an order and an invoice in two domains parsed at most once in a run, as text and as JSON"
 created = 2026-12-23 02:48:24+00:00
 started = 2026-12-23 02:49:33+00:00
+completed = 2026-12-23 02:52:23+00:00
+commit = "e825d12543df5d3ab1c38d97f026026739103d95"
 
 [[tasks]]
 id = "T-2311"

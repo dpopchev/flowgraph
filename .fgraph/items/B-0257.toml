@@ -1,0 +1,16 @@
+id = "B-0257"
+state = "backlog"
+title = "Two items added within one second are listed in the Backlog in the order they were added"
+description = "From the open finding U-0147#3, filed on the word of the developer of 2026-12-23 (looks nice go with suggestions as well): seen at the run of U-0147 in two throwaway repositories built by one script, the same with 0.74.1 and with main, so it is the record and no change of the code; it is met by a session that files several items in one turn. The steps were not run by the coordinator as written here: the drafter of this Bug runs them first, finds what orders two items of one time (the kind, the id), and the coordinator amends any line that does not hold. The same may hold for two Risks completed within one second, seen once and not again: the drafter says whether the one cause covers it. Left out: the order of the Completed and Removed buckets, unless the same cause shows there; a finer time in the files of the record, if an order by the add needs none."
+about = [
+    "backlog",
+]
+complexity = "low"
+created = 2026-12-23 01:39:51+00:00
+filed_during = "U-0147"
+
+[criterion]
+observed = "fgraph status lists under Backlog the Story S-0001 above the Bug B-0001, though the Bug was added first, when both adds fall within one second; with the two adds a second or more apart it lists B-0001 above S-0001."
+expected = "fgraph status lists under Backlog B-0001 above S-0001, the order they were added in, whatever the time between the two adds."
+steps = "git init -q -b main .\nfgraph init\nfgraph add bug \"An invoice repeats a line\" --observed \"two lines\" --expected \"one line\" --steps \"print the invoice\" --seen-on 0.1.0; fgraph add story \"Customers order again\" --given \"an order\" --when \"it is repeated\" --then \"a second order\"\nfgraph status\nThese steps show the observed only when the two adds of the third line fall within one second, which a shell does on most runs and not on every one: the time of an add is kept to the second and no step can set the clock. A test sets the clock the commands read, so both adds hold one time."
+seen_on = "0.74.1"

@@ -47,3 +47,17 @@ about = [
     "release",
     "answer",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The runs of the sender of the second note are explained and nothing of the program changes: a release lets through, and a later release names, only a Story whose When opens with the command that tags (S-0333#6, S-0370#3); a Story of another When with no answer holds the release, and behind a tag made by hand it is named by no release, on purpose. The draft of B-0258 reran each case on 0.76.0 with these results (haiku-b0258, 2026-12-23), the help and the guide now say which Story each speaks of (f21db57d2), and the sender was answered by a note in its inbox on 2026-12-23. One thing seen and left: a release with nothing completed since the last tag is refused before it names a Story let through, so the line shows only when there is something to release. Not taken: naming at a release a Story of another When left with no answer behind a tag made by hand, which S-0370#3 decided against; filed again if such a Story is met in use."
+noted = 2026-12-23 09:14:28+00:00
+side = "process"
+about = [
+    "release",
+    "answer",
+    "story",
+]
+supersedes = [
+    "B-0258#1",
+]

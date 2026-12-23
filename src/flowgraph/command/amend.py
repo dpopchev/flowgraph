@@ -41,6 +41,7 @@ from flowgraph.work_item import (
     check_deviation,
     work_item_id_text,
 )
+from flowgraph.work_item.amend_criterion import listed
 
 
 @dataclass(frozen=True)
@@ -127,9 +128,8 @@ def _of_feature(named: str, parts: Amendment, criteria: Sequence[str] | None) ->
         if part.name not in taken and getattr(parts, part.name) is not None
     ]
     if foreign:
-        listed = ", ".join(foreign)
         only = "a Feature is amended by its title, its description, its criteria and its terms"
-        raise NoSuchPartError(f"{named} has no {listed}: {only}")
+        raise NoSuchPartError(f"{named} has no {listed(tuple(foreign))}: {only}")
     stated = None if criteria is None else tuple(criteria)
     return FeatureAmendment(parts.title, parts.description, stated, parts.about)
 

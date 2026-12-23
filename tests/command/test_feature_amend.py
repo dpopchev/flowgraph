@@ -164,7 +164,7 @@ def test_a_feature_amended_is_saved_whole_with_the_criteria_given_in_place_of_it
         (Amendment(realizes=CriterionPlace(1)), "realizes"),
         (Amendment(output="an output"), "output"),
         (Amendment(check="make test"), "check"),
-        (Amendment(title="another title", given="a state", then="another"), "given, then"),
+        (Amendment(title="another title", given="a state", then="another"), "given or then"),
     ],
     ids=[
         "given",

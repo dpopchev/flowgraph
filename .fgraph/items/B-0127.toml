@@ -111,3 +111,16 @@ about = [
     "task",
     "check",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled: development.lint is set on main to make lint FILES=\"{files}\", which fgraph complete runs after the check of a Task (S-0373#1), so a Task whose Python fails the lint no longer completes on a green check. Seen in fgraph config show on 2026-12-23 by the triage of the open findings (sonnet-s0401); set by the developer on 2026-12-21. Settled by the coordinator on the word of the developer of 2026-12-23 (yes)."
+noted = 2026-12-23 08:15:50+00:00
+side = "project"
+about = [
+    "configuration",
+    "development",
+]
+supersedes = [
+    "B-0127#4",
+]

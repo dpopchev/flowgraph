@@ -1,0 +1,16 @@
+id = "U-0154"
+state = "backlog"
+title = "The reference page quotes the line fgraph complete prints for a Risk given an answer and no decision"
+description = "From the open finding B-0255#1, filed on the word of the developer of 2026-12-23 (looks nice go with suggestions as well): the page and the program disagree, and the line of the program is the clearer one, so the page changes and the program does not. A test asserts the quoted line against the command, so the sentence cannot drift again. Left out: any change to what fgraph complete prints."
+about = [
+    "risk",
+    "answer",
+]
+complexity = "low"
+created = 2026-12-23 01:39:53+00:00
+filed_during = "B-0255"
+
+[criterion]
+given = "docs/reference.md, whose paragraph on completing a Risk says that no answer, no decision or another word exits 2 naming the four answers, and a record with a Risk in Backlog that holds no Task"
+when = "fgraph complete R-0001 --answer resolved is run with no --decision, and the paragraph of the page is read"
+then = "The command prints what it printed, exit 2 with \"an answer is given beside its decision\", and the page says so: an answer with no decision is refused with that line, and no answer or another word with the line that names the four answers"

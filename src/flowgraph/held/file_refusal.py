@@ -1,12 +1,15 @@
 """A file of the record the validator refuses is said in one line in the words of fgraph.
 
 The first error alone, its key dotted, the state of a file whose model is chosen by its state line
-named, never the lines of the validator nor its link (S-0109).
+named, never the lines of the validator nor its link (S-0109). Where a validator tries several
+tables for one key, the table the file fits best is the one said (B-0254).
 """
 
 import json
+from collections.abc import Sequence
 
 from pydantic import ValidationError
+from pydantic_core import ErrorDetails
 
 
 def _listed(expected: str) -> str:
@@ -15,9 +18,27 @@ def _listed(expected: str) -> str:
     return tags[0] if len(tags) == 1 else f"{', '.join(tags[:-1])} or {tags[-1]}"
 
 
+def _fitted(errors: Sequence[ErrorDetails]) -> ErrorDetails:
+    """The first error of the table, among those the validator tried, the file has fewest errors in.
+
+    A union of tables reports the errors of each table in turn, so the first error is that of the
+    first table whatever the file is. Only sibling tables, each named by a key, are compared; the
+    errors of a list or of a model with no name are left as they come.
+    """
+    tables: dict[tuple, list[ErrorDetails]] = {}
+    for each in errors:
+        tables.setdefault(tuple(each["loc"][:-1]), []).append(each)
+    keys = list(tables)
+    named = all(key and isinstance(key[-1], str) for key in keys)
+    siblings = len({key[:-1] for key in keys}) == 1 and len({len(key) for key in keys}) == 1
+    if len(keys) < 2 or not named or not siblings:
+        return errors[0]
+    return min(tables.values(), key=len)[0]
+
+
 def file_refusal(error: ValidationError, *, tagged: bool = False) -> str:
     """The first error of a refused file in one line; tagged when its model is chosen by state."""
-    first = error.errors()[0]
+    first = _fitted(error.errors())
     loc = [str(part) for part in first["loc"]]
     where = f"the state {loc.pop(0)}" if tagged and loc else "the file"
     kind = first["type"]
@@ -32,4 +53,7 @@ def file_refusal(error: ValidationError, *, tagged: bool = False) -> str:
         return f"{key} is no key of {where}"
     if kind == "missing":
         return f"{key} is missing, which {where} takes"
+    if kind == "enum" and loc[-1:] == ["answer"]:
+        listed = str(first.get("ctx", {})["expected"]).replace("'", "")
+        return f"the answer {first['input']} is none of {listed}"
     return f"{key} is {json.dumps(first['input'], default=str)} in {where}: {first['msg']}"

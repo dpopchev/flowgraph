@@ -32,13 +32,15 @@ commit = "a21738a8f3402e4bac7a44a051ecaabe8a7bee4e"
 
 [[tasks]]
 id = "T-2331"
-state = "started"
+state = "completed"
 title = "Document the refusal of an amend that moves the criterion of a work item"
 description = "Changes: docs/reference.md (the sentence of the section on --realizes that says an amend of the criteria \"leaves the number a work item names as written: it then names the criterion now at that place\"; the paragraph \"An amend that would take away a criterion a work item in Backlog or started realizes\" gains the refusal for a text that moves, with its line in the code block, and the way out: point the work item at none first, then at that place, a started one with its deviation), docs/domain-model.md (the bullet of the amend of a Feature that says a work item \"keeps the number it names and so names the criterion now at that place\"; the sentence \"a work item in Backlog or started is refused when the amend would take its criterion away\" gains the move; and the two sentences the finding B-0260#4 names, false since B-0260: near line 191 \"the latter in Backlog alone\" and near line 715 \"gives it in place of the one it had, in Backlog alone\", each reworded to say a started work item amends what it realizes with its deviation, as B-0260#3 rules). The lines the pages quote are those the earlier Task made the program print, read from a run and never typed from memory. The earlier Task changes src/flowgraph/feature/realizes.py, tests/feature/test_feature_realized_moved.py and tests/functional/test_amend_refuses_moved_criterion.py; a gate failure in any of them is fixed and committed in this Task.\n\nRead only: src/flowgraph/feature/realizes.py, src/flowgraph/work_item/amend.py, tests/functional/test_reference_risk_answer_lines.py.\nOut of bounds: src/flowgraph/command/amend.py."
 check = "grep -q \"stays in the list at another place\" docs/reference.md && grep -q \"move its text to another place\" docs/domain-model.md && ! grep -q \"the latter in Backlog alone\" docs/domain-model.md && ! grep -q \"one it had, in Backlog alone\" docs/domain-model.md"
 expected_output = "docs/reference.md and docs/domain-model.md state that an amend of the criteria is refused when the text a work item in Backlog or started realizes stays in the list at another place, no longer say that a work item then names the criterion now at its place, and no longer say that what a work item realizes is amended in Backlog alone."
 created = 2026-12-23 14:31:38+00:00
 started = 2026-12-23 14:34:26+00:00
+completed = 2026-12-23 14:43:06+00:00
+commit = "aeca92a58945787edb8ed9bb784b5cf001dcf0e8"
 
 [[knowledge]]
 kind = "finding"

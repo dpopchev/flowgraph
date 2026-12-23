@@ -122,3 +122,15 @@ supersedes = [
     "U-0147#2",
     "U-0145#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The two sets the Enum items left written twice are each one Enum since U-0157 (22fb6cc91, 2026-12-23): the relation words is-a and part-of, and the kind and the mark of a held knowledge line. What stays as noted, on purpose: the words of a pull request of the tracker, which are words of a protocol; the 22 names of the terms of the process, held once (S-0308#2); and the place of StateName."
+noted = 2026-12-23 10:23:39+00:00
+side = "project"
+about = [
+    "model",
+]
+supersedes = [
+    "U-0147#5",
+]

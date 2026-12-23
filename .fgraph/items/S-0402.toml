@@ -158,3 +158,20 @@ governs = [
     "src/flowgraph/record/about.py",
     "src/flowgraph/shortfall/modules.py",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The tools config_set and config_unset of fgraph mcp refuse the six keys that say how work lands and is released, development.enabled, development.merge, delivery.tag, delivery.install_at, development.mode and git.commit, and the key about.exclude, which the gate reads through fgraph shortfall --since (S-0402#1), each a member of the one list of held keys both tools read; the command line sets and clears each. They change how every later item lands or what the gate refuses, so an agent session with the tools alone does not change them. Kept with the tool: about.regions, which reaches no gate, development.parallel, limits.started, development.branch_max, development.shared_paths, development.test_paths, development.driver and the keys of the states and tags of a tracker. The count of the list is said by no line: tests/functional/test_held_keys_on_pages.py compares the list with the pages. Replaces S-0386#1, word for word but for about.exclude and the count of 22 it named, now 23. Restated by the coordinator on 2026-12-23 at the landing of S-0402; the rule of the six keys is the developer's of 2026-12-21 and 2026-12-22."
+noted = 2026-12-23 16:09:06+00:00
+mark = "standing"
+side = "project"
+about = [
+    "mcp-server",
+    "configuration",
+]
+governs = [
+    "src/flowgraph/mcp/record.py",
+]
+supersedes = [
+    "S-0386#1",
+]

@@ -14,6 +14,11 @@ agent = "haiku-b0254"
 commit = "9ed60ba25"
 filed_during = "U-0147"
 
+[verified]
+answer = "yes"
+text = "Run on main at 9ed60ba25 by the coordinator on 2026-12-23, the steps of the Bug as written, from an empty throwaway repository with real git: git init, fgraph init, fgraph add risk with its trigger, impact and response, fgraph complete R-0001 --answer resolved --decision \"it shipped\" (completed R-0001; fgraph show R-0001 prints the Risk), then the answer of the held file edited to done. fgraph show R-0001 exits 2 and prints, after the usage line, \"fgraph: error: <record>/.fgraph/items/R-0001.toml holds no Risk: the answer done is none of resolved, mitigated, accepted or occurred\", the expected of the Bug. With the answer put back and the trigger removed, the refusal names the table of a Risk and its missing key, \"criterion.AnsweredHazardFile.trigger is missing, which the state completed takes\", exit 2, where the released 0.74.1 names \"criterion.CriterionFile.given\" for the same file: the same cause, so the refusal of a held file names the table the file fits best and no longer the first one tried. A completed Spike whose held answer is neither yes nor no ends \"the answer maybe is none of yes or no\", asserted by the test of the landing. The gate of the landing passed, 13393 passed; no existing test changed."
+on = 2026-12-23 00:24:22+00:00
+
 [criterion]
 observed = "fgraph show R-0001 exits 2 and prints, after a usage line, one line that ends: R-0001.toml holds no Risk: criterion.CriterionFile.given is missing, which the state completed takes"
 expected = "fgraph show R-0001 exits 2 and prints, after a usage line, one line that ends: the answer done is none of resolved, mitigated, accepted or occurred"

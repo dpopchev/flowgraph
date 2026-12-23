@@ -137,3 +137,24 @@ noted = 2026-12-23 15:42:06+00:00
 kind = "deviation"
 text = "The fifth invariant no longer refuses every path that names nothing: one in a folder that is there is set, with a line that says it names nothing yet, so a package is excluded before the work item that adds it lands; a path whose folder is not there either, one outside the repository and the root itself stay refused. Why: the key is set on main alone and a package of a work item is not on main yet, so the gate refused its landing (the draft of sonnet-s0402). Cost taken: a slip in the last part of a path is not caught, only said. Decided by the developer on 2026-12-23 (yes go ahead with recommendation)."
 noted = 2026-12-23 15:42:18+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The key about.exclude lists paths from the repository root, separated by commas, each a file or a folder at any depth, and what is under one is read by neither fgraph about --domains, of a term or with none, nor fgraph shortfall, with --since in both of its states; not set, it reads as none and every command prints what it printed. This adds to S-0395#1, S-0398#1 and S-0331#7, which still hold for what is read otherwise. An excluded path hides no term that lacks its module: a term whose only module is under one is listed under term-no-module, while a package under one is no package-no-term. At fgraph config set, a path that names a file or a folder git does not ignore is set; one that names nothing yet, whose parent is the root or a folder that holds such a file, is set too, with one line more, NAME names no file or folder yet: it is left out once it is there, so a package is excluded before the work item that adds it lands; refused, exit 2, the key not written, are a path whose folder names nothing either (NAME is no file or folder of the repository, and neither is the folder it would be in), a path outside the repository and the root itself, a lone slash or a lone dot (NAME is no file or folder of the repository), and the word none. A path is checked when the key is set, never when it is read. The tools config_set and config_unset of fgraph mcp refuse the key (S-0402#1). Why: not every module implements a term of the business, and the gate refused a new package no term names with no way to say so. Cost taken: a slip in the last part of a path is said and not refused. Not taken: a marker inside a module; a pattern with a star; refusing every path that names nothing, as first filed; the regions fgraph shortfall reads, which stay the source folder alone. Decided by the developer on 2026-12-23 (yes file the about.exclude story; yes go ahead with recommendation); landed with S-0402 at 11357fbdd."
+noted = 2026-12-23 16:09:04+00:00
+mark = "standing"
+side = "project"
+about = [
+    "term",
+    "domain",
+    "region",
+    "home",
+    "configuration",
+]
+governs = [
+    "src/flowgraph/shortfall/exclude.py",
+    "src/flowgraph/about/exclude_refusal.py",
+    "src/flowgraph/about/exclude_note.py",
+    "src/flowgraph/record/about.py",
+    "src/flowgraph/shortfall/modules.py",
+]

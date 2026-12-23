@@ -55,3 +55,15 @@ about = [
 governs = [
     "src/flowgraph/feature/realizes.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The sentence of docs/reference.md on the refusal of a criterion taken away, near its line 755, says \"a work item in Backlog or started realizes\" and leaves a blocked one unnamed, though the refusal holds for it too; no page states the state word the line prints for a blocked work item, so B-0265 changed no page. Seen by the drafter haiku-b0265 on 2026-12-23 at b015d610a. Nothing is filed: the developer says whether the page sentence is worth a line."
+noted = 2026-12-23 20:55:43+00:00
+mark = "open"
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "blocked",
+]

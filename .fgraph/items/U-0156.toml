@@ -39,3 +39,13 @@ check = "uv run pytest -q tests/functional/test_held_keys_on_pages.py"
 guard = true
 expected_output = "tests/functional/test_held_keys_on_pages.py carries the three tests that read the key list of docs/agents.md, docs/reference.md and docs/domain-model.md and compare it with HeldKey."
 created = 2026-12-23 09:41:51+00:00
+
+[[tasks]]
+id = "T-2324"
+state = "backlog"
+title = "Test the kinds of word a tool refuses for a dash against the reference"
+description = "Changes: tests/functional/test_dash_refusals_on_reference.py (new: the sorted refusal lines the page quotes against DASH_REFUSED of each DASH_KINDS entry, and one parametrized call per kind, each refusal against the quoted line with X for the word).\nRead only: docs/reference.md src/flowgraph/mcp/stdio.py src/flowgraph/mcp/tools.py\nOut of bounds: the pages themselves, DASH_KINDS, the tools"
+check = "uv run pytest -q tests/functional/test_dash_refusals_on_reference.py"
+guard = true
+expected_output = "tests/functional/test_dash_refusals_on_reference.py carries the tests that read the seven dash refusals quoted in docs/reference.md, compare them with DASH_KINDS and call one tool for each kind."
+created = 2026-12-23 09:41:54+00:00

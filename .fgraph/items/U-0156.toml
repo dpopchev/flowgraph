@@ -25,13 +25,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2322"
-state = "started"
+state = "completed"
 title = "Add the option of the record folder to the flags no tool takes"
 description = "Changes: docs/agents.md (one bullet at the top of the list under \"The flags no tool takes stay on the command line as well:\", `-d` and `--dir` of `fgraph`, the folder of the record, each tool taking its `directory` instead); tests/functional/test_agents_flags_no_tool.py (new: two tests of that bullet, against the DIR option of the parser).\nRead only: src/flowgraph/parser/arguments.py\nOut of bounds: the other pages, src/flowgraph/mcp/"
 check = "uv run pytest -q tests/functional/test_agents_flags_no_tool.py"
 expected_output = "docs/agents.md carries, in its list of the flags no tool takes, a bullet naming -d and --dir of fgraph with each tool taking its directory in its place; the test tests/functional/test_agents_flags_no_tool.py reads that bullet."
 created = 2026-12-23 09:41:48+00:00
 started = 2026-12-23 09:42:28+00:00
+completed = 2026-12-23 09:43:24+00:00
+commit = "9af947ef7a575250b7158dadf14959389fe8d6e3"
 
 [[tasks]]
 id = "T-2323"

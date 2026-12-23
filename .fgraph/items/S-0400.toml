@@ -1,5 +1,5 @@
 id = "S-0400"
-state = "backlog"
+state = "started"
 title = "fgraph about TERM --domains prints a field the classes of one term repeat once, with the count of the classes"
 description = "Decided by the developer on 2026-12-23 (looks nice go with suggestions as well), from the listing of flowgraph after S-0397: the state classes of one term repeat a field, so the listing of work-item grew from 74 to 102 lines, five lines for the complexity alone, each the same field and annotation under another class. A field and annotation that two or more classes of the home of one term hold is one line with the count of the classes; S-0397#1 holds for what is read, and its sentence on the line of a field and on the fold is replaced by the line of this item. The draft (haiku-s0400, 2026-12-23) showed on flowgraph work-item 102 lines to 88, task 54 to 53, feature unchanged, and the JSON the same to the byte. Left out: the JSON, which keeps one entry a field and a class; the fields of the home of a term, listed under its classes; any grouping of the functions."
 about = [
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-23 01:39:50+00:00
+started = 2026-12-23 04:30:21+00:00
+agent = "haiku-s0400"
 filed_during = "S-0397"
 amends = "S-0397"
 

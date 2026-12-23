@@ -810,7 +810,10 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   then, after fgraph sync in its worktree, at that place (B-0259#3, B-0262); that
   text is asked before a place past the end (B-0263), so a work item on the last
   criterion whose text stays in the list is told its new place, and one whose
-  text is gone keeps the line of B-0245#1; a removed one is not asked.
+  text is gone keeps the line of B-0245#1; one whose text is gone while the text now at its
+  place stood at another place of the old list is refused last, with its own line and the way
+  out of none first, then, after the sync for a started one, another criterion (B-0264); a
+  removed one is not asked.
 - It is no move of the Feature: its state stays, and so do its id, its
   created time, its work items and its place in the queue, which the amend
   never writes. It is one write of the file of the Feature, committed as

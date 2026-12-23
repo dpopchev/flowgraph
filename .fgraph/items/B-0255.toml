@@ -14,6 +14,11 @@ agent = "haiku-b0255"
 commit = "3bcf9273e"
 filed_during = "U-0142"
 
+[verified]
+answer = "yes"
+text = "Run on main at 3bcf9273e by the coordinator on 2026-12-23, the steps of the Bug as written, from an empty throwaway repository with real git: git init, fgraph init, fgraph add risk with its trigger and impact, fgraph add task with the parent R-0001. fgraph complete R-0001 --decision \"kept\" --answer maybe exits 2 and prints, after the usage line, \"fgraph: error: R-0001 is completed with its answer: resolved, mitigated, accepted or occurred\", the expected of the Bug. Kept as before on the same Risk: --answer mitigated, its Task not landed, exits 2 with \"R-0001 holds Tasks: only a Risk with no Task is completed from Backlog\"; fgraph complete R-0001 with no decision exits 2 with the same line; --decision with --answer resolved prints \"completed R-0001\", exit 0, and fgraph show R-0001 gives the bucket completed and the answer resolved (S-0327). The gate of the landing passed, 13395 passed; the landing printed no governed line."
+on = 2026-12-23 00:37:07+00:00
+
 [criterion]
 observed = "fgraph complete R-0001 --decision \"kept\" --answer maybe exits 2 and prints, after a usage line: fgraph: error: R-0001 holds Tasks: only a Risk with no Task is completed from Backlog"
 expected = "fgraph complete R-0001 --decision \"kept\" --answer maybe exits 2 and prints, after a usage line: fgraph: error: R-0001 is completed with its answer: resolved, mitigated, accepted or occurred"

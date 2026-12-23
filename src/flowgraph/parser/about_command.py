@@ -50,6 +50,7 @@ def about_command(commands: Commands) -> argparse.ArgumentParser:
         "listed and the rest folded to a count; with no ID, every shape of two "
         "or more fields that two domains hold under different names, the classes that hold it "
         "with their domain, file and term, the first 10 shapes listed and the rest folded to a "
-        "count",
+        "count; a file or folder the key about.exclude lists, and what is under it, is read by "
+        "neither",
     )
     return about

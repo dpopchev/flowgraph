@@ -112,7 +112,9 @@ def view_said(
             if not args.id:
                 if not args.domains:
                     args.usage_error(NO_ID)
-                return shared_said(store, open_git, record, args.format, config.about.regions)
+                return shared_said(
+                    store, open_git, record, args.format, config.about.regions, config.about.exclude
+                )
             if len(args.id) > 1:
                 if not args.through:
                     raise AboutThroughError(SEVERAL_THROUGH)
@@ -133,6 +135,7 @@ def view_said(
                 config.time.zone,
                 args.domains,
                 config.about.regions,
+                config.about.exclude,
             )
         case "brief":
             return brief_output(

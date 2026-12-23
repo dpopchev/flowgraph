@@ -39,3 +39,19 @@ created = 2026-12-23 20:43:14+00:00
 started = 2026-12-23 20:43:40+00:00
 completed = 2026-12-23 20:49:37+00:00
 commit = "e06775276b2c32d814e4b876301265c150a5fafd"
+
+[[knowledge]]
+kind = "decision"
+text = "Each refusal of an amend of the criteria of a Feature names the work item by the state its row holds: in backlog, started or blocked, in all three lines (a text that moves, a text taken away with its place gone, a text taken away and replaced). This adds to B-0245#1, B-0263#1 and B-0264#4, which still hold. Why: the line of a place past the end wrote started for every work item in progress, and a test expected that word for a blocked Story, while the two neighbouring lines read the state of the row. Not taken: any other change of the line or of its way out. Decided by the coordinator on 2026-12-23 at the landing of B-0265 (5510f3af5), the Bug filed during B-0264 and built on the standing word of the developer to work the Backlog one by one."
+noted = 2026-12-23 20:55:42+00:00
+mark = "standing"
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "work-item",
+    "blocked",
+]
+governs = [
+    "src/flowgraph/feature/realizes.py",
+]

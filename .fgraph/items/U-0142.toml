@@ -85,3 +85,20 @@ about = [
     "action",
     "model",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A function of flowgraph is named by its role, in four rules, with the table of U-0142 corrected for the three names the source held already. A move, the pure function that returns a term in its next state, is a participle with the noun of what it returns, always with the noun: started_task, never a bare started. A pure function that edits a term and keeps its state takes the same form: amended_task, noted_feature. A move of a part inside its whole, which returns the whole, is with, the participle and the part: with_started_task. A command, the function that loads, calls the move and saves, is an active verb with the term it changes, start_feature; item where it takes a work item or a Task, as the item package has it, block_item; and any_item where it takes the id of any kind, a Feature included, block_any_item. A check that returns no state is no move and reads as a question: feature_is_completed, which returns the completed Feature or nothing. The table, old name then new. Moves of the Task module: started, blocked, unblocked, removed and completed become started_task, blocked_task, unblocked_task, removed_task and completed_task; amended becomes amended_task; all_completed becomes completed_tasks. Moves of a Task inside its work item, all six: started_task, blocked_task, amended_task, unblocked_task, removed_task and completed_task of the work item module become with_started_task, with_blocked_task, with_amended_task, with_unblocked_task, with_removed_task and with_completed_task. handed_over becomes handed_work_item, and the edit that held that name becomes handed_started_work_item. still_open becomes open_work_item, a name the developer chose though it is no participle. make_answered_hazard becomes answered_hazard. settled of a criterion becomes settled_criterion, and its held form settled_criterion_as_held. Commands: start_feature_item and complete_feature_item become start_feature and complete_feature; block_named, unblock_named and remove_named become block_any_item, unblock_any_item and remove_any_item, and block_item, unblock_item and remove_item of the item package stay; reacted becomes react; the second completed_feature, the check of a landing, becomes feature_is_completed. A test helper a new name would shadow takes another name. Any name the table does not hold follows the rules, proposed by the drafter and agreed by the coordinator, and the full list is shown to the developer at the landing. The words of the command line, the text a command prints and the members of the Enum Move do not change. Not taken: renaming the three commands of the item package to make room, six renames and long names where three do; active verbs for the moves; a bare participle where the module names the noun. Decided by the developer on 2026-12-23 (looks nice go with suggestions as well), after the draft of opus-u0142 showed the clashes."
+noted = 2026-12-23 01:39:22+00:00
+mark = "standing"
+side = "project"
+about = [
+    "move",
+    "action",
+    "domain",
+    "model",
+]
+supersedes = [
+    "U-0142#3",
+    "U-0142#5",
+]

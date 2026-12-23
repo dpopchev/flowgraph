@@ -20,6 +20,7 @@ from flowgraph.criterion import (
     make_comparison,
     make_scenario,
 )
+from flowgraph.tracker.new_lines import _PARTS  # pyright: ignore[reportPrivateUsage]
 from flowgraph.work_item.amend_criterion import PARTS
 from flowgraph.work_item.views import CRITERION_PARTS
 from tests.test_kinds_written_once import PACKAGE, written
@@ -27,6 +28,29 @@ from tests.test_kinds_written_once import PACKAGE, written
 pytestmark = pytest.mark.edge  # each test reads the files of the package on the disk
 
 WORDS = frozenset(part.value for part in CriterionPart)
+
+# A word a module holds that is no part of a criterion, or the name of a field a file or a
+# printed document keeps: the destinations of the parser of amend; the alias of a field of a
+# held table; the kind decision of a knowledge line, which U-0149 and U-0127 own; the keys of the
+# JSON a view prints; the key of a field of a model dumped as it is; the key expected of the
+# context of a validation error, which is no part of a criterion.
+ALLOWED = {
+    "parser/amend.py": {"given", "when", "then", "observed", "expected", "steps", "seen_on"}
+    | {"test", "hypothesis"},
+    "held/criterion_file.py": {"invariants"},
+    "held/file_refusal.py": {"expected"},
+    "held/knowledge_file.py": {"decision"},
+    "knowledge/model.py": {"decision"},
+    "status/show.py": {"decision"},
+    "mcp/moves.py": {"decision"},
+    "mcp/reads.py": {"decision"},
+    "brief/document.py": {"invariants", "cases", "options", "measures"},
+    "status/show_document.py": {"invariants", "cases", "options", "measures", "answer"},
+    "status/document.py": {"answer"},
+    "about/document.py": {"then"},
+    "work_item/primitives.py": {"answer"},
+    "work_item/detail_file.py": {"cases"},
+}
 
 
 def found(source: str, words: frozenset[str] = WORDS) -> list[int]:
@@ -165,3 +189,21 @@ def test_the_parts_each_form_of_criterion_takes_are_members_in_the_order_a_refus
         "trigger, impact, response",
     ]
     assert all(isinstance(part, CriterionPart) for parts in PARTS.values() for part in parts)
+
+
+def test_the_flag_an_add_line_leaves_as_todo_is_the_part_with_its_underscore_a_hyphen() -> None:
+    assert _PARTS["bug"][-1] == CriterionPart.SEEN_ON
+    assert in_modules("tracker/new_lines.py", "item/risk_close.py") == {}
+
+
+def test_no_module_of_the_source_writes_a_part_but_where_a_file_or_a_view_needs_its_word() -> None:
+    names = sorted(
+        path.relative_to(PACKAGE).as_posix()
+        for path in PACKAGE.rglob("*.py")
+        if path.relative_to(PACKAGE).as_posix() != "criterion/part.py"
+    )
+    wrote = {
+        name: found((PACKAGE / name).read_text(encoding="utf-8"), WORDS - ALLOWED.get(name, set()))
+        for name in names
+    }
+    assert {name: lines for name, lines in wrote.items() if lines} == {}

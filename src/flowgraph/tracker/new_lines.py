@@ -8,6 +8,7 @@ nothing is written.
 import shlex
 from collections.abc import Container, Iterable
 
+from flowgraph.criterion import CriterionPart
 from flowgraph.record.listing import Bucket
 from flowgraph.record.tracker import Tracker, reads_as
 from flowgraph.spike.description import missing_lines
@@ -16,12 +17,18 @@ from flowgraph.tracker.plain_text import taken_text
 from flowgraph.tracker.port import Seen
 from flowgraph.work_kind import WorkKind
 
-# The parts of the criterion of each kind an add takes, each left as TODO in the line.
+# The parts of the criterion of each kind an add takes, each left as TODO in the line; each is
+# the flag of the add with its underscore a hyphen.
 _PARTS: dict[str, tuple[str, ...]] = {
-    WorkKind.STORY: ("given", "when", "then"),
-    WorkKind.UPKEEP: ("given", "when", "then"),
-    WorkKind.BUG: ("observed", "expected", "steps", "seen-on"),
-    WorkKind.SPIKE: ("hypothesis",),
+    WorkKind.STORY: (CriterionPart.GIVEN, CriterionPart.WHEN, CriterionPart.THEN),
+    WorkKind.UPKEEP: (CriterionPart.GIVEN, CriterionPart.WHEN, CriterionPart.THEN),
+    WorkKind.BUG: (
+        CriterionPart.OBSERVED,
+        CriterionPart.EXPECTED,
+        CriterionPart.STEPS,
+        CriterionPart.SEEN_ON,
+    ),
+    WorkKind.SPIKE: (CriterionPart.HYPOTHESIS,),
     WorkKind.FEATURE: ("criterion",),
 }
 FALLBACK = WorkKind.STORY
@@ -59,7 +66,7 @@ def _description(kind: str, new: New) -> str:
 def add_line(kind: str, new: New) -> str:
     """The fgraph add line of the kind that raises the new item: the parts of its criterion as
     TODO, its description, its external name and its title, each argument quoted."""
-    parts = " ".join(f"--{part} TODO" for part in _PARTS[kind])
+    parts = " ".join(f"--{part.replace('_', '-')} TODO" for part in _PARTS[kind])
     description = shlex.quote(_description(kind, new))
     name = shlex.quote(new.name)
     return (

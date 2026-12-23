@@ -129,3 +129,13 @@ supersedes = [
     "U-0142#3",
     "U-0142#5",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Two names the table of U-0142#6 does not hold are agreed by the coordinator, as that line lets: note_named becomes note_any_item and amend_named becomes amend_any_item, the commands that take the id of any kind, as block_any_item. The second draft (opus-u0142, 2026-12-23, on main with U-0153 and B-0256) holds 29 renames in three Tasks, 145 files, each of the 28 new names defined once under the source folder, the suite passing at each commit (13416 at the end) and 184 commands printing the same before and after. Three readings the draft could not observe as worded and the test checks as said: no module the table names still defines its old name with its old meaning, since started_task and handed_work_item are old and new names at once; open_work_item is no participle and react has no object, both chosen by the developer; a with move is named after its part. The full list of names is shown to the developer at the landing. Not taken: five Tasks, the earlier split, where three keep each commit passing."
+noted = 2026-12-23 02:46:54+00:00
+side = "project"
+about = [
+    "move",
+    "action",
+]

@@ -39,3 +39,18 @@ about = [
     "criterion",
     "release",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "B-0264 is a defect and is built as a refusal: an amend of the criteria of a Feature that takes away the text a work item in Backlog, started or blocked realizes, the text that takes its place having stood at another place of the old list, exits 2 with nothing written and names the work item, its place and its text; a criterion reworded at its place stays amended. It is built after B-0263, which changes the same function, and main is released as v0.78.0 only once both are verified there, B-0262 with them. Why: it is what the two neighbouring cases do (B-0245#1, B-0262#2), and a line or a page sentence alone leaves a work item on a criterion it never realized. Not taken: amending with one line that says the work item reads another text (line); naming the case on the reference page as a rewording by design (docs); releasing after B-0263 alone, as first approved. Decided by the developer on 2026-12-23 (yes refuse and hold the release until both land)."
+noted = 2026-12-23 19:35:22+00:00
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "work-item",
+    "release",
+]
+supersedes = [
+    "B-0264#1",
+]

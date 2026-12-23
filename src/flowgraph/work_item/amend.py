@@ -114,7 +114,7 @@ def _check_task_parts(named: str, amendment: Amendment) -> None:
         raise NoSuchPartError(f"{named} has no {listed(given)}: only a Task states them")
 
 
-def _check_risk_parts(named: str, item: WorkItem, amendment: Amendment) -> None:
+def _check_risk_parts(named: str, item: OpenWorkItem, amendment: Amendment) -> None:
     """Raise NoSuchPartError when the amendment gives a Risk the criterion it realizes."""
     if isinstance(item.criterion, Hazard) and amendment.realizes is not None:
         raise NoSuchPartError(f"{named} has no realizes: a Risk realizes no criterion")
@@ -123,7 +123,7 @@ def _check_risk_parts(named: str, item: WorkItem, amendment: Amendment) -> None:
 def _amended_started(
     item: StartedWorkItem | BlockedWorkItem, amendment: Amendment, deviation: KnowledgeLine | None
 ) -> StartedWorkItem | BlockedWorkItem:
-    """The started or blocked work item with its title, description, criterion and terms rewritten.
+    """The started or blocked work item with its title, description, criterion, realizes and terms.
 
     The deviation is kept after the lines it had; its state, times, agent, block and Tasks stay.
     Raises the refusals of amended_work_item for a started item.
@@ -134,6 +134,7 @@ def _amended_started(
         alone = "its complexity, its parent and what it depends on are amended in Backlog alone"
         raise StartedAlreadyError(f"{named} is started: {alone}")
     _check_task_parts(named, amendment)
+    _check_risk_parts(named, item, amendment)
     check_deviation(named, True, deviation)
     if deviation is None or amendment == Amendment():
         raise NoPartError(f"amend rewrites no part of {named}: name one")
@@ -141,6 +142,7 @@ def _amended_started(
         item,
         title=said("title", kept(amendment.title, item.title)),
         criterion=amended_criterion(named, item.criterion, amendment),
+        realizes=realizes_under(kept(amendment.realizes, item.realizes), item.parent),
         description=kept(amendment.description, item.description),
         about=kept(amendment.about, item.about),
     )
@@ -153,7 +155,8 @@ def amended_work_item(
     """The work item with the parts the amendment names rewritten, the rest as it was.
 
     One in Backlog is amended without a deviation; a started or blocked one with its deviation,
-    kept on it after the lines it had, and its title, description, criterion and terms alone.
+    kept on it after the lines it had, and its title, description, criterion, realizes and terms
+    alone.
     Raises NoPartError when it names none, NoSuchPartError when it names a part the criterion of
     the item does not have or a part of a Task, EmptyPartError when its title or a part of its
     criterion is blank, RelationError when it makes the item depend on itself, RealizesError when

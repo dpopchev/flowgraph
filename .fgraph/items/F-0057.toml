@@ -142,3 +142,18 @@ about = [
 supersedes = [
     "F-0057#9",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "One question of F-0057#10 is answered and the rest stays open, each needing a real host. Answered: the branch of a landed work item is deleted from the remote by a landing through a pull request (the cut of src/flowgraph/command/land_remote.py, S-0342; docs/reference.md states the line deleted BRANCH from REMOTE), so branches no longer pile up to be deleted by hand. What F-0057#10 showed still holds: on a real host that refuses direct pushes of main, with a blocking build as its one policy, fgraph 0.64.0 landed a work item, carried record pull requests and answered a read while a landing ran (run of 2026-12-17 in a linked repository of the developer). Not known still: a policy that asks for a reviewer or limits the merge types, an open record pull request whose branch moves, and the push of a tag. A landing there costs two pull requests and four runs of the pipeline, which a path filter of the build policy on the record would lower, the developer's to set. Open for the developer: the branch of the record that each carry takes up again. Sorted by the triage of the open findings (sonnet-s0401) on 2026-12-23; noted by the coordinator on the word of the developer (yes)."
+noted = 2026-12-23 08:16:21+00:00
+mark = "open"
+side = "process"
+about = [
+    "record-pull-request",
+    "landing",
+    "delivery",
+]
+supersedes = [
+    "F-0057#10",
+]

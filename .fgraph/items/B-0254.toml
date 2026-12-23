@@ -1,5 +1,5 @@
 id = "B-0254"
-state = "started"
+state = "completed"
 title = "A held Risk file whose answer is none of the four is refused with a line that names the answer"
 description = "Found by the second draft of U-0147 (sonnet-u0147, 2026-12-22): the refusal of a held file is the error of the first shape of the criterion that does not fit, so a wrong answer of a Risk reads as a missing given. Not caused by U-0147: the same before and after it. The steps are as the drafter gave them with a response added and were not run by the coordinator: the drafter of this Bug runs them first and the coordinator amends any line that does not work as written. Left out: the refusals of the held files of the other kinds, unless the same cause shows there."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-22 21:36:12+00:00
 started = 2026-12-23 00:09:42+00:00
+completed = 2026-12-23 00:23:53+00:00
 agent = "haiku-b0254"
+commit = "9ed60ba25"
 filed_during = "U-0147"
 
 [criterion]

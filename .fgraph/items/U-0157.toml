@@ -37,13 +37,15 @@ commit = "64b5072f48069efbab4a79f5d40310b0ce94bdb2"
 
 [[tasks]]
 id = "T-2327"
-state = "started"
+state = "completed"
 title = "Read the Mermaid relation kinds from RelationKind"
 description = "Changes src/flowgraph/across/term_mermaid.py (its import of RelationKind from flowgraph.term.relation replaces the two quoted words: the pairs of kind and targets become (RelationKind.IS_A, term.is_a) and (RelationKind.PART_OF, term.part_of), so the printed edges read is-a and part-of as before); tests/across/test_term_mermaid_relation.py (new: the module writes no relation word as a quoted word). Read only: src/flowgraph/term/relation.py, src/flowgraph/term/model.py. It changes no printed text: the flowchart of fgraph terms --format mermaid is the same, and no doc shows its edge lines. Failing under the sample edit (the whole patch, one suite run): none.\nOut of bounds: every other file of the repository."
 check = "uv run pytest -q tests/across/test_term_mermaid_relation.py"
 expected_output = "src/flowgraph/across/term_mermaid.py takes its two edge kinds from the members of RelationKind, so its module spells neither word."
 created = 2026-12-23 09:43:41+00:00
 started = 2026-12-23 09:46:12+00:00
+completed = 2026-12-23 09:48:41+00:00
+commit = "5ea2e23cb1161173770b082d698f489ba9797a8e"
 
 [[tasks]]
 id = "T-2328"

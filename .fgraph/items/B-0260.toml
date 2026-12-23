@@ -1,5 +1,5 @@
 id = "B-0260"
-state = "started"
+state = "completed"
 title = "An amend of what a started work item realizes takes effect or is refused, and never prints amended with the criterion left as it was"
 description = "From an inbox note of the coordinator session of the repository myclaude of 2026-12-23, a limit of fgraph met in the criterion run of a Story of that repository; filed as the sender wrote it. Seen in one throwaway repository: the same amend run twice, once through the tool of fgraph mcp (server 0.75.0) and once on the command line (0.76.0), each with the same result; not read in the source of flowgraph. In Backlog the same amend works: fgraph amend S-0001 --realizes 2 printed \"amended S-0001\" and the Story moved, seen the same day on 0.76.0. Left open by the sender, and the developer's to decide before the start: whether a started work item is meant to keep its criterion until it lands."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-23 07:56:08+00:00
 started = 2026-12-23 08:31:42+00:00
+completed = 2026-12-23 09:06:16+00:00
 agent = "sonnet-b0260"
+commit = "68e820acc"
 
 [criterion]
 observed = "On a started work item, in its worktree, fgraph amend S-0001 --realizes none --deviation \"unpointed\" prints \"amended S-0001\", exit 0, and keeps the deviation as a line of the work item; fgraph show S-0001 still reads realizes 3. The amend of the criteria of its Feature is then refused with \"F-0001 cannot change its criteria: S-0001 is started for criterion 3, ... -- point it at another criterion first\", which names a remedy that does nothing for a started work item."

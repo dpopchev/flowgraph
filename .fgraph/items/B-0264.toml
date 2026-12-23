@@ -46,13 +46,15 @@ commit = "07fc5e526872bb8f408212711a684ddab70c6bdd"
 
 [[tasks]]
 id = "T-2349"
-state = "started"
+state = "completed"
 title = "Describe the refusal of a replaced criterion in docs/reference.md and docs/domain-model.md"
 description = "Write in docs/reference.md, after the paragraph that says a text that moves is asked before a place past the end, that an amend taking away a criterion whose place is not past the end is refused too when the text now at its place stood at another place of the old list, with the line a run prints for a work item in Backlog (the Feature \"A buyer sees a price\", \"A buyer pays\", the Story on criterion 1, the amend to \"A buyer pays\") and the started form with its way out; that a criterion reworded at its place is let through, as is one amend that drops the criterion and rewords the one at the place, which the text alone does not tell from a rewording; and that the cases refused for a work item in Backlog or started are three. Write in docs/domain-model.md, at the check of the criteria of a Feature, that this case is refused last with its own line and way out (B-0264). The new test tests/functional/test_reference_replaced_line.py reads the line from a run of the command and the way out of the started line from the constant LINE of tests/functional/test_amend_started_refuses_replaced_criterion.py, and requires both in the page. Files changed: docs/reference.md, docs/domain-model.md and the new tests/functional/test_reference_replaced_line.py, and those of the earlier Tasks, so a failure of the gate in one of them is fixed and committed in this Task: src/flowgraph/feature/realizes.py, tests/feature/test_feature_realized_replaced.py, tests/functional/test_amend_refuses_replaced_criterion.py and tests/functional/test_amend_started_refuses_replaced_criterion.py. Read only: tests/functional/command.py and tests/functional/test_pages_agree_with_program.py. Failing tests under the sample edit: none; the page tests passed with the whole sample applied."
 check = "uv run pytest -q tests/functional/test_reference_replaced_line.py"
 expected_output = "docs/reference.md names the line of a text taken away and replaced for a work item in Backlog and the way out of a started one, and says which three cases are refused, and docs/domain-model.md names the case at check_realized_kept, in the words a run of the program prints, shown by tests/functional/test_reference_replaced_line.py"
 created = 2026-12-23 20:10:18+00:00
 started = 2026-12-23 20:12:22+00:00
+completed = 2026-12-23 20:19:27+00:00
+commit = "b015d610ab8f93c1c9f2370f182eda626d0fb4df"
 
 [[knowledge]]
 kind = "finding"

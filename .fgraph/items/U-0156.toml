@@ -49,3 +49,13 @@ check = "uv run pytest -q tests/functional/test_dash_refusals_on_reference.py"
 guard = true
 expected_output = "tests/functional/test_dash_refusals_on_reference.py carries the tests that read the seven dash refusals quoted in docs/reference.md, compare them with DASH_KINDS and call one tool for each kind."
 created = 2026-12-23 09:41:54+00:00
+
+[[tasks]]
+id = "T-2325"
+state = "backlog"
+title = "Test the reads of the server against the reference"
+description = "Changes: tests/functional/test_reads_on_reference.py (new: one test comparing the count word and the sorted names of the reads the page gives with the count and the sorted names of READ_TOOLS).\nRead only: docs/reference.md src/flowgraph/mcp/reads.py\nOut of bounds: the pages themselves, READ_TOOLS, the tools.\nLast Task of U-0156: this commit runs the gate, so when the gate fails in an earlier Task's file it is fixed here. Earlier Tasks change: docs/agents.md and tests/functional/test_agents_flags_no_tool.py (task-1), tests/functional/test_held_keys_on_pages.py (task-2), tests/functional/test_dash_refusals_on_reference.py (task-3)."
+check = "uv run pytest -q tests/functional/test_reads_on_reference.py"
+guard = true
+expected_output = "tests/functional/test_reads_on_reference.py carries the test that reads the reads docs/reference.md lists, with their count, and compares them with READ_TOOLS."
+created = 2026-12-23 09:41:57+00:00

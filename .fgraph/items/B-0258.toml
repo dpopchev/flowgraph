@@ -1,5 +1,5 @@
 id = "B-0258"
-state = "started"
+state = "completed"
 title = "The teams and releases guide and the help of fgraph release say the same of a landed Story with no answer of fgraph verify"
 description = "From two inbox notes of the coordinator session of the repository myclaude of 2026-12-23, the first sent on the word of the developer (pick file) after a read-only review of the pages of flowgraph on fgraph 0.76.0, the second (pick ask) after a drafter of myclaude ran it; filed as one item, since both speak of the one defect. What the sender ran (B-0258#1): a first release over a landed Story with no answer is refused, as the guide says; a plain fgraph release over a Story left with no answer behind a tag made by hand named no Story, and the sender could not build the state the help speaks of. The record says how it is reached (S-0333#6, S-0370#3): a release lets through only a Story whose When opens with the command that tags, and a later release names such a Story while it holds no answer; a Story with another When is never let through, so it is never named. The help of fgraph release leaves that out. The draft runs each case in a throwaway repository and the page and the help are made to say what the program does; a test reads the sentence of the guide and compares it with the program. Left out: any change to what fgraph release does."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-23 07:56:01+00:00
 started = 2026-12-23 08:41:03+00:00
+completed = 2026-12-23 09:13:44+00:00
 agent = "haiku-b0258"
+commit = "f21db57d2"
 
 [criterion]
 observed = "docs/guides/teams-and-releases.md, Step 3 (lines 137-138), says \"A release counts the work that has an answer, and refuses the work that has none.\"; the help of fgraph release says \"A Story an earlier release let through with no answer of fgraph verify is named on a line of its own, with the command that answers it, and does not hold the release.\" A session that reads the guide plans a release the other way than one that reads the help."

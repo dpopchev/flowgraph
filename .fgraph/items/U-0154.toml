@@ -14,6 +14,11 @@ agent = "haiku-u0154"
 commit = "45f206c57"
 filed_during = "B-0255"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at 45f206c57 on 2026-12-23, in an empty throwaway repository with a Risk in Backlog that holds no Task. fgraph complete R-0001 with no flag: exit 2, \"R-0001 is completed with its decision: it states a trigger and an impact\". With --answer resolved alone: exit 2, \"an answer is given beside its decision\". With --decision x alone, and with --answer maybe --decision x: exit 2, \"R-0001 is completed with its answer: resolved, mitigated, accepted or occurred\". The four are what the command printed before; no file of the program changed. The paragraph of docs/reference.md now reads: \"No answer and no decision exits 2 with `R-0001 is completed with its decision: it states a trigger and an impact`; an answer with no decision exits 2 with `an answer is given beside its decision`; a decision with no answer, or with another word, exits 2 with `R-0001 is completed with its answer: resolved, mitigated, accepted or occurred`\", the three lines as printed. tests/functional/test_reference_risk_answer_lines.py reads that sentence from the page and compares each quoted line with the command; the gate of the landing passed, 13504 tests."
+on = 2026-12-23 04:24:54+00:00
+
 [criterion]
 given = "docs/reference.md, whose paragraph on completing a Risk with no Task says that no answer, no decision or another word exits 2 naming the four answers, and a record with a Risk in Backlog that holds no Task"
 when = "fgraph complete R-0001 is run with no flag, with --answer resolved alone, with --decision TEXT alone and with --answer maybe --decision TEXT, and the paragraph of the page is read"

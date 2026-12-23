@@ -64,7 +64,7 @@ def test_a_story_started_and_blocked_is_refused_naming_it(tmp_path: Path) -> Non
         ["block", "S-0001", "--reason", "waits", "--waiting-on", "the developer"],
         AMEND_STARTED,
     )
-    assert (outcome.status, refusal_line("started") in outcome.err) == (2, True)
+    assert (outcome.status, refusal_line("blocked") in outcome.err) == (2, True)
 
 
 def test_a_removed_story_is_not_counted(tmp_path: Path) -> None:

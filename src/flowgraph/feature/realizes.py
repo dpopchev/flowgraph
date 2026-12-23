@@ -120,7 +120,7 @@ def check_realized_kept(
         if here != text and text in now:
             raise RealizesError(_moved_line(named, row, text, list(now).index(text) + 1))
         if not here:
-            state = "in backlog" if row.state == StateName.BACKLOG else StateName.STARTED
+            state = "in backlog" if row.state == StateName.BACKLOG else row.state
             raise RealizesError(
                 f"{named} cannot change its criteria: {row.id} is {state} for criterion "
                 f"{row.realizes}, {text} -- point it at another criterion first"

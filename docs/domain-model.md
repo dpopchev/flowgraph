@@ -4604,7 +4604,7 @@ development too.
   `git.commit`, `development.enabled`, `development.parallel`,
   `development.merge`, `development.gate`, `development.driver`,
   `development.mode`, `development.branch_max`, `development.approver`,
-  `development.test_paths`, `development.shared_paths`, `development.lint`, `about.regions`,
+  `development.test_paths`, `development.shared_paths`, `development.lint`, `about.regions`, `about.exclude`,
   `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `delivery.install_at`, `delivery.main`, `delivery.approver`, `limits.started`, `limits.agent`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed`, `status.risks`, `status.inbox`,
   `status.outside`, `watch.buckets`, `time.zone`, `tracker.name` and the six `tracker.type-KIND`, the four `tracker.state-BUCKET`, `tracker.state-backlog-also`, `tracker.state-in-progress-also`, `tracker.state-completed-also` and `tracker.state-removed-also` (each none unless set: the further states read as that bucket), the six `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, `tracker.resolution-text` (by default `ask`), `tracker.team`, each named dotted, its

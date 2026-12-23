@@ -6743,6 +6743,7 @@ fgraph config show
 # development.shared_paths = "README.md, docs/"
 # development.lint = none
 # about.regions = "src"
+# about.exclude = none
 # delivery.push = false
 # delivery.tag = "none"
 # delivery.bump = none
@@ -6852,6 +6853,7 @@ fgraph config show
 # development.shared_paths = "README.md, docs/"
 # development.lint = none
 # about.regions = "src"
+# about.exclude = none
 # delivery.push = false
 # delivery.tag = "none"
 # delivery.bump = none
@@ -6927,6 +6929,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `development.shared_paths` | paths two started work items may both name, separated by commas | `fgraph config set development.shared_paths "README.md, docs/"` |
 | `development.lint`     | a command line, run by a completion with the files of the Task put in place of `{files}`, else appended | `fgraph config set development.lint 'make lint FILES="{files}"'` |
 | `about.regions`        | folders of the repository root, separated by commas        | `fgraph config set about.regions "handbook, lib"` |
+| `about.exclude`        | files and folders of the repository root, separated by commas | `fgraph config set about.exclude "src/shop/plumbing"` |
 | `delivery.push`        | `true` or `false`                                          | `fgraph config set delivery.push true`            |
 | `delivery.tag`         | `feature-close`, `close` or `none`                         | `fgraph config set delivery.tag close`            |
 | `delivery.bump`        | a command line that holds `{version}`                      | `fgraph config set delivery.bump "make bump V={version}"` |

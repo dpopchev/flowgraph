@@ -30,6 +30,7 @@ PURPOSE: Mapping[str, str] = {
     "development.shared_paths": "The paths two started items may both name, separated by commas.",
     "development.lint": f"The command a completion runs, a Task's files in {{files}}{_UNSET}.",
     "about.regions": "The folders of the repository fgraph about reads, separated by commas.",
+    "about.exclude": f"The paths about and shortfall leave out, separated by commas{_UNSET}.",
     "delivery.push": "Push main once a landing is whole.",
     "delivery.bump": f"The command line a release runs, with {{version}}, before it tags{_UNSET}.",
     "delivery.install": f"The command line a landing and a release end by running{_UNSET}.",

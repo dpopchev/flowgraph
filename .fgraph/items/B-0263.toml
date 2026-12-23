@@ -1,5 +1,5 @@
 id = "B-0263"
-state = "backlog"
+state = "started"
 title = "An amend of what a started work item realizes is refused while its worktree holds older criteria of its Feature than main, and a work item past the end whose text moved is told its new place"
 description = "From the open findings B-0262#1 and B-0262#3, filed as one Bug on the word of the developer of 2026-12-23 (yes): both are the same gap, the place a work item realizes read against a list of criteria that is not the one main holds. The steps were run by the coordinator on main at a9a8f8d9c, the code of 4171f6fff, in a throwaway repository with real git. Two parts. First, the check of a text that moves runs before the check of a place past the end, so a work item on the last criterion gets the line of B-0262#2 with its new place; a text that is gone keeps the line of B-0245#1. Second, an amend of --realizes N in a worktree is refused while the criteria of its Feature there differ from those main holds, with a line worded as its neighbours in src/flowgraph/work_item/amend.py; the draft fixes the exact line and how the worktree reads the criteria of main, and the coordinator amends the expected with it before the start. Governed by B-0262#2, B-0260#3 and B-0245#1. Released with B-0262 as the next minor once verified. Left out: a sync run by the amend itself; fgraph show saying that its copy of the Feature is behind; the usage line printed before an error line; one amend that drops the criterion ahead and rewords the one realized (the known limit of B-0262#2)."
 about = [
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-23 19:05:23+00:00
+started = 2026-12-23 19:27:39+00:00
+agent = "sonnet-b0263"
 filed_during = "B-0262"
 amends = "B-0260"
 

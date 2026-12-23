@@ -1,5 +1,5 @@
 id = "U-0157"
-state = "backlog"
+state = "started"
 title = "The kind and the mark of a held knowledge line and the two relation words of a term are each one Enum, written out nowhere else"
 description = "From the open findings U-0147#2 and U-0145#1, filed on the word of the developer of 2026-12-23 (yes) after the triage of the open findings (sonnet-s0401) read the two places in the source. Governed by U-0143#1, the rule of a closed set of words, and U-0149#4. Left out: the kinds of node of the graph, the names of the fields of an amend, which are destinations of the parser, the statuses of a pull request of the tracker, which are words of a protocol, the 22 terms of the process, held once, and the place of StateName: each stays as noted."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-23 08:15:15+00:00
+started = 2026-12-23 09:43:53+00:00
+agent = "haiku-u0157"
 filed_during = "U-0147"
 
 [criterion]

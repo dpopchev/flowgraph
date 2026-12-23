@@ -83,10 +83,12 @@ commit = "83432f6951f76ead2257d8275fd6da342c52aa6b"
 
 [[tasks]]
 id = "T-2346"
-state = "started"
+state = "completed"
 title = "Describe the check of the place against main in docs/reference.md and docs/domain-model.md"
 description = "Write in docs/reference.md, beside the lines of an amend of the criteria of a Feature, that a text that moves is asked before a place past the end, and that a started or blocked work item is pointed at a place from its worktree only while the criteria of its Feature there are those main holds, with the line a run prints; none is let by with no sync and an amend on main is as before. Write in docs/domain-model.md, at the realizes of a work item, check_synced and load_main_feature, and at the check of the criteria that the text that moves is asked first (B-0263). Files changed: docs/reference.md and docs/domain-model.md, and those of the earlier Tasks, so a failure of the gate in one of them is fixed and committed in this Task: src/flowgraph/feature/realizes.py, src/flowgraph/store/store.py, src/flowgraph/development/worktrees.py, src/flowgraph/work_item/amend.py, src/flowgraph/work_item/commands.py, src/flowgraph/work_item/__init__.py, src/flowgraph/item/commands.py, tests/feature/test_feature_realized_past_end.py, tests/feature/test_feature_criteria_synced.py, tests/development/worktrees/test_main_feature.py, tests/work_item/test_work_item_amend_synced.py and tests/functional/test_amend_started_realizes_synced.py. Read only: tests/functional/test_pages_agree_with_program.py. Failing tests under the sample edit: none; the page tests passed with the whole sample applied."
 check = "grep -q 'in its worktree are behind main -- run fgraph sync in its worktree first' docs/reference.md && grep -q 'load_main_feature' docs/domain-model.md"
 expected_output = "docs/reference.md names the line of a place amended in a worktree behind main and the order of the two checks, and docs/domain-model.md names check_synced and load_main_feature, in the words a run of the program prints"
 created = 2026-12-23 19:27:33+00:00
 started = 2026-12-23 19:38:58+00:00
+completed = 2026-12-23 19:49:22+00:00
+commit = "72ab6c758d2dceeec954f36b93556a9d15d32454"

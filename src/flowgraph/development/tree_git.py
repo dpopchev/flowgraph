@@ -69,14 +69,16 @@ def source_files(work_tree: Path, regions: Sequence[str]) -> list[str]:
 
     A tracked file deleted from the disk is left out, but one a sparse checkout leaves off it is
     kept, as git still tracks it; a file git ignores is not listed, and a link or a submodule is
-    listed by its path, as git holds it.
+    listed by its path, as git holds it. A region that is the empty name stands for the whole work
+    tree (S-0402).
     """
-    listed = _listed(work_tree, *_FILES_NOW, *(f"{each}/" for each in regions))
+    prefixes = tuple(f"{each}/" if each else "" for each in regions)
+    listed = _listed(work_tree, *_FILES_NOW, *(each or "." for each in prefixes))
     return sorted(
         {
             path
             for tag, _, path in (entry.partition(" ") for entry in listed)
-            if path.startswith(tuple(f"{each}/" for each in regions))
+            if path.startswith(prefixes)
             and (tag == _SPARSE or (work_tree / path).exists(follow_symlinks=False))
         }
     )

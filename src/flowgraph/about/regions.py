@@ -5,8 +5,12 @@ what holds a file git tracks or could add; the files are listed by the caller, p
 """
 
 import json
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from functools import partial
 
+from flowgraph.about.exclude_note import noted
+from flowgraph.about.exclude_refusal import refuse_exclude
+from flowgraph.development.commit import Said
 from flowgraph.development.work_tree import WorkTree
 from flowgraph.record.config import ConfigError
 from flowgraph.record.config_key import ABOUT_REGIONS
@@ -38,6 +42,16 @@ def refuse_regions(key: str, value: str, work_tree: WorkTree | None) -> None:
     files = work_tree.source_files([each for each in names if each]) if work_tree else []
     if (refusal := region_refusal(value, files)) is not None:
         raise ConfigError(refusal)
+
+
+def refuse_about(key: str, value: str, work_tree: WorkTree | None) -> Callable[[Said], Said]:
+    """Refuse the value of about.regions or about.exclude that names nothing the work tree holds.
+
+    Raises ConfigError as refuse_regions and refuse_exclude do; any other key is let by. Returns
+    what adds to the said of the set the note of each path of about.exclude not there yet.
+    """
+    refuse_regions(key, value, work_tree)
+    return partial(noted, refuse_exclude(key, value, work_tree))
 
 
 def no_region_line(regions: Sequence[str]) -> str:

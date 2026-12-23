@@ -8,7 +8,7 @@ import argparse
 from functools import partial
 from pathlib import Path
 
-from flowgraph.about.regions import refuse_regions
+from flowgraph.about.regions import refuse_about
 from flowgraph.across.external_asked import external_name_asked
 from flowgraph.across.feature_item import (
     add_feature_item,
@@ -220,9 +220,9 @@ def command_said(
         return followed(before, store, config.tracker, open_tracker, said)
     match args.command:
         case "config" if args.action == "set":
-            refuse_regions(args.key, args.value, open_git(record))
+            noted = refuse_about(args.key, args.value, open_git(record))
             done = set_setting(args.key, args.value, store.load_settings, store.save_settings)
-            return commit_written(done.written, store, record, open_git, done.config)
+            return noted(commit_written(done.written, store, record, open_git, done.config))
         case "config" if args.action == "unset":
             done = unset_setting(args.key, store.load_settings, store.save_settings)
             return commit_written(done.written, store, record, open_git, done.config)

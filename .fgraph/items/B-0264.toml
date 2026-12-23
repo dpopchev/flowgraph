@@ -115,3 +115,17 @@ about = [
 governs = [
     "src/flowgraph/feature/realizes.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Both unknowns of the note B-0264 is filed from are answered and its sender is told: the case is a defect, refused since 0.78.0 (B-0264#5), and the fgraph sync in the way out of a started work item, on main alone at the time of the note, is released in 0.78.0 with B-0262 and B-0263 (v0.78.0 at 507ebd65f). The coordinator left the answer, with the four lines 0.78.0 prints, as a note in the inbox of the repository myclaude on 2026-12-23."
+noted = 2026-12-23 20:28:08+00:00
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "release",
+]
+supersedes = [
+    "B-0264#2",
+]

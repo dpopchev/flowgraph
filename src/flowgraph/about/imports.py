@@ -6,6 +6,8 @@ Pure: the source is given as text, and a source that is not valid Python raises 
 import ast
 from dataclasses import dataclass
 
+from flowgraph.about.source import tree_of
+
 
 @dataclass(frozen=True)
 class Import:
@@ -42,7 +44,7 @@ def _bound(node: ast.stmt) -> list[str]:
 
 def bound_of(source: str) -> Bound:
     """The from-imports of the source and the names it binds at its top level."""
-    tree = ast.parse(source)
+    tree = tree_of(source)
     taken = tuple(
         Import(node.module or "", node.level, each.name, each.asname or each.name)
         for node in ast.walk(tree)

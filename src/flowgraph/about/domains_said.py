@@ -1,5 +1,6 @@
 """What fgraph about TERM --domains says: the homes of the term in the tracked files (S-0387)."""
 
+import ast
 from functools import partial
 from pathlib import Path
 
@@ -13,6 +14,7 @@ from flowgraph.about.domains_tex_links import text_relations_of
 from flowgraph.about.domains_text import domains_json, domains_text
 from flowgraph.about.domains_world import states_of, world_of
 from flowgraph.about.regions import no_region_line
+from flowgraph.about.source import Parse, Source
 from flowgraph.development.commit import OpenGit, Said
 from flowgraph.item.id import ItemIdError
 from flowgraph.output_format import OutputFormat
@@ -20,23 +22,26 @@ from flowgraph.store.store import Store
 from flowgraph.term import is_term_name
 
 
-def read_listed(root: Path, paths: list[str]) -> dict[str, str]:
+def read_listed(root: Path, paths: list[str], parse: Parse = ast.parse) -> dict[str, str]:
     """Adapter: the text of each .py and .tex file listed, by path; "" for a link or a file that
     cannot be read.
 
-    The paths are those git tracks, so build output the disk holds is never read.
+    The paths are those git tracks, so build output the disk holds is never read. Each text is a
+    Source that parses itself through parse the first time a reader asks, so a file is parsed once
+    in a run.
     """
     texts: dict[str, str] = {}
     for path in paths:
         target = root / path
         try:
-            texts[path] = (
+            texts[path] = Source(
                 target.read_text(encoding="utf-8")
                 if path.endswith((".py", ".tex")) and not target.is_symlink()
-                else ""
+                else "",
+                parse,
             )
         except OSError, ValueError:
-            texts[path] = ""
+            texts[path] = Source("", parse)
     return texts
 
 
@@ -47,6 +52,7 @@ def domains_said(
     record: Path,
     format_: str = OutputFormat.TEXT,
     regions: tuple[str, ...] = ("src",),
+    parse: Parse = ast.parse,
 ) -> Said:
     """The domains of the regions that hold a home of the term, as text or as JSON.
 
@@ -56,7 +62,8 @@ def domains_said(
     TermNotFoundError for a term the record holds none of, and ItemIdError too for a record in no
     git work tree. A term with no home is one line, status 0, and so is a repository whose regions
     hold no file; a name read as a role of a package is left out, and a file that is not valid
-    Python is warned of, one line each. Writes nothing.
+    Python is warned of, one line each. Each file is parsed at most once, through parse. Writes
+    nothing.
     """
     chosen = chosen_about_format(format_)
     if not is_term_name(item):
@@ -65,7 +72,7 @@ def domains_said(
     work_tree = open_git(record)
     if work_tree is None:
         raise ItemIdError("--domains reads the files git tracks: the record is in no git work tree")
-    texts = read_listed(work_tree.path, work_tree.source_files(regions))
+    texts = read_listed(work_tree.path, work_tree.source_files(regions), parse)
     if not texts and chosen == OutputFormat.TEXT:
         return Said(no_region_line(regions))
     listing = listing_of(item, texts)

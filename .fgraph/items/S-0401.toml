@@ -15,6 +15,11 @@ agent = "haiku-s0401"
 commit = "3e4f4b3e5"
 filed_during = "S-0400"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at 3e4f4b3e5 on 2026-12-23. Case 1, fgraph about --help: the text of --domains reads \"list in place of the links, of a term, each domain of the regions of the key about.regions that holds a home of it: the path of the domain, the file or folder named after the term, the class named after it with its fields in order, its states with the command that runs each, what relates it to another term by a function or a field, and a folder of text as its own domain; read from the files git tracks, the first 10 domains listed and the rest folded to a count; with no ID, every shape ...\", which names the states with their commands, the relations by a function or a field, the folders of text and the key of the regions beside what it named before. Case 2, fgraph complete --help: \"--answer WORD    the yes or no of a hypothesis, or one of its options; a Risk takes resolved, mitigated, accepted or occurred\"; the help of fgraph land keeps \"the yes or no of a hypothesis, or one of its options\". Case 3, in an empty throwaway repository with a Risk in Backlog and no Task: fgraph complete R-0001 --answer maybe --decision x exits 2 with \"R-0001 is completed with its answer: resolved, mitigated, accepted or occurred\", the four words in the order of the help. The gate of the landing passed, 13520 tests, the size test of the listed tools among them unchanged; no page and no description of a tool changed. The governed line of the landing is kept (S-0398#1): the words of the help changed, what the command lists did not."
+on = 2026-12-23 06:38:50+00:00
+
 [criterion]
 given = "fgraph on main after S-0400, in any folder, and a record with a Risk in Backlog that holds no Task"
 when = "the help of a command is asked, or a Risk is completed with a word that is no answer"

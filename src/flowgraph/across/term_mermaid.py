@@ -12,6 +12,7 @@ from flowgraph.across.term_item import terms_held
 from flowgraph.store.store import Store
 from flowgraph.term import Term
 from flowgraph.term.category import Category
+from flowgraph.term.relation import RelationKind
 from flowgraph.term.workflow import activities
 
 HEADER = "flowchart TD"
@@ -38,7 +39,10 @@ def terms_mermaid(store: Store, names: Sequence[str] = (), category: Category | 
     edges = sorted(
         (term.name, kind, target)
         for term in terms
-        for kind, targets in (("is-a", term.is_a), ("part-of", term.part_of))
+        for kind, targets in (
+            (RelationKind.IS_A, term.is_a),
+            (RelationKind.PART_OF, term.part_of),
+        )
         for target in targets
         if target in drawn
     )

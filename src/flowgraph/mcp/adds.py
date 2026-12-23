@@ -14,6 +14,7 @@ from typing import ClassVar
 from pydantic import Field
 
 from flowgraph.mcp.tools import Tool, ToolArguments
+from flowgraph.mcp.words import ComplexityWord
 
 # The arguments the command takes as a word and not as an option, one per kind.
 WORDS = ("title", "name")
@@ -34,7 +35,7 @@ class _Piece(_Item):
     description: str | None = None
     parent: str | None = Field(default=None, description="the Feature it is under")
     realizes: str | None = Field(default=None, description="its Feature criterion, from 1")
-    complexity: str | None = Field(default=None, description="low, medium or high")
+    complexity: ComplexityWord | None = Field(default=None, description="low, medium or high")
     depends_on: list[str] = Field(default_factory=list)
     filed_during: str | None = None
     amends: str | None = Field(default=None, description="the completed work item it changes")
@@ -96,7 +97,7 @@ class RiskArguments(_Item):
     impact: str = Field(description="what it costs once it happens")
     response: str | None = Field(default=None, description="what is planned for it while open")
     parent: str | None = Field(default=None, description="the Feature it is under")
-    complexity: str | None = Field(default=None, description="low, medium or high")
+    complexity: ComplexityWord | None = Field(default=None, description="low, medium or high")
     depends_on: list[str] = Field(default_factory=list)
     filed_during: str | None = None
     about: list[str] = Field(default_factory=list, description="a term it is about")

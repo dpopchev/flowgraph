@@ -1,0 +1,17 @@
+id = "B-0261"
+state = "backlog"
+title = "Two work items whose Tasks both write a phrase with a slash that is no path, as and/or, can both be started"
+description = "From the open finding B-0226#4, filed on the word of the developer of 2026-12-23 (yes) after the triage of the open findings (sonnet-s0401) reproduced it in a throwaway repository: a word with a slash and no extension in the prose of two Tasks is read as a file by the start overlap, so a common phrase refuses a start. The draft must find a rule that tells such a phrase from a path a Task will make, and try it on the Tasks of the last 100 completed work items: none of their real paths may stop being read as a file. If no rule keeps a new path refused, the drafter says so and the developer decides before the start, as for B-0246, whose way out (name the word after Read only:) already applies here. Governed by B-0226#2 and the decision of B-0246. Left out: a file with neither a dot nor a slash, as Makefile; the unguarded warning; what fgraph commit allows."
+about = [
+    "task",
+    "development",
+]
+complexity = "low"
+created = 2026-12-23 08:15:05+00:00
+filed_during = "B-0226"
+
+[criterion]
+observed = "fgraph start S-0002 exits 2 with \"S-0002 cannot start: its Tasks name and/or, which the Tasks of S-0001, started, name too\", followed by the way out the refusal names, and S-0002 stays in Backlog."
+expected = "fgraph start S-0002 exits 0 and prints \"started S-0002\" with its branch. With a folder neither Task has made yet in place of and/or in both descriptions, as tools/report, fgraph start S-0002 still exits 2 and names it; and two Tasks that name the same path of the repository still refuse the second start."
+steps = "fgraph init with the development on and development.parallel 2; fgraph add story twice, each with one Task whose description says \"read and/or write the rows\" and names a file of its own; fgraph start S-0001; fgraph start S-0002"
+seen_on = "0.76.0"

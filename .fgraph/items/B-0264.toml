@@ -33,13 +33,14 @@ commit = "9f30006fdfaf5368a21e1fb769f5e37922b6d502"
 
 [[tasks]]
 id = "T-2348"
-state = "backlog"
+state = "started"
 title = "Run the refusal of a replaced criterion end to end for Backlog and started"
 description = "Run end to end, on the files of a record for a work item in Backlog and on the fake of git (tests/functional/fake_git.py) for a started one, the amend of the criteria of a Feature that takes away the first criterion a Story realizes: it exits 2 with the line of Task 1 and the Story still reads its text; a criterion reworded at its place exits 0; pointing the Story at none first lets the amend through; for the started Story the way out (none with its deviation in its worktree, the amend of the Feature on main, fgraph sync, the place again) ends on the new text. Files changed: the new tests/functional/test_amend_refuses_replaced_criterion.py and the new tests/functional/test_amend_started_refuses_replaced_criterion.py. Read only: tests/functional/command.py, tests/functional/fake_git.py, tests/functional/test_amend_refuses_moved_criterion.py and tests/functional/test_amend_started_realizes_synced.py. No doc shows a text this Task prints. Failing tests under the sample edit: none; the files are new and only tests."
 check = "uv run pytest -q tests/functional/test_amend_refuses_replaced_criterion.py tests/functional/test_amend_started_refuses_replaced_criterion.py"
 guard = true
 expected_output = "tests/functional/test_amend_refuses_replaced_criterion.py and tests/functional/test_amend_started_refuses_replaced_criterion.py show the steps of the Bug refused with the line of Task 1, the work item left on its text, a rewording let through, and the way out followed to the new text after fgraph sync"
 created = 2026-12-23 20:10:16+00:00
+started = 2026-12-23 20:11:43+00:00
 
 [[tasks]]
 id = "T-2349"

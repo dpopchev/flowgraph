@@ -12,14 +12,14 @@ from flowgraph.task import (
     RedFirst,
     Task,
     TaskState,
-    blocked,
-    completed,
+    blocked_task,
+    completed_task,
     make_task,
     make_task_id,
-    removed,
+    removed_task,
     row_of,
-    started,
-    unblocked,
+    started_task,
+    unblocked_task,
 )
 
 pytestmark = pytest.mark.model
@@ -27,15 +27,15 @@ pytestmark = pytest.mark.model
 CREATED = datetime(2026, 1, 1, tzinfo=UTC)
 ON = datetime(2026, 1, 2, 9, 0, 0, tzinfo=UTC)
 CHECKED = make_task(make_task_id(1), "a task", "an output", "", CREATED, "make test", guard=True)
-BEGUN = started(CHECKED, ON)
-STUCK = blocked(BEGUN, "a reason", "someone", ON)
+BEGUN = started_task(CHECKED, ON)
+STUCK = blocked_task(BEGUN, "a reason", "someone", ON)
 MOVED: list[TaskState] = [
     CHECKED,
     BEGUN,
     STUCK,
-    unblocked(STUCK),
-    completed(BEGUN, ON, make_commit("abc1234")),
-    removed(BEGUN, "a reason", ON),
+    unblocked_task(STUCK),
+    completed_task(BEGUN, ON, make_commit("abc1234")),
+    removed_task(BEGUN, "a reason", ON),
 ]
 
 

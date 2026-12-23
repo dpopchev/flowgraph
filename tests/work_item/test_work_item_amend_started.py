@@ -31,15 +31,15 @@ from flowgraph.work_item import (
     amended_work_item,
     append_task,
     blocked_work_item,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
     make_work_item_id,
     noted_work_item,
     removed_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
 )
 
 CHORE = make_kind("Chore", "a", "CH")
@@ -51,9 +51,9 @@ FIRST = make_task_id(1)
 SCENARIO = make_scenario("a state", "an action", "another state")
 BARE = make_work_item(ID, "a title", SCENARIO, "why", CREATED)
 IN_BACKLOG = append_task(BARE, make_task(FIRST, "a task title", "an output", "how", CREATED))
-BEGUN = started_task(started_work_item(IN_BACKLOG, ON), FIRST, ON)
+BEGUN = with_started_task(started_work_item(IN_BACKLOG, ON), FIRST, ON)
 STUCK = blocked_work_item(BEGUN, "a reason", "the sponsor", ON)
-WHOLE = completed_work_item(completed_task(BEGUN, FIRST, ON, COMMIT), ON, COMMIT)
+WHOLE = completed_work_item(with_completed_task(BEGUN, FIRST, ON, COMMIT), ON, COMMIT)
 GONE = removed_work_item(IN_BACKLOG, "filed by mistake", ON)
 LINE = make_knowledge_line(DEVIATION, "the then is narrowed to one kind", ON)
 KEPT = make_knowledge_line(FINDING, "a finding made before", ON)

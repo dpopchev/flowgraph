@@ -30,9 +30,9 @@ from flowgraph.work_item import (
     WorkItemRow,
     WorkItemState,
     append_task,
-    completed_task,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_row,
 )
 
@@ -90,8 +90,8 @@ def ready(parent: Parent) -> WorkItemState:
     task = make_task(make_task_id(1), "a task", "an output", "", CREATED)
     story = make_story(make_story_id(1), "a title", make_scenario("a", "b", "c"), "", CREATED)
     opened = started_work_item(append_task(replace(story, parent=parent), task), NOW)
-    begun = started_task(opened, make_task_id(1), NOW)
-    return completed_task(begun, make_task_id(1), NOW, make_commit("abc1234"))
+    begun = with_started_task(opened, make_task_id(1), NOW)
+    return with_completed_task(begun, make_task_id(1), NOW, make_commit("abc1234"))
 
 
 def store(parent: Parent) -> Store:

@@ -20,7 +20,7 @@ from flowgraph.task import (
     TaskAmendment,
     TaskId,
     TaskState,
-    amended,
+    amended_task,
     blocked_among,
     completed_already,
     completed_among,
@@ -53,7 +53,7 @@ def _held(task: str, move: str, item: BlockedWorkItem) -> BlockedError:
     return BlockedError(f"{task} {move}: {held}: unblock it first")
 
 
-def started_task(item: WorkItemState, task_id: TaskId, on: datetime) -> StartedWorkItem:
+def with_started_task(item: WorkItemState, task_id: TaskId, on: datetime) -> StartedWorkItem:
     """The started work item with its Task of that id started on that time, kept to the second.
 
     Raises TaskNotFoundError when the item holds no such Task, ItemInBacklogError when the item
@@ -79,7 +79,7 @@ def started_task(item: WorkItemState, task_id: TaskId, on: datetime) -> StartedW
             assert_never(unreachable)
 
 
-def blocked_task(
+def with_blocked_task(
     item: WorkItemState, task_id: TaskId, reason: str, waiting_on: str, on: datetime
 ) -> StartedWorkItem:
     """The started work item with its started Task of that id blocked on that time.
@@ -113,7 +113,7 @@ def _amended_named(
 
     Raises NoPartError when the amendment is empty, as the last of the refusals.
     """
-    new = amended(task, amendment)
+    new = amended_task(task, amendment)
     started = isinstance(task, StartedTask | BlockedTask)
     check_deviation(task_id_text(task.id), started, deviation)
     if amendment == TaskAmendment():
@@ -121,7 +121,7 @@ def _amended_named(
     return new
 
 
-def amended_task(
+def with_amended_task(
     item: WorkItemState,
     task_id: TaskId,
     amendment: TaskAmendment,
@@ -132,7 +132,7 @@ def amended_task(
     A work item in Backlog, started or blocked takes it, as it takes a new Task. A Task in Backlog
     is amended without a deviation; a started or blocked one with its description alone and its
     deviation, kept on the work item after the lines it had. Raises TaskNotFoundError when the
-    item holds no such Task, the refusal of `amended` for a Task that is not in Backlog,
+    item holds no such Task, the refusal of `amended_task` for a Task that is not in Backlog,
     DeviationError when a started Task has no deviation or one in Backlog has one,
     CompletedAlreadyError when the item is completed, RemovedAlreadyError when it is removed and
     NoPartError when the amendment names no part.
@@ -156,7 +156,7 @@ def amended_task(
             assert_never(unreachable)
 
 
-def unblocked_task(item: WorkItemState, task_id: TaskId) -> StartedWorkItem:
+def with_unblocked_task(item: WorkItemState, task_id: TaskId) -> StartedWorkItem:
     """The started work item with its blocked Task of that id started again.
 
     Raises TaskNotFoundError when the item holds no such Task and NotBlockedError when the Task
@@ -175,7 +175,7 @@ def unblocked_task(item: WorkItemState, task_id: TaskId) -> StartedWorkItem:
             assert_never(unreachable)
 
 
-def removed_task(
+def with_removed_task(
     item: WorkItemState, task_id: TaskId, reason: str, on: datetime
 ) -> StartedWorkItem:
     """The started work item with its Task of that id removed on that time, for the reason.
@@ -203,7 +203,7 @@ def removed_task(
             assert_never(unreachable)
 
 
-def completed_task(
+def with_completed_task(
     item: WorkItemState, task_id: TaskId, on: datetime, commit: Evidence
 ) -> StartedWorkItem:
     """The started work item with its Task of that id completed on that time, in a commit or none.

@@ -16,10 +16,10 @@ from flowgraph.status.show import show_text
 from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (
     append_task,
-    completed_task,
     completed_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_detail,
 )
 from tests.functional.command import Outcome, fgraph_on_fake
@@ -132,9 +132,9 @@ def test_the_add_of_one_option_exits_2_and_adds_nothing(recorded: tuple[Path, Fa
 def test_show_of_a_completed_spike_of_options_prints_its_decision_and_answer_first() -> None:
     made = make_spike(make_spike_id(1), "T", make_comparison(["A", "B"], ["M"]), "", ON)
     task = make_task(make_task_id(1), "a task title", "an output", "", ON)
-    begun = started_task(started_work_item(append_task(made, task), ON), make_task_id(1), ON)
+    begun = with_started_task(started_work_item(append_task(made, task), ON), make_task_id(1), ON)
     done = completed_work_item(
-        completed_task(begun, make_task_id(1), ON, NO_COMMIT),
+        with_completed_task(begun, make_task_id(1), ON, NO_COMMIT),
         ON,
         NO_COMMIT,
         make_decision("take A", "A"),

@@ -12,7 +12,7 @@ import pytest
 
 from flowgraph.criterion import make_commit, make_scenario
 from flowgraph.status import show_text
-from flowgraph.task import completed, make_task, make_task_id, started
+from flowgraph.task import completed_task, make_task, make_task_id, started_task
 from flowgraph.work_item import (
     WorkItem,
     WorkItemFileError,
@@ -37,7 +37,7 @@ from flowgraph.work_item.agent import (
     check_agent_taken,
     make_agent,
 )
-from flowgraph.work_item.handed import agent_text, handed_work_item
+from flowgraph.work_item.handed import agent_text, handed_started_work_item
 
 CHORE = make_kind("Chore", "a", "CH")
 CREATED = datetime(2026, 1, 1, 12, 30, 15, tzinfo=UTC)
@@ -48,8 +48,8 @@ TASK = make_task(make_task_id(1), "a task title", "an output", "", CREATED)
 BACKLOG: WorkItem = append_task(make_work_item(ID, "a title", SCENARIO, "", CREATED), TASK)
 AGENT = Agent("sonnet-a1")
 UNHANDED = started_work_item(BACKLOG, ON)
-HANDED = handed_work_item(UNHANDED, AGENT)
-DONE = completed(started(TASK, ON), ON, make_commit("abc1234"))
+HANDED = handed_started_work_item(UNHANDED, AGENT)
+DONE = completed_task(started_task(TASK, ON), ON, make_commit("abc1234"))
 COMPLETED = completed_work_item(replace(HANDED, tasks=(DONE,)), ON, make_commit("abc1234"))
 CONFIG = Path("/src/project/.fgraph/config.toml")
 
@@ -94,7 +94,7 @@ def test_a_started_work_item_handed_to_an_agent_holds_it() -> None:
 
 @pytest.mark.model
 def test_handing_a_work_item_to_none_leaves_it_as_it_was() -> None:
-    assert handed_work_item(UNHANDED, NO_AGENT) == UNHANDED
+    assert handed_started_work_item(UNHANDED, NO_AGENT) == UNHANDED
 
 
 @pytest.mark.model

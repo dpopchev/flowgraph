@@ -6,11 +6,13 @@ from flowgraph.criterion import (
     Hypothesis,
     NoReply,
     answered_before,
-    settled,
+    settled_criterion,
 )
 
 
-def settled_as_held(criterion: Criterion, decision: Decision | None, named: str) -> Criterion:
+def settled_criterion_as_held(
+    criterion: Criterion, decision: Decision | None, named: str
+) -> Criterion:
     """The criterion the file of a completed item holds.
 
     A hypothesis whose decision has no yes or no was answered before it was taken; any other is
@@ -20,4 +22,4 @@ def settled_as_held(criterion: Criterion, decision: Decision | None, named: str)
         case Hypothesis(), Decision(answer=NoReply()):
             return answered_before(criterion.question, decision.text)
         case _:
-            return settled(criterion, decision, named)
+            return settled_criterion(criterion, decision, named)

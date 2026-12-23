@@ -32,11 +32,11 @@ from flowgraph.work_item import (
     WorkItem,
     WorkItemState,
     append_task,
-    completed_task,
     completed_work_item,
     make_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_row,
 )
 from flowgraph.work_item.slug import SlugError
@@ -215,8 +215,8 @@ def member(number: int, *, tasks: int = 1) -> WorkItem:
 def finished(number: int) -> WorkItemState:
     """The Story of that number, completed with its one Task."""
     on = DAY[number + 1]
-    begun = started_task(started_work_item(member(number), on), make_task_id(number), on)
-    done = completed_task(begun, make_task_id(number), on, NO_COMMIT)
+    begun = with_started_task(started_work_item(member(number), on), make_task_id(number), on)
+    done = with_completed_task(begun, make_task_id(number), on, NO_COMMIT)
     return completed_work_item(done, on, NO_COMMIT)
 
 

@@ -21,13 +21,12 @@ from flowgraph.criterion import (
     make_scenario,
 )
 from flowgraph.status import show_text, status_text
-from flowgraph.task import TaskRow, completed, make_task, make_task_id, started
+from flowgraph.task import TaskRow, completed_task, make_task, make_task_id, started_task
 from flowgraph.work_item import (
     WorkItemState,
     append_task,
     commit_sha,
     complete_task,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
@@ -35,8 +34,9 @@ from flowgraph.work_item import (
     read_work_item,
     read_work_item_detail,
     read_work_item_rows,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_detail,
     work_item_row,
     write_work_item,
@@ -51,17 +51,17 @@ COMMIT = make_commit("abc1234")
 SCENARIO = make_scenario("a state", "an action", "another state")
 TASK = make_task(make_task_id(3), "a task title", "an output", "", CREATED)
 ITEM = append_task(make_work_item(ONE, "a title", SCENARIO, "", CREATED), TASK)
-HALF = started_task(started_work_item(ITEM, ON), make_task_id(3), ON)
-READY = completed_task(HALF, make_task_id(3), ON, NO_COMMIT)
+HALF = with_started_task(started_work_item(ITEM, ON), make_task_id(3), ON)
+READY = with_completed_task(HALF, make_task_id(3), ON, NO_COMMIT)
 WHOLE = completed_work_item(READY, ON, NO_COMMIT)
-MIXED = completed_work_item(completed_task(HALF, make_task_id(3), ON, COMMIT), ON, NO_COMMIT)
+MIXED = completed_work_item(with_completed_task(HALF, make_task_id(3), ON, COMMIT), ON, NO_COMMIT)
 QUESTION = make_hypothesis("Can one file hold the record?")
 ASKED = append_task(
     make_work_item(make_work_item_id(PROBE, 1), "a title", QUESTION, "", CREATED), TASK
 )
 SETTLED = completed_work_item(
-    completed_task(
-        started_task(started_work_item(ASKED, ON), make_task_id(3), ON),
+    with_completed_task(
+        with_started_task(started_work_item(ASKED, ON), make_task_id(3), ON),
         make_task_id(3),
         ON,
         NO_COMMIT,
@@ -104,7 +104,7 @@ def test_an_evidence_written_as_no_sha_is_refused() -> None:
 
 @pytest.mark.model
 def test_a_task_completed_without_a_commit_in_its_work_item_holds_none() -> None:
-    assert READY.tasks == (completed(started(TASK, ON), ON, NO_COMMIT),)
+    assert READY.tasks == (completed_task(started_task(TASK, ON), ON, NO_COMMIT),)
 
 
 @pytest.mark.model

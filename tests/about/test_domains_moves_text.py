@@ -34,12 +34,12 @@ def test_the_updates_follow_the_moves_with_the_type_they_take_alone() -> None:
     )
 
 
-def test_a_domain_with_no_move_says_it_has_no_change_of_state_and_lists_its_updates() -> None:
+def test_a_domain_with_no_move_says_no_other_state_and_lists_its_updates() -> None:
     text = actions_text(Actions((), (move("renamed", "Order", "Order"),)), 10)
     assert text == "      no other state\n      updates\n        renamed  Order\n"
 
 
-def test_a_domain_with_no_move_and_no_update_says_only_that_it_has_no_change_of_state() -> None:
+def test_a_domain_with_no_move_and_no_update_says_only_no_other_state() -> None:
     assert actions_text(Actions((), ()), 10) == "      no other state\n"
 
 

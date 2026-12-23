@@ -16,7 +16,13 @@ from flowgraph.task.model import (
     TaskNotFoundError,
     TaskState,
 )
-from flowgraph.task.moves import blocked, completed, removed, started, unblocked
+from flowgraph.task.moves import (
+    blocked_task,
+    completed_task,
+    removed_task,
+    started_task,
+    unblocked_task,
+)
 
 
 def task_of(tasks: Iterable[TaskState], task_id: TaskId) -> TaskState:
@@ -70,7 +76,7 @@ def started_among(
     Raises TaskNotFoundError when none has the id, the refusal of its start, or
     TaskInProgressError when another of the Tasks is started.
     """
-    moved = started(task_of(tasks, task_id), on)
+    moved = started_task(task_of(tasks, task_id), on)
     _none_started_beside(tasks, task_id, "start")
     return tuple(moved if task.id == task_id else task for task in tasks)
 
@@ -84,7 +90,7 @@ def blocked_among(
     """
     task_of(tasks, task_id)
     return tuple(
-        blocked(task, reason, waiting_on, on) if task.id == task_id else task for task in tasks
+        blocked_task(task, reason, waiting_on, on) if task.id == task_id else task for task in tasks
     )
 
 
@@ -94,7 +100,7 @@ def unblocked_among(tasks: tuple[TaskState, ...], task_id: TaskId) -> tuple[Task
     Raises TaskNotFoundError when none has the id, NotBlockedError when it is not blocked and
     TaskInProgressError when another of the Tasks is started.
     """
-    moved = unblocked(task_of(tasks, task_id))
+    moved = unblocked_task(task_of(tasks, task_id))
     _none_started_beside(tasks, task_id, "be unblocked")
     return tuple(moved if task.id == task_id else task for task in tasks)
 
@@ -107,7 +113,7 @@ def removed_among(
     Raises TaskNotFoundError when none has the id, or the refusal of its remove.
     """
     task_of(tasks, task_id)
-    return tuple(removed(task, reason, on) if task.id == task_id else task for task in tasks)
+    return tuple(removed_task(task, reason, on) if task.id == task_id else task for task in tasks)
 
 
 def completed_among(
@@ -118,10 +124,10 @@ def completed_among(
     Raises TaskNotFoundError when none has the id, or the refusal of its complete.
     """
     task_of(tasks, task_id)
-    return tuple(completed(task, on, commit) if task.id == task_id else task for task in tasks)
+    return tuple(completed_task(task, on, commit) if task.id == task_id else task for task in tasks)
 
 
-def all_completed(
+def completed_tasks(
     tasks: Iterable[TaskState], holder: str
 ) -> tuple[CompletedTask | RemovedTask, ...]:
     """The Tasks, every one of them completed or removed, in order.

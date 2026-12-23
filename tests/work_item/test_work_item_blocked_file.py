@@ -18,15 +18,15 @@ from flowgraph.work_item import (
     read_work_item,
     read_work_item_detail,
     read_work_item_rows,
-    started_task,
     started_work_item,
     unblocked_work_item,
+    with_started_task,
     work_item_detail,
     work_item_row,
     write_work_item,
 )
 from flowgraph.work_item.agent import Agent
-from flowgraph.work_item.handed import handed_work_item
+from flowgraph.work_item.handed import handed_started_work_item
 
 pytestmark = pytest.mark.edge
 
@@ -41,8 +41,8 @@ ITEM = append_task(
     append_task(make_work_item(ONE, "a title", make_scenario("a", "b", "c"), "", CREATED), TASK),
     OTHER,
 )
-STARTED = started_task(
-    handed_work_item(started_work_item(ITEM, ON), Agent("sonnet-a1")), make_task_id(1), ON
+STARTED = with_started_task(
+    handed_started_work_item(started_work_item(ITEM, ON), Agent("sonnet-a1")), make_task_id(1), ON
 )
 BLOCKED = blocked_work_item(STARTED, "no key", "developer", SINCE)
 FILE = Path("items") / "CH-0001.toml"

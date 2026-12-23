@@ -1,4 +1,4 @@
-"""The actions of a domain that change the state of a term: functions over its types (S-0389).
+"""The actions of a domain over the types of a term: its moves and its updates (S-0389).
 
 A type of the term is a class named after it. A kin type is a class of the domain that shares a
 base with it, or is joined with it in an alias union, the union itself too. A move takes a type of

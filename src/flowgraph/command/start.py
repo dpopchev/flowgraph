@@ -118,7 +118,7 @@ def check_planned(feature: FeatureId, store: Store, *, complexity: bool) -> None
         raise NoComplexityError(f"{named} cannot start: {NO_COMPLEXITY.format(id=unrated_named)}")
 
 
-def start_feature_item(
+def start_feature(
     feature: str,
     slug: str | None,
     store: Store,
@@ -142,7 +142,7 @@ def start_feature_item(
     and NoComplexityError naming the Feature and the first one in start order that holds no
     complexity when an agent drives the development; nothing is saved.
 
-    Only the Feature is saved: `reacted` of flowgraph.command.react starts its first work item in
+    Only the Feature is saved: `react` of flowgraph.command.react starts its first work item in
     the same write, and puts every file back when that fails.
     """
     feature_id = parse_feature_id(feature)

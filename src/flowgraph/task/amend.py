@@ -66,7 +66,7 @@ def _backlog_alone(amendment: TaskAmendment) -> bool:
     return any(part is not None for part in parts)
 
 
-def amended(task: TaskState, amendment: TaskAmendment) -> Task | StartedTask | BlockedTask:
+def amended_task(task: TaskState, amendment: TaskAmendment) -> Task | StartedTask | BlockedTask:
     """The Task rebuilt in its own state with the parts given, each other part as it was.
 
     A blank description clears it. A started Task takes its description and its output, a blocked

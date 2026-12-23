@@ -3332,7 +3332,7 @@ and its merge tool.
   as a note of a completed item is. With `--no TEXT` it writes the answer no and
   files a Bug in the same write, as Amends states: `verify_item_no` of
   `src/flowgraph/command/verify.py` saves the work item first, alone, and returns
-  `ClosingAnsweredNo`, and `reacted` adds the Bug after it, a failure putting
+  `ClosingAnsweredNo`, and `react` adds the Bug after it, a failure putting
   every file back and raised (U-0039). It is refused, exit 2 and
   nothing written, for an item not completed, a Spike, a Feature, a Task, an id
   the record does not hold, a blank text, a second answer and a call with
@@ -3591,13 +3591,13 @@ and its merge tool.
 - A drift of a state is a move of the item, never a text (S-0286#1): a
   counterpart moved to a state read as removed (`tracker.state-removed` or its list) is asked as any other state is, and
   put back under `record`; under `tracker` it removes its item, through
-  `remove_named` on `main` as `fgraph remove` does, its reason naming the
+  `remove_any_item` on `main` as `fgraph remove` does, its reason naming the
   counterpart, who moved it (`System.ChangedBy`) and when (`System.ChangedDate`,
   in `time.zone`); the item is in Backlog or started, or a Feature the record
   lets go. The pure part is `flowgraph.tracker.pull_moves`, the shell
   `flowgraph.command.tracker_moved`. The blocked tag put on the counterpart of a
   started work item blocks it under every resolution, waiting on `the tracker`,
-  and taken off unblocks it, through `block_named` and `unblock_named` in the
+  and taken off unblocks it, through `block_any_item` and `unblock_any_item` in the
   file its worktree holds (B-0162#3); under `tracker` a removal wins over a
   block of the same item.
   Any other state, as `Done`, and the tag of any other item never move the
@@ -3741,7 +3741,7 @@ and its merge tool.
   yes or no, or a `Comparison`, the options a Spike compares on its measures
   (`src/flowgraph/criterion/comparison.py`, built only by `make_comparison`), which its
   completion turns into a `Chosen`, the options and measures with its decision and one of
-  its options as its answer, a word that is none of them refused by `settled`
+  its options as its answer, a word that is none of them refused by `settled_criterion`
   (`src/flowgraph/criterion/settle.py`); or a `Hazard`, the trigger, the impact and the
   response of a Risk (`src/flowgraph/criterion/hazard.py`, built only by `make_hazard`). `criterion_parts`,
   `criterion_rules` and `criterion_compared` read a criterion by name in
@@ -3840,9 +3840,9 @@ and its merge tool.
   holds completed work items starts with the next one. That work item is
   started as any other: with the development on, its branch is checked out in
   its worktree at the commit of the start, `--slug` naming the branch, and
-  the start is held to `main`. The move `start_feature_item` of
+  the start is held to `main`. The move `start_feature` of
   `src/flowgraph/command/start.py` saves the Feature alone and returns
-  `FeatureStarted`, and `reacted` of `src/flowgraph/command/react.py` starts and
+  `FeatureStarted`, and `react` of `src/flowgraph/command/react.py` starts and
   saves its first work item in the same write, a failure putting every file
   back and raised (U-0039).
 - The start of a Feature is refused with exit 2 and nothing written: a
@@ -3928,7 +3928,7 @@ and its merge tool.
   names both, `completed S-0002 at 677f9b0` then `completed F-0001 at
   677f9b0`, and the one commit of the record holds the two files, worded
   `fgraph: complete S-0002 and F-0001 in the record`. The move saves the work
-  item alone and says so in `Written.happened`, and `reacted` of
+  item alone and says so in `Written.happened`, and `react` of
   `src/flowgraph/command/react.py` completes the Feature, starts the next work
   item and restores the files when the save of the Feature is refused, in the
   same write and the same commit (U-0038). `fgraph land` completes
@@ -3952,7 +3952,7 @@ and its merge tool.
   whose criteria were not met, as `fgraph complete F-0001` is of one whose
   were (S-0125).
 - The work item is saved before the Feature, and on `main`: `complete_item`
-  saves the work item alone, `reacted` of `src/flowgraph/command/react.py` then
+  saves the work item alone, `react` of `src/flowgraph/command/react.py` then
   saves the Feature, and a refused save of the Feature puts every file of the
   record back with `store.restore_files()` and raises; the file of a Feature is
   no file of the branch of a work item (below). A work item
@@ -4010,8 +4010,8 @@ and its merge tool.
   `unblocked F-0001` alone. A next work item that cannot start is left in Backlog and
   the unblock stands: the line after it says `not started:` and the refusal
   of that start, and its commit is that of the unblock alone.
-  `unblock_named` of `src/flowgraph/command/block.py` saves the Feature alone
-  and returns `FeatureUnblocked`, and `reacted` of
+  `unblock_any_item` of `src/flowgraph/command/block.py` saves the Feature alone
+  and returns `FeatureUnblocked`, and `react` of
   `src/flowgraph/command/react.py` starts its next work item in the same
   write (U-0055).
 - A completed Feature takes no start and no work item added under it: `fgraph
@@ -4031,7 +4031,7 @@ and its merge tool.
   open on the Story and not taken. The Feature and its work items are one
   write and one commit, `fgraph: remove F-0001 in the record`, the Feature
   saved first (`_remove_feature` of `src/flowgraph/command/remove.py` returns
-  `FeatureRemoved`, and `reacted` removes its work items in Backlog after it, in
+  `FeatureRemoved`, and `react` removes its work items in Backlog after it, in
   the same write, a failure putting every file back and raised, U-0039), on `main` alone as every write of a Feature: on the branch of
   a work item it is refused, `F-0001 is not written here: the branch
   wi/S-0001-<slug> writes S-0001 alone`, with nothing written. The queue is

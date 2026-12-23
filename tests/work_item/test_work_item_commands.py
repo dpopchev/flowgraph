@@ -15,15 +15,15 @@ from flowgraph.work_item import (
     add_work_item,
     append_task,
     complete_task,
-    completed_task,
     holder_of,
     make_kind,
     make_work_item,
     make_work_item_id,
     start_task,
     start_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_detail,
     work_item_row,
 )
@@ -40,8 +40,8 @@ BARE = make_work_item(ONE, "a title", SCENARIO, "", CREATED)
 TASK = make_task(make_task_id(4), "a task", "an output", "", CREATED)
 ITEM = append_task(BARE, TASK)
 BEGUN = started_work_item(ITEM, NOW)
-HALF = started_task(BEGUN, make_task_id(4), NOW)
-FINISHED = completed_task(HALF, make_task_id(4), NOW, COMMIT)
+HALF = with_started_task(BEGUN, make_task_id(4), NOW)
+FINISHED = with_completed_task(HALF, make_task_id(4), NOW, COMMIT)
 
 
 def test_a_work_item_is_added_under_the_next_id_of_its_kind() -> None:

@@ -6,7 +6,7 @@ from typing import Never
 
 import pytest
 
-from flowgraph.command.block import unblock_named
+from flowgraph.command.block import unblock_any_item
 from flowgraph.criterion import make_scenario
 from flowgraph.feature import (
     FeatureNotFoundError,
@@ -82,7 +82,7 @@ def store(items: Sequence[WorkItemState], saved: list[WorkItemState]) -> Store:
 
 
 def test_the_unblock_of_a_feature_says_it_happened_and_saves_no_work_item() -> None:
-    written = unblock_named("F-0001", store([story(1), story(2)], []))
+    written = unblock_any_item("F-0001", store([story(1), story(2)], []))
     assert written == Written(
         "unblocked F-0001\n",
         "chore: unblock F-0001 in the record",
@@ -92,5 +92,5 @@ def test_the_unblock_of_a_feature_says_it_happened_and_saves_no_work_item() -> N
 
 def test_the_unblock_of_a_feature_saves_no_work_item() -> None:
     saved: list[WorkItemState] = []
-    unblock_named("F-0001", store([story(1), story(2)], saved))
+    unblock_any_item("F-0001", store([story(1), story(2)], saved))
     assert saved == []

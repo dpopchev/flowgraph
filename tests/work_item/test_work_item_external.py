@@ -13,7 +13,6 @@ from flowgraph.work_item import (
     WorkItemState,
     append_task,
     blocked_work_item,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
@@ -22,9 +21,10 @@ from flowgraph.work_item import (
     read_work_item_detail,
     read_work_item_rows,
     removed_work_item,
-    started_task,
     started_work_item,
     unblocked_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_row,
     write_work_item,
 )
@@ -45,9 +45,9 @@ NAMED = replace(
     append_task(make_work_item(ITEM_ID, "a title", SCENARIO, "", CREATED), TASK),
     external_name=NAME,
 )
-HALF = started_task(started_work_item(NAMED, ON), make_task_id(3), ON)
+HALF = with_started_task(started_work_item(NAMED, ON), make_task_id(3), ON)
 STUCK = blocked_work_item(HALF, "no key", "developer", ON)
-WHOLE = completed_work_item(completed_task(HALF, make_task_id(3), ON, COMMIT), ON, COMMIT)
+WHOLE = completed_work_item(with_completed_task(HALF, make_task_id(3), ON, COMMIT), ON, COMMIT)
 GONE = removed_work_item(NAMED, "filed by mistake", ON)
 FILE = Path("items") / "CH-0001.toml"
 

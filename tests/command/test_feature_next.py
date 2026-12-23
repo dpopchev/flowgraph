@@ -7,7 +7,7 @@ from typing import Never
 
 import pytest
 
-from flowgraph.command.react import reacted
+from flowgraph.command.react import react
 from flowgraph.criterion import make_commit, make_scenario
 from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import FeatureState, completed_feature, make_feature, started_feature
@@ -24,13 +24,13 @@ from flowgraph.work_item import (
     WorkItemId,
     WorkItemState,
     append_task,
-    completed_task,
     completed_work_item,
     make_complexity,
     make_work_item,
     removed_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_row,
 )
 from flowgraph.work_item.slug import make_slug
@@ -84,12 +84,14 @@ def story(
 def started(number: int, parent: Parent = F1) -> WorkItemState:
     """The Story of that number, started on the day after it was added, its Task started."""
     on = DAY[number + 1]
-    return started_task(started_work_item(story(number, parent), on), make_task_id(number), on)
+    return with_started_task(started_work_item(story(number, parent), on), make_task_id(number), on)
 
 
 def ready(number: int, parent: Parent = F1) -> WorkItemState:
     """The Story of that number, started, its one Task completed."""
-    return completed_task(started(number, parent), make_task_id(number), DAY[number + 1], COMMIT)
+    return with_completed_task(
+        started(number, parent), make_task_id(number), DAY[number + 1], COMMIT
+    )
 
 
 def removed(number: int) -> WorkItemState:
@@ -153,7 +155,7 @@ def complete(
     saved: list[WorkItemState] = []
     held = store(items, feature, queue, saved, out_of_scope)
     completed = complete_item(item, "abc1234", held, lambda: NOW, config)
-    written = reacted(completed, held, lambda: NOW, config)
+    written = react(completed, held, lambda: NOW, config)
     return written, saved
 
 

@@ -2,7 +2,7 @@
 
 The shell of `flowgraph.tracker.pull`: it reads the counterparts, then amends each item that
 takes its text, puts back each counterpart through the port, and commits the files with what
-was last written. It lives in command/ since it amends through amend_named, and tracker/
+was last written. It lives in command/ since it amends through amend_any_item, and tracker/
 importing command/ would make the two subpackages import each other.
 """
 
@@ -13,7 +13,7 @@ from datetime import tzinfo
 from pathlib import Path
 
 from flowgraph.across.feature_item import is_feature_id
-from flowgraph.command.amend import amend_named
+from flowgraph.command.amend import amend_any_item
 from flowgraph.command.tracker_moved import blocked_in, put_back, removed_on_main
 from flowgraph.command.tracker_plan import plan_said
 from flowgraph.development.commit import OpenGit, Said, commit_written
@@ -133,7 +133,7 @@ def _take(each: Taken, started: bool, held: Store, now: Now, zone: tzinfo) -> No
     deviation = (
         make_knowledge_line(DEVIATION, deviation_text(each, zone), now()) if started else None
     )
-    amend_named(each.id, _amendment(each), None, held, deviation)
+    amend_any_item(each.id, _amendment(each), None, held, deviation)
 
 
 def pull_said(

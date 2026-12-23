@@ -16,12 +16,12 @@ from flowgraph.task import (
     CompletedAlreadyError,
     RemovedTask,
     TaskRow,
-    blocked,
-    completed,
+    blocked_task,
+    completed_task,
     make_task,
     make_task_id,
-    removed,
-    started,
+    removed_task,
+    started_task,
 )
 from flowgraph.work_item import (
     Amendment,
@@ -35,19 +35,19 @@ from flowgraph.work_item import (
     append_task,
     blocked_work_item,
     commit_sha,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
     make_work_item_id,
+    open_work_item,
     read_work_item,
     read_work_item_detail,
     read_work_item_rows,
     removed_work_item,
-    started_task,
     started_work_item,
     state_name,
-    still_open,
+    with_completed_task,
+    with_started_task,
     work_item_detail,
     work_item_row,
     write_work_item,
@@ -83,17 +83,17 @@ def test_a_work_item_in_backlog_is_removed_with_its_reason_and_keeps_its_tasks()
 
 LATE = datetime(2026, 1, 3, 10, 0, 0, 500, tzinfo=UTC)
 FIVE = [make_task(make_task_id(n), f"task {n}", "an output", "", CREATED) for n in range(1, 6)]
-DONE = completed(started(FIVE[0], ON), ON, COMMIT)
-GOING = started(FIVE[1], ON)
-STUCK = blocked(started(FIVE[2], ON), "no key", "developer", ON)
-DROPPED = removed(FIVE[4], "not needed", ON)
+DONE = completed_task(started_task(FIVE[0], ON), ON, COMMIT)
+GOING = started_task(FIVE[1], ON)
+STUCK = blocked_task(started_task(FIVE[2], ON), "no key", "developer", ON)
+DROPPED = removed_task(FIVE[4], "not needed", ON)
 WORKED = replace(BEGUN, tasks=(DONE, GOING, STUCK, FIVE[3], DROPPED))
 HELD = blocked_work_item(WORKED, "no key", "developer", ON)
 PIVOTED = (
     DONE,
-    removed(GOING, "pivoted", LATE),
-    removed(STUCK, "pivoted", LATE),
-    removed(FIVE[3], "pivoted", LATE),
+    removed_task(GOING, "pivoted", LATE),
+    removed_task(STUCK, "pivoted", LATE),
+    removed_task(FIVE[3], "pivoted", LATE),
     DROPPED,
 )
 FEATURE = make_feature_id(1)
@@ -194,7 +194,9 @@ def test_the_row_of_a_started_work_item_removed_holds_its_task_states() -> None:
 
 @pytest.mark.model
 def test_a_completed_work_item_is_not_removed() -> None:
-    done = completed_task(started_task(BEGUN, make_task_id(3), ON), make_task_id(3), ON, COMMIT)
+    done = with_completed_task(
+        with_started_task(BEGUN, make_task_id(3), ON), make_task_id(3), ON, COMMIT
+    )
     with pytest.raises(CompletedAlreadyError, match=r"^CH-0001 is completed already$"):
         removed_work_item(completed_work_item(done, ON, COMMIT), "a reason", ON)
 
@@ -214,7 +216,7 @@ def test_a_remove_with_a_blank_reason_is_refused() -> None:
 @pytest.mark.model
 def test_a_removed_work_item_takes_no_task() -> None:
     with pytest.raises(RemovedAlreadyError, match=r"^CH-0001 is removed already$"):
-        still_open(GONE)
+        open_work_item(GONE)
 
 
 @pytest.mark.model

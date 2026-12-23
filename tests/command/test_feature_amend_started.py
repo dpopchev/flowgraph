@@ -10,7 +10,7 @@ from typing import Any, Never
 
 import pytest
 
-from flowgraph.command.amend import FeatureAmendment, amend_named, amended_feature
+from flowgraph.command.amend import FeatureAmendment, amend_any_item, amended_feature
 from flowgraph.criterion import EmptyPartError, make_commit
 from flowgraph.feature import (
     FeatureNotFoundError,
@@ -139,12 +139,12 @@ def test_a_completed_feature_is_refused_with_a_deviation() -> None:
 
 @pytest.mark.command
 def test_a_started_feature_amended_with_its_deviation_says_its_id_and_its_commit() -> None:
-    written = amend_named("F-0001", Amendment(title="x"), None, store(feature=STARTED), LINE)
+    written = amend_any_item("F-0001", Amendment(title="x"), None, store(feature=STARTED), LINE)
     assert written == Written("amended F-0001\n", "chore: amend F-0001 in the record")
 
 
 @pytest.mark.command
 def test_a_started_feature_amended_with_its_deviation_is_saved_once_holding_it() -> None:
     saved: list[FeatureState] = []
-    amend_named("F-0001", Amendment(title="x"), None, store(saved, STARTED), LINE)
+    amend_any_item("F-0001", Amendment(title="x"), None, store(saved, STARTED), LINE)
     assert saved == [replace(STARTED, title="x", knowledge=(LINE,))]

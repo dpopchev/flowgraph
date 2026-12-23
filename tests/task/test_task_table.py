@@ -15,13 +15,13 @@ from flowgraph.task import (
     RemovedTask,
     StartedTask,
     TaskState,
-    blocked,
-    completed,
+    blocked_task,
+    completed_task,
     make_task,
     make_task_id,
-    removed,
-    started,
-    unblocked,
+    removed_task,
+    started_task,
+    unblocked_task,
 )
 
 pytestmark = pytest.mark.model
@@ -31,20 +31,20 @@ ON = datetime(2026, 1, 2, 9, 0, 0, tzinfo=UTC)
 DONE = datetime(2026, 1, 3, 9, 0, 0, tzinfo=UTC)
 COMMIT = make_commit("abc1234")
 TASK = make_task(make_task_id(1), "a task", "an output", "", CREATED)
-BEGUN = started(TASK, ON)
+BEGUN = started_task(TASK, ON)
 STATES: dict[str, TaskState] = {
     "backlog": TASK,
     "started": BEGUN,
-    "blocked": blocked(BEGUN, "a reason", "someone", ON),
-    "completed": completed(BEGUN, DONE, COMMIT),
-    "removed": removed(TASK, "a reason", ON),
+    "blocked": blocked_task(BEGUN, "a reason", "someone", ON),
+    "completed": completed_task(BEGUN, DONE, COMMIT),
+    "removed": removed_task(TASK, "a reason", ON),
 }
 MOVES: dict[str, Callable[[TaskState], object]] = {
-    "start": lambda s: started(s, ON),
-    "block": lambda s: blocked(s, "a reason", "someone", ON),
-    "unblock": lambda s: unblocked(s),
-    "complete": lambda s: completed(s, DONE, COMMIT),
-    "remove": lambda s: removed(s, "a reason", ON),
+    "start": lambda s: started_task(s, ON),
+    "block": lambda s: blocked_task(s, "a reason", "someone", ON),
+    "unblock": lambda s: unblocked_task(s),
+    "complete": lambda s: completed_task(s, DONE, COMMIT),
+    "remove": lambda s: removed_task(s, "a reason", ON),
 }
 TABLE: dict[tuple[str, str], type[object] | str] = {
     ("backlog", "start"): StartedTask,

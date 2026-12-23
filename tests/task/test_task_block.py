@@ -14,14 +14,14 @@ from flowgraph.task import (
     TaskNotFoundError,
     TaskRow,
     TaskState,
-    all_completed,
-    blocked,
     blocked_among,
-    completed,
+    blocked_task,
+    completed_task,
+    completed_tasks,
     make_task,
     make_task_id,
     row_of,
-    started,
+    started_task,
     task_state_name,
 )
 
@@ -33,12 +33,12 @@ LATER = datetime(2026, 1, 3, 9, 0, 0, 500, tzinfo=UTC)
 COMMIT = make_commit("abc1234")
 FIRST = make_task(make_task_id(1), "a task", "an output", "", CREATED)
 SECOND = make_task(make_task_id(2), "another task", "another output", "", CREATED)
-BEGUN = started(FIRST, ON)
-STUCK = blocked(BEGUN, "a reason", "someone", LATER)
+BEGUN = started_task(FIRST, ON)
+STUCK = blocked_task(BEGUN, "a reason", "someone", LATER)
 
 
 def test_a_started_task_is_blocked_with_its_reason_since_and_what_it_waits_on() -> None:
-    assert blocked(BEGUN, "a reason", "someone", LATER) == BlockedTask(
+    assert blocked_task(BEGUN, "a reason", "someone", LATER) == BlockedTask(
         make_task_id(1),
         "a task",
         "an output",
@@ -53,17 +53,17 @@ def test_a_started_task_is_blocked_with_its_reason_since_and_what_it_waits_on() 
 
 def test_a_task_in_backlog_is_not_blocked() -> None:
     with pytest.raises(NotStartedError, match=r"^T-0001 is in Backlog: start it first$"):
-        blocked(FIRST, "a reason", "someone", LATER)
+        blocked_task(FIRST, "a reason", "someone", LATER)
 
 
 def test_a_blocked_task_is_not_blocked_once_more() -> None:
     with pytest.raises(BlockedError, match=r"^T-0001 is blocked already$"):
-        blocked(STUCK, "a reason", "someone", LATER)
+        blocked_task(STUCK, "a reason", "someone", LATER)
 
 
 def test_a_completed_task_is_not_blocked() -> None:
     with pytest.raises(CompletedAlreadyError, match=r"^T-0001 is completed already$"):
-        blocked(completed(BEGUN, LATER, COMMIT), "a reason", "someone", LATER)
+        blocked_task(completed_task(BEGUN, LATER, COMMIT), "a reason", "someone", LATER)
 
 
 @pytest.mark.parametrize(
@@ -75,17 +75,17 @@ def test_a_block_with_a_blank_part_is_refused_naming_it(
     reason: str, waiting_on: str, part: str
 ) -> None:
     with pytest.raises(EmptyPartError, match=rf"^{part} is empty$"):
-        blocked(BEGUN, reason, waiting_on, LATER)
+        blocked_task(BEGUN, reason, waiting_on, LATER)
 
 
 def test_a_blocked_task_is_not_started() -> None:
     with pytest.raises(BlockedError, match=r"^T-0001 is blocked: unblock it first$"):
-        started(STUCK, LATER)
+        started_task(STUCK, LATER)
 
 
 def test_a_blocked_task_is_not_completed() -> None:
     with pytest.raises(BlockedError, match=r"^T-0001 is blocked: unblock it first$"):
-        completed(STUCK, LATER, COMMIT)
+        completed_task(STUCK, LATER, COMMIT)
 
 
 def test_one_task_among_them_is_blocked_and_the_rest_stay() -> None:
@@ -104,7 +104,7 @@ def test_a_blocked_task_is_written_as_blocked() -> None:
 
 def test_a_blocked_task_is_one_still_to_complete() -> None:
     with pytest.raises(OpenTaskError, match=r"^CH-0001 has Tasks to complete first: T-0001$"):
-        all_completed((STUCK,), "CH-0001")
+        completed_tasks((STUCK,), "CH-0001")
 
 
 def test_the_row_of_a_blocked_task_names_its_reason_and_what_it_waits_on() -> None:
@@ -114,6 +114,6 @@ def test_the_row_of_a_blocked_task_names_its_reason_and_what_it_waits_on() -> No
 
 
 def test_the_row_of_a_completed_task_names_its_commit() -> None:
-    assert row_of(completed(BEGUN, LATER, COMMIT)) == TaskRow(
+    assert row_of(completed_task(BEGUN, LATER, COMMIT)) == TaskRow(
         "T-0001", "a task", "an output", "", "completed", "abc1234"
     )

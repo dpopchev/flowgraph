@@ -15,24 +15,24 @@ from flowgraph.task import (
     TaskState,
     make_task,
     make_task_id,
-    removed,
+    removed_task,
 )
 from flowgraph.work_item import (
     RemovedAlreadyError,
     WorkItemState,
     append_task,
-    blocked_task,
     blocked_work_item,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
     make_work_item_id,
     remove_task,
-    removed_task,
     removed_work_item,
-    started_task,
     started_work_item,
+    with_blocked_task,
+    with_completed_task,
+    with_removed_task,
+    with_started_task,
 )
 
 CHORE = make_kind("Chore", "a", "CH")
@@ -44,11 +44,11 @@ FIRST = make_task(make_task_id(4), "a task", "an output", "", CREATED)
 SECOND = make_task(make_task_id(5), "another task", "another output", "", CREATED)
 BARE = make_work_item(ONE, "a title", make_scenario("a", "b", "c"), "", CREATED)
 ITEM = append_task(append_task(BARE, FIRST), SECOND)
-HALF = started_task(started_work_item(ITEM, NOW), make_task_id(4), NOW)
-STUCK = blocked_task(HALF, make_task_id(4), "a reason", "someone", NOW)
+HALF = with_started_task(started_work_item(ITEM, NOW), make_task_id(4), NOW)
+STUCK = with_blocked_task(HALF, make_task_id(4), "a reason", "someone", NOW)
 HELD = blocked_work_item(HALF, "no key", "developer", NOW)
-LONE = started_task(started_work_item(append_task(BARE, FIRST), NOW), make_task_id(4), NOW)
-DONE = completed_task(LONE, make_task_id(4), NOW, COMMIT)
+LONE = with_started_task(started_work_item(append_task(BARE, FIRST), NOW), make_task_id(4), NOW)
+DONE = with_completed_task(LONE, make_task_id(4), NOW, COMMIT)
 WHOLE = completed_work_item(DONE, NOW, COMMIT)
 GONE = removed_work_item(ITEM, "filed by mistake", NOW)
 
@@ -57,16 +57,18 @@ GONE = removed_work_item(ITEM, "filed by mistake", NOW)
 @pytest.mark.parametrize(
     ("item", "task_id", "tasks"),
     [
-        (HALF, 5, (HALF.tasks[0], removed(SECOND, "a reason", NOW))),
-        (HALF, 4, (removed(FIRST, "a reason", NOW), SECOND)),
-        (STUCK, 4, (removed(FIRST, "a reason", NOW), SECOND)),
+        (HALF, 5, (HALF.tasks[0], removed_task(SECOND, "a reason", NOW))),
+        (HALF, 4, (removed_task(FIRST, "a reason", NOW), SECOND)),
+        (STUCK, 4, (removed_task(FIRST, "a reason", NOW), SECOND)),
     ],
     ids=["in-backlog", "started", "blocked"],
 )
 def test_a_task_is_removed_among_the_others(
     item: WorkItemState, task_id: int, tasks: tuple[TaskState, ...]
 ) -> None:
-    assert removed_task(item, make_task_id(task_id), "a reason", NOW) == replace(HALF, tasks=tasks)
+    assert with_removed_task(item, make_task_id(task_id), "a reason", NOW) == replace(
+        HALF, tasks=tasks
+    )
 
 
 @pytest.mark.model
@@ -113,14 +115,14 @@ def test_a_remove_refused_names_why(
     item: WorkItemState, task_id: int, reason: str, error: type[Exception], line: str
 ) -> None:
     with pytest.raises(error, match=rf"^{line}$"):
-        removed_task(item, make_task_id(task_id), reason, NOW)
+        with_removed_task(item, make_task_id(task_id), reason, NOW)
 
 
 @pytest.mark.model
 def test_a_removed_task_is_not_removed_once_more() -> None:
-    gone = removed_task(HALF, make_task_id(5), "a reason", NOW)
+    gone = with_removed_task(HALF, make_task_id(5), "a reason", NOW)
     with pytest.raises(TaskRemovedError, match=r"^T-0005 is removed already$"):
-        removed_task(gone, make_task_id(5), "a reason", NOW)
+        with_removed_task(gone, make_task_id(5), "a reason", NOW)
 
 
 @pytest.mark.command
@@ -133,7 +135,7 @@ def test_a_task_is_removed_and_its_work_item_saved_whole() -> None:
         save_work_item=saved.append,
         now=lambda: NOW,
     )
-    assert saved == [removed_task(HALF, make_task_id(5), "a reason", NOW)]
+    assert saved == [with_removed_task(HALF, make_task_id(5), "a reason", NOW)]
 
 
 @pytest.mark.command

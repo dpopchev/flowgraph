@@ -22,10 +22,10 @@ from flowgraph.work_item import (
     WorkItemState,
     append_task,
     blocked_work_item,
-    completed_task,
     make_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_row,
 )
 
@@ -44,7 +44,7 @@ def task_texts(title: str, output: str, description: str) -> WorkItemState:
     task = make_task(make_task_id(1), title, output, description, CREATED, "make test")
     story = make_work_item(make_story_id(1), "a title", make_scenario("a", "b", "c"), "", CREATED)
     started = started_work_item(append_task(story, task), CREATED)
-    return started_task(started, make_task_id(1), CREATED)
+    return with_started_task(started, make_task_id(1), CREATED)
 
 
 STARTED = task_texts("Change src/a.py", "an output", "")
@@ -202,7 +202,7 @@ def test_a_work_tree_git_does_not_give_passes() -> None:
             ),
             CREATED,
         ),
-        completed_task(STARTED, make_task_id(1), CREATED, make_commit("abc1234")),
+        with_completed_task(STARTED, make_task_id(1), CREATED, make_commit("abc1234")),
         blocked_work_item(STARTED, "no key", "developer", CREATED),
     ],
     ids=["no-task", "in-backlog", "completed", "blocked-work-item"],

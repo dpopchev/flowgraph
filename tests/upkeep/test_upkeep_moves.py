@@ -12,23 +12,23 @@ from flowgraph.task import (
     NotStartedError,
     OpenTaskError,
     StartedAlreadyError,
-    completed,
+    completed_task,
     make_started_tasks,
     make_task,
     make_task_id,
-    started,
+    started_task,
 )
 from flowgraph.upkeep import (
     CompletedUpkeep,
     StartedUpkeep,
     append_task,
-    completed_task,
     completed_upkeep,
     make_upkeep,
     make_upkeep_id,
-    started_task,
+    open_work_item,
     started_upkeep,
-    still_open,
+    with_completed_task,
+    with_started_task,
 )
 
 pytestmark = pytest.mark.model
@@ -40,8 +40,8 @@ SCENARIO = make_scenario("a behavior", "it runs", "it still holds")
 BARE = make_upkeep(make_upkeep_id(1), "a title", SCENARIO, "", CREATED)
 TASK = make_task(make_task_id(1), "a task", "an output", "", CREATED)
 UPKEEP = append_task(BARE, TASK)
-BEGUN = started_task(started_upkeep(UPKEEP, ON), make_task_id(1), ON)
-HALF = completed_task(BEGUN, make_task_id(1), ON, COMMIT)
+BEGUN = with_started_task(started_upkeep(UPKEEP, ON), make_task_id(1), ON)
+HALF = with_completed_task(BEGUN, make_task_id(1), ON, COMMIT)
 
 
 def test_an_upkeep_with_a_task_starts_with_its_task_in_backlog() -> None:
@@ -68,16 +68,16 @@ def test_a_started_upkeep_does_not_start_again() -> None:
 
 def test_a_task_of_an_upkeep_in_backlog_is_refused_naming_both() -> None:
     with pytest.raises(ItemInBacklogError, match=r"^T-0001 cannot start: U-0001 is in Backlog$"):
-        started_task(UPKEEP, make_task_id(1), ON)
+        with_started_task(UPKEEP, make_task_id(1), ON)
 
 
 def test_a_task_of_an_upkeep_in_backlog_does_not_complete() -> None:
     with pytest.raises(NotStartedError, match=r"^T-0001 is in Backlog: start it first$"):
-        completed_task(UPKEEP, make_task_id(1), ON, COMMIT)
+        with_completed_task(UPKEEP, make_task_id(1), ON, COMMIT)
 
 
 def test_a_started_task_of_a_started_upkeep_completes_in_its_commit() -> None:
-    assert HALF.tasks == (completed(started(TASK, ON), ON, COMMIT),)
+    assert HALF.tasks == (completed_task(started_task(TASK, ON), ON, COMMIT),)
 
 
 def test_an_upkeep_whose_tasks_are_completed_completes_in_its_commit() -> None:
@@ -90,7 +90,7 @@ def test_an_upkeep_whose_tasks_are_completed_completes_in_its_commit() -> None:
         ON,
         ON,
         make_commit("def5678"),
-        (completed(started(TASK, ON), ON, COMMIT),),
+        (completed_task(started_task(TASK, ON), ON, COMMIT),),
     )
 
 
@@ -106,4 +106,4 @@ def test_an_upkeep_in_backlog_does_not_complete() -> None:
 
 def test_a_completed_upkeep_takes_no_new_task() -> None:
     with pytest.raises(CompletedAlreadyError, match=r"^U-0001 is completed already$"):
-        still_open(completed_upkeep(HALF, ON, COMMIT))
+        open_work_item(completed_upkeep(HALF, ON, COMMIT))

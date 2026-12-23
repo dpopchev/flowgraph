@@ -11,7 +11,7 @@ from flowgraph.story import (
     make_story,
     make_story_id,
     started_story,
-    started_task,
+    with_started_task,
 )
 from flowgraph.task import (
     ItemInBacklogError,
@@ -57,7 +57,7 @@ def test_a_started_story_is_refused_by_its_id() -> None:
 
 
 def test_a_task_of_a_started_story_starts_on_the_second() -> None:
-    assert started_task(started_story(STORY, ON), make_task_id(1), ON).tasks == (
+    assert with_started_task(started_story(STORY, ON), make_task_id(1), ON).tasks == (
         StartedTask(
             id=make_task_id(1),
             title="a task title",
@@ -72,20 +72,20 @@ def test_a_task_of_a_started_story_starts_on_the_second() -> None:
 def test_a_task_starts_alone_among_the_tasks_of_its_story() -> None:
     second = make_task(make_task_id(2), "another task title", "another output", "", CREATED)
     begun = started_story(append_task(STORY, second), ON)
-    assert started_task(begun, make_task_id(2), ON).tasks[0] == TASK
+    assert with_started_task(begun, make_task_id(2), ON).tasks[0] == TASK
 
 
 def test_a_task_of_a_story_in_backlog_is_refused_naming_both() -> None:
     with pytest.raises(ItemInBacklogError, match=r"^T-0001 cannot start: S-0001 is in Backlog$"):
-        started_task(STORY, make_task_id(1), ON)
+        with_started_task(STORY, make_task_id(1), ON)
 
 
 def test_a_started_task_is_refused_by_its_id() -> None:
-    begun = started_task(started_story(STORY, ON), make_task_id(1), ON)
+    begun = with_started_task(started_story(STORY, ON), make_task_id(1), ON)
     with pytest.raises(StartedAlreadyError, match=r"^T-0001 is started already$"):
-        started_task(begun, make_task_id(1), ON)
+        with_started_task(begun, make_task_id(1), ON)
 
 
 def test_a_task_the_story_does_not_hold_is_refused_by_its_id() -> None:
     with pytest.raises(TaskNotFoundError, match=r"^no Task T-0002 in the record$"):
-        started_task(started_story(STORY, ON), make_task_id(2), ON)
+        with_started_task(started_story(STORY, ON), make_task_id(2), ON)

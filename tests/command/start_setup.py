@@ -5,8 +5,8 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Never
 
-from flowgraph.command.react import reacted
-from flowgraph.command.start import start_feature_item
+from flowgraph.command.react import react
+from flowgraph.command.start import start_feature
 from flowgraph.criterion import NO_COMMIT, make_scenario
 from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import (
@@ -27,12 +27,12 @@ from flowgraph.work_item import (
     WorkItem,
     WorkItemState,
     append_task,
-    completed_task,
     completed_work_item,
     make_complexity,
     make_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_row,
 )
 
@@ -89,8 +89,8 @@ def started(number: int, parent: Parent = F1) -> WorkItemState:
 def completed(number: int, parent: Parent = F1) -> WorkItemState:
     """The Story of that number, completed with its one Task on the day after it was added."""
     on = DAY[number + 1]
-    begun = started_task(started(number, parent), make_task_id(number), on)
-    done = completed_task(begun, make_task_id(number), on, NO_COMMIT)
+    begun = with_started_task(started(number, parent), make_task_id(number), on)
+    done = with_completed_task(begun, make_task_id(number), on, NO_COMMIT)
     return completed_work_item(done, on, NO_COMMIT)
 
 
@@ -168,5 +168,5 @@ def start(
     """
     saved = Saved()
     held = store(items, feature, queue, saved, refuse_item=refuse_item, restores=restores)
-    moved = start_feature_item(named, slug, held, lambda: NOW, config)
-    return reacted(moved, held, lambda: NOW, config), saved
+    moved = start_feature(named, slug, held, lambda: NOW, config)
+    return react(moved, held, lambda: NOW, config), saved

@@ -13,14 +13,14 @@ from flowgraph.story import (
     StoryState,
     append_task,
     completed_story,
-    completed_task,
     make_story,
     make_story_id,
     read_story,
     read_story_detail,
     read_story_rows,
     started_story,
-    started_task,
+    with_completed_task,
+    with_started_task,
     write_story,
 )
 from flowgraph.task import TaskRow, make_task, make_task_id
@@ -38,11 +38,11 @@ TASKS = [
 STORY = append_task(
     append_task(make_story(make_story_id(1), "a title", SCENARIO, "", CREATED), TASKS[0]), TASKS[1]
 )
-BEGUN = started_task(started_story(STORY, ON), make_task_id(1), ON)
-HALF = completed_task(BEGUN, make_task_id(1), DONE, make_commit("abc1234"))
+BEGUN = with_started_task(started_story(STORY, ON), make_task_id(1), ON)
+HALF = with_completed_task(BEGUN, make_task_id(1), DONE, make_commit("abc1234"))
 WHOLE = completed_story(
-    completed_task(
-        started_task(HALF, make_task_id(2), ON), make_task_id(2), DONE, make_commit("bcd2345")
+    with_completed_task(
+        with_started_task(HALF, make_task_id(2), ON), make_task_id(2), DONE, make_commit("bcd2345")
     ),
     DONE,
     make_commit("def5678"),

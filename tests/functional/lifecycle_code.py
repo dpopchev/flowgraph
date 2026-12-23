@@ -40,23 +40,23 @@ from flowgraph.task import (
     make_task_id,
     task_state_name,
 )
-from flowgraph.task import blocked as task_blocked
-from flowgraph.task import completed as task_completed
-from flowgraph.task import removed as task_removed
-from flowgraph.task import started as task_started
-from flowgraph.task import unblocked as task_unblocked
+from flowgraph.task import blocked_task as task_blocked
+from flowgraph.task import completed_task as task_completed
+from flowgraph.task import removed_task as task_removed
+from flowgraph.task import started_task as task_started
+from flowgraph.task import unblocked_task as task_unblocked
 from flowgraph.upkeep import UPKEEP
 from flowgraph.work_item import (
     WorkItemState,
     append_task,
     blocked_work_item,
-    completed_task,
     completed_work_item,
     make_work_item,
     removed_work_item,
-    started_task,
     started_work_item,
     unblocked_work_item,
+    with_completed_task,
+    with_started_task,
 )
 from flowgraph.work_item import state_name as work_item_state_name
 
@@ -245,8 +245,8 @@ def work_item_attempts(risk: bool = False) -> list[Tried]:
         )
     backlog = bare if risk else append_task(bare, task)
     held = append_task(bare, task)
-    started = completed_task(
-        started_task(started_work_item(held, NOW), task.id, NOW), task.id, NOW, NO_COMMIT
+    started = with_completed_task(
+        with_started_task(started_work_item(held, NOW), task.id, NOW), task.id, NOW, NO_COMMIT
     )
     decision = make_decision("reason", "accepted") if risk else None
     states: dict[StateName, WorkItemState] = {

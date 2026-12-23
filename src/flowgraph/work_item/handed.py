@@ -18,12 +18,12 @@ from flowgraph.work_item.model import (
 from flowgraph.work_item.ports import LoadWorkItem, SaveWorkItem
 
 
-def handed_work_item(started: StartedWorkItem, agent: Handed) -> StartedWorkItem:
+def handed_started_work_item(started: StartedWorkItem, agent: Handed) -> StartedWorkItem:
     """The started work item handed to the agent, or to none."""
     return replace(started, agent=agent)
 
 
-def handed_over(item: WorkItemState, agent: Agent) -> StartedWorkItem:
+def handed_work_item(item: WorkItemState, agent: Agent) -> StartedWorkItem:
     """The started work item handed to the agent in place of the one it held.
 
     Raises NotStartedError when it is in Backlog, BlockedError when it is blocked,
@@ -31,7 +31,7 @@ def handed_over(item: WorkItemState, agent: Agent) -> StartedWorkItem:
     """
     match item:
         case StartedWorkItem():
-            return handed_work_item(item, agent)
+            return handed_started_work_item(item, agent)
         case WorkItem():
             named = work_item_id_text(item.id)
             raise NotStartedError(f"{named} is in Backlog: its start names the agent with --agent")
@@ -51,9 +51,9 @@ def hand_work_item(
     """Hand the started work item of that id to the agent and save it whole.
 
     Raises WorkItemNotFoundError when the record holds no such item, or the refusal of
-    handed_over; nothing is saved.
+    handed_work_item; nothing is saved.
     """
-    save_work_item(handed_over(load_work_item(item_id), agent))
+    save_work_item(handed_work_item(load_work_item(item_id), agent))
 
 
 def agent_text(item: WorkItemState) -> str:

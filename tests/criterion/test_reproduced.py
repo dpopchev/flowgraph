@@ -12,7 +12,7 @@ from flowgraph.criterion import (
     make_defect,
     make_reproduced,
     run_line,
-    settled,
+    settled_criterion,
 )
 
 pytestmark = pytest.mark.model
@@ -44,7 +44,7 @@ def test_a_reproduced_is_run_as_its_expected() -> None:
 
 def test_a_reproduced_stays_as_it_is_when_settled() -> None:
     criterion = make_reproduced("it fails", "it works", "run it", "v1")
-    assert settled(criterion, None, "B-0001") == criterion
+    assert settled_criterion(criterion, None, "B-0001") == criterion
 
 
 def test_a_reproduced_is_no_defect() -> None:

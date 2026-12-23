@@ -1,6 +1,6 @@
 """The reactions to what a write of the record says happened, run at one boundary (F-0032).
 
-A move saves its own aggregate alone and says in `Written.happened` what it did; reacted runs
+A move saves its own aggregate alone and says in `Written.happened` what it did; react runs
 what each of those values asks of another aggregate, in the same write and before its commit:
 the completion of a work item completes its Feature when it is the last of it, else starts the
 next work item of that Feature; the start of a Feature starts its first work item and the
@@ -32,7 +32,7 @@ from flowgraph.record import Config, Now
 from flowgraph.risk import RISK
 from flowgraph.store.store import Store
 from flowgraph.work_item import CompletedWorkItem, WorkItemId, work_item_id_text
-from flowgraph.work_item.handed import handed_work_item
+from flowgraph.work_item.handed import handed_started_work_item
 
 
 def _feature_completed(
@@ -121,7 +121,7 @@ def _first_started(started: FeatureStarted, store: Store) -> None:
     try:
         held = store.load_work_item(started.first)
         begun = work_item.started_work_item(held, started.on)
-        store.save_work_item(handed_work_item(begun, started.agent))
+        store.save_work_item(handed_started_work_item(begun, started.agent))
     except Exception:
         store.restore_files()
         raise
@@ -170,7 +170,7 @@ def _bug_filed(written: Written, answered: ClosingAnsweredNo, store: Store) -> W
     )
 
 
-def reacted(written: Written, store: Store, now: Now, config: Config) -> Written:
+def react(written: Written, store: Store, now: Now, config: Config) -> Written:
     """React to each value the write says happened, in order; what the write then says.
 
     A write that says nothing happened is returned as it is. Raises the refusal of a save a

@@ -54,7 +54,7 @@ def note_item(
     return Written(f"noted {named}\n", MESSAGE.format(f"note {named}"))
 
 
-def note_named(
+def note_any_item(
     item: str,
     kind: KnowledgeKind,
     text: str,

@@ -6,7 +6,7 @@ from typing import Never
 import pytest
 
 from flowgraph.bug import BUG
-from flowgraph.command.react import reacted
+from flowgraph.command.react import react
 from flowgraph.command.verify import verify_item_no
 from flowgraph.criterion import NO_COMMIT, make_scenario
 from flowgraph.development.scope import OutOfScopeError
@@ -20,11 +20,11 @@ from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (
     WorkItemState,
     append_task,
-    completed_task,
     completed_work_item,
     make_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
 )
 
 pytestmark = pytest.mark.command
@@ -47,8 +47,10 @@ def story(parent: Parent) -> WorkItemState:
     criterion = make_scenario("a state", "an action", "another")
     made = make_work_item(make_story_id(1), "a title", criterion, "", ON, parent)
     task = make_task(make_task_id(1), "a task title", "an output", "", ON)
-    begun = started_task(started_work_item(append_task(made, task), ON), make_task_id(1), ON)
-    return completed_work_item(completed_task(begun, make_task_id(1), ON, NO_COMMIT), ON, NO_COMMIT)
+    begun = with_started_task(started_work_item(append_task(made, task), ON), make_task_id(1), ON)
+    return completed_work_item(
+        with_completed_task(begun, make_task_id(1), ON, NO_COMMIT), ON, NO_COMMIT
+    )
 
 
 class Record:
@@ -94,7 +96,7 @@ def verify(record: Record) -> Written:
     """A no on S-0001 of the record, the move and the reactions run on it as a command runs them."""
     held = record.store()
     moved = verify_item_no("S-0001", TEXT, held, lambda: ON)
-    return reacted(moved, held, lambda: ON, make_config(""))
+    return react(moved, held, lambda: ON, make_config(""))
 
 
 def test_a_no_names_the_work_item_and_the_bug_it_adds() -> None:

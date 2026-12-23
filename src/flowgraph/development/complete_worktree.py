@@ -13,7 +13,7 @@ from flowgraph.development.worktrees import written_in
 from flowgraph.item.commands import ItemIdError, parse_item_id
 from flowgraph.risk import RISK
 from flowgraph.store.store import HELD_KINDS, Store
-from flowgraph.task import CompletedTask, RemovedTask, all_completed
+from flowgraph.task import CompletedTask, RemovedTask, completed_tasks
 from flowgraph.work_item import StartedWorkItem, WorkItemId, work_item_id_text
 
 
@@ -45,7 +45,7 @@ def check_complete_in_worktree(item: str, store: Store, record: Path, open_git: 
     if not isinstance(written, StartedWorkItem):
         return
     text = work_item_id_text(parsed)
-    all_completed(written.tasks, text)
+    completed_tasks(written.tasks, text)
     raise LandFirstError(
         f"{text} has its Tasks completed in its worktree: fgraph land {text} completes it"
     )

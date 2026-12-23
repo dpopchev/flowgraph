@@ -134,7 +134,7 @@ def _of_feature(named: str, parts: Amendment, criteria: Sequence[str] | None) ->
     return FeatureAmendment(parts.title, parts.description, stated, parts.about)
 
 
-def amend_named(
+def amend_any_item(
     item: str,
     parts: Amendment,
     criteria: Sequence[str] | None,

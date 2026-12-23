@@ -7,11 +7,11 @@ import pytest
 from flowgraph.task import (
     NoTaskError,
     TaskInProgressError,
-    blocked,
+    blocked_task,
     make_started_tasks,
     make_task,
     make_task_id,
-    started,
+    started_task,
 )
 
 pytestmark = pytest.mark.model
@@ -20,8 +20,8 @@ CREATED = datetime(2026, 1, 1, tzinfo=UTC)
 ON = datetime(2026, 1, 2, 9, 0, 0, tzinfo=UTC)
 FIRST = make_task(make_task_id(1), "a task", "an output", "", CREATED)
 SECOND = make_task(make_task_id(2), "another task", "another output", "", CREATED)
-BEGUN = started(FIRST, ON)
-STUCK = blocked(started(SECOND, ON), "a reason", "someone", ON)
+BEGUN = started_task(FIRST, ON)
+STUCK = blocked_task(started_task(SECOND, ON), "a reason", "someone", ON)
 
 
 def test_no_task_is_refused_naming_the_work_item() -> None:
@@ -33,7 +33,7 @@ def test_two_started_tasks_are_refused_naming_them() -> None:
     with pytest.raises(
         TaskInProgressError, match=r"^more than one Task is started: T-0001, T-0002$"
     ):
-        make_started_tasks((BEGUN, started(SECOND, ON)), "CH-0001")
+        make_started_tasks((BEGUN, started_task(SECOND, ON)), "CH-0001")
 
 
 def test_one_started_task_beside_one_in_backlog_is_given_back_as_it_is() -> None:

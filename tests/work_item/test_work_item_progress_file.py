@@ -18,7 +18,6 @@ from flowgraph.work_item import (
     WorkItemState,
     append_task,
     blocked_work_item,
-    completed_task,
     completed_work_item,
     make_kind,
     make_progress_line,
@@ -29,8 +28,9 @@ from flowgraph.work_item import (
     read_work_item,
     read_work_item_detail,
     removed_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_detail,
     write_work_item,
 )
@@ -45,9 +45,9 @@ SCENARIO = make_scenario("a state", "an action", "another state")
 BARE = make_work_item(make_work_item_id(CHORE, 1), "a title", SCENARIO, "", CREATED)
 TASK = make_task(make_task_id(3), "a task title", "an output", "", CREATED)
 ITEM = append_task(BARE, TASK)
-HALF = started_task(started_work_item(ITEM, ON), make_task_id(3), ON)
+HALF = with_started_task(started_work_item(ITEM, ON), make_task_id(3), ON)
 STUCK = blocked_work_item(HALF, "no key", "developer", ON)
-WHOLE = completed_work_item(completed_task(HALF, make_task_id(3), ON, COMMIT), ON, COMMIT)
+WHOLE = completed_work_item(with_completed_task(HALF, make_task_id(3), ON, COMMIT), ON, COMMIT)
 REMOVED = removed_work_item(BARE, "a reason", ON)
 FILE = Path("items") / "CH-0001.toml"
 

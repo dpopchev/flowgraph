@@ -14,7 +14,7 @@ from flowgraph.work_item.agent import NO_AGENT, Handed
 from flowgraph.work_item.amend import Amendment, CheckMove, CheckRealizes, amended_work_item
 from flowgraph.work_item.complexity import Complexity
 from flowgraph.work_item.external_name import ExternalName
-from flowgraph.work_item.handed import handed_work_item
+from flowgraph.work_item.handed import handed_started_work_item
 from flowgraph.work_item.id import (
     Kind,
     WorkItemId,
@@ -142,7 +142,7 @@ def start_work_item(
     nothing is saved.
     """
     begun = started_work_item(load_work_item(item_id), now())
-    save_work_item(handed_work_item(begun, agent))
+    save_work_item(handed_started_work_item(begun, agent))
 
 
 def note_work_item(

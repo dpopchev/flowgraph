@@ -6,7 +6,7 @@ from typing import Never
 
 import pytest
 
-from flowgraph.command.amend import FeatureAmendment, amend_named, amended_feature
+from flowgraph.command.amend import FeatureAmendment, amend_any_item, amended_feature
 from flowgraph.criterion import EmptyPartError, make_commit
 from flowgraph.feature import (
     Feature,
@@ -137,14 +137,16 @@ def test_a_feature_that_is_not_in_backlog_is_not_amended(
 
 @pytest.mark.command
 def test_a_feature_amended_says_its_id_and_the_message_of_its_commit() -> None:
-    amended = amend_named("F-0001", Amendment(title="another title"), None, store())
+    amended = amend_any_item("F-0001", Amendment(title="another title"), None, store())
     assert amended == Written("amended F-0001\n", "chore: amend F-0001 in the record")
 
 
 @pytest.mark.command
 def test_a_feature_amended_is_saved_whole_with_the_criteria_given_in_place_of_its_own() -> None:
     saved: list[FeatureState] = []
-    amend_named("F-0001", Amendment(title="another title"), ["a new one", "a second"], store(saved))
+    amend_any_item(
+        "F-0001", Amendment(title="another title"), ["a new one", "a second"], store(saved)
+    )
     assert saved == [replace(RETITLED, criteria=("a new one", "a second"))]
 
 
@@ -186,20 +188,20 @@ def test_a_part_of_a_work_item_given_to_a_feature_is_refused_naming_it(
     parts: Amendment, named: str
 ) -> None:
     with pytest.raises(NoSuchPartError, match=rf"^F-0001 has no {named}: {ONLY_A_FEATURE}$"):
-        amend_named("F-0001", parts, None, store())
+        amend_any_item("F-0001", parts, None, store())
 
 
 @pytest.mark.command
 def test_a_feature_the_record_does_not_hold_is_not_amended() -> None:
     with pytest.raises(FeatureNotFoundError, match=r"^no Feature F-0009 in the record$"):
-        amend_named("F-0009", Amendment(title="another title"), None, store())
+        amend_any_item("F-0009", Amendment(title="another title"), None, store())
 
 
 @pytest.mark.command
 def test_an_amend_of_a_started_feature_saves_nothing() -> None:
     saved: list[FeatureState] = []
     with pytest.raises(DeviationError):
-        amend_named("F-0001", Amendment(title="another title"), None, store(saved, STARTED))
+        amend_any_item("F-0001", Amendment(title="another title"), None, store(saved, STARTED))
     assert saved == []
 
 
@@ -208,4 +210,4 @@ def test_criteria_given_to_a_work_item_are_refused() -> None:
     with pytest.raises(
         NoSuchPartError, match=r"^S-0001 has no criteria: only a Feature states them$"
     ):
-        amend_named("S-0001", Amendment(title="another title"), ["a criterion"], store())
+        amend_any_item("S-0001", Amendment(title="another title"), ["a criterion"], store())

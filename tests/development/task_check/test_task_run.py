@@ -18,8 +18,8 @@ from flowgraph.work_item import (
     append_task,
     blocked_work_item,
     make_work_item,
-    started_task,
     started_work_item,
+    with_started_task,
     work_item_row,
 )
 
@@ -28,7 +28,7 @@ pytestmark = pytest.mark.model
 WHERE = Path("/src/project.worktrees/S-0001-a-story")
 CREATED = datetime(2026, 1, 1, tzinfo=UTC)
 CHECKED = make_task(make_task_id(1), "a task", "an output", "", CREATED, "make test")
-STARTED = started_task(
+STARTED = with_started_task(
     started_work_item(
         append_task(
             make_work_item(make_story_id(1), "a title", make_scenario("a", "b", "c"), "", CREATED),

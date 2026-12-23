@@ -11,7 +11,7 @@ from flowgraph.criterion.hazard import (
     AnsweredHazard,
     Hazard,
     RiskAnswer,
-    make_answered_hazard,
+    answered_hazard,
 )
 from flowgraph.criterion.invariants import Invariants
 from flowgraph.criterion.model import (
@@ -29,7 +29,7 @@ from flowgraph.criterion.model import (
 from flowgraph.criterion.part import CriterionPart
 
 
-def settled(criterion: Criterion, decision: Decision | None, named: str) -> Criterion:
+def settled_criterion(criterion: Criterion, decision: Decision | None, named: str) -> Criterion:
     """The criterion as the completion of its work item leaves it, for the item of that name.
 
     A hypothesis is answered by the decision and its yes or no, a comparison by the decision and
@@ -67,7 +67,7 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
                 raise DecisionError(
                     f"{named} is completed with its answer: {ANSWERS_LISTED}"
                 ) from None
-            return make_answered_hazard(criterion, given.text, word)
+            return answered_hazard(criterion, given.text, word)
         case (
             Scenario()
             | Invariants()

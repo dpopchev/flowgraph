@@ -18,9 +18,9 @@ from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (
     WorkItemState,
     append_task,
-    completed_task,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
 )
 
 pytestmark = pytest.mark.command
@@ -41,8 +41,8 @@ CREATED = datetime(2026, 1, 1, tzinfo=UTC)
 NOW = datetime(2026, 1, 3, tzinfo=UTC)
 TASK = make_task(make_task_id(1), "a task", "an output", "", CREATED)
 STORY = make_story(make_story_id(1), "a title", make_scenario("a", "b", "c"), "", CREATED)
-OPEN = started_task(started_work_item(append_task(STORY, TASK), NOW), make_task_id(1), NOW)
-READY = completed_task(OPEN, make_task_id(1), NOW, make_commit("abc1234"))
+OPEN = with_started_task(started_work_item(append_task(STORY, TASK), NOW), make_task_id(1), NOW)
+READY = with_completed_task(OPEN, make_task_id(1), NOW, make_commit("abc1234"))
 COMPLETE = ("commit", "fgraph: complete S-0001 in the record")
 NOTE = ("commit", "fgraph: note the install of S-0001")
 RUN = ("install", "make install", TOP)

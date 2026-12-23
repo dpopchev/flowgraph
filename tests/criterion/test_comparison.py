@@ -21,18 +21,18 @@ from flowgraph.criterion import (
     make_hypothesis,
     make_scenario,
     run_line,
-    settled,
+    settled_criterion,
 )
 from flowgraph.spike import make_spike, make_spike_id
 from flowgraph.task import make_task, make_task_id
 from flowgraph.work_item import (
     Amendment,
     append_task,
-    completed_task,
     completed_work_item,
-    started_task,
     started_work_item,
     verified_work_item,
+    with_completed_task,
+    with_started_task,
 )
 from flowgraph.work_item.amend_criterion import NoSuchPartError, amended_criterion
 from flowgraph.work_item.verification import NotVerifiableError
@@ -107,7 +107,7 @@ def test_a_spike_takes_a_comparison() -> None:
 @pytest.mark.parametrize("answer", ["one way", "another way"])
 def test_settled_chooses_the_option_given_as_the_answer(answer: str) -> None:
     decision = make_decision("take it", answer)
-    assert settled(COMPARISON, decision, "Q-0001") == Chosen(
+    assert settled_criterion(COMPARISON, decision, "Q-0001") == Chosen(
         ("one way", "another way"), ("its cost",), "take it", answer
     )
 
@@ -117,7 +117,7 @@ def test_settled_refuses_a_word_that_is_no_option_naming_the_options() -> None:
         DecisionError,
         match=NAMED_OPTIONS,
     ):
-        settled(COMPARISON, make_decision("take it", "no option of it"), "Q-0001")
+        settled_criterion(COMPARISON, make_decision("take it", "no option of it"), "Q-0001")
 
 
 def test_settled_refuses_a_comparison_without_its_decision() -> None:
@@ -125,7 +125,7 @@ def test_settled_refuses_a_comparison_without_its_decision() -> None:
         DecisionError,
         match=r"^Q-0001 is completed with its decision: it states options compared on measures$",
     ):
-        settled(COMPARISON, None, "Q-0001")
+        settled_criterion(COMPARISON, None, "Q-0001")
 
 
 def test_settled_refuses_a_comparison_without_its_answer() -> None:
@@ -133,12 +133,12 @@ def test_settled_refuses_a_comparison_without_its_answer() -> None:
         DecisionError,
         match=NAMED_OPTIONS,
     ):
-        settled(COMPARISON, make_decision("take it", None), "Q-0001")
+        settled_criterion(COMPARISON, make_decision("take it", None), "Q-0001")
 
 
 def test_a_chosen_comparison_takes_no_second_decision() -> None:
     with pytest.raises(DecisionError, match=r"^Q-0001 takes no decision"):
-        settled(CHOSEN, make_decision("take it", "one way"), "Q-0001")
+        settled_criterion(CHOSEN, make_decision("take it", "one way"), "Q-0001")
 
 
 def test_a_comparison_has_no_parts_of_one_line() -> None:
@@ -202,11 +202,11 @@ def test_a_chosen_comparison_is_not_amended() -> None:
 
 def test_a_completed_spike_of_options_is_not_verified() -> None:
     made = make_spike(make_spike_id(1), "a title", COMPARISON, "", CREATED)
-    begun = started_task(
+    begun = with_started_task(
         started_work_item(append_task(made, TASK), CREATED), make_task_id(1), CREATED
     )
     done = completed_work_item(
-        completed_task(begun, make_task_id(1), CREATED, NO_COMMIT),
+        with_completed_task(begun, make_task_id(1), CREATED, NO_COMMIT),
         CREATED,
         NO_COMMIT,
         make_decision("take it", "one way"),

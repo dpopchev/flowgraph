@@ -34,16 +34,16 @@ from flowgraph.work_item import (
     WorkItemState,
     add_bug_of_no,
     append_task,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
     make_work_item_id,
     read_work_item,
-    started_task,
     started_work_item,
     verified_work_item,
     verify_work_item_no,
+    with_completed_task,
+    with_started_task,
     work_item_row,
     write_work_item,
 )
@@ -67,8 +67,8 @@ def completed(
 ) -> WorkItemState:
     """A work item of that kind with one Task, started and completed, in that commit or none."""
     made = make_work_item(make_work_item_id(kind, 1), "a title", criterion, "", CREATED)
-    begun = started_task(started_work_item(append_task(made, TASK), ON), make_task_id(1), ON)
-    done = completed_task(begun, make_task_id(1), ON, commit)
+    begun = with_started_task(started_work_item(append_task(made, TASK), ON), make_task_id(1), ON)
+    done = with_completed_task(begun, make_task_id(1), ON, commit)
     return completed_work_item(done, ON, commit, decision)
 
 

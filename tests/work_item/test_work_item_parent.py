@@ -16,7 +16,6 @@ from flowgraph.work_item import (
     add_work_item,
     amended_work_item,
     append_task,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
@@ -25,8 +24,9 @@ from flowgraph.work_item import (
     read_work_item_detail,
     read_work_item_rows,
     removed_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
     work_item_detail,
     work_item_row,
     write_work_item,
@@ -43,7 +43,9 @@ TASK = make_task(make_task_id(3), "a task title", "an output", "", CREATED)
 BARE = make_work_item(ONE, "a title", SCENARIO, "", CREATED, ABOVE)
 ITEM = append_task(BARE, TASK)
 BEGUN = started_work_item(ITEM, ON)
-READY = completed_task(started_task(BEGUN, make_task_id(3), ON), make_task_id(3), ON, COMMIT)
+READY = with_completed_task(
+    with_started_task(BEGUN, make_task_id(3), ON), make_task_id(3), ON, COMMIT
+)
 WHOLE = completed_work_item(READY, ON, COMMIT)
 GONE = removed_work_item(ITEM, "a reason", ON)
 ALONE = make_work_item(ONE, "a title", SCENARIO, "", CREATED)

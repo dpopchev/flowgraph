@@ -18,10 +18,10 @@ from flowgraph.work_item import (
     WorkItemId,
     WorkItemNotFoundError,
     append_task,
-    completed_task,
     make_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_started_task,
 )
 
 pytestmark = pytest.mark.view
@@ -35,8 +35,8 @@ ON = datetime(2026, 1, 1, tzinfo=UTC)
 TASK = make_task(make_task_id(1), "a task title", "an output", "", ON)
 QUEUED = append_task(make_work_item(ITEM, "a title", make_scenario("a", "b", "c"), "", ON), TASK)
 AT_START = started_work_item(QUEUED, ON)
-BEGUN = started_task(AT_START, make_task_id(1), ON)
-WORKED = completed_task(BEGUN, make_task_id(1), ON, make_commit("abc1234"))
+BEGUN = with_started_task(AT_START, make_task_id(1), ON)
+WORKED = with_completed_task(BEGUN, make_task_id(1), ON, make_commit("abc1234"))
 ITEMS = {RECORD: AT_START, OTHER / ".fgraph": WORKED}
 
 

@@ -11,8 +11,8 @@ import pytest
 
 from flowgraph.across.feature_item import parent_named, show_feature_item
 from flowgraph.command.amend import FeatureAmendment, amended_feature
-from flowgraph.command.react import reacted
-from flowgraph.command.remove import remove_named
+from flowgraph.command.react import react
+from flowgraph.command.remove import remove_any_item
 from flowgraph.command.start import check_start_under_feature
 from flowgraph.criterion import NO_COMMIT, EmptyPartError, make_scenario
 from flowgraph.development.scope import OutOfScopeError, Scope, within
@@ -59,13 +59,13 @@ from flowgraph.work_item import (
     WorkItemState,
     append_task,
     blocked_work_item,
-    completed_task,
     completed_work_item,
     make_work_item,
-    removed_task,
     removed_work_item,
-    started_task,
     started_work_item,
+    with_completed_task,
+    with_removed_task,
+    with_started_task,
     work_item_row,
 )
 
@@ -122,7 +122,9 @@ def blocked(number: int) -> WorkItemState:
 def completed(number: int) -> WorkItemState:
     """The Story of that number under the Feature, completed with its one Task."""
     task = make_task_id(number)
-    done = completed_task(started_task(started(number), task, BEGUN), task, BEGUN, NO_COMMIT)
+    done = with_completed_task(
+        with_started_task(started(number), task, BEGUN), task, BEGUN, NO_COMMIT
+    )
     return completed_work_item(done, BEGUN, NO_COMMIT)
 
 
@@ -195,8 +197,8 @@ def remove(
     """
     saved = Saved()
     held = store(items, feature, saved, refuse_item=refuse_item, restores=restores)
-    moved = remove_named("F-0001", REASON, held, lambda: ON)
-    reacted(moved, held, lambda: ON, make_config(""))
+    moved = remove_any_item("F-0001", REASON, held, lambda: ON)
+    react(moved, held, lambda: ON, make_config(""))
     return saved
 
 
@@ -364,7 +366,7 @@ def test_a_file_whose_state_line_and_the_removal_it_holds_disagree_is_refused_na
 
 @pytest.mark.command
 def test_a_feature_removed_says_its_id_and_the_message_of_its_commit() -> None:
-    removed = remove_named("F-0001", REASON, store([story(1)]), lambda: ON)
+    removed = remove_any_item("F-0001", REASON, store([story(1)]), lambda: ON)
     assert removed == Written(
         "removed F-0001\n",
         "chore: remove F-0001 in the record",
@@ -435,7 +437,7 @@ def test_a_feature_in_progress_that_holds_a_started_work_item_is_refused_and_sav
 ) -> None:
     saved = Saved()
     with pytest.raises(StartedAlreadyError, match=r"^F-0001 cannot be removed: S-0002 is started"):
-        remove_named("F-0001", REASON, store([story(1), started(2)], feature, saved), lambda: ON)
+        remove_any_item("F-0001", REASON, store([story(1), started(2)], feature, saved), lambda: ON)
     assert (saved.features, saved.items) == ([], [])
 
 
@@ -483,7 +485,7 @@ def test_a_remove_refused_saves_nothing(
 ) -> None:
     saved = Saved()
     with pytest.raises(ValueError, match=r"started already|reason is empty"):
-        remove_named("F-0001", reason, store(items, feature, saved), lambda: ON)
+        remove_any_item("F-0001", reason, store(items, feature, saved), lambda: ON)
     assert (saved.features, saved.items) == ([], [])
 
 
@@ -493,32 +495,32 @@ def test_a_remove_on_the_branch_of_a_work_item_is_refused_and_saves_nothing() ->
     scope = Scope("wi/S-0009-a-slug", make_story_id(9))
     scoped = within(store([story(1)], saved=saved), lambda: scope, never)
     with pytest.raises(OutOfScopeError, match=r"^F-0001 is not written here: "):
-        remove_named("F-0001", REASON, scoped, lambda: ON)
+        remove_any_item("F-0001", REASON, scoped, lambda: ON)
     assert (saved.features, saved.items) == ([], [])
 
 
 @pytest.mark.command
 def test_a_feature_the_record_does_not_hold_is_not_removed() -> None:
     with pytest.raises(FeatureNotFoundError, match=r"^no Feature F-0009 in the record$"):
-        remove_named("F-0009", REASON, store(), lambda: ON)
+        remove_any_item("F-0009", REASON, store(), lambda: ON)
 
 
 @pytest.mark.command
 def test_any_other_id_is_removed_as_a_work_item() -> None:
-    removed = remove_named("S-0001", REASON, store([story(1, STANDALONE)]), lambda: ON)
+    removed = remove_any_item("S-0001", REASON, store([story(1, STANDALONE)]), lambda: ON)
     assert removed == Written("removed S-0001\n", "chore: remove S-0001 in the record")
 
 
 @pytest.mark.command
 def test_a_task_of_a_started_story_is_removed_and_its_story_saved() -> None:
     saved = Saved()
-    remove_named("T-0001", REASON, store([started(1)], saved=saved), lambda: ON)
-    assert saved.items == [removed_task(started(1), make_task_id(1), REASON, ON)]
+    remove_any_item("T-0001", REASON, store([started(1)], saved=saved), lambda: ON)
+    assert saved.items == [with_removed_task(started(1), make_task_id(1), REASON, ON)]
 
 
 @pytest.mark.command
 def test_a_task_removed_says_its_id_its_story_and_the_message_of_its_commit() -> None:
-    removed = remove_named("T-0001", REASON, store([started(1)]), lambda: ON)
+    removed = remove_any_item("T-0001", REASON, store([started(1)]), lambda: ON)
     assert removed == Written(
         "removed T-0001 of S-0001\n", "chore: remove T-0001 of S-0001 in the record"
     )
@@ -530,7 +532,7 @@ def test_a_task_given_what_supersedes_it_is_refused_and_saves_nothing() -> None:
     with pytest.raises(
         RelationError, match=r"^T-0001 is a Task: it is removed with --reason alone$"
     ):
-        remove_named("T-0001", REASON, store([started(1)], saved=saved), lambda: ON, "S-0002")
+        remove_any_item("T-0001", REASON, store([started(1)], saved=saved), lambda: ON, "S-0002")
     assert (saved.features, saved.items) == ([], [])
 
 

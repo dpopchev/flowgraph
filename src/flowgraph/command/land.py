@@ -54,7 +54,7 @@ from flowgraph.command.land_checks import (
     without_branch,
 )
 from flowgraph.command.land_install import installed_at_end
-from flowgraph.command.react import reacted
+from flowgraph.command.react import react
 from flowgraph.criterion import Decision, run_line
 from flowgraph.development import delivery
 from flowgraph.development.branch import MAIN
@@ -209,7 +209,7 @@ def land_item(
     after_carry = tags and carrier is not None and config.delivery.push
     if tags and not after_carry:
         at_merge += tag_made(item_id, sha, landing, config)
-    written = reacted(complete_item(text, sha, store, now, config, decision), store, now, config)
+    written = react(complete_item(text, sha, store, now, config, decision), store, now, config)
     # The branch of the next work item is made last, once the landing is whole.
     unbranched = replace(written, branch=None)
     try:

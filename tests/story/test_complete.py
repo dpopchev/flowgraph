@@ -9,12 +9,12 @@ from flowgraph.story import (
     CompletedStory,
     append_task,
     completed_story,
-    completed_task,
     make_story,
     make_story_id,
+    open_work_item,
     started_story,
-    started_task,
-    still_open,
+    with_completed_task,
+    with_started_task,
 )
 from flowgraph.task import (
     CompletedAlreadyError,
@@ -35,8 +35,8 @@ COMMIT = make_commit("abc1234")
 SCENARIO = make_scenario("a state", "an action", "another state")
 TASK = make_task(make_task_id(1), "a task title", "an output", "how", CREATED)
 STORY = append_task(make_story(make_story_id(1), "a title", SCENARIO, "why", CREATED), TASK)
-BEGUN = started_task(started_story(STORY, ON), make_task_id(1), ON)
-FINISHED = completed_task(BEGUN, make_task_id(1), DONE, COMMIT)
+BEGUN = with_started_task(started_story(STORY, ON), make_task_id(1), ON)
+FINISHED = with_completed_task(BEGUN, make_task_id(1), DONE, COMMIT)
 DONE_TASK = CompletedTask(
     id=make_task_id(1),
     title="a task title",
@@ -68,22 +68,22 @@ def test_a_started_task_completes_on_the_second_with_its_commit() -> None:
 
 def test_a_task_in_backlog_under_a_started_story_is_refused_by_its_id() -> None:
     with pytest.raises(NotStartedError, match=r"^T-0001 is in Backlog: start it first$"):
-        completed_task(started_story(STORY, ON), make_task_id(1), DONE, COMMIT)
+        with_completed_task(started_story(STORY, ON), make_task_id(1), DONE, COMMIT)
 
 
 def test_a_task_of_a_story_in_backlog_is_refused_by_its_id() -> None:
     with pytest.raises(NotStartedError, match=r"^T-0001 is in Backlog: start it first$"):
-        completed_task(STORY, make_task_id(1), DONE, COMMIT)
+        with_completed_task(STORY, make_task_id(1), DONE, COMMIT)
 
 
 def test_a_completed_task_is_refused_by_its_id() -> None:
     with pytest.raises(CompletedAlreadyError, match=r"^T-0001 is completed already$"):
-        completed_task(FINISHED, make_task_id(1), DONE, COMMIT)
+        with_completed_task(FINISHED, make_task_id(1), DONE, COMMIT)
 
 
 def test_a_task_the_story_does_not_hold_is_refused_by_its_id() -> None:
     with pytest.raises(TaskNotFoundError, match=r"^no Task T-0002 in the record$"):
-        completed_task(BEGUN, make_task_id(2), DONE, COMMIT)
+        with_completed_task(BEGUN, make_task_id(2), DONE, COMMIT)
 
 
 def test_a_story_whose_tasks_are_completed_completes_on_the_second_with_its_commit() -> None:
@@ -126,13 +126,13 @@ def test_a_completed_story_does_not_start_again() -> None:
 
 def test_a_task_of_a_completed_story_does_not_start_again() -> None:
     with pytest.raises(CompletedAlreadyError, match=r"^T-0001 is completed already$"):
-        started_task(completed_story(FINISHED, DONE, COMMIT), make_task_id(1), DONE)
+        with_started_task(completed_story(FINISHED, DONE, COMMIT), make_task_id(1), DONE)
 
 
 def test_a_started_story_is_still_open() -> None:
-    assert still_open(BEGUN) == BEGUN
+    assert open_work_item(BEGUN) == BEGUN
 
 
 def test_a_completed_story_is_open_no_more() -> None:
     with pytest.raises(CompletedAlreadyError, match=r"^S-0001 is completed already$"):
-        still_open(completed_story(FINISHED, DONE, COMMIT))
+        open_work_item(completed_story(FINISHED, DONE, COMMIT))

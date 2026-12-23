@@ -37,7 +37,7 @@ def amend_description_checked(args: argparse.Namespace) -> None:
     """Raise SpikeDescriptionError when amend gives a Spike a description lacking its lines.
 
     Only a description the command line or the tool gives is checked, and only of a Spike: a
-    tracker pull calls amend_named without it, so a pulled description is never refused here.
+    tracker pull calls amend_any_item without it, so a pulled description is never refused here.
     """
     if args.description is not None and is_spike_id(args.id):
         check_spike_description(args.description)

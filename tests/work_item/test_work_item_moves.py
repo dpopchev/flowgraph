@@ -13,13 +13,13 @@ from flowgraph.task import (
     NotStartedError,
     OpenTaskError,
     StartedAlreadyError,
-    completed,
+    completed_task,
     make_started_tasks,
     make_task,
     make_task_id,
-    removed,
     removed_among,
-    started,
+    removed_task,
+    started_task,
 )
 from flowgraph.work_item import (
     CompletedWorkItem,
@@ -28,15 +28,15 @@ from flowgraph.work_item import (
     append_task,
     blocked_work_item,
     commit_sha,
-    completed_task,
     completed_work_item,
     make_kind,
     make_work_item,
     make_work_item_id,
-    started_task,
+    open_work_item,
     started_work_item,
     state_name,
-    still_open,
+    with_completed_task,
+    with_started_task,
 )
 from flowgraph.work_item.agent import make_agent
 
@@ -53,8 +53,8 @@ TASK = make_task(make_task_id(1), "a task title", "an output", "how", CREATED)
 ITEM = append_task(BARE, TASK)
 BEGUN = started_work_item(ITEM, ON)
 HELD = replace(BEGUN, agent=make_agent("sonnet-a1"))
-HALF = started_task(BEGUN, make_task_id(1), ON)
-FINISHED = completed_task(HALF, make_task_id(1), DONE, COMMIT)
+HALF = with_started_task(BEGUN, make_task_id(1), ON)
+FINISHED = with_completed_task(HALF, make_task_id(1), DONE, COMMIT)
 WHOLE = completed_work_item(FINISHED, DONE, COMMIT)
 
 
@@ -98,12 +98,12 @@ def test_a_started_work_item_an_agent_holds_is_refused_naming_the_agent() -> Non
 
 def test_a_task_of_a_work_item_in_backlog_is_refused_naming_both() -> None:
     with pytest.raises(ItemInBacklogError, match=r"^T-0001 cannot start: CH-0001 is in Backlog$"):
-        started_task(ITEM, make_task_id(1), ON)
+        with_started_task(ITEM, make_task_id(1), ON)
 
 
 def test_a_task_of_a_work_item_in_backlog_is_not_completed() -> None:
     with pytest.raises(NotStartedError, match=r"^T-0001 is in Backlog: start it first$"):
-        completed_task(ITEM, make_task_id(1), DONE, COMMIT)
+        with_completed_task(ITEM, make_task_id(1), DONE, COMMIT)
 
 
 def test_a_work_item_with_every_task_completed_completes_in_its_commit() -> None:
@@ -116,18 +116,20 @@ def test_a_work_item_with_every_task_completed_completes_in_its_commit() -> None
         started=ON.replace(microsecond=0),
         completed=DONE.replace(microsecond=0),
         commit=COMMIT,
-        tasks=(completed(started(TASK, ON), DONE, COMMIT),),
+        tasks=(completed_task(started_task(TASK, ON), DONE, COMMIT),),
     )
 
 
 def test_a_work_item_whose_tasks_are_completed_or_removed_completes_holding_both() -> None:
     other = make_task(make_task_id(2), "another task", "another output", "", CREATED)
     begun = started_work_item(append_task(ITEM, other), ON)
-    done = completed_task(started_task(begun, make_task_id(1), ON), make_task_id(1), DONE, COMMIT)
+    done = with_completed_task(
+        with_started_task(begun, make_task_id(1), ON), make_task_id(1), DONE, COMMIT
+    )
     gone = replace(done, tasks=removed_among(done.tasks, make_task_id(2), "a reason", DONE))
     assert completed_work_item(gone, DONE, COMMIT).tasks == (
-        completed(started(TASK, ON), DONE, COMMIT),
-        removed(other, "a reason", DONE),
+        completed_task(started_task(TASK, ON), DONE, COMMIT),
+        removed_task(other, "a reason", DONE),
     )
 
 
@@ -148,7 +150,7 @@ def test_a_completed_work_item_is_not_completed_again() -> None:
 
 def test_a_completed_work_item_takes_no_task() -> None:
     with pytest.raises(CompletedAlreadyError, match=r"^CH-0001 is completed already$"):
-        still_open(WHOLE)
+        open_work_item(WHOLE)
 
 
 @pytest.mark.parametrize(

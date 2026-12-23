@@ -22,7 +22,7 @@ from flowgraph.task import (
     TaskNotFoundError,
     make_task,
     make_task_id,
-    started,
+    started_task,
 )
 from flowgraph.work_item import (
     Amendment,
@@ -31,8 +31,8 @@ from flowgraph.work_item import (
     WorkItemState,
     append_task,
     make_work_item,
-    started_task,
     started_work_item,
+    with_started_task,
     work_item_row,
 )
 
@@ -43,7 +43,7 @@ BEGUN = datetime(2026, 1, 2, 8, 0, 0, tzinfo=UTC)
 FIRST = make_task(make_task_id(1), "a task", "an output", "", CREATED)
 SECOND = make_task(make_task_id(2), "another task", "another output", "how", CREATED)
 BARE = make_work_item(make_story_id(1), "a title", make_scenario("a", "b", "c"), "", CREATED)
-STARTED = started_task(
+STARTED = with_started_task(
     started_work_item(append_task(append_task(BARE, FIRST), SECOND), BEGUN),
     make_task_id(1),
     BEGUN,
@@ -88,7 +88,7 @@ def test_the_amend_of_a_task_in_backlog_says_it_and_the_message_of_its_commit() 
 
 def test_the_story_saved_holds_the_new_title_and_the_other_task_as_it_was() -> None:
     assert amended(Amendment(title="a new title")) == [
-        replace(STARTED, tasks=(started(FIRST, BEGUN), replace(SECOND, title="a new title")))
+        replace(STARTED, tasks=(started_task(FIRST, BEGUN), replace(SECOND, title="a new title")))
     ]
 
 

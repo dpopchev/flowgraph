@@ -12,15 +12,15 @@ from flowgraph.task import (
     StartedAlreadyError,
     TaskNotFoundError,
     TaskState,
-    all_completed,
-    completed,
     completed_among,
+    completed_task,
+    completed_tasks,
     make_task,
     make_task_id,
-    removed,
     removed_among,
-    started,
+    removed_task,
     started_among,
+    started_task,
     task_of,
 )
 
@@ -44,7 +44,7 @@ def test_a_task_they_do_not_hold_is_refused_by_its_id() -> None:
 
 
 def test_one_task_starts_and_the_rest_stay() -> None:
-    assert started_among(TASKS, make_task_id(2), ON) == (FIRST, started(SECOND, ON))
+    assert started_among(TASKS, make_task_id(2), ON) == (FIRST, started_task(SECOND, ON))
 
 
 def test_a_started_task_does_not_start_again() -> None:
@@ -61,7 +61,7 @@ def test_a_task_they_do_not_hold_does_not_start() -> None:
 def test_one_started_task_completes_and_the_rest_stay() -> None:
     begun = started_among(TASKS, make_task_id(1), ON)
     assert completed_among(begun, make_task_id(1), ON, COMMIT) == (
-        completed(started(FIRST, ON), ON, COMMIT),
+        completed_task(started_task(FIRST, ON), ON, COMMIT),
         SECOND,
     )
 
@@ -78,20 +78,20 @@ def test_a_completed_task_does_not_complete_again() -> None:
 
 
 def test_tasks_all_completed_are_returned_as_completed() -> None:
-    done = completed(started(FIRST, ON), ON, COMMIT)
-    assert all_completed((done,), "S-0001") == (done,)
+    done = completed_task(started_task(FIRST, ON), ON, COMMIT)
+    assert completed_tasks((done,), "S-0001") == (done,)
 
 
 def test_tasks_not_all_completed_are_refused_naming_the_holder_and_the_rest() -> None:
-    done = completed(started(FIRST, ON), ON, COMMIT)
+    done = completed_task(started_task(FIRST, ON), ON, COMMIT)
     with pytest.raises(OpenTaskError, match=r"^U-0001 has Tasks to complete first: T-0002$"):
-        all_completed((done, SECOND), "U-0001")
+        completed_tasks((done, SECOND), "U-0001")
 
 
 def test_one_task_is_removed_and_the_rest_stay() -> None:
     assert removed_among(TASKS, make_task_id(2), "a reason", ON) == (
         FIRST,
-        removed(SECOND, "a reason", ON),
+        removed_task(SECOND, "a reason", ON),
     )
 
 
@@ -101,12 +101,12 @@ def test_a_task_they_do_not_hold_is_not_removed() -> None:
 
 
 def test_tasks_completed_or_removed_are_returned_in_order() -> None:
-    done = completed(started(FIRST, ON), ON, COMMIT)
-    gone = removed(SECOND, "a reason", ON)
-    assert all_completed((done, gone), "S-0001") == (done, gone)
+    done = completed_task(started_task(FIRST, ON), ON, COMMIT)
+    gone = removed_task(SECOND, "a reason", ON)
+    assert completed_tasks((done, gone), "S-0001") == (done, gone)
 
 
 def test_a_removed_task_beside_one_in_backlog_names_the_one_in_backlog_alone() -> None:
-    gone = removed(FIRST, "a reason", ON)
+    gone = removed_task(FIRST, "a reason", ON)
     with pytest.raises(OpenTaskError, match=r"^S-0001 has Tasks to complete first: T-0002$"):
-        all_completed((gone, SECOND), "S-0001")
+        completed_tasks((gone, SECOND), "S-0001")

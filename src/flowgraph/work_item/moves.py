@@ -14,15 +14,15 @@ from flowgraph.criterion import (
     Evidence,
     Hazard,
     Reply,
-    settled,
+    settled_criterion,
 )
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.task import (
     Move,
     NotStartedError,
     StartedAlreadyError,
-    all_completed,
     completed_already,
+    completed_tasks,
     make_started_tasks,
 )
 from flowgraph.work_item.handed import agent_text
@@ -52,7 +52,7 @@ from flowgraph.work_item.verification import (
 Settle = Callable[[Criterion, Decision | None, str], Criterion]
 
 
-def still_open(item: WorkItemState) -> OpenWorkItem:
+def open_work_item(item: WorkItemState) -> OpenWorkItem:
     """The work item, which still takes Tasks; raises CompletedAlreadyError when it is completed.
 
     A blocked one takes them too.
@@ -110,7 +110,7 @@ def completed_work_item(
     on: datetime,
     commit: Evidence,
     decision: Decision | None = None,
-    settle: Settle = settled,
+    settle: Settle = settled_criterion,
     line: KnowledgeLine | None = None,
 ) -> CompletedWorkItem:
     """The work item completed on that time, kept to the second, in that commit or without one.
@@ -126,7 +126,7 @@ def completed_work_item(
     """
     match item:
         case StartedWorkItem():
-            done = all_completed(item.tasks, work_item_id_text(item.id))
+            done = completed_tasks(item.tasks, work_item_id_text(item.id))
             return CompletedWorkItem(
                 item.id,
                 item.title,

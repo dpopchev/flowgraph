@@ -8,7 +8,7 @@ import pytest
 
 from flowgraph.criterion import make_commit, make_scenario
 from flowgraph.knowledge import FINDING, make_knowledge_line
-from flowgraph.task import completed, make_task, make_task_id, started
+from flowgraph.task import completed_task, make_task, make_task_id, started_task
 from flowgraph.work_item import (
     Amendment,
     WorkItem,
@@ -40,7 +40,7 @@ ABOUT: WorkItem = make_work_item(
 )
 TASKED = append_task(ABOUT, TASK)
 STARTED = started_work_item(TASKED, ON)
-DONE = completed(started(TASK, ON), ON, make_commit("abc1234"))
+DONE = completed_task(started_task(TASK, ON), ON, make_commit("abc1234"))
 COMPLETED = completed_work_item(replace(STARTED, tasks=(DONE,)), ON, make_commit("abc1234"))
 
 

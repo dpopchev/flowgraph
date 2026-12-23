@@ -8,7 +8,7 @@ import pytest
 
 from flowgraph.criterion import make_commit, make_scenario
 from flowgraph.status import show_text
-from flowgraph.task import completed, make_task, make_task_id, started
+from flowgraph.task import completed_task, make_task, make_task_id, started_task
 from flowgraph.work_item import (
     COMPLEXITIES,
     Complexity,
@@ -42,7 +42,7 @@ TASK = make_task(make_task_id(1), "a task title", "an output", "", CREATED)
 HIGH: WorkItem = make_work_item(ID, "a title", SCENARIO, "", CREATED, complexity=Complexity.HIGH)
 TASKED = append_task(HIGH, TASK)
 STARTED = started_work_item(TASKED, ON)
-DONE = completed(started(TASK, ON), ON, make_commit("abc1234"))
+DONE = completed_task(started_task(TASK, ON), ON, make_commit("abc1234"))
 COMPLETED = completed_work_item(replace(STARTED, tasks=(DONE,)), ON, make_commit("abc1234"))
 
 

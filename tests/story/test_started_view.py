@@ -11,9 +11,9 @@ from flowgraph.story import (
     make_story,
     make_story_id,
     started_story,
-    started_task,
     story_detail,
     story_row,
+    with_started_task,
 )
 from flowgraph.task import TaskRow, make_task, make_task_id
 
@@ -25,7 +25,7 @@ STORY = append_task(
     append_task(BARE, make_task(make_task_id(1), "a task", "an output", "", CREATED)),
     make_task(make_task_id(2), "another task", "another output", "", CREATED),
 )
-STARTED = started_task(started_story(STORY, CREATED), make_task_id(1), CREATED)
+STARTED = with_started_task(started_story(STORY, CREATED), make_task_id(1), CREATED)
 
 
 def test_a_started_story_reads_as_a_started_row() -> None:

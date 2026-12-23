@@ -53,7 +53,7 @@ def check_not_closed(item_id: WorkItemId, store: Store) -> None:
     Raises CompletedAlreadyError for one completed and RemovedAlreadyError for one removed, as
     every other move says them, so a branch left or gone changes nothing of what is said.
     """
-    work_item.still_open(store.load_work_item(item_id))
+    work_item.open_work_item(store.load_work_item(item_id))
 
 
 def branch_to_land(item: str, found: Sequence[str]) -> str:
@@ -65,7 +65,7 @@ def branch_to_land(item: str, found: Sequence[str]) -> str:
     return found[0]
 
 
-def completed_feature(
+def feature_is_completed(
     item_id: WorkItemId, decision: Decision | None, landing: Landing
 ) -> CompletedFeature | None:
     """The Feature the completion of the work item completes as the merge brought it, if any.
@@ -84,7 +84,7 @@ def check_completes(item_id: WorkItemId, decision: Decision | None, landing: Lan
     the record does not hold raises FeatureNotFoundError while the merge can still be dropped.
     """
     check_lands_mitigated(landing.store.load_work_item(item_id), decision)
-    completed_feature(item_id, decision, landing)
+    feature_is_completed(item_id, decision, landing)
 
 
 def tag_asked(
@@ -95,7 +95,7 @@ def tag_asked(
 
     Asked before the write that completes, since it reads the work item as the merge brought it.
     """
-    closes = completed_feature(item_id, decision, landing) is not None
+    closes = feature_is_completed(item_id, decision, landing) is not None
     alone = isinstance(landing.store.load_work_item(item_id).parent, Standalone)
     return tags_landing(config.delivery.tag, alone, closes)
 

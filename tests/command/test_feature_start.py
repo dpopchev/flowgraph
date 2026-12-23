@@ -7,7 +7,7 @@ from flowgraph.command.start import (
     NoWorkItemError,
     check_planned,
     check_start_under_feature,
-    start_feature_item,
+    start_feature,
 )
 from flowgraph.development.driver import NoComplexityError
 from flowgraph.development.limits import LimitError
@@ -216,7 +216,7 @@ def test_a_feature_start_refused_saves_nothing(
 ) -> None:
     saved = Saved()
     with pytest.raises(error):
-        start_feature_item("F-0001", None, store(items, feature, saved=saved), lambda: NOW, config)
+        start_feature("F-0001", None, store(items, feature, saved=saved), lambda: NOW, config)
     assert (saved.features, saved.items) == ([], [])
 
 

@@ -9,12 +9,12 @@ from flowgraph.task import CompletedAlreadyError, TaskNotFoundError, make_task, 
 from flowgraph.upkeep import (
     UpkeepState,
     append_task,
-    completed_task,
     completed_upkeep,
     make_upkeep,
     make_upkeep_id,
-    started_task,
     started_upkeep,
+    with_completed_task,
+    with_started_task,
 )
 from flowgraph.work_item import (
     add_task,
@@ -32,7 +32,7 @@ COMMIT = make_commit("abc1234")
 BARE = make_upkeep(make_upkeep_id(1), "a title", make_scenario("a", "b", "c"), "", CREATED)
 TASK = make_task(make_task_id(4), "a task", "an output", "", CREATED)
 UPKEEP = append_task(BARE, TASK)
-BEGUN = started_task(started_upkeep(UPKEEP, CREATED), make_task_id(4), CREATED)
+BEGUN = with_started_task(started_upkeep(UPKEEP, CREATED), make_task_id(4), CREATED)
 
 
 def test_a_task_written_for_an_upkeep_takes_the_next_task_id_of_the_record() -> None:
@@ -51,7 +51,7 @@ def test_a_task_written_for_an_upkeep_takes_the_next_task_id_of_the_record() -> 
 
 
 def test_a_task_written_for_a_completed_upkeep_is_refused() -> None:
-    done = completed_upkeep(completed_task(BEGUN, make_task_id(4), NOW, COMMIT), NOW, COMMIT)
+    done = completed_upkeep(with_completed_task(BEGUN, make_task_id(4), NOW, COMMIT), NOW, COMMIT)
     with pytest.raises(CompletedAlreadyError, match=r"^U-0001 is completed already$"):
         add_task(
             parent=make_upkeep_id(1),

@@ -1,5 +1,5 @@
 id = "U-0154"
-state = "started"
+state = "completed"
 title = "The reference page quotes the line fgraph complete prints for each refusal of a Risk with no Task"
 description = "From the open finding B-0255#1, filed on the word of the developer of 2026-12-23 (looks nice go with suggestions as well): the page and the program disagree, and the lines of the program are the clearer ones, so the page changes and the program does not. Reworded in Backlog by the coordinator on 2026-12-23 after the draft ran the cases (haiku-u0154): the first wording had no flag at all printing the line of the four answers, where it prints the line of the decision; the three lines are now as printed. A test reads the sentence from the page and asserts each quoted line against the command, so the sentence cannot drift again. Left out: any change to what fgraph complete prints; the answer accepted, which the command line takes and the tool of fgraph mcp refuses, as designed."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-23 01:39:53+00:00
 started = 2026-12-23 04:11:17+00:00
+completed = 2026-12-23 04:24:27+00:00
 agent = "haiku-u0154"
+commit = "45f206c57"
 filed_during = "B-0255"
 
 [criterion]

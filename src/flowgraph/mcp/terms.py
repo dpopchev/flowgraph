@@ -12,6 +12,7 @@ from typing import ClassVar
 from pydantic import Field
 
 from flowgraph.mcp.tools import Tool, ToolArguments
+from flowgraph.mcp.words import CategoryWord
 from flowgraph.term import KINDS
 
 
@@ -36,7 +37,7 @@ class TermsArguments(ToolArguments):
     names: list[str] = Field(
         default_factory=list, description="the terms to list; every term for none"
     )
-    category: str | None = Field(
+    category: CategoryWord | None = Field(
         default=None, description="only this category: workflow, activity, actor or relation"
     )
 

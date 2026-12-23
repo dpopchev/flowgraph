@@ -7,13 +7,15 @@ reads a text that starts with a dash as an option otherwise (probed on 2026-11-2
 S-0001 --finding --x exits 2, --finding=--x is noted).
 """
 
-from typing import ClassVar, Literal
+from typing import ClassVar
 
 from pydantic import Field
 
 from flowgraph.item.id import id_spelled
+from flowgraph.knowledge import LineMark, NoteKind
 from flowgraph.mcp.tools import Tool, ToolArguments, ToolArgumentsError
 from flowgraph.risk import is_risk_id
+from flowgraph.side import TermOf
 
 AGENT = "agent name, one word of 32 characters or fewer"
 ACCEPTED = (
@@ -58,9 +60,9 @@ class BlockArguments(ItemArguments):
 class NoteArguments(ItemArguments):
     """The arguments of note: the kind of the note, its text and its options."""
 
-    kind: Literal["finding", "decision", "deviation", "progress"]
+    kind: NoteKind
     text: str
-    mark: Literal["standing", "open"] | None = Field(
+    mark: LineMark | None = Field(
         default=None,
         description="standing: holds until superseded; open: not settled; none for progress",
     )
@@ -69,7 +71,7 @@ class NoteArguments(ItemArguments):
     supersedes: list[str] = Field(
         default_factory=list, description="a line it supersedes, by ref, as S-0001#2"
     )
-    side: Literal["project", "process"] | None = Field(default=None, description="its side")
+    side: TermOf | None = Field(default=None, description="its side")
 
 
 class PlaceArguments(ToolArguments):
@@ -78,7 +80,7 @@ class PlaceArguments(ToolArguments):
     words: ClassVar[dict[str, str]] = {"ref": "ref"}
 
     ref: str = Field(description="the ref of the line, as S-0001#2")
-    side: Literal["project", "process"] = Field(description="the side of the line, set once")
+    side: TermOf = Field(description="the side of the line, set once")
 
 
 class CommitArguments(ItemArguments):

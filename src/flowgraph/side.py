@@ -4,10 +4,10 @@ This module imports nothing of the term package nor of the knowledge package, so
 without a cycle between them.
 """
 
-from enum import Enum
+from enum import StrEnum
 
 
-class TermOf(Enum):
+class TermOf(StrEnum):
     """The side of a term or of a knowledge line, each its word as the record writes it."""
 
     PROJECT = "project"

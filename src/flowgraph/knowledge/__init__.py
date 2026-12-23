@@ -38,6 +38,7 @@ from flowgraph.knowledge.model import (
     mark_name,
     with_refs,
 )
+from flowgraph.knowledge.words import LineKind, LineMark, NoteKind
 
 __all__ = [
     "DECISION",
@@ -51,8 +52,11 @@ __all__ = [
     "KnowledgeKind",
     "KnowledgeLine",
     "KnowledgeRow",
+    "LineKind",
+    "LineMark",
     "Mark",
     "MarkError",
+    "NoteKind",
     "SideError",
     "about_text",
     "governs_text",

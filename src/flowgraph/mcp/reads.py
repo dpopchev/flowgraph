@@ -1,11 +1,13 @@
 """The reads of fgraph mcp: the tools that print a view of the record as JSON and write nothing."""
 
-from typing import ClassVar, Literal
+from typing import ClassVar
 
 from pydantic import Field
 
+from flowgraph.knowledge import LineKind, LineMark
 from flowgraph.mcp.tools import Tool, ToolArguments
 from flowgraph.mcp.tracker import TRACKER_READS
+from flowgraph.side import TermOf
 
 
 class StatusArguments(ToolArguments):
@@ -53,9 +55,7 @@ class AboutArguments(ToolArguments):
 class KnowledgeArguments(ToolArguments):
     """The arguments of knowledge: the options of fgraph knowledge, each one optional."""
 
-    kind: Literal["finding", "decision", "deviation"] | None = Field(
-        default=None, description="one kind alone"
-    )
+    kind: LineKind | None = Field(default=None, description="one kind alone")
     about: str | None = Field(default=None, description="one term alone")
     search: str | None = Field(default=None, description="lines holding this text, in any case")
     live: bool = Field(default=False, description="true for lines no later line supersedes")
@@ -63,8 +63,8 @@ class KnowledgeArguments(ToolArguments):
         default=False,
         description="true for live standing lines governing no file and about no term",
     )
-    mark: Literal["standing", "open"] | None = Field(default=None, description="one mark alone")
-    side: Literal["project", "process"] | None = Field(default=None, description="one side alone")
+    mark: LineMark | None = Field(default=None, description="one mark alone")
+    side: TermOf | None = Field(default=None, description="one side alone")
     unplaced: bool = Field(default=False, description="true for the lines placed on no side alone")
 
 

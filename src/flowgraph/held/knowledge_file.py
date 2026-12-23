@@ -15,6 +15,7 @@ from flowgraph.knowledge import (
     make_mark,
     mark_name,
 )
+from flowgraph.side import TermOf
 
 
 class KnowledgeFile(BaseModel):
@@ -26,7 +27,7 @@ class KnowledgeFile(BaseModel):
     text: str
     noted: HeldTime
     mark: Literal["standing", "open"] | None = None
-    side: Literal["project", "process"] | None = None
+    side: TermOf | None = None
     about: list[str] = []
     governs: list[str] = []
     supersedes: list[str] = []
@@ -51,7 +52,7 @@ def knowledge_held(held: KnowledgeFile) -> KnowledgeLine:
     about = tuple(held.about)
     governs = tuple(held.governs)
     mark = make_mark(held.mark)
-    rest = (about, governs, mark, tuple(held.supersedes), held.side or "")
+    rest = (about, governs, mark, tuple(held.supersedes), held.side.value if held.side else "")
     match held.kind:
         case "finding":
             return make_knowledge_line(FINDING, held.text, held.noted, *rest)

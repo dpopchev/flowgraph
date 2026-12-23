@@ -9,6 +9,7 @@ from pydantic import Field
 
 from flowgraph.mcp.moves import ItemArguments
 from flowgraph.mcp.tools import Tool
+from flowgraph.mcp.words import ComplexityWord, SideWord
 
 NONE = "; none clears them"
 
@@ -22,7 +23,9 @@ class AmendArguments(ItemArguments):
     check: str | None = Field(
         default=None, description="the command that checks it, of a Task, not a Spike's"
     )
-    complexity: str | None = Field(default=None, description="low, medium or high, in Backlog")
+    complexity: ComplexityWord | None = Field(
+        default=None, description="low, medium or high, in Backlog"
+    )
     criterion: list[str] = Field(
         default_factory=list, description="what the user experiences, of a Feature"
     )
@@ -59,7 +62,7 @@ class AmendArguments(ItemArguments):
     about: list[str] = Field(default_factory=list, description="a term it is about" + NONE)
     means: str | None = Field(default=None, description="the new meaning of a term")
     name: str | None = Field(default=None, description="the new name of a term")
-    side: str | None = Field(default=None, description="project or process")
+    side: SideWord | None = Field(default=None, description="project or process")
     category: str | None = Field(
         default=None, description="workflow, activity, actor or relation; none takes it back"
     )

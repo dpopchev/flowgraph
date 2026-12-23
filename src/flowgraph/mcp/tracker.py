@@ -1,6 +1,7 @@
 """The tools of fgraph mcp on the tracker: the reads, and the pull that writes."""
 
-from typing import ClassVar, Literal
+from enum import StrEnum
+from typing import ClassVar
 
 from pydantic import Field
 
@@ -9,13 +10,20 @@ from flowgraph.mcp.tools import Tool, ToolArguments, ToolArgumentsError
 NO_IDS = "refused: an answer needs the id of an item; an answer for every item is the developer's"
 
 
+class PullAnswer(StrEnum):
+    """How an asked drift is answered: keep the record, or take the text of the tracker."""
+
+    KEEP = "keep"
+    TAKE = "take"
+
+
 class PullArguments(ToolArguments):
     """The arguments of tracker_pull: the ids to answer and the answer, each one optional."""
 
     words: ClassVar[dict[str, str]] = {"ids": "id"}
 
     ids: list[str] = Field(default_factory=list, description="items to answer")
-    answer: Literal["keep", "take"] | None = Field(
+    answer: PullAnswer | None = Field(
         default=None, description="keep puts the counterpart back, take takes its text"
     )
 

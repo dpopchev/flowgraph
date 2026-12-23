@@ -109,8 +109,30 @@ def tool_listed(tool: Tool[Any]) -> dict[str, Any]:
     return {
         "name": tool.name,
         "description": tool.description,
-        "inputSchema": _lean(tool.arguments.model_json_schema(), root=True),
+        "inputSchema": _lean(_inlined(tool.arguments.model_json_schema()), root=True),
     }
+
+
+def _inlined(schema: dict[str, Any]) -> dict[str, Any]:
+    """The schema with each reference to a definition replaced by the schema it names, which sorts
+    its keys as the schema of a Literal does; the definitions are dropped.
+
+    The schema of an Enum is then written where the argument is, as that of a Literal is, and the
+    docstring of the Enum, which a definition holds, is not listed.
+    """
+    defs = schema.pop("$defs", {})
+
+    def walk(node: Any) -> Any:
+        if isinstance(node, list):
+            return [walk(each) for each in node]
+        if not isinstance(node, dict):
+            return node
+        named = defs[node["$ref"].rsplit("/", 1)[1]] if "$ref" in node else {}
+        kept = {key: walk(value) for key, value in node.items() if key != "$ref"}
+        merged = {**{key: value for key, value in named.items() if key != "description"}, **kept}
+        return dict(sorted(merged.items())) if named else merged
+
+    return walk(schema)
 
 
 def command_of(tool: Tool[Any], arguments: Mapping[str, object]) -> Command:

@@ -15,3 +15,15 @@ observed = "On a started work item, in its worktree, fgraph amend S-0001 --reali
 expected = "The amend changes what the work item realizes, or it is refused with a line that says a started work item cannot change its criterion and what to do: one of the two, decided by the developer (the open finding of this item); it never prints \"amended\" and leaves the criterion as it was. The refusal of the criteria of a Feature names a remedy that works for a started work item too."
 steps = "fgraph init with the development on; fgraph add feature with three criteria; fgraph add story --parent F-0001 --realizes 3 with one Task; fgraph start F-0001; in the worktree fgraph start T-0001; fgraph amend S-0001 --realizes none --deviation \"unpointed\"; fgraph show S-0001"
 seen_on = "0.76.0"
+
+[[knowledge]]
+kind = "finding"
+text = "Whether a started work item is meant to keep its criterion until it lands is not decided, and the developer decides it before B-0260 starts. The two the sender offers: the amend of what a started work item realizes takes effect; or it is refused with a line that says a started work item cannot change its criterion and what to do. Either way the refusal of the criteria of a Feature must name a remedy that works for a started work item. From the inbox note of the coordinator session of myclaude of 2026-12-23; the draft of B-0260 reproduces the steps and reads in the source why the amend prints amended and changes nothing."
+noted = 2026-12-23 07:56:29+00:00
+mark = "open"
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "work-item",
+]

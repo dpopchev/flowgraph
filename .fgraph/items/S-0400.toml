@@ -1,0 +1,25 @@
+id = "S-0400"
+state = "backlog"
+title = "fgraph about TERM --domains prints a field the classes of one term repeat once, with the count of the classes"
+description = "Decided by the developer on 2026-12-23 (looks nice go with suggestions as well), from the listing of flowgraph after S-0397: the state classes of one term repeat a field, so the listing of work-item grew from 74 to 102 lines, five lines for the complexity alone, each the same field and annotation under another class. A field and annotation that two or more classes of the home of one term hold is one line with the count of the classes; S-0397#2 holds for what is read, and its sentence on the line of a field is replaced by this item. The drafter shows the listing of work-item, feature and task before and after, with the count of lines. Left out: the JSON, which keeps one entry a field and a class; the fields of the home of a term, listed under its classes; any grouping of the functions."
+about = [
+    "term",
+    "domain",
+    "relation",
+    "model",
+]
+complexity = "low"
+created = 2026-12-23 01:39:50+00:00
+filed_during = "S-0397"
+amends = "S-0397"
+
+[criterion]
+given = "A repository whose package order holds the classes Order, PackedOrder and SentOrder, each with the field invoice: InvoiceId, and PackedOrder also with the field box: Box, whose package invoice holds Invoice and InvoiceId and whose package box holds Box, and a record whose vocabulary holds the terms order, invoice and box"
+when = "fgraph about TERM --domains is run"
+invariants = [
+    "The listing of order names under invoice one line for the field, the field and its annotation with the count of the classes that hold it, as invoice: InvoiceId  in 3 classes, where it printed one line a class",
+    "A field one class alone holds is printed as today, with its class: PackedOrder.box: Box",
+    "Two fields of one name whose annotations differ are two lines, each with its own classes",
+    "The listing of invoice names the domain of order under related by with the same one line",
+    "The fold after 5 fields counts the lines printed, and --format json holds every field with its class as today, unchanged",
+]

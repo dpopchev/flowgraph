@@ -63,3 +63,16 @@ side = "project"
 about = [
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as U-0156: the three lists the pages keep by hand with no test that reads the page (the keys the tool config_set refuses, the seven kinds of a word refused for a dash, the nine reads of the server), and the global option of a folder of fgraph missing from the list of the flags no tool takes. Still open and kept: docs/agents.md quotes three of the seven dash refusals and no page quotes the refusals of the tool place; terms, goal and config_show are ordered as writes on the page though they write nothing; and the two guides teams and releases and working with AI agents each use about ten words before they say them, as U-0133#5 found of the others. Sorted by the triage of the open findings (sonnet-s0401) on 2026-12-23; noted by the coordinator on the word of the developer (yes)."
+noted = 2026-12-23 08:16:32+00:00
+mark = "open"
+side = "project"
+about = [
+    "mcp-server",
+]
+supersedes = [
+    "S-0382#1",
+]

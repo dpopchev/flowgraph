@@ -76,13 +76,15 @@ commit = "255dd1e4776a46ea1df2f7406b3cf86cbd092b33"
 
 [[tasks]]
 id = "T-2337"
-state = "started"
+state = "completed"
 title = "Refuse a path of about.exclude that names nothing"
 description = "Adds the check at the set of the key, modelled on the one of about.regions: the paths of the value are matched against the files git tracks or could add, the whole work tree listed by one git command, the empty name of source_files standing for the whole tree. A path that is one of them or lies above one is set, so a file and a folder both pass. A path that names nothing yet, ignored files alone among them, whose parent is the repository root or a folder that holds such a file, is set too, exit 0, with one line more on standard output for each such path: NAME names no file or folder yet: it is left out once it is there; so a package is excluded before the work item that adds it lands. Refused, exit 2, the key not written: a path whose parent folder names nothing either, with the line about.exclude is \"VALUE\": NAME is no file or folder of the repository, and neither is the folder it would be in; a path outside the repository (above the root, absolute) and the root itself, a lone slash or a lone dot, with the line about.exclude is \"VALUE\": NAME is no file or folder of the repository; a record in no git work tree. The test file holds a case for each, and one end to end: the key set to the path of a package before it exists, the package written, then fgraph shortfall --since main prints no new gap, exit 0. The two keys are refused by one call, refuse_about, so the module of the command line keeps its 250 lines; the line of a path not there yet may live in src/flowgraph/about/exclude_note.py if it does not fit there. The tools of fgraph mcp are the next Task: the sample of the draft holds a test of the tool setting the key, which is not taken, since the key is held (the decision of S-0402). No doc shows these lines apart from the page the last Task changes.\nChanges: src/flowgraph/about/exclude_refusal.py, src/flowgraph/about/exclude_note.py, src/flowgraph/about/regions.py, src/flowgraph/parser/command.py, src/flowgraph/development/tree_git.py, tests/functional/fake_git.py, tests/functional/test_about_exclude_refused.py.\nExisting tests that fail under the sample edit of this Task: none.\nRead only: src/flowgraph/mcp/record.py, tests/functional/test_held_keys_on_pages.py.\nOut of bounds: the set of the held keys is not changed here; a path is checked when the key is set, never when it is read."
 check = "uv run pytest -q tests/functional/test_about_exclude_refused.py"
 expected_output = "fgraph config set about.exclude with a path that names nothing yet in a folder that is there sets the key, exit 0, and prints one line more, NAME names no file or folder yet: it is left out once it is there; a path whose folder names nothing either, one outside the repository and the root itself exit 2 with one line that names the path and write nothing; src/flowgraph/about/exclude_refusal.py holds the refusal; tests/functional/test_about_exclude_refused.py observes it."
 created = 2026-12-23 15:24:24+00:00
 started = 2026-12-23 15:38:03+00:00
+completed = 2026-12-23 15:47:36+00:00
+commit = "b5aeb10043de71e3f4bd398a6ee825ea390e9adf"
 
 [[tasks]]
 id = "T-2338"

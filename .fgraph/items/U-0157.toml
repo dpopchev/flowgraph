@@ -25,13 +25,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2326"
-state = "started"
+state = "completed"
 title = "Add RelationKind, the one Enum of the words is-a and part-of"
 description = "Changes src/flowgraph/term/relation.py (new: RelationKind, a StrEnum whose members IS_A and PART_OF are the words is-a and part-of, and KINDS as tuple(RelationKind)); src/flowgraph/term/model.py (the module constants IS_A, PART_OF and the tuple KINDS are taken out; RelationKind and KINDS are imported from flowgraph.term.relation, and named_by compares RelationKind.IS_A); tests/bench/synthetic.py (its import and its one relate call take RelationKind.PART_OF); tests/term/test_relation_kind.py (new: the Enum is a StrEnum, its words in order, and KINDS equal to its members). It changes no printed text; no doc shows one that changes. Failing under the sample edit (the whole patch, one suite run): none.\nOut of bounds: every other file of the repository."
 check = "uv run pytest -q tests/term/test_relation_kind.py"
 expected_output = "src/flowgraph/term/relation.py holds RelationKind, a StrEnum of the two words is-a and part-of, and KINDS, its members in order."
 created = 2026-12-23 09:43:36+00:00
 started = 2026-12-23 09:44:19+00:00
+completed = 2026-12-23 09:46:09+00:00
+commit = "64b5072f48069efbab4a79f5d40310b0ce94bdb2"
 
 [[tasks]]
 id = "T-2327"

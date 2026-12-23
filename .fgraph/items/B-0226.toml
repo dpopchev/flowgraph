@@ -88,3 +88,17 @@ about = [
 supersedes = [
     "B-0226#3",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as B-0261: a word with a slash and no extension, as and/or, named by the Tasks of two work items refuses the start of the second, reproduced on 2026-12-23 on fgraph 0.76.0 by the triage of the open findings. Still open and kept, each filed when met in a real start: a file with neither a dot nor a slash, as Makefile, is not seen by the start overlap, seen again on 2026-12-23 (two started Tasks that name it are not refused); and the unguarded warning of src/flowgraph/parser/unguarded.py has a rule of its own, a slash or a dot. Noted by the coordinator on the word of the developer of 2026-12-23 (yes)."
+noted = 2026-12-23 08:16:26+00:00
+mark = "open"
+side = "project"
+about = [
+    "task",
+    "development",
+]
+supersedes = [
+    "B-0226#4",
+]

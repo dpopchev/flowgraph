@@ -11,6 +11,8 @@ from collections.abc import Sequence
 from pydantic import ValidationError
 from pydantic_core import ErrorDetails
 
+from flowgraph.criterion import CriterionPart
+
 
 def _listed(expected: str) -> str:
     """The tags pydantic lists, written without their quotes and joined by `or` before the last."""
@@ -53,7 +55,7 @@ def file_refusal(error: ValidationError, *, tagged: bool = False) -> str:
         return f"{key} is no key of {where}"
     if kind == "missing":
         return f"{key} is missing, which {where} takes"
-    if kind == "enum" and loc[-1:] == ["answer"]:
+    if kind == "enum" and loc[-1:] == [CriterionPart.ANSWER]:
         listed = str(first.get("ctx", {})["expected"]).replace("'", "")
         return f"the answer {first['input']} is none of {listed}"
     return f"{key} is {json.dumps(first['input'], default=str)} in {where}: {first['msg']}"

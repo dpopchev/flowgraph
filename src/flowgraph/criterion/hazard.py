@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 
 from flowgraph.criterion.blank import said
+from flowgraph.criterion.part import CriterionPart
 
 
 @dataclass(frozen=True)
@@ -24,8 +25,8 @@ def make_hazard(trigger: str, impact: str, response: str | None = None) -> Hazar
 
     Raises EmptyPartError naming the first part that is blank, a response given among them.
     """
-    planned = "" if response is None else said("response", response)
-    return Hazard(said("trigger", trigger), said("impact", impact), planned)
+    planned = "" if response is None else said(CriterionPart.RESPONSE, response)
+    return Hazard(said(CriterionPart.TRIGGER, trigger), said(CriterionPart.IMPACT, impact), planned)
 
 
 class RiskAnswer(StrEnum):
@@ -60,5 +61,5 @@ class AnsweredHazard:
 def make_answered_hazard(hazard: Hazard, decision: str, answer: RiskAnswer) -> AnsweredHazard:
     """The criterion of the Risk of that hazard once completed; raises EmptyPartError when the
     decision is blank."""
-    held = said("decision", decision)
+    held = said(CriterionPart.DECISION, decision)
     return AnsweredHazard(hazard.trigger, hazard.impact, hazard.response, held, answer)

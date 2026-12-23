@@ -59,6 +59,7 @@ from flowgraph.criterion.model import (
     make_reproduced,
     make_scenario,
 )
+from flowgraph.criterion.part import CriterionPart
 from flowgraph.criterion.parts import (
     criterion_compared,
     criterion_invariants,
@@ -89,6 +90,7 @@ __all__ = [
     "ComparisonError",
     "Criterion",
     "CriterionError",
+    "CriterionPart",
     "Decision",
     "DecisionError",
     "Defect",

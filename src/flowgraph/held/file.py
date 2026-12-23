@@ -15,6 +15,7 @@ from flowgraph.criterion import (
     Cases,
     Commit,
     Criterion,
+    CriterionPart,
     Decision,
     Evidence,
     NoCommit,
@@ -55,9 +56,11 @@ def criterion_primitives(criterion: Criterion) -> dict[str, object]:
     invariants = criterion_invariants(criterion)
     held: dict[str, object] = {**criterion_parts(criterion), **criterion_compared(criterion)}
     if invariants:
-        held["invariants"] = invariants
+        held[CriterionPart.INVARIANTS] = invariants
     if isinstance(criterion, Cases):
-        held["cases"] = [{"input": each.input, "output": each.output} for each in criterion.cases]
+        held[CriterionPart.CASES] = [
+            {"input": each.input, "output": each.output} for each in criterion.cases
+        ]
     return held
 
 

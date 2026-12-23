@@ -4,6 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from flowgraph.criterion.blank import said
+from flowgraph.criterion.part import CriterionPart
 
 # The least number of cases a Then stated in cases holds.
 LEAST_CASES = 2
@@ -51,8 +52,8 @@ def make_cases(given: str, when: str, cases: Sequence[tuple[str, str]]) -> Cases
     cases are given.
     """
     stated = Cases(
-        said("given", given),
-        said("when", when),
+        said(CriterionPart.GIVEN, given),
+        said(CriterionPart.WHEN, when),
         tuple(
             Case(
                 _on_one_line(f"case {number} input", each_input),

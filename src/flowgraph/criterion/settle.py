@@ -26,6 +26,7 @@ from flowgraph.criterion.model import (
     Reproduced,
     Scenario,
 )
+from flowgraph.criterion.part import CriterionPart
 
 
 def settled(criterion: Criterion, decision: Decision | None, named: str) -> Criterion:
@@ -41,7 +42,7 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
     match criterion:
         case Hypothesis():
             given = _decided(criterion, decision, named)
-            text = said("decision", given.text)
+            text = said(CriterionPart.DECISION, given.text)
             try:
                 reply = Reply(given.answer)
             except ValueError:
@@ -49,7 +50,7 @@ def settled(criterion: Criterion, decision: Decision | None, named: str) -> Crit
             return Answer(criterion.question, text, reply)
         case Comparison():
             given = _decided(criterion, decision, named)
-            text = said("decision", given.text)
+            text = said(CriterionPart.DECISION, given.text)
             match given.answer:
                 case str() as word if word in criterion.options:
                     return Chosen(criterion.options, criterion.measures, text, word)

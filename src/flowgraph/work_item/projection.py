@@ -10,6 +10,7 @@ from flowgraph.criterion import (
     AnsweredHazard,
     Cases,
     Criterion,
+    CriterionPart,
     criterion_compared,
     criterion_invariants,
     criterion_parts,
@@ -166,7 +167,7 @@ def work_item_detail(item: WorkItemState) -> WorkItemDetail:
         external_name=item.external_name,
         invariants=criterion_invariants(item.criterion) or None,
         cases=_case_rows(item.criterion),
-        options=compared.get("options"),
-        measures=compared.get("measures"),
+        options=compared.get(CriterionPart.OPTIONS),
+        measures=compared.get(CriterionPart.MEASURES),
         **criterion_parts(item.criterion),
     )

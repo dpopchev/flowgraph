@@ -4,6 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from flowgraph.criterion.blank import said
+from flowgraph.criterion.part import CriterionPart
 
 # The least number of invariants a Then stated in invariants holds.
 LEAST_INVARIANTS = 2
@@ -33,8 +34,8 @@ def make_invariants(given: str, when: str, invariants: Sequence[str]) -> Invaria
     InvariantsError when fewer than LEAST_INVARIANTS invariants are given.
     """
     stated = Invariants(
-        said("given", given),
-        said("when", when),
+        said(CriterionPart.GIVEN, given),
+        said(CriterionPart.WHEN, when),
         tuple(
             said(f"invariant {number}", invariant)
             for number, invariant in enumerate(invariants, start=1)

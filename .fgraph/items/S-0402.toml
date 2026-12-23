@@ -40,12 +40,13 @@ commit = "860a0e8150eba2bade167f761741624eaaad11d1"
 
 [[tasks]]
 id = "T-2334"
-state = "backlog"
+state = "started"
 title = "Leave the excluded paths out of fgraph shortfall"
 description = "Adds the pure rule of an excluded path (a path is excluded when it is one of the paths or lies below one, so a folder covers every file below it and plumbing_extra is no part of plumbing), and makes the plain fgraph shortfall read, from the disk under src/, no entry under an excluded path: neither a package, a file stem nor a folder name of it, nor the types of its files. With the key not set the listing is the one printed before. No doc shows the text printed with the key set; the sentence that tells it is carried by the last Task. The module of the rule is src/flowgraph/shortfall/exclude.py, in the package that holds the two kinds, so the package about imports it and no cycle of two subpackages is closed; src/flowgraph/shortfall/modules.py stays under 250 lines.\nChanges: src/flowgraph/shortfall/exclude.py, src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/disk.py, src/flowgraph/parser/views.py, tests/shortfall/test_exclude.py, tests/functional/test_shortfall_exclude.py.\nExisting tests that fail under the sample edit of this Task: none.\nRead only: src/flowgraph/shortfall/document.py, src/flowgraph/record/about.py.\nOut of bounds: the regions fgraph shortfall reads stay the source folder alone; the line that says nothing was read under src/ is not changed."
 check = "uv run pytest -q tests/shortfall/test_exclude.py tests/functional/test_shortfall_exclude.py"
 expected_output = "fgraph shortfall, with about.exclude set to the path of the package plumbing, lists no package under package-no-term for it and names no module under an excluded path, a term whose only module is under one is listed under term-no-module; src/flowgraph/shortfall/modules.py reads the modules with the paths left out; tests/functional/test_shortfall_exclude.py observes it."
 created = 2026-12-23 15:24:13+00:00
+started = 2026-12-23 15:29:07+00:00
 
 [[tasks]]
 id = "T-2335"

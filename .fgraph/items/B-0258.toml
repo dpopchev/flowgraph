@@ -1,0 +1,17 @@
+id = "B-0258"
+state = "backlog"
+title = "The teams and releases guide and the help of fgraph release say the same of a landed Story with no answer of fgraph verify"
+description = "From an inbox note of the coordinator session of the repository myclaude of 2026-12-23, sent on the word of the developer (pick file) after a read-only review of the pages of flowgraph against the rules and skills of myclaude on fgraph 0.76.0; filed as the sender wrote it. Which text is right was not tested by the sender: no release was run. myclaude filed its own Story on the wording of the help. The draft runs a release in a throwaway repository for each case (a landed Story with no answer that no earlier release let through; one an earlier release let through) and the page and the help are made to say what the program does; a test reads the sentence of the guide and compares it with the program, as tests/functional/test_pages_agree_with_program.py does. Left out: any change to what fgraph release does."
+about = [
+    "release",
+    "answer",
+    "story",
+]
+complexity = "low"
+created = 2026-12-23 07:56:01+00:00
+
+[criterion]
+observed = "docs/guides/teams-and-releases.md, Step 3 (lines 137-138), says \"A release counts the work that has an answer, and refuses the work that has none.\"; the help of fgraph release says \"A Story an earlier release let through with no answer of fgraph verify is named on a line of its own, with the command that answers it, and does not hold the release.\" A session that reads the guide plans a release the other way than one that reads the help."
+expected = "docs/guides/teams-and-releases.md and the help of fgraph release say the same thing about a landed Story that holds no answer of fgraph verify: whichever of the two the program does; if the guide is right for a Story no earlier release let through and the help for one an earlier release let through, both are kept and each says which case it speaks of."
+steps = "Read lines 137-138 of docs/guides/teams-and-releases.md beside the output of fgraph release --help."
+seen_on = "0.76.0"

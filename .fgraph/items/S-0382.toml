@@ -76,3 +76,16 @@ about = [
 supersedes = [
     "S-0382#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The three lists the pages keep by hand are held by tests since U-0156 (4a1625f3e, 2026-12-23): the keys the tools config_set and config_unset refuse on the three pages, the kinds of a word refused for a dash and the reads of the server on the reference page, each compared with the program, and the list of the flags no tool takes, which gained the option of the record folder. Each list agreed with the program when the tests were written. Left as noted before: quoting on a page the refusals of the tool place and the dash refusals docs/agents.md does not quote, and the words a guide uses before it says them (U-0133#5)."
+noted = 2026-12-23 10:16:48+00:00
+side = "project"
+about = [
+    "mcp-server",
+    "configuration",
+]
+supersedes = [
+    "S-0382#2",
+]

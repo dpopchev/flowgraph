@@ -38,3 +38,12 @@ description = "Changes src/flowgraph/across/term_mermaid.py (its import of Relat
 check = "uv run pytest -q tests/across/test_term_mermaid_relation.py"
 expected_output = "src/flowgraph/across/term_mermaid.py takes its two edge kinds from the members of RelationKind, so its module spells neither word."
 created = 2026-12-23 09:43:41+00:00
+
+[[tasks]]
+id = "T-2328"
+state = "backlog"
+title = "Type the kind and the mark of a held line by LineKind and LineMark"
+description = "Changes src/flowgraph/held/knowledge_file.py (the typing import of Literal goes; kind is LineKind and mark is LineMark | None, both imported from flowgraph.knowledge; the three match cases are LineKind.FINDING, LineKind.DECISION and LineKind.DEVIATION); tests/held/test_knowledge_file_words.py (new: the field kind is LineKind, the field mark is LineMark or None, and a held kind or mark that is another word is refused with the line it had before).; tests/test_criterion_parts_written_once.py (the entry of its table of allowed words for the module of the held knowledge file, the word decision, is taken out, that module writing the word no more). Read only: src/flowgraph/knowledge/words.py. It changes no printed text: a held file with another word is refused with the same line as before, and no doc shows that line. Failing under the sample edit (the whole patch, one suite run): none.\nOut of bounds: every other file of the repository."
+check = "uv run pytest -q tests/held/test_knowledge_file_words.py"
+expected_output = "src/flowgraph/held/knowledge_file.py types the kind of a held knowledge line by LineKind and its mark by LineMark, and no Literal of their words remains in it."
+created = 2026-12-23 09:43:45+00:00

@@ -29,3 +29,12 @@ description = "Changes src/flowgraph/term/relation.py (new: RelationKind, a StrE
 check = "uv run pytest -q tests/term/test_relation_kind.py"
 expected_output = "src/flowgraph/term/relation.py holds RelationKind, a StrEnum of the two words is-a and part-of, and KINDS, its members in order."
 created = 2026-12-23 09:43:36+00:00
+
+[[tasks]]
+id = "T-2327"
+state = "backlog"
+title = "Read the Mermaid relation kinds from RelationKind"
+description = "Changes src/flowgraph/across/term_mermaid.py (its import of RelationKind from flowgraph.term.relation replaces the two quoted words: the pairs of kind and targets become (RelationKind.IS_A, term.is_a) and (RelationKind.PART_OF, term.part_of), so the printed edges read is-a and part-of as before); tests/across/test_term_mermaid_relation.py (new: the module writes no relation word as a quoted word). Read only: src/flowgraph/term/relation.py, src/flowgraph/term/model.py. It changes no printed text: the flowchart of fgraph terms --format mermaid is the same, and no doc shows its edge lines. Failing under the sample edit (the whole patch, one suite run): none.\nOut of bounds: every other file of the repository."
+check = "uv run pytest -q tests/across/test_term_mermaid_relation.py"
+expected_output = "src/flowgraph/across/term_mermaid.py takes its two edge kinds from the members of RelationKind, so its module spells neither word."
+created = 2026-12-23 09:43:41+00:00

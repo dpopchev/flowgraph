@@ -135,7 +135,16 @@ fgraph complete T-0001 --commit "$(git rev-parse --short HEAD)"
 Back in the checkout of main, `fgraph land` merges the branch. Because `delivery.push` is on, it
 pushes main to the remote too, and says so. It prints the When and the Then of the criterion: run
 that, and keep your answer with `fgraph verify`, yes or no. A release counts the work that has an
-answer, and refuses the work that has none.
+answer, and refuses the work that has none, of any kind that takes an answer of `fgraph verify`:
+a work item with no answer holds the release. The exception is a Story whose When is the release
+command itself, such as `fgraph release --yes`: the release that tags it lets it through, and a
+later release names it on a line of its own, without holding the release, until an answer is kept
+with `fgraph verify`.
+
+That state is reached with fgraph alone: land a Story whose When is `fgraph release --yes`, then
+run `fgraph release --yes`, which tags it and lets it through; land a second Story and answer it
+with `fgraph verify`, yes or no; and run `fgraph release`, whose plan names the first Story on a
+line of its own with the command that answers it.
 
 ```sh
 cd - > /dev/null

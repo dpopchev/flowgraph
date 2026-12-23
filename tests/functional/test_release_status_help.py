@@ -53,6 +53,10 @@ def test_the_help_of_release_says_that_story_does_not_hold_the_release(released:
     assert "and does not hold the release" in released
 
 
+def test_the_help_of_release_says_the_story_it_names_has_a_when_that_tags(released: str) -> None:
+    assert "whose When opens with the command that tags, as fgraph release --yes" in released
+
+
 def test_the_help_of_status_names_in_progress(statused: str) -> None:
     assert "After In Progress it lists" in statused
 

@@ -74,3 +74,21 @@ about = [
 supersedes = [
     "B-0260#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The criterion a work item realizes is amended once it is started or blocked too, with its deviation, in its worktree: fgraph amend ID --realizes N or none --deviation TEXT changes it and fgraph show reads it at once; a place past the criteria of its Feature is refused with the line of the Backlog, a Risk is refused it started as in Backlog, and a completed work item is not amended. An amend never prints amended and leaves a part it was given as it was. The parts of the Backlog alone stay the complexity, the parent and what it depends on. Why: an amend with a deviation is how the record changes a started work item, and the refusal of the criteria of a Feature names pointing the work item at another criterion as its remedy (B-0245#1), which did nothing for a started one, the amend skipping the part in silence (seen by a session of another repository on 0.76.0). Not taken: refusing the amend, which would leave a started work item with a wrong criterion only to be landed or removed. Decided by the developer on 2026-12-23 (yes); noted by the coordinator at the landing of B-0260."
+noted = 2026-12-23 09:07:04+00:00
+mark = "standing"
+side = "process"
+about = [
+    "work-item",
+    "criterion",
+    "feature",
+]
+governs = [
+    "src/flowgraph/work_item/amend.py",
+]
+supersedes = [
+    "B-0260#2",
+]

@@ -1,5 +1,5 @@
 id = "U-0149"
-state = "started"
+state = "completed"
 title = "Every argument of a tool of fgraph mcp that takes a closed set of words is typed by its Enum, with the listed tools at the size they have"
 description = "From the open finding U-0142#2 and its measurement of 2026-12-22 (sonnet-u0142, read-only, samples kept as patches in the scratch folder of the session): an argument typed by an Enum grows the listed tools by about 143 characters a tool, since each tool carries its own definitions and the docstring of the Enum, about 2600 for all against a ceiling with no room; with the reference resolved inline where the tool is listed (about 15 lines in the module that lists the tools) the size is the same to the byte, measured on place, note and knowledge, and the refusal of a wrong word is unchanged. TermOf and Category are plain Enums today and become StrEnums first, since the commands are built from the word of the member. Governed by U-0143#1 (a closed set is one Enum) and B-0154#2 (the ceiling of the listed tools). Filed as the finding says, once the measurement showed the size holds; the developer asked for the measurement on 2026-12-22 (go with all suggestions). Left out: the edge models of the held files; the kind and mark of a knowledge line in the file itself; any new argument."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "medium"
 created = 2026-12-22 16:35:31+00:00
 started = 2026-12-23 03:43:21+00:00
+completed = 2026-12-23 04:10:09+00:00
 agent = "sonnet-u0149"
+commit = "eee62036b"
 depends_on = [
     "U-0143",
 ]

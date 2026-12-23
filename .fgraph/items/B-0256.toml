@@ -1,5 +1,5 @@
 id = "B-0256"
-state = "started"
+state = "completed"
 title = "The refusal of a part a Feature does not take lists the parts with or before the last, as that of a Story does"
 description = "Met by the draft of U-0153 (sonnet-u0153, 2026-12-23) and run by the coordinator on 0.74.1 from an empty repository: the same amend of a Story prints \"S-0001 has no observed, expected, steps or seen_on: it states a Given / When / Then\", with or before the last part, and the line of a Feature joins the parts with commas alone. Left out: the word seen_on, which both lines write with an underscore where the flag is --seen-on; the developer decides whether a refusal names the part or the flag."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-23 01:03:10+00:00
 started = 2026-12-23 01:49:50+00:00
+completed = 2026-12-23 02:23:20+00:00
 agent = "haiku-b0256"
+commit = "36eebfb78"
 filed_during = "U-0153"
 
 [criterion]

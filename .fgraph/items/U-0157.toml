@@ -61,10 +61,11 @@ commit = "e226615647b42667c0bb56c6772c649b72af2d03"
 
 [[tasks]]
 id = "T-2329"
-state = "backlog"
+state = "started"
 title = "Guard the relation and the knowledge words against a second spelling"
 description = "Changes tests/test_closed_words_one_home.py (new: no module of src/flowgraph but src/flowgraph/term/relation.py writes is-a or part-of as a quoted word; src/flowgraph/held/knowledge_file.py holds no Literal). This is the last Task of U-0157 and its commit runs the gate, so it also names the files the earlier Tasks change, all of them in the working tree at its commit: src/flowgraph/term/relation.py (new, Task 1); src/flowgraph/term/model.py (Task 1); tests/bench/synthetic.py (Task 1); tests/term/test_relation_kind.py (new, Task 1); src/flowgraph/across/term_mermaid.py (Task 2); tests/across/test_term_mermaid_relation.py (new, Task 2); src/flowgraph/held/knowledge_file.py (Task 3); tests/held/test_knowledge_file_words.py (new, Task 3); tests/test_criterion_parts_written_once.py (Task 3). It changes no printed text. Failing under the sample edit (the whole patch, one suite run): none.\nOut of bounds: every other file of the repository."
 check = "uv run pytest -q tests/test_closed_words_one_home.py"
 guard = true
 expected_output = "tests/test_closed_words_one_home.py holds the test that fails when a module but src/flowgraph/term/relation.py writes a relation word as a quoted word, or when the held knowledge file writes a Literal."
 created = 2026-12-23 09:43:49+00:00
+started = 2026-12-23 09:50:15+00:00

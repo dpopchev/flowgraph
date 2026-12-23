@@ -14,6 +14,11 @@ agent = "haiku-b0256"
 commit = "36eebfb78"
 filed_during = "U-0153"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at 36eebfb78 on 2026-12-23, the steps of the Bug in an empty throwaway repository with real git. fgraph amend F-0001 --observed o --expected e --steps s --seen-on 0.3.0: exit 2, the usage line, then \"fgraph: error: F-0001 has no observed, expected, steps or seen_on: a Feature is amended by its title, its description, its criteria and its terms\", the expected line. Beside it: two parts read \"F-0001 has no given or then: ...\"; one part reads as before, \"F-0001 has no steps: ...\"; the same amend of a Story is unchanged, exit 2, \"S-0001 has no observed, expected, steps or seen_on: it states a Given / When / Then\". The gate of the landing passed."
+on = 2026-12-23 02:23:58+00:00
+
 [criterion]
 observed = "fgraph amend F-0001 --observed o --expected e --steps s --seen-on 0.3.0 exits 2 and prints, after a usage line: fgraph: error: F-0001 has no observed, expected, steps, seen_on: a Feature is amended by its title, its description, its criteria and its terms"
 expected = "fgraph amend F-0001 --observed o --expected e --steps s --seen-on 0.3.0 exits 2 and prints, after a usage line: fgraph: error: F-0001 has no observed, expected, steps or seen_on: a Feature is amended by its title, its description, its criteria and its terms"

@@ -10,6 +10,7 @@ from flowgraph.criterion.comparison import Chosen, Comparison
 from flowgraph.criterion.failing import Failing
 from flowgraph.criterion.hazard import AnsweredHazard, Hazard
 from flowgraph.criterion.invariants import Invariants
+from flowgraph.criterion.part import CriterionPart
 
 
 @dataclass(frozen=True)
@@ -145,7 +146,11 @@ def make_scenario(given: str, when: str, then: str) -> Scenario:
 
     Raises EmptyPartError naming the first part that is blank.
     """
-    return Scenario(said("given", given), said("when", when), said("then", then))
+    return Scenario(
+        said(CriterionPart.GIVEN, given),
+        said(CriterionPart.WHEN, when),
+        said(CriterionPart.THEN, then),
+    )
 
 
 def make_defect(observed: str, expected: str) -> Defect:
@@ -153,7 +158,7 @@ def make_defect(observed: str, expected: str) -> Defect:
 
     Raises EmptyPartError naming the first part that is blank.
     """
-    return Defect(said("observed", observed), said("expected", expected))
+    return Defect(said(CriterionPart.OBSERVED, observed), said(CriterionPart.EXPECTED, expected))
 
 
 def make_reproduced(observed: str, expected: str, steps: str, seen_on: str) -> Reproduced:
@@ -162,16 +167,16 @@ def make_reproduced(observed: str, expected: str, steps: str, seen_on: str) -> R
     Raises EmptyPartError naming the first part that is blank.
     """
     return Reproduced(
-        said("observed", observed),
-        said("expected", expected),
-        said("steps", steps),
-        said("seen_on", seen_on),
+        said(CriterionPart.OBSERVED, observed),
+        said(CriterionPart.EXPECTED, expected),
+        said(CriterionPart.STEPS, steps),
+        said(CriterionPart.SEEN_ON, seen_on),
     )
 
 
 def make_hypothesis(question: str) -> Hypothesis:
     """The criterion of a Spike; raises EmptyPartError when the question is blank."""
-    return Hypothesis(said("hypothesis", question))
+    return Hypothesis(said(CriterionPart.HYPOTHESIS, question))
 
 
 def make_decision(
@@ -199,4 +204,4 @@ def answered_before(question: str, decision: str) -> Answer:
 
     Raises EmptyPartError when the decision is blank.
     """
-    return Answer(question, said("decision", decision))
+    return Answer(question, said(CriterionPart.DECISION, decision))

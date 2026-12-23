@@ -16,53 +16,79 @@ from flowgraph.criterion.model import (
     Reproduced,
     Scenario,
 )
+from flowgraph.criterion.part import CriterionPart
 
 
 def criterion_parts(criterion: Criterion) -> dict[str, str]:
     """The parts of one text of the criterion by name, in the order they are stated."""
     match criterion:
         case Scenario():
-            return {"given": criterion.given, "when": criterion.when, "then": criterion.then}
+            return {
+                CriterionPart.GIVEN: criterion.given,
+                CriterionPart.WHEN: criterion.when,
+                CriterionPart.THEN: criterion.then,
+            }
         case Invariants() | Cases():
-            return {"given": criterion.given, "when": criterion.when}
+            return {CriterionPart.GIVEN: criterion.given, CriterionPart.WHEN: criterion.when}
         case Defect():
-            return {"observed": criterion.observed, "expected": criterion.expected}
+            return {
+                CriterionPart.OBSERVED: criterion.observed,
+                CriterionPart.EXPECTED: criterion.expected,
+            }
         case Reproduced():
             return {
-                "observed": criterion.observed,
-                "expected": criterion.expected,
-                "steps": criterion.steps,
-                "seen_on": criterion.seen_on,
+                CriterionPart.OBSERVED: criterion.observed,
+                CriterionPart.EXPECTED: criterion.expected,
+                CriterionPart.STEPS: criterion.steps,
+                CriterionPart.SEEN_ON: criterion.seen_on,
             }
         case Failing():
             return {
-                "observed": criterion.observed,
-                "expected": criterion.expected,
-                "test": criterion.test,
-                "seen_on": criterion.seen_on,
+                CriterionPart.OBSERVED: criterion.observed,
+                CriterionPart.EXPECTED: criterion.expected,
+                CriterionPart.TEST: criterion.test,
+                CriterionPart.SEEN_ON: criterion.seen_on,
             }
         case Hypothesis():
-            return {"hypothesis": criterion.question}
+            return {CriterionPart.HYPOTHESIS: criterion.question}
         case Answer():
-            held = {"hypothesis": criterion.question, "decision": criterion.decision}
+            held: dict[str, str] = {
+                CriterionPart.HYPOTHESIS: criterion.question,
+                CriterionPart.DECISION: criterion.decision,
+            }
             if isinstance(criterion.answer, NoReply):
                 return held
-            return {**held, "answer": criterion.answer.value}
+            return {**held, CriterionPart.ANSWER: criterion.answer.value}
         case Comparison():
             return {}
         case Chosen():
-            return {"decision": criterion.decision, "answer": criterion.answer}
+            return {
+                CriterionPart.DECISION: criterion.decision,
+                CriterionPart.ANSWER: criterion.answer,
+            }
         case Hazard():
-            stated = {"trigger": criterion.trigger, "impact": criterion.impact}
-            return {**stated, "response": criterion.response} if criterion.response else stated
+            stated: dict[str, str] = {
+                CriterionPart.TRIGGER: criterion.trigger,
+                CriterionPart.IMPACT: criterion.impact,
+            }
+            return (
+                {**stated, CriterionPart.RESPONSE: criterion.response}
+                if criterion.response
+                else stated
+            )
         case AnsweredHazard():
-            held = {"trigger": criterion.trigger, "impact": criterion.impact}
-            planned = {"response": criterion.response} if criterion.response else {}
+            held: dict[str, str] = {
+                CriterionPart.TRIGGER: criterion.trigger,
+                CriterionPart.IMPACT: criterion.impact,
+            }
+            planned: dict[str, str] = (
+                {CriterionPart.RESPONSE: criterion.response} if criterion.response else {}
+            )
             return {
                 **held,
                 **planned,
-                "decision": criterion.decision,
-                "answer": criterion.answer.value,
+                CriterionPart.DECISION: criterion.decision,
+                CriterionPart.ANSWER: criterion.answer.value,
             }
         case _ as unreachable:
             assert_never(unreachable)
@@ -96,7 +122,10 @@ def criterion_compared(criterion: Criterion) -> dict[str, list[str]]:
     every other form."""
     match criterion:
         case Comparison() | Chosen():
-            return {"options": list(criterion.options), "measures": list(criterion.measures)}
+            return {
+                CriterionPart.OPTIONS: list(criterion.options),
+                CriterionPart.MEASURES: list(criterion.measures),
+            }
         case (
             Scenario()
             | Invariants()

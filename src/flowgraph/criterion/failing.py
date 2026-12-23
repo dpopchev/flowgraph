@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from flowgraph.criterion.blank import said
+from flowgraph.criterion.part import CriterionPart
 
 # The words between the path of a test and its name.
 SEPARATOR = "::"
@@ -41,8 +42,8 @@ def make_failing(observed: str, expected: str, test: str, seen_on: str) -> Faili
     is not PATH::NAME on one line.
     """
     return Failing(
-        said("observed", observed),
-        said("expected", expected),
-        _shaped(said("test", test).strip()),
-        said("seen_on", seen_on),
+        said(CriterionPart.OBSERVED, observed),
+        said(CriterionPart.EXPECTED, expected),
+        _shaped(said(CriterionPart.TEST, test).strip()),
+        said(CriterionPart.SEEN_ON, seen_on),
     )

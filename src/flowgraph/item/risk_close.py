@@ -13,6 +13,7 @@ from datetime import datetime
 from flowgraph.criterion import (
     NO_COMMIT,
     CommitError,
+    CriterionPart,
     Decision,
     DecisionError,
     NoReply,
@@ -60,7 +61,7 @@ def decision_line(decision: Decision, when: datetime, mark: Mark) -> KnowledgeLi
 
     Raises EmptyPartError naming the decision when it is blank.
     """
-    spoken = said("decision", decision.text)
+    spoken = said(CriterionPart.DECISION, decision.text)
     text = (
         spoken if isinstance(decision.answer, NoReply) else f"{spoken} (answer {decision.answer})"
     )

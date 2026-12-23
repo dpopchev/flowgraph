@@ -1,0 +1,28 @@
+id = "S-0401"
+state = "backlog"
+title = "The help of fgraph about and of fgraph complete says what --domains lists and which answers a Risk takes"
+description = "From the review of the features, the tools of fgraph mcp and the pages the developer asked for on 2026-12-23 (sonnet-f0063): the help of fgraph about says of --domains the domains, the homes, the classes with their fields and the listing with no term, and nothing of what F-0063 added after (states and run by, relates and related by, a relation held in a field, folders of text, about.regions); the help of fgraph complete says of --answer \"the yes or no of a hypothesis, or one of its options\" and never names the answers of a Risk, though its first lines say a Risk is completed by its answer. The words of the help are few: one or two lines for each, the pages hold the rest. If a page or a test quotes either help text, it changes with it, and the draft says so. The descriptions of the tools of fgraph mcp are not changed, so the listed tools keep their size. Filed by the rule of a finding made while working. Left out: any change to what the commands do; the pages, which are the Upkeep filed beside this item."
+about = [
+    "domain",
+    "risk",
+    "answer",
+]
+complexity = "low"
+created = 2026-12-23 05:54:38+00:00
+filed_during = "S-0400"
+
+[criterion]
+given = "fgraph on main after S-0400, in any folder, and a record with a Risk in Backlog that holds no Task"
+when = "the help of a command is asked, or a Risk is completed with a word that is no answer"
+
+[[criterion.cases]]
+input = "fgraph about --help"
+output = "the text of --domains names, beside the domains, the homes and the classes with their fields it names today, the states of the term with the commands that run them, what relates it to another term by a function or by a field, a folder of text as a domain, and the key about.regions that lists the regions"
+
+[[criterion.cases]]
+input = "fgraph complete --help"
+output = "the text of --answer names the four answers of a Risk, resolved, mitigated, accepted and occurred, beside the yes or no of a hypothesis and one of its options"
+
+[[criterion.cases]]
+input = "fgraph complete R-0001 --answer maybe --decision TEXT"
+output = "refused as today, exit 2, with the line of the four answers, the same four words in the same order as the help names them"

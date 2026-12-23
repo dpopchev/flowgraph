@@ -52,12 +52,13 @@ commit = "d93045a0cd07b83483d2ded7191f44faf46bf95e"
 
 [[tasks]]
 id = "T-2335"
-state = "backlog"
+state = "started"
 title = "Leave the excluded paths out of both states of fgraph shortfall --since"
 description = "Makes fgraph shortfall --since REF read neither the files of the state now nor those of the state at REF that lie under an excluded path: the files now are listed by git as before and filtered, the tree at REF is filtered by the same rule, so a package added under an excluded path since REF is no new gap and a term whose module sits under one is a gap on both sides, never a new one made by the key alone. With the key not set it prints what it printed. No doc shows the text printed with the key set; the sentence that tells it is carried by the last Task.\nChanges: src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/since.py, src/flowgraph/parser/views.py, tests/functional/test_shortfall_since_exclude.py.\nExisting tests that fail under the sample edit of this Task: none.\nRead only: src/flowgraph/development/tree_git.py, mk/python.mk.\nOut of bounds: the tool shortfall of fgraph mcp takes no since, as before; the gate of mk/python.mk is not changed."
 check = "uv run pytest -q tests/functional/test_shortfall_since_exclude.py"
 expected_output = "fgraph shortfall --since main, with about.exclude set to the path of a package added since main, names no new gap for it and exits 0 with no new gap since main; src/flowgraph/shortfall/since.py reads both states with the excluded paths left out; tests/functional/test_shortfall_since_exclude.py observes it."
 created = 2026-12-23 15:24:17+00:00
+started = 2026-12-23 15:31:42+00:00
 
 [[tasks]]
 id = "T-2336"

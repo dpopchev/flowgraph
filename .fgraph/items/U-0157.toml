@@ -78,3 +78,20 @@ created = 2026-12-23 09:43:49+00:00
 started = 2026-12-23 09:50:15+00:00
 completed = 2026-12-23 10:16:40+00:00
 commit = "b370fd78f878d29257208bedb1f0ae65138cd275"
+
+[[knowledge]]
+kind = "decision"
+text = "The two relation words of a term, is-a and part-of, are the members of the StrEnum RelationKind of src/flowgraph/term/relation.py and no other module of the source writes one as a quoted word; the kind and the mark of a held knowledge line are typed by LineKind and LineMark of src/flowgraph/knowledge/words.py, with no Literal; this applies U-0143#1, and tests/test_closed_words_one_home.py fails a second spelling. Why: the review of the open findings found the two sets still written twice after the Enum items (U-0147#2, U-0145#1). The Enum has a module of its own since the model of a term would pass 250 lines with it. A text a command prints that holds the words, as a refusal, stays text. Not taken: reusing the kinds of an edge of the graph, which spell the words with a space and are another set. Decided by the coordinator on 2026-12-23 at the landing of U-0157, under the rule of the developer of 2026-12-22 (U-0143#1)."
+noted = 2026-12-23 10:23:36+00:00
+mark = "standing"
+side = "project"
+about = [
+    "relation",
+    "knowledge-line",
+    "model",
+]
+governs = [
+    "src/flowgraph/term/relation.py",
+    "src/flowgraph/held/knowledge_file.py",
+    "tests/test_closed_words_one_home.py",
+]

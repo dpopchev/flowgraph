@@ -8,10 +8,17 @@ from collections.abc import Iterable
 
 from flowgraph.criterion import OpenCriterion
 from flowgraph.knowledge import UNMARKED, KnowledgeKind, KnowledgeLine, Mark, make_knowledge_line
-from flowgraph.parent import NO_CRITERION, STANDALONE, Parent, Realizes
+from flowgraph.parent import NO_CRITERION, STANDALONE, CriterionPlace, Parent, Realizes
 from flowgraph.record import Now
+from flowgraph.task import StateName
 from flowgraph.work_item.agent import NO_AGENT, Handed
-from flowgraph.work_item.amend import Amendment, CheckMove, CheckRealizes, amended_work_item
+from flowgraph.work_item.amend import (
+    Amendment,
+    CheckMove,
+    CheckRealizes,
+    CheckSynced,
+    amended_work_item,
+)
 from flowgraph.work_item.complexity import Complexity
 from flowgraph.work_item.external_name import ExternalName
 from flowgraph.work_item.handed import handed_started_work_item
@@ -25,6 +32,7 @@ from flowgraph.work_item.model import make_work_item, noted_work_item
 from flowgraph.work_item.moves import started_work_item
 from flowgraph.work_item.ports import FindWorkItemRows, LoadWorkItem, SaveWorkItem
 from flowgraph.work_item.removal import removed_work_item
+from flowgraph.work_item.state import IN_PROGRESS, state_name
 
 
 def add_work_item(
@@ -97,6 +105,10 @@ def remove_work_item(
     save_work_item(removed_work_item(load_work_item(item_id), reason, now(), superseded_by, line))
 
 
+def _synced_unasked(item_id: WorkItemId, state: StateName, parent: Parent) -> None:
+    """The check of a caller that reads no main: it asks nothing."""
+
+
 def amend_work_item(
     *,
     item_id: WorkItemId,
@@ -105,13 +117,15 @@ def amend_work_item(
     save_work_item: SaveWorkItem,
     check_move: CheckMove,
     check_realizes: CheckRealizes,
+    check_synced: CheckSynced = _synced_unasked,
     deviation: KnowledgeLine | None = None,
 ) -> None:
     """Rewrite the parts the amendment names of the work item of that id and save it whole.
 
     A parent named that is not the one it has is a move, checked through check_move before the
-    save; a criterion named is checked through check_realizes after it. A started or blocked
-    item is amended with its deviation, kept on it in the same save. Raises
+    save; a criterion named is checked through check_realizes after it, and for a started or
+    blocked item through check_synced before. It is amended with its deviation, kept on it in the
+    same save. Raises
     WorkItemNotFoundError when the record holds no such item, NoPartError when the
     amendment names no part, EmptyPartError when the title or a part of the criterion is blank,
     DeviationError when the deviation is missing or given for one in Backlog,
@@ -122,6 +136,8 @@ def amend_work_item(
     amended = amended_work_item(was, amendment, deviation)
     if amended.parent != was.parent:
         check_move(item_id, was.parent, amended.parent)
+    if isinstance(amendment.realizes, CriterionPlace) and state_name(was) in IN_PROGRESS:
+        check_synced(item_id, state_name(was), amended.parent)
     if amendment.realizes is not None:
         check_realizes(amended.parent, amended.realizes)
     save_work_item(amended)

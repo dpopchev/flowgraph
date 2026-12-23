@@ -776,7 +776,22 @@ fgraph amend F-0001 --criterion "A buyer pays by card" --criterion "A buyer gets
 
 A started work item reads `is started for criterion 2, A buyer pays by card --
 that text moves to place 1; point it at none first with its deviation, then,
-after fgraph sync in its worktree, at that place`.
+after fgraph sync in its worktree, at that place`. That text is asked before a
+place past the end: a work item on the last criterion, whose place falls off
+the end while its text stays in the list, is told the place the text moves to
+too, and only one whose text is gone gets the line above, `point it at another
+criterion first`.
+
+A started or blocked work item is pointed at a place from its worktree only
+while the criteria of its Feature there are those main holds, as
+`fgraph sync` leaves them. When main amended the Feature since, the amend is
+refused, exit 2, with nothing written, and the line names the sync; `--realizes
+none` is let by with no sync, and so is an amend run on main.
+
+```sh
+fgraph amend S-0001 --realizes 2 --deviation "pointed"
+# fgraph: error: S-0001 is started: the criteria of F-0001 in its worktree are behind main -- run fgraph sync in its worktree first
+```
 
 A Feature file without a state line reads as a Feature in Backlog: every
 Feature written before it had a state is such a file. `fgraph status` and

@@ -13,7 +13,7 @@ from flowgraph.criterion import Hazard, said
 from flowgraph.knowledge import KnowledgeLine
 from flowgraph.parent import NO_CRITERION, Parent, Realizes, realizes_under
 from flowgraph.relation import with_depends_on
-from flowgraph.task import StartedAlreadyError, TaskPart, completed_already
+from flowgraph.task import StartedAlreadyError, StateName, TaskPart, completed_already
 from flowgraph.work_item.amend_criterion import (
     NoSuchPartError,
     amended_criterion,
@@ -83,6 +83,10 @@ CheckMove = Callable[[WorkItemId, Parent, Parent], None]
 # Check that the Feature has the criterion named; raises RealizesError naming the Feature and
 # the count of its criteria.
 CheckRealizes = Callable[[Parent, Realizes], None]
+
+# Check that the Feature the started or blocked work item of that id, in that state, is under
+# has the criteria main holds; raises RealizesError naming fgraph sync.
+CheckSynced = Callable[[WorkItemId, StateName, Parent], None]
 
 
 # The parts of an amendment that only a Task states.

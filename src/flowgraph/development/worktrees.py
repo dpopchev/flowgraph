@@ -21,6 +21,8 @@ from pathlib import Path
 from flowgraph.development.branch import MAIN
 from flowgraph.development.commit import OpenGit, kept_in
 from flowgraph.development.scope import scope_of, worktree_of_item
+from flowgraph.feature import FeatureState
+from flowgraph.parent import FeatureId
 from flowgraph.record.lock import LockRecord
 from flowgraph.store.inbox import read_inbox
 from flowgraph.store.store import HELD_KINDS, OpenStore, Store
@@ -140,7 +142,8 @@ def across_worktrees(store: Store, record: Path, open_git: OpenGit, open_store: 
     Its load_written loads a work item whole as that worktree holds it, under the same rule; it
     is not conditioned on the state, since its caller asks it only for a work item started or
     blocked. Its load_work_item itself stays the copy of the record, which the landing and the
-    save of scope.py read.
+    save of scope.py read. Its load_main_feature loads a Feature from the record of main, and
+    from the record itself where there is none: on main, or with no work tree on main.
     """
 
     def find_task_ids() -> list[str]:
@@ -197,6 +200,10 @@ def across_worktrees(store: Store, record: Path, open_git: OpenGit, open_store: 
         home = record_of_main(record, open_git)
         return None if home is None else open_store(home)
 
+    def load_main_feature(feature_id: FeatureId) -> FeatureState:
+        main = main_store()
+        return (store if main is None else main).features.load_feature(feature_id)
+
     def load_term(name: str) -> Term:
         main = main_store()
         return (store if main is None else main).terms.load_term(name)
@@ -218,5 +225,6 @@ def across_worktrees(store: Store, record: Path, open_git: OpenGit, open_store: 
         find_work_item_rows=find_work_item_rows,
         find_work_item_detail=find_work_item_detail,
         load_written=load_written,
+        load_main_feature=load_main_feature,
         find_inbox=find_inbox,
     )

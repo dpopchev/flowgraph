@@ -23,54 +23,72 @@ seen_on = "4171f6fff"
 
 [[tasks]]
 id = "T-2341"
-state = "backlog"
+state = "completed"
 title = "Check a text that moves before a place past the end in check_realized_kept"
 description = "In check_realized_kept, ask whether the text of a work item in Backlog, started or blocked is still in the new list at another place before asking whether its place is past the end, so a work item on the last criterion whose place falls off the end while its text stays is told 'that text moves to place N; point it at none first ...' with the ending naming fgraph sync for a started or blocked one (B-0262#2); a text that is gone keeps the line 'point it at another criterion first' of B-0245#1. The refusal of a moved text is worded by a new function moved_line of the same file, as the file stays under 250 lines. Files changed: src/flowgraph/feature/realizes.py and the new test file tests/feature/test_feature_realized_past_end.py. Read only: tests/feature/test_feature_realized_moved.py, tests/feature/test_feature_realized_kept.py and tests/feature/test_feature_realized_sync_way.py, which keep passing. The line is shown in docs/reference.md and docs/domain-model.md, changed by the last Task. Failing tests under the sample edit: none; every test file of tests/ passed with the whole sample applied."
 check = "uv run pytest -q tests/feature/test_feature_realized_past_end.py"
 expected_output = "A work item on the last criterion whose text stays in the list at an earlier place is refused with the line that names its new place and the way out, written once in src/flowgraph/feature/realizes.py and shown by tests/feature/test_feature_realized_past_end.py"
 created = 2026-12-23 19:27:11+00:00
+started = 2026-12-23 19:28:25+00:00
+completed = 2026-12-23 19:29:49+00:00
+commit = "a262031921257923cf749aaff1dd81f727b1d720"
 
 [[tasks]]
 id = "T-2342"
-state = "backlog"
+state = "completed"
 title = "Add check_synced to src/flowgraph/feature/realizes.py"
 description = "Add check_synced(load_here, load_main, item, state, parent) to src/flowgraph/feature/realizes.py: the functional core does no read, so both Features come through the two load callables it is given. It raises RealizesError with the line 'S-0001 is started: the criteria of F-0001 in its worktree are behind main -- run fgraph sync in its worktree first' (blocked for a blocked work item) when the criteria differ. It asks nothing, and loads nothing, for a work item under no Feature or when load_main is None; it lets by a main that holds no such Feature, raising FeatureNotFoundError, since the check of the place against the Feature here then stands alone. Files changed: src/flowgraph/feature/realizes.py and the new test file tests/feature/test_feature_criteria_synced.py. Read only: src/flowgraph/feature/model.py. Nothing reads check_synced yet. The line is shown in docs/reference.md, changed by the last Task. Failing tests under the sample edit: none; the test file is new."
 check = "uv run pytest -q tests/feature/test_feature_criteria_synced.py"
 expected_output = "check_synced in src/flowgraph/feature/realizes.py refuses, as a RealizesError naming the work item, its state, the Feature and fgraph sync, the criteria of a Feature in a worktree that differ from those main holds, shown by tests/feature/test_feature_criteria_synced.py"
 created = 2026-12-23 19:27:15+00:00
+started = 2026-12-23 19:29:53+00:00
+completed = 2026-12-23 19:31:22+00:00
+commit = "a11227bb54bbf91b9a0b90fe5b8c0389bef28a67"
 
 [[tasks]]
 id = "T-2343"
-state = "backlog"
+state = "completed"
 title = "Add load_main_feature to the store composed across the worktrees"
 description = "Add the field load_main_feature, a LoadFeature or None as load_written is, to Store in src/flowgraph/store/store.py, None by default. In across_worktrees of src/flowgraph/development/worktrees.py set it to a load that opens the record of main as main_store does for the terms (record_of_main) and loads the Feature from it, and from the store itself when there is no record of main: on main, on a branch no work item owns, or with no work tree on main. src/flowgraph/store/store.py is at exactly 250 lines and must not grow: the docstring of Store gives the line the field takes. Files changed: src/flowgraph/store/store.py, src/flowgraph/development/worktrees.py and the new test file tests/development/worktrees/test_main_feature.py. Read only: src/flowgraph/feature/model.py and tests/development/worktrees/test_started_load.py. No command prints a different text and no doc shows this field's text beyond the last Task. Failing tests under the sample edit: none; the test file is new."
 check = "uv run pytest -q tests/development/worktrees/test_main_feature.py"
 expected_output = "load_main_feature of the Store in src/flowgraph/store/store.py, set by across_worktrees in src/flowgraph/development/worktrees.py to load a Feature from the record of main, and from the record itself on main or with no work tree on main, shown by tests/development/worktrees/test_main_feature.py"
 created = 2026-12-23 19:27:19+00:00
+started = 2026-12-23 19:31:26+00:00
+completed = 2026-12-23 19:33:43+00:00
+commit = "24bbc2d2c4f78da4e837bbf5a4c7cee14bd3b22a"
 
 [[tasks]]
 id = "T-2344"
-state = "backlog"
+state = "completed"
 title = "Ask check_synced in amend_work_item for a place given to a started work item"
 description = "Define CheckSynced in src/flowgraph/work_item/amend.py, a callable of the id, the state and the parent of the work item, export it from src/flowgraph/work_item/__init__.py and give amend_work_item in src/flowgraph/work_item/commands.py the keyword check_synced, which by default asks nothing so the callers that read no main stay as they are. It is asked, after the refusals of amended_work_item and the check of a move, when the amendment gives a place (not none) to a work item that is started or blocked; never for none, for Backlog, or for another part. A refusal of the check saves nothing. Files changed: src/flowgraph/work_item/amend.py, src/flowgraph/work_item/commands.py, src/flowgraph/work_item/__init__.py and the new test file tests/work_item/test_work_item_amend_synced.py. Read only: tests/work_item/test_work_item_amend_realizes.py, tests/work_item/test_work_item_amend_started.py and tests/work_item/test_work_item_amend_parent.py, which keep passing unchanged. No doc shows a text this Task prints. Failing tests under the sample edit: none; the test file is new."
 check = "uv run pytest -q tests/work_item/test_work_item_amend_synced.py"
 expected_output = "amend_work_item in src/flowgraph/work_item/commands.py asks a CheckSynced, defined in src/flowgraph/work_item/amend.py, for a place given to a started or blocked work item before the save, shown by tests/work_item/test_work_item_amend_synced.py"
 created = 2026-12-23 19:27:24+00:00
+started = 2026-12-23 19:33:47+00:00
+completed = 2026-12-23 19:36:51+00:00
+commit = "4e37031d37374be1966fdcbcda50f05359f5ac76"
 
 [[tasks]]
 id = "T-2345"
-state = "backlog"
+state = "completed"
 title = "Refuse the place of a started work item while its worktree is behind main in amend_item"
 description = "In amend_item of src/flowgraph/item/commands.py pass check_synced, check_synced of src/flowgraph/feature/realizes.py bound to store.features.load_feature and store.load_main_feature, to amend_work_item. src/flowgraph/item/commands.py is at exactly 250 lines and must not grow: the docstring of amend_item gives the line the argument takes. The amend of none in the worktree, the amend of a place after fgraph sync, and the amend of a place of a work item in Backlog on main are as before. The new test file runs it end to end on the fake of git: tests/functional/test_amend_started_realizes_synced.py. Files changed: src/flowgraph/item/commands.py and the new test file tests/functional/test_amend_started_realizes_synced.py. Read only: tests/functional/test_sync.py, tests/functional/command.py and tests/functional/fake_git.py. The line is shown in docs/reference.md, changed by the last Task. Failing tests under the sample edit: none; every existing test file passed with the whole sample applied."
 check = "uv run pytest -q tests/functional/test_amend_started_realizes_synced.py"
 expected_output = "fgraph amend ID --realizes N run in the worktree of a started or blocked work item exits 2 with nothing written and the line of check_synced while the criteria of its Feature there differ from those of main, from amend_item in src/flowgraph/item/commands.py, shown by tests/functional/test_amend_started_realizes_synced.py"
 created = 2026-12-23 19:27:28+00:00
+started = 2026-12-23 19:36:55+00:00
+completed = 2026-12-23 19:38:55+00:00
+commit = "83432f6951f76ead2257d8275fd6da342c52aa6b"
 
 [[tasks]]
 id = "T-2346"
-state = "backlog"
+state = "completed"
 title = "Describe the check of the place against main in docs/reference.md and docs/domain-model.md"
 description = "Write in docs/reference.md, beside the lines of an amend of the criteria of a Feature, that a text that moves is asked before a place past the end, and that a started or blocked work item is pointed at a place from its worktree only while the criteria of its Feature there are those main holds, with the line a run prints; none is let by with no sync and an amend on main is as before. Write in docs/domain-model.md, at the realizes of a work item, check_synced and load_main_feature, and at the check of the criteria that the text that moves is asked first (B-0263). Files changed: docs/reference.md and docs/domain-model.md, and those of the earlier Tasks, so a failure of the gate in one of them is fixed and committed in this Task: src/flowgraph/feature/realizes.py, src/flowgraph/store/store.py, src/flowgraph/development/worktrees.py, src/flowgraph/work_item/amend.py, src/flowgraph/work_item/commands.py, src/flowgraph/work_item/__init__.py, src/flowgraph/item/commands.py, tests/feature/test_feature_realized_past_end.py, tests/feature/test_feature_criteria_synced.py, tests/development/worktrees/test_main_feature.py, tests/work_item/test_work_item_amend_synced.py and tests/functional/test_amend_started_realizes_synced.py. Read only: tests/functional/test_pages_agree_with_program.py. Failing tests under the sample edit: none; the page tests passed with the whole sample applied."
 check = "grep -q 'in its worktree are behind main -- run fgraph sync in its worktree first' docs/reference.md && grep -q 'load_main_feature' docs/domain-model.md"
 expected_output = "docs/reference.md names the line of a place amended in a worktree behind main and the order of the two checks, and docs/domain-model.md names check_synced and load_main_feature, in the words a run of the program prints"
 created = 2026-12-23 19:27:33+00:00
+started = 2026-12-23 19:38:58+00:00
+completed = 2026-12-23 19:49:22+00:00
+commit = "72ab6c758d2dceeec954f36b93556a9d15d32454"

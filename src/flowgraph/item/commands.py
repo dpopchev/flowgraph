@@ -11,7 +11,7 @@ from functools import partial
 from flowgraph import work_item
 from flowgraph.criterion import OpenCriterion
 from flowgraph.feature.move import check_move
-from flowgraph.feature.realizes import check_realized
+from flowgraph.feature.realizes import check_realized, check_synced
 from flowgraph.item.happened import Happened
 from flowgraph.item.id import (
     ItemId,
@@ -158,10 +158,9 @@ def amend_item(
 ) -> Written:
     """Rewrite the parts named of the work item of that id; what the write says.
 
-    A started work item is amended with its deviation, kept on it in the same save. A parent
-    named puts it under that Feature or takes it out of the one it is under, both in Backlog; its
-    entry in the queue stays. Raises ItemIdError naming the Feature too when the text is the id
-    of no kind, or the refusal of the amend or of the move.
+    A started work item is amended with its deviation, kept on it in the same save, its criterion
+    only while its Feature here is as main holds it. A parent named puts it under that Feature
+    or takes it out of one, in Backlog. Raises ItemIdError or the refusal of the amend.
     """
     item_id = parse_amended_id(item)
     work_item.amend_work_item(
@@ -172,6 +171,7 @@ def amend_item(
         save_work_item=store.save_work_item,
         check_move=partial(check_move, store.features.load_feature),
         check_realizes=partial(check_realized, store.features.load_feature),
+        check_synced=partial(check_synced, store.features.load_feature, store.load_main_feature),
     )
     text = work_item_id_text(item_id)
     return Written(f"amended {text}\n", MESSAGE.format(f"amend {text}"))

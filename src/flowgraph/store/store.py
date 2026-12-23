@@ -143,9 +143,8 @@ def _take_no_settings(settings: Settings) -> Never:
 class Store:
     """The reads and writes of one record, each already bound to its directory.
 
-    A store built without its Features holds none, and so does one built without its terms or
-    its settings. load_written is the load of a work item where its Tasks are written, set by a
-    store composed across the worktrees of a repository; a store without it loads its own record.
+    A store built without its Features, terms or settings holds none. load_written and
+    load_main_feature are set by a store across the worktrees; one without them loads its own.
     """
 
     find_work_item_rows: FindKindRows
@@ -163,6 +162,7 @@ class Store:
     load_settings: LoadSettings = dict
     save_settings: SaveSettings = _take_no_settings
     load_written: LoadWorkItem | None = None
+    load_main_feature: LoadFeature | None = None
     holds_record: HoldsRecord = _holds_any
     forget_files: ForgetFiles = object
     find_inbox: FindInbox = list

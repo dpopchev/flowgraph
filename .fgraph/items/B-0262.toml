@@ -70,3 +70,15 @@ governs = [
 supersedes = [
     "B-0259#4",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A work item whose place falls past the end of the new list while its text stays in it gets the older line of B-0245#1 and not the line of a text that moves: with a Story in Backlog on criterion 3 of three and the first criterion dropped, the amend exits 2 with \"S-0002 is in backlog for criterion 3, A user gets receipts -- point it at another criterion first\", which names neither place 2, where that text now is, nor the way out through none. The refusal holds and nothing is written; only the advice is the less exact one. Seen by the coordinator at the criterion run of B-0262 on main at 4171f6fff. Nothing is filed: the developer says whether the check of a text that moves should run before the check of a place past the end."
+noted = 2026-12-23 16:41:19+00:00
+mark = "open"
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "work-item",
+]

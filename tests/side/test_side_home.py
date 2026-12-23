@@ -3,6 +3,7 @@
 import argparse
 import subprocess
 import sys
+from enum import Enum
 from typing import Any, get_args
 
 import pytest
@@ -21,8 +22,13 @@ WORDS = ("project", "process")
 
 
 def allowed(annotation: Any) -> tuple[str, ...]:
-    """The words of the Literal in an optional annotation, None left out."""
-    return tuple(word for part in get_args(annotation) for word in get_args(part))
+    """The words of the Enum in an optional annotation, None left out."""
+    return tuple(
+        member.value
+        for part in get_args(annotation)
+        if isinstance(part, type) and issubclass(part, Enum)
+        for member in part
+    )
 
 
 def amend_side_choices() -> tuple[str, ...]:

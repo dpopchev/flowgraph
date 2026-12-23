@@ -12,6 +12,7 @@ from typing import Any, Protocol, assert_never
 
 from flowgraph.criterion import said
 from flowgraph.knowledge.ends import SIDES
+from flowgraph.knowledge.words import LineKind, LineMark
 
 
 @dataclass(frozen=True)
@@ -110,11 +111,11 @@ def kind_name(kind: KnowledgeKind) -> str:
     """The kind as the record writes it."""
     match kind:
         case Finding():
-            return "finding"
+            return LineKind.FINDING.value
         case Decision():
-            return "decision"
+            return LineKind.DECISION.value
         case Deviation():
-            return "deviation"
+            return LineKind.DEVIATION.value
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -127,9 +128,9 @@ def make_mark(word: str | None) -> Mark:
     match word:
         case None:
             return UNMARKED
-        case "standing":
+        case LineMark.STANDING:
             return STANDING
-        case "open":
+        case LineMark.OPEN:
             return OPEN
         case _:
             raise MarkError(f"{word!r} is no mark: standing or open")
@@ -139,9 +140,9 @@ def mark_name(mark: Mark) -> str:
     """The mark as the record writes it: standing, open or the empty text."""
     match mark:
         case StandingMark():
-            return "standing"
+            return LineMark.STANDING.value
         case OpenMark():
-            return "open"
+            return LineMark.OPEN.value
         case NoMark():
             return ""
         case _ as unreachable:

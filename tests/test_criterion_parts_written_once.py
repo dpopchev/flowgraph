@@ -41,6 +41,7 @@ ALLOWED = {
     "held/file_refusal.py": {"expected"},
     "held/knowledge_file.py": {"decision"},
     "knowledge/model.py": {"decision"},
+    "knowledge/words.py": {"decision"},
     "status/show.py": {"decision"},
     "mcp/moves.py": {"decision"},
     "mcp/reads.py": {"decision"},

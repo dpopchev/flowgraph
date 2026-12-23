@@ -5,10 +5,10 @@ what sort of thing of the business the term names, so it is held once here, and 
 process takes none.
 """
 
-from enum import Enum
+from enum import StrEnum
 
 
-class Category(Enum):
+class Category(StrEnum):
     """The sort of thing a term names, each its word as the record writes it."""
 
     WORKFLOW = "workflow"

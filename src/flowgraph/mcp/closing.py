@@ -6,10 +6,9 @@ src/flowgraph/development/approval.py), who approves it with fgraph land ID --ap
 command line (the decision of F-0022).
 """
 
-from typing import Literal
-
 from pydantic import Field
 
+from flowgraph.criterion import Reply
 from flowgraph.mcp.moves import ItemArguments
 from flowgraph.mcp.tools import Tool
 
@@ -30,7 +29,7 @@ class LandArguments(ItemArguments):
 class VerifyArguments(ItemArguments):
     """The arguments of verify: the answer of the closing and the text that backs it."""
 
-    answer: Literal["yes", "no"] = Field(description="yes when the criterion holds")
+    answer: Reply = Field(description="yes when the criterion holds")
     text: str = Field(description="what its criterion printed")
 
 

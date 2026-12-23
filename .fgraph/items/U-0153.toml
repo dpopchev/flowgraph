@@ -36,12 +36,13 @@ commit = "c561efe60954b8a890ec60dd86662f63a2bd37fc"
 
 [[tasks]]
 id = "T-2304"
-state = "backlog"
+state = "started"
 title = "Read the parts of a criterion from CriterionPart in the work item, the held file and the show"
 description = "Changes src/flowgraph/work_item/views.py: the parts the show prints are built from the members, in their order, those a detail holds apart left out. Changes src/flowgraph/work_item/amend_criterion.py: the parts each form of criterion takes are members, in the order a refusal lists them. Changes src/flowgraph/work_item/projection.py and src/flowgraph/held/file.py: the keys they read are members. Changes src/flowgraph/status/show.py: its comparison of a part is to the member; its comparison of the kind of a knowledge line, another set that shares one word, stays.\nChanges tests/test_criterion_parts_written_once.py: the four tests of the check, written first and seen failing.\nNothing a command prints or writes changes.\nRead only: src/flowgraph/criterion/part.py, tests/test_kinds_written_once.py, src/flowgraph/work_item/detail_file.py\nOut of bounds: the names of the keys of the JSON a view prints; the arguments of the parser; every expected text of an existing test."
 check = "uv run pytest -q -p no:cacheprovider tests/test_criterion_parts_written_once.py::test_the_projection_of_a_work_item_reads_the_options_and_measures_as_members tests/test_criterion_parts_written_once.py::test_the_views_the_amend_the_held_file_and_the_show_write_no_part tests/test_criterion_parts_written_once.py::test_the_parts_the_show_prints_are_the_members_but_those_a_detail_holds_apart tests/test_criterion_parts_written_once.py::test_the_parts_each_form_of_criterion_takes_are_members_in_the_order_a_refusal_lists_them"
 expected_output = "changed: src/flowgraph/work_item/views.py, src/flowgraph/work_item/amend_criterion.py, src/flowgraph/work_item/projection.py, src/flowgraph/held/file.py and src/flowgraph/status/show.py, which read the members; tests/test_criterion_parts_written_once.py with four more tests."
 created = 2026-12-23 01:02:24+00:00
+started = 2026-12-23 01:07:21+00:00
 
 [[tasks]]
 id = "T-2305"

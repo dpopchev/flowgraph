@@ -19,9 +19,10 @@ then = "The command prints what it printed, exit 2 each: with no flag \"R-0001 i
 
 [[tasks]]
 id = "T-2315"
-state = "backlog"
+state = "started"
 title = "Correct the lines the reference quotes for completing a Risk with no Task"
 description = "Changes docs/reference.md, the sentence of the paragraph on completing a Risk with no Task that says which line each refusal prints: no answer and no decision, an answer with no decision, and a decision with no answer or with another word, each with the line the command prints as it prints it. Adds tests/functional/test_reference_risk_answer_lines.py, which reads that sentence from the page and runs the three refusals through the command on a Risk in Backlog with no Task, asserting that the lines quoted are the lines printed, and that another word with a decision prints the line of a decision. The command does not change: no file of the program changes. Under the sample edit no test file fails. Read only: tests/functional/command.py, tests/functional/test_brief_governed_sentence.py. Out of bounds: src/flowgraph, docs/domain-model.md, docs/guides/, docs/lifecycle.md, .fgraph/."
 check = "uv run pytest -q tests/functional/test_reference_risk_answer_lines.py"
 expected_output = "docs/reference.md quotes, in its paragraph on completing a Risk with no Task, the line that each refusal prints, and tests/functional/test_reference_risk_answer_lines.py (new) reads that sentence from the page and runs each refusal through the command, asserting the quoted lines are the printed ones. The check observes the test file's result."
 created = 2026-12-23 04:11:14+00:00
+started = 2026-12-23 04:11:40+00:00

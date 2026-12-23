@@ -188,7 +188,7 @@ the Task is removed and added anew.
 
 A Story, a Bug, an Upkeep, a Spike and a Risk carry a complexity: `low`, `medium` or
 `high`, none when it is left out, the reading of S-0112. It is set by `fgraph
-add` and by `fgraph amend`, the latter in Backlog alone, and every move carries it: the start, the completion and the removal
+add` and by `fgraph amend`, the latter in Backlog, or started with its deviation, and every move carries it: the start, the completion and the removal
 keep the complexity the item had. It is built by `make_complexity`, so any other
 word is refused, exit 2, naming `low`, `medium` and `high`. It is not taken back
 to none by an amend. A Feature and a Task carry none. Which model, or which
@@ -712,8 +712,8 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   -- Given, When, Then -- one alone or several together. A part it does not
   name stays as it was.
 - Its complexity is a part too, the reading of S-0112: `--complexity high`
-  gives it in place of the one it had, in Backlog alone, alone or beside the
-  other parts. A word that is none of `low`, `medium` and `high` is refused,
+  gives it in place of the one it had, in Backlog or, for a started work item,
+  with its deviation, alone or beside the other parts. A word that is none of `low`, `medium` and `high` is refused,
   exit 2, nothing written; an amend does not take it back to none.
 - It is not a move: the type of the item stays, and so do its id, its created
   time, its Tasks and its place in the queue.
@@ -793,15 +793,17 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   rewritten alone. Each part goes through the constructor an `add` uses, so a
   blank title or a blank criterion is refused and a blank description clears
   it. The criteria given replace the list and no work item is written: a work
-  item keeps the number it names and so names the criterion now at that
-  place, and a number past the end names none of the criteria, which `fgraph
-  show` of the work item says. A completed work item is the exception: an
+  item keeps the number it names, and a number past the end names none of the
+  criteria, which `fgraph show` of the work item says. A completed work item is the exception: an
   amend that would put another text at the place it realizes is refused with
   `RealizesError` (`check_realized_kept`, `src/flowgraph/feature/realizes.py`),
   so a criterion a completed work item realizes is neither reworded, moved nor
   removed; a work item in Backlog or started is refused when the amend would
-  take its criterion away, and may have it reworded at its place; a removed one
-  is not asked.
+  take its criterion away or move its text to another place, and may have it
+  reworded at its place; no work item follows its criterion on its own, and
+  the line names the place the text moves to, then the way out: point the work
+  item at none first, then at that place, a started one with its deviation
+  (B-0259#3); a removed one is not asked.
 - It is no move of the Feature: its state stays, and so do its id, its
   created time, its work items and its place in the queue, which the amend
   never writes. It is one write of the file of the Feature, committed as

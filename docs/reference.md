@@ -741,9 +741,8 @@ alone, for a number the Feature does not have, for `0`, for a word that is
 neither a number nor `none`, and for a Feature id: a Feature is amended by its
 title, its description, its criteria and its terms. A work item started already
 is amended with its deviation. `fgraph amend F-0001 --criterion` rewrites the list and leaves
-the number a work item names as written: it then names the criterion now at
-that place, and `fgraph show` says `none of the criteria of F-0001` for a number
-past the end. An amend that would put another text at the place a completed work
+the number a work item names as written, and `fgraph show` says `none of the
+criteria of F-0001` for a number past the end. An amend that would put another text at the place a completed work
 item realizes is refused, exit 2, with nothing written, one line naming the work
 item, its place and its text:
 
@@ -762,6 +761,22 @@ removed work item realizes.
 fgraph amend F-0001 --criterion "A buyer sees a price"
 # fgraph: error: F-0001 cannot change its criteria: S-0002 is in backlog for criterion 2, A buyer pays -- point it at another criterion first
 ```
+
+It is refused the same way when the text a work item in Backlog or started
+stays in the list at another place, as when the first criterion is dropped: no
+work item follows its criterion on its own. The line names the work item, its
+state, its place, its text and the place the text moves to, and the way out:
+point the work item at none first, then at that place, a started one with its
+deviation.
+
+```sh
+fgraph amend F-0001 --criterion "A buyer pays by card" --criterion "A buyer gets a receipt"
+# fgraph: error: F-0001 cannot change its criteria: S-0001 is in backlog for criterion 2, A buyer pays by card -- that text moves to place 1; point it at none first, then at that place
+```
+
+A started work item reads `is started for criterion 2, A buyer pays by card --
+that text moves to place 1; point it at none first with its deviation, then at
+that place`.
 
 A Feature file without a state line reads as a Feature in Backlog: every
 Feature written before it had a state is such a file. `fgraph status` and

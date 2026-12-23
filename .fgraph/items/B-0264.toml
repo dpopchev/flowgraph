@@ -26,6 +26,16 @@ check = "uv run pytest -q tests/feature/test_feature_realized_replaced.py"
 expected_output = "src/flowgraph/feature/realizes.py refuses, exit 2 with nothing written, an amend of the criteria that takes away the text a work item in Backlog, started or blocked realizes when the text now at its place stood at another place of the old list, shown by tests/feature/test_feature_realized_replaced.py"
 created = 2026-12-23 20:10:14+00:00
 
+[[tasks]]
+id = "T-2348"
+state = "backlog"
+title = "Run the refusal of a replaced criterion end to end for Backlog and started"
+description = "Run end to end, on the files of a record for a work item in Backlog and on the fake of git (tests/functional/fake_git.py) for a started one, the amend of the criteria of a Feature that takes away the first criterion a Story realizes: it exits 2 with the line of Task 1 and the Story still reads its text; a criterion reworded at its place exits 0; pointing the Story at none first lets the amend through; for the started Story the way out (none with its deviation in its worktree, the amend of the Feature on main, fgraph sync, the place again) ends on the new text. Files changed: the new tests/functional/test_amend_refuses_replaced_criterion.py and the new tests/functional/test_amend_started_refuses_replaced_criterion.py. Read only: tests/functional/command.py, tests/functional/fake_git.py, tests/functional/test_amend_refuses_moved_criterion.py and tests/functional/test_amend_started_realizes_synced.py. No doc shows a text this Task prints. Failing tests under the sample edit: none; the files are new and only tests."
+check = "uv run pytest -q tests/functional/test_amend_refuses_replaced_criterion.py tests/functional/test_amend_started_refuses_replaced_criterion.py"
+guard = true
+expected_output = "tests/functional/test_amend_refuses_replaced_criterion.py and tests/functional/test_amend_started_refuses_replaced_criterion.py show the steps of the Bug refused with the line of Task 1, the work item left on its text, a rewording let through, and the way out followed to the new text after fgraph sync"
+created = 2026-12-23 20:10:16+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "What B-0264 prints is not decided by its sender, and is the developer's to say before its start: a refusal, exit 2, naming the work item, its criterion and its text, nothing written (refuse); or amended F-0001 with one line that says the work item now reads another text (line); or a rewording by design that the reference page names, with no change of the command (docs). The note of the session of myclaude of 2026-12-23 offers the first two and asks whether the case is a defect at all. For refuse: it is what the two neighbouring cases do (B-0245#1, B-0262#2) and the developer took refuse over follow and a line for B-0259 (B-0259#3). Against it: B-0245#1 lets a criterion be reworded at its place, so the refusal must hold only where the text that takes the place stood at another place of the old list, which the sender says tells the two apart."

@@ -15,3 +15,14 @@ observed = "fgraph start S-0002 exits 2 with \"S-0002 cannot start: its Tasks na
 expected = "fgraph start S-0002 exits 0 and prints \"started S-0002\" with its branch. With a folder neither Task has made yet in place of and/or in both descriptions, as tools/report, fgraph start S-0002 still exits 2 and names it; and two Tasks that name the same path of the repository still refuse the second start."
 steps = "fgraph init with the development on and development.parallel 2; fgraph add story twice, each with one Task whose description says \"read and/or write the rows\" and names a file of its own; fgraph start S-0001; fgraph start S-0002"
 seen_on = "0.76.0"
+
+[[knowledge]]
+kind = "finding"
+text = "No rule of shape tells a prose phrase with a slash from a new folder, and the one rule that holds is a list of words a person keeps, the developer's to decide before B-0261 starts. The draft (sonnet-b0261, 2026-12-23, fgraph 0.76.0) reproduced the Bug with two standalone Stories and tried three rules on the Task texts of the 100 newest completed items (94 with Tasks, 1980 words read as paths, 4 of them one slash and no extension, the phrase of the Bug not among them). A list of eleven function words (and, or, nor, either, neither, yes, no, he, she, his, her), a word being prose when every part is one of them: the phrase starts, a new folder both Tasks name stays refused, no real path of the 100 is lost; it also stops fgraph commit counting the phrase as a file named. A slash word read as a path only when its first part is tracked: falsified, a new folder both Tasks name would start, and a real folder of the corpus is lost. One slash between two parts of up to three letters: falsified, a short new folder would start. The list is the kind B-0246#2 did not take for endings and verbs, though closed where those were open; a phrase of other words, as read and write joined by a slash, stays refused under it. Seen beside: a fraction in prose is read as a path today too. The sample of the list passes the suite (13543) and its one Task is drafted in the scratch of the session. Options: take the list; or leave the Bug, the refusal naming its way out since B-0246."
+noted = 2026-12-23 09:37:41+00:00
+mark = "open"
+side = "process"
+about = [
+    "task",
+    "development",
+]

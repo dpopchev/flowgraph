@@ -44,3 +44,24 @@ created = 2026-12-23 04:30:19+00:00
 started = 2026-12-23 04:30:41+00:00
 completed = 2026-12-23 04:44:25+00:00
 commit = "7f4f9173c3c388c7e6a8abba4ed5bdb87da38d84"
+
+[[knowledge]]
+kind = "decision"
+text = "A field relates two terms too, for fgraph about TERM --domains: a field of a class that is a type of one term in a domain, whose annotation names a type of another term; this adds to S-0390#1, which still holds for the functions. Any name inside the annotation counts, so a tuple, a list, a dict, an optional and a union are read as the type alone is. Not read: a str or another primitive, a type no term names, a type of the field's own term, a quoted name, a name reached through a module, a method, and a field of a class that is no type of the term. A function and a field that relate the same two terms are one entry, the functions first, then the fields. In the text a field one class holds is the class, a dot, the field, a colon and its annotation; a field of one name and one annotation that two or more classes hold is one line, the field, a colon, its annotation, two spaces and in N classes, placed where the first of its classes stood; one name under two annotations is two lines. The first 5 field lines printed are listed, then a count of the rest. The JSON is not grouped: it holds one entry a field and a class under fields, and fields_folded beside functions and folded. Why the one line: the state classes of one term repeat a field, five lines for one complexity in the listing of work-item (102 lines to 88). This restates S-0397#1 with the line of S-0400 in place of its sentence on the line of a field. Not taken: reading a str id by its name; grouping in the JSON. Decided by the developer on 2026-12-23 (looks nice go with suggestions as well); noted by the coordinator at the landing of S-0400."
+noted = 2026-12-23 04:49:37+00:00
+mark = "standing"
+side = "project"
+about = [
+    "term",
+    "domain",
+    "relation",
+    "model",
+]
+governs = [
+    "src/flowgraph/about/domains_fields.py",
+    "src/flowgraph/about/domains_relations.py",
+    "src/flowgraph/about/domains_relations_text.py",
+]
+supersedes = [
+    "S-0397#1",
+]

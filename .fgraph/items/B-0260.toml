@@ -103,3 +103,16 @@ about = [
     "work-item",
     "criterion",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The two sentences of docs/domain-model.md that said what a work item realizes is amended in Backlog alone are corrected with T-2331 of B-0259 (aeca92a58, on main at 2e157fabe): near line 191 it reads \"in Backlog, or started with its deviation\", near line 715 \"in Backlog or, for a started work item, with its deviation\"; the check of that Task fails if either old wording returns. Settled by the coordinator on 2026-12-23."
+noted = 2026-12-23 15:00:21+00:00
+side = "process"
+about = [
+    "work-item",
+    "criterion",
+]
+supersedes = [
+    "B-0260#4",
+]

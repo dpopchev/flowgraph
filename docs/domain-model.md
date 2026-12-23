@@ -1115,8 +1115,10 @@ its count and each linked item is one line, its id, its bucket and its title.
   term, a class of its family or of its home whose name holds its word, whose annotation names a
   type of another term, found inside a tuple, a list, an optional or a union, is listed as
   `Class.field: annotation` in the same place as the functions, after them, one entry a term; a
-  field typed `str` or a primitive, a type no term names, the type of its own term, a method and a
-  field of a class that is no type of the term are not read.
+  field and annotation that two or more classes of the term hold is one line, `field: annotation  in
+  N classes` (S-0400), and the first 5 lines are listed, then a count of the rest; a field typed
+  `str` or a primitive, a type no term names, the type of its own term, a method and a field of a
+  class that is no type of the term are not read.
   A work item lists, under `types (N)`, the types its commits added, changed or removed
   (S-0329): the net of its Task commits per Python file under `src/`, the text before the
   first commit that touched it against the text after the last, so a type changed and changed

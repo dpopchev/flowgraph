@@ -1,6 +1,6 @@
 """The knowledge tables of an item file: one table per line, with its kind, text and time."""
 
-from typing import Literal, assert_never
+from typing import assert_never
 
 from pydantic import BaseModel, ConfigDict
 
@@ -10,6 +10,8 @@ from flowgraph.knowledge import (
     DEVIATION,
     FINDING,
     KnowledgeLine,
+    LineKind,
+    LineMark,
     kind_name,
     make_knowledge_line,
     make_mark,
@@ -23,10 +25,10 @@ class KnowledgeFile(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    kind: Literal["finding", "decision", "deviation"]
+    kind: LineKind
     text: str
     noted: HeldTime
-    mark: Literal["standing", "open"] | None = None
+    mark: LineMark | None = None
     side: TermOf | None = None
     about: list[str] = []
     governs: list[str] = []
@@ -54,11 +56,11 @@ def knowledge_held(held: KnowledgeFile) -> KnowledgeLine:
     mark = make_mark(held.mark)
     rest = (about, governs, mark, tuple(held.supersedes), held.side.value if held.side else "")
     match held.kind:
-        case "finding":
+        case LineKind.FINDING:
             return make_knowledge_line(FINDING, held.text, held.noted, *rest)
-        case "decision":
+        case LineKind.DECISION:
             return make_knowledge_line(DECISION, held.text, held.noted, *rest)
-        case "deviation":
+        case LineKind.DEVIATION:
             return make_knowledge_line(DEVIATION, held.text, held.noted, *rest)
         case _ as unreachable:
             assert_never(unreachable)

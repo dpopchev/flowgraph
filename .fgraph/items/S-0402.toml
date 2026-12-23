@@ -76,12 +76,13 @@ commit = "255dd1e4776a46ea1df2f7406b3cf86cbd092b33"
 
 [[tasks]]
 id = "T-2337"
-state = "backlog"
+state = "started"
 title = "Refuse a path of about.exclude that names nothing"
 description = "Adds the refusal at the set of the key, modelled on the one of about.regions: the paths of the value are matched against the files git tracks or could add, the whole work tree listed by one git command, the empty name of source_files standing for the whole tree; a path is let by when it is one of them or lies above one, so a file and a folder both pass, and a path of ignored files alone, one outside the repository (a path above the root, an absolute path) and a record in no git work tree are refused. A value that names the root itself, as a lone slash or a lone dot, is refused with the same line, a case the sample of the draft let by with the key left empty: the test file holds a case for each. The two keys are refused by one call, refuse_about, so the module of the command line keeps its 250 lines. The tools of fgraph mcp are the next Task: the sample of the draft holds a test of the tool setting the key, which is not taken, since the key is held (the decision of S-0402). No doc shows the refusal line apart from the page the last Task changes.\nChanges: src/flowgraph/about/exclude_refusal.py, src/flowgraph/about/regions.py, src/flowgraph/parser/command.py, src/flowgraph/development/tree_git.py, tests/functional/fake_git.py, tests/functional/test_about_exclude_refused.py.\nExisting tests that fail under the sample edit of this Task: none.\nRead only: src/flowgraph/mcp/record.py, tests/functional/test_held_keys_on_pages.py.\nOut of bounds: the set of the held keys is not changed here; a path is checked when the key is set, never when it is read."
 check = "uv run pytest -q tests/functional/test_about_exclude_refused.py"
 expected_output = "fgraph config set about.exclude with a path that names no file and no folder git does not ignore, one outside the repository and the root itself among them, exits 2 with the one line about.exclude is \"VALUE\": NAME is no file or folder of the repository and writes nothing; src/flowgraph/about/exclude_refusal.py holds the refusal; tests/functional/test_about_exclude_refused.py observes it."
 created = 2026-12-23 15:24:24+00:00
+started = 2026-12-23 15:38:03+00:00
 
 [[tasks]]
 id = "T-2338"

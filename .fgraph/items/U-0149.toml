@@ -14,14 +14,14 @@ depends_on = [
 filed_during = "U-0142"
 
 [criterion]
-given = "flowgraph on main after U-0143, where 18 arguments of the tools of fgraph mcp take a closed set of words and are typed by a Literal or by str: the answer of verify and of tracker_pull, the kind, the mark and the side of note and of knowledge, the side of place and of amend, the complexity of the six tools that take it, and the category of amend and of terms; and the listed tools measure exactly their ceiling"
+given = "flowgraph on main after U-0143, where 17 arguments of the tools of fgraph mcp take a closed set of words and are typed by a Literal or by str: the answer of verify and of tracker_pull, the kind, the mark and the side of note and of knowledge, the side of place and of amend, the complexity of the six tools that take it, and the category of terms; and the listed tools measure exactly their ceiling"
 when = "the tools are listed and each of those tools is called with a word of its set and with a word outside it, and the gate"
 invariants = [
-    "Each of the 18 arguments is typed by a StrEnum of the source, one Enum a set of words, and no Literal of more than one member is left in the arguments of the tools",
-    "The listed tools are the same text to the byte, since the schema of an Enum is written inline where the tool is listed, so the ceiling of their size is not raised",
-    "A call with a word of the set runs the command as today, and a call with a word outside it is refused with the line of today, as the arguments of place are refused: side: Input should be 'project' or 'process'",
-    "An argument that takes the words of a set and more, as the kind of relate, which takes the relation terms of the record too, keeps its type str and says so in one line of the test that lists the arguments",
-    "The gate passes with no expected text of a test changed",
+    "Each of the 17 arguments is typed by a StrEnum of the source, one Enum a set of words, the kind of note and the kind of knowledge being two sets, and no Literal of more than one member is left in the arguments of the tools",
+    "The listed tools are the same text to the byte, so the ceiling of their size is not raised",
+    "A call with a word of the set runs the command as today; a word outside the set of an argument that is a Literal today is refused with the line of today, as side: Input should be 'project' or 'process'; and a word outside the set of an argument that is a str today, the complexity of the six tools, the side of amend and the category of terms, is refused by the arguments in that same form, before the command",
+    "An argument that takes the words of a set and more keeps its type str and says so in one line of the test that lists the arguments: the kind of relate, which takes the relation terms of the record too, and the category of amend, which takes the word none too",
+    "The gate passes with no expected text of an existing test changed",
 ]
 
 [[knowledge]]

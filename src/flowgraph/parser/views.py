@@ -1,6 +1,7 @@
 """The views a command line asks for: knowledge, terms, graph, about, show, context, each text."""
 
 import argparse
+from collections.abc import Sequence
 from pathlib import Path
 
 from flowgraph.about import about_said
@@ -45,20 +46,27 @@ def holds_task(text: str, store: Store) -> bool:
 
 
 def since_said(
-    ref: str, format_: str, store: Store, record: Path, work_tree: WorkTree | None
+    ref: str,
+    format_: str,
+    store: Store,
+    record: Path,
+    work_tree: WorkTree | None,
+    exclude: Sequence[str] = (),
 ) -> Said:
     """Say the gaps of the state now that the state of the ref has not, the status 1 with one.
 
     Both states are read by one rule (S-0331#3): the state now is the record in the store and the
     files under src/ git tracks or could add, uncommitted work included, read from the disk; the
-    state of the ref is read from git in one read of its tree. Raises NoWorkTreeError for a record
+    state of the ref is read from git in one read of its tree; a file under an excluded path is
+    read in neither (S-0402). Raises NoWorkTreeError for a record
     in no git work tree and UnknownRefError for a ref git does not know.
     """
     if work_tree is None:
         raise NoWorkTreeError
     folder = record.resolve().relative_to(work_tree.path.resolve()).as_posix()
-    now = state_now(store, listed_modules(work_tree.path, work_tree.source_files(["src"])))
-    then = state_of(work_tree.tree_at(ref, folder), folder, ref)
+    files = work_tree.source_files(["src"])
+    now = state_now(store, listed_modules(work_tree.path, files, exclude))
+    then = state_of(work_tree.tree_at(ref, folder), folder, ref, exclude)
     out, status = since_output(format_, ref, now, then)
     return Said(out, status=status)
 
@@ -104,7 +112,9 @@ def view_said(
             if not args.id:
                 if not args.domains:
                     args.usage_error(NO_ID)
-                return shared_said(store, open_git, record, args.format, config.about.regions)
+                return shared_said(
+                    store, open_git, record, args.format, config.about.regions, config.about.exclude
+                )
             if len(args.id) > 1:
                 if not args.through:
                     raise AboutThroughError(SEVERAL_THROUGH)
@@ -125,6 +135,7 @@ def view_said(
                 config.time.zone,
                 args.domains,
                 config.about.regions,
+                config.about.exclude,
             )
         case "brief":
             return brief_output(
@@ -157,7 +168,9 @@ def view_said(
             root = tree_root(record, open_git)
             work_tree = open_git(record)
             if args.since is not None:
-                return since_said(args.since, args.format, store, record, work_tree)
+                return since_said(
+                    args.since, args.format, store, record, work_tree, config.about.exclude
+                )
             renamed = None if work_tree is None else work_tree.renamed
             return Said(
                 shortfall_output(
@@ -166,7 +179,7 @@ def view_said(
                     on_disk(root),
                     docs_on(root),
                     renamed,
-                    modules=modules_on(root),
+                    modules=modules_on(root, config.about.exclude),
                 )
             )
         case "show":

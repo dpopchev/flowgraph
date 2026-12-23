@@ -42,6 +42,9 @@ DEVELOPMENT_LINT = "development.lint"
 # The key that lists the folders the listing of fgraph about TERM --domains reads.
 ABOUT_REGIONS = "about.regions"
 
+# The key that lists the paths no listing of fgraph about and no fgraph shortfall reads.
+ABOUT_EXCLUDE = "about.exclude"
+
 # The key that names the tracker the record mirrors its items in, as a refusal names it.
 TRACKER_NAME = "tracker.name"
 

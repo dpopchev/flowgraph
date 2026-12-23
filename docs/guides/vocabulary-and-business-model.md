@@ -219,7 +219,9 @@ file or folder named after it, and the class named after it with its fields. The
 folder `src` until `fgraph config set about.regions "lib, tools"` names the folders of the
 repository root to read instead, as in a repository whose code sits in a folder `lib` and a folder
 `tools`; a number prefix of a folder, as in `10_order`, is dropped to match the term, and a folder no
-file of which git holds is refused. With that set, a `lib/shop/order.py` that defines `class Order`
+file of which git holds is refused. A module that implements no term, as a folder of helpers, is left
+out of the listing, and of the packages `fgraph shortfall` lists with no term, by
+`fgraph config set about.exclude "lib/shop/plumbing"`. With the regions set, a `lib/shop/order.py` that defines `class Order`
 with the fields `id: str` and `total: int`, and a `tools/billing/invoice.py` whose `billed` takes an
 `Order` and returns an `Invoice`, list the term `order` as:
 

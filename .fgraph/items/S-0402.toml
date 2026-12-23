@@ -22,72 +22,93 @@ invariants = [
     "With the key set to the path of the package plumbing from the repository root, fgraph shortfall lists it under package-no-term no more, the count one lower, and fgraph shortfall --since REF names no new gap for a package added under an excluded path since REF, exit 0",
     "With the key set to the paths of plumbing and of the package invoice, separated by a comma, fgraph about invoice --domains prints the line of a term with no home, exit 0, and fgraph about order --domains prints what it printed: a folder covers every file below it, a path may name one file, and fgraph about --domains with no term leaves the same files out",
     "A term whose only module is under an excluded path is listed under term-no-module by fgraph shortfall: an excluded path is not read, and hides no term that lacks its module",
-    "fgraph config set about.exclude with a path that names no file and no folder git does not ignore, a path outside the repository and the root itself among them, is refused, exit 2, with one line that names the path, and the key is not written; fgraph config unset about.exclude clears it",
+    "fgraph config set about.exclude with a path that names nothing yet in a folder that is there sets the key, exit 0, and says in one line more that the path names nothing yet, and a package written there after is no new gap of fgraph shortfall --since REF; a path whose folder names nothing either, a path outside the repository and the root itself are refused, exit 2, with one line that names the path, and the key is not written; fgraph config unset about.exclude clears it",
     "The tools config_set and config_unset of fgraph mcp refuse the key as the developer's to set and to clear, each as an error of the tool, and the key stays as it was",
 ]
 
 [[tasks]]
 id = "T-2333"
-state = "backlog"
+state = "completed"
 title = "Add the key about.exclude to the configuration"
 description = "Adds the key about.exclude to the configuration: paths from the repository root separated by commas, each a file or a folder, none until set, and the word none refused as every key of free text refuses it. Nothing reads it yet: with the key not set, every command prints what it printed, but fgraph config show, which gains the line about.exclude = none after the line of about.regions. The doc that shows that listing is docs/reference.md (its table of keys and its two commented templates of config.toml) and docs/domain-model.md (its list of the keys config show lists), both changed here so the lists of keys of the pages stay equal to the program; the sentences that tell what the key does are carried by the last Task.\nChanges: src/flowgraph/record/about.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config_none.py, src/flowgraph/record/config_refusal.py, src/flowgraph/record/config_text.py, src/flowgraph/across/record_setting.py, docs/reference.md, docs/domain-model.md, tests/record/config/test_config_exclude.py, tests/across/test_show_config.py, tests/functional/test_config_command.py.\nExisting tests that fail under the sample edit of this Task and are changed in it: tests/across/test_show_config.py (2 tests) and tests/functional/test_config_command.py (1 test), each lists every key; the two tests that compare the pages with the keys fail until the rows are added to the two pages, as they are here.\nRead only: src/flowgraph/record/config.py, src/flowgraph/record/config_file.py, tests/across/test_keys_in_docs.py, tests/across/test_every_key_listed.py.\nOut of bounds: no command reads the key yet; the held keys of the tool config_set stay as they are."
 check = "uv run pytest -q tests/record/config/test_config_exclude.py"
 expected_output = "The key about.exclude, held in src/flowgraph/record/about.py as the paths of the table about, none until set: fgraph config set writes it, fgraph config show lists it as about.exclude = none right after about.regions, and fgraph config unset clears it; tests/record/config/test_config_exclude.py observes it."
 created = 2026-12-23 15:24:09+00:00
+started = 2026-12-23 15:25:23+00:00
+completed = 2026-12-23 15:29:05+00:00
+commit = "860a0e8150eba2bade167f761741624eaaad11d1"
 
 [[tasks]]
 id = "T-2334"
-state = "backlog"
+state = "completed"
 title = "Leave the excluded paths out of fgraph shortfall"
 description = "Adds the pure rule of an excluded path (a path is excluded when it is one of the paths or lies below one, so a folder covers every file below it and plumbing_extra is no part of plumbing), and makes the plain fgraph shortfall read, from the disk under src/, no entry under an excluded path: neither a package, a file stem nor a folder name of it, nor the types of its files. With the key not set the listing is the one printed before. No doc shows the text printed with the key set; the sentence that tells it is carried by the last Task. The module of the rule is src/flowgraph/shortfall/exclude.py, in the package that holds the two kinds, so the package about imports it and no cycle of two subpackages is closed; src/flowgraph/shortfall/modules.py stays under 250 lines.\nChanges: src/flowgraph/shortfall/exclude.py, src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/disk.py, src/flowgraph/parser/views.py, tests/shortfall/test_exclude.py, tests/functional/test_shortfall_exclude.py.\nExisting tests that fail under the sample edit of this Task: none.\nRead only: src/flowgraph/shortfall/document.py, src/flowgraph/record/about.py.\nOut of bounds: the regions fgraph shortfall reads stay the source folder alone; the line that says nothing was read under src/ is not changed."
 check = "uv run pytest -q tests/shortfall/test_exclude.py tests/functional/test_shortfall_exclude.py"
 expected_output = "fgraph shortfall, with about.exclude set to the path of the package plumbing, lists no package under package-no-term for it and names no module under an excluded path, a term whose only module is under one is listed under term-no-module; src/flowgraph/shortfall/modules.py reads the modules with the paths left out; tests/functional/test_shortfall_exclude.py observes it."
 created = 2026-12-23 15:24:13+00:00
+started = 2026-12-23 15:29:07+00:00
+completed = 2026-12-23 15:31:40+00:00
+commit = "d93045a0cd07b83483d2ded7191f44faf46bf95e"
 
 [[tasks]]
 id = "T-2335"
-state = "backlog"
+state = "completed"
 title = "Leave the excluded paths out of both states of fgraph shortfall --since"
 description = "Makes fgraph shortfall --since REF read neither the files of the state now nor those of the state at REF that lie under an excluded path: the files now are listed by git as before and filtered, the tree at REF is filtered by the same rule, so a package added under an excluded path since REF is no new gap and a term whose module sits under one is a gap on both sides, never a new one made by the key alone. With the key not set it prints what it printed. No doc shows the text printed with the key set; the sentence that tells it is carried by the last Task.\nChanges: src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/since.py, src/flowgraph/parser/views.py, tests/functional/test_shortfall_since_exclude.py.\nExisting tests that fail under the sample edit of this Task: none.\nRead only: src/flowgraph/development/tree_git.py, mk/python.mk.\nOut of bounds: the tool shortfall of fgraph mcp takes no since, as before; the gate of mk/python.mk is not changed."
 check = "uv run pytest -q tests/functional/test_shortfall_since_exclude.py"
 expected_output = "fgraph shortfall --since main, with about.exclude set to the path of a package added since main, names no new gap for it and exits 0 with no new gap since main; src/flowgraph/shortfall/since.py reads both states with the excluded paths left out; tests/functional/test_shortfall_since_exclude.py observes it."
 created = 2026-12-23 15:24:17+00:00
+started = 2026-12-23 15:31:42+00:00
+completed = 2026-12-23 15:34:15+00:00
+commit = "9dbd946a0697f2eed8f7dfca33d140a1104cd102"
 
 [[tasks]]
 id = "T-2336"
-state = "backlog"
+state = "completed"
 title = "Leave the excluded paths out of fgraph about --domains"
 description = "Makes both listings of the flag --domains, of a term and with no id, read no file under an excluded path: the list of the files git tracks or could add under the regions is filtered by the rule of the previous Task before any file is read or parsed, so a file excluded is parsed by no reader and each remaining file is still parsed once (U-0148#3). The text of fgraph about --help, which tells the regions, gains the clause that a path of about.exclude is read by neither; no doc shows that help text. With the key not set every listing is the one printed before. The sentence of the pages is carried by the last Task.\nChanges: src/flowgraph/about/domains_said.py, src/flowgraph/about/domains_shared_said.py, src/flowgraph/about/said.py, src/flowgraph/parser/views.py, src/flowgraph/parser/about_command.py, tests/functional/test_about_domains_exclude.py.\nExisting tests that fail under the sample edit of this Task: none, the test of one parse a file and the test of the help text pass.\nRead only: src/flowgraph/about/source.py, src/flowgraph/about/regions.py, src/flowgraph/shortfall/exclude.py, tests/functional/test_about_domains_read_once.py, tests/functional/test_help_domains_and_answers.py.\nOut of bounds: the types fgraph about ID lists under no term, the regions and any listing printed with the key not set are not changed."
 check = "uv run pytest -q tests/functional/test_about_domains_exclude.py"
 expected_output = "fgraph about invoice --domains, with about.exclude set to the paths of plumbing and of the package invoice, prints the line of a term with no home, exit 0, and fgraph about order --domains prints what it printed; src/flowgraph/about/domains_said.py lists the files of the regions with the excluded paths left out; tests/functional/test_about_domains_exclude.py observes it."
 created = 2026-12-23 15:24:20+00:00
+started = 2026-12-23 15:34:17+00:00
+completed = 2026-12-23 15:38:01+00:00
+commit = "255dd1e4776a46ea1df2f7406b3cf86cbd092b33"
 
 [[tasks]]
 id = "T-2337"
-state = "backlog"
+state = "completed"
 title = "Refuse a path of about.exclude that names nothing"
-description = "Adds the refusal at the set of the key, modelled on the one of about.regions: the paths of the value are matched against the files git tracks or could add, the whole work tree listed by one git command, the empty name of source_files standing for the whole tree; a path is let by when it is one of them or lies above one, so a file and a folder both pass, and a path of ignored files alone, one outside the repository (a path above the root, an absolute path) and a record in no git work tree are refused. A value that names the root itself, as a lone slash or a lone dot, is refused with the same line, a case the sample of the draft let by with the key left empty: the test file holds a case for each. The two keys are refused by one call, refuse_about, so the module of the command line keeps its 250 lines. The tools of fgraph mcp are the next Task: the sample of the draft holds a test of the tool setting the key, which is not taken, since the key is held (the decision of S-0402). No doc shows the refusal line apart from the page the last Task changes.\nChanges: src/flowgraph/about/exclude_refusal.py, src/flowgraph/about/regions.py, src/flowgraph/parser/command.py, src/flowgraph/development/tree_git.py, tests/functional/fake_git.py, tests/functional/test_about_exclude_refused.py.\nExisting tests that fail under the sample edit of this Task: none.\nRead only: src/flowgraph/mcp/record.py, tests/functional/test_held_keys_on_pages.py.\nOut of bounds: the set of the held keys is not changed here; a path is checked when the key is set, never when it is read."
+description = "Adds the check at the set of the key, modelled on the one of about.regions: the paths of the value are matched against the files git tracks or could add, the whole work tree listed by one git command, the empty name of source_files standing for the whole tree. A path that is one of them or lies above one is set, so a file and a folder both pass. A path that names nothing yet, ignored files alone among them, whose parent is the repository root or a folder that holds such a file, is set too, exit 0, with one line more on standard output for each such path: NAME names no file or folder yet: it is left out once it is there; so a package is excluded before the work item that adds it lands. Refused, exit 2, the key not written: a path whose parent folder names nothing either, with the line about.exclude is \"VALUE\": NAME is no file or folder of the repository, and neither is the folder it would be in; a path outside the repository (above the root, absolute) and the root itself, a lone slash or a lone dot, with the line about.exclude is \"VALUE\": NAME is no file or folder of the repository; a record in no git work tree. The test file holds a case for each, and one end to end: the key set to the path of a package before it exists, the package written, then fgraph shortfall --since main prints no new gap, exit 0. The two keys are refused by one call, refuse_about, so the module of the command line keeps its 250 lines; the line of a path not there yet may live in src/flowgraph/about/exclude_note.py if it does not fit there. The tools of fgraph mcp are the next Task: the sample of the draft holds a test of the tool setting the key, which is not taken, since the key is held (the decision of S-0402). No doc shows these lines apart from the page the last Task changes.\nChanges: src/flowgraph/about/exclude_refusal.py, src/flowgraph/about/exclude_note.py, src/flowgraph/about/regions.py, src/flowgraph/parser/command.py, src/flowgraph/development/tree_git.py, tests/functional/fake_git.py, tests/functional/test_about_exclude_refused.py.\nExisting tests that fail under the sample edit of this Task: none.\nRead only: src/flowgraph/mcp/record.py, tests/functional/test_held_keys_on_pages.py.\nOut of bounds: the set of the held keys is not changed here; a path is checked when the key is set, never when it is read."
 check = "uv run pytest -q tests/functional/test_about_exclude_refused.py"
-expected_output = "fgraph config set about.exclude with a path that names no file and no folder git does not ignore, one outside the repository and the root itself among them, exits 2 with the one line about.exclude is \"VALUE\": NAME is no file or folder of the repository and writes nothing; src/flowgraph/about/exclude_refusal.py holds the refusal; tests/functional/test_about_exclude_refused.py observes it."
+expected_output = "fgraph config set about.exclude with a path that names nothing yet in a folder that is there sets the key, exit 0, and prints one line more, NAME names no file or folder yet: it is left out once it is there; a path whose folder names nothing either, one outside the repository and the root itself exit 2 with one line that names the path and write nothing; src/flowgraph/about/exclude_refusal.py holds the refusal; tests/functional/test_about_exclude_refused.py observes it."
 created = 2026-12-23 15:24:24+00:00
+started = 2026-12-23 15:38:03+00:00
+completed = 2026-12-23 15:47:36+00:00
+commit = "b5aeb10043de71e3f4bd398a6ee825ea390e9adf"
 
 [[tasks]]
 id = "T-2338"
-state = "backlog"
+state = "completed"
 title = "Hold the key about.exclude from the tools of fgraph mcp"
 description = "The gate reads the key through fgraph shortfall --since, so it is held as development.gate and development.lint are (the decision of S-0402; the precedent is S-0386, commits eb6154f6f and b01892042, which added two keys the same way). Changes: src/flowgraph/mcp/record.py (one member more of the Enum HeldKey, 23 keys), tests/functional/test_mcp_config_exclude.py (new: over the server, config_set of about.exclude with the path of a folder that exists answers an error of the tool with the line of the held keys that says the key is the developer's to set, config_unset answers the line that says it is the developer's to clear, and fgraph config show reads the key as it was after each; fgraph config set of the same value on the command line sets it), tests/mcp/record/test_record_tools.py (where it lists or counts the held keys), docs/agents.md, docs/reference.md and docs/domain-model.md (the one sentence of each that lists the keys config_set refuses gains about.exclude, in the same commit, since tests/functional/test_held_keys_on_pages.py compares the three pages with the Enum). The sample of the draft has no part of this Task.\nExisting tests that fail until the pages name the key: tests/functional/test_held_keys_on_pages.py.\nRead only: tests/functional/test_held_keys_on_pages.py, tests/mcp/record/test_record_held_development.py, src/flowgraph/mcp/tools.py.\nOut of bounds: about.regions stays a key the tool sets; nothing of the command line changes."
 check = "uv run pytest -q tests/functional/test_mcp_config_exclude.py"
 expected_output = "The tools config_set and config_unset of fgraph mcp refuse about.exclude as the developer's to set and to clear, each as an error of the tool, the key left as it was; src/flowgraph/mcp/record.py holds the key among the held keys; the sentence of docs/agents.md, docs/reference.md and docs/domain-model.md that lists the keys the tool refuses names it; tests/functional/test_mcp_config_exclude.py observes both refusals."
 created = 2026-12-23 15:24:28+00:00
+started = 2026-12-23 15:47:39+00:00
+completed = 2026-12-23 15:51:24+00:00
+commit = "a801bfb18abd57605468dad434c3176c4393eb78"
 
 [[tasks]]
 id = "T-2339"
-state = "backlog"
+state = "completed"
 title = "Tell the key about.exclude on the pages"
 description = "Adds the sentences that tell what the key does and the refusal line to the pages, and that the tools config_set and config_unset of fgraph mcp refuse the key as the developer's to set and to clear, never that the tool sets it (the sample of the draft says the tool sets it, which is not taken: the decision of S-0402); the table row, the commented templates and the list of keys were added by the first Task. This Task also names every file the earlier Tasks change, so a gate failure in one of them is fixed and committed here: src/flowgraph/record/about.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config_none.py, src/flowgraph/record/config_refusal.py, src/flowgraph/record/config_text.py, src/flowgraph/across/record_setting.py, src/flowgraph/shortfall/exclude.py, src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/disk.py, src/flowgraph/shortfall/since.py, src/flowgraph/parser/views.py, src/flowgraph/parser/about_command.py, src/flowgraph/parser/command.py, src/flowgraph/about/domains_said.py, src/flowgraph/about/domains_shared_said.py, src/flowgraph/about/said.py, src/flowgraph/about/exclude_refusal.py, src/flowgraph/about/regions.py, src/flowgraph/development/tree_git.py, tests/record/config/test_config_exclude.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/shortfall/test_exclude.py, tests/functional/test_shortfall_exclude.py, tests/functional/test_shortfall_since_exclude.py, tests/functional/test_about_domains_exclude.py, tests/functional/test_about_exclude_refused.py, tests/functional/test_mcp_config_exclude.py, tests/functional/fake_git.py, src/flowgraph/mcp/record.py, tests/mcp/record/test_record_tools.py.\nChanges: docs/reference.md, docs/domain-model.md, docs/agents.md, docs/guides/vocabulary-and-business-model.md, docs/guides/in-sync-with-the-code.md, tests/functional/test_exclude_on_pages.py.\nExisting tests that fail under the sample edit of this Task: none; the tests that compare the pages with the keys pass.\nRead only: tests/across/test_keys_in_docs.py, tests/functional/test_held_keys_on_pages.py.\nOut of bounds: the sentence of the three pages that lists the keys the tool config_set refuses was changed by the Task before this one and is not changed again."
 check = "uv run pytest -q tests/functional/test_exclude_on_pages.py"
 expected_output = "The pages tell the key: docs/reference.md in the sections on --domains and on shortfall, docs/domain-model.md in the section on --domains, docs/agents.md in the lines of the tools about and shortfall, docs/guides/vocabulary-and-business-model.md and docs/guides/in-sync-with-the-code.md each with a sentence; tests/functional/test_exclude_on_pages.py observes one sentence per page and the refusal line."
 created = 2026-12-23 15:24:32+00:00
+started = 2026-12-23 15:51:27+00:00
+completed = 2026-12-23 16:00:23+00:00
+commit = "3b0ae831bf75c22f69cf0a60c594d8f13499f18d"
 
 [[knowledge]]
 kind = "decision"
@@ -99,3 +120,13 @@ about = [
     "mcp-server",
     "gate",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "The developer decided on 2026-12-23 (yes go ahead with recommendation) that a path of about.exclude that names nothing yet is set when the folder it would be in is there, with one line that says so, where the Task as filed refused it: a package built in a work item could not be excluded before its landing, the key being set on main alone, and the gate then refused the landing. The check of the Task is unchanged."
+noted = 2026-12-23 15:42:06+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "The fifth invariant no longer refuses every path that names nothing: one in a folder that is there is set, with a line that says it names nothing yet, so a package is excluded before the work item that adds it lands; a path whose folder is not there either, one outside the repository and the root itself stay refused. Why: the key is set on main alone and a package of a work item is not on main yet, so the gate refused its landing (the draft of sonnet-s0402). Cost taken: a slip in the last part of a path is not caught, only said. Decided by the developer on 2026-12-23 (yes go ahead with recommendation)."
+noted = 2026-12-23 15:42:18+00:00

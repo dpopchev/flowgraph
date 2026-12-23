@@ -4581,7 +4581,21 @@ unwritten. A number prefix of a folder or a file, as `10_`, `43-` or `01.`, is d
 name is matched to a term, so `10_order` is a home of `order`; a region folder named after the
 term is itself the home. Where no region holds a file the listing is one line, `no region: no file
 in src/ (about.regions lists the regions)`, with exit 0. The tool config_set of fgraph mcp sets
-the key. A domain is a package under a region at any depth, told from the files
+the key. The key `about.exclude` leaves paths out (S-0402): `fgraph config set about.exclude
+"src/shop/plumbing, src/shop/legacy.py"` takes paths from the repository root separated by
+commas, each a file or a folder at any depth, and what is under one is read by neither this
+listing, of a term or with none, nor `fgraph shortfall`; `fgraph config show` lists it as
+`about.exclude = none` until it is set and `fgraph config unset about.exclude` clears it. A path
+that names no file and no folder yet, in a folder that is there, is set, and one line follows the
+set line, `src/shop/helpers names no file or folder yet: it is left out once it is there`, so a
+package is excluded before the work item that adds it lands. A path whose folder names nothing
+either is refused, exit 2, with the line `about.exclude is "nowhere/deep": nowhere/deep is no file
+or folder of the repository, and neither is the folder it would be in`, and so is a path outside
+the repository, with `about.exclude is "../x": ../x is no file or folder of the repository`, the
+root itself, a lone slash or a lone dot, among them; the key is left unwritten. The tools
+config_set and config_unset of fgraph mcp refuse the key as the developer's to set and to clear,
+since the gate reads it through `fgraph shortfall --since`. A domain is a package under a region
+at any depth, told from the files
 git tracks: the package that holds the home, and a folder named after the term is its own domain;
 a loose module of the top package, the one folder of a region when it holds only one, is its own
 domain, printed as the path of its file. A home is a `.py` file or a folder named after the
@@ -5280,7 +5294,10 @@ package named after no term of the project or of the process, by name; the modul
 (each folder directly under a folder of `src/` is a package; every file stem and folder name at
 any depth, but those starting with `_` or `.`, is a name), and a term and a name match when they
 are equal after lowercase, a hyphen read as an underscore and one trailing `s` dropped; a record
-with no `src/` lists nothing under the two kinds (S-0271). When no name was read there (no `src/`,
+with no `src/` lists nothing under the two kinds (S-0271). A file or a folder that the key
+`about.exclude` lists is not read by either kind (S-0402): a package under an excluded path is not
+listed under `package-no-term`, and a term whose only module lies under one is listed under
+`term-no-module`. When no name was read there (no `src/`,
 an empty one, one that is a file, or one holding only names that start with `_` or `.`), the text
 ends with the line `nothing was read under src/: term-no-module and package-no-term list nothing`
 and the exit status is as before (B-0216). A part-of term is not listed under
@@ -5315,7 +5332,8 @@ uncommitted work included, in one git command; REF is its files under `src/` and
 from git in three git commands however many the files, and nothing is stored. An empty folder or
 one git ignores, as a folder left with a bytecode cache alone, names nothing on either side; a link
 or a submodule is a name alone; a file a sparse checkout leaves off the disk is still a file now.
-So a run on REF with nothing changed finds no new gap. `fgraph shortfall` with no `--since` reads
+The paths of `about.exclude` are left out of both states, so a package added under one is no new
+gap. So a run on REF with nothing changed finds no new gap. `fgraph shortfall` with no `--since` reads
 every path under `src/` on the disk as before. A gap is new when its subject is listed now and was not at REF: a package added,
 a term added with no module, a term whose module the work removed; a part-of term covered at REF
 by a type in the module of its whole is no gap (S-0304). A REF with no name under `src/` holds
@@ -5575,7 +5593,7 @@ A session closes and configures a record with no shell: release tags the head of
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration, config_set sets one key and config_unset clears one key to its default, each called on main.
 config_unset refuses the keys config_set refuses, and answers ``refused: KEY is the developer's to clear; run `fgraph config unset KEY` yourself``; the developer clears them with fgraph config unset (S-0380).
-config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration, development.enabled, development.merge, delivery.tag, delivery.install_at, development.mode and git.commit, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set. The six tracker keys are held so that no session aims a read of the tracker, or an answer of a drift, at another organization or project the token reaches. Known limit: the refusal binds a session that holds the tools alone, and a session with a shell can still type fgraph config set.
+config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration, development.enabled, development.merge, delivery.tag, delivery.install_at, development.mode, git.commit and about.exclude, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set. The six tracker keys are held so that no session aims a read of the tracker, or an answer of a drift, at another organization or project the token reaches. Known limit: the refusal binds a session that holds the tools alone, and a session with a shell can still type fgraph config set.
 The tool complete refuses the answer accepted of a Risk (S-0323), the one answer the developer alone gives: it runs nothing and answers the tool error ``refused: the answer accepted is the developer's to give; run `fgraph complete R-0001 --answer accepted --decision TEXT` yourself``, and the developer types that command. It reads the id of the call, so an item that is no Risk keeps the word, since an option of a Spike may be named so. The other answers of a Risk, resolved, mitigated and occurred, the tool gives to the command with the decision.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, or is related to it by a term of the category relation, or with remove takes that relation back, on main
@@ -6743,6 +6761,7 @@ fgraph config show
 # development.shared_paths = "README.md, docs/"
 # development.lint = none
 # about.regions = "src"
+# about.exclude = none
 # delivery.push = false
 # delivery.tag = "none"
 # delivery.bump = none
@@ -6852,6 +6871,7 @@ fgraph config show
 # development.shared_paths = "README.md, docs/"
 # development.lint = none
 # about.regions = "src"
+# about.exclude = none
 # delivery.push = false
 # delivery.tag = "none"
 # delivery.bump = none
@@ -6927,6 +6947,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `development.shared_paths` | paths two started work items may both name, separated by commas | `fgraph config set development.shared_paths "README.md, docs/"` |
 | `development.lint`     | a command line, run by a completion with the files of the Task put in place of `{files}`, else appended | `fgraph config set development.lint 'make lint FILES="{files}"'` |
 | `about.regions`        | folders of the repository root, separated by commas        | `fgraph config set about.regions "handbook, lib"` |
+| `about.exclude`        | files and folders of the repository root, separated by commas | `fgraph config set about.exclude "src/shop/plumbing"` |
 | `delivery.push`        | `true` or `false`                                          | `fgraph config set delivery.push true`            |
 | `delivery.tag`         | `feature-close`, `close` or `none`                         | `fgraph config set delivery.tag close`            |
 | `delivery.bump`        | a command line that holds `{version}`                      | `fgraph config set delivery.bump "make bump V={version}"` |

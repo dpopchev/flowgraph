@@ -383,12 +383,12 @@ class FakeGit:
 
     def source_files(self, top: Path, regions: Sequence[str]) -> list[str]:
         """The files under the folders of the regions the folder holds that its commit holds or no
-        rule ignores."""
+        rule ignores; the empty region is the whole folder."""
         held = self.head(top).tree
         return [
             name
             for name in sorted(read_tree(top))
-            if name.startswith(tuple(f"{each}/" for each in regions))
+            if name.startswith(tuple(f"{each}/" if each else "" for each in regions))
             and (name in held or self.ignore_rule(top, top / name) is None)
         ]
 

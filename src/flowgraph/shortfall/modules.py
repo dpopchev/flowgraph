@@ -9,6 +9,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
+from flowgraph.shortfall.exclude import is_excluded, kept
 from flowgraph.shortfall.model import Finding
 from flowgraph.shortfall.parts import class_names, matches, wholes_of
 
@@ -81,8 +82,10 @@ def _modules(
     return Modules(packages, names, _types(texts))
 
 
-def modules_of(texts: Mapping[str, str]) -> Modules:
+def modules_of(texts: Mapping[str, str], exclude: Sequence[str] = ()) -> Modules:
     """The Modules of the files given as their texts by path from the top of a work tree.
+
+    A file under an excluded path is not read (S-0402).
 
     The same answer as read_modules for the same files, but for the folders with no file, which a
     text cannot name: git holds none. Every file under src/ names its stem and its folders,
@@ -92,7 +95,7 @@ def modules_of(texts: Mapping[str, str]) -> Modules:
     held = {
         PurePosixPath(path).parts[1:]: text
         for path, text in texts.items()
-        if path.startswith("src/") and path.rstrip("/") != "src"
+        if path.startswith("src/") and path.rstrip("/") != "src" and not is_excluded(path, exclude)
     }
     entries = {
         below[:size]: size < len(below) for below in held for size in range(1, len(below) + 1)
@@ -101,13 +104,15 @@ def modules_of(texts: Mapping[str, str]) -> Modules:
     return _modules(entries, python)
 
 
-def listed_modules(root: Path, paths: Iterable[str]) -> Modules:
+def listed_modules(root: Path, paths: Iterable[str], exclude: Sequence[str] = ()) -> Modules:
     """Adapter: the Modules of the files listed by path from the root, as modules_of reads them.
+
+    A file under an excluded path is neither read nor named.
 
     The text of each Python file is read from the disk; a link or any other file is a name alone,
     as git holds a link as the path it points to.
     """
-    return modules_of({path: _source(root / path) for path in paths})
+    return modules_of({path: _source(root / path) for path in kept(paths, exclude)}, exclude)
 
 
 def _source(path: Path) -> str:
@@ -117,16 +122,23 @@ def _source(path: Path) -> str:
     return _text(path)
 
 
-def read_modules(root: Path) -> Modules:
-    """The packages, names and types of the folders under root/src; no src/, nothing known."""
+def read_modules(root: Path, exclude: Sequence[str] = ()) -> Modules:
+    """The packages, names and types of the folders under root/src; no src/, nothing known.
+
+    An entry under an excluded path, a folder or a file, is neither read nor named (S-0402).
+    """
     source = root / "src"
     if not source.is_dir():
         return Modules(frozenset(), frozenset())
-    entries = {path.relative_to(source).parts: path.is_dir() for path in source.rglob("*")}
+    entries = {
+        path.relative_to(source).parts: path.is_dir()
+        for path in source.rglob("*")
+        if not is_excluded(path.relative_to(root).as_posix(), exclude)
+    }
     texts = {
         path.relative_to(source).parts: _text(path)
         for path in source.rglob("*.py")
-        if path.is_file()
+        if path.is_file() and not is_excluded(path.relative_to(root).as_posix(), exclude)
     }
     return _modules(entries, texts)
 

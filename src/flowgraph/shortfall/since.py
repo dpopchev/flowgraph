@@ -6,7 +6,7 @@ the state now and not in that of the ref. A view that writes nothing.
 """
 
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
 
 from flowgraph.output_format import OutputFormat
@@ -49,11 +49,14 @@ def state_now(store: Store, modules: Modules) -> State:
     return State(tuple(store.terms.load_term(name) for name in names), modules)
 
 
-def state_of(tree: Mapping[str, str] | None, record: str, ref: str) -> State:
+def state_of(
+    tree: Mapping[str, str] | None, record: str, ref: str, exclude: Sequence[str] = ()
+) -> State:
     """The state a ref held, from the texts of its files by path from the top of the work tree.
 
     The terms are the files of the folder terms of the record; the modules are those of the Python
-    files under src/. Raises UnknownRefError naming the ref when the tree is None.
+    files under src/, those under an excluded path left out (S-0402). Raises UnknownRefError
+    naming the ref when the tree is None.
     """
     if tree is None:
         raise UnknownRefError(ref)
@@ -61,7 +64,7 @@ def state_of(tree: Mapping[str, str] | None, record: str, ref: str) -> State:
     terms = tuple(
         parse_term(text, path) for path, text in sorted(tree.items()) if path.startswith(folder)
     )
-    return State(terms, modules_of(tree))
+    return State(terms, modules_of(tree, exclude))
 
 
 def _project(state: State) -> list[tuple[str, str]]:

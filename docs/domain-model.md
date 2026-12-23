@@ -1062,7 +1062,11 @@ its count and each linked item is one line, its id, its bucket and its title.
   Q-0033#2): the files git does not ignore under the regions of about.regions, `src/` while it is
   not set, are read (S-0395), as the files of `src/` are, a number prefix of a folder or a file as
   `10_` is dropped before it is matched to a term, a region that is no folder directly under the
-  repository root is refused at `fgraph config set`, a repository with no file in a region says so
+  repository root is refused at `fgraph config set`, the files under a path of about.exclude, none
+  while it is not set, are read by neither this listing nor `fgraph shortfall` (S-0402), a path
+  that names nothing yet in a folder that is there is set with one note line and one whose folder
+  names nothing either is refused at `fgraph config set`, the tools of fgraph mcp refuse it as the
+  developer's to set and to clear, a repository with no file in a region says so
   in one line, a domain is the package that holds a
   home, a folder named after the term is its own domain, and the definition a domain holds is the
   class named after the term with its fields in order. It lists the first 10 domains and folds the
@@ -1923,7 +1927,7 @@ id, hours), `config_show` (directory) and `config_set` (directory, key, value). 
 as config_unset from S-0380. A release is refused as on the command line -- nothing completed since the last tag, a work
 item with no answer of `fgraph verify` (a Story whose When opens with the command that tags aside), a version tagged already or below the last tag -- its one line a tool error. No
 tool takes an approval: under `delivery.approver = developer` a release that tags is refused with
-the line that names `--approved` on the command line. config_set refuses development.approver, development.gate and delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration, development.enabled, development.merge, delivery.tag, delivery.install_at, development.mode and git.commit, the
+the line that names `--approved` on the command line. config_set refuses development.approver, development.gate and delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration, development.enabled, development.merge, delivery.tag, delivery.install_at, development.mode, git.commit and about.exclude, the
 same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a key added to that enum being one more
 member, and its one line is a tool error. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
 
@@ -4604,7 +4608,7 @@ development too.
   `git.commit`, `development.enabled`, `development.parallel`,
   `development.merge`, `development.gate`, `development.driver`,
   `development.mode`, `development.branch_max`, `development.approver`,
-  `development.test_paths`, `development.shared_paths`, `development.lint`, `about.regions`,
+  `development.test_paths`, `development.shared_paths`, `development.lint`, `about.regions`, `about.exclude`,
   `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `delivery.install_at`, `delivery.main`, `delivery.approver`, `limits.started`, `limits.agent`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed`, `status.risks`, `status.inbox`,
   `status.outside`, `watch.buckets`, `time.zone`, `tracker.name` and the six `tracker.type-KIND`, the four `tracker.state-BUCKET`, `tracker.state-backlog-also`, `tracker.state-in-progress-also`, `tracker.state-completed-also` and `tracker.state-removed-also` (each none unless set: the further states read as that bucket), the six `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, `tracker.resolution-text` (by default `ask`), `tracker.team`, each named dotted, its

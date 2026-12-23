@@ -139,6 +139,7 @@ def test_the_held_keys_are_those_of_development_delivery_and_tracker_then_main_t
         "delivery.install_at",
         "development.mode",
         "git.commit",
+        "about.exclude",
         "delivery.main",
         "delivery.approver",
     ]

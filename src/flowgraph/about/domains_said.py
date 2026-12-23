@@ -18,6 +18,7 @@ from flowgraph.about.source import Parse, Source
 from flowgraph.development.commit import OpenGit, Said
 from flowgraph.item.id import ItemIdError
 from flowgraph.output_format import OutputFormat
+from flowgraph.shortfall.exclude import kept
 from flowgraph.store.store import Store
 from flowgraph.term import is_term_name
 
@@ -52,12 +53,13 @@ def domains_said(
     record: Path,
     format_: str = OutputFormat.TEXT,
     regions: tuple[str, ...] = ("src",),
+    exclude: tuple[str, ...] = (),
     parse: Parse = ast.parse,
 ) -> Said:
     """The domains of the regions that hold a home of the term, as text or as JSON.
 
     The files are those git tracks under the regions, src/ unless about.regions lists others, read
-    from the work tree of the record. Raises
+    from the work tree of the record, those under a path of about.exclude left out. Raises
     AboutFormatError for a format that is none, ItemIdError for a text that is no term name,
     TermNotFoundError for a term the record holds none of, and ItemIdError too for a record in no
     git work tree. A term with no home is one line, status 0, and so is a repository whose regions
@@ -72,7 +74,8 @@ def domains_said(
     work_tree = open_git(record)
     if work_tree is None:
         raise ItemIdError("--domains reads the files git tracks: the record is in no git work tree")
-    texts = read_listed(work_tree.path, work_tree.source_files(regions), parse)
+    files = kept(work_tree.source_files(regions), exclude)
+    texts = read_listed(work_tree.path, files, parse)
     if not texts and chosen == OutputFormat.TEXT:
         return Said(no_region_line(regions))
     listing = listing_of(item, texts)

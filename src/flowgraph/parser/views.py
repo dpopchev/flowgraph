@@ -166,7 +166,7 @@ def view_said(
                     on_disk(root),
                     docs_on(root),
                     renamed,
-                    modules=modules_on(root),
+                    modules=modules_on(root, config.about.exclude),
                 )
             )
         case "show":

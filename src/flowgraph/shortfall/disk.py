@@ -1,6 +1,6 @@
 """The one effect of the paths read: the work tree of the record and the files it holds on disk."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from flowgraph.development.commit import OpenGit
@@ -41,9 +41,9 @@ def read_docs(root: Path) -> list[Doc]:
     ]
 
 
-def modules_on(root: Path) -> Modules:
-    """The modules under src/ of the root, read from the disk."""
-    return read_modules(root)
+def modules_on(root: Path, exclude: Sequence[str] = ()) -> Modules:
+    """The modules under src/ of the root, read from the disk, those under an excluded path not."""
+    return read_modules(root, exclude)
 
 
 def docs_on(root: Path) -> Listing:

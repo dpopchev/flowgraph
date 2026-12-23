@@ -9,6 +9,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
+from flowgraph.shortfall.exclude import is_excluded
 from flowgraph.shortfall.model import Finding
 from flowgraph.shortfall.parts import class_names, matches, wholes_of
 
@@ -117,16 +118,23 @@ def _source(path: Path) -> str:
     return _text(path)
 
 
-def read_modules(root: Path) -> Modules:
-    """The packages, names and types of the folders under root/src; no src/, nothing known."""
+def read_modules(root: Path, exclude: Sequence[str] = ()) -> Modules:
+    """The packages, names and types of the folders under root/src; no src/, nothing known.
+
+    An entry under an excluded path, a folder or a file, is neither read nor named (S-0402).
+    """
     source = root / "src"
     if not source.is_dir():
         return Modules(frozenset(), frozenset())
-    entries = {path.relative_to(source).parts: path.is_dir() for path in source.rglob("*")}
+    entries = {
+        path.relative_to(source).parts: path.is_dir()
+        for path in source.rglob("*")
+        if not is_excluded(path.relative_to(root).as_posix(), exclude)
+    }
     texts = {
         path.relative_to(source).parts: _text(path)
         for path in source.rglob("*.py")
-        if path.is_file()
+        if path.is_file() and not is_excluded(path.relative_to(root).as_posix(), exclude)
     }
     return _modules(entries, texts)
 

@@ -50,12 +50,13 @@ commit = "7976c75c6992a5d7ecb0b22b693562d03ba02e22"
 
 [[tasks]]
 id = "T-2312"
-state = "backlog"
+state = "started"
 title = "Answer a term with no home with no file parsed"
 description = "Change src/flowgraph/about/domains_said.py: when listing_of finds no domain for the term, the shapes, the world, the commands, the relations and the links are read from no text, so no file is parsed for it, and the answer is the same. Add to tests/functional/test_about_domains_read_once.py the test of this Task. The files of the earlier Tasks of this work item are also changed here, so a failure of the gate in one of them is fixed in this Task: src/flowgraph/about/source.py, src/flowgraph/about/model.py, src/flowgraph/about/signatures.py, src/flowgraph/about/imports.py, src/flowgraph/about/calls.py, src/flowgraph/about/domains_relations.py, src/flowgraph/about/domains_said.py, tests/functional/test_about_domains_read_once.py. No doc shows what the command prints, and what it prints does not change. Its commit runs the gate. Failing tests under the sample edit: none.\nRead only: src/flowgraph/about/domains_shape.py, src/flowgraph/about/domains_tex_links.py, tests/functional/command.py, tests/functional/fake_git.py.\nOut of bounds: any cache kept between two runs, any change to what the listing prints."
 check = "uv run pytest -q tests/functional/test_about_domains_read_once.py::test_a_term_with_no_home_is_answered_with_no_file_parsed"
 expected_output = "src/flowgraph/about/domains_said.py hands the readers of the files no text when the listing holds no domain; tests/functional/test_about_domains_read_once.py shows no parse for a term with no home, as text and as JSON; the last Task, it also holds the files of the two before it"
 created = 2026-12-23 02:48:29+00:00
+started = 2026-12-23 02:53:25+00:00
 
 [[knowledge]]
 kind = "finding"

@@ -17,6 +17,11 @@ commit = "592d3e965"
 filed_during = "S-0397"
 amends = "S-0397"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at 592d3e965 on 2026-12-23, in a throwaway repository with real git: a package order with the classes Order, PackedOrder and SentOrder, each with invoice: InvoiceId, PackedOrder also with box: Box, the packages invoice and box, and the terms order, invoice and box; the released 0.75.0 beside the fgraph of main. Invariant 1: fgraph about order --domains prints under relates, for invoice, the one line \"invoice: InvoiceId  in 3 classes\", where 0.75.0 printed Order.invoice, PackedOrder.invoice and SentOrder.invoice, one line each (16 lines to 14). Invariant 2: the field one class holds prints as before, \"PackedOrder.box: Box\". Invariant 4: fgraph about invoice --domains prints under related by src/order the same one line (13 lines to 11); box is unchanged, 10 lines. Invariant 3, with a fourth class ReturnedOrder that holds invoice: Invoice and five fields more: two lines for the one name, \"invoice: InvoiceId  in 3 classes\" and \"ReturnedOrder.invoice: Invoice\". Invariant 5: in that repository 5 field lines are printed and then \"2 more fields\", the fold counting the lines; fgraph about TERM --domains --format json has the same sha256 with 0.75.0 and with main for order, invoice and box, and for order with the fourth class. On the source of flowgraph the lane counted work-item 102 lines to 88, task 54 to 53, feature 33 unchanged. The gate of the landing passed, 13509 tests; no existing test changed."
+on = 2026-12-23 04:49:36+00:00
+
 [criterion]
 given = "A repository whose package order holds the classes Order, PackedOrder and SentOrder, each with the field invoice: InvoiceId, and PackedOrder also with the field box: Box, whose package invoice holds Invoice and InvoiceId and whose package box holds Box, and a record whose vocabulary holds the terms order, invoice and box"
 when = "fgraph about TERM --domains is run"

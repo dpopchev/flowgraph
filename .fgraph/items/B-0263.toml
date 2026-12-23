@@ -36,3 +36,12 @@ description = "Add check_synced(load_here, load_main, item, state, parent) to sr
 check = "uv run pytest -q tests/feature/test_feature_criteria_synced.py"
 expected_output = "check_synced in src/flowgraph/feature/realizes.py refuses, as a RealizesError naming the work item, its state, the Feature and fgraph sync, the criteria of a Feature in a worktree that differ from those main holds, shown by tests/feature/test_feature_criteria_synced.py"
 created = 2026-12-23 19:27:15+00:00
+
+[[tasks]]
+id = "T-2343"
+state = "backlog"
+title = "Add load_main_feature to the store composed across the worktrees"
+description = "Add the field load_main_feature, a LoadFeature or None as load_written is, to Store in src/flowgraph/store/store.py, None by default. In across_worktrees of src/flowgraph/development/worktrees.py set it to a load that opens the record of main as main_store does for the terms (record_of_main) and loads the Feature from it, and from the store itself when there is no record of main: on main, on a branch no work item owns, or with no work tree on main. src/flowgraph/store/store.py is at exactly 250 lines and must not grow: the docstring of Store gives the line the field takes. Files changed: src/flowgraph/store/store.py, src/flowgraph/development/worktrees.py and the new test file tests/development/worktrees/test_main_feature.py. Read only: src/flowgraph/feature/model.py and tests/development/worktrees/test_started_load.py. No command prints a different text and no doc shows this field's text beyond the last Task. Failing tests under the sample edit: none; the test file is new."
+check = "uv run pytest -q tests/development/worktrees/test_main_feature.py"
+expected_output = "load_main_feature of the Store in src/flowgraph/store/store.py, set by across_worktrees in src/flowgraph/development/worktrees.py to load a Feature from the record of main, and from the record itself on main or with no work tree on main, shown by tests/development/worktrees/test_main_feature.py"
+created = 2026-12-23 19:27:19+00:00

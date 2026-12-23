@@ -15,6 +15,11 @@ agent = "sonnet-u0155"
 commit = "223dc7c16"
 filed_during = "S-0400"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at 223dc7c16 on 2026-12-23. Invariant 1: docs/agents.md line 107 reads \"`fgraph graph`: it exports the whole record as one JSON document another tool reads.\", and fgraph graph --help prints \"fgraph graph exports the whole record as one JSON document another tool reads.\" Invariant 2: docs/reference.md line 6792 reads \"The seven keys of `[status]`\", outside among them, and fgraph config show prints 7 status keys. Invariant 3: the line \"# about.regions = \"src\"\" stands in both samples (lines 6727 and 6836), and fgraph config show prints about.regions between development.lint and delivery.push. Invariant 4: docs/domain-model.md line 1680 reads \"Work item (29 keys)\" with done, and fgraph show S-0400 --format json holds 29 keys. Invariant 5: docs/reference.md line 2370 quotes \"FILE holds no Risk: the answer done is none of resolved, mitigated, accepted or occurred\" with exit 2. Invariant 6: docs/reference.md line 2343 reads \"With a decision and no answer, or another word, `fgraph complete` of it exits 2 with `R-0001 is completed with its answer: resolved, mitigated, accepted or occurred`\". Invariant 7: tests/functional/test_pages_agree_with_program.py, run on main, 8 passed: each reads its place from the page and compares it with what the command prints or holds, the refusals of 5 and 6 run in a throwaway record; the gate of the landing passed, 13517 tests, no existing test file changed and no file of the program."
+on = 2026-12-23 06:34:16+00:00
+
 [criterion]
 given = "flowgraph on main after S-0400, where four sentences of the pages say what the program contradicts and two lines the program prints are stated by no page (the review of sonnet-f0063 of 2026-12-23, each seen by running)"
 when = "fgraph graph --help, fgraph config show, fgraph show of a work item with --format json, fgraph show of a held Risk file whose answer is another word, and fgraph complete of a Risk with Tasks with a decision and no answer are run, and the pages are read"

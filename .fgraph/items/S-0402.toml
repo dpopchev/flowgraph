@@ -88,13 +88,15 @@ commit = "b5aeb10043de71e3f4bd398a6ee825ea390e9adf"
 
 [[tasks]]
 id = "T-2338"
-state = "started"
+state = "completed"
 title = "Hold the key about.exclude from the tools of fgraph mcp"
 description = "The gate reads the key through fgraph shortfall --since, so it is held as development.gate and development.lint are (the decision of S-0402; the precedent is S-0386, commits eb6154f6f and b01892042, which added two keys the same way). Changes: src/flowgraph/mcp/record.py (one member more of the Enum HeldKey, 23 keys), tests/functional/test_mcp_config_exclude.py (new: over the server, config_set of about.exclude with the path of a folder that exists answers an error of the tool with the line of the held keys that says the key is the developer's to set, config_unset answers the line that says it is the developer's to clear, and fgraph config show reads the key as it was after each; fgraph config set of the same value on the command line sets it), tests/mcp/record/test_record_tools.py (where it lists or counts the held keys), docs/agents.md, docs/reference.md and docs/domain-model.md (the one sentence of each that lists the keys config_set refuses gains about.exclude, in the same commit, since tests/functional/test_held_keys_on_pages.py compares the three pages with the Enum). The sample of the draft has no part of this Task.\nExisting tests that fail until the pages name the key: tests/functional/test_held_keys_on_pages.py.\nRead only: tests/functional/test_held_keys_on_pages.py, tests/mcp/record/test_record_held_development.py, src/flowgraph/mcp/tools.py.\nOut of bounds: about.regions stays a key the tool sets; nothing of the command line changes."
 check = "uv run pytest -q tests/functional/test_mcp_config_exclude.py"
 expected_output = "The tools config_set and config_unset of fgraph mcp refuse about.exclude as the developer's to set and to clear, each as an error of the tool, the key left as it was; src/flowgraph/mcp/record.py holds the key among the held keys; the sentence of docs/agents.md, docs/reference.md and docs/domain-model.md that lists the keys the tool refuses names it; tests/functional/test_mcp_config_exclude.py observes both refusals."
 created = 2026-12-23 15:24:28+00:00
 started = 2026-12-23 15:47:39+00:00
+completed = 2026-12-23 15:51:24+00:00
+commit = "a801bfb18abd57605468dad434c3176c4393eb78"
 
 [[tasks]]
 id = "T-2339"

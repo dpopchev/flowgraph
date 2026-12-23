@@ -50,13 +50,14 @@ commit = "b039d0e93786681eff955de435dfa98bd1344c7f"
 
 [[tasks]]
 id = "T-2324"
-state = "backlog"
+state = "started"
 title = "Test the kinds of word a tool refuses for a dash against the reference"
 description = "Changes: tests/functional/test_dash_refusals_on_reference.py (new: the sorted refusal lines the page quotes against DASH_REFUSED of each DASH_KINDS entry, and one parametrized call per kind, each refusal against the quoted line with X for the word).\nRead only: docs/reference.md src/flowgraph/mcp/stdio.py src/flowgraph/mcp/tools.py\nOut of bounds: the pages themselves, DASH_KINDS, the tools"
 check = "uv run pytest -q tests/functional/test_dash_refusals_on_reference.py"
 guard = true
 expected_output = "tests/functional/test_dash_refusals_on_reference.py carries the tests that read the seven dash refusals quoted in docs/reference.md, compare them with DASH_KINDS and call one tool for each kind."
 created = 2026-12-23 09:41:54+00:00
+started = 2026-12-23 09:44:39+00:00
 
 [[tasks]]
 id = "T-2325"

@@ -107,3 +107,18 @@ about = [
 supersedes = [
     "U-0147#3",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as U-0157: the two relation words of the term file, is-a and part-of, spelled a second time in src/flowgraph/across/term_mermaid.py, and the kind and the mark of a held knowledge line, a Literal in src/flowgraph/held/knowledge_file.py though their Enums exist. Still open and kept of U-0147#2 and U-0145#1, nothing filed, the developer decides whether any becomes an item: the kinds of node of the graph (task, criterion, term, line, file and the kinds of item), quoted in src/flowgraph/graph/read.py, src/flowgraph/graph/rules.py and src/flowgraph/graph/view.py; the names of the about 25 fields of an amend in src/flowgraph/parser/amend.py, which are the destinations of the parser; the labels is a and part of in the head of a term and the headings of fgraph about of a file, printed words and no set; the statuses of a pull request of the tracker in src/flowgraph/tracker/azure_pull.py, words of a protocol that U-0143#1 allows; the 22 terms of the process, one frozenset in src/flowgraph/term/process.py; and StateName living in the package of the Task though it names the states of a work item and of a Feature too. Sorted by the triage of the open findings (sonnet-s0401) on 2026-12-23; noted by the coordinator on the word of the developer (yes)."
+noted = 2026-12-23 08:16:39+00:00
+mark = "open"
+side = "project"
+about = [
+    "model",
+    "graph",
+]
+supersedes = [
+    "U-0147#2",
+    "U-0145#1",
+]

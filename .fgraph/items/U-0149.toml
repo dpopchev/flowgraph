@@ -92,3 +92,22 @@ about = [
 supersedes = [
     "U-0149#2",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "An argument of a tool of fgraph mcp that takes a closed set of words is typed by the StrEnum of those words, and a word outside the set is refused by the arguments, before the command, in one form: \"the arguments of TOOL are refused: ARGUMENT: Input should be 'a', 'b' or 'c'\". The listed tools do not grow for it: an Enum that replaces a Literal is listed inlined, as the Literal was, and one that replaces a str is listed as the string it was, through the words of src/flowgraph/mcp/words.py, its set said in the description. An argument that takes the words of a set and more keeps str, with its one line of reason in tests/mcp/tools/test_arguments_of_a_set_are_enums.py, which lists every argument of every tool: the kind of relate and the category of amend. A new argument of a closed set follows this, and that test fails for a Literal of more than one member. The words of a knowledge line, its kinds and its marks, are the StrEnums of src/flowgraph/knowledge/words.py, and its side is TermOf in the held file too, which settles U-0149#1. This applies U-0143#1 to the tools and ends its exception for them. Decided by the developer on 2026-12-23 (U-0149#3); noted by the coordinator at the landing of U-0149."
+noted = 2026-12-23 04:10:55+00:00
+mark = "standing"
+side = "project"
+about = [
+    "mcp-server",
+    "model",
+]
+governs = [
+    "src/flowgraph/mcp/words.py",
+    "src/flowgraph/knowledge/words.py",
+    "tests/mcp/tools/test_arguments_of_a_set_are_enums.py",
+]
+supersedes = [
+    "U-0149#1",
+]

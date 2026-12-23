@@ -27,3 +27,17 @@ about = [
     "criterion",
     "work-item",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A work item follows its criterion when the criteria of its Feature are amended, and the amend says so: a criterion kept with the same text takes the work items that realize it to its new place, one line printed for each work item moved; a criterion that is gone while an open work item needs it stays refused, as today (B-0245#1). B-0259 is built so, after B-0260. Why: refusing alone makes a session point every work item by hand before each removal, and only naming the work items leaves the record saying a work item realizes what it never did (R-0005). Not taken: the refusal alone; the line alone; naming a criterion by something other than its place, which the draft costs and the developer decides apart if it is wanted. The coordinator comes back to the developer if the draft shows that a criterion cannot be told by its text, as two criteria of one wording. Decided by the developer on 2026-12-23 (yes), on the recommendation of the coordinator given before the draft was back."
+noted = 2026-12-23 08:15:45+00:00
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "work-item",
+]
+supersedes = [
+    "B-0259#1",
+]

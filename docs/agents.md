@@ -86,7 +86,7 @@ with a dash is given on the command line.
 - `mcp__fgraph__release`: print the next version of main with why; with yes, patch, minor (`--minor`) or version it tags; under delivery.approver = developer a release that tags is refused, since no tool takes --approved
 - `mcp__fgraph__goal`: print the /goal line of a Feature
 - `mcp__fgraph__config_show`: list every key of the configuration
-- `mcp__fgraph__config_set`: set one key of the configuration; it refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration, development.enabled, development.merge, delivery.tag, delivery.install_at, development.mode and git.commit, the developer's to set
+- `mcp__fgraph__config_set`: set one key of the configuration; it refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration, development.enabled, development.merge, delivery.tag, delivery.install_at, development.mode, git.commit and about.exclude, the developer's to set
 - `mcp__fgraph__config_unset`: clear one key of the configuration to its default; it refuses the keys config_set refuses, the developer's to clear
 - `mcp__fgraph__terms`: list the terms of the record as one JSON list with their relations
 - `mcp__fgraph__relate`: relate a term to another, is-a, part-of or by a term of the category relation, or with remove take that relation back

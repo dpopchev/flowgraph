@@ -31,6 +31,7 @@ from flowgraph.record.config import (
     GIT_COMMIT,
 )
 from flowgraph.record.config_key import (
+    ABOUT_EXCLUDE,
     TRACKER_AREA,
     TRACKER_ITERATION,
     TRACKER_NAME,
@@ -71,6 +72,7 @@ class HeldKey(StrEnum):
     INSTALL_AT = DELIVERY_INSTALL_AT
     MODE = DEVELOPMENT_MODE
     COMMIT = GIT_COMMIT
+    EXCLUDE = ABOUT_EXCLUDE
     MAIN = DELIVERY_MAIN
     RELEASE_APPROVER = DELIVERY_APPROVER
 

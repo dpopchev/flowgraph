@@ -1,5 +1,5 @@
 id = "B-0257"
-state = "backlog"
+state = "removed"
 title = "Two items added within one second are listed in the Backlog in the order they were added"
 description = "From the open finding U-0147#3, filed on the word of the developer of 2026-12-23 (looks nice go with suggestions as well): seen at the run of U-0147 in two throwaway repositories built by one script, the same with 0.74.1 and with main, so it is the record and no change of the code; it is met by a session that files several items in one turn. The steps were not run by the coordinator as written here: the drafter of this Bug runs them first, finds what orders two items of one time (the kind, the id), and the coordinator amends any line that does not hold. The same may hold for two Risks completed within one second, seen once and not again: the drafter says whether the one cause covers it. Left out: the order of the Completed and Removed buckets, unless the same cause shows there; a finer time in the files of the record, if an order by the add needs none."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "low"
 created = 2026-12-23 01:39:51+00:00
+removed = 2026-12-23 05:45:57+00:00
+reason = "Not worth its fix: two items list out of their add order only when both are added within one second, which the command line never does, each fgraph taking over a second to start; it is met where one process adds several, as a session that files several items through the tools of fgraph mcp in one turn, and fgraph reorder puts an order right in one command. The fix drafted stores a time later than the clock for an add that shares a second, which shifts lead and cycle times, replaces the rule of the domain model on a Feature added at one time with a work item, and changes 6 source files and 4 expectations of existing tests (B-0257#1, which stays as the record of the cause). A session that files several items in one turn reads the order of the Backlog after and reorders. Not taken: stamping the add a second later (stamp); a Spike on a time finer than a second (finer). Filed again when the order is wrong often enough in use that reordering is a burden. Removed on the word of the developer of 2026-12-23 (go with suggestion)."
 filed_during = "U-0147"
 
 [criterion]
@@ -21,6 +23,14 @@ text = "B-0257 is shown only with one clock value, and its fix as drafted is wid
 noted = 2026-12-23 04:31:49+00:00
 mark = "open"
 side = "project"
+about = [
+    "backlog",
+]
+
+[[knowledge]]
+kind = "decision"
+text = "Not worth its fix: two items list out of their add order only when both are added within one second, which the command line never does, each fgraph taking over a second to start; it is met where one process adds several, as a session that files several items through the tools of fgraph mcp in one turn, and fgraph reorder puts an order right in one command. The fix drafted stores a time later than the clock for an add that shares a second, which shifts lead and cycle times, replaces the rule of the domain model on a Feature added at one time with a work item, and changes 6 source files and 4 expectations of existing tests (B-0257#1, which stays as the record of the cause). A session that files several items in one turn reads the order of the Backlog after and reorders. Not taken: stamping the add a second later (stamp); a Spike on a time finer than a second (finer). Filed again when the order is wrong often enough in use that reordering is a burden. Removed on the word of the developer of 2026-12-23 (go with suggestion)."
+noted = 2026-12-23 05:45:57+00:00
 about = [
     "backlog",
 ]

@@ -41,3 +41,17 @@ about = [
 supersedes = [
     "B-0259#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "An amend of the criteria of a Feature that would leave the text an open work item realizes in the list at another place is refused, with nothing written, and B-0259 is built so; no work item follows its criterion on its own. Why: the draft of sonnet-b0259 of 2026-12-23 showed that following would write the file of a started work item from main while its worktree holds its own copy, a conflict nobody has tested, and the refusal is drafted and passes the whole suite. The refusal names the work item, its state, its place, its text and the place the text moves to, and the way out: point the work item at none first, then at that place, a started one with its deviation in its worktree (B-0260#3). Known limit, not detected: one amend that drops the first criterion and rewords the second. Not taken: follow, and say so (B-0259#2, decided before the draft was back); hybrid, a Backlog item following and a started one refused; a line alone; naming a criterion by something other than its place. Decided by the developer on 2026-12-23 (refuse and leave)."
+noted = 2026-12-23 14:31:08+00:00
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "work-item",
+]
+supersedes = [
+    "B-0259#2",
+]

@@ -1,5 +1,5 @@
 id = "U-0155"
-state = "backlog"
+state = "started"
 title = "The pages agree with the program in the six places the review before 0.76.0 found them apart"
 description = "From the review of the features, the tools of fgraph mcp and the pages the developer asked for on 2026-12-23 (is the documentation and mcp in sync with the features?), which found the three in sync on substance: no behavior since v0.72.0 missing from the pages, no command with neither a tool nor a line of the list of docs/agents.md, 39 tools listed as the page names them. These six are what it found apart, all in the pages; the program does not change. Where they were seen: docs/agents.md line 107; docs/reference.md lines 6787, 6722 and 6829, the paragraph of lines 2336 to 2352, and no line for the held file (B-0254); docs/domain-model.md line 1680. Filed by the rule of a finding made while working; main is released as v0.76.0 after it only on the word of the developer (S-0400#2). Left out: the help of fgraph about and of fgraph complete, which is the Story filed beside this item; the sentence of the vocabulary guide on a field printed once; fgraph amend --guard in the amend section of the reference, stated in the section of a Task; the skill of the agents, which lives outside this repository."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-23 05:54:37+00:00
+started = 2026-12-23 06:07:02+00:00
+agent = "sonnet-u0155"
 filed_during = "S-0400"
 
 [criterion]

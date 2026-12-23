@@ -82,3 +82,19 @@ about = [
     "criterion",
     "work-item",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as B-0263: an amend of what a started work item realizes is refused while its worktree holds older criteria of its Feature than main, and a work item past the end whose text moved gets the line that names its new place; both reproduced by the coordinator on main at a9a8f8d9c. Still left, with nothing filed: every refusal of an amend of the criteria prints the usage line before its error line, as other refusals of fgraph do. Decided by the developer on 2026-12-23 (yes), in answer to the question of the coordinator that named both."
+noted = 2026-12-23 19:05:55+00:00
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "work-item",
+    "worktree",
+]
+supersedes = [
+    "B-0262#1",
+    "B-0262#3",
+]

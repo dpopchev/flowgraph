@@ -15,7 +15,8 @@ from flowgraph.store.store import Store, open_files
 from flowgraph.story import STORY
 from flowgraph.task.id import make_task_id
 from flowgraph.task.model import make_task
-from flowgraph.term.model import PART_OF, make_term, relate
+from flowgraph.term.model import make_term, relate
+from flowgraph.term.relation import RelationKind
 from flowgraph.work_item.id import make_work_item_id, work_item_id_text
 from flowgraph.work_item.model import append_task, make_work_item, noted_work_item
 from flowgraph.work_item.moves import started_work_item
@@ -70,7 +71,7 @@ def _save_terms(store: Store, now: datetime) -> None:
     for index, name in enumerate(names):
         term = make_term(name, f"a synthetic term {index + 1}", now)
         if index + 1 < TERMS:
-            term = relate(term, PART_OF, names[index + 1])
+            term = relate(term, RelationKind.PART_OF, names[index + 1])
         store.terms.save_term(term)
 
 

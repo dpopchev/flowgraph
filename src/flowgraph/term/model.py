@@ -23,6 +23,7 @@ from flowgraph.held.file_refusal import file_refusal
 from flowgraph.record.parse_memo import Parse
 from flowgraph.term.category import Category
 from flowgraph.term.process import TermOf
+from flowgraph.term.relation import KINDS, RelationKind
 
 # The directory of every term inside a record, one file per term, named by its name.
 TERMS = "terms"
@@ -32,12 +33,6 @@ NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 
 # What reads as the id of an item: letters, a dash and a number, as F-0001 or S-0001.
 ITEM_ID = re.compile(r"[A-Za-z]+-\d+")
-
-
-# The kinds of relation between two terms, held once: a term is a kind of another or part of it.
-IS_A = "is-a"
-PART_OF = "part-of"
-KINDS = (IS_A, PART_OF)
 
 
 class TermError(ValueError):
@@ -96,7 +91,7 @@ def make_term(name: str, meaning: str, added: datetime) -> Term:
 
 def named_by(term: Term, kind: str) -> tuple[str, ...]:
     """The names of the terms the term is related to by that kind, in order of their relating."""
-    return term.is_a if kind == IS_A else term.part_of
+    return term.is_a if kind == RelationKind.IS_A else term.part_of
 
 
 def relate(term: Term, kind: str, other: str) -> Term:

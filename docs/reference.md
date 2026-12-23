@@ -4611,12 +4611,16 @@ A relation held in data is listed with them (S-0397, S-0390): a field of a class
 term, a class of its family or one whose name holds its word, whose annotation names a type of
 another term of the vocabulary, as `invoice: InvoiceId` of an `Order`, is a line `Order.invoice:
 InvoiceId` under the line of that other term, after its functions, and under `related by DOMAIN` of
-the other term, with the same line. A type is found inside a tuple, a list, an optional, a dict and
-a union, as `tuple[InvoiceId, ...]` or `InvoiceId | None`; a field typed `str`, a primitive, a type
+the other term, with the same line. Where several classes of the term hold a field of one name and
+one annotation, the field is one line in place of one line a class, `invoice: InvoiceId  in 3
+classes` for the `Order`, `PackedOrder` and `SentOrder` that each hold it (S-0400); a field of one
+name with two annotations is two lines. A type is found inside a tuple, a list, an optional, a dict
+and a union, as `tuple[InvoiceId, ...]` or `InvoiceId | None`; a field typed `str`, a primitive, a type
 no term names and the type of the term itself list nothing, and so do a quoted name, a module
 attribute, a method and a field of a class that is no type of the term. Two terms that a function and a
 field both relate are one line of the term, with the functions then the fields under it. The first 5
-fields of a term are listed and the rest are one line, `N more fields`.
+field lines of a term are listed and the rest are one line, `N more fields`, the fold counting the
+lines printed, not the fields.
 A name that more than half the
 packages of the region hold as a file, with no class named after it in any, is read as a role of
 a package and left out, with one line that says so, exit 0; where one package does hold a class

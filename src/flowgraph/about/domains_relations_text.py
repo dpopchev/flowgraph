@@ -30,12 +30,28 @@ def _functions_text(found: tuple[Action, ...], indent: str) -> str:
     )
 
 
+def _field_lines(found: tuple[Held, ...]) -> list[str]:
+    """One line a field, in the order of its first class: `Class.name: annotation` for a field one
+    class holds, and `name: annotation  in N classes` for the classes that hold one name and one
+    annotation, once (S-0400)."""
+    groups: dict[tuple[str, str], list[Held]] = {}
+    for each in found:
+        groups.setdefault((each.name, each.annotation), []).append(each)
+    return [
+        f"{one[0].owner}.{one[0].name}: {one[0].annotation}"
+        if len(one) == 1
+        else f"{one[0].name}: {one[0].annotation}  in {len(one)} classes"
+        for one in groups.values()
+    ]
+
+
 def _fields_text(found: tuple[Held, ...], indent: str) -> str:
-    """The first fields as `Class.name: annotation`, then the count of the rest."""
-    folded = len(found) - FIELDS
-    return "".join(
-        f"{indent}{each.owner}.{each.name}: {each.annotation}\n" for each in found[:FIELDS]
-    ) + (f"{indent}{folded} more field{'s' if folded > 1 else ''}\n" if folded > 0 else "")
+    """The first field lines, then the count of the rest; a fold counts the lines printed."""
+    lines = _field_lines(found)
+    folded = len(lines) - FIELDS
+    return "".join(f"{indent}{each}\n" for each in lines[:FIELDS]) + (
+        f"{indent}{folded} more field{'s' if folded > 1 else ''}\n" if folded > 0 else ""
+    )
 
 
 def _link_text(link: Link) -> str:

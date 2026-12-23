@@ -100,3 +100,21 @@ about = [
 supersedes = [
     "B-0259#2",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "An amend of the criteria of a Feature is refused, exit 2, with nothing written, when the text a work item in Backlog, started or blocked realizes stays in the list at another place, as when a criterion ahead of it is dropped, two are swapped or one is inserted ahead; no work item follows its criterion on its own. This adds to B-0245#1, which still holds for a text taken away and for one reworded at its place. The line names the work item, its state, its place, its text and the place the text moves to, then the way out: for one in Backlog \"point it at none first, then at that place\", for a started or blocked one \"point it at none first with its deviation, then at that place\", the amend of B-0260#3 run in its worktree. Why: a work item names its criterion by its place, so the change left the number and changed the criterion, and a criterion read as met by a work item that never realized it (R-0005); following was not taken since it would write the file of a started work item from main beside the copy of its worktree. Known limit, not detected: one amend that drops the criterion ahead and rewords the one realized, the old text being nowhere in the new list. Not taken: follow, and say so; a Backlog item following and a started one refused; a line alone; naming a criterion by something other than its place. Decided by the developer on 2026-12-23 (refuse and leave); landed with B-0259 at 2e157fabe."
+noted = 2026-12-23 15:00:17+00:00
+mark = "standing"
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "work-item",
+]
+governs = [
+    "src/flowgraph/feature/realizes.py",
+]
+supersedes = [
+    "B-0259#3",
+]

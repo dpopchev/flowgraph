@@ -44,13 +44,15 @@ commit = "aeca92a58945787edb8ed9bb784b5cf001dcf0e8"
 
 [[tasks]]
 id = "T-2332"
-state = "started"
+state = "completed"
 title = "Complete the sentence of the reference page on a text that moves"
 description = "Changes: docs/reference.md (the sentence T-2331 added, 'It is refused the same way when the text a work item in Backlog or started stays in the list at another place', lacks its verb: it reads 'the text a work item in Backlog or started realizes stays in the list at another place', the words 'realizes stays in the list at another place' on one line, the paragraph rewrapped to 100 columns at most). Found by the coordinator at the hand-back of T-2331; nothing else of the page changes. Out of bounds: docs/domain-model.md."
 check = "grep -q \"realizes stays in the list at another place\" docs/reference.md"
 expected_output = "docs/reference.md says the text a work item in Backlog or started realizes stays in the list at another place, with the word realizes the sentence lacks."
 created = 2026-12-23 14:43:50+00:00
 started = 2026-12-23 14:44:17+00:00
+completed = 2026-12-23 14:52:05+00:00
+commit = "88b08669e82f159deaaae99289857e7e1299acf4"
 
 [[knowledge]]
 kind = "finding"

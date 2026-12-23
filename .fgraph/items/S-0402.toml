@@ -1,5 +1,5 @@
 id = "S-0402"
-state = "backlog"
+state = "started"
 title = "The key about.exclude leaves a module or a folder out of fgraph about TERM --domains and out of the packages fgraph shortfall lists with no term"
 description = "Asked by the developer on 2026-12-23 (yes file the about.exclude story and build it before release): not every module implements a term of the business, so some are safely left out, and today nothing leaves one out: about.regions lists whole folders of the root alone, and fgraph shortfall lists every package no term names, 12 on flowgraph, which the gate refuses for a new one (fgraph shortfall --since, S-0331#7). The key takes paths from the repository root separated by commas, as about.regions does (S-0395#1), each a file or a folder at any depth; what is under one is read by neither command. The tool may set it, since it changes no landing of its own; the draft says whether it belongs with the held keys because the gate reads it, and the coordinator decides. The draft shows first, on flowgraph itself, the count of package-no-term with one of its 12 packages excluded. Governed by S-0395#1, S-0331#7 and B-0216#3. Left out: a marker inside a module in place of the key; a pattern with a star; the regions fgraph shortfall reads, which stay the source folder alone; the types fgraph about ID lists under no term; any change to what is printed with the key not set."
 about = [
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-23 14:45:19+00:00
+started = 2026-12-23 15:24:44+00:00
+agent = "sonnet-s0402"
 
 [criterion]
 given = "A repository whose source folder holds the package shop with three packages in it: order, whose module order holds the class Order; invoice, whose module invoice holds the class Invoice; and plumbing, which holds one module of helpers; and a record whose vocabulary holds the terms order and invoice and no term plumbing"

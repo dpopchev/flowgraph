@@ -130,3 +130,17 @@ about = [
     "criterion",
     "worktree",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as B-0262: the refusal of a started or blocked work item names fgraph sync in its way out, so the worktree reads the criteria main holds before the work item is pointed at its new place; built after 0.77.0. Not taken: fgraph show saying that its copy of the Feature is behind. Decided by the developer on 2026-12-23 (yes)."
+noted = 2026-12-23 15:13:03+00:00
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "worktree",
+]
+supersedes = [
+    "B-0259#5",
+]

@@ -47,3 +47,16 @@ about = [
     "risk",
     "answer",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as U-0154: the reference page is to quote the line fgraph complete prints for a Risk given an answer and no decision, the program staying as it is. Decided by the developer on 2026-12-23 (looks nice go with suggestions as well). Not taken: changing the line of the program to name the four answers."
+noted = 2026-12-23 01:40:44+00:00
+side = "project"
+about = [
+    "risk",
+    "answer",
+]
+supersedes = [
+    "B-0255#1",
+]

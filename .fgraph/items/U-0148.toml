@@ -38,13 +38,15 @@ commit = "e825d12543df5d3ab1c38d97f026026739103d95"
 
 [[tasks]]
 id = "T-2311"
-state = "started"
+state = "completed"
 title = "Build the map of the terms once in a run of about domains"
 description = "Change src/flowgraph/about/domains_relations.py: relations_of takes the world as an optional fourth argument and builds it with world_of only when none is given, so its other callers and tests stay as they are. Change src/flowgraph/about/domains_said.py: domains_said builds the world once and hands it to states_of and to relations_of. Add to tests/functional/test_about_domains_read_once.py the test of this Task, which counts the calls of world_of in domains_said and domains_relations in one run. No doc shows what the command prints, and what it prints does not change. Failing tests under the sample edit: none.\nRead only: src/flowgraph/about/domains_world.py, src/flowgraph/about/source.py, tests/functional/command.py, tests/functional/fake_git.py.\nOut of bounds: src/flowgraph/about/domains_shared.py, which builds its own map for fgraph about --domains with no term, any cache kept between two runs, any change to what the listing prints."
 check = "uv run pytest -q tests/functional/test_about_domains_read_once.py::test_the_map_of_the_terms_is_built_once_in_a_run"
 expected_output = "src/flowgraph/about/domains_said.py builds the map of the terms with world_of once and hands it to relations_of, which takes it as an optional fourth argument in src/flowgraph/about/domains_relations.py; tests/functional/test_about_domains_read_once.py shows one build in a run"
 created = 2026-12-23 02:48:26+00:00
 started = 2026-12-23 02:52:25+00:00
+completed = 2026-12-23 02:53:24+00:00
+commit = "7976c75c6992a5d7ecb0b22b693562d03ba02e22"
 
 [[tasks]]
 id = "T-2312"

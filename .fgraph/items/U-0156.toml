@@ -14,6 +14,11 @@ agent = "haiku-u0156"
 commit = "4a1625f3e"
 filed_during = "S-0382"
 
+[verified]
+answer = "yes"
+text = "Run by the coordinator on main at 4a1625f3e on 2026-12-23: the four new test files pass there, 14 passed (tests/functional/test_held_keys_on_pages.py, the 22 keys the tools config_set and config_unset refuse, read from docs/agents.md, docs/reference.md and docs/domain-model.md and compared with HeldKey; tests/functional/test_dash_refusals_on_reference.py, the seven kinds of a word refused for a dash, each quoted line of docs/reference.md compared with the refusal of one call of a tool; tests/functional/test_reads_on_reference.py, the nine reads of the server against READ_TOOLS; tests/functional/test_agents_flags_no_tool.py, the list of the flags no tool takes). Each of the three lists agreed with the program already, so those tests passed on their first run; the lane showed each can fail, by one word of the page changed in its worktree (a key misspelled in docs/agents.md: 1 failed; a dash line reworded in docs/reference.md: 2 failed; a read misspelled: 1 failed), the page put back after. The one difference found is corrected on the page: docs/agents.md line 116 now lists \"-d and --dir of fgraph, the folder of the record, given before the command: each tool takes its directory in its place\". No program file changed, no expected text of an existing test changed; the gate of the landing passed, 13545 tests. The pages hold one list of the keys, which the sentence of config_unset refers to, so the test covers the shared list; tests/mcp/record/test_config_unset.py holds config_unset against the same keys. No governed line was printed."
+on = 2026-12-23 10:16:44+00:00
+
 [criterion]
 given = "flowgraph on main at 0.76.0, where the pages list by hand the keys the tools config_set and config_unset refuse (docs/agents.md, docs/reference.md, docs/domain-model.md), the seven kinds of a word a tool refuses for a dash (docs/reference.md) and the nine reads of the server (docs/reference.md), with no test that reads a page"
 when = "the tools of fgraph mcp are listed and called, the pages are read, and the gate is run"

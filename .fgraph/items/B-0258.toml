@@ -15,3 +15,14 @@ observed = "docs/guides/teams-and-releases.md, Step 3 (lines 137-138), says \"A 
 expected = "docs/guides/teams-and-releases.md and the help of fgraph release say the same thing about a landed Story that holds no answer of fgraph verify, each naming the case it speaks of, as the program does: a work item with no answer holds a release (\"S-0001 not verified: no release -- run fgraph verify on each first\", exit 2), but a Story whose When opens with the command that tags, which the release lets through; and the help says that the Story it names on a line of its own is such a one, let through by an earlier release. The guide shows the steps that reach that state with fgraph alone, so the line can be seen."
 steps = "Read lines 137-138 of docs/guides/teams-and-releases.md beside the output of fgraph release --help."
 seen_on = "0.76.0"
+
+[[knowledge]]
+kind = "finding"
+text = "What the sender of the second note ran on fgraph 0.76.0, in a throwaway repository with the development on and no remote (a drafter of the repository myclaude, 2026-12-23), not rerun here yet: with one landed Story and no answer, fgraph release, plain and with --version v0.1.0, printed \"fgraph: error: S-0001 not verified: no release -- run fgraph verify on each first\", exit 2, and made no tag, as the guide says; with a tag v0.1.0 made by hand at that landing, a second Story landed and answered yes, a plain fgraph release printed one line, \"next v0.2.0 (minor: S-0002 is a Story); tag with --yes, --patch, --minor or --version\", exit 0, and named no Story, and fgraph release --patch tagged v0.1.1 over it. By S-0370#3 that is as decided: the first Story had a When that does not open with the command that tags, so no release lets it through and none names it; what is missing is the help saying so. Open for the draft of B-0258: whether a Story with another When left with no answer behind a tag made by hand should be named too, which S-0370#3 left out on purpose."
+noted = 2026-12-23 08:18:05+00:00
+mark = "open"
+side = "project"
+about = [
+    "release",
+    "answer",
+]

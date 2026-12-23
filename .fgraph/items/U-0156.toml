@@ -37,7 +37,7 @@ commit = "9af947ef7a575250b7158dadf14959389fe8d6e3"
 
 [[tasks]]
 id = "T-2323"
-state = "started"
+state = "completed"
 title = "Test the keys config_set refuses against the three pages"
 description = "Changes: tests/functional/test_held_keys_on_pages.py (new: one parametrized test over the three pages, the sorted keys each sentence lists against the sorted values of HeldKey).\nRead only: docs/agents.md docs/reference.md docs/domain-model.md src/flowgraph/mcp/record.py\nOut of bounds: the pages themselves, HeldKey, the tools"
 check = "uv run pytest -q tests/functional/test_held_keys_on_pages.py"
@@ -45,6 +45,8 @@ guard = true
 expected_output = "tests/functional/test_held_keys_on_pages.py carries the three tests that read the key list of docs/agents.md, docs/reference.md and docs/domain-model.md and compare it with HeldKey."
 created = 2026-12-23 09:41:51+00:00
 started = 2026-12-23 09:43:29+00:00
+completed = 2026-12-23 09:44:36+00:00
+commit = "b039d0e93786681eff955de435dfa98bd1344c7f"
 
 [[tasks]]
 id = "T-2324"

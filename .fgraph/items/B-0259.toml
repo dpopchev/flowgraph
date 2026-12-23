@@ -1,5 +1,5 @@
 id = "B-0259"
-state = "started"
+state = "completed"
 title = "A change of the criteria of a Feature never moves a work item to another criterion without a word"
 description = "From an inbox note of the coordinator session of the repository myclaude of 2026-12-23, a limit of fgraph met while drafting a Story of that repository; filed as the sender wrote it. A work item names the criterion it realizes by its place in the list, so taking away a criterion ahead of that place leaves the number and changes the criterion. Seen by a drafter of myclaude in one throwaway repository, one run of each step; not read in the source of flowgraph, so whether it is meant is not known there. Left open by the sender, and the developer's to decide before the start: which of the three the amend does, and whether a work item should name its criterion by place at all or by something that survives a reorder. The Risk the note names is filed beside this item."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-23 07:56:05+00:00
 started = 2026-12-23 14:31:46+00:00
+completed = 2026-12-23 14:58:52+00:00
 agent = "sonnet-b0259"
+commit = "2e157fabe"
 
 [criterion]
 observed = "fgraph amend F-0001 --criterion \"A user pays by card\" --criterion \"A user gets receipts\", which takes away the first of three criteria, exits 0 and prints \"amended F-0001\"; fgraph show S-0001 then reads realizes 2 \"A user gets receipts\", where it read realizes 2 \"A user pays by card\" before. Nothing is printed about the work item."

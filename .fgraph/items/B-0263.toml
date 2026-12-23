@@ -99,3 +99,25 @@ created = 2026-12-23 19:27:33+00:00
 started = 2026-12-23 19:38:58+00:00
 completed = 2026-12-23 19:49:22+00:00
 commit = "72ab6c758d2dceeec954f36b93556a9d15d32454"
+
+[[knowledge]]
+kind = "decision"
+text = "An amend of the criteria of a Feature is refused, exit 2, with nothing written, when the text a work item in Backlog, started or blocked realizes stays in the list at another place, as when a criterion ahead of it is dropped, two are swapped or one is inserted ahead; no work item follows its criterion on its own. The text that moves is asked before the place past the end, so a work item on the last criterion is told its new place too; a text that is gone keeps the line of B-0245#1, which still holds for a text taken away and for one reworded at its place. The line names the work item, its state, its place, its text and the place the text moves to, then the way out: for one in Backlog \"point it at none first, then at that place\", for a started or blocked one \"point it at none first with its deviation, then, after fgraph sync in its worktree, at that place\", the amend of B-0260#3 run in its worktree. That amend, of a place given to a started or blocked work item, is itself refused, exit 2, with nothing written, while the criteria of its Feature in the worktree differ from those main holds: \"S-0001 is started: the criteria of F-0001 in its worktree are behind main -- run fgraph sync in its worktree first\", blocked for a blocked one; pointing at none asks nothing, and so does a work item in Backlog, one on main and one under no Feature. Where main cannot be read, as a Feature main does not hold, the amend is let by and the check against the copy of the worktree decides alone, since a sync would not cure it (the call of the coordinator on the draft, told to the developer). The core reads nothing: check_synced takes the load of the worktree and the load of main as callables, the second being load_main_feature of the Store, set across the worktrees. Why the refusals: a work item names its criterion by its place, so a change of the list left the number and changed the criterion (R-0005), and a worktree behind main checked the place against the old list. Not taken: a work item following its criterion; a sync run by the amend itself; fgraph show saying its copy is behind. Known limit, not detected: one amend that drops the criterion ahead and rewords the one realized. Replaces B-0262#2. Decided by the developer on 2026-12-23 (refuse and leave; yes to the sync in the line; yes to B-0263); landed with B-0263 at 3688d8254."
+noted = 2026-12-23 20:00:43+00:00
+mark = "standing"
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "work-item",
+    "worktree",
+]
+governs = [
+    "src/flowgraph/feature/realizes.py",
+    "src/flowgraph/work_item/commands.py",
+    "src/flowgraph/item/commands.py",
+    "src/flowgraph/development/worktrees.py",
+]
+supersedes = [
+    "B-0262#2",
+]

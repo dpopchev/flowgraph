@@ -1,0 +1,22 @@
+id = "U-0156"
+state = "backlog"
+title = "The three lists of the tools the pages keep by hand are each held by a test that reads the page"
+description = "From the open finding S-0382#1, filed on the word of the developer of 2026-12-23 (yes) after the triage of the open findings (sonnet-s0401): the three lists agree with the program today as far as the triage read them (22 held keys, nine reads), and nothing but a reader keeps them so. The tests are of the shape of tests/functional/test_pages_agree_with_program.py and tests/functional/test_agents_no_tool.py. Left out: the words the guides use before they say them (U-0133#5); quoting on a page the refusals of the tool place and the four dash refusals docs/agents.md does not quote; any change to a tool."
+about = [
+    "mcp-server",
+    "configuration",
+]
+complexity = "low"
+created = 2026-12-23 08:15:09+00:00
+filed_during = "S-0382"
+
+[criterion]
+given = "flowgraph on main at 0.76.0, where the pages list by hand the keys the tools config_set and config_unset refuse (docs/agents.md, docs/reference.md, docs/domain-model.md), the seven kinds of a word a tool refuses for a dash (docs/reference.md) and the nine reads of the server (docs/reference.md), with no test that reads a page"
+when = "the tools of fgraph mcp are listed and called, the pages are read, and the gate is run"
+invariants = [
+    "A test reads from each page that lists them the keys the tools refuse, and compares them with the keys the server holds: a key added to one and not the other fails it",
+    "A test reads the kinds of a word refused for a dash from docs/reference.md and compares them with the refusals the tools give, one call for each kind",
+    "A test reads the reads of the server from docs/reference.md and compares them with the tools the server runs as reads",
+    "docs/agents.md names the option of fgraph that gives the folder of the record, -d, in its list of the flags no tool takes, each tool taking its directory, and the test of that list holds it",
+    "A list a test finds apart from the program today is corrected on the page, the program unchanged; no command prints anything else than before, and the gate passes with no expected text of an existing test changed",
+]

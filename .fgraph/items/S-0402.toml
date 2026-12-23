@@ -100,13 +100,15 @@ commit = "a801bfb18abd57605468dad434c3176c4393eb78"
 
 [[tasks]]
 id = "T-2339"
-state = "started"
+state = "completed"
 title = "Tell the key about.exclude on the pages"
 description = "Adds the sentences that tell what the key does and the refusal line to the pages, and that the tools config_set and config_unset of fgraph mcp refuse the key as the developer's to set and to clear, never that the tool sets it (the sample of the draft says the tool sets it, which is not taken: the decision of S-0402); the table row, the commented templates and the list of keys were added by the first Task. This Task also names every file the earlier Tasks change, so a gate failure in one of them is fixed and committed here: src/flowgraph/record/about.py, src/flowgraph/record/config_key.py, src/flowgraph/record/config_none.py, src/flowgraph/record/config_refusal.py, src/flowgraph/record/config_text.py, src/flowgraph/across/record_setting.py, src/flowgraph/shortfall/exclude.py, src/flowgraph/shortfall/modules.py, src/flowgraph/shortfall/disk.py, src/flowgraph/shortfall/since.py, src/flowgraph/parser/views.py, src/flowgraph/parser/about_command.py, src/flowgraph/parser/command.py, src/flowgraph/about/domains_said.py, src/flowgraph/about/domains_shared_said.py, src/flowgraph/about/said.py, src/flowgraph/about/exclude_refusal.py, src/flowgraph/about/regions.py, src/flowgraph/development/tree_git.py, tests/record/config/test_config_exclude.py, tests/across/test_show_config.py, tests/functional/test_config_command.py, tests/shortfall/test_exclude.py, tests/functional/test_shortfall_exclude.py, tests/functional/test_shortfall_since_exclude.py, tests/functional/test_about_domains_exclude.py, tests/functional/test_about_exclude_refused.py, tests/functional/test_mcp_config_exclude.py, tests/functional/fake_git.py, src/flowgraph/mcp/record.py, tests/mcp/record/test_record_tools.py.\nChanges: docs/reference.md, docs/domain-model.md, docs/agents.md, docs/guides/vocabulary-and-business-model.md, docs/guides/in-sync-with-the-code.md, tests/functional/test_exclude_on_pages.py.\nExisting tests that fail under the sample edit of this Task: none; the tests that compare the pages with the keys pass.\nRead only: tests/across/test_keys_in_docs.py, tests/functional/test_held_keys_on_pages.py.\nOut of bounds: the sentence of the three pages that lists the keys the tool config_set refuses was changed by the Task before this one and is not changed again."
 check = "uv run pytest -q tests/functional/test_exclude_on_pages.py"
 expected_output = "The pages tell the key: docs/reference.md in the sections on --domains and on shortfall, docs/domain-model.md in the section on --domains, docs/agents.md in the lines of the tools about and shortfall, docs/guides/vocabulary-and-business-model.md and docs/guides/in-sync-with-the-code.md each with a sentence; tests/functional/test_exclude_on_pages.py observes one sentence per page and the refusal line."
 created = 2026-12-23 15:24:32+00:00
 started = 2026-12-23 15:51:27+00:00
+completed = 2026-12-23 16:00:23+00:00
+commit = "3b0ae831bf75c22f69cf0a60c594d8f13499f18d"
 
 [[knowledge]]
 kind = "decision"

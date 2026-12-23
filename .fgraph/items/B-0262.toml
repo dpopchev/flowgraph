@@ -1,0 +1,20 @@
+id = "B-0262"
+state = "backlog"
+title = "The refusal of an amend that moves the criterion of a started work item names fgraph sync in its way out"
+description = "From the open finding B-0259#5, filed on the word of the developer of 2026-12-23 (yes): the way out the refusal of B-0259 names for a started work item leaves its worktree reading the criteria of its Feature from its own copy, behind main, until fgraph sync. With a criterion inserted ahead the last step is refused there without a sync, the new place being past the end of the old list the worktree holds; this is inferred from the rule of B-0260#3 and not run, and the draft runs it first. The pages that quote the line change with it (docs/reference.md, docs/domain-model.md). Governed by B-0259#4 and B-0260#3. For the version after 0.77.0. Left out: making fgraph show say that its copy of the Feature is behind; a sync run by the amend itself."
+about = [
+    "feature",
+    "criterion",
+    "work-item",
+    "worktree",
+]
+complexity = "low"
+created = 2026-12-23 15:12:56+00:00
+filed_during = "B-0259"
+amends = "B-0259"
+
+[criterion]
+observed = "The amend of the Feature on main exits 2 with \"F-0001 cannot change its criteria: S-0001 is started for criterion 2, A user pays by card -- that text moves to place 1; point it at none first with its deviation, then at that place\". Followed as written, the last step leaves fgraph show S-0001 in the worktree reading \"realizes     1  A user sees invoices\", the old text of place 1, while fgraph show S-0001 on main reads \"realizes     1  A user pays by card\"; the worktree reads the same only after fgraph sync is run there. The line names no sync."
+expected = "The line of a started or blocked work item ends \"point it at none first with its deviation, then, after fgraph sync in its worktree, at that place\", exit 2 and nothing written as now. Followed as written, with fgraph sync run in the worktree after the amend of the Feature, fgraph show S-0001 in the worktree reads \"realizes     1  A user pays by card\", as main does. The line of a work item in Backlog is unchanged: \"point it at none first, then at that place\"."
+steps = "fgraph init; fgraph config set development.enabled true; fgraph add feature with the criteria \"A user sees invoices\", \"A user pays by card\", \"A user gets receipts\"; fgraph add story --parent F-0001 --realizes 2 with one Task; fgraph start F-0001; in the worktree fgraph start T-0001; on main fgraph amend F-0001 --criterion \"A user pays by card\" --criterion \"A user gets receipts\" --deviation \"drop 1\"; in the worktree fgraph amend S-0001 --realizes none --deviation \"unpointed\"; on main the same amend of F-0001 again; in the worktree fgraph amend S-0001 --realizes 1 --deviation \"pointed\"; fgraph show S-0001"
+seen_on = "2e157fabe"

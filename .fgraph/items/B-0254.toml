@@ -20,10 +20,12 @@ seen_on = "0.74.1"
 
 [[tasks]]
 id = "T-2301"
-state = "started"
+state = "completed"
 title = "Name the wrong answer in the refusal of a held Risk file"
 description = "Changes src/flowgraph/held/file_refusal.py, which words a file the validator refuses: where the validator tried several tables for one key, the refusal is that of the table with the fewest errors, and no longer that of the first table tried; and an error of a closed set of words on a key named answer reads as the answer given and the words it is none of, as the Bug expects. A file with one error of one table is refused as today.\nAdds tests/functional/test_held_risk_answer_none.py, written first and seen failing: the steps of the Bug run through the command, the held file edited by the test, with the exit status 2 and the end of the line asserted; and one case of a completed Spike whose held answer is neither yes nor no, since the same cause shows there (the Bug leaves the other kinds out unless it does).\nIts commit runs the gate, being the one Task.\nRead only: tests/functional/command.py, src/flowgraph/held/criterion_file.py, src/flowgraph/work_item/file.py, tests/test_small_sets_written_once.py\nOut of bounds: src/flowgraph/held/criterion_file.py, src/flowgraph/criterion/hazard.py and src/flowgraph/criterion/settle.py, which stay as they are; the pages, none of which quotes this refusal."
 check = "uv run pytest -q tests/functional/test_held_risk_answer_none.py"
 expected_output = "changed: src/flowgraph/held/file_refusal.py, so fgraph show of a held Risk whose answer is none of the four exits 2 with a line that ends with the answer and the four it takes; new: tests/functional/test_held_risk_answer_none.py."
 created = 2026-12-23 00:09:33+00:00
 started = 2026-12-23 00:10:11+00:00
+completed = 2026-12-23 00:18:44+00:00
+commit = "7c75b2f91646ef4cbafc0b8823cd701695bb919f"

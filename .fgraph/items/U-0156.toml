@@ -25,39 +25,51 @@ invariants = [
 
 [[tasks]]
 id = "T-2322"
-state = "backlog"
+state = "completed"
 title = "Add the option of the record folder to the flags no tool takes"
 description = "Changes: docs/agents.md (one bullet at the top of the list under \"The flags no tool takes stay on the command line as well:\", `-d` and `--dir` of `fgraph`, the folder of the record, each tool taking its `directory` instead); tests/functional/test_agents_flags_no_tool.py (new: two tests of that bullet, against the DIR option of the parser).\nRead only: src/flowgraph/parser/arguments.py\nOut of bounds: the other pages, src/flowgraph/mcp/"
 check = "uv run pytest -q tests/functional/test_agents_flags_no_tool.py"
 expected_output = "docs/agents.md carries, in its list of the flags no tool takes, a bullet naming -d and --dir of fgraph with each tool taking its directory in its place; the test tests/functional/test_agents_flags_no_tool.py reads that bullet."
 created = 2026-12-23 09:41:48+00:00
+started = 2026-12-23 09:42:28+00:00
+completed = 2026-12-23 09:43:24+00:00
+commit = "9af947ef7a575250b7158dadf14959389fe8d6e3"
 
 [[tasks]]
 id = "T-2323"
-state = "backlog"
+state = "completed"
 title = "Test the keys config_set refuses against the three pages"
 description = "Changes: tests/functional/test_held_keys_on_pages.py (new: one parametrized test over the three pages, the sorted keys each sentence lists against the sorted values of HeldKey).\nRead only: docs/agents.md docs/reference.md docs/domain-model.md src/flowgraph/mcp/record.py\nOut of bounds: the pages themselves, HeldKey, the tools"
 check = "uv run pytest -q tests/functional/test_held_keys_on_pages.py"
 guard = true
 expected_output = "tests/functional/test_held_keys_on_pages.py carries the three tests that read the key list of docs/agents.md, docs/reference.md and docs/domain-model.md and compare it with HeldKey."
 created = 2026-12-23 09:41:51+00:00
+started = 2026-12-23 09:43:29+00:00
+completed = 2026-12-23 09:44:36+00:00
+commit = "b039d0e93786681eff955de435dfa98bd1344c7f"
 
 [[tasks]]
 id = "T-2324"
-state = "backlog"
+state = "completed"
 title = "Test the kinds of word a tool refuses for a dash against the reference"
 description = "Changes: tests/functional/test_dash_refusals_on_reference.py (new: the sorted refusal lines the page quotes against DASH_REFUSED of each DASH_KINDS entry, and one parametrized call per kind, each refusal against the quoted line with X for the word).\nRead only: docs/reference.md src/flowgraph/mcp/stdio.py src/flowgraph/mcp/tools.py\nOut of bounds: the pages themselves, DASH_KINDS, the tools"
 check = "uv run pytest -q tests/functional/test_dash_refusals_on_reference.py"
 guard = true
 expected_output = "tests/functional/test_dash_refusals_on_reference.py carries the tests that read the seven dash refusals quoted in docs/reference.md, compare them with DASH_KINDS and call one tool for each kind."
 created = 2026-12-23 09:41:54+00:00
+started = 2026-12-23 09:44:39+00:00
+completed = 2026-12-23 09:45:49+00:00
+commit = "bb808b1fdaef531b7c8a57dd51951b468b96f450"
 
 [[tasks]]
 id = "T-2325"
-state = "backlog"
+state = "completed"
 title = "Test the reads of the server against the reference"
 description = "Changes: tests/functional/test_reads_on_reference.py (new: one test comparing the count word and the sorted names of the reads the page gives with the count and the sorted names of READ_TOOLS).\nRead only: docs/reference.md src/flowgraph/mcp/reads.py\nOut of bounds: the pages themselves, READ_TOOLS, the tools.\nLast Task of U-0156: this commit runs the gate, so when the gate fails in an earlier Task's file it is fixed here. Earlier Tasks change: docs/agents.md and tests/functional/test_agents_flags_no_tool.py (task-1), tests/functional/test_held_keys_on_pages.py (task-2), tests/functional/test_dash_refusals_on_reference.py (task-3)."
 check = "uv run pytest -q tests/functional/test_reads_on_reference.py"
 guard = true
 expected_output = "tests/functional/test_reads_on_reference.py carries the test that reads the reads docs/reference.md lists, with their count, and compares them with READ_TOOLS."
 created = 2026-12-23 09:41:57+00:00
+started = 2026-12-23 09:45:55+00:00
+completed = 2026-12-23 10:08:23+00:00
+commit = "2794428b568384ed82f3ab0cc1deb5b120c6643a"

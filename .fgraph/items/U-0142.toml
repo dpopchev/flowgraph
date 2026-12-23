@@ -1,5 +1,5 @@
 id = "U-0142"
-state = "backlog"
+state = "started"
 title = "Every move and every command over one is named by the four rules of its role and the agreed table"
 description = "Decided by the developer on 2026-12-22 (looks good apply), from the review of the names of the 28 moves of flowgraph (sonnet-f0063, 2026-12-22): 18 are a participle with its noun, 6 a bare participle, 4 named another way, none an active verb; the commands over them are active verbs already. The four rules of the names and the table of the renames, old and new, are the standing line of U-0142 the developer agreed on 2026-12-22 (yes go with the rules and the tables), which lifted the halt this item first held before its start: the drafter renames by that table, and proposes by the four rules the names of the moves the listing folds away, agreed by the coordinator. Not taken: renaming the moves to active verbs, about 129 references in the source and about 1500 in the tests, which also meets names the commands hold. Left out: any change to what a command prints, to the words of the command line and to the members of the Enum Move."
 about = [
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "high"
 created = 2026-12-22 09:21:31+00:00
+started = 2026-12-23 02:46:56+00:00
+agent = "opus-u0142"
 depends_on = [
     "S-0393",
 ]

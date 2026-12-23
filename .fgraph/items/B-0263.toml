@@ -23,12 +23,13 @@ seen_on = "4171f6fff"
 
 [[tasks]]
 id = "T-2341"
-state = "backlog"
+state = "started"
 title = "Check a text that moves before a place past the end in check_realized_kept"
 description = "In check_realized_kept, ask whether the text of a work item in Backlog, started or blocked is still in the new list at another place before asking whether its place is past the end, so a work item on the last criterion whose place falls off the end while its text stays is told 'that text moves to place N; point it at none first ...' with the ending naming fgraph sync for a started or blocked one (B-0262#2); a text that is gone keeps the line 'point it at another criterion first' of B-0245#1. The refusal of a moved text is worded by a new function moved_line of the same file, as the file stays under 250 lines. Files changed: src/flowgraph/feature/realizes.py and the new test file tests/feature/test_feature_realized_past_end.py. Read only: tests/feature/test_feature_realized_moved.py, tests/feature/test_feature_realized_kept.py and tests/feature/test_feature_realized_sync_way.py, which keep passing. The line is shown in docs/reference.md and docs/domain-model.md, changed by the last Task. Failing tests under the sample edit: none; every test file of tests/ passed with the whole sample applied."
 check = "uv run pytest -q tests/feature/test_feature_realized_past_end.py"
 expected_output = "A work item on the last criterion whose text stays in the list at an earlier place is refused with the line that names its new place and the way out, written once in src/flowgraph/feature/realizes.py and shown by tests/feature/test_feature_realized_past_end.py"
 created = 2026-12-23 19:27:11+00:00
+started = 2026-12-23 19:28:25+00:00
 
 [[tasks]]
 id = "T-2342"

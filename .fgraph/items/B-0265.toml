@@ -1,5 +1,5 @@
 id = "B-0265"
-state = "started"
+state = "completed"
 title = "The refusal of an amend that takes away the last criterion under a blocked work item names it blocked"
 description = "Found by the drafter of B-0264 (sonnet-b0264, 2026-12-23) by a call of check_realized_kept, and run through the command by the coordinator on main at 3688d8254 in a throwaway repository with real git: the line of a place past the end writes the state started for every work item in progress, where the line of a text that moves reads the state of the row and so names a blocked one blocked. Filed and not folded into B-0264, whose Tasks do not name this line. It changes src/flowgraph/feature/realizes.py, as B-0264 does, so it is built after it. Governed by B-0263#1 and B-0245#1. Left out: any other wording of the line; the way out it names."
 about = [
@@ -11,7 +11,9 @@ about = [
 complexity = "low"
 created = 2026-12-23 20:10:10+00:00
 started = 2026-12-23 20:43:16+00:00
+completed = 2026-12-23 20:55:00+00:00
 agent = "haiku-b0265"
+commit = "5510f3af5"
 filed_during = "B-0264"
 amends = "B-0245"
 

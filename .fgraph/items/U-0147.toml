@@ -95,3 +95,15 @@ side = "project"
 about = [
     "backlog",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as B-0257: two items added within one second are to be listed in the Backlog in the order they were added. Decided by the developer on 2026-12-23 (looks nice go with suggestions as well). Its steps show it only when both adds fall within one second, so its drafter runs them first and its test sets the clock. Not taken: leaving it as a note."
+noted = 2026-12-23 01:40:46+00:00
+side = "project"
+about = [
+    "backlog",
+]
+supersedes = [
+    "U-0147#3",
+]

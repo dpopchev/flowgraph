@@ -98,8 +98,9 @@ def check_realized_kept(
 
     A completed work item keeps the text at its place; a work item in Backlog, started or blocked
     may have that text rewritten at its place, but no other place for a text still in the list,
-    asked before a place past the criteria left, and no place past them for a text gone. A removed
-    work item and one realizing none are no concern of it. Raises RealizesError, naming the first
+    asked before a place past the criteria left, and no place past them for a text gone, nor the
+    text of another place of the old list put at its place with its own taken away. A removed work
+    item and one realizing none are no concern of it. Raises RealizesError, naming the first
     work item by its id, its state, the Feature and the place and text it realizes, when the
     check fails.
     """
@@ -124,6 +125,8 @@ def check_realized_kept(
                 f"{named} cannot change its criteria: {row.id} is {state} for criterion "
                 f"{row.realizes}, {text} -- point it at another criterion first"
             )
+        if here != text and here in was:
+            raise RealizesError(_replaced_line(named, row, text))
 
 
 def _moved_line(named: str, row: WorkItemRow, text: str, place: int) -> str:
@@ -136,4 +139,18 @@ def _moved_line(named: str, row: WorkItemRow, text: str, place: int) -> str:
     return (
         f"{named} cannot change its criteria: {row.id} is {state} for criterion "
         f"{row.realizes}, {text} -- that text moves to place {place}; {way}, {then}"
+    )
+
+
+def _replaced_line(named: str, row: WorkItemRow, text: str) -> str:
+    """The refusal for a work item whose text is gone and whose place holds another old text."""
+    state = "in backlog" if row.state == StateName.BACKLOG else row.state
+    way, then = "point it at none first", "then at another criterion"
+    if row.state != StateName.BACKLOG:
+        way += " with its deviation"
+        then = "then, after fgraph sync in its worktree, at another criterion"
+    return (
+        f"{named} cannot change its criteria: {row.id} is {state} for criterion "
+        f"{row.realizes}, {text} -- that text is taken away and another takes its place; "
+        f"{way}, {then}"
     )

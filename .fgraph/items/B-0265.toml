@@ -17,6 +17,11 @@ commit = "5510f3af5"
 filed_during = "B-0264"
 amends = "B-0245"
 
+[verified]
+answer = "yes"
+text = "Run on main at 5510f3af5 (gate 13693 passed) in three throwaway repositories with the development on and real git, by the coordinator. The steps of the Bug: with a Story started and blocked on criterion 2 of two, fgraph show S-0001 reading \"bucket       in-progress, blocked\", the amend that takes the second criterion away exits 2 with \"F-0001 cannot change its criteria: S-0001 is blocked for criterion 2, A seller gets the money -- point it at another criterion first\", nothing written. The same under a started Story that is not blocked reads \"is started\", and under one in Backlog \"is in backlog\", each exit 2 with nothing written."
+on = 2026-12-23 20:55:41+00:00
+
 [criterion]
 observed = "fgraph amend F-0001 --criterion \"A seller sends an invoice\" --deviation \"drop 2\" exits 2 with \"F-0001 cannot change its criteria: S-0001 is started for criterion 2, A seller gets the money -- point it at another criterion first\", while fgraph show S-0001 reads \"bucket       in-progress, blocked\"."
 expected = "The amend exits 2 with \"F-0001 cannot change its criteria: S-0001 is blocked for criterion 2, A seller gets the money -- point it at another criterion first\", nothing written, as the line of a text that moves already names a blocked work item blocked. The same amend under a started work item that is not blocked still reads \"is started\"."

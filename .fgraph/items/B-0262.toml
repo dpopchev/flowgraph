@@ -23,12 +23,15 @@ seen_on = "2e157fabe"
 
 [[tasks]]
 id = "T-2340"
-state = "backlog"
+state = "completed"
 title = "Name the fgraph sync in the way out of a started criterion refusal"
 description = "Changes: src/flowgraph/feature/realizes.py (in check_realized_kept, the way out of a started or blocked work item reads \"point it at none first with its deviation, then, after fgraph sync in its worktree, at that place\"; a work item in Backlog keeps \"point it at none first, then at that place\"), tests/feature/test_feature_realized_sync_way.py (new: one test a state asserting the sync ending for started and for blocked, one asserting that the line of Backlog holds no sync step; the check runs this file, which fails on main), tests/feature/test_feature_realized_moved.py (the pattern of the test of a started or blocked work item takes the new ending; without this edit its two cases fail under the change), docs/reference.md (the paragraph on the refused amend and the quoted line of a started work item, near lines 765 to 779, name the sync), docs/domain-model.md (the sentence on the way out of a refused amend, near lines 800 to 806, names the sync and keeps the text of Backlog). The lines the pages quote are read from a run of the program. Why the sync: without it the amend at the new place is let by in the worktree against its old copy of the Feature (the draft of haiku-b0262). A sample of the whole change is the patch the coordinator names in the brief of the lane.\nRead only: tests/functional/test_amend_refuses_moved_criterion.py, which asserts the line of Backlog and needs no edit.\nOut of bounds: src/flowgraph/work_item/amend.py, src/flowgraph/command/amend.py."
 check = "uv run pytest -q tests/feature/test_feature_realized_sync_way.py"
 expected_output = "The refusal of an amend that moves the criterion of a started or blocked work item ends its way out with \"then, after fgraph sync in its worktree, at that place\"; the line of a work item in Backlog stays \"point it at none first, then at that place\"; written in src/flowgraph/feature/realizes.py, and docs/reference.md and docs/domain-model.md, which quote the line, show the new ending."
 created = 2026-12-23 16:26:21+00:00
+started = 2026-12-23 16:26:51+00:00
+completed = 2026-12-23 16:33:52+00:00
+commit = "8532ae0136f4c713a58dcf06a42f3b8925f76fdf"
 
 [[knowledge]]
 kind = "finding"

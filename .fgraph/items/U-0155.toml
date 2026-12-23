@@ -13,13 +13,13 @@ filed_during = "S-0400"
 
 [criterion]
 given = "flowgraph on main after S-0400, where four sentences of the pages say what the program contradicts and two lines the program prints are stated by no page (the review of sonnet-f0063 of 2026-12-23, each seen by running)"
-when = "fgraph graph --help, fgraph config show, fgraph show of a work item with --format json, fgraph show of a held Risk file whose answer is another word, and fgraph complete of a Risk with Tasks with no answer are run, and the pages are read"
+when = "fgraph graph --help, fgraph config show, fgraph show of a work item with --format json, fgraph show of a held Risk file whose answer is another word, and fgraph complete of a Risk with Tasks with a decision and no answer are run, and the pages are read"
 invariants = [
     "docs/agents.md says of fgraph graph, in its list of the commands no tool serves, what its help says: it exports the whole record as one JSON document another tool reads, where the page said it prints a view for a person to read",
     "docs/reference.md names the seven keys of [status] with their defaults, outside among them, as fgraph config show prints them, where it said six",
     "Both samples of fgraph config show in docs/reference.md hold the line of about.regions where the program prints it, between development.lint and delivery.push",
     "docs/domain-model.md lists the 29 keys of the JSON of a work item, done among them, as fgraph show ID --format json holds them, where it said 28",
     "docs/reference.md states the refusal of a held Risk file whose answer is none of the four, exit 2 with the words holds no Risk: the answer done is none of resolved, mitigated, accepted or occurred",
-    "docs/reference.md states, in its paragraph on a Risk with Tasks, the line fgraph complete prints with no answer or another word: R-0001 is completed with its answer: resolved, mitigated, accepted or occurred",
+    "docs/reference.md states, in its paragraph on a Risk with Tasks, the line fgraph complete prints with a decision and no answer, or with a decision and another word: R-0001 is completed with its answer: resolved, mitigated, accepted or occurred",
     "A test reads each of the six from its page and compares it with what the program prints or holds, so none can drift again; no command prints anything else than before, and the gate passes with no expected text of an existing test changed",
 ]

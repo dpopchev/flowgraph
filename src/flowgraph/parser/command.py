@@ -12,7 +12,7 @@ from flowgraph.about.regions import refuse_regions
 from flowgraph.across.external_asked import external_name_asked
 from flowgraph.across.feature_item import (
     add_feature_item,
-    complete_feature_item,
+    complete_feature,
     is_feature_id,
 )
 from flowgraph.across.knowledge_governed import governs_asked
@@ -21,15 +21,15 @@ from flowgraph.across.record_setting import set_setting, show_config, unset_sett
 from flowgraph.across.term_about import about_asked
 from flowgraph.across.term_amend import amend_term_item, is_term_id
 from flowgraph.across.term_item import add_term_item, relate_term_item
-from flowgraph.command.amend import amend_named
-from flowgraph.command.block import block_named, unblock_named
-from flowgraph.command.note import note_named
+from flowgraph.command.amend import amend_any_item
+from flowgraph.command.block import block_any_item, unblock_any_item
+from flowgraph.command.note import note_any_item
 from flowgraph.command.place import place_line
-from flowgraph.command.react import reacted
+from flowgraph.command.react import react
 from flowgraph.command.record_push import record_push_said
 from flowgraph.command.release_record import tags_by
-from flowgraph.command.remove import remove_named
-from flowgraph.command.start import start_feature_item
+from flowgraph.command.remove import remove_any_item
+from flowgraph.command.start import start_feature
 from flowgraph.command.status_said import status_said
 from flowgraph.command.tracker_pull import tracker_said
 from flowgraph.command.verify import verify_item, verify_item_no
@@ -113,9 +113,9 @@ def _written(
             amend_description_checked(args)
             amended = None if is_feature_id(args.id) else args.id
             parts = amendment_given(args, amended, store)
-            return amend_named(args.id, parts, args.criterion, store, deviation_given(args, now))
+            return amend_any_item(args.id, parts, args.criterion, store, deviation_given(args, now))
         case "complete" if is_feature_id(args.id):
-            return complete_feature_item(args.id, args.commit, store, now)
+            return complete_feature(args.id, args.commit, store, now)
         case "complete" if risk_closing(args.id, args.answer, store):
             decision = decision_given(args, store, cwd, open_git)
             return close_risk(args.id, args.commit, store, now, decision)
@@ -123,18 +123,18 @@ def _written(
             decision = decision_given(args, store, cwd, open_git)
             return complete_item(args.id, args.commit, store, now, config, decision)
         case "start" if is_feature_id(args.id):
-            return start_feature_item(args.id, args.slug, store, now, config, args.agent)
+            return start_feature(args.id, args.slug, store, now, config, args.agent)
         case "start":
             return start_item(args.id, args.slug, store, now, args.agent)
         case "block":
-            return block_named(args.id, args.reason, args.waiting_on, store, now)
+            return block_any_item(args.id, args.reason, args.waiting_on, store, now)
         case "unblock":
-            return unblock_named(args.id, store)
+            return unblock_any_item(args.id, store)
         case "hand":
             return hand_item(args.id, args.agent, store)
         case "remove":
             ask = (about_asked(args.about, store) or (), governs_asked(args.governs, cwd, open_git))
-            return remove_named(args.id, args.reason, store, now, args.superseded_by, *ask)
+            return remove_any_item(args.id, args.reason, store, now, args.superseded_by, *ask)
         case "note" if args.progress is not None:
             asked = (args.about, args.governs, args.mark, args.supersedes, args.side)
             return note_progress(args.id, args.progress, store, now, *asked)
@@ -153,7 +153,7 @@ def _written(
             mark = make_mark(args.mark)
             supersedes = supersedes_asked(args.supersedes, store)
             side = args.side or ""
-            return note_named(
+            return note_any_item(
                 args.id, kind, text, store, now, about, governs, mark, supersedes, side
             )
         case "place":
@@ -207,7 +207,7 @@ def command_said(
     closing = args.command == "complete" and risk_closing(args.id, args.answer, store)
     written = _written(args, store, now, config, cwd, open_git)
     if written is not None:
-        written = reacted(written, store, now, config)
+        written = react(written, store, now, config)
         said = branch_removed(
             written,
             commit_written(written, store, record, open_git, config),

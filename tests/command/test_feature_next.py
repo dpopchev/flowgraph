@@ -7,7 +7,7 @@ from typing import Never
 
 import pytest
 
-from flowgraph.command.react import reacted
+from flowgraph.command.react import react
 from flowgraph.criterion import make_commit, make_scenario
 from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import FeatureState, completed_feature, make_feature, started_feature
@@ -155,7 +155,7 @@ def complete(
     saved: list[WorkItemState] = []
     held = store(items, feature, queue, saved, out_of_scope)
     completed = complete_item(item, "abc1234", held, lambda: NOW, config)
-    written = reacted(completed, held, lambda: NOW, config)
+    written = react(completed, held, lambda: NOW, config)
     return written, saved
 
 

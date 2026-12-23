@@ -1,6 +1,6 @@
 """The reactions to what a write of the record says happened, run at one boundary (F-0032).
 
-A move saves its own aggregate alone and says in `Written.happened` what it did; reacted runs
+A move saves its own aggregate alone and says in `Written.happened` what it did; react runs
 what each of those values asks of another aggregate, in the same write and before its commit:
 the completion of a work item completes its Feature when it is the last of it, else starts the
 next work item of that Feature; the start of a Feature starts its first work item and the
@@ -170,7 +170,7 @@ def _bug_filed(written: Written, answered: ClosingAnsweredNo, store: Store) -> W
     )
 
 
-def reacted(written: Written, store: Store, now: Now, config: Config) -> Written:
+def react(written: Written, store: Store, now: Now, config: Config) -> Written:
     """React to each value the write says happened, in order; what the write then says.
 
     A write that says nothing happened is returned as it is. Raises the refusal of a save a

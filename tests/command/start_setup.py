@@ -5,8 +5,8 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Never
 
-from flowgraph.command.react import reacted
-from flowgraph.command.start import start_feature_item
+from flowgraph.command.react import react
+from flowgraph.command.start import start_feature
 from flowgraph.criterion import NO_COMMIT, make_scenario
 from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import (
@@ -168,5 +168,5 @@ def start(
     """
     saved = Saved()
     held = store(items, feature, queue, saved, refuse_item=refuse_item, restores=restores)
-    moved = start_feature_item(named, slug, held, lambda: NOW, config)
-    return reacted(moved, held, lambda: NOW, config), saved
+    moved = start_feature(named, slug, held, lambda: NOW, config)
+    return react(moved, held, lambda: NOW, config), saved

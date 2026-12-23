@@ -345,7 +345,7 @@ def packing(repo: FakeGit) -> Path:
     return path
 
 
-def test_changes_state_names_each_move_with_its_types_and_updates_names_the_rest(
+def test_states_names_each_move_with_its_types_and_updates_names_the_rest(
     packing: Path, repo: FakeGit
 ) -> None:
     about = fgraph(["about", "order", "--domains"], packing, repo)
@@ -367,21 +367,19 @@ def test_changes_state_names_each_move_with_its_types_and_updates_names_the_rest
     )
 
 
-def test_a_function_that_takes_no_type_of_the_domain_is_in_neither_changes_state_nor_updates(
+def test_a_function_that_takes_no_type_of_the_domain_is_in_neither_states_nor_updates(
     packing: Path, repo: FakeGit
 ) -> None:
     out = fgraph(["about", "order", "--domains"], packing, repo).out
     assert ("packed  Order" in out, "make_order" in out) == (True, False)
 
 
-def test_a_private_function_is_not_listed_among_the_changes_state(
-    packing: Path, repo: FakeGit
-) -> None:
+def test_a_private_function_is_not_listed_among_the_states(packing: Path, repo: FakeGit) -> None:
     out = fgraph(["about", "order", "--domains"], packing, repo).out
     assert ("packed  Order" in out, "_hidden" in out) == (True, False)
 
 
-def test_a_domain_with_one_type_and_no_changes_state_function_says_no_change_of_state(
+def test_a_domain_with_one_type_and_no_move_says_no_other_state(
     packing: Path, repo: FakeGit
 ) -> None:
     about = fgraph(["about", "invoice", "--domains"], packing, repo)
@@ -399,16 +397,14 @@ def test_a_domain_with_one_type_and_no_changes_state_function_says_no_change_of_
     )
 
 
-def test_past_ten_changes_state_functions_the_rest_is_one_line_with_the_count(
-    packing: Path, repo: FakeGit
-) -> None:
+def test_past_ten_moves_the_rest_is_one_line_with_the_count(packing: Path, repo: FakeGit) -> None:
     more = "".join(f"def step{n:02}(order: Order) -> PackedOrder: ...\n" for n in range(11))
     write(packing, "src/shipping/order.py", PACKING + more)
     about = fgraph(["about", "order", "--domains"], packing, repo)
     assert "        3 more states\n" in about.out
 
 
-def test_the_json_holds_the_changes_state_and_the_updates_of_each_domain(
+def test_the_json_holds_the_moves_and_the_updates_of_each_domain(
     packing: Path, repo: FakeGit
 ) -> None:
     about = fgraph(["about", "order", "--domains", "--format", "json"], packing, repo)

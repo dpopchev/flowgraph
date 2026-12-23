@@ -66,14 +66,14 @@ class Written:
     `out` is set by every write and printed by its command; `message` is read by the commit.
     `branch` names the branch to check out at that commit: set by the start of a work item only,
     read by the commit and by a landing. `completes` names the Feature the write completes: set
-    by reacted of flowgraph.command.react when a completion completes its Feature, and read by no
+    by react of flowgraph.command.react when a completion completes its Feature, and read by no
     module of src (a landing asks completed_with itself to tag main). `unbranches` names the
     started work item a write removes, whose branch and worktree go once it is committed: set by
     the remove of a started or a blocked work item only, read by the remove of a started one.
     `also` names the files of the record, relative to it, committed too when git lists them
     uncommitted, though the write changed none: set by a set of the configuration only, read by
     the commit. `happened` is what the write did that another aggregate reacts to: set by a
-    move, run by reacted before the commit.
+    move, run by react before the commit.
     """
 
     out: str

@@ -39,7 +39,7 @@ def _feature_of(item: str) -> FeatureId | None:
             assert_never(unreachable)
 
 
-def block_named(item: str, reason: str, waiting_on: str, store: Store, now: Now) -> Written:
+def block_any_item(item: str, reason: str, waiting_on: str, store: Store, now: Now) -> Written:
     """Block the started Feature, work item or Task of that id for the reason; what the write says.
 
     Raises ItemIdError when the text is the id of none, FeatureNotFoundError when the record
@@ -70,7 +70,7 @@ def next_after_unblock(feature_id: FeatureId, store: Store) -> WorkItemId | None
     return first_in_backlog(feature_id, store)
 
 
-def unblock_named(item: str, store: Store) -> Written:
+def unblock_any_item(item: str, store: Store) -> Written:
     """Unblock the blocked Feature, work item or Task of that id; what the write says.
 
     A Feature is started again and saved alone; the write says it happened, and the reaction

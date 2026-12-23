@@ -1,4 +1,4 @@
-"""The actions of a domain that change the state of a term: moves and updates, read from texts."""
+"""The actions of a domain over the types of a term: moves and updates, read from texts."""
 
 import pytest
 

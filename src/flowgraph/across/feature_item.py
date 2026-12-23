@@ -200,7 +200,7 @@ def _last_commit(rows: Iterable[WorkItemRow]) -> Evidence:
     return evidence_written(max(completed)[1]) if completed else NO_COMMIT
 
 
-def complete_feature_item(feature: str, commit: str | None, store: Store, now: Now) -> Written:
+def complete_feature(feature: str, commit: str | None, store: Store, now: Now) -> Written:
     """Complete the started Feature of that id, each work item of it completed or removed.
 
     It is completed now, in the commit of its last completed work item, none when none is: the

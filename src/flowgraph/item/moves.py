@@ -192,7 +192,7 @@ def complete_item(
     Risk with no Task is completed with no commit, and refuses one. A Spike is completed with the
     decision that answers its hypothesis, a Risk with the decision and its answer. A work item is
     saved alone and the write says in `happened` that it is completed: the last work item of a
-    started Feature says so in happened, and reacted completes the Feature in the same write.
+    started Feature says so in happened, and react completes the Feature in the same write.
     Raises ItemIdError when the text is no id, CommitError when the sha is no commit,
     CommitNeededError when the development needs one, DecisionError when a Spike or a Risk has
     no decision or no answer, a Risk is mitigated with no item it depends on completed, or

@@ -10,7 +10,7 @@ from typing import Never
 
 import pytest
 
-from flowgraph.command.react import reacted
+from flowgraph.command.react import react
 from flowgraph.criterion import Reply, make_commit, make_scenario
 from flowgraph.development.scope import OutOfScopeError
 from flowgraph.feature import FeatureState, completed_feature, make_feature, started_feature
@@ -153,7 +153,7 @@ def unblocked() -> Written:
     )
 
 
-def react(
+def react_on_stories(
     items: Sequence[WorkItemState],
     written: Written,
     *,
@@ -174,80 +174,82 @@ def react(
         saved_items=saved_items,
         refuse_item=refuse_item,
     )
-    return reacted(written, held, lambda: NOW, UNLIMITED)
+    return react(written, held, lambda: NOW, UNLIMITED)
 
 
 def test_the_last_work_item_of_a_feature_names_the_feature_completed_after_it() -> None:
-    written = react([done(), removed(1)], completion(done()))
+    written = react_on_stories([done(), removed(1)], completion(done()))
     assert written.out == f"{COMPLETED_ALONE}completed F-0001 at abc1234\n"
 
 
 def test_the_message_of_the_last_work_item_names_its_feature_beside_it() -> None:
-    written = react([done(), removed(1)], completion(done()))
+    written = react_on_stories([done(), removed(1)], completion(done()))
     assert written.message == "chore: complete S-0002 and F-0001 in the record"
 
 
 def test_the_last_work_item_of_a_feature_says_the_write_completes_it() -> None:
-    written = react([done(), removed(1)], completion(done()))
+    written = react_on_stories([done(), removed(1)], completion(done()))
     assert written.completes == F1
 
 
 def test_the_feature_is_saved_completed_at_the_time_and_in_the_commit_of_its_last_one() -> None:
     saved_features: list[FeatureState] = []
-    react([done(), removed(1)], completion(done()), saved_features=saved_features)
+    react_on_stories([done(), removed(1)], completion(done()), saved_features=saved_features)
     assert saved_features == [completed_feature(STARTED, done().completed, done().commit)]
 
 
 def test_a_refused_save_of_the_feature_is_raised() -> None:
     with pytest.raises(OutOfScopeError):
-        react([done(), removed(1)], completion(done()), refuse_feature=True)
+        react_on_stories([done(), removed(1)], completion(done()), refuse_feature=True)
 
 
 def test_a_refused_save_of_the_feature_puts_the_files_back_once() -> None:
     restores: list[None] = []
     with pytest.raises(OutOfScopeError):
-        react([done(), removed(1)], completion(done()), restores=restores, refuse_feature=True)
+        react_on_stories(
+            [done(), removed(1)], completion(done()), restores=restores, refuse_feature=True
+        )
     assert len(restores) == 1
 
 
 def test_a_next_work_item_in_backlog_is_named_started_after_the_completion() -> None:
-    written = react([done(), story(3)], completion(done()))
+    written = react_on_stories([done(), story(3)], completion(done()))
     assert written.out == f"{COMPLETED_ALONE}started S-0003\n"
 
 
 def test_the_message_names_the_completion_and_the_start() -> None:
-    written = react([done(), story(3)], completion(done()))
+    written = react_on_stories([done(), story(3)], completion(done()))
     assert written.message == "chore: complete S-0002 and start S-0003 in the record"
 
 
 def test_it_names_the_branch_of_the_next_work_item_by_the_slug_of_its_title() -> None:
-    written = react([done(), story(3)], completion(done()))
+    written = react_on_stories([done(), story(3)], completion(done()))
     assert written.branch == ToBranch(S3, make_slug("title-3"))
 
 
 def test_a_next_work_item_without_a_task_is_named_not_started_with_why() -> None:
-    written = react([done(), story(3, tasks=0)], completion(done()))
+    written = react_on_stories([done(), story(3, tasks=0)], completion(done()))
     assert written.out == f"{COMPLETED_ALONE}not started: S-0003 has no Task to start with\n"
 
 
 def test_a_next_work_item_not_started_leaves_the_message_of_the_completion() -> None:
-    written = react([done(), story(3, tasks=0)], completion(done()))
+    written = react_on_stories([done(), story(3, tasks=0)], completion(done()))
     assert written.message == COMPLETE_MESSAGE
 
 
 def test_a_work_item_standing_alone_leaves_the_write_as_it_is() -> None:
     alone = done(parent=STANDALONE)
     written = completion(alone)
-    assert react([alone, story(3)], written) == written
+    assert react_on_stories([alone, story(3)], written) == written
 
 
 def test_a_next_work_item_in_backlog_is_named_started_after_the_unblock() -> None:
-    written = react([story(2)], unblocked())
+    written = react_on_stories([story(2)], unblocked())
     assert written.out == "unblocked F-0001\nstarted S-0002\n"
 
 
 def test_the_message_names_the_unblock_and_the_start() -> None:
-    written = react([story(2)], unblocked())
+    written = react_on_stories([story(2)], unblocked())
     assert written.message == "chore: unblock F-0001 and start S-0002 in the record"
 
 
@@ -255,22 +257,22 @@ def test_a_work_item_of_the_feature_in_progress_leaves_the_unblock_as_it_is() ->
     begun = started_work_item(story(1), DAY[2])
     blocked = blocked_work_item(begun, "no key", "developer", DAY[3])
     written = unblocked()
-    assert react([blocked, story(2)], written) == written
+    assert react_on_stories([blocked, story(2)], written) == written
 
 
 def test_a_next_work_item_without_a_task_is_named_not_started_after_the_unblock() -> None:
-    written = react([story(2, tasks=0)], unblocked())
+    written = react_on_stories([story(2, tasks=0)], unblocked())
     assert written.out == "unblocked F-0001\nnot started: S-0002 has no Task to start with\n"
 
 
 def test_a_next_work_item_not_started_leaves_the_message_of_the_unblock() -> None:
-    written = react([story(2, tasks=0)], unblocked())
+    written = react_on_stories([story(2, tasks=0)], unblocked())
     assert written.message == "chore: unblock F-0001 in the record"
 
 
 def test_a_write_with_nothing_happened_is_returned_as_it_is() -> None:
     written = Written(COMPLETED_ALONE, COMPLETE_MESSAGE)
-    assert react([done(), story(3)], written) == written
+    assert react_on_stories([done(), story(3)], written) == written
 
 
 def feature_start(agent: Agent | None = None) -> Written:
@@ -286,20 +288,20 @@ def feature_start(agent: Agent | None = None) -> Written:
 
 def test_a_feature_started_saves_its_first_work_item_started_at_its_time() -> None:
     saved_items: list[WorkItemState] = []
-    react([story(3)], feature_start(), saved_items=saved_items)
+    react_on_stories([story(3)], feature_start(), saved_items=saved_items)
     assert saved_items == [started_work_item(story(3), DAY[7])]
 
 
 def test_the_first_work_item_is_handed_to_the_agent_the_start_names() -> None:
     saved_items: list[WorkItemState] = []
-    react([story(3)], feature_start(Agent("sonnet-a1")), saved_items=saved_items)
+    react_on_stories([story(3)], feature_start(Agent("sonnet-a1")), saved_items=saved_items)
     assert saved_items == [
         handed_started_work_item(started_work_item(story(3), DAY[7]), Agent("sonnet-a1"))
     ]
 
 
 def test_a_feature_started_leaves_the_write_as_it_is() -> None:
-    assert react([story(3)], feature_start()) == feature_start()
+    assert react_on_stories([story(3)], feature_start()) == feature_start()
 
 
 def feature_removal() -> Written:
@@ -313,7 +315,9 @@ def feature_removal() -> Written:
 
 def test_a_feature_removed_saves_each_work_item_of_it_in_backlog_removed_with_it() -> None:
     saved_items: list[WorkItemState] = []
-    react([story(1), story(3), story(4, STANDALONE)], feature_removal(), saved_items=saved_items)
+    react_on_stories(
+        [story(1), story(3), story(4, STANDALONE)], feature_removal(), saved_items=saved_items
+    )
     assert saved_items == [
         removed_work_item(story(1), "filed by mistake", DAY[7]),
         removed_work_item(story(3), "filed by mistake", DAY[7]),
@@ -322,12 +326,12 @@ def test_a_feature_removed_saves_each_work_item_of_it_in_backlog_removed_with_it
 
 def test_a_work_item_of_a_removed_feature_removed_before_is_not_saved_again() -> None:
     saved_items: list[WorkItemState] = []
-    react([removed(1), story(3)], feature_removal(), saved_items=saved_items)
+    react_on_stories([removed(1), story(3)], feature_removal(), saved_items=saved_items)
     assert saved_items == [removed_work_item(story(3), "filed by mistake", DAY[7])]
 
 
 def test_a_feature_removed_leaves_the_write_as_it_is() -> None:
-    assert react([story(1), story(3)], feature_removal()) == feature_removal()
+    assert react_on_stories([story(1), story(3)], feature_removal()) == feature_removal()
 
 
 ANSWER = "status listed no reason"
@@ -344,16 +348,16 @@ def answered_no() -> Written:
 
 
 def test_a_closing_answered_no_names_the_bug_it_adds_after_the_answer() -> None:
-    written = react([done(parent=STANDALONE)], answered_no())
+    written = react_on_stories([done(parent=STANDALONE)], answered_no())
     assert written.out == "verified S-0002 no\nadded B-0001 amending S-0002\n"
 
 
 def test_the_message_names_the_answer_no_and_the_bug_added() -> None:
-    written = react([done(parent=STANDALONE)], answered_no())
+    written = react_on_stories([done(parent=STANDALONE)], answered_no())
     assert written.message == "chore: verify S-0002 no and add B-0001 in the record"
 
 
 def test_the_bug_added_amends_the_work_item_answered_no() -> None:
     saved_items: list[WorkItemState] = []
-    react([done(parent=STANDALONE)], answered_no(), saved_items=saved_items)
+    react_on_stories([done(parent=STANDALONE)], answered_no(), saved_items=saved_items)
     assert saved_items[0].relations.amends == done().id

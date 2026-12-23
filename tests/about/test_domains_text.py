@@ -228,7 +228,7 @@ def moves_of(*names: str) -> Actions:
     return Actions(tuple(Action(path, each, ("Order",), ("PackedOrder",)) for each in names), ())
 
 
-def test_the_block_of_a_domain_lists_its_changes_state_lines_after_its_home() -> None:
+def test_the_block_of_a_domain_lists_its_states_lines_after_its_home() -> None:
     text = domains_text(
         "order", MEANING, [domain("shipping")], None, None, {"src/shipping": moves_of("packed")}
     )
@@ -237,19 +237,19 @@ def test_the_block_of_a_domain_lists_its_changes_state_lines_after_its_home() ->
     )
 
 
-def test_a_domain_with_no_changes_state_in_the_actions_given_prints_no_line_of_them() -> None:
+def test_a_domain_with_no_move_in_the_actions_given_prints_no_line_of_them() -> None:
     text = domains_text("order", MEANING, [domain("shipping")], None, None, {"src/shipping": None})
     assert "state" not in text
 
 
-def test_past_ten_domains_the_changes_state_of_the_folded_ones_are_not_printed() -> None:
+def test_past_ten_domains_the_states_of_the_folded_ones_are_not_printed() -> None:
     domains = [domain(f"d{place:02}") for place in range(11)]
     given = {each.path: moves_of("packed") for each in domains}
     text = domains_text("order", MEANING, domains, None, None, given)
     assert text.count("      states\n") == FIRST
 
 
-def test_the_json_of_a_domain_holds_its_changes_state_actions_and_null_without_a_class() -> None:
+def test_the_json_of_a_domain_holds_its_moves_and_null_without_a_class() -> None:
     domains = [domain("shipping"), domain("billing")]
     given = {"src/shipping": moves_of("packed"), "src/billing": None}
     document = json.loads(domains_json("order", MEANING, domains, None, None, given))

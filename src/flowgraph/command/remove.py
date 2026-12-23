@@ -110,7 +110,7 @@ def _remove_task(task_id: TaskId, reason: str, store: Store, now: Now) -> Writte
     return Written(f"removed {moved}\n", MESSAGE.format(f"remove {moved}"))
 
 
-def remove_named(
+def remove_any_item(
     item: str,
     reason: str | None,
     store: Store,
@@ -129,7 +129,7 @@ def remove_named(
     removed with every work item of it in Backlog, each for the same reason, as one write; one
     removed before stays as it was, and under a started or blocked Feature a completed one does
     too. The Feature is saved first and alone, so a save of it refused, as on the branch of a
-    work item, leaves nothing written; its work items in Backlog are removed by `reacted` of
+    work item, leaves nothing written; its work items in Backlog are removed by `react` of
     flowgraph.command.react after it, in the same write, a refused save of one putting every
     file back.
     Raises ItemIdError naming every kind when the text is the id of none, TaskIdError or

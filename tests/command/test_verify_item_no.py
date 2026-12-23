@@ -6,7 +6,7 @@ from typing import Never
 import pytest
 
 from flowgraph.bug import BUG
-from flowgraph.command.react import reacted
+from flowgraph.command.react import react
 from flowgraph.command.verify import verify_item_no
 from flowgraph.criterion import NO_COMMIT, make_scenario
 from flowgraph.development.scope import OutOfScopeError
@@ -96,7 +96,7 @@ def verify(record: Record) -> Written:
     """A no on S-0001 of the record, the move and the reactions run on it as a command runs them."""
     held = record.store()
     moved = verify_item_no("S-0001", TEXT, held, lambda: ON)
-    return reacted(moved, held, lambda: ON, make_config(""))
+    return react(moved, held, lambda: ON, make_config(""))
 
 
 def test_a_no_names_the_work_item_and_the_bug_it_adds() -> None:

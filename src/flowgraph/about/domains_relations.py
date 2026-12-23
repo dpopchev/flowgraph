@@ -74,13 +74,17 @@ def _order(
     return -len(pair[1]), -len(pair[2]), pair[0][1]
 
 
-def relations_of(term: str, vocabulary: Sequence[str], texts: Mapping[str, str]) -> Relations:
+def relations_of(
+    term: str, vocabulary: Sequence[str], texts: Mapping[str, str], world: World | None = None
+) -> Relations:
     """The functions that relate the term to another term of the vocabulary, per domain of it.
+
+    The map of the terms is built from the texts unless the caller hands the one it has built.
 
     A domain that holds no class named after the term has no entry. A term of the same domain is
     an other term, and a domain that relates to the term is never its own.
     """
-    world = world_of(vocabulary, texts)
+    world = world_of(vocabulary, texts) if world is None else world
     mine = {place for place in world.types if place[0] == term}
     pairs: dict[tuple[Place, str], dict[str, Action]] = {}
     into: dict[Place, dict[str, dict[str, Action]]] = {}

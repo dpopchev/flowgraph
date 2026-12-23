@@ -82,13 +82,14 @@ def domains_said(
     )
     shapes = shapes_of(item, listing.domains, texts)
     vocabulary = store.terms.find_term_names()
+    world = world_of(vocabulary, texts)
     actions = with_commands(
         {each.path: actions_of(each, texts) for each in listing.domains},
         reading_of(texts),
         texts,
-        states_of(world_of(vocabulary, texts)),
+        states_of(world),
     )
-    relations = relations_of(item, vocabulary, texts)
+    relations = relations_of(item, vocabulary, texts, world)
     shown = partial(domains_text, regions=regions) if chosen == OutputFormat.TEXT else domains_json
     links = text_relations_of(listing.domains, vocabulary, texts)
     said = shown(

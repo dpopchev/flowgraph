@@ -9,10 +9,11 @@ import ast
 from collections import Counter
 from collections.abc import Sequence
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from flowgraph.about import domains_said
+from flowgraph.about import domains_relations, domains_said
 from flowgraph.output_format import OutputFormat
 from flowgraph.store.store import open_files
 from tests.functional.command import Outcome, fgraph_on_fake
@@ -86,3 +87,25 @@ def test_each_file_of_the_regions_is_parsed_at_most_once_in_a_run(
     assert "src/billing" in said("order", checkout, repo, parse, format_)
     assert set(parse.count) <= set(FILES.values())
     assert max(parse.count.values()) == 1
+
+
+def test_the_map_of_the_terms_is_built_once_in_a_run(
+    checkout: Path, repo: FakeGit, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    built: list[str] = []
+
+    def counted(name: str, real: Any) -> Any:
+        def world_of(*args: Any) -> Any:
+            built.append(name)
+            return real(*args)
+
+        return world_of
+
+    monkeypatch.setattr(domains_said, "world_of", counted("said", domains_said.world_of))
+    monkeypatch.setattr(
+        domains_relations, "world_of", counted("relations", domains_relations.world_of)
+    )
+    record = checkout / ".fgraph"
+    got = domains_said.domains_said("order", open_files(record), repo.open_git, record)
+    assert "src/billing" in got.out
+    assert built == ["said"]

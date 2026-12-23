@@ -80,18 +80,19 @@ def domains_said(
         f"fgraph: warning: {path} is not valid Python: left out of the domains of {item}\n"
         for path in listing.unread
     )
-    shapes = shapes_of(item, listing.domains, texts)
+    read = texts if listing.domains else {}  # a term with no home reads no other file
+    shapes = shapes_of(item, listing.domains, read)
     vocabulary = store.terms.find_term_names()
-    world = world_of(vocabulary, texts)
+    world = world_of(vocabulary, read)
     actions = with_commands(
-        {each.path: actions_of(each, texts) for each in listing.domains},
-        reading_of(texts),
-        texts,
+        {each.path: actions_of(each, read) for each in listing.domains},
+        reading_of(read),
+        read,
         states_of(world),
     )
-    relations = relations_of(item, vocabulary, texts, world)
+    relations = relations_of(item, vocabulary, read, world)
     shown = partial(domains_text, regions=regions) if chosen == OutputFormat.TEXT else domains_json
-    links = text_relations_of(listing.domains, vocabulary, texts)
+    links = text_relations_of(listing.domains, vocabulary, read)
     said = shown(
         term.name, term.meaning, listing.domains, listing.role, shapes, actions, relations, links
     )

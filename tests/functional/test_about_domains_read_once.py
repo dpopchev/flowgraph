@@ -109,3 +109,12 @@ def test_the_map_of_the_terms_is_built_once_in_a_run(
     got = domains_said.domains_said("order", open_files(record), repo.open_git, record)
     assert "src/billing" in got.out
     assert built == ["said"]
+
+
+@pytest.mark.parametrize("format_", [OutputFormat.TEXT, OutputFormat.JSON])
+def test_a_term_with_no_home_is_answered_with_no_file_parsed(
+    checkout: Path, repo: FakeGit, format_: str
+) -> None:
+    parse = Counting()
+    assert "customer" in said("customer", checkout, repo, parse, format_)
+    assert not parse.count

@@ -118,3 +118,15 @@ governs = [
 supersedes = [
     "B-0259#3",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "fgraph show of a started work item, run in its worktree, reads the criteria of its Feature from the copy of the worktree, so after an amend of the criteria on main it prints the old text of the place until fgraph sync is run there. Seen at the criterion run of B-0259 on main at 2e157fabe: after the way out, the worktree read realizes 1 A user sees invoices while main read realizes 1 A user pays by card; after fgraph sync both read the same. The record is right; only what the worktree prints is behind. Nothing is filed: the developer says whether the refusal of B-0259#4 should name fgraph sync for a started work item, or whether show should say its copy is behind. Found by the coordinator on 2026-12-23."
+noted = 2026-12-23 15:00:33+00:00
+mark = "open"
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "worktree",
+]

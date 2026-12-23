@@ -20,13 +20,15 @@ seen_on = "0.76.0"
 
 [[tasks]]
 id = "T-2330"
-state = "started"
+state = "completed"
 title = "Refuse an amend of the criteria that moves the text a work item realizes"
 description = "Steps of B-0259 as a test: a Feature of three criteria, a Story on criterion 3 pointed at 2, then the amend that drops the first criterion, which today exits 0 and leaves the Story on the criterion that was third. Governed by the decision B-0259#3 (refuse) and by B-0245#1 and B-0260#3.\n\nChanges: src/flowgraph/feature/realizes.py (check_realized_kept: for a work item not completed and not removed, when the text at its place changed and the old text is still in the new list, raise RealizesError; for a work item in Backlog the line is \"F-0001 cannot change its criteria: S-0001 is in backlog for criterion 2, TEXT -- that text moves to place K; point it at none first, then at that place\"; for a started or blocked one it reads \"is started\" or \"is blocked\" and ends \"point it at none first with its deviation, then at that place\", the amend B-0260 made take effect; a text gone from the list keeps the rule of B-0245: refused past the end, let through reworded at its place). New tests: tests/feature/test_feature_realized_moved.py (unit, parametrized: drop first, swap two, insert ahead, kept, reworded, past the end, and the line of a started one), tests/functional/test_amend_refuses_moved_criterion.py (the steps of the Bug end to end: exit 2, the line, the Story still on its criterion; pointing it at none first lets the amend through). Both are new; the failing run on main is those two files. A sample of this change, made before B-0260 landed and so with no way out in the line of a started one, is the patch the coordinator names in the brief of the lane.\n\nNo page shows this line: the page Task after this one says it. Failing existing tests: none (the full suite passed on the sample).\n\nRead only: src/flowgraph/command/amend.py, src/flowgraph/parent/realizes.py, tests/functional/command.py, tests/feature/test_feature_realized_kept.py, tests/functional/test_amend_refuses_backlog_realized.py.\nOut of bounds: src/flowgraph/work_item/amend.py, src/flowgraph/item/commands.py (the amend of a work item, B-0260)."
 check = "uv run pytest -q tests/feature/test_feature_realized_moved.py tests/functional/test_amend_refuses_moved_criterion.py"
 expected_output = "An amend of the criteria of a Feature that leaves the text a work item in Backlog or started realizes in the list at another place is refused, exit 2, with nothing written; the refusal names the work item, its state, its place, its text, the place the text moves to and the way out; a text kept or reworded at its place is let through; written in src/flowgraph/feature/realizes.py."
 created = 2026-12-23 14:31:36+00:00
 started = 2026-12-23 14:32:19+00:00
+completed = 2026-12-23 14:34:22+00:00
+commit = "a21738a8f3402e4bac7a44a051ecaabe8a7bee4e"
 
 [[tasks]]
 id = "T-2331"

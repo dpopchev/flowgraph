@@ -32,13 +32,15 @@ commit = "07b3ec9825da69e7c02bb3c6c66717d8d82e848b"
 
 [[tasks]]
 id = "T-2320"
-state = "started"
+state = "completed"
 title = "Document the amend of what a started work item realizes"
 description = "Files this Task changes: docs/reference.md and docs/domain-model.md; with the files of the earlier Task of this work item, which a gate failure is fixed in and committed within this Task: src/flowgraph/work_item/amend.py, tests/functional/test_amend_started_realizes.py, tests/functional/test_amend_started_risk_realizes.py.\n\ndocs/reference.md: in the paragraph above the example of \"fgraph amend S-0002 --realizes 1\" the sentence that says fgraph amend takes --realizes for a work item in Backlog gains \"and, with --deviation, for a started or blocked one\"; in \"### fgraph amend\", after the sentence that says a started or blocked work item is amended with --deviation and the line is kept in the same write, one sentence says --realizes is taken too, and that a started work item is pointed at another criterion while it is started, which fgraph show reads at once; the sentence that lists --complexity, --parent and --depends-on as of the Backlog alone stays as it is. docs/domain-model.md: the sentence of the realizes field (\"the latter in Backlog alone\") says Backlog and, once started or blocked, with its deviation; the bullet \"The parts taken once started are ...\" names the criterion it realizes; the bullet of the criterion it realizes (\"in Backlog alone, alone or beside the other parts\") says it is taken once started, with its deviation, and a Risk is refused it started as in Backlog. In the paragraph of docs/reference.md on what an add or an amend of what a work item realizes refuses, the sentence \"A work item started already is not amended.\" is replaced by one that says a work item started already is amended with its deviation, which the program does. The sentences that say a criterion is pointed elsewhere first (docs/reference.md, the refusal of the criteria of a Feature, and the one of B-0245) stay: with the Task before, they name a remedy that works. No line a command prints changes in this Task.\n\nRead only: src/flowgraph/feature/realizes.py, src/flowgraph/command/amend.py.\n\nOut of bounds: src/flowgraph/feature/realizes.py, tests/functional/test_amend_refuses_backlog_realized.py."
 check = "grep -qF \"a work item that is started is pointed at another criterion while it is\" docs/reference.md && grep -qF \"the criterion it realizes is taken once\" docs/domain-model.md"
 expected_output = "docs/reference.md and docs/domain-model.md say that fgraph amend takes --realizes for a started or blocked work item with its deviation, where they said Backlog alone"
 created = 2026-12-23 08:31:35+00:00
 started = 2026-12-23 08:35:43+00:00
+completed = 2026-12-23 08:56:13+00:00
+commit = "0bd30480665a99217dfcc5ad06cd6172a39997af"
 
 [[knowledge]]
 kind = "finding"

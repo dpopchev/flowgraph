@@ -1,5 +1,5 @@
 id = "B-0264"
-state = "backlog"
+state = "started"
 title = "An amend of the criteria of a Feature that takes away the criterion a work item realizes, a later text taking its place, never leaves the work item on that other text without a word"
 description = "From an inbox note of the session of the repository myclaude of 2026-12-23, after a draft run of that repository on fgraph 0.77.0, filed as written. 0.77.0 refuses a change of the criteria of a Feature when the place of a realized criterion is gone and when the text a work item realizes moves to another place (B-0259); one case is left: the criterion a work item realizes is itself taken away and a later text takes its place. Also broken, as the sender wrote it: the same with the Story started and the amend given its deviation, with the development on, one Task on the Story and fgraph start F-0001 before the amend with --deviation TEXT: \"amended F-0001\", exit 0, the started Story then reads the text that took its place and the only line kept is the deviation on the Feature; expected the refusal above with the way out a started work item takes. Constraint of the sender: a rewording of a criterion at its place must stay possible; fgraph cannot tell a reworded text from a replaced one by the text alone, but in this case it can, since the text that takes the place stood at another place of the old list. Outputs wanted beside the command: the paragraph of docs/reference.md on that refusal says which of the three cases are refused, where today it reads as if no work item ever ends on another criterion on its own. Left open by the sender and kept as open findings of this item: whether it is a defect or a rewording by design, and a refusal or a printed line. Governed by B-0262#2 and B-0245#1; built after B-0263, which changes the same function."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-23 19:33:40+00:00
+started = 2026-12-23 20:10:23+00:00
+agent = "sonnet-b0264"
 amends = "B-0259"
 
 [criterion]

@@ -27,3 +27,17 @@ about = [
     "criterion",
     "work-item",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "An amend of what a started work item realizes takes effect, with its deviation kept as for any other change of a started item, and B-0260 is built so; it is built before B-0259, whose refusal tells a session to point a work item at another criterion, which works for a started one only after this. Why: an amend with a deviation, run in the worktree, is how the record changes a started item, the refusal of the criteria of a Feature already names it as the remedy, and the amend printing amended promises it. Not taken: refusing the amend with a line that a started work item keeps its criterion. The coordinator comes back to the developer if the draft finds a reader of the criterion of a started work item that would go stale, as its counterpart in a tracker. Decided by the developer on 2026-12-23 (yes), on the recommendation of the coordinator given before the draft was back."
+noted = 2026-12-23 08:15:39+00:00
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "work-item",
+]
+supersedes = [
+    "B-0260#1",
+]

@@ -63,7 +63,7 @@ commit = "bb808b1fdaef531b7c8a57dd51951b468b96f450"
 
 [[tasks]]
 id = "T-2325"
-state = "started"
+state = "completed"
 title = "Test the reads of the server against the reference"
 description = "Changes: tests/functional/test_reads_on_reference.py (new: one test comparing the count word and the sorted names of the reads the page gives with the count and the sorted names of READ_TOOLS).\nRead only: docs/reference.md src/flowgraph/mcp/reads.py\nOut of bounds: the pages themselves, READ_TOOLS, the tools.\nLast Task of U-0156: this commit runs the gate, so when the gate fails in an earlier Task's file it is fixed here. Earlier Tasks change: docs/agents.md and tests/functional/test_agents_flags_no_tool.py (task-1), tests/functional/test_held_keys_on_pages.py (task-2), tests/functional/test_dash_refusals_on_reference.py (task-3)."
 check = "uv run pytest -q tests/functional/test_reads_on_reference.py"
@@ -71,3 +71,5 @@ guard = true
 expected_output = "tests/functional/test_reads_on_reference.py carries the test that reads the reads docs/reference.md lists, with their count, and compares them with READ_TOOLS."
 created = 2026-12-23 09:41:57+00:00
 started = 2026-12-23 09:45:55+00:00
+completed = 2026-12-23 10:08:23+00:00
+commit = "2794428b568384ed82f3ab0cc1deb5b120c6643a"

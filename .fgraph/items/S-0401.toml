@@ -31,10 +31,12 @@ output = "refused as today, exit 2, with the line of the four answers, the same 
 
 [[tasks]]
 id = "T-2318"
-state = "started"
+state = "completed"
 title = "Add the domain reads and the Risk answers to the help texts"
 description = "Changes src/flowgraph/parser/about_command.py: the help of --domains of fgraph about says that each domain is read from the regions of the key of the regions, and names beside the path, the file or folder and the class with its fields the states of the term with the command that runs each, what relates the term to another term by a function or a field, and a folder of text as its own domain.\nChanges src/flowgraph/parser/decision_options.py: add_decision takes a risk flag, and when it is given the help of --answer adds the four answers of a Risk, the words of ANSWERS_LISTED of the criterion package, after the yes or no of a hypothesis and one of its options. The help of land is unchanged, since it passes no flag.\nChanges src/flowgraph/parser/item_commands.py: the parser of complete passes the risk flag to add_decision.\nAdds tests/functional/test_help_domains_and_answers.py: three cases, the help of about names the domain reads, the help of complete names the four answers, and a Risk completed with the word maybe is refused exit 2 with the four words in the order the help gives them.\nNo doc shows these help texts word for word, so no page changes. Under the sample edit no existing test fails: the full suite gives 13512 passed and 2 skipped, where main gives 13509 passed and 2 skipped, and ruff and pyright are clean. The help of the tools of fgraph mcp is not built from these texts and is not changed.\nRead only: src/flowgraph/criterion/hazard.py, tests/parser/test_answer_help.py\nOut of bounds: src/flowgraph/mcp/moves.py, src/flowgraph/mcp/reads.py, tests/mcp/tools/test_listed_size.py, docs"
 check = "uv run pytest -q tests/functional/test_help_domains_and_answers.py"
 expected_output = "fgraph about --help names in its --domains help the states, the relations, the folder reads and the regions key, and fgraph complete --help names in its --answer help the four answers of a Risk; the help is carried by src/flowgraph/parser/about_command.py and src/flowgraph/parser/decision_options.py"
 created = 2026-12-23 06:10:26+00:00
 started = 2026-12-23 06:11:00+00:00
+completed = 2026-12-23 06:33:01+00:00
+commit = "85f1f6fbd88ea19cf573edb1dc1c997a2e77eff9"

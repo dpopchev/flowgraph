@@ -24,3 +24,14 @@ description = "Changes src/flowgraph/work_item/moves.py: the complete of a Risk 
 check = "uv run pytest -q tests/functional/test_complete_risk_task_none_answer.py"
 expected_output = "changed: src/flowgraph/work_item/moves.py, so fgraph complete of a Risk that holds a Task with an answer that is none of the four exits 2 with the line that names the four answers; new: tests/functional/test_complete_risk_task_none_answer.py."
 created = 2026-12-23 00:09:35+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The reference page and the program disagree on a Risk completed with an answer and no decision: the page says that no answer, no decision or another word exits 2 naming the four answers, and fgraph complete R-0001 --answer resolved with no --decision, on a Risk with no Task, exits 2 with \"fgraph: error: an answer is given beside its decision\", which names none of them. Seen on 0.74.1 by the drafter haiku-b0254 on 2026-12-23, not caused by B-0254 or B-0255 and not changed by them. Not filed as a Bug: which of the two is right is the developer's to say, the line of the program being the clearer one, so the smaller fix is one sentence of the page."
+noted = 2026-12-23 00:09:38+00:00
+mark = "open"
+side = "project"
+about = [
+    "risk",
+    "answer",
+]

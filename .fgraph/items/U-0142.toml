@@ -1,6 +1,6 @@
 id = "U-0142"
 state = "backlog"
-title = "Every move of flowgraph is named for the state it returns and every command over one with an active verb and its object"
+title = "Every move and every command over one is named by the four rules of its role and the agreed table"
 description = "Decided by the developer on 2026-12-22 (looks good apply), from the review of the names of the 28 moves of flowgraph (sonnet-f0063, 2026-12-22): 18 are a participle with its noun, 6 a bare participle, 4 named another way, none an active verb; the commands over them are active verbs already. The four rules of the names and the table of the renames, old and new, are the standing line of U-0142 the developer agreed on 2026-12-22 (yes go with the rules and the tables), which lifted the halt this item first held before its start: the drafter renames by that table, and proposes by the four rules the names of the moves the listing folds away, agreed by the coordinator. Not taken: renaming the moves to active verbs, about 129 references in the source and about 1500 in the tests, which also meets names the commands hold. Left out: any change to what a command prints, to the words of the command line and to the members of the Enum Move."
 about = [
     "move",
@@ -18,9 +18,9 @@ depends_on = [
 given = "flowgraph on main with the listing of S-0393, where one move has three spellings by level (started for a Task, started_task for a Task inside its work item, started_feature), four moves are named another way (handed_over, still_open, all_completed, make_answered_hazard), the commands over the moves carry mixed endings (start_feature_item, complete_item, block_named, block_task), and completed_feature is defined twice with two meanings"
 when = "fgraph about TERM --domains is run for feature, task, work-item and invariant, and the gate is run"
 invariants = [
-    "Every move the four listings name is a participle with the noun of what it returns in that state, one form at every level, and none of the four odd names is left",
-    "Every command named under a run by line is an active verb with its object, with one ending",
-    "No two public functions of the source folder share one name with two meanings",
+    "Every move the four listings name follows the rules and the table of the standing line of U-0142: a participle with its noun, a part inside its whole as with, the participle and the part, and none of the old names of the table is left in the source",
+    "Every command named under a run by line follows the rules and the table: an active verb with its term, item for a work item or a Task, any_item for the id of any kind",
+    "No name this item writes is defined twice in the source folder",
     "Every command of fgraph prints what it printed and exits as it did: the gate passes with no expected text of a test changed, the names of functions aside",
 ]
 

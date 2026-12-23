@@ -782,6 +782,30 @@ the end while its text stays in the list, is told the place the text moves to
 too, and only one whose text is gone gets the line above, `point it at another
 criterion first`.
 
+A criterion taken away whose place is not past the end is refused too: a
+work item in Backlog or started whose text is gone from the list, while the
+text now at its place stood at another place of the old list, would read that
+other text with no word, so the amend is refused the same way, exit 2, with nothing
+written. The line names the work item, its state, its place and its text, and
+the way out: point the work item at none first, then at another criterion once
+the Feature is amended, a started one with its deviation, then, after fgraph
+sync in its worktree. A criterion reworded at its place, the new text standing
+at no place of the old list, is let through as before; so is one amend that
+drops the criterion and rewords the one at the place of a work item, which the
+text alone does not tell from a rewording.
+
+```sh
+fgraph amend F-0001 --criterion "A buyer pays"
+# fgraph: error: F-0001 cannot change its criteria: S-0001 is in backlog for criterion 1, A buyer sees a price -- that text is taken away and another takes its place; point it at none first, then at another criterion
+```
+
+A started work item reads `is started for criterion 1, A buyer sees a price --
+that text is taken away and another takes its place; point it at none first with
+its deviation, then, after fgraph sync in its worktree, at another criterion`.
+So the cases refused for a work item in Backlog or started are three: its text
+moves to another place, its text is gone with its place past the end, and its
+text is gone with another old text at its place.
+
 A started or blocked work item is pointed at a place from its worktree only
 while the criteria of its Feature there are those main holds, as
 `fgraph sync` leaves them. When main amended the Feature since, the amend is

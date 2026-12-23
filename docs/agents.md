@@ -104,7 +104,7 @@ commands of the parser and the tools of the server.
 - `fgraph init`: the developer decides it once for a repository.
 - `fgraph watch`: it is a live display that does not return.
 - `fgraph scope`: the write guard runs it, not a session.
-- `fgraph graph`: it prints a view for a person to read.
+- `fgraph graph`: it exports the whole record as one JSON document another tool reads.
 - `fgraph flow`: it prints a view for a person to read.
 - `fgraph seed`: it builds a sample for a person.
 - `fgraph mcp`: it is the server itself.

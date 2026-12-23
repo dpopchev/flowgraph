@@ -2340,8 +2340,10 @@ Tasks is closed by `fgraph complete R-0001 --decision TEXT --answer WORD` with `
 `accepted` or `occurred` (S-0327), a started one and one in Backlog alike: each Task neither
 completed nor removed is removed with the reason `R-0001 is closed as ANSWER`, the completed ones
 stay completed, the decision is kept with its answer, and main takes the write of the record
-alone, nothing of the branch merged. A started Risk is read where its Tasks are written, in its
-worktree. With the development on its worktree and its branch are then dropped, and the command
+alone, nothing of the branch merged. With a decision and no answer, or another word, `fgraph
+complete` of it exits 2 with `R-0001 is completed with its answer: resolved, mitigated, accepted or
+occurred`. A started Risk is read where its Tasks are written, in its worktree. With the development
+on its worktree and its branch are then dropped, and the command
 prints `dropped branch BRANCH at SHA: git branch BRANCH SHA makes it again`, the short sha of the
 last commit of the branch, from which it can be made again; a step git refuses after the write
 leaves the Risk closed and the branch kept, exit 2, with the error of git followed by
@@ -2363,7 +2365,9 @@ Risk before a commit is asked, with the development on: `R-0001 is completed alr
 --format json` lists the Risk in the bucket `completed` with its `answer`, `kind` `risk` and
 `commit` and `flow` null; the board lists it as `R-0001  accepted  title`. `fgraph show R-0001`
 prints `answer` beside its trigger and impact and no Done block, its JSON holding `done` null: a
-Risk completed with no commit has no work to merge, to test, to tag or to install.
+Risk completed with no commit has no work to merge, to test, to tag or to install. A file of a
+Risk held with another answer, `done` for one, is refused by `fgraph show R-0001`, exit 2, with
+`FILE holds no Risk: the answer done is none of resolved, mitigated, accepted or occurred`.
 The close of a Risk starts no work item of its Feature: the next one in Backlog stays there.
 
 The completion of a work item of a started Feature starts the next one, in
@@ -6720,6 +6724,7 @@ fgraph config show
 # development.test_paths = "tests/"
 # development.shared_paths = "README.md, docs/"
 # development.lint = none
+# about.regions = "src"
 # delivery.push = false
 # delivery.tag = "none"
 # delivery.bump = none
@@ -6784,10 +6789,11 @@ complexity exits 2 with `S-0002 has no complexity to start with: set it with
 fgraph amend S-0002 --complexity low, medium or high`, and `fgraph status`
 marks no such work item.
 
-The six keys of `[status]` say how many lines `fgraph status` and `fgraph watch`
-list under each bucket and under the blocks Risks and Inbox, the first ones, `all`
-for every one; left out they are 5, `all`, 5, 5, 5 and 5 (`backlog`, `in-progress`,
-`completed`, `removed`, `risks`, `inbox`), the frame of F-0017. A flag wins over a
+The seven keys of `[status]` say how many lines `fgraph status` and `fgraph watch`
+list under each bucket and under the blocks Risks, Inbox and Outside in progress, the
+first ones, `all` for every one; left out they are 5, `all`, 5, 5, 5, 5 and 5
+(`backlog`, `in-progress`, `completed`, `removed`, `risks`, `inbox`, `outside`), the
+frame of F-0017. A flag wins over a
 key for that run: `--all` lists every line of every bucket and block and `--backlog`
 the whole Backlog alone.
 `fgraph status --format json` lists every item whatever they say.
@@ -6827,6 +6833,7 @@ fgraph config show
 # development.test_paths = "tests/"
 # development.shared_paths = "README.md, docs/"
 # development.lint = none
+# about.regions = "src"
 # delivery.push = false
 # delivery.tag = "none"
 # delivery.bump = none

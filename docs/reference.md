@@ -763,11 +763,11 @@ fgraph amend F-0001 --criterion "A buyer sees a price"
 ```
 
 It is refused the same way when the text a work item in Backlog or started
-stays in the list at another place, as when the first criterion is dropped: no
-work item follows its criterion on its own. The line names the work item, its
-state, its place, its text and the place the text moves to, and the way out:
-point the work item at none first, then at that place, a started one with its
-deviation.
+realizes stays in the list at another place, as when the first criterion is
+dropped: no work item follows its criterion on its own. The line names the work
+item, its state, its place, its text and the place the text moves to, and the
+way out: point the work item at none first, then at that place, a started one
+with its deviation.
 
 ```sh
 fgraph amend F-0001 --criterion "A buyer pays by card" --criterion "A buyer gets a receipt"

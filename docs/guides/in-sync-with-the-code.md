@@ -167,6 +167,11 @@ fgraph shortfall
 # package-no-term (0)
 ```
 
+A package that implements no term, as a folder of helpers, needs no word. `fgraph config set
+about.exclude src/shop/helpers` leaves it, and what is under it, out of `fgraph shortfall` and out
+of `fgraph about invoice --domains`; the developer sets it, since the tools of an agent session
+refuse the key.
+
 ### Step 9: keep a new gap out of main
 
 A landing is the merge of a branch into `main`. `fgraph land` does it for a work item (one unit of

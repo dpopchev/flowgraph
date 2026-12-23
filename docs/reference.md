@@ -4581,7 +4581,21 @@ unwritten. A number prefix of a folder or a file, as `10_`, `43-` or `01.`, is d
 name is matched to a term, so `10_order` is a home of `order`; a region folder named after the
 term is itself the home. Where no region holds a file the listing is one line, `no region: no file
 in src/ (about.regions lists the regions)`, with exit 0. The tool config_set of fgraph mcp sets
-the key. A domain is a package under a region at any depth, told from the files
+the key. The key `about.exclude` leaves paths out (S-0402): `fgraph config set about.exclude
+"src/shop/plumbing, src/shop/legacy.py"` takes paths from the repository root separated by
+commas, each a file or a folder at any depth, and what is under one is read by neither this
+listing, of a term or with none, nor `fgraph shortfall`; `fgraph config show` lists it as
+`about.exclude = none` until it is set and `fgraph config unset about.exclude` clears it. A path
+that names no file and no folder yet, in a folder that is there, is set, and one line follows the
+set line, `src/shop/helpers names no file or folder yet: it is left out once it is there`, so a
+package is excluded before the work item that adds it lands. A path whose folder names nothing
+either is refused, exit 2, with the line `about.exclude is "nowhere/deep": nowhere/deep is no file
+or folder of the repository, and neither is the folder it would be in`, and so is a path outside
+the repository, with `about.exclude is "../x": ../x is no file or folder of the repository`, the
+root itself, a lone slash or a lone dot, among them; the key is left unwritten. The tools
+config_set and config_unset of fgraph mcp refuse the key as the developer's to set and to clear,
+since the gate reads it through `fgraph shortfall --since`. A domain is a package under a region
+at any depth, told from the files
 git tracks: the package that holds the home, and a folder named after the term is its own domain;
 a loose module of the top package, the one folder of a region when it holds only one, is its own
 domain, printed as the path of its file. A home is a `.py` file or a folder named after the
@@ -5280,7 +5294,10 @@ package named after no term of the project or of the process, by name; the modul
 (each folder directly under a folder of `src/` is a package; every file stem and folder name at
 any depth, but those starting with `_` or `.`, is a name), and a term and a name match when they
 are equal after lowercase, a hyphen read as an underscore and one trailing `s` dropped; a record
-with no `src/` lists nothing under the two kinds (S-0271). When no name was read there (no `src/`,
+with no `src/` lists nothing under the two kinds (S-0271). A file or a folder that the key
+`about.exclude` lists is not read by either kind (S-0402): a package under an excluded path is not
+listed under `package-no-term`, and a term whose only module lies under one is listed under
+`term-no-module`. When no name was read there (no `src/`,
 an empty one, one that is a file, or one holding only names that start with `_` or `.`), the text
 ends with the line `nothing was read under src/: term-no-module and package-no-term list nothing`
 and the exit status is as before (B-0216). A part-of term is not listed under
@@ -5315,7 +5332,8 @@ uncommitted work included, in one git command; REF is its files under `src/` and
 from git in three git commands however many the files, and nothing is stored. An empty folder or
 one git ignores, as a folder left with a bytecode cache alone, names nothing on either side; a link
 or a submodule is a name alone; a file a sparse checkout leaves off the disk is still a file now.
-So a run on REF with nothing changed finds no new gap. `fgraph shortfall` with no `--since` reads
+The paths of `about.exclude` are left out of both states, so a package added under one is no new
+gap. So a run on REF with nothing changed finds no new gap. `fgraph shortfall` with no `--since` reads
 every path under `src/` on the disk as before. A gap is new when its subject is listed now and was not at REF: a package added,
 a term added with no module, a term whose module the work removed; a part-of term covered at REF
 by a type in the module of its whole is no gap (S-0304). A REF with no name under `src/` holds

@@ -1062,7 +1062,11 @@ its count and each linked item is one line, its id, its bucket and its title.
   Q-0033#2): the files git does not ignore under the regions of about.regions, `src/` while it is
   not set, are read (S-0395), as the files of `src/` are, a number prefix of a folder or a file as
   `10_` is dropped before it is matched to a term, a region that is no folder directly under the
-  repository root is refused at `fgraph config set`, a repository with no file in a region says so
+  repository root is refused at `fgraph config set`, the files under a path of about.exclude, none
+  while it is not set, are read by neither this listing nor `fgraph shortfall` (S-0402), a path
+  that names nothing yet in a folder that is there is set with one note line and one whose folder
+  names nothing either is refused at `fgraph config set`, the tools of fgraph mcp refuse it as the
+  developer's to set and to clear, a repository with no file in a region says so
   in one line, a domain is the package that holds a
   home, a folder named after the term is its own domain, and the definition a domain holds is the
   class named after the term with its fields in order. It lists the first 10 domains and folds the

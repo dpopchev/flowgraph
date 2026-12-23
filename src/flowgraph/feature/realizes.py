@@ -3,7 +3,7 @@
 from collections.abc import Iterable, Sequence
 from typing import assert_never
 
-from flowgraph.feature.model import LoadFeature
+from flowgraph.feature.model import FeatureNotFoundError, LoadFeature
 from flowgraph.parent import (
     CriterionPlace,
     FeatureId,
@@ -16,7 +16,7 @@ from flowgraph.parent import (
     parse_feature_id,
 )
 from flowgraph.task import StateName
-from flowgraph.work_item import WorkItemRow
+from flowgraph.work_item import WorkItemId, WorkItemRow, work_item_id_text
 
 
 def criterion_at(criteria: Sequence[str], number: int) -> str:
@@ -61,6 +61,34 @@ def check_realized(load_feature: LoadFeature, parent: Parent, realizes: Realizes
                     assert_never(unreachable)
         case _ as unreachable:
             assert_never(unreachable)
+
+
+def check_synced(
+    load_here: LoadFeature,
+    load_main: LoadFeature | None,
+    item: WorkItemId,
+    state: StateName,
+    parent: Parent,
+) -> None:
+    """Check that the criteria of the Feature a work item is under are those main holds.
+
+    The work item is named by its id and its state. The one under no Feature asks nothing, and
+    neither does a store that cannot read main or a main that holds no such Feature: the check
+    of the place against the criteria here stands alone. Raises RealizesError naming the work
+    item, its state and the Feature, and fgraph sync, when the criteria of the copy here differ
+    from those of main.
+    """
+    if load_main is None or not isinstance(parent, FeatureId):
+        return
+    try:
+        main = load_main(parent).criteria
+    except FeatureNotFoundError:
+        return
+    if tuple(load_here(parent).criteria) != tuple(main):
+        raise RealizesError(
+            f"{work_item_id_text(item)} is {state}: the criteria of {feature_id_text(parent)} "
+            "in its worktree are behind main -- run fgraph sync in its worktree first"
+        )
 
 
 def check_realized_kept(

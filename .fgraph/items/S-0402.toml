@@ -64,13 +64,15 @@ commit = "9dbd946a0697f2eed8f7dfca33d140a1104cd102"
 
 [[tasks]]
 id = "T-2336"
-state = "started"
+state = "completed"
 title = "Leave the excluded paths out of fgraph about --domains"
 description = "Makes both listings of the flag --domains, of a term and with no id, read no file under an excluded path: the list of the files git tracks or could add under the regions is filtered by the rule of the previous Task before any file is read or parsed, so a file excluded is parsed by no reader and each remaining file is still parsed once (U-0148#3). The text of fgraph about --help, which tells the regions, gains the clause that a path of about.exclude is read by neither; no doc shows that help text. With the key not set every listing is the one printed before. The sentence of the pages is carried by the last Task.\nChanges: src/flowgraph/about/domains_said.py, src/flowgraph/about/domains_shared_said.py, src/flowgraph/about/said.py, src/flowgraph/parser/views.py, src/flowgraph/parser/about_command.py, tests/functional/test_about_domains_exclude.py.\nExisting tests that fail under the sample edit of this Task: none, the test of one parse a file and the test of the help text pass.\nRead only: src/flowgraph/about/source.py, src/flowgraph/about/regions.py, src/flowgraph/shortfall/exclude.py, tests/functional/test_about_domains_read_once.py, tests/functional/test_help_domains_and_answers.py.\nOut of bounds: the types fgraph about ID lists under no term, the regions and any listing printed with the key not set are not changed."
 check = "uv run pytest -q tests/functional/test_about_domains_exclude.py"
 expected_output = "fgraph about invoice --domains, with about.exclude set to the paths of plumbing and of the package invoice, prints the line of a term with no home, exit 0, and fgraph about order --domains prints what it printed; src/flowgraph/about/domains_said.py lists the files of the regions with the excluded paths left out; tests/functional/test_about_domains_exclude.py observes it."
 created = 2026-12-23 15:24:20+00:00
 started = 2026-12-23 15:34:17+00:00
+completed = 2026-12-23 15:38:01+00:00
+commit = "255dd1e4776a46ea1df2f7406b3cf86cbd092b33"
 
 [[tasks]]
 id = "T-2337"

@@ -35,13 +35,15 @@ commit = "a262031921257923cf749aaff1dd81f727b1d720"
 
 [[tasks]]
 id = "T-2342"
-state = "started"
+state = "completed"
 title = "Add check_synced to src/flowgraph/feature/realizes.py"
 description = "Add check_synced(load_here, load_main, item, state, parent) to src/flowgraph/feature/realizes.py: the functional core does no read, so both Features come through the two load callables it is given. It raises RealizesError with the line 'S-0001 is started: the criteria of F-0001 in its worktree are behind main -- run fgraph sync in its worktree first' (blocked for a blocked work item) when the criteria differ. It asks nothing, and loads nothing, for a work item under no Feature or when load_main is None; it lets by a main that holds no such Feature, raising FeatureNotFoundError, since the check of the place against the Feature here then stands alone. Files changed: src/flowgraph/feature/realizes.py and the new test file tests/feature/test_feature_criteria_synced.py. Read only: src/flowgraph/feature/model.py. Nothing reads check_synced yet. The line is shown in docs/reference.md, changed by the last Task. Failing tests under the sample edit: none; the test file is new."
 check = "uv run pytest -q tests/feature/test_feature_criteria_synced.py"
 expected_output = "check_synced in src/flowgraph/feature/realizes.py refuses, as a RealizesError naming the work item, its state, the Feature and fgraph sync, the criteria of a Feature in a worktree that differ from those main holds, shown by tests/feature/test_feature_criteria_synced.py"
 created = 2026-12-23 19:27:15+00:00
 started = 2026-12-23 19:29:53+00:00
+completed = 2026-12-23 19:31:22+00:00
+commit = "a11227bb54bbf91b9a0b90fe5b8c0389bef28a67"
 
 [[tasks]]
 id = "T-2343"

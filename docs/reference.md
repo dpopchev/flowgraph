@@ -707,7 +707,8 @@ criterion is, by its place in the list counted from 1. The link is optional
 (the decision kept on F-0013: a Feature may hold work items whose criterion is
 none of its criteria), and two work items may name one criterion. `fgraph add`
 takes `--realizes N` beside `--parent`, and `fgraph amend` takes it for a work
-item in Backlog, `none` taking it away:
+item in Backlog and, with `--deviation`, for a started or blocked one, `none`
+taking it away:
 
 ```sh
 fgraph add story "Raise the kinds of work item fgraph adds from 1 to 2" \
@@ -739,7 +740,7 @@ An add or an amend exits 2 and writes nothing for a work item that stands
 alone, for a number the Feature does not have, for `0`, for a word that is
 neither a number nor `none`, and for a Feature id: a Feature is amended by its
 title, its description, its criteria and its terms. A work item started already
-is not amended. `fgraph amend F-0001 --criterion` rewrites the list and leaves
+is amended with its deviation. `fgraph amend F-0001 --criterion` rewrites the list and leaves
 the number a work item names as written: it then names the criterion now at
 that place, and `fgraph show` says `none of the criteria of F-0001` for a number
 past the end. An amend that would put another text at the place a completed work
@@ -925,7 +926,9 @@ given no deviation, or when the record does not hold it.
 
 Once started, or blocked, a work item is amended with `--deviation TEXT`, the
 change to what it was agreed to do: the part is rewritten and the text kept as
-one deviation line in the same write and the same commit. `--complexity`,
+one deviation line in the same write and the same commit. `--realizes` is taken
+too: a work item that is started is pointed at another criterion while it is
+started, and `fgraph show` reads it at once. `--complexity`,
 `--parent` and `--depends-on` stay of the Backlog alone, and `--deviation` given
 for a work item in Backlog is refused. With the development on it is run in the
 worktree of the work item, and on main it is refused naming that worktree:

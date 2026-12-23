@@ -143,8 +143,12 @@ of F-0013. Naming none is a value of it, as standing alone is one of `parent`,
 never a missing field. It is set by `fgraph add --realizes N` and by `fgraph
 amend --realizes N` or `none`, the latter in Backlog and, once started or
 blocked, with its deviation, and every move carries it: the start, the block,
-the unblock, the completion and the removal keep the criterion the item named. A work item that stands alone names none, so
-a place given to one is refused. It is built by `make_criterion_place`, which
+the unblock, the completion and the removal keep the criterion the item named. A place given to a
+started or blocked one, run in its worktree, is refused with `check_synced`
+(`src/flowgraph/feature/realizes.py`) while the criteria of its Feature there differ from those
+main holds, read through `load_main_feature` of the store composed across the worktrees
+(`src/flowgraph/development/worktrees.py`), and none is let by (B-0263). A work item that stands
+alone names none, so a place given to one is refused. It is built by `make_criterion_place`, which
 refuses a place below 1.
 
 The `check` of a Task is the command that checks it, one text, optional. With
@@ -803,8 +807,10 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   reworded at its place; no work item follows its criterion on its own, and
   the line names the place the text moves to, then the way out: point the work
   item at none first, then at that place, a started one with its deviation,
-  then, after fgraph sync in its worktree, at that place (B-0259#3, B-0262); a
-  removed one is not asked.
+  then, after fgraph sync in its worktree, at that place (B-0259#3, B-0262); that
+  text is asked before a place past the end (B-0263), so a work item on the last
+  criterion whose text stays in the list is told its new place, and one whose
+  text is gone keeps the line of B-0245#1; a removed one is not asked.
 - It is no move of the Feature: its state stays, and so do its id, its
   created time, its work items and its place in the queue, which the amend
   never writes. It is one write of the file of the Feature, committed as

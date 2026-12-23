@@ -20,12 +20,15 @@ seen_on = "0.74.1"
 
 [[tasks]]
 id = "T-2302"
-state = "backlog"
+state = "completed"
 title = "Name the four answers at the complete of a Risk that holds Tasks"
 description = "Changes src/flowgraph/work_item/moves.py: the complete of a Risk that holds Tasks settles its answer before it refuses the Tasks, when a decision is given, so an answer that is none of the four is refused in the words a Risk with no Task gets. An answer of the four is refused or taken as today: mitigated with Tasks not landed keeps its line, and resolved, accepted and occurred still close the Risk (S-0327). A complete with no decision keeps the line of today.\nAdds tests/functional/test_complete_risk_task_none_answer.py, written first and seen failing: the steps of the Bug run through the command, with the exit status 2 and the error line asserted, and one case that the answer mitigated on the same Risk keeps the line of today.\nIts commit runs the gate, being the one Task.\nRead only: tests/functional/command.py, src/flowgraph/criterion/settle.py, src/flowgraph/item/risk_close.py, tests/functional/test_complete_risk.py\nOut of bounds: src/flowgraph/item/risk_close.py, src/flowgraph/item/risk_complete.py and src/flowgraph/criterion/settle.py, which stay as they are; the pages, whose sentence on the four answers already says this."
 check = "uv run pytest -q tests/functional/test_complete_risk_task_none_answer.py"
 expected_output = "changed: src/flowgraph/work_item/moves.py, so fgraph complete of a Risk that holds a Task with an answer that is none of the four exits 2 with the line that names the four answers; new: tests/functional/test_complete_risk_task_none_answer.py."
 created = 2026-12-23 00:09:35+00:00
+started = 2026-12-23 00:24:48+00:00
+completed = 2026-12-23 00:31:33+00:00
+commit = "4dc0124578fd6cf584a5a9ddcdb88c0f3463c0aa"
 
 [[knowledge]]
 kind = "finding"

@@ -169,6 +169,8 @@ def completed_work_item(
             )
         case WorkItem(criterion=Hazard()):
             named = work_item_id_text(item.id)
+            if decision is not None:  # an answer that is none of the four is refused here
+                settle(item.criterion, decision, named)
             raise NotStartedError(
                 f"{named} holds Tasks: only a Risk with no Task is completed from Backlog"
             )

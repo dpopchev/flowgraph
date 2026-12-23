@@ -113,6 +113,7 @@ commands of the parser and the tools of the server.
 
 The flags no tool takes stay on the command line as well:
 
+- `-d` and `--dir` of `fgraph`, the folder of the record, given before the command: each tool takes its `directory` in its place;
 - the approval of a landing, `--approved` of `fgraph land`, is the developer's (S-0160);
 - the approval of a release, `--approved` of `fgraph release`, is the developer's (S-0160);
 - the display flags of `fgraph status`, `--all`, `--times`, `--board` and `--short`;

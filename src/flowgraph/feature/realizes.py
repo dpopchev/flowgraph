@@ -69,10 +69,11 @@ def check_realized_kept(
     """Check that an amend of the criteria leaves each criterion a work item realizes in place.
 
     A completed work item keeps the text at its place; a work item in Backlog, started or blocked
-    may have that text rewritten at its place, but no place past the criteria left and no other
-    place for a text still in the list. A removed work item and one realizing none are no concern
-    of it. Raises RealizesError, naming the first work item by its id, its state, the Feature and
-    the place and text it realizes, when the check fails.
+    may have that text rewritten at its place, but no other place for a text still in the list,
+    asked before a place past the criteria left, and no place past them for a text gone. A removed
+    work item and one realizing none are no concern of it. Raises RealizesError, naming the first
+    work item by its id, its state, the Feature and the place and text it realizes, when the
+    check fails.
     """
     named = feature_id_text(feature)
     for row in sorted(rows, key=lambda held: held.id):
@@ -87,20 +88,24 @@ def check_realized_kept(
                 )
             continue
         here = criterion_at(now, row.realizes)
+        if here != text and text in now:
+            raise RealizesError(_moved_line(named, row, text, list(now).index(text) + 1))
         if not here:
             state = "in backlog" if row.state == StateName.BACKLOG else StateName.STARTED
             raise RealizesError(
                 f"{named} cannot change its criteria: {row.id} is {state} for criterion "
                 f"{row.realizes}, {text} -- point it at another criterion first"
             )
-        if here != text and text in now:
-            state = "in backlog" if row.state == StateName.BACKLOG else row.state
-            way, then = "point it at none first", "then at that place"
-            if row.state != StateName.BACKLOG:
-                way += " with its deviation"
-                then = "then, after fgraph sync in its worktree, at that place"
-            raise RealizesError(
-                f"{named} cannot change its criteria: {row.id} is {state} for criterion "
-                f"{row.realizes}, {text} -- that text moves to place {list(now).index(text) + 1}; "
-                f"{way}, {then}"
-            )
+
+
+def _moved_line(named: str, row: WorkItemRow, text: str, place: int) -> str:
+    """The refusal for a work item whose text moves to that place, with the way out of its state."""
+    state = "in backlog" if row.state == StateName.BACKLOG else row.state
+    way, then = "point it at none first", "then at that place"
+    if row.state != StateName.BACKLOG:
+        way += " with its deviation"
+        then = "then, after fgraph sync in its worktree, at that place"
+    return (
+        f"{named} cannot change its criteria: {row.id} is {state} for criterion "
+        f"{row.realizes}, {text} -- that text moves to place {place}; {way}, {then}"
+    )

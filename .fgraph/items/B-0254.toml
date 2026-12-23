@@ -11,7 +11,7 @@ created = 2026-12-22 21:36:12+00:00
 filed_during = "U-0147"
 
 [criterion]
-observed = "fgraph show R-0001 exits 2 and prints one line that ends: R-0001.toml holds no Risk: criterion.CriterionFile.given is missing, which the state completed takes -- it names a given, which the file of a Risk never holds, and not the answer."
-expected = "fgraph show R-0001 exits 2 and prints one line that ends with what is wrong: the answer done is none of resolved, mitigated, accepted or occurred, the four answers of a Risk."
+observed = "fgraph show R-0001 exits 2 and prints, after a usage line, one line that ends: R-0001.toml holds no Risk: criterion.CriterionFile.given is missing, which the state completed takes"
+expected = "fgraph show R-0001 exits 2 and prints, after a usage line, one line that ends: the answer done is none of resolved, mitigated, accepted or occurred"
 steps = "git init -q -b main .\nfgraph init\nfgraph add risk \"A parcel is late\" --trigger \"a parcel is late\" --impact \"the customer waits\" --response \"ship it again\"\nfgraph complete R-0001 --answer resolved --decision \"it shipped\"\nsed -i \"s/^answer = \\\"resolved\\\"/answer = \\\"done\\\"/\" .fgraph/items/R-0001.toml\nfgraph show R-0001"
 seen_on = "0.74.1"

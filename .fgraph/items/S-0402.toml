@@ -22,7 +22,7 @@ invariants = [
     "With the key set to the path of the package plumbing from the repository root, fgraph shortfall lists it under package-no-term no more, the count one lower, and fgraph shortfall --since REF names no new gap for a package added under an excluded path since REF, exit 0",
     "With the key set to the paths of plumbing and of the package invoice, separated by a comma, fgraph about invoice --domains prints the line of a term with no home, exit 0, and fgraph about order --domains prints what it printed: a folder covers every file below it, a path may name one file, and fgraph about --domains with no term leaves the same files out",
     "A term whose only module is under an excluded path is listed under term-no-module by fgraph shortfall: an excluded path is not read, and hides no term that lacks its module",
-    "fgraph config set about.exclude with a path that names no file and no folder git does not ignore, a path outside the repository and the root itself among them, is refused, exit 2, with one line that names the path, and the key is not written; fgraph config unset about.exclude clears it",
+    "fgraph config set about.exclude with a path that names nothing yet in a folder that is there sets the key, exit 0, and says in one line more that the path names nothing yet, and a package written there after is no new gap of fgraph shortfall --since REF; a path whose folder names nothing either, a path outside the repository and the root itself are refused, exit 2, with one line that names the path, and the key is not written; fgraph config unset about.exclude clears it",
     "The tools config_set and config_unset of fgraph mcp refuse the key as the developer's to set and to clear, each as an error of the tool, and the key stays as it was",
 ]
 
@@ -117,3 +117,8 @@ about = [
 kind = "deviation"
 text = "The developer decided on 2026-12-23 (yes go ahead with recommendation) that a path of about.exclude that names nothing yet is set when the folder it would be in is there, with one line that says so, where the Task as filed refused it: a package built in a work item could not be excluded before its landing, the key being set on main alone, and the gate then refused the landing. The check of the Task is unchanged."
 noted = 2026-12-23 15:42:06+00:00
+
+[[knowledge]]
+kind = "deviation"
+text = "The fifth invariant no longer refuses every path that names nothing: one in a folder that is there is set, with a line that says it names nothing yet, so a package is excluded before the work item that adds it lands; a path whose folder is not there either, one outside the repository and the root itself stay refused. Why: the key is set on main alone and a package of a work item is not on main yet, so the gate refused its landing (the draft of sonnet-s0402). Cost taken: a slip in the last part of a path is not caught, only said. Decided by the developer on 2026-12-23 (yes go ahead with recommendation)."
+noted = 2026-12-23 15:42:18+00:00

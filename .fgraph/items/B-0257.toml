@@ -34,3 +34,15 @@ noted = 2026-12-23 05:45:57+00:00
 about = [
     "backlog",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Settled as not worth its fix: B-0257 is removed on the word of the developer of 2026-12-23, with its reason on the item, and is filed again if reordering becomes a burden. The cause stays as found: the Backlog is sorted by the created time, kept to the second, and a tie keeps the order of the kinds (Story, Upkeep, Bug, Spike) and then the number; nothing records the order of the adds, so two items added within one second by one process, as a session filing several through the tools of fgraph mcp in one turn, may list out of their add order, and fgraph reorder puts them right. The draft of a fix that stamps an add a second later is kept out (it stores a time later than the clock). Settled by the coordinator on the word of the developer of 2026-12-23 (yes)."
+noted = 2026-12-23 08:15:55+00:00
+side = "project"
+about = [
+    "backlog",
+]
+supersedes = [
+    "B-0257#1",
+]

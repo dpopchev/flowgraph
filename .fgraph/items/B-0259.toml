@@ -15,3 +15,15 @@ observed = "fgraph amend F-0001 --criterion \"A user pays by card\" --criterion 
 expected = "The amend is refused, as it is when the place is gone, or the work item follows its criterion to its new place, or a line names each work item whose criterion changed: one of the three, decided by the developer (the open finding of this item). The refusal that exists stays: with a work item on criterion 3 and the list cut to two, exit 2 with \"F-0001 cannot change its criteria: S-0001 is in backlog for criterion 3, ... -- point it at another criterion first\"."
 steps = "fgraph init; fgraph add feature with the criteria \"A user sees invoices\", \"A user pays by card\", \"A user gets receipts\"; fgraph add story --parent F-0001 --realizes 3; fgraph amend S-0001 --realizes 2; fgraph amend F-0001 --criterion \"A user pays by card\" --criterion \"A user gets receipts\"; fgraph show S-0001"
 seen_on = "0.76.0"
+
+[[knowledge]]
+kind = "finding"
+text = "What a change of the criteria of a Feature does to a work item whose criterion moves is not decided, and the developer decides it before B-0259 starts. The three the sender offers: the amend is refused, as it is when the place is gone; the work item follows its criterion to its new place; a line names each work item whose criterion changed. Behind them, left open too: whether a work item names its criterion by its place in the list at all, or by something that survives a reorder. From the inbox note of the coordinator session of myclaude of 2026-12-23; the draft of B-0259 reproduces the steps and shows what each of the three would cost."
+noted = 2026-12-23 07:56:26+00:00
+mark = "open"
+side = "process"
+about = [
+    "feature",
+    "criterion",
+    "work-item",
+]

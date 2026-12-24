@@ -38,3 +38,14 @@ about = [
     "knowledge-line",
     "worktree",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The cause of B-0266 is that an absolute value of git config fgraph.record makes the worktree of a work item and the checkout read and write one record folder, the one of the checkout: src/flowgraph/development/config_git.py line 27 returns top / value, and pathlib drops top for an absolute value. The work tree that keeps the record is then always the checkout, on main, so the scope of a Task start in the worktree is none and the save refuses with the worktree's own path (src/flowgraph/development/scope.py, src/flowgraph/development/task_scope.py). Reproduced on main at 80b2cb296 by sonnet-b0266 on 2026-12-24 in two throwaway repositories: absolute, exit 2 with the line of the Bug; relative, started T-0001 of S-0001, exit 0. Cost of each option, from the same draft. start: not a small fix; with both refusals taken out the Task move is committed on main and never on the branch, fgraph commit in the worktree then finds nothing to commit and fgraph complete is refused, about 20 call sites reading the record's work tree as the work tree, so it is a redesign of where a started work item is written. refuse at init: misses a repository made before the change and breaks init with the development off, which works today with an absolute value. refuse at start: the start of a work item with the development on is refused, exit 2, nothing written, no worktree made; the development off and every command on main keep working; drafted in three Tasks, 22 tests more, the full suite passing in the draft's clone. The choice of B-0266#1 stays the developer's."
+noted = 2026-12-24 06:52:39+00:00
+side = "process"
+about = [
+    "record",
+    "worktree",
+    "task",
+]

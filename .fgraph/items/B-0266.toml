@@ -15,3 +15,15 @@ observed = "fgraph start T-0001, run in the worktree of the started Story, exits
 expected = "fgraph start T-0001, run in the worktree of the started Story, exits 0 and prints \"started T-0001 of S-0001\", as with a relative value; or fgraph init, or fgraph start S-0001, exits 2 with one line that says the value of fgraph.record is absolute and a relative one is needed, and writes nothing. Which of the two is the developer's to say before the start. With a relative value every step prints what it printed."
 steps = "git init; git config fgraph.record \"$PWD/record\"; fgraph init; fgraph config set development.enabled true; fgraph add story \"A thing works\" --given \"g\" --when \"w\" --then \"t\" --complexity low; fgraph add task \"Do the thing\" --parent S-0001 --output \"the thing\" --check \"true\" --guard; fgraph start S-0001; in the worktree it prints, fgraph start T-0001"
 seen_on = "0.77.0"
+
+[[knowledge]]
+kind = "finding"
+text = "What B-0266 does with an absolute value of git config fgraph.record is not decided by its sender, and is the developer's to say before its start: the Task starts in the worktree as with a relative value (start), or the absolute value is refused with a line that says a relative one is needed, at fgraph init or at the start of the work item (refuse). The sender, the session of myclaude, needs either. Its reading of the cause, not tested: with an absolute value the worktree and the checkout read one record folder, so fgraph takes the worktree for the checkout; if that holds, start also has to say where the Tasks of a started work item are written when both read one folder. The draft reproduces the steps, reads the cause and costs each option before the developer picks."
+noted = 2026-12-24 06:11:47+00:00
+mark = "open"
+side = "process"
+about = [
+    "record",
+    "worktree",
+    "task",
+]

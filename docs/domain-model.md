@@ -3228,7 +3228,12 @@ and its merge tool.
   git work tree read nothing, so a record outside git is located as before. A
   key that names no directory exits 2 with `fgraph: error: git config
   fgraph.record names <path>, which is no directory -- run fgraph init, or name
-  another with git config fgraph.record PATH`. A `--dir` that holds no record
+  another with git config fgraph.record PATH`.
+  With the development on, `fgraph start` of a work item or a Feature exits 2
+  and writes nothing when the key holds an absolute path, since the worktree of
+  a started work item would read the record of main: name a path relative to
+  the root of the repository.
+  A `--dir` that holds no record
   -- no `config.toml` and no `items` directory -- exits 2 with `fgraph: error:
   --dir <path> holds no record: no config.toml and no items in it`, and ends
   with `; its record is DIR/.fgraph` when the folder given holds the record

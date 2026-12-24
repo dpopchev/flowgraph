@@ -7140,7 +7140,12 @@ holds no record, no `config.toml` and no `items/` in it, exits 2 naming it, and
 nothing is read or written; `fgraph init` is the one command given a directory
 that holds none. The developer sets the key and `fgraph` only
 reads it: it lives in `.git/config`, which git does not track, so each clone
-names its own. A key that names a folder that is no directory exits 2 and falls
+names its own.
+With the development on, `fgraph start` of a work item or a Feature exits 2 and
+writes nothing when the key holds an absolute path, since the worktree of a
+started work item would read the record of main: name a path relative to the
+root of the repository.
+A key that names a folder that is no directory exits 2 and falls
 back to nothing:
 
 ```sh

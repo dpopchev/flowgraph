@@ -20,13 +20,15 @@ seen_on = "0.77.0"
 
 [[tasks]]
 id = "T-2351"
-state = "started"
+state = "completed"
 title = "Add the read of the typed value of the record key to the git adapter"
 description = "Changes src/flowgraph/development/config_git.py: adds record_value(directory), which runs git config --local --get with the key and gives the text it prints, or None when git refuses or the text is empty, and changes record_named to take its value from record_value and the top of the work tree from work_tree_of, returning None when either is None, else the top joined with the value as before. Adds tests/development/git/test_record_value.py (new file, real git in a temporary directory with an empty global configuration, one assert a test): no key gives None, an absolute value is given as typed, a relative value is given as typed, an empty value gives None, a directory in no work tree gives None. Failing tests under the edit: none, tests/development/git/test_config_git.py keeps passing unchanged since record_named answers as before. The command prints nothing new here, so no doc shows its text. Read only: src/flowgraph/development/git_command.py, src/flowgraph/record/location.py, tests/development/git/test_config_git.py. Out of bounds: src/flowgraph/cli.py, docs/reference.md, docs/domain-model.md."
 check = "uv run pytest -q tests/development/git/test_record_value.py"
 expected_output = "src/flowgraph/development/config_git.py: record_value(directory) gives the value of git config fgraph.record as it was typed, an absolute path staying absolute, and None outside a git work tree, with no key and for an empty value; record_named reads it through record_value and answers as before."
 created = 2026-12-24 11:50:04+00:00
 started = 2026-12-24 11:51:10+00:00
+completed = 2026-12-24 11:52:20+00:00
+commit = "d5adc1efc593ce4dfbd0b35c857c9ea0472e1d93"
 
 [[tasks]]
 id = "T-2352"

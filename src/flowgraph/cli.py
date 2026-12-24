@@ -5,19 +5,18 @@ is run on the record by flowgraph.parser.command.
 """
 
 import importlib
-from argparse import Namespace
 from collections.abc import Callable, Sequence
 from contextlib import nullcontext
-from datetime import datetime
 from functools import partial
 from pathlib import Path
 from typing import assert_never
 
-from flowgraph.about.carried import term_files_here
 from flowgraph.development import RunGate, run_gate, run_quiet
 from flowgraph.development.commit import OpenGit, open_git
 from flowgraph.development.config_git import record_named
+from flowgraph.development.record_relative import FindValue, check_record_relative, no_value
 from flowgraph.development.worktrees import held_elsewhere, lock_across, read_record
+from flowgraph.flow_said import flow_said
 from flowgraph.graph.read import check_relations
 from flowgraph.mcp.stdio import Serve
 from flowgraph.parser import REFUSED, build_command_line, help_asked
@@ -41,7 +40,6 @@ from flowgraph.parser.not_given import (
 )
 from flowgraph.parser.seed import Seed, seed_said
 from flowgraph.record import (
-    Config,
     FindNamed,
     Found,
     Given,
@@ -61,9 +59,6 @@ from flowgraph.record.init import MakeDir, RemoveDir
 from flowgraph.record.lock import LockRecord
 from flowgraph.record.parse_memo import make_memo
 from flowgraph.said_warnings import with_warnings
-from flowgraph.status.flow_report import flow_output
-from flowgraph.status.flow_term import flow_term_output
-from flowgraph.status.next import start_limit_of
 from flowgraph.status.terminal import Height, Width, no_terminal
 from flowgraph.status.watch import Wait
 from flowgraph.store.store import OpenStore, Store, open_files
@@ -81,22 +76,6 @@ __all__ = [
     "run_gate",
     "run_quiet",
 ]
-
-
-def flow_said(
-    args: Namespace, store: Store, at: datetime, record: Path, cwd: Path, git: OpenGit, cfg: Config
-) -> str:
-    """The flow of the whole record, or of the term --about names, its git read in cwd."""
-    asked = (args.weeks, args.last, args.format)
-    if args.about is None:
-        return flow_output(store, at, *asked)
-    tree = git(cwd)
-    changes = (lambda since: []) if tree is None else tree.changes_since
-
-    def files(name: str) -> list[str]:
-        return [each.path for each in term_files_here(name, store, cwd, git, record)]
-
-    return flow_term_output(store, at, *asked, args.about, start_limit_of(cfg), files, changes)
 
 
 def run(
@@ -119,6 +98,7 @@ def run(
     make_dir: MakeDir = no_dir,
     remove_dir: RemoveDir = no_removal,
     find_named: FindNamed = no_name,
+    find_value: FindValue = no_value,
     lock_record: LockRecord = no_lock,
     seed: Seed = no_seed,
     serve: Serve = no_serve,
@@ -128,6 +108,8 @@ def run(
     """Read the arguments, locate the record in cwd, run the command and return the exit status.
 
     The record is the --dir given, else the folder find_named names, else `.fgraph/` or `fgraph/`.
+    A start of a work item with the development on fails with 2, nothing written, when find_value
+    gives an absolute value of the key.
     The help option needs no record, after a command as alone: it prints the help of the command the
     arguments name; so does init, which makes the record through make_dir, removes it again through
     remove_dir when git refuses its commit, and fails with 2 where one is held. Every other call
@@ -200,6 +182,7 @@ def run(
             try:
                 with holding if takes_lock(args) else nullcontext():
                     config = load_config(path)
+                    check_record_relative(args, config, cwd, find_value)
                     store = viewed(store, args, config, now)
                     check_relations(path, store, held)
                     if args.command == "watch":

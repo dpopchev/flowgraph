@@ -44,13 +44,15 @@ commit = "14aa888b082e2e01b4c182837717ceab52f946e8"
 
 [[tasks]]
 id = "T-2353"
-state = "started"
+state = "completed"
 title = "Add the sentence on the absolute record key to the two pages of the record"
 description = "Changes docs/reference.md: in the section The record a command reads, after the sentence that each clone names its own key, the sentence \"With the development on, `fgraph start` of a work item or a Feature exits 2 and writes nothing when the key holds an absolute path, since the worktree of a started work item would read the record of main: name a path relative to the root of the repository.\" Changes docs/domain-model.md: the same sentence in the bullet of S-0128 under Persistence, after the line of a key that names no directory. Adds tests/functional/test_absolute_record_page.py (new file, one assert a test, each page read with its line breaks as spaces, as tests/functional/test_inbox_page_worktree.py reads its two pages): each page holds the sentence. Failing tests: none under this edit. This is the last Task of the work item, so a failure of the gate in an earlier Task is fixed and committed here; the files of the earlier Tasks are src/flowgraph/development/config_git.py, tests/development/git/test_record_value.py, src/flowgraph/development/record_relative.py, src/flowgraph/cli.py, src/flowgraph/flow_said.py, src/flowgraph/entry.py, tests/functional/command.py, tests/development/test_record_relative.py and tests/functional/test_start_absolute_record.py. The refusal line itself is shown on no page; the sentence states what it does. Read only: tests/functional/test_inbox_page_worktree.py. Out of bounds: README.md, docs/agents.md."
 check = "uv run pytest -q tests/functional/test_absolute_record_page.py"
 expected_output = "docs/reference.md and docs/domain-model.md: each says, in the words of the test, that with the development on fgraph start of a work item or a Feature exits 2 and writes nothing when the key holds an absolute path, since the worktree of a started work item would read the record of main, and to name a path relative to the root of the repository."
 created = 2026-12-24 11:50:13+00:00
 started = 2026-12-24 11:56:08+00:00
+completed = 2026-12-24 12:06:32+00:00
+commit = "b2a081620798bf814d12d9d37b11162bd7283b7d"
 
 [[knowledge]]
 kind = "finding"

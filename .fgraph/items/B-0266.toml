@@ -27,3 +27,14 @@ about = [
     "worktree",
     "task",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The refusal of a note written from main on a started work item says Tasks where the command wrote a note: fgraph note S-0001 --finding TEXT, run from the checkout of main, exits 2 with \"S-0001 is started: its Tasks are written in its worktree, PATH\". The line names the right place, and the sender of the note B-0266 is filed from, the session of myclaude, needs nothing there. Nothing is filed: whether the line is worth other words for a note is the developer's to say."
+noted = 2026-12-24 06:11:50+00:00
+mark = "open"
+side = "process"
+about = [
+    "knowledge-line",
+    "worktree",
+]

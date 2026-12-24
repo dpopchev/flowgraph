@@ -108,3 +108,19 @@ about = [
 supersedes = [
     "B-0266#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "With the development on, fgraph start of a work item, of a Feature or with no id is refused, exit 2, with nothing written and no branch or worktree made, while git config fgraph.record holds an absolute path: \"ID cannot start: git config fgraph.record names VALUE, an absolute path, and its worktree would read the record of main -- name a path relative to the root of the repository with git config fgraph.record PATH\", the line opening \"the first line of the Backlog cannot start\" for a start with no id. The check is asked once, right after the configuration is read and before anything is read or written, from the value of the key as it was typed, which the git adapter gives apart from the folder it names. The start of a Task, a start with the development off, a relative value, no value and every other command are let by: an absolute value keeps working where no worktree is made. Why: an absolute value makes a worktree read and write the record folder of the checkout, so no Task move of a started work item reaches its branch (B-0266#3). Not taken: making the Task start, a change to where a started work item is written; a refusal at fgraph init, which misses a repository made before and breaks init with the development off. Verified on main at 4dc598831. Decided by the developer on 2026-12-24 (yes refuse at start)."
+noted = 2026-12-24 12:27:40+00:00
+mark = "standing"
+side = "process"
+about = [
+    "record",
+    "worktree",
+    "development",
+]
+governs = [
+    "src/flowgraph/development/record_relative.py",
+    "src/flowgraph/development/config_git.py",
+]

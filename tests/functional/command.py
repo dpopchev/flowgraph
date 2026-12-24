@@ -13,6 +13,7 @@ from typing import Any, TypedDict, Unpack
 from flowgraph.cli import open_files, open_git, read_config, run
 from flowgraph.development.commit import OpenGit
 from flowgraph.development.gate import RunGate
+from flowgraph.development.record_relative import FindValue
 from flowgraph.mcp.stdio import SERVED, Serve, called, serve_lines
 from flowgraph.record import CONFIG, Config, FindNamed, IsDir, LoadConfig, Now, make_config
 from flowgraph.record.init import MakeDir, RemoveDir
@@ -81,6 +82,7 @@ class Effects(TypedDict, total=False):
     make_dir: MakeDir
     remove_dir: RemoveDir
     find_named: FindNamed
+    find_value: FindValue
     lock_record: LockRecord
     serve: Serve
     version: Callable[[], str]

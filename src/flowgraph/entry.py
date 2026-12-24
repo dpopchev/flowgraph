@@ -13,6 +13,7 @@ from pathlib import Path
 
 from flowgraph.cli import open_files, open_git, read_config, record_named, run, run_quiet
 from flowgraph.command.seed import Edges, init_repository, listed, seeded
+from flowgraph.development.config_git import record_value
 from flowgraph.development.gate import run_gate_tail
 from flowgraph.development.relay import run_relayed
 from flowgraph.mcp.stdio import serve_stdio
@@ -121,6 +122,7 @@ def main() -> None:
         make_dir=Path.mkdir,
         remove_dir=Path.rmdir,
         find_named=record_named,
+        find_value=record_value,
         lock_record=partial(lock_files, wait=time.sleep),
         version=partial(importlib.metadata.version, "flowgraph"),
         open_tracker=open_azure,

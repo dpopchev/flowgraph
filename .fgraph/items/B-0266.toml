@@ -76,3 +76,17 @@ about = [
     "worktree",
     "task",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "B-0266 is built as a refusal at the start of a work item: with the development on, fgraph start of a work item, of a Feature or with no id exits 2, with nothing written and no branch made, while git config fgraph.record holds an absolute path, and the line says to name a path relative to the root of the repository; the development off, a relative value and every command on main keep working. Why: an absolute value makes the worktree read the record of main, so no Task of a started work item can be written on its branch, and the refusal acts at the first point where the value does harm (B-0266#3). Not taken: making the Task start (start), which is a redesign of where a started work item is written and would be a Story of its own; refusing at fgraph init (refuse at init), which misses a repository made before and breaks init with the development off. The title, the observed, the expected and the steps of the Bug were amended in Backlog to this choice. Decided by the developer on 2026-12-24 (yes refuse at start)."
+noted = 2026-12-24 11:50:28+00:00
+side = "process"
+about = [
+    "record",
+    "worktree",
+    "task",
+]
+supersedes = [
+    "B-0266#1",
+]

@@ -1,0 +1,17 @@
+id = "B-0266"
+state = "backlog"
+title = "With git config fgraph.record set to an absolute path a Task starts in the worktree of its work item, or the absolute value is refused before the first Task"
+description = "From an inbox note of the session of the repository myclaude of 2026-12-23, after a run of that repository on fgraph 0.77.0, filed as written; first seen by its sender on fgraph 0.67.0. A repository may name its record folder by git config fgraph.record; the hooks of myclaude accept an absolute value of that key, so a repository can be set up this way and meet the refusal only at its first Task. The cause is not looked for by the sender; its one reading, not tested: with an absolute value the worktree and the checkout read one record folder, so fgraph takes the worktree for the checkout. Left open by the sender, and the developer's to decide before the start: make the Task start, or refuse the absolute value at fgraph init or at the start of the work item. Left out: the wording of the same refusal for a note written from main on a started work item, kept as an open finding on this item; any change to a repository whose value is relative."
+about = [
+    "record",
+    "worktree",
+    "task",
+]
+complexity = "medium"
+created = 2026-12-24 06:11:34+00:00
+
+[criterion]
+observed = "fgraph start T-0001, run in the worktree of the started Story, exits 2 and prints \"fgraph: error: S-0001 is started: its Tasks are written in its worktree, PATH\", where PATH is the worktree the command was run in. With git config fgraph.record record, a relative value, the same steps print \"started T-0001 of S-0001\", exit 0."
+expected = "fgraph start T-0001, run in the worktree of the started Story, exits 0 and prints \"started T-0001 of S-0001\", as with a relative value; or fgraph init, or fgraph start S-0001, exits 2 with one line that says the value of fgraph.record is absolute and a relative one is needed, and writes nothing. Which of the two is the developer's to say before the start. With a relative value every step prints what it printed."
+steps = "git init; git config fgraph.record \"$PWD/record\"; fgraph init; fgraph config set development.enabled true; fgraph add story \"A thing works\" --given \"g\" --when \"w\" --then \"t\" --complexity low; fgraph add task \"Do the thing\" --parent S-0001 --output \"the thing\" --check \"true\" --guard; fgraph start S-0001; in the worktree it prints, fgraph start T-0001"
+seen_on = "0.77.0"

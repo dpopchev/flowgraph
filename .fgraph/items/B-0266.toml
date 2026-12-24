@@ -16,6 +16,15 @@ expected = "fgraph start S-0001 exits 2, prints after the usage line the one err
 steps = "git init; git config fgraph.record \"$PWD/record\"; fgraph init; fgraph config set development.enabled true; fgraph add story \"A thing works\" --given \"g\" --when \"w\" --then \"t\" --complexity low; fgraph add task \"Do the thing\" --parent S-0001 --output \"the thing\" --check \"true\" --guard; fgraph start S-0001"
 seen_on = "0.77.0"
 
+[[tasks]]
+id = "T-2351"
+state = "backlog"
+title = "Add the read of the typed value of the record key to the git adapter"
+description = "Changes src/flowgraph/development/config_git.py: adds record_value(directory), which runs git config --local --get with the key and gives the text it prints, or None when git refuses or the text is empty, and changes record_named to take its value from record_value and the top of the work tree from work_tree_of, returning None when either is None, else the top joined with the value as before. Adds tests/development/git/test_record_value.py (new file, real git in a temporary directory with an empty global configuration, one assert a test): no key gives None, an absolute value is given as typed, a relative value is given as typed, an empty value gives None, a directory in no work tree gives None. Failing tests under the edit: none, tests/development/git/test_config_git.py keeps passing unchanged since record_named answers as before. The command prints nothing new here, so no doc shows its text. Read only: src/flowgraph/development/git_command.py, src/flowgraph/record/location.py, tests/development/git/test_config_git.py. Out of bounds: src/flowgraph/cli.py, docs/reference.md, docs/domain-model.md."
+check = "uv run pytest -q tests/development/git/test_record_value.py"
+expected_output = "src/flowgraph/development/config_git.py: record_value(directory) gives the value of git config fgraph.record as it was typed, an absolute path staying absolute, and None outside a git work tree, with no key and for an empty value; record_named reads it through record_value and answers as before."
+created = 2026-12-24 11:50:04+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "What B-0266 does with an absolute value of git config fgraph.record is not decided by its sender, and is the developer's to say before its start: the Task starts in the worktree as with a relative value (start), or the absolute value is refused with a line that says a relative one is needed, at fgraph init or at the start of the work item (refuse). The sender, the session of myclaude, needs either. Its reading of the cause, not tested: with an absolute value the worktree and the checkout read one record folder, so fgraph takes the worktree for the checkout; if that holds, start also has to say where the Tasks of a started work item are written when both read one folder. The draft reproduces the steps, reads the cause and costs each option before the developer picks."

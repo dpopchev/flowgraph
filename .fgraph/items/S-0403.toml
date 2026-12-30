@@ -1,0 +1,22 @@
+id = "S-0403"
+state = "backlog"
+title = "At most 3 work items are started at once wherever limits.started is left out, development.parallel set or not"
+description = "A developer who watches several records sees In Progress headed with a limit in one and with a bare count in another, since the default of limits.started applies only where development.parallel is not set (S-0358#1). The default becomes 3 wherever the key is left out; limits.started written, a number or all, stays what the file says, and development.parallel keeps its own count and its own refusal. A repository with development.parallel above 3 and the key left out is limited to 3 until it writes the key. Left out: the meaning and the count of development.parallel."
+about = [
+    "limit",
+    "configuration",
+    "in-progress",
+]
+complexity = "medium"
+created = 2026-12-30 19:35:55+00:00
+amends = "S-0358"
+
+[criterion]
+given = "A record with development.parallel set to 5 and limits.started left out that holds 3 started work items and one in Backlog"
+when = "The developer runs fgraph start of the fourth, then fgraph status"
+invariants = [
+    "The start is refused with exit 2, naming limits.started = 3 and the three started work items, and nothing is written",
+    "fgraph status heads In Progress with (3/3) and lists all three, and a frame of fgraph watch does the same",
+    "With limits.started set to all the fourth is started, and In Progress is headed with its count alone",
+    "With limits.started set to 5 the fourth is started, and In Progress is headed (4/5)",
+]

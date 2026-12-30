@@ -1,8 +1,9 @@
-"""The criterion of S-0358: at most 3 work items are started at once unless the configuration says.
+"""The criteria of S-0358 and S-0403: at most 3 work items are started at once by default.
 
-Each record reads its own config.toml, written or left out as each class says. Four Stories each
-with a Task, three of them started and the fourth in Backlog. Run end to end through `run` on the
-files of a record in a temporary directory, no git.
+Only limits.started written says otherwise, development.parallel set or not. Each record reads
+its own config.toml, written or left out as each class says. Four Stories each with a Task, three
+of them started and the fourth in Backlog. Run end to end through `run` on the files of a record
+in a temporary directory, no git.
 """
 
 from pathlib import Path
@@ -20,6 +21,7 @@ REFUSAL = (
     " started already: S-0001, S-0002, S-0003"
 )
 FRAME = ["watch", "--count", "1"]
+STARTED = ["S-0001", "S-0002", "S-0003"]
 
 
 def run(argv: list[str], cwd: Path) -> Outcome:
@@ -111,17 +113,63 @@ class TestLimitsStartedSetToFive:
         assert "In Progress (4/5)\n" in run(["status"], path).out
 
 
+def listed_of_three(out: str) -> list[str]:
+    """The three started ids found under the heading In Progress (3/3), up to the blank line."""
+    section = out.partition("In Progress (3/3)\n")[2].partition("\n\n")[0]
+    return [started for started in STARTED if started in section]
+
+
 class TestDevelopmentParallelSetToFiveAndLimitsStartedLeftOut:
     @pytest.fixture
     def path(self, tmp_path: Path) -> Path:
         return stories(tmp_path, "[development]\nparallel = 5\n")
 
-    def test_the_fourth_is_started(self, path: Path) -> None:
+    def test_the_fourth_start_under_parallel_exits_with_two_naming_the_limit(
+        self, path: Path
+    ) -> None:
+        refused = run(["start", "S-0004"], path)
+        assert (refused.status, refused.err.splitlines()[-1:]) == (2, [REFUSAL])
+
+    def test_nothing_is_written_under_parallel_by_the_start_refused(self, path: Path) -> None:
+        before = files_of(path)
+        run(["start", "S-0004"], path)
+        assert files_of(path) == before
+
+    def test_status_under_parallel_lists_the_three_under_three_of_three(self, path: Path) -> None:
+        assert listed_of_three(run(["status"], path).out) == STARTED
+
+    def test_a_frame_of_watch_under_parallel_lists_the_three_under_three_of_three(
+        self, path: Path
+    ) -> None:
+        assert listed_of_three(run(FRAME, path).out) == STARTED
+
+
+class TestLimitsStartedSetToAllWithDevelopmentParallel:
+    @pytest.fixture
+    def path(self, tmp_path: Path) -> Path:
+        return stories(tmp_path, '[development]\nparallel = 5\n[limits]\nstarted = "all"\n')
+
+    def test_the_fourth_is_started_under_parallel_with_the_limit_lifted(self, path: Path) -> None:
         assert run(["start", "S-0004"], path).out == "started S-0004\n"
 
-    def test_in_progress_is_headed_with_its_count_alone(self, path: Path) -> None:
+    def test_the_heading_under_parallel_with_the_limit_lifted_is_the_count(
+        self, path: Path
+    ) -> None:
         run(["start", "S-0004"], path)
         assert "In Progress (4)\n" in run(["status"], path).out
+
+
+class TestLimitsStartedSetToFiveWithDevelopmentParallel:
+    @pytest.fixture
+    def path(self, tmp_path: Path) -> Path:
+        return stories(tmp_path, "[development]\nparallel = 5\n[limits]\nstarted = 5\n")
+
+    def test_the_fourth_is_started_under_parallel_with_five_written(self, path: Path) -> None:
+        assert run(["start", "S-0004"], path).out == "started S-0004\n"
+
+    def test_the_heading_under_parallel_with_five_written_is_four_of_five(self, path: Path) -> None:
+        run(["start", "S-0004"], path)
+        assert "In Progress (4/5)\n" in run(["status"], path).out
 
 
 class TestLimitsStartedSetToThree:

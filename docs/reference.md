@@ -835,7 +835,7 @@ work items one by one, in separate branches when git is used for the
 development; they are completed but all stay in progress, and the Feature
 moves to Completed when all are. The developer's word of 2026-11-23 replaced
 the one-by-one start: the work items of a started Feature start side by side,
-limited by `[development] parallel` alone.
+limited by `[limits] started` and `[development] parallel`.
 
 This reverses the developer's decision of 2026-11-21 that listed the Features
 in a block of their own above the buckets, under a heading `Features`, each
@@ -1715,7 +1715,8 @@ fgraph start S-0002
 ```
 
 It starts once one of them is completed or landed. The key has no default:
-left out, nothing limits the started work items. It is a key of the
+left out, it limits nothing, and `limits.started` alone limits the started work
+items, 3 when that is left out too (below). It is a key of the
 development, so it limits nothing with the development off. The start of a
 Task is neither counted nor limited by it: a Story has one started Task at a
 time whatever the key, as shown further down. The start of a Feature starts
@@ -1926,8 +1927,8 @@ fgraph start F-0001
 A Feature is to its work items what a work item is to its Tasks, the
 principle the developer's words of 2026-11-21 were filed under (F-0002): it
 does not start without one, and its work item does not start before it. Its
-work items start side by side, as many as `[development] parallel` allows
-(below), which replaces the one-by-one start of the same decision. The first work item is the first of its work
+work items start side by side, as many as `[limits] started` and
+`[development] parallel` allow (below), which replaces the one-by-one start of the same decision. The first work item is the first of its work
 items in Backlog in the order they start in, the one `fgraph reorder` gives
 them (under fgraph reorder); a Feature that already holds completed work items starts with
 the next one. The Feature and that work item are started in one write and one
@@ -2008,12 +2009,13 @@ Two keys of `[limits]` refuse a start or a hand the same way, with exit 2 and
 nothing written: `limits.started` is the most work items started at once, a
 blocked one not counted, whether the development is on or off, and
 `limits.agent` is the most work items in progress one agent holds.
-`limits.started` is 3 when it is left out and `development.parallel` is not
-set, and `all` lifts it; `limits.agent` has no default. The two keys go
+`limits.started` is 3 when it is left out, `development.parallel` set or not,
+and `all` lifts it; `limits.agent` has no default. The two keys go
 together as follows: `limits.started` is the limit of the work in progress and
 counts no blocked work item; `development.parallel` is an optional
-limit of the development that counts them, and where it is set the key
-`limits.started` left out limits nothing.
+limit of the development that counts them, checked first, and a start is
+refused by whichever of the two is reached. So a `parallel` above 3 takes
+effect only with `limits.started` written as high or as `all`.
 
 ```sh
 fgraph start S-0003
@@ -2025,9 +2027,9 @@ fgraph hand S-0002 --agent sonnet-a1
 
 The completion of S-0001 starts the next one by itself (under fgraph complete), beside those
 still started; `fgraph start S-0003` is for the one a completion left in
-Backlog. `parallel` alone limits them, for the start a completion makes too,
-and counts every started work item of the record, those under a Feature
-among them; left out, nothing limits them. The unblock of a Feature starts a
+Backlog. Both keys limit them, the start a completion makes too, and count
+every started work item of the record, those under a Feature among them;
+`parallel` left out, `limits.started` alone does. The unblock of a Feature starts a
 work item only when none of it is started.
 
 ### fgraph block
@@ -3437,7 +3439,7 @@ The mark is gone once each is completed; a block, marked `!`, says
 waits.
 
 `fgraph status` counts every work item that can start now, within
-`[development] parallel` less the work items started: first the work items in
+`[limits] started` and `[development] parallel` less the work items started: first the work items in
 Backlog of a started Feature, then the lines of the Backlog that `fgraph start`
 would take, a work item that waits for nothing or a Feature whose first work
 item waits for nothing, which takes one place. With `parallel = 3` and one work
@@ -3449,7 +3451,7 @@ with no id. The marks left are `@`, `~`, `!` and `=>`, the set the developer cho
 2026-11-23 from three (S-0139): a greater-than sign at the start of a line pasted into Markdown
 opens a quote and a question mark is special in a search by a regular expression, and these
 are neither. The developer dropped the mark of a line that can start, the equals sign, on
-2026-11-24 (S-0152). With `parallel` left out every one that waits for nothing can start;
+2026-11-24 (S-0152). With `parallel` left out every one that waits for nothing can start, up to `limits.started`;
 with the development off the next to start alone, as before. With the development on a line can
 start only once planned: a work item holds a Task, and a Feature needs Tasks on its first work item alone, the first of its
 Backlog in start order (a later one is refused at its own start for having none); with `development.driver` set to `agent` planned also means each
@@ -3469,11 +3471,11 @@ fgraph status --backlog   # parallel = 3, S-0001 started, S-0002 waits for S-000
 #   S-0003  []  a third title
 #   S-0004  []  a fourth title
 #   S-0005  []  a fifth title
-# In Progress (1)
-#   S-0001  0/1 T  a first title
+# In Progress (1/3)
+#   S-0001  0/1 T  0d  a first title
 ```
 
-Under `limits.started`, 3 when it is left out and `development.parallel` is not set, `fgraph status` and `fgraph watch` head In Progress with the work items started against the limit, `In Progress (2/3)`, a blocked work item not counted, as the refusal of a start counts. Each work item of the bucket shows the whole days since its start, `3d`, `0d` on the day it started, after its Tasks count. With the limit lifted by `all`, or left to `development.parallel`, nothing is shown: the heading is its count and no line holds an age. The JSON and the keys of the configuration are unchanged, and `fgraph context` shows neither (S-0217).
+Under `limits.started`, 3 when it is left out, `fgraph status` and `fgraph watch` head In Progress with the work items started against the limit, `In Progress (2/3)`, a blocked work item not counted, as the refusal of a start counts. Each work item of the bucket shows the whole days since its start, `3d`, `0d` on the day it started, after its Tasks count. With the limit lifted by `all` nothing is shown: the heading is its count and no line holds an age. The JSON and the keys of the configuration are unchanged, and `fgraph context` shows neither (S-0217).
 
 ```sh
 fgraph status   # limits.started = 3, S-0001 started three days ago, S-0002 one day ago

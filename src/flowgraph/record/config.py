@@ -5,8 +5,8 @@ the defaults. The commits fgraph makes of the writes of the record are on unless
 false`. The development -- the branch and the worktree of a start, the scoping of a branch, the
 landing -- is off unless `[development] enabled = true`. The layers build on each other: the
 branch of a work item carries its record, so the development needs the commits. `[development]
-parallel` is the most work items started at once; it has no default, so left out nothing limits
-them. `[development] merge` is how a landing merges: `merge-commit` unless it names `squash`,
+parallel` is the most work items started at once; it has no default, so left out this key limits
+none. `[development] merge` is how a landing merges: `merge-commit` unless it names `squash`,
 `fast-forward` or `pull-request`. `[development] gate` is the one command line a landing runs
 before main moves; it has no default either, so left out a landing runs none. `[development]
 driver` names who drives the development: `developer` unless it names `agent`. `[development]
@@ -18,7 +18,7 @@ age is said. `[development] approver` names who approves a landing: `agent` unle
 `[development] test_paths`, `shared_paths` and `lint` are told in `config_text`; `[about] regions`
 is the folders `fgraph about` reads (`flowgraph.record.about`). `[delivery]` is told at `Delivery`.
 `[archive] board` is the path of the `.board/` of board 1 the record points at. `[limits] started`
-and `agent` limit the work items started and the work items an agent holds. Each layer is a value
+and `agent` limit the work items started, 3 when left out, and held by an agent. A layer is a value
 (`flowgraph.record.layers`); `[status]` and `[watch]` list (`flowgraph.record.listing`). Refusals:
 `config_refusal`; file tables: `config_file`, `tracker`.
 """
@@ -183,7 +183,7 @@ def make_config(text: str) -> Config:
         development=development,
         delivery=delivery,
         archive=make_archive(held.archive),
-        limits=make_limits(held.limits, development.parallel),
+        limits=make_limits(held.limits),
         status=make_status_lists(held.status),
         watch=make_watch_shows(held.watch),
         time=make_time_zone(held.time),

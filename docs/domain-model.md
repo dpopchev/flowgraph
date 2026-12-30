@@ -427,7 +427,7 @@ of work item. The developer said so on 2026-11-21.
   one place. A line that waits is skipped, and the limit, not a dependency,
   leaves out the rest. A Feature holding no work item in Backlog, a blocked
   Feature and one never started give none. With `parallel` left out every one
-  that waits for nothing can start; with the development off the next to start
+  that waits for nothing can start, up to `limits.started`; with the development off the next to start
   alone, the first such line of the queue, as before. With the development on
   a line can start only once planned (S-0127): a work item holds a Task, a
   Feature needs Tasks on its first work item alone, the first in start order of
@@ -447,11 +447,11 @@ of work item. The developer said so on 2026-11-21.
   `next_to_start`, since `fgraph start` would refuse it for that file (B-0132). It is a view of
   `fgraph status` and `fgraph watch`: no `next` command exists. The view holds
   it as data on the row, beside what the row waits for.
-- Under `limits.started`, 3 when it is left out and `development.parallel` is not set,
+- Under `limits.started`, 3 when it is left out,
   `fgraph status` and `fgraph watch` head In Progress with the work
   items started against it, `In Progress (2/3)`, a blocked one not counted, and show on each work
   item of the bucket the whole days since its start, `3d`, `0d` on the day it started, after its
-  Tasks count, read from the record and the clock; with the limit lifted by `all` or left to `development.parallel` nothing is shown. The
+  Tasks count, read from the record and the clock; with the limit lifted by `all` nothing is shown. The
   JSON and its keys are unchanged, and `fgraph context` shows neither (S-0217).
 - `fgraph status --board` prints Backlog, In Progress and Completed side by side, one line per item,
   `id  title` cut to the column, headed as status heads each bucket, Removed and the Inbox left out,
@@ -1437,7 +1437,7 @@ text only, the line and its newline.
 The line holds, in this order: the Features and their end state, each with its own
 `fgraph show F-ID lists` the ids as `a`, `a and b` or `a, b and c` `completed`; the bound, `or stop after N hours`; the
 coordinator, one whole work item handed to one subagent, at most `development.parallel` at once,
-or as many as can start when `development.parallel` sets no limit; and the halt, the goal is met
+or as many as can start, `limits.started` holding, when `development.parallel` sets no limit; and the halt, the goal is met
 as well when the session prints `[HALT] <id>: <the decision needed>` on a change to a criterion,
 a Task or the scope of a work item, or a removal, that the developer has not agreed. It says
 nothing of models, review, landing or findings: that protocol stays in the skill of the
@@ -3851,7 +3851,7 @@ and its merge tool.
   started at a time, the completed ones stay inside it and are counted, it
   completes with the last, and a blocked one marks it.
 - The work items of a started Feature start side by side, limited by
-  `[development] parallel` alone, what the work item depends on, its Task and
+  `[limits] started` and `[development] parallel`, what the work item depends on, its Task and
   its slug: no Feature holds one started at a time. This replaces the
   decision of 2026-11-21 that a Feature starts its work items one by one, on
   the developer's word of 2026-11-23 (S-0111). The completion of a work item
@@ -4104,11 +4104,11 @@ and its merge tool.
   work item writes that work item alone, and the Feature keeps the bucket its
   work items derive, Completed, with no commit. So a record whose Features
   were worked before a Feature had a state lists them as it did.
-- `[development] parallel` alone limits the work items of a Feature started
-  at once, replacing what was decided when S-0052 was ordered, that a Feature
+- `[development] parallel` and `limits.started` limit the work items of a Feature
+  started at once, replacing what was decided when S-0052 was ordered, that a Feature
   starts its work items one by one: `parallel` counts every started work item
-  of the record, those of a Feature among them, and with it left out nothing
-  limits them. The start of a Feature starts one work item, so
+  of the record, those of a Feature among them, and with it left out
+  `limits.started` alone limits them. The start of a Feature starts one work item, so
   `parallel` refuses it as it refuses that one, naming the Feature: `F-0001
   cannot start: development.parallel = 1, started already: S-0002`. It is
   asked once the Feature is known to start, so a Feature started already, or
@@ -4358,7 +4358,7 @@ development too.
   a record is held to `main`.
 - `[development] parallel` is how many work items are started at once, a
   whole number of 1 or more. It has no default, decided when S-0044 was
-  ordered: left out, nothing limits the started work items. It is a key of
+  ordered: left out, it limits none, and `limits.started` alone does. It is a key of
   the development, so it limits nothing with the development off, where it is
   held as written. On the trunk it is 1, left out or written 1, and a number
   above 1 is refused naming both keys, with the line `development.parallel is
@@ -4367,9 +4367,9 @@ development too.
 - `[limits] started` is the most work items in the state started at once, a
   blocked one not counted, read with the development on or off; `[limits]
   agent` is the most work items in progress one agent holds, one number for
-  every agent. `started` left out is 3 where `development.parallel` is not
-  set, else no limit from this key, and `all` lifts it; `agent` has no default
-  (S-0358). A start is checked against both, after
+  every agent. `started` left out is 3, `development.parallel` set or not,
+  and `all` lifts it; `agent` has no default
+  (S-0358, S-0403). A start is checked against both, after
   `development.parallel`, the start of a Feature and the next work item a
   completion starts too, and a hand against `limits.agent`. The refusal is one
   line, exit 2, nothing written: `S-0003 cannot start: limits.started = 2,

@@ -1,8 +1,8 @@
 """The limits of work in progress of a record: `[limits]` of config.toml.
 
 `limits.started` is the most work items in the state started at once, a blocked one not counted,
-read with the development on or off: 3 left out where development.parallel is not set, else no
-limit from this key, and `all` lifts it. `limits.agent` is the most work items in progress,
+read with the development on or off: 3 left out, development.parallel set or not, and `all`
+lifts it. `limits.agent` is the most work items in progress,
 started or blocked, one agent holds, one number for every agent; it has no default: a key left
 out is no limit, a value and never a missing number.
 """
@@ -55,15 +55,7 @@ class Limits:
     agent: Limit
 
 
-def make_limits(table: LimitsTable, parallel: Limit) -> Limits:
-    """The limits the table holds, given the development.parallel in effect.
-
-    `started` left out is no limit where that parallel is set, 3 where it is not; written, it is
-    what the file says, 3 included.
-    """
-    left_out = "started" not in table.model_fields_set
-    if left_out and isinstance(parallel, Parallel):
-        started = UNLIMITED
-    else:
-        started = UNLIMITED if table.started == ALL else Parallel(int(table.started))
+def make_limits(table: LimitsTable) -> Limits:
+    """The limits the table holds: `started` left out is 3, written it is what the file says."""
+    started = UNLIMITED if table.started == ALL else Parallel(int(table.started))
     return Limits(started, UNLIMITED if table.agent is None else Parallel(table.agent))

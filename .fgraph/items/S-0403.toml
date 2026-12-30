@@ -1,5 +1,5 @@
 id = "S-0403"
-state = "started"
+state = "completed"
 title = "At most 3 work items are started at once wherever limits.started is left out, development.parallel set or not"
 description = "A developer who watches several records sees In Progress headed with a limit in one and with a bare count in another, since the default of limits.started applies only where development.parallel is not set (S-0358#1). The default becomes 3 wherever the key is left out; limits.started written, a number or all, stays what the file says, and development.parallel keeps its own count and its own refusal. A repository with development.parallel above 3 and the key left out is limited to 3 until it writes the key. Left out: the meaning and the count of development.parallel."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2026-12-30 19:35:55+00:00
 started = 2026-12-30 20:10:05+00:00
+completed = 2026-12-30 21:21:34+00:00
 agent = "sonnet-s0403"
+commit = "160cae029"
 amends = "S-0358"
 
 [criterion]

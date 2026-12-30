@@ -29,3 +29,20 @@ description = "The tests first, in tests/functional/test_started_default.py: the
 check = "uv run pytest -q tests/functional/test_started_default.py -k under_parallel && uv run pytest -q tests/functional/test_started_default.py tests/record/config tests/across/test_show_config.py tests/functional/test_config_command.py tests/goal tests/functional/test_goal.py tests/functional/test_guides.py tests/functional/test_quickstart.py tests/across/test_keys_in_docs.py && grep -A 12 \"parallel = 3, S-0001 started, S-0002 waits for\" docs/reference.md | grep -qx \"# In Progress (1/3)\" && ! grep -q \"left out limits nothing\" docs/reference.md && uv run ruff check src tests && uv run ruff format --check src tests"
 expected_output = "src/flowgraph/record/limits.py gives 3 for limits.started left out, with development.parallel set or not, tests/functional/test_started_default.py pins the four invariants of S-0403, and docs/reference.md heads the example whose record sets parallel = 3 with In Progress (1/3)"
 created = 2026-12-30 20:09:40+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "limits.started left out is 3 in every record, development.parallel set or not, trunk mode included; written, a number or all, it is what the file says. Why: a developer who watches several records saw In Progress headed (n/3) in one and with a bare count in another, the default applying only where development.parallel was not set (S-0358#1), and asked for one default. With it: a record with development.parallel above 3 and the key left out has its fourth start refused until it writes the key; In Progress is headed with the started against the limit, and lists the days of a started item, in every record that does not lift the limit; development.parallel keeps its own count and its own refusal. The rule holds in the code once S-0403 lands; until then S-0358#1 is what runs. S-0403 is worked as one Task, the draft of sonnet-s0403 of 2026-12-30 on main at 0290587ba, in place of the four of the agreed outline: no other test fails and the line of fgraph goal stays right. Not taken: the number of development.parallel as the default where it is set, which mixes two ways of counting a blocked work item (S-0358#1); setting the key by hand in each repository. Decided by the developer on 2026-12-30 (set the limit to 3 be by default; go)."
+noted = 2026-12-30 20:09:50+00:00
+mark = "standing"
+side = "project"
+about = [
+    "limit",
+    "configuration",
+]
+governs = [
+    "src/flowgraph/record/limits.py",
+]
+supersedes = [
+    "S-0358#1",
+]

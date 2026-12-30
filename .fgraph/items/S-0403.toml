@@ -15,6 +15,11 @@ agent = "sonnet-s0403"
 commit = "160cae029"
 amends = "S-0358"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0403 on main at 160cae029 in four throwaway repositories of real git, each with development.parallel = 5, limits.started left out of the file, 3 started Stories and one in Backlog, one run per invariant. (1) fgraph config show prints limits.started = 3; fgraph start S-0004 exits 2 with \"S-0004 cannot start: limits.started = 3, started already: S-0001, S-0002, S-0003\"; HEAD, git status, the refs, the worktrees and the files of the record are the same before and after. (2) fgraph status and fgraph watch --count 1 both head In Progress (3/3) and list the three, each 0d. (3) With limits.started all the heading reads In Progress (3) before, the fourth is started, and it reads In Progress (4), no days. (4) With limits.started 5 the heading reads (3/5) before, the fourth is started, and it reads In Progress (4/5), each 0d. The log of run 2 was read by the coordinator."
+on = 2026-12-30 21:26:01+00:00
+
 [criterion]
 given = "A record with development.parallel set to 5 and limits.started left out that holds 3 started work items and one in Backlog"
 when = "The developer runs fgraph start of the fourth, then fgraph status"

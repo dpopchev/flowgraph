@@ -27,13 +27,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2361"
-state = "started"
+state = "completed"
 title = "Warn of the install and the push that are off at a landing that tags"
 description = "A landing whose standard output holds a line that starts with tagged writes on its error output, before any error line of the run, \"fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND\" where delivery.install is not set and \"fgraph: warning: main and the tag were not pushed: push: off -- fgraph config set delivery.push true\" where delivery.push is false, in that order and after the warning of the gate that S-0407 gave a landing when both apply. The two lines are those a release writes, built by the function of the module of the delivery texts that S-0407 added, and no new text is written. Standard output, the exit status, the tag, the record and git are as before. A landing that makes no tag, under delivery.tag = none, writes neither line. src/flowgraph/said_warnings.py adds the two lines for the command land, and its docstring says so. The new tests/functional/test_land_tagged_undelivered.py holds the three invariants of S-0408, each seen failing first: under delivery.tag = close with no install and no push the two lines in order and one tagged line on the standard output; with both set neither line; with the install alone not set the install line alone; with the push alone off the push line alone; under delivery.tag = none neither line. Read only: src/flowgraph/across/delivery_moves.py, src/flowgraph/command/land.py, src/flowgraph/command/land_checks.py, tests/functional/land_setup.py, tests/functional/command.py, tests/functional/fake_git.py, tests/functional/test_release_undelivered.py. Out of bounds: the install of a landing that tags under delivery.install_at = release (B-0271); the rerun of a failed install (B-0272); the warning of the gate; the lines fgraph delivery prints."
 check = "PYTEST_ADDOPTS=tests/functional/test_land_tagged_undelivered.py make test-quick"
 expected_output = "changed: src/flowgraph/said_warnings.py, which writes on the error output of a landing that makes its tag the warning of the install and of the push that are off"
 created = 2026-12-31 17:31:29+00:00
 started = 2026-12-31 17:32:51+00:00
+completed = 2026-12-31 17:42:20+00:00
+commit = "667b422d41bcd1e6fa4f39aee2ecb43424b88bae"
 
 [[tasks]]
 id = "T-2362"

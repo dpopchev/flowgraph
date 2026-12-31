@@ -1,0 +1,17 @@
+id = "B-0272"
+state = "backlog"
+title = "An install that failed after its tag is run again by a move of fgraph"
+description = "Found by the rehearsal of F-0064 on 2026-12-31 (sonnet-cicd, its fifth work item, tagged v0.5.0), not run again by the coordinator; the steps are those of that run with the settings it shared with other runs left out, and the last step, the target made to pass, is the one the run did not make. The reference page says a failed install undoes nothing and the tag stands (docs/reference.md, near its line 5865); it names no way to run the install once more. Today the developer runs the command of delivery.install by hand, and fgraph show keeps reading installed no for that work item. Agreed by the developer on 2026-12-31 (go)."
+about = [
+    "delivery",
+    "release",
+    "configuration",
+]
+complexity = "medium"
+created = 2026-12-31 12:54:18+00:00
+
+[criterion]
+observed = "fgraph release --yes whose delivery.install exits non-zero prints \"tagged v0.5.0 at SHA\", \"pushed v0.5.0 to origin\" and \"fgraph: error: delivery.install = \"make install\" exited with status 2 -- the tag stands\", and exits 2. fgraph release --yes run again prints \"fgraph: error: nothing is completed since v0.5.0: no release -- complete a work item first\". No move of fgraph runs the install of v0.5.0 again."
+expected = "A move of fgraph runs delivery.install again for the latest tag whose install did not pass, makes no new tag, prints \"installed: make install passed\" and keeps it as the install of that tag. Which move it is stays open on this item. A release whose install passes is tagged and installed once, as before."
+steps = "In a throwaway git repository with a bare remote as origin and a tracked Makefile whose target install exits 1: fgraph init; fgraph config set development.enabled true; fgraph config set delivery.push true; fgraph config set delivery.install \"make install\"; add a Story with complexity low and one Task with its check; start the Story; start its Task in the worktree; commit its output; complete the Task; fgraph land of the Story with its message (lands, the install fails, the landing stands); fgraph verify of the Story with yes; fgraph release --yes (tags, the install fails, exit 2); make the target install exit 0; fgraph release --yes (refused, nothing is completed since the tag)."
+seen_on = "fgraph 0.80.0"

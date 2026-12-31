@@ -27,3 +27,17 @@ about = [
     "work-item",
     "completed",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "B-0268 is fixed by fgraph amend taking the terms alone of a completed work item: fgraph amend ID --about TERM, and the tool amend of fgraph mcp with about, prints amended ID and changes no other part of it, which settles B-0268#1. Why: the terms of a work item are then read from one place, its tag, by fgraph about and by fgraph shortfall alike, and it is the move the flow already tells a coordinator to make once a Spike or the developer decides a term after a landing; a note and a verify already write a completed work item. Every other amend of a completed work item stays refused. Not taken: fgraph shortfall reading the live lines of a completed work item, which makes an item be about a term in two ways. Decided by the developer on 2026-12-31 (amend)."
+noted = 2026-12-31 08:30:07+00:00
+side = "project"
+about = [
+    "term",
+    "work-item",
+    "completed",
+]
+supersedes = [
+    "B-0268#1",
+]

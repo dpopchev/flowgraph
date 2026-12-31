@@ -15,6 +15,15 @@ expected = "make test K=test_land_tagged_undelivered runs the tests whose name m
 steps = "Not written from an empty throwaway repository, since the defect is in the file mk/python.mk of this repository and no command of fgraph shows it. In a checkout of flowgraph: make test K=test_land_tagged_undelivered, and read how many tests it collects."
 seen_on = "4dc90ca35"
 
+[[tasks]]
+id = "T-2365"
+state = "backlog"
+title = "Pass K to pytest in the targets test and test-quick"
+description = "The pytest call of the target test and that of the target test-quick of mk/python.mk take the selector of the template of the Python layer, the make conditional that adds -k with the value of K where K is set, and K is defined empty beside them so the warning of an undefined variable stays silent. With K not set both recipes are as before: the reports, the workers, the worksteal and the marker of test, and the -x -q of test-quick. A run with PYTEST_ADDOPTS set keeps working, as the checks of the Tasks of this record use it. The description lines of the two targets are not changed. The check prints the recipes with make -n and runs no pytest. Changed: mk/python.mk. Read only: mk/logging.mk. Out of bounds: the marker M, the targets test-integration and test-stats of the template, the description lines of the targets and CONTRIBUTING.md, the Makefile at the root and the other make modules, every test and source file."
+check = "make -n test-quick K=zz_none | grep -qF 'k \"zz_none\"' && make -n test K=zz_none | grep -qF 'k \"zz_none\"'"
+expected_output = "changed: mk/python.mk, whose targets test and test-quick hand pytest its -k where K is set"
+created = 2026-12-31 19:19:36+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The template of the Python layer of the global instructions holds the K that mk/python.mk of flowgraph lacks, which answers what the description of B-0273 left not known: its targets test and test-quick pass -k \"$(K)\" to pytest where K is set and a marker M beside it, K and M are defined empty, and its pytest call answers a K that matched nothing with a [FAIL] line and exit 5 in place of the warning of no tests collected. So the file of flowgraph is behind its template, and the fix brings K over for test and test-quick. Read by the coordinator on 2026-12-31 in the assets of the skill add-python, lines 74 to 99 of its mk file; not checked: what else of the template the file of flowgraph lacks, and whether its own additions, the reports and the workers of test, stay as they are."

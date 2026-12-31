@@ -26,13 +26,15 @@ invariants = [
 
 [[tasks]]
 id = "T-2357"
-state = "started"
+state = "completed"
 title = "Add the command fgraph delivery"
 description = "Add the read-only command fgraph delivery: it reads the configuration, writes nothing, takes no lock and exits 0. It prints one line each for the commit of a last Task, a landing and a release. The line of the commit holds the gate; the line of the landing holds the gate, the merge, the push, the tag and, unless delivery.install_at is release, the install; the line of the release holds the bump, the tag, the push and the install, and no gate. A step that is off reads off, two dashes and the command that sets it: fgraph config set development.gate COMMAND, fgraph config set delivery.push true, fgraph config set delivery.tag close, fgraph config set delivery.bump COMMAND with its version placeholder (a bump without it is refused), fgraph config set delivery.install COMMAND. A step that is set to a command reads that command, and a push that is on reads on. With the development off it says that no landing exists and no gate runs until development.enabled is true, and still prints the line of the release, which delivers with the development off. Under development.mode = trunk it says that no landing exists and keeps the lines of the commit and of the release. Under delivery.main = pull-request the push says it goes by a pull request. The text is built by pure functions in the new src/flowgraph/across/delivery_moves.py; the command, which takes no argument, is declared in src/flowgraph/parser/arguments.py, its help sentence written in src/flowgraph/parser/said.py (S-0384#1), its name put among the reads of src/flowgraph/parser/locked.py and its dispatch in the views of src/flowgraph/parser/views.py. The new tests/functional/test_delivery.py holds invariants 2, 3 and 4 of S-0406 and the case of the trunk, each test seen failing first; tests/parser/test_help.py takes the command in its list; docs/reference.md takes a heading fgraph delivery whose first sentence starts with the command name and a line with its words under Find a command; docs/agents.md takes a line under Commands no tool serves; docs/domain-model.md says the read. Read only: src/flowgraph/parser/command.py, src/flowgraph/record/layers.py, src/flowgraph/record/config_key.py, src/flowgraph/development/commit_gate.py, src/flowgraph/command/land.py, src/flowgraph/command/land_install.py, src/flowgraph/development/release.py, src/flowgraph/development/release_install.py, src/flowgraph/command/release_record.py. Out of bounds: a tool of fgraph mcp for the read; the lint of a completion in the output; a warning at a landing or a release, which is S-0407; the parser module that is at its limit of lines and must not grow."
 check = "PYTEST_ADDOPTS=tests/functional/test_delivery.py make test-quick"
 expected_output = "created: src/flowgraph/across/delivery_moves.py, the lines fgraph delivery prints for the moves of a record"
 created = 2026-12-31 13:15:23+00:00
 started = 2026-12-31 13:16:28+00:00
+completed = 2026-12-31 13:23:12+00:00
+commit = "78c06407cd4c42ab313a4d7cee9d00cd50221b51"
 
 [[tasks]]
 id = "T-2358"

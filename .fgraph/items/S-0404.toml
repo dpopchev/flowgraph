@@ -55,3 +55,18 @@ side = "project"
 about = [
     "configuration",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Under tracker.approver = agent the session pushes, through the tool tracker_push of fgraph mcp, and fgraph land pushes nothing: it keeps refusing a work item with no counterpart, as S-0404 is filed, which settles S-0404#1. Why: a landing stays free of writes to a shared system, there is one path of the push, the command the developer types today, and fgraph tracker push takes no id, creating the counterpart of every Feature and work item at once (its help on fgraph 0.80.0), so a push of one item would be new behavior. Not taken: fgraph land creating the counterpart of its one item, which needs a push of one item with its parent Feature and a Spike first. Filed again when the team is to see only landed work in the tracker. Decided by the developer on 2026-12-31 (as filed)."
+noted = 2026-12-31 07:02:09+00:00
+side = "project"
+about = [
+    "tracker",
+    "counterpart",
+    "landing",
+    "approver",
+]
+supersedes = [
+    "S-0404#1",
+]

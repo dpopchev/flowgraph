@@ -1,0 +1,17 @@
+id = "B-0268"
+state = "backlog"
+title = "A term added after a landing reaches the completed work item it is about, and fgraph shortfall no longer lists that item"
+description = "From the inbox note of the session of the global instructions of 2026-12-31, filed as its sender wrote it. A term of a record is often decided after the work item that met it has landed: a lane proposes the word in its hand-back, a Spike or the word of the developer makes it a term, and the coordinator then tags the work item with it. fgraph refuses that tag on a completed work item and fgraph shortfall goes on listing the item, so the list names a shortfall no move of fgraph clears; today the coordinator writes a decision on the completed item about the term and keeps the item on the list. The refusal was seen on 0.79.0 too, run on 2026-12-31. The rule the note states: a shortfall that fgraph shortfall lists is cleared by a move fgraph takes. A completed work item stays closed in every other part: the amend of its title, its criterion or its Tasks stays refused, and the amend of the terms of a work item in Backlog prints amended, as before. Until then the fgraph skill says, by B-0221 of the record of the global instructions, that a term added after a landing reaches the completed item through a decision on it about the term, and that the list still shows the item. Examples: Tag of a completed item; Tag of an item in Backlog."
+about = [
+    "term",
+    "work-item",
+    "completed",
+]
+complexity = "medium"
+created = 2026-12-31 08:20:10+00:00
+
+[criterion]
+observed = "fgraph amend S-0001 --about widget on a completed work item prints \"fgraph: error: S-0001 is completed already\" and exits 2. After fgraph note S-0001 --decision \"widget is a term\" --about widget --side project, which exits 0, fgraph shortfall still lists S-0001 under item-about-no-term."
+expected = "One of the two: fgraph amend S-0001 --about widget prints \"amended S-0001\" and exits 0, changing the terms of the completed work item and no other part of it; or fgraph shortfall leaves out of item-about-no-term a completed work item that holds a live knowledge line about a term. Either way fgraph shortfall lists S-0001 no longer."
+steps = "In a throwaway git repository: fgraph init; fgraph config set git.commit true; fgraph config set development.enabled true; add a Story with one Task and its check; start the Story; start its Task in the worktree; commit its output; complete the Task; land the Story with a message; fgraph add term widget --means \"a thing\"; fgraph amend S-0001 --about widget (exit 2); fgraph note S-0001 --decision \"widget is a term\" --about widget --side project (exit 0); fgraph shortfall (S-0001 still under item-about-no-term)."
+seen_on = "fgraph 0.80.0"

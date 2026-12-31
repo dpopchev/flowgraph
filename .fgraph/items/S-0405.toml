@@ -1,0 +1,21 @@
+id = "S-0405"
+state = "backlog"
+title = "A record with the development on is driven by an agent unless its configuration names the developer"
+description = "development.driver is developer when left out (S-0115#2), the one key of fgraph that names the developer or an agent and is not agent by default: development.approver and delivery.approver are, and tracker.approver will be (S-0404). A developer who runs every repository with an agent as coordinator sets the key in each. It becomes agent when left out; written, it stays what the file says, and with the development off nothing reads it, as before. A person who works a record by hand with the development on sets development.driver = developer, or gives each work item a complexity. On the word of the developer of 2026-12-31 (make agent the default values in fgraph). Left out: the keys of the approvers, which are agent by default already, the landing through a pull request among them, which under development.approver = agent approves and completes its pull request."
+about = [
+    "configuration",
+    "development",
+]
+complexity = "medium"
+created = 2026-12-31 08:09:04+00:00
+amends = "S-0115"
+
+[criterion]
+given = "A record with development.enabled = true and development.driver left out that holds a work item in Backlog with a Task and no complexity"
+when = "The developer runs fgraph start of it, then fgraph config show"
+invariants = [
+    "The start is refused, exit 2, with ID has no complexity to start with: set it with fgraph amend ID --complexity low, medium or high, and nothing is written",
+    "fgraph config show prints development.driver = \"agent\"",
+    "With development.driver set to developer the work item starts with no complexity, as before",
+    "fgraph goal of a Feature of that record prints its line with the key left out, where today it is refused for a driver of developer",
+]

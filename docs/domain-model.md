@@ -5317,12 +5317,20 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   they did.
 - `[delivery] install_at` is one word of the enum `InstallAt`
   (`src/flowgraph/record/layers.py`): `landing-and-release`, the default, runs the
-  install as above, `release` runs it at a release alone. Under `release` a landing
-  (`installed_at_end`) runs no install, prints no `installed:` line and keeps no
-  progress line, and Done reads the install of a work item from the first `v*` tag
-  that holds its commit alone (`src/flowgraph/across/done_item.py`): `installed no`
-  until that release, `yes` after, a progress line noted earlier not read. Any other
-  value is refused with exit 2, naming the two words.
+  install as above, `release` runs it at a release, and at a landing that makes its
+  tag, since no later release holds that commit. Under `release` a landing that
+  makes no tag (`installed_at_end`) runs no install, prints no `installed:` line and
+  keeps no progress line. A landing that tagged (`installed_at_tag`,
+  `src/flowgraph/command/land_install.py`, the last `v*` tag holding its commit)
+  runs `installed_at_release` for that tag with no push of its own, the note
+  committed as `fgraph: note the install of TAG`; it does so after the tag made at
+  the merge, or after the carry under `delivery.main = pull-request`
+  (`tagged_then_installed`), where the note waits on `main`. A failing install there
+  keeps nothing and says `the landing stands`. Done reads the install of a work item
+  from the first `v*` tag that holds its commit alone
+  (`src/flowgraph/across/done_item.py`): `installed no` until that tag is
+  installed, `yes` after, a progress line noted earlier not read. Any other value is
+  refused with exit 2, naming the two words.
 - `[delivery] main` is one word of the enum `MainTakes`
   (`src/flowgraph/record/layers.py`): `push`, the default, or `pull-request`, a main
   that takes pull requests alone (F-0057#2). Under it `fgraph record push`

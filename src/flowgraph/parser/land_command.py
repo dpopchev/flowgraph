@@ -32,7 +32,8 @@ LANDING = (
     'commits of the record to main by its record-pull-request URL at SHA" in its place, '
     '"tagged TAG at SHA" under delivery.tag, '
     '"installed: CMD passed" under delivery.install, and no installed line under '
-    "delivery.install_at = release."
+    "delivery.install_at = release, but for a landing that tags, which installs once its tag is "
+    "made."
 )
 
 

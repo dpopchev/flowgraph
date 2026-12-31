@@ -16,6 +16,11 @@ completed = 2026-12-31 14:47:53+00:00
 agent = "sonnet-s0406"
 commit = "023b42446"
 
+[verified]
+answer = "yes"
+text = "Run on main at 023b42446 by the runner sonnet-s0406 on 2026-12-31, four runs in one throwaway repository, each exit 0, the files, git status and HEAD the same before and after each fgraph delivery. 1: fgraph init printed its record line, its gitignore line and last \"fgraph delivery prints what each move of the record runs\". 2: right after, development.enabled false, fgraph delivery printed \"no landing exists and no gate runs until development.enabled is true\" and the line of the release with bump, push and install off. 3: with development.enabled true it printed three lines: \"commit of a last Task: gate: off -- fgraph config set development.gate COMMAND\"; \"landing: gate: off -- fgraph config set development.gate COMMAND; merge: merge-commit; push: off -- fgraph config set delivery.push true; tag: off -- fgraph config set delivery.tag close; install: off -- fgraph config set delivery.install COMMAND\"; \"release: bump: off -- fgraph config set delivery.bump \"COMMAND {version}\"; tag: the next v*; push: off -- fgraph config set delivery.push true; install: off -- fgraph config set delivery.install COMMAND\". 4: with development.gate \"make test\", delivery.install \"make install\" and delivery.push true the landing read \"gate: make test; merge: merge-commit; push: on; tag: off -- fgraph config set delivery.tag close; install: make install\" and the release \"push: on; install: make install\"; under delivery.install_at = release the line of the landing ended at the tag and held no install. Kept: /tmp/claude-1000/s/497153028257/scratchpad/s0406/run/S-0406-run1.txt to S-0406-run4b.txt."
+on = 2026-12-31 14:52:07+00:00
+
 [criterion]
 given = "A git repository with no record"
 when = "The developer runs fgraph init, then fgraph delivery"

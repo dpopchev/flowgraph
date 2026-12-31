@@ -31,3 +31,12 @@ description = "A landing whose standard output holds a line that starts with tag
 check = "PYTEST_ADDOPTS=tests/functional/test_land_tagged_undelivered.py make test-quick"
 expected_output = "changed: src/flowgraph/said_warnings.py, which writes on the error output of a landing that makes its tag the warning of the install and of the push that are off"
 created = 2026-12-31 17:31:29+00:00
+
+[[tasks]]
+id = "T-2362"
+state = "backlog"
+title = "Document the warnings of a landing that makes its tag"
+description = "The paragraph on the tool land of docs/agents.md gains one sentence that holds the words \"a landing that makes its tag\": under delivery.tag close or feature-close such a landing answers the same two warning lines as the tool release, of the install and of the push, each where its step is off, on the error output before any error line. No sh block of the page changes. As the last Task of S-0408 it also names the files of its first Task, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/said_warnings.py, tests/functional/test_land_tagged_undelivered.py. Read only: docs/reference.md, tests/functional/test_agents.py. Out of bounds: the install of a landing that tags under delivery.install_at = release (B-0271); the rerun of a failed install (B-0272); README.md and the guides, which show the warning of the gate alone."
+check = "grep -q \"a landing that makes its tag\" docs/agents.md"
+expected_output = "changed: docs/agents.md, whose paragraph on the tool land says that a landing that makes its tag answers the two warnings of the tool release"
+created = 2026-12-31 17:31:36+00:00

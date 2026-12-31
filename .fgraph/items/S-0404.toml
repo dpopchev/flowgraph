@@ -21,3 +21,15 @@ invariants = [
     "Under tracker.approver = agent the counterpart of the work item is created, then fgraph land prints pushed BRANCH to REMOTE and opens its pull request",
     "fgraph config show lists tracker.approver, developer by default, and fgraph config set tracker.approver agent on the command line sets it",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Not decided: whether under tracker.approver = agent the refusal of fgraph land for a work item with no counterpart should push the counterpart of that one item itself, in place of a whole fgraph tracker push by the session. The fourth invariant of S-0404 holds either way, the note wording its example as created by the session's push, or by the landing; the When of S-0404 is written for the push by the session and is rewritten in Backlog if the landing is to push. Left open by the inbox note of the session of tech-base of 2026-12-30 (its unknown push in land); decided by the developer when S-0404 is ordered."
+noted = 2026-12-31 06:52:53+00:00
+mark = "open"
+side = "project"
+about = [
+    "tracker",
+    "counterpart",
+    "landing",
+]

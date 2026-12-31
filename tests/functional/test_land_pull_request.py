@@ -17,6 +17,7 @@ import pytest
 
 from tests.functional.command import Effects, Outcome, fgraph_on_fake
 from tests.functional.fake_git import FakeGit
+from tests.tracker.landing import UNCHECKED_WARNING
 
 pytestmark = pytest.mark.functional
 
@@ -163,7 +164,7 @@ class TestALandingRunAgainOnceThePullRequestIsMerged:
 
     def test_land_says_the_story_is_landed_at_the_commit_main_is_on(self, landed: Landed) -> None:
         said = f"landed S-0001 at {landed.at}\nrun: an action -> another\n{DELETED}"
-        assert landed.outcome == Outcome(0, said, "")
+        assert landed.outcome == Outcome(0, said, UNCHECKED_WARNING)
 
     def test_the_story_is_completed_at_that_commit(
         self, landed: Landed, checkout: Path, origin: FakeGit
@@ -197,7 +198,7 @@ class TestALandingRunAgainOnceThePullRequestIsMerged:
         origin.pull(checkout)
         at = origin.at("main").sha[:7]
         said = f"landed S-0001 at {at}\nrun: an action -> another\n{DELETED}"
-        assert fgraph(LAND, checkout, origin) == Outcome(0, said, "")
+        assert fgraph(LAND, checkout, origin) == Outcome(0, said, UNCHECKED_WARNING)
 
 
 def test_a_land_through_a_pull_request_with_a_message_exits_with_two_naming_the_key(

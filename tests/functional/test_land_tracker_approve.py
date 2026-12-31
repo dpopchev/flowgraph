@@ -17,6 +17,7 @@ from tests.functional.land_setup import under_agent
 from tests.tracker.landing import (
     BRANCH,
     LAND,
+    UNCHECKED_WARNING,
     URL,
     WORKTREE,
     fgraph,
@@ -62,7 +63,7 @@ def test_land_says_the_open_the_approval_the_completion_and_the_landing(landed: 
         "approved its pull request\ncompleted its pull request\n"
         f"landed S-0001 at {landed.at}\nrun: an action -> another\n"
         f"deleted {BRANCH} from origin\n",
-        "",
+        UNCHECKED_WARNING,
     )
 
 

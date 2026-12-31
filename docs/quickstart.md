@@ -75,9 +75,10 @@ The land merges the branch to main, and wants --message since development.merge 
 The one who closes the Story runs its criterion and answers it.
 
 ```sh
-fgraph land S-0001 --message "feat: hello.sh prints hello"
+fgraph land S-0001 --message "feat: hello.sh prints hello" 2>&1
 # landed S-0001 at <sha>
 # run: sh hello.sh runs -> it prints hello
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 sh hello.sh
 # hello
 fgraph verify S-0001 --yes "sh hello.sh printed hello"

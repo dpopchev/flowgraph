@@ -21,7 +21,15 @@ from flowgraph.development.way import MergeCommit, PullRequest
 from flowgraph.tracker.port import Completed
 from tests.functional.command import Outcome
 from tests.functional.fake_git import FakeGit
-from tests.tracker.landing import BRANCH, LAND, URL, WORKTREE, fgraph, pushed
+from tests.tracker.landing import (
+    BRANCH,
+    LAND,
+    UNCHECKED_WARNING,
+    URL,
+    WORKTREE,
+    fgraph,
+    pushed,
+)
 from tests.tracker.pushed import FakeTracker
 
 LANDED = "run: an action -> another\n"
@@ -91,7 +99,7 @@ class TestALandingThroughAPullRequest:
     ) -> None:
         merged(repo, tracker)
         at = repo.remote().heads["main"][:7]
-        expected = Outcome(0, f"landed {ITEM} at {at}\n{LANDED}{DELETED}", "")
+        expected = Outcome(0, f"landed {ITEM} at {at}\n{LANDED}{DELETED}", UNCHECKED_WARNING)
         assert land(opened, repo, tracker) == expected
 
     def test_the_origin_holds_no_branch_of_the_work_item_then(
@@ -164,7 +172,8 @@ class TestALandingThroughAPullRequest:
         merged(repo, tracker)
         del repo.remote().heads[BRANCH]
         at = repo.remote().heads["main"][:7]
-        assert land(opened, repo, tracker) == Outcome(0, f"landed {ITEM} at {at}\n{LANDED}", "")
+        expected = Outcome(0, f"landed {ITEM} at {at}\n{LANDED}", UNCHECKED_WARNING)
+        assert land(opened, repo, tracker) == expected
 
     def test_a_deletion_the_remote_refuses_leaves_the_landing_whole_with_its_status(
         self, opened: Opened, repo: FakeGit, tracker: FakeTracker
@@ -172,7 +181,8 @@ class TestALandingThroughAPullRequest:
         merged(repo, tracker)
         repo.refused_pushes.add(BRANCH)
         outcome = land(opened, repo, tracker)
-        assert (outcome.status, outcome.out.startswith("landed"), outcome.err.count("\n")) == (
+        refusals = outcome.err.removeprefix(UNCHECKED_WARNING)
+        assert (outcome.status, outcome.out.startswith("landed"), refusals.count("\n")) == (
             0,
             True,
             1,

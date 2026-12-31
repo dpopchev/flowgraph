@@ -96,6 +96,11 @@ The add tools of a work item and a Feature answer, for an add given no term, the
 `fgraph: warning: ID is about no term: tag it with fgraph amend ID --about TERM` as a
 second text of the result, the add still ok (S-0215).
 
+The tool land, of a landing that completes its work item with no `development.gate`, answers the
+line `fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate
+COMMAND` in a second text of the result, the landing still ok (S-0407). A landing that exits
+non-zero is refused with its error line, not with this one.
+
 ## Commands no tool serves
 
 Each command of fgraph that no tool serves is one line below, with the reason it stays on the

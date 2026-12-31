@@ -15,7 +15,7 @@ from flowgraph.tracker.port import PullRequestAsked
 from tests.functional.command import Outcome
 from tests.functional.fake_git import FakeGit
 from tests.functional.land_record_setup import PULLS, RECORD, merging, takes_pull_requests
-from tests.tracker.landing import BRANCH, LAND, fgraph
+from tests.tracker.landing import BRANCH, LAND, UNCHECKED_WARNING, fgraph
 from tests.tracker.pushed import FakeTracker
 
 pytestmark = pytest.mark.functional
@@ -59,7 +59,8 @@ class TestLeftOpen:
     def test_it_names_the_pull_request_and_the_command_and_exits_with_zero(
         self, landed: Outcome
     ) -> None:
-        assert (landed.status, landed.out.splitlines()[-1], landed.err) == (0, OPEN, "")
+        said = (landed.status, landed.out.splitlines()[-1], landed.err)
+        assert said == (0, OPEN, UNCHECKED_WARNING)
 
     def test_the_work_item_stays_completed(
         self, landed: Outcome, repo: FakeGit, tracker: FakeTracker
@@ -92,7 +93,8 @@ class TestRefused:
     ) -> None:
         at = landed.out.splitlines()[4].removeprefix("landed S-0001 at ")
         assert landed.err == (
-            f"fgraph: error: git push --quiet origin refs/heads/main:refs/heads/{RECORD} failed:"
+            f"{UNCHECKED_WARNING}fgraph: error: git push --quiet origin"
+            f" refs/heads/main:refs/heads/{RECORD} failed:"
             f" the remote refused it -- {RECORD} is not pushed and no record-pull-request is"
             f" opened -- S-0001 is landed at {at}, its record is not carried -- run fgraph"
             " record push\n"

@@ -116,9 +116,10 @@ fgraph complete T-0001 --commit "$(git rev-parse --short HEAD)"
 # hello
 # completed T-0001 of S-0001 at <sha>
 cd - > /dev/null
-fgraph land S-0001 --message "feat: hello.sh prints hello"
+fgraph land S-0001 --message "feat: hello.sh prints hello" 2>&1
 # landed S-0001 at <sha>
 # run: sh hello.sh runs -> it prints hello
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 ### Verify it and compute the next release

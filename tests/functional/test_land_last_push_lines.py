@@ -10,6 +10,7 @@ import pytest
 
 from tests.functional.land_setup import DEVELOPMENT, LAND, PUSH, fgraph, ready
 from tests.functional.test_land_last_push_refused import refusing_second_push
+from tests.tracker.landing import UNCHECKED_WARNING
 
 pytestmark = pytest.mark.functional
 
@@ -39,6 +40,6 @@ def test_a_refused_last_push_ends_as_before_on_the_error_output_with_the_status_
     said = f"S-0001 is landed at {at}, main is not pushed -- {HAND}\n"
     assert (
         landed.status,
-        landed.err.startswith("fgraph: error: git push"),
+        landed.err.startswith(f"{UNCHECKED_WARNING}fgraph: error: git push"),
         landed.err.endswith(said),
     ) == (2, True, True)

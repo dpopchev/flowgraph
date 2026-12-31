@@ -14,6 +14,7 @@ import pytest
 from flowgraph.development.gate import run_gate
 from tests.functional.command import Effects, Outcome, fgraph_on_fake
 from tests.functional.fake_git import FakeGit
+from tests.tracker.landing import UNCHECKED_WARNING
 
 pytestmark = pytest.mark.functional
 
@@ -139,7 +140,7 @@ class TestAnInstallThatFails:
         self, landed: tuple[Outcome, FakeGit, str]
     ) -> None:
         assert landed[0].err == (
-            'fgraph: error: delivery.install = "exit 3" exited with status 3'
+            UNCHECKED_WARNING + 'fgraph: error: delivery.install = "exit 3" exited with status 3'
             " -- the landing stands\n"
         )
 

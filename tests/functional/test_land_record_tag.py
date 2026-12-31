@@ -14,7 +14,7 @@ from tests.functional.command import Outcome
 from tests.functional.fake_git import FakeGit
 from tests.functional.land_record_setup import RECORD, merging, takes_pull_requests
 from tests.functional.test_land_record_open import unmerged_record
-from tests.tracker.landing import CRITERION, LAND, fgraph
+from tests.tracker.landing import CRITERION, LAND, UNCHECKED_WARNING, fgraph
 from tests.tracker.pushed import FakeTracker
 
 pytestmark = pytest.mark.functional
@@ -74,7 +74,8 @@ class TestLeftOpen:
         self, tmp_path: Path, repo: FakeGit, tracker: FakeTracker
     ) -> None:
         outcome = landed(tmp_path, repo, tracker)
-        assert (outcome.status, outcome.out.splitlines()[-1], outcome.err) == (0, NOT_TAGGED, "")
+        said = (outcome.status, outcome.out.splitlines()[-1], outcome.err)
+        assert said == (0, NOT_TAGGED, UNCHECKED_WARNING)
 
     def test_no_tag_is_made_there_or_here(
         self, tmp_path: Path, repo: FakeGit, tracker: FakeTracker

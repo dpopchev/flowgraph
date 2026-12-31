@@ -98,6 +98,18 @@ def _install(config: Config) -> str:
             assert_never(unreachable)
 
 
+def unchecked_warning(config: Config) -> str:
+    """The warning that a landing of a record with no gate checked nothing; empty with one set."""
+    match config.development.gate:
+        case Gated():
+            return ""
+        case Ungated():
+            off = _off("gate", DEVELOPMENT_GATE, "COMMAND")
+            return f"fgraph: warning: nothing was checked: {off}\n"
+        case _ as unreachable:
+            assert_never(unreachable)
+
+
 def _move(name: str, steps: list[str]) -> str:
     """The line of a move: its name and its steps in the order they run."""
     return f"{name}: {'; '.join(steps)}"

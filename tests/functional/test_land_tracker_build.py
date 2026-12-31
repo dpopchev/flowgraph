@@ -18,7 +18,7 @@ from flowgraph.tracker.port import Completed, Policy, PolicyRefusedError
 from tests.functional.command import Outcome, fgraph_on_fake
 from tests.functional.fake_git import FakeGit
 from tests.functional.land_setup import under_agent
-from tests.tracker.landing import BRANCH, LAND, URL, pushed
+from tests.tracker.landing import BRANCH, LAND, UNCHECKED_WARNING, URL, pushed
 from tests.tracker.pushed import FakeTracker
 
 pytestmark = pytest.mark.functional
@@ -118,7 +118,7 @@ class TestTheBuildSucceedsWhileTheLandingWaits:
     ) -> None:
         at = repo.remote().heads["main"][:7]
         said = f"{HEAD}{COMPLETED}landed S-0001 at {at}\nrun: an action -> another\n{DELETED}"
-        assert outcome == Outcome(0, said, "")
+        assert outcome == Outcome(0, said, UNCHECKED_WARNING)
 
     def test_it_reads_the_pull_request_every_10_s(self, outcome: Outcome, clock: Clock) -> None:
         assert set(clock.waits) == {10}
@@ -131,7 +131,7 @@ def test_a_build_that_passes_between_the_refusal_and_the_next_ask_lands_in_the_s
     outcome = landing(tmp_path, repo, tracker, Policy.BUILD_PENDING, clock)
     at = repo.remote().heads["main"][:7]
     said = f"{HEAD}{COMPLETED}landed S-0001 at {at}\nrun: an action -> another\n{DELETED}"
-    assert (outcome, clock.waits) == (Outcome(0, said, ""), [10])
+    assert (outcome, clock.waits) == (Outcome(0, said, UNCHECKED_WARNING), [10])
 
 
 def test_a_pull_request_merged_meanwhile_is_not_said_completed_by_the_run(
@@ -144,7 +144,7 @@ def test_a_pull_request_merged_meanwhile_is_not_said_completed_by_the_run(
     outcome = landing(tmp_path, repo, tracker, Policy.BUILD_PENDING, clock)
     at = repo.remote().heads["main"][:7]
     said = f"{HEAD}landed S-0001 at {at}\nrun: an action -> another\n{DELETED}"
-    assert (outcome, clock.waits) == (Outcome(0, said, ""), [10])
+    assert (outcome, clock.waits) == (Outcome(0, said, UNCHECKED_WARNING), [10])
 
 
 def test_a_build_that_never_succeeds_ends_at_300_s_naming_the_build(

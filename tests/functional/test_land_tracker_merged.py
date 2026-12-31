@@ -14,7 +14,15 @@ import pytest
 from flowgraph.tracker.port import Completed
 from tests.functional.command import Outcome
 from tests.functional.fake_git import FakeGit
-from tests.tracker.landing import BRANCH, LAND, URL, WORKTREE, fgraph, pushed
+from tests.tracker.landing import (
+    BRANCH,
+    LAND,
+    UNCHECKED_WARNING,
+    URL,
+    WORKTREE,
+    fgraph,
+    pushed,
+)
 from tests.tracker.pushed import FakeTracker
 
 pytestmark = pytest.mark.functional
@@ -58,7 +66,8 @@ def landed(checkout: Path, repo: FakeGit, tracker: FakeTracker) -> Landed:
 
 def test_land_says_the_story_is_landed_at_the_merge_commit(landed: Landed) -> None:
     said = f"landed S-0001 at {landed.at}\nrun: an action -> another\n"
-    assert landed.outcome == Outcome(0, f"{said}deleted {BRANCH} from origin\n", "")
+    said += f"deleted {BRANCH} from origin\n"
+    assert landed.outcome == Outcome(0, said, UNCHECKED_WARNING)
 
 
 def test_main_is_caught_up_with_the_origin_before_the_write_that_completes(

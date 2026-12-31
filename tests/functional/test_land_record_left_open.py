@@ -20,7 +20,7 @@ from tests.functional.land_record_setup import (
     merging,
     taking_pull_requests,
 )
-from tests.tracker.landing import BRANCH, LAND, fgraph, pushed
+from tests.tracker.landing import BRANCH, LAND, UNCHECKED_WARNING, fgraph, pushed
 from tests.tracker.pushed import FakeTracker
 
 pytestmark = pytest.mark.functional
@@ -58,7 +58,7 @@ def landed(tmp_path: Path, repo: FakeGit, tracker: FakeTracker) -> Outcome:
 
 def test_it_ends_with_the_two_lines_and_exits_with_zero(landed: Outcome) -> None:
     lines = landed.out.splitlines(keepends=True)
-    assert (landed.status, "".join(lines[-2:]), landed.err) == (0, ENDS, "")
+    assert (landed.status, "".join(lines[-2:]), landed.err) == (0, ENDS, UNCHECKED_WARNING)
 
 
 def test_the_work_item_is_completed(landed: Outcome, repo: FakeGit, tracker: FakeTracker) -> None:

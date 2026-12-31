@@ -19,7 +19,7 @@ invariants = [
     "fgraph init ends with one line that names fgraph delivery",
     "Right after the init, the development being off, fgraph delivery says that no landing exists until development.enabled is true, and exits 0",
     "With development.enabled true and nothing else set it prints one line per move, the commit of a last Task, a landing and a release, and each step that is off reads off with the command that sets it, as gate: off -- fgraph config set development.gate COMMAND",
-    "With development.gate, delivery.push and delivery.install set each step reads its command and no line reads off for them, and under delivery.install_at = release the line of the landing holds no install",
+    "With development.gate and delivery.install set to a command and delivery.push true, the gate and the install read their command, the push reads on, and no line reads off for any of the three; under delivery.install_at = release the line of the landing holds no install",
 ]
 
 [[tasks]]

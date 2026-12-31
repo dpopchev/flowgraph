@@ -52,3 +52,15 @@ about = [
     "gate",
     "delivery",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A landing that completes a pull request already merged on the remote runs no gate even where development.gate is set, and S-0407 leaves it silent: its third invariant says a record with the gate set prints no warning, so that landing checked nothing and no line says it. Found by the draft of S-0407 on 2026-12-31, read from the code and not run. Not decided: whether that landing warns that its gate did not run, or the checks of the pull request on the remote are taken as its gate; the developer decides it at the close of F-0064."
+noted = 2026-12-31 15:25:41+00:00
+mark = "open"
+side = "project"
+about = [
+    "landing",
+    "gate",
+    "pull-request",
+]

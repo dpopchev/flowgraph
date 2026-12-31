@@ -97,3 +97,14 @@ about = [
 supersedes = [
     "S-0404#3",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "tracker.approver left out is agent, as development.approver and delivery.approver are: a key of fgraph that names who makes a move, the developer or an agent, is agent by default. Why: the developer runs every repository with an agent as coordinator and does not want a session to hold a move the configuration could let it make. With it: the invariants and the description of S-0404 are rewritten in Backlog, the refusal as before becoming the case of tracker.approver = developer and no longer of a key left out; a repository that sets tracker.name and nothing else has its session push once S-0404 lands; the response of R-0006 becomes setting tracker.approver = developer where plans are to stay local; and the Decision that settles S-0404#2 no longer rests on a default of developer, its rule on when a session pushes unchanged. Not taken: developer by default, the constraint of the inbox note, so that a repository that sets nothing keeps the behavior of today. Decided by the developer on 2026-12-31 (flowgraph default settings should be agent; make agent the default values in fgraph)."
+noted = 2026-12-31 08:05:16+00:00
+side = "project"
+about = [
+    "approver",
+    "tracker",
+    "configuration",
+]

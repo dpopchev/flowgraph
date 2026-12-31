@@ -1,0 +1,19 @@
+id = "B-0270"
+state = "backlog"
+title = "The tag of a landing and the tag of fgraph release follow one rule under delivery.approver = developer"
+description = "From the inbox note of the session of the global instructions of 2026-12-31, run there on 2026-12-31, filed as its sender wrote it. A release tag is ruled by two keys: delivery.tag says at which close main is tagged and delivery.approver who approves the tag. fgraph release follows the approver; fgraph land does not, so a session under delivery.approver = developer tags by landing with no word of the developer, and the rules of the global instructions cannot say that under developer the session tags nothing and be true. The rule of the sender, in its words: under delivery.approver = developer no tag is made without --approved. Until this lands the record of the global instructions words its rules as fgraph 0.80.0 behaves (its B-0223). Which of the two is taken is open on this item. Examples: Landing that closes a root, delivery.tag = close, delivery.approver = developer; Same landing, delivery.approver = agent."
+about = [
+    "landing",
+    "release",
+    "approver",
+    "delivery",
+    "configuration",
+]
+complexity = "medium"
+created = 2026-12-31 12:03:20+00:00
+
+[criterion]
+observed = "Under delivery.tag = close and delivery.approver = developer, fgraph land S-0001 --message \"feat: a\" of a landing that closes a root prints \"landed S-0001 at SHA\" and \"tagged v0.1.0 at SHA\" and exits 0 with no --approved, while fgraph release --yes in the same repository is refused, exit 2, with \"waits for the developer\"."
+expected = "One of the two: the landing prints \"landed S-0001 at SHA\" and makes no tag without --approved, as fgraph release does; or the help of fgraph land, of fgraph release and of the keys delivery.tag and delivery.approver says that delivery.tag alone decides the tag of a landing. Under delivery.approver = agent the landing prints \"landed S-0001 at SHA\" and \"tagged v0.1.0 at SHA\", as before."
+steps = "In a throwaway git repository: fgraph init; fgraph config set git.commit true; fgraph config set development.enabled true; fgraph config set delivery.approver developer; fgraph config set delivery.tag close; add a Story with one Task and its check; start the Story; start its Task in the worktree; commit its output; complete the Task; fgraph land S-0001 --message \"feat: a\" (prints tagged v0.1.0, exit 0); fgraph release --yes (exit 2)."
+seen_on = "fgraph 0.80.0"

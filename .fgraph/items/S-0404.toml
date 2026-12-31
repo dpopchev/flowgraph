@@ -33,3 +33,14 @@ about = [
     "counterpart",
     "landing",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Not decided: whether a session under tracker.approver = agent pushes after each batch of adds, so that counterparts are seen early and a plan not yet agreed is exposed, or only before a landing. It is a rule of the session and not of fgraph, so it changes no invariant of S-0404, and it is what R-0006 turns on. Left open by the inbox note of the session of tech-base of 2026-12-30 (its unknown push after add); decided by the developer when S-0404 is ordered."
+noted = 2026-12-31 06:53:28+00:00
+mark = "open"
+side = "project"
+about = [
+    "tracker",
+    "counterpart",
+]

@@ -59,3 +59,13 @@ about = [
 supersedes = [
     "U-0158#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The first clause of the sentence on what the line of fgraph goal holds, at lines 1437 to 1438 of docs/domain-model.md, reads as broken to two readers: \"each with its own fgraph show F-ID lists the ids as a, a and b or a, b and c completed\", the code marks splitting the quoted words of the line from the words that explain how the ids are joined. Lane haiku-u0158 and runner haiku-u0158 each took it for a stray fragment on 2026-12-31; the coordinator reads it as right and hard to read: the line says fgraph show F-ID lists IDS completed for each Feature, IDS being joined as a, a and b, or a, b and c. It predates U-0158, which left it. Open: whether the clause is rewritten by a work item of its own, asked of the developer on 2026-12-31."
+noted = 2026-12-31 08:33:51+00:00
+mark = "open"
+side = "project"
+about = [
+    "goal",
+]

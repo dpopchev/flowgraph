@@ -15,3 +15,15 @@ observed = "fgraph amend S-0001 --about widget on a completed work item prints \
 expected = "One of the two: fgraph amend S-0001 --about widget prints \"amended S-0001\" and exits 0, changing the terms of the completed work item and no other part of it; or fgraph shortfall leaves out of item-about-no-term a completed work item that holds a live knowledge line about a term. Either way fgraph shortfall lists S-0001 no longer."
 steps = "In a throwaway git repository: fgraph init; fgraph config set git.commit true; fgraph config set development.enabled true; add a Story with one Task and its check; start the Story; start its Task in the worktree; commit its output; complete the Task; land the Story with a message; fgraph add term widget --means \"a thing\"; fgraph amend S-0001 --about widget (exit 2); fgraph note S-0001 --decision \"widget is a term\" --about widget --side project (exit 0); fgraph shortfall (S-0001 still under item-about-no-term)."
 seen_on = "fgraph 0.80.0"
+
+[[knowledge]]
+kind = "finding"
+text = "Not decided: which of the two ways B-0268 is fixed, fgraph amend taking the terms alone of a completed work item, or fgraph shortfall leaving out a completed work item that holds a live knowledge line about a term. The expected of B-0268 holds either way, and the example of the note shows the first, amended S-0001. Left open by the inbox note of the session of the global instructions of 2026-12-31; decided by the developer when B-0268 is ordered."
+noted = 2026-12-31 08:20:17+00:00
+mark = "open"
+side = "project"
+about = [
+    "term",
+    "work-item",
+    "completed",
+]

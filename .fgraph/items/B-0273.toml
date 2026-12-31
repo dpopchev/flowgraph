@@ -41,3 +41,12 @@ side = "process"
 about = [
     "check",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of the Tasks of B-0273, by haiku-b0273 on main at 8e3b5ca1d on 2026-12-31, agreed by the coordinator: two Tasks, T-2365 and T-2366, one file, the Bug still low. With the sample in a plain clone, make test-quick with a K that names one test gave 1 passed and 13776 deselected in 22.8 s, make test with the same K gave 1 passed in 38 s, a K that matches nothing printed the FAIL line no test matched and make exited 2, and test-quick with no K gave 13775 passed and 2 skipped. Both checks print the recipes with make -n and run no pytest; each exits 1 on main. Changed by the coordinator from the draft: the checks stand as plain pipelines, with no bash -c around them. Left out, as the Bug asks for K alone: the marker M, the targets test-integration and test-stats, which the file also lacks against its template, and a mention of K in the description line of the targets and in CONTRIBUTING.md. Known limits: with the marker not integration kept, a K cannot select an integration test; make test with a K rewrites the coverage and the slowest reports of the last run with the numbers of that part alone. Not settled: the drafter reports that the name in the steps of the Bug, test_land_tagged_undelivered, matches no test, while the file of that name is on main since S-0408 and a K matches the name of a module too; the criterion run reads which. Not run: make test with no K on the sample, make check on the sample."
+noted = 2026-12-31 19:20:07+00:00
+side = "process"
+about = [
+    "check",
+]

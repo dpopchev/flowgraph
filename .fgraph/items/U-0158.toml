@@ -14,6 +14,11 @@ agent = "haiku-u0158"
 commit = "839e226a1"
 filed_during = "S-0403"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-u0158 on main at 839e226a1, one run, in a throwaway repository with development.enabled true, development.driver agent, development.parallel 5 and limits.started left out, a Feature F-0001 holding S-0001 with a Task and a complexity. fgraph goal F-0001 exits 0 and prints \"/goal Develop F-0001 until fgraph show F-0001 lists S-0001 completed, or stop after 8 hours. This session is the coordinator: it hands each whole work item to one subagent, at most 3 at once as limits.started says. ...\", the line as before. The page docs/domain-model.md, read by the runner and by the coordinator at its lines 1439 to 1441 and 1447 to 1448, says \"at most the smaller of development.parallel and limits.started at once, the key of the smaller named, or as many as can start when neither sets a limit\" and \"From the record come the ids of the Feature and of its work items in Backlog, development.parallel and limits.started\"."
+on = 2026-12-31 08:33:41+00:00
+
 [criterion]
 given = "The page docs/domain-model.md, whose section on fgraph goal says the coordinator hands work at most development.parallel at once, and that development.parallel alone comes from the record"
 when = "The developer runs fgraph goal of a Feature in a record with development.parallel set to 5 and limits.started left out"

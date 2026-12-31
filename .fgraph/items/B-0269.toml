@@ -15,3 +15,14 @@ observed = "The tool commit of fgraph mcp, called for a Task whose check runs py
 expected = "The commit runs the check and commits the files of the Task. fgraph commit on the command line, from a shell with PYTHONDONTWRITEBYTECODE=1 exported, keeps working as it does."
 steps = "As the sender wrote them, not yet a recipe from an empty repository, which the draft of the Tasks makes of them: in a python repository with a Task whose check is uv run pytest tests/test_x.py, start the Task, edit its files, call the tool commit of fgraph mcp with a subject."
 seen_on = "fgraph 0.79.0"
+
+[[knowledge]]
+kind = "finding"
+text = "Not decided: which of three ways B-0269 is fixed. The check of a Task run by fgraph mcp gets PYTHONDONTWRITEBYTECODE=1 for every check; or a key of the configuration, as development.check-env, holds the environment a repository gives its checks; or the refusal of a commit leaves out the files .gitignore ignores. Left open by the inbox note of the session of tech-base of 2026-12-30; decided by the developer when B-0269 is ordered."
+noted = 2026-12-31 12:03:32+00:00
+mark = "open"
+side = "project"
+about = [
+    "mcp-server",
+    "check",
+]

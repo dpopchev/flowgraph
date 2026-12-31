@@ -61,3 +61,14 @@ about = [
     "release",
     "delivery",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "What the work of S-0408 left unproven, from the hand-back of lane haiku-s0408 on 2026-12-31, landed at 49a6d3735. Red was seen for four of the seven tests of tests/functional/test_land_tagged_undelivered.py, each run alone: the install then the push, the warning of the gate first, the push line alone and the install line alone. The other three passed before the change and say what stays as it is: the status and the standard output, both keys set, and delivery.tag = none. The first commit of T-2361 was refused at its completion by the lint, a line too long in a docstring, and corrected by a second commit of the same Task. The lane ran no whole suite of its own, the machine being loaded; the gate ran inside the commit of T-2362 and again at the landing, on a machine at load 5.66 with no other suite."
+noted = 2026-12-31 18:21:26+00:00
+side = "project"
+about = [
+    "landing",
+    "release",
+    "delivery",
+]

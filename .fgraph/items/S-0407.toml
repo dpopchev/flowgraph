@@ -17,10 +17,10 @@ created = 2026-12-31 12:53:47+00:00
 given = "A record with the development on and no gate, no push and no install set"
 when = "The developer lands a work item, verifies it, then runs fgraph release --yes"
 invariants = [
-    "The landing ends with one warning that nothing was checked, naming development.gate",
-    "The release ends with one warning that nothing was installed, naming delivery.install, and one that main and the tag were not pushed, naming delivery.push",
+    "The landing writes on its error output one warning that nothing was checked, naming development.gate",
+    "The release writes on its error output one warning that nothing was installed, naming delivery.install, and one that main and the tag were not pushed, naming delivery.push",
     "With development.gate, delivery.push and delivery.install set neither the landing nor the release prints such a warning",
-    "The exit status of the landing and of the release stays 0, and what each wrote is as before",
+    "The exit status of the landing and of the release stays 0, and their standard output, their commits and their tag are as before",
 ]
 
 [[tasks]]

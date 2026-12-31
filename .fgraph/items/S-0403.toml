@@ -70,3 +70,17 @@ about = [
     "in-progress",
     "development",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The heading of In Progress stays the started against limits.started and is not capped by development.parallel, which settles S-0403#2. Why: the two keys count differently, limits.started no blocked work item and development.parallel every one, so a capped heading would still show room that a start is refused, as (1/2) with one started and one blocked under development.parallel 2; the refusal of a start already names the key that refused; a record on trunk reads (1/1) by writing limits.started = 1; and no record the developer watches holds a development.parallel below 3. Not taken: a Story that caps the heading by development.parallel. Filed again when a record on trunk, or with development.parallel below 3, is worked and its heading misleads. Decided by the developer on 2026-12-31 (both)."
+noted = 2026-12-31 06:46:34+00:00
+side = "project"
+about = [
+    "limit",
+    "in-progress",
+    "development",
+]
+supersedes = [
+    "S-0403#2",
+]

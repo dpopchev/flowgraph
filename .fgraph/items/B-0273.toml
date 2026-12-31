@@ -1,5 +1,5 @@
 id = "B-0273"
-state = "started"
+state = "completed"
 title = "make test K=NAME runs the tests that match NAME alone"
 description = "Found by lane haiku-s0408 on 2026-12-31: the instructions of every session give make test K=NAME as the way to run one test through a make target, and in flowgraph that line starts the whole suite, which loads the machine and fails the gates of other sessions beside it (B-0267). The coordinator read mk/python.mk on main: the call of pytest at its target test takes no K, and no line of the file names one; the run itself is the report of the lane, not run again. A session that needs one file here writes PYTEST_ADDOPTS=PATH make test-quick, as the checks of the Tasks do. Not known: whether the template of the Python layer of the global instructions holds a K that this file lost, or never had one."
 about = [
@@ -8,7 +8,9 @@ about = [
 complexity = "low"
 created = 2026-12-31 18:10:49+00:00
 started = 2026-12-31 19:20:12+00:00
+completed = 2026-12-31 19:35:08+00:00
 agent = "haiku-b0273"
+commit = "664162dcf"
 filed_during = "S-0408"
 
 [criterion]

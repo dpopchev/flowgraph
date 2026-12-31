@@ -5497,7 +5497,7 @@ fgraph scope other.txt
 `fgraph goal` prints the `/goal` line that starts the work items of a Feature. `fgraph goal F-0001` prints one `/goal` line for a developer to paste into Claude
 Code, naming the work items of the Feature in Backlog in the order they start. It
 reads the record and writes nothing, and fgraph never sets the goal itself. The ids,
-`development.parallel` and the hours come from the record and the option; the rest
+`development.parallel`, `limits.started` and the hours come from the record and the option; the rest
 is fixed text. `--hours N` bounds the goal, 8 by default. It is refused, exit 2, for
 a record whose `development.enabled` is off or whose `development.driver` is not
 `agent`, for a Feature with no work item in Backlog, for a Feature whose first work item in

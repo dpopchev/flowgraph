@@ -14,3 +14,12 @@ observed = "make test K=test_land_tagged_undelivered in a checkout of flowgraph 
 expected = "make test K=test_land_tagged_undelivered runs the tests whose name matches test_land_tagged_undelivered and no other, and ends with its tests passed line; make test with no K runs the whole suite, as before."
 steps = "Not written from an empty throwaway repository, since the defect is in the file mk/python.mk of this repository and no command of fgraph shows it. In a checkout of flowgraph: make test K=test_land_tagged_undelivered, and read how many tests it collects."
 seen_on = "4dc90ca35"
+
+[[knowledge]]
+kind = "finding"
+text = "The template of the Python layer of the global instructions holds the K that mk/python.mk of flowgraph lacks, which answers what the description of B-0273 left not known: its targets test and test-quick pass -k \"$(K)\" to pytest where K is set and a marker M beside it, K and M are defined empty, and its pytest call answers a K that matched nothing with a [FAIL] line and exit 5 in place of the warning of no tests collected. So the file of flowgraph is behind its template, and the fix brings K over for test and test-quick. Read by the coordinator on 2026-12-31 in the assets of the skill add-python, lines 74 to 99 of its mk file; not checked: what else of the template the file of flowgraph lacks, and whether its own additions, the reports and the workers of test, stay as they are."
+noted = 2026-12-31 19:06:37+00:00
+side = "process"
+about = [
+    "check",
+]

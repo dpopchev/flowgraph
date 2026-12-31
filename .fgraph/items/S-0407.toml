@@ -17,6 +17,11 @@ completed = 2026-12-31 17:13:33+00:00
 agent = "sonnet-s0407"
 commit = "4dc90ca35"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-s0407 on 2026-12-31 with the fgraph of main at 4dc90ca35, five runs in throwaway repositories, each of land, verify and release --yes exiting 0. Invariant 1: with the development on and no gate, push or install, the landing printed \"landed S-0001 at e627a3b\" and its run line on the standard output, and on the error output one line alone, \"fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND\". Invariant 2: the release printed \"tagged v0.1.0 at 6cfe355\" on the standard output, and on the error output two lines alone, \"fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND\" and \"fgraph: warning: main and the tag were not pushed: push: off -- fgraph config set delivery.push true\". Invariant 3: with development.gate \"make check\", delivery.push true and delivery.install \"make install\", targets that exit 0 and a bare remote as origin, the error output of the landing and of the release was empty; the landing printed landed, pushed main to origin and installed: make install passed, the release pushed main to origin, tagged v0.1.0, pushed v0.1.0 to origin and installed: make install passed. Invariant 4: against the same When run with the installed fgraph 0.80.0, whose error output was empty, the standard output of land, verify and release, their exit statuses, the commit subjects of every branch, the tree of main and the annotated tag release v0.1.0 on the head of main were the same once shas and times were replaced; the only differences were the added lines of the error output, one at the landing and two at the release. Logs under the scratch folder of the session, s0407/run."
+on = 2026-12-31 17:17:53+00:00
+
 [criterion]
 given = "A record with the development on and no gate, no push and no install set"
 when = "The developer lands a work item, verifies it, then runs fgraph release --yes"

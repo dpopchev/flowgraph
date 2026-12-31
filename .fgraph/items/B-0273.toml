@@ -31,13 +31,15 @@ commit = "6149cf5d2ade40d7d38a0db26c05853e9b5a9562"
 
 [[tasks]]
 id = "T-2366"
-state = "started"
+state = "completed"
 title = "Fail a K that matches no test"
 description = "In the define of the pytest call of mk/python.mk, an exit 5 of pytest with K set prints the line of a failure through the log helper, \"no test matched K=\" with the value of K, and exits 5, as the template of the Python layer does; an exit 5 with K not set still warns that no tests were collected, as before, and every other non-zero exit breaks as before. The comment above the define says so. A run whose K matches ends with its done line as before. The check prints the recipe with make -n and runs no pytest. As the last Task of B-0273 it names the file of its first Task, which is the same file, so a failure of the gate that it causes is corrected here (B-0166#3). Changed: mk/python.mk. Read only: mk/logging.mk. Out of bounds: the marker M, the targets test-integration and test-stats of the template, the description lines of the targets and CONTRIBUTING.md, the Makefile at the root and the other make modules, every test and source file."
 check = "make -n test-quick K=zz_none | grep -q \"no test matched\""
 expected_output = "changed: mk/python.mk, whose pytest call prints a FAIL line and exits 5 where K is set and no test matched it"
 created = 2026-12-31 19:19:49+00:00
 started = 2026-12-31 19:21:37+00:00
+completed = 2026-12-31 19:28:54+00:00
+commit = "b85d9c9cc4d190b98e8f66493b3a51f024b87ec5"
 
 [[knowledge]]
 kind = "finding"

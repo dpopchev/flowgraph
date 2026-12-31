@@ -9,6 +9,7 @@ from flowgraph.about.domains_shared_said import NO_ID, shared_said
 from flowgraph.about.line import line_shown
 from flowgraph.about.several import SEVERAL_THROUGH, several_about
 from flowgraph.about.through import AboutThroughError, through_item
+from flowgraph.across.delivery_moves import delivery_said
 from flowgraph.across.done_item import done_of
 from flowgraph.across.feature_item import show_any_item
 from flowgraph.across.knowledge_document import knowledge_output
@@ -104,6 +105,8 @@ def view_said(
                     args.unplaced,
                 )
             )
+        case "delivery":
+            return Said(delivery_said(config))
         case "terms":
             return Said(terms_output(args.format, store, args.names, args.category))
         case "graph":

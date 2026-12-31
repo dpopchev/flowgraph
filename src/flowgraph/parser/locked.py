@@ -24,6 +24,7 @@ READS = (
     "shortfall",
     "tracker",
     "mcp",
+    "delivery",
 )
 
 

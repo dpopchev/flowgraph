@@ -107,6 +107,7 @@ commands of the parser and the tools of the server.
 - `fgraph graph`: it exports the whole record as one JSON document another tool reads.
 - `fgraph flow`: it prints a view for a person to read.
 - `fgraph seed`: it builds a sample for a person.
+- `fgraph delivery`: it prints a view for a person to read.
 - `fgraph mcp`: it is the server itself.
 - `fgraph record push`: it writes a remote, a main that takes pull requests.
 - `fgraph tracker push`: it writes the tracker of a team.

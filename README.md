@@ -70,6 +70,7 @@ git init -q -b main
 fgraph init
 # record: <path>/.fgraph
 # gitignore: added /local/ to <path>/.gitignore
+# fgraph delivery prints what each move of the record runs
 fgraph config set development.enabled true
 # set development.enabled = true
 fgraph add term greeting --means "the one line hello.sh prints"

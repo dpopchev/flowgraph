@@ -76,6 +76,10 @@ SAID: dict[CommandPath, str] = {
     ("context",): (
         "fgraph context prints the status, terms and standing lines a session starts from."
     ),
+    ("delivery",): (
+        "fgraph delivery prints what the commit of a last Task, a landing and a release "
+        "each run, and the command that sets a step that is off."
+    ),
     ("flow",): "fgraph flow prints the work items completed per week and their cycle time.",
     ("goal",): "fgraph goal prints the /goal line that starts the work items of a Feature.",
     ("graph",): "fgraph graph exports the whole record as one JSON document another tool reads.",

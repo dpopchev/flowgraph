@@ -20,6 +20,7 @@ git init -q -b main
 fgraph init
 # record: <path>/.fgraph
 # gitignore: added /local/ to <path>/.gitignore
+# fgraph delivery prints what each move of the record runs
 fgraph add story "Raise the greetings hello.sh prints from none to one" --given "a checkout" --when "sh hello.sh runs" --then "it prints hello"
 # added S-0001
 fgraph add task "Add hello.sh, which prints hello" --parent S-0001 --output "created: hello.sh"
@@ -107,6 +108,7 @@ commands of the parser and the tools of the server.
 - `fgraph graph`: it exports the whole record as one JSON document another tool reads.
 - `fgraph flow`: it prints a view for a person to read.
 - `fgraph seed`: it builds a sample for a person.
+- `fgraph delivery`: it prints a view for a person to read.
 - `fgraph mcp`: it is the server itself.
 - `fgraph record push`: it writes a remote, a main that takes pull requests.
 - `fgraph tracker push`: it writes the tracker of a team.

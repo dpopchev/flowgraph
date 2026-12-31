@@ -39,7 +39,8 @@ class TestAPathGivenThatIsNotThere:
         assert outcome.status == 0
 
     def test_prints_the_record_at_the_path(self, outcome: Outcome, tmp_path: Path) -> None:
-        assert outcome.out == f"record: {tmp_path / 'record'}\n"
+        last = "fgraph delivery prints what each move of the record runs\n"
+        assert outcome.out == f"record: {tmp_path / 'record'}\n{last}"
 
     def test_makes_the_record_at_the_path(self, outcome: Outcome, tmp_path: Path) -> None:
         assert (tmp_path / "record" / "config.toml").is_file()

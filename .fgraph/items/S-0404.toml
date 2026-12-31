@@ -70,3 +70,17 @@ about = [
 supersedes = [
     "S-0404#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A session under tracker.approver = agent pushes only when a landing is refused for a work item with no counterpart, never after a batch of adds, which settles S-0404#2. Why: it is the fewest pushes, and an item filed without the agreement of the developer, a finding or an inbox note, reaches the tracker as late as the flow allows; the push being whole, the time of it changes how early every item is seen and not which. R-0006 stays open under this answer: what answers it is the default developer and that the developer alone sets the key. It is a rule of the session, kept in the words of the fgraph skill, which the record of the global instructions holds as its S-0117; S-0404 builds nothing for it. Not taken: a push after each batch of adds. Decided by the developer on 2026-12-31 (as filed)."
+noted = 2026-12-31 07:02:24+00:00
+side = "project"
+about = [
+    "tracker",
+    "counterpart",
+    "approver",
+]
+supersedes = [
+    "S-0404#2",
+]

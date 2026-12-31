@@ -60,3 +60,13 @@ about = [
     "gate",
     "configuration",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "step -- one thing a landing, a release or the commit of a last Task runs to deliver: the gate, the merge, the push, the tag, the bump or the install. Proposed by the lane sonnet-s0406 in its hand-back of 2026-12-31; fgraph delivery prints the word and the criterion of S-0406 uses it, and it is no term of the record yet. Its Spike is held until the developer says whether the word is added on their word alone."
+noted = 2026-12-31 14:49:51+00:00
+mark = "open"
+side = "project"
+about = [
+    "delivery",
+]

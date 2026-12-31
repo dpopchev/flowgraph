@@ -1,4 +1,4 @@
-"""The criterion of a landing that makes its tag: it warns that the install and the push did not happen.
+"""The criterion of a landing that makes its tag: it warns of the install and the push not done.
 
 Run end to end through `run` on the fake of the port of git, tests/functional/fake_git.py, with the
 real gate and the real runner of the install; no git process is started (F-0047#1).

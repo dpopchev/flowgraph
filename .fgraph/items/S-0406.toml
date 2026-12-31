@@ -70,3 +70,14 @@ side = "project"
 about = [
     "delivery",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The word move is used by S-0406 for a second thing than the term means: the line of fgraph init, the help and the output of fgraph delivery and the title of S-0406 say move for the commit of a last Task, a landing or a release, while the term move means a pure function of a domain that takes a term in one state and returns it in another, or refuses. The meaning of the term approver (who approves a move of fgraph) already uses the word the second way. The wording came from the tree of the coordinator, not from the lane, which named the second meaning in its hand-back of 2026-12-31. Not decided: the meaning of the term is widened to hold both, or a second term is added for a command of the flow, or the lines S-0406 prints are reworded by a work item that amends it."
+noted = 2026-12-31 14:50:00+00:00
+mark = "open"
+side = "project"
+about = [
+    "move",
+    "delivery",
+]

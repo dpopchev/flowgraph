@@ -125,14 +125,17 @@ $(LAST_RUN):
 	@mkdir -p $@
 	$(call log_warn,created $@/ -- the reports of the last make test$(comma) removed by make clean)
 
+# K=<expression> is pytest's -k, the selector the check of a Task of fgraph names.
+K ?=
+
 .PHONY: test
 test: | $(LAST_RUN) ## Pytest with doctests, coverage and the 10 slowest
-	$(call _pytest,$(TEST_REPORTS) -n $(TEST_JOBS) --dist worksteal -m "not integration")
+	$(call _pytest,$(TEST_REPORTS) -n $(TEST_JOBS) --dist worksteal -m "not integration" $(if $(K),-k "$(K)"))
 	$(call log_done,tests passed -- reports in $(LAST_RUN)/)
 
 .PHONY: test-quick
 test-quick: ## Pytest stopping at the first failure
-	$(call _pytest,-x -q)
+	$(call _pytest,-x -q $(if $(K),-k "$(K)"))
 	$(call log_done,quick tests passed)
 
 # The most milliseconds make bench allows for the median of each of the five

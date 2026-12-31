@@ -1,0 +1,17 @@
+id = "B-0269"
+state = "backlog"
+title = "A Task whose check runs python is committed through the tool commit of fgraph mcp, with no bytecode file refused"
+description = "From the inbox note of the session of tech-base of 2026-12-30, forwarded from the inbox of the global instructions on 2026-12-31, filed as its sender wrote it. A lane of tech-base (its S-0013) had the commit of its T-0036 refused twice through the tool and fell back to fgraph commit and fgraph complete on the command line with the variable exported. The record of the global instructions keeps its own B-0222 for what its templates and rules can do (a .gitignore that holds __pycache__/); flowgraph keeps the environment of a check run by the MCP server. Which fix is taken is open on this item. Left out: the templates and the rules of the global instructions."
+about = [
+    "mcp-server",
+    "check",
+    "task",
+]
+complexity = "medium"
+created = 2026-12-31 12:03:05+00:00
+
+[criterion]
+observed = "The tool commit of fgraph mcp, called for a Task whose check runs python, is refused, naming __pycache__/*.pyc files the brief does not name, and nothing is committed. The check runs pytest in the environment of the MCP server, which writes the bytecode beside the tests and the modules; PYTHONDONTWRITEBYTECODE=1 exported in the shell of the lane does not reach the server."
+expected = "The commit runs the check and commits the files of the Task. fgraph commit on the command line, from a shell with PYTHONDONTWRITEBYTECODE=1 exported, keeps working as it does."
+steps = "As the sender wrote them, not yet a recipe from an empty repository, which the draft of the Tasks makes of them: in a python repository with a Task whose check is uv run pytest tests/test_x.py, start the Task, edit its files, call the tool commit of fgraph mcp with a subject."
+seen_on = "fgraph 0.79.0"

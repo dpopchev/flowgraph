@@ -44,3 +44,13 @@ about = [
     "tracker",
     "counterpart",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "approver -- who approves a move of fgraph, the developer or an agent, set per move by a key of fgraph config. A term the inbox note of the session of tech-base of 2026-12-30 proposes, in the words of its sender; the vocabulary does not hold it, while development.approver and delivery.approver already use the word as a key. Its other term, counterpart, is a term of the record and keeps its recorded meaning. Not added by the coordinator on its own: it is added as a term, part-of configuration, on the word of the developer, and S-0404 is then tagged with it."
+noted = 2026-12-31 06:54:02+00:00
+mark = "open"
+side = "project"
+about = [
+    "configuration",
+]

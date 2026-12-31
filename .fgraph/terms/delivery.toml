@@ -1,5 +1,5 @@
 name = "delivery"
-meaning = "The steps of a landing after its merge, the push of main and the tag at the close of a Feature, set by the delivery table of the configuration."
+meaning = "The steps that follow the merge of a landing and that a release runs: the push of main, the bump, the tag and the install, set by the delivery table of the configuration."
 added = 2026-11-23 12:07:16.049368+00:00
 part_of = [
     "landing",

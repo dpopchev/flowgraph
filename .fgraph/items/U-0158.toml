@@ -23,3 +23,14 @@ description = "Changes docs/domain-model.md alone, in its section on fgraph goal
 check = "tr -s '[:space:]' ' ' < docs/domain-model.md | grep -q -F 'at most the smaller of'"
 expected_output = "docs/domain-model.md says, in its section on fgraph goal, that the coordinator hands work at most the smaller of development.parallel and limits.started at once, the key of the smaller named, and that both limits come from the record"
 created = 2026-12-31 06:31:08+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The section on fgraph goal of docs/reference.md leaves limits.started out of what comes from the record: near its line 5497 it says the ids, development.parallel and the hours come from the record and the option, while the line names the smaller of development.parallel and limits.started. It is the same omission U-0158 corrects in docs/domain-model.md, and U-0158 leaves it, its criterion naming that page alone. The sample output of the same section, at most 3 at once as development.parallel says, is right for a record that holds 3 for both keys. Read by drafter haiku-u0158 on 2026-12-30 on a clone at 160cae029, not read by the coordinator. Open: whether it is corrected by a work item of its own or left, asked of the developer on 2026-12-31. The draft of U-0158 is one Task, T-2355; its check is the coordinator's, on the words at most the smaller of, in place of the drafted one, whose code marks inside double quotes a shell would run as commands."
+noted = 2026-12-31 06:31:25+00:00
+mark = "open"
+side = "project"
+about = [
+    "goal",
+    "limit",
+]

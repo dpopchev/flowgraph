@@ -84,3 +84,16 @@ about = [
 supersedes = [
     "S-0404#2",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "approver is a term of the record, part-of configuration, with no category, in the words of the sender of the inbox note: who approves a move of fgraph, the developer or an agent, set per move by a key of fgraph config; this settles S-0404#3. Why: development.approver and delivery.approver already use the word as a key and S-0404 adds a third. Added on main by the coordinator on 2026-12-31, and S-0404 is tagged with it. Not taken: a Spike on its meaning, the meaning being given and not in doubt. Decided by the developer on 2026-12-31 (as filed)."
+noted = 2026-12-31 07:02:47+00:00
+side = "project"
+about = [
+    "approver",
+    "configuration",
+]
+supersedes = [
+    "S-0404#3",
+]

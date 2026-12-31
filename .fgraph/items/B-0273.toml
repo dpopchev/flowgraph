@@ -13,6 +13,11 @@ agent = "haiku-b0273"
 commit = "664162dcf"
 filed_during = "S-0408"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0273 on 2026-12-31 in the checkout of main at 664162dcf, two runs, the checkout clean before and after. Run 1, make test K=test_land_tagged_undelivered: exit 0, pytest printed \"8 workers [7 items]\", then \"7 passed in 50.91s\" and \"[DONE] tests passed -- reports in local/cache/pytest/last-run/\"; the seven are the tests of tests/functional/test_land_tagged_undelivered.py, and the printed recipe of the same line holds -k \"test_land_tagged_undelivered\". With the workers of make test no count of deselected tests is printed, so the 7 items collected are the evidence that no other test ran. This also answers the doubt of the draft: the name in the steps of the Bug matches the tests of that file. Run 2, make -n test with no K: the recipe is the pytest call with the coverage reports, -n 8, --dist worksteal and -m \"not integration\", with no -k in it, so the whole suite runs as before; the suite itself was not run again, the gate of the landing having run it. Logs under the scratch folder of the session, b0273/run."
+on = 2026-12-31 19:36:48+00:00
+
 [criterion]
 observed = "make test K=test_land_tagged_undelivered in a checkout of flowgraph collects and runs the whole suite, about 13700 tests on 8 workers with coverage, as make test with no K does. mk/python.mk reads no variable K: its target test calls pytest with the reports, the workers and the marker alone."
 expected = "make test K=test_land_tagged_undelivered runs the tests whose name matches test_land_tagged_undelivered and no other, and ends with its tests passed line; make test with no K runs the whole suite, as before."

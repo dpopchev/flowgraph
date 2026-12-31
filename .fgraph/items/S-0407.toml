@@ -74,3 +74,15 @@ about = [
     "gate",
     "pull-request",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "What the work of S-0407 left unproven, from the hand-back of lane sonnet-s0407 on 2026-12-31, landed at 4dc90ca35. The warning lines added to the examples of docs/reference.md are run by no test: they come from reading which keys each example sets. Red was not seen for every new test: the tests of a refusal and of the plan of a release, and of a landing whose pull request is not yet merged, cannot fail while the trigger is the landed or the tagged line of the standard output; the tests of the gate set and of the steps set were seen failing against a first warning that had no condition, and the others ran under -x, so only the first failure before the code was observed. README.md and docs/quickstart.md write their example of a landing as fgraph land with 2>&1, since the tests of those two pages read the standard output alone and the warning is on the error output. The lane ran make check before its last commit: 13753 passed, exit 0."
+noted = 2026-12-31 17:14:05+00:00
+side = "project"
+about = [
+    "landing",
+    "release",
+    "gate",
+    "delivery",
+]

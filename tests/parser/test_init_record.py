@@ -173,8 +173,11 @@ def test_passes_the_refusal_of_git_on_as_it_was() -> None:
         init(Effects(), inside_git=True, refuses="commit")
 
 
+LAST = "fgraph delivery prints what each move of the record runs\n"
+
+
 def test_says_the_record_it_made() -> None:
-    assert init(Effects(), inside_git=False).out == "record: /work/.fgraph\n"
+    assert init(Effects(), inside_git=False).out == f"record: /work/.fgraph\n{LAST}"
 
 
 NAMED = CWD / ".dpopchev"
@@ -188,7 +191,7 @@ def test_makes_the_folder_the_key_names() -> None:
 
 def test_says_the_folder_the_key_names() -> None:
     said = init(Effects(), inside_git=False, find_named=lambda _: NAMED)
-    assert said.out == "record: /work/.dpopchev\n"
+    assert said.out == f"record: /work/.dpopchev\n{LAST}"
 
 
 def test_asks_the_key_for_the_directory_it_runs_in() -> None:

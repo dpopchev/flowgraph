@@ -19,6 +19,9 @@ from flowgraph.store.store import OpenStore, Store
 # The folder beside the record that holds the inbox and the snapshot of the tracker.
 LOCAL = "local"
 
+# The last line init says: the read of what each move of the record it made runs.
+DELIVERY = "fgraph delivery prints what each move of the record runs\n"
+
 
 def holding(store: Store, change: IgnoreChange | None) -> Store:
     """The store whose changed files hold the .gitignore too, when it was clean before.
@@ -90,8 +93,9 @@ def init_record(
         if work_tree is not None:
             change = work_tree.ignore_folder(record.parent / LOCAL)
             store = holding(store, change)
-        return said_of(change, commit_written(written, store, record, open_git, make_config("")))
+        said = said_of(change, commit_written(written, store, record, open_git, make_config("")))
     except GitError:
         store.restore_files()
         remove_dir(record)
         raise
+    return replace(said, out=said.out + DELIVERY)

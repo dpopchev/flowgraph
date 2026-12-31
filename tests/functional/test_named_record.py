@@ -199,7 +199,8 @@ class TestInitWithTheKeySet:
 
     def test_init_names_the_folder_it_makes(self, keyed: Path, repo: FakeGit) -> None:
         outcome = naming(["init"], keyed, repo)
-        assert (outcome.status, outcome.out) == (0, f"record: {keyed / NAMED}\n")
+        last = "fgraph delivery prints what each move of the record runs\n"
+        assert (outcome.status, outcome.out) == (0, f"record: {keyed / NAMED}\n{last}")
 
     def test_init_makes_the_record_in_the_folder_and_no_fgraph_folder(
         self, keyed: Path, repo: FakeGit

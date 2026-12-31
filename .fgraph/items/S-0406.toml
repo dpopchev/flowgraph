@@ -38,12 +38,13 @@ commit = "78c06407cd4c42ab313a4d7cee9d00cd50221b51"
 
 [[tasks]]
 id = "T-2358"
-state = "backlog"
+state = "started"
 title = "Name fgraph delivery in the last line of fgraph init"
 description = "fgraph init ends its standard output with the line \"fgraph delivery prints what each move of the record runs\", after the line of the gitignore when there is one. A refused init prints nothing on standard output, as now, and what init does with the .gitignore is unchanged (S-0366#2). The change is in src/flowgraph/parser/init.py. The new tests/functional/test_init_delivery.py holds invariant 1 of S-0406, with and without the line of the gitignore, seen failing first. The tests that pin what init prints take the line: tests/parser/test_init_record.py, tests/functional/test_init_gitignore.py, tests/functional/test_init_dir.py, tests/functional/test_init_record.py, tests/functional/test_init_refused.py, tests/functional/test_named_record.py. The pages that show the output of init take the line in each example: README.md, docs/quickstart.md, docs/agents.md, docs/guides/plan-and-deliver.md, docs/guides/in-sync-with-the-code.md, docs/guides/knowledge-and-decisions.md, docs/guides/teams-and-releases.md, docs/guides/vocabulary-and-business-model.md, docs/guides/working-with-ai-agents.md, docs/reference.md, docs/domain-model.md. As the last Task of S-0406 it also names the files of T-2357, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/across/delivery_moves.py, src/flowgraph/parser/arguments.py, src/flowgraph/parser/said.py, src/flowgraph/parser/locked.py, src/flowgraph/parser/views.py, tests/functional/test_delivery.py, tests/parser/test_help.py. Out of bounds: a change to what init writes, to its refusals or to its handling of the gitignore; a warning at a landing or a release, which is S-0407."
 check = "PYTEST_ADDOPTS=tests/functional/test_init_delivery.py make test-quick"
 expected_output = "changed: src/flowgraph/parser/init.py, whose standard output ends with a line that names fgraph delivery"
 created = 2026-12-31 13:15:34+00:00
+started = 2026-12-31 13:23:18+00:00
 
 [[knowledge]]
 kind = "finding"

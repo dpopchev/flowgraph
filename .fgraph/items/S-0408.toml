@@ -40,3 +40,14 @@ description = "The paragraph on the tool land of docs/agents.md gains one senten
 check = "grep -q \"a landing that makes its tag\" docs/agents.md"
 expected_output = "changed: docs/agents.md, whose paragraph on the tool land says that a landing that makes its tag answers the two warnings of the tool release"
 created = 2026-12-31 17:31:36+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of the Tasks of S-0408, by haiku-s0408 on main at 2bc06ed86 on 2026-12-31, agreed by the coordinator: two Tasks, T-2361 and T-2362, the Story still low. The sample was one check added to src/flowgraph/said_warnings.py for a landing whose standard output holds a tagged line, with a new test file of six tests: make test in a sample clone gave 13753 passed, none failed, and no existing test changed; the check of T-2361 exits 2 on main and 0 with the sample. Under delivery.install_at = release with delivery.install set the warning stays silent, since it reads the key and not what ran, which is the case of B-0271. Changed by the coordinator from the draft: the check of T-2362 is a grep of docs/agents.md and not a test in the file of T-2361, whose check would already pass at the start of T-2362. Not covered by a criterion and not drafted: a landing under delivery.tag = feature-close, which the description names and the Given does not, and a landing whose tag or push of the tag is refused, which prints an error and no tagged line, so no warning. Not run: the check of T-2362 as a Task, make check on the sample. Log of the suite under the scratch folder of the session, s0408."
+noted = 2026-12-31 17:31:47+00:00
+side = "project"
+about = [
+    "landing",
+    "release",
+    "delivery",
+]

@@ -14,6 +14,11 @@ agent = "haiku-u0159"
 commit = "e676392e2"
 filed_during = "U-0158"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-u0159 on main at e676392e2, one run, from the source of the checkout, in a throwaway repository with development.enabled true, development.driver agent, development.parallel 5 and limits.started left out, a Feature F-0001 holding S-0001 with a Task and a complexity. fgraph goal F-0001 exits 0 and prints \"... it hands each whole work item to one subagent, at most 3 at once as limits.started says. ...\", the line as before. The section on fgraph goal of docs/reference.md, read by the runner and by the coordinator at its lines 5499 to 5501, says \"The ids, development.parallel, limits.started and the hours come from the record and the option; the rest is fixed text.\""
+on = 2026-12-31 08:54:13+00:00
+
 [criterion]
 given = "The page docs/reference.md, whose section on fgraph goal says the ids, development.parallel and the hours come from the record and the option"
 when = "The developer runs fgraph goal of a Feature in a record with development.parallel set to 5 and limits.started left out"

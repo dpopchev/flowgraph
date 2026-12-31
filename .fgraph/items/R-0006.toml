@@ -13,4 +13,4 @@ filed_during = "S-0404"
 [criterion]
 trigger = "Under tracker.approver = agent a session pushes a plan not yet agreed, and its counterparts appear in the tracker"
 impact = "The counterparts are seen by the team at once and are taken back only in the tracker, never by a git revert"
-response = "The key is developer by default and the developer alone sets it, the tool config_set of fgraph mcp refusing it; when a session pushes, before a landing alone or after each batch of adds, is open on S-0404"
+response = "A repository whose tracker is shared and whose plans are to stay local sets tracker.approver = developer, on the command line, the tool config_set of fgraph mcp refusing the key; with the key left out a session pushes, and it pushes only when a landing is refused for a work item with no counterpart (the Decision on S-0404 that settles S-0404#2)"

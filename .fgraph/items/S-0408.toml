@@ -18,6 +18,11 @@ depends_on = [
 ]
 filed_during = "S-0407"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-s0408 on 2026-12-31 with the fgraph of main at 49a6d3735, three runs in throwaway repositories, each landing exiting 0. Invariant 1: with the development on, delivery.tag = close and neither delivery.install nor delivery.push set, the landing printed \"landed S-0001 at 7b8999b\", its run line and \"tagged v0.1.0 at 7b8999b\" on the standard output, and on the error output \"fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND\", then \"fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND\" and \"fgraph: warning: main and the tag were not pushed: push: off -- fgraph config set delivery.push true\", each once; the tag v0.1.0 stood in the repository. Invariant 2: with delivery.install \"make install\", delivery.push true and a bare remote as origin, the landing printed landed, pushed main to origin, tagged v0.1.0, pushed v0.1.0 to origin and installed: make install passed, and its error output held the warning of the gate alone, no warning of the install or of the push. Invariant 3: under delivery.tag = none with neither key set the landing printed landed and its run line, no tagged line, and its error output held the warning of the gate alone. The warning of the gate is of S-0407, no gate being set in the three records. Two attempts refused before any landing, one with no message and one whose main tracked no remote branch, were setup errors of the run and are not counted. Logs under the scratch folder of the session, s0408/run."
+on = 2026-12-31 18:24:10+00:00
+
 [criterion]
 given = "A record with the development on, delivery.tag = close and neither delivery.install nor delivery.push set"
 when = "The developer lands a standalone work item"

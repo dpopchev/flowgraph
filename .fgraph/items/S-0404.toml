@@ -1,0 +1,23 @@
+id = "S-0404"
+state = "backlog"
+title = "A session pushes the record to the tracker where tracker.approver is agent, and nowhere else"
+description = "From the inbox note of the session of tech-base of 2026-12-30, forwarded from the inbox of the global instructions, filed as its sender wrote it. A coordinator under development.approver = agent and delivery.approver = agent lands and tags by itself, and no key delegates fgraph tracker push: no key of who runs it, no tool of fgraph mcp. Under development.merge = pull-request with tracker.name set, fgraph land refuses a work item with no counterpart, so every item filed since the last push holds its landing until the developer types the push. Seen in tech-base on 2026-12-30 on fgraph 0.79.0: three work items ready to land held all three places of development.parallel = 3, nothing could start, and the whole flow waited on one push. Wanted: a key tracker.approver, agent or developer, developer by default, beside development.approver and delivery.approver; held by the tool config_set of fgraph mcp as the other tracker keys are (S-0378#1, S-0380#1), so the developer alone sets it; under agent a tool tracker_push of fgraph mcp pushes, under developer it refuses with the key named. A repository that sets nothing keeps the behavior of today. Until then the developer types fgraph tracker push after each batch of adds. Left out: the words of the fgraph skill on who pushes, filed in the record of the global instructions as its S-0117, which waits for this key. The line Broken today of the note is kept here and is no Bug of its own, its expected being this Story; the example it marks kept is the third invariant and no Upkeep of its own. Examples: Landing of an item with no counterpart, under tracker.approver = agent; Same landing, under tracker.approver = developer."
+about = [
+    "tracker",
+    "configuration",
+    "counterpart",
+    "mcp-server",
+]
+complexity = "medium"
+created = 2026-12-31 06:51:43+00:00
+
+[criterion]
+given = "A record with tracker.name set, under development.merge = pull-request, that holds a work item with no counterpart in the tracker"
+when = "A session calls the tool tracker_push of fgraph mcp, then runs fgraph land of that work item"
+invariants = [
+    "under tracker.approver = developer (the default) no session runs fgraph tracker push",
+    "mcp__fgraph__config_set refuses tracker.approver",
+    "Under tracker.approver = developer, or with the key left out, the tool refuses with the key named, nothing is pushed, and fgraph land exits 2 with ID cannot land through a pull request: it has no counterpart in the tracker -- run fgraph tracker push first, as before",
+    "Under tracker.approver = agent the counterpart of the work item is created, then fgraph land prints pushed BRANCH to REMOTE and opens its pull request",
+    "fgraph config show lists tracker.approver, developer by default, and fgraph config set tracker.approver agent on the command line sets it",
+]

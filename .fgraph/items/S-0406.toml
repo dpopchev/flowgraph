@@ -39,3 +39,14 @@ description = "fgraph init ends its standard output with the line \"fgraph deliv
 check = "PYTEST_ADDOPTS=tests/functional/test_init_delivery.py make test-quick"
 expected_output = "changed: src/flowgraph/parser/init.py, whose standard output ends with a line that names fgraph delivery"
 created = 2026-12-31 13:15:34+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of the Tasks of S-0406, by sonnet-s0406 on main at 9a9f9eb4d (fgraph 0.80.0) on 2026-12-31, agreed by the coordinator: two Tasks, T-2357 and T-2358. One whole suite in its sample clone gave 15 failed and 13711 passed, the 15 being the 9 tests that pin what fgraph init prints and 6 tests of the help, of the commands no tool serves and of the headings of the reference page; 12 files of doc and help tests passed (419) once the sample held the lines; both checks exit 2 on main. Not run: the suite on untouched main, the tests of the two Tasks, make check on the sample, a commit with the development off, any landing or release through a pull request. What the source runs beyond the rehearsal of F-0064: with the development off a release still bumps, tags, pushes and installs, a landing is refused and no gate runs; the gate at a commit runs through fgraph commit alone, on the last open Task of a work item that is not blocked; a pull request already merged on the remote completes with no gate; under delivery.main = pull-request main is pushed at neither point of a landing; delivery.tag = feature-close tags the close of a Feature alone and close a standalone work item too; under development.mode = trunk no landing exists, delivery.tag never applies and the install runs at a release alone. Invariant 4 was reworded before the start, the push being true or false and holding no command. No invariant covers the trunk; T-2357 holds it in its description and its tests. No command or parser was named delivery, and src/flowgraph/development/delivery.py holds the pushes and the tag of a landing."
+noted = 2026-12-31 13:15:51+00:00
+side = "project"
+about = [
+    "delivery",
+    "gate",
+    "configuration",
+]

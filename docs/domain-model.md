@@ -1436,16 +1436,17 @@ text only, the line and its newline.
 
 The line holds, in this order: the Features and their end state, each with its own
 `fgraph show F-ID lists` the ids as `a`, `a and b` or `a, b and c` `completed`; the bound, `or stop after N hours`; the
-coordinator, one whole work item handed to one subagent, at most `development.parallel` at once,
-or as many as can start, `limits.started` holding, when `development.parallel` sets no limit; and the halt, the goal is met
-as well when the session prints `[HALT] <id>: <the decision needed>` on a change to a criterion,
+coordinator, one whole work item handed to one subagent, at most the smaller of
+`development.parallel` and `limits.started` at once, the key of the smaller named, or as many as
+can start when neither sets a limit; and the halt, the goal is met as well when the session prints
+`[HALT] <id>: <the decision needed>` on a change to a criterion,
 a Task or the scope of a work item, or a removal, that the developer has not agreed. It says
 nothing of models, review, landing or findings: that protocol stays in the skill of the
 coordinator.
 
-From the record come the ids of the Feature and of its work items in Backlog and
-`development.parallel`; from the option come the hours, 8 by default. Everything else is fixed
-text.
+From the record come the ids of the Feature and of its work items in Backlog,
+`development.parallel` and `limits.started`; from the option come the hours, 8 by default.
+Everything else is fixed text.
 
 It is refused, exit 2, naming why: for a record whose development is off, naming
 `development.enabled`; for one whose driver is a developer, naming `development.driver`; each

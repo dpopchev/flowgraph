@@ -1,0 +1,16 @@
+id = "F-0064"
+state = "backlog"
+title = "A record shows what each of its moves runs to deliver, and says where a step is off"
+description = "A record just made by fgraph init has no gate, no push, no tag and no install, and no landing and no release says that one is off: a rehearsal on fgraph 0.80.0 on 2026-12-31 (sonnet-cicd, two throwaway repositories) landed and released a work item that checked, pushed and installed nothing, with no line of it but tests off, pushed off and installed off in fgraph show. With the keys set the same run showed where each half closes: development.gate runs at the commit of the last Task and at every landing and at no release; delivery.install runs at a landing and at a release, or at a release alone; the tag is made by fgraph release, or by the landing that closes where delivery.tag names the close. Asked by the developer on 2026-12-31 (fgraph after init should always have a plan of its delivery and the targets that close the cycle, at a landing or at a release) and agreed on 2026-12-31 (go). Left out: setting a gate or an install for the developer, and the Makefile targets that the commands name, which the bootstrap of the global instructions owns. Not taken: fgraph init setting make check and make install and filing a first work item itself (seed), since fgraph knows no language and every record would start with an item it did not ask for."
+about = [
+    "delivery",
+    "gate",
+    "landing",
+    "release",
+    "configuration",
+]
+created = 2026-12-31 12:53:18+00:00
+criteria = [
+    "The developer reads in one command what the commit of a last Task, a landing and a release of the record run, and which steps are off",
+    "A landing with no gate and a release with no install say so as they end",
+]

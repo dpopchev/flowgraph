@@ -1,0 +1,23 @@
+id = "S-0406"
+state = "backlog"
+title = "fgraph delivery prints what each move of the record runs, and fgraph init names it"
+description = "A developer who makes a record learns only from fgraph config show, key by key, what a landing and a release of it will run; nothing puts the moves side by side, and fgraph init says nothing of them. This Story adds the read and the one line of the init that names it. It reads the configuration and writes nothing. The steps it names are those the rehearsal of F-0064 observed on fgraph 0.80.0: the gate at the commit of a last Task and at a landing; the merge, the push, the tag where delivery.tag names the close, and the install under landing-and-release at a landing; the bump, the tag, the push and the install at a release. Assumed, checked by the draft of its Tasks: no command of fgraph is named delivery yet, and how many tests pin what fgraph init prints. Left out: a warning at a landing or a release, which is the other Story of F-0064."
+parent = "F-0064"
+realizes = 1
+about = [
+    "delivery",
+    "gate",
+    "configuration",
+]
+complexity = "medium"
+created = 2026-12-31 12:53:31+00:00
+
+[criterion]
+given = "A git repository with no record"
+when = "The developer runs fgraph init, then fgraph delivery"
+invariants = [
+    "fgraph init ends with one line that names fgraph delivery",
+    "Right after the init, the development being off, fgraph delivery says that no landing exists until development.enabled is true, and exits 0",
+    "With development.enabled true and nothing else set it prints one line per move, the commit of a last Task, a landing and a release, and each step that is off reads off with the command that sets it, as gate: off -- fgraph config set development.gate COMMAND",
+    "With development.gate, delivery.push and delivery.install set each step reads its command and no line reads off for them, and under delivery.install_at = release the line of the landing holds no install",
+]

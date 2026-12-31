@@ -40,3 +40,15 @@ description = "A fgraph release that makes its tag writes on its error output \"
 check = "PYTEST_ADDOPTS=tests/functional/test_release_undelivered.py make test-quick"
 expected_output = "changed: src/flowgraph/said_warnings.py, which writes on the error output of a release with no install or no push the warning of each"
 created = 2026-12-31 15:24:57+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of the Tasks of S-0407, by sonnet-s0407 on main at 76c532693 on 2026-12-31, agreed by the coordinator: two Tasks, T-2359 and T-2360, the warnings on the error output in the form fgraph: warning: and before any error line. Three whole suites in sample clones: the warnings on the standard output gave 67 failed in 35 files; on the error output, appended, 27 failed in 16 files; on the error output before the error lines, the form taken, 20 failed and 13717 passed in 14 files, all 20 from the warning of a landing and none from that of a release. Before the error lines because the tool of fgraph mcp answers the last line of the error output of a run that exits non-zero as its refusal, which was read from the code and not run. No one helper of the tests answers most of the 20; a constant in tests/tracker/landing.py holds the line. Invariants 1, 2 and 4 were reworded before the start to name the error output and to say what stays as before, since a run that exits 2 ends with its error and a new line is itself something written. Which moves warn: a landing that completes with no gate, a pull request already merged included; a landing whose install or last push fails, before the error; a release with the development off. None: a pull request opened or still open, a landing refused after its merge, the trunk, the plan of a release, a refusal, a release whose push of the tag is refused. Not run: the suite on untouched main, the suite with the lines added to the pages, the tests of the two Tasks, make check on the form taken, any call of the tools land or release; the list of pages comes from reading, not from a failing test. Logs under the scratch folder of the session, s0407."
+noted = 2026-12-31 15:25:18+00:00
+side = "project"
+about = [
+    "landing",
+    "release",
+    "gate",
+    "delivery",
+]

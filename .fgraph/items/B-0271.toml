@@ -34,3 +34,14 @@ description = "Under delivery.install_at = release with delivery.tag close or fe
 check = "PYTEST_ADDOPTS=tests/functional/test_delivery_tagging_landing.py make test-quick"
 expected_output = "changed: src/flowgraph/across/delivery_moves.py, whose line of the landing under delivery.install_at = release with a tag set ends with the install"
 created = 2026-12-31 18:32:47+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of the Tasks of B-0271, by sonnet-b0271 on main at 8ad4fe7d0 on 2026-12-31, agreed by the coordinator: two Tasks, T-2363 and T-2364, the Bug still medium. The defect was reproduced on main from the steps of the Bug: the landing printed tagged v0.1.0 and pushed v0.1.0 to origin and no installed line, fgraph release --yes exited 2 with nothing is completed since v0.1.0, and fgraph show read installed no; with the sample the landing ended installed: make install passed and show read installed yes. The sample runs the install of a release from the landing that made the tag, so the install is kept once for the tag and every work item the tag holds reads installed yes, an earlier Story of a closed Feature among them; a progress line would mark the last item alone. The install follows from a tag made, so feature-close is covered too, and it runs after the tag made after the carry under delivery.main = pull-request as well. The install of a landing pushes nothing of its own, since the landing pushes last. With the source changes of the sample the whole suite gave 13760 passed and none failed, at load 4.57. T-2364 changes the line of fgraph delivery, which narrows the fourth invariant of the completed S-0406: under delivery.install_at = release the line of the landing holds no install only where no tag is set, the case its test sets; taken into this Bug, since the line would say a falsehood once the landing installs, and B-0271 was added with no amends. The warnings of S-0408 need no change: they read the keys, and their silence with an install set is right once the install runs. Left as it is: the purpose text of the key that fgraph init writes, landing-and-release or release alone. Related and not changed: B-0199#2, a landing installs nothing and a release does, holds for this repository, whose landings make no tag. Not run: make check on the sample, a landing that closes a Feature, the docs changes."
+noted = 2026-12-31 18:32:59+00:00
+side = "project"
+about = [
+    "delivery",
+    "landing",
+    "release",
+]

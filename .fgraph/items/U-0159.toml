@@ -19,10 +19,12 @@ then = "The line reads at most 3 at once as limits.started says, as before, and 
 
 [[tasks]]
 id = "T-2356"
-state = "started"
+state = "completed"
 title = "Name limits.started in the section on fgraph goal of the reference page"
 description = "Changes docs/reference.md alone, one sentence of its section on fgraph goal (near its line 5499 on main at 75a5e7f64): the sentence that the ids, development.parallel and the hours come from the record and the option names limits.started after development.parallel, each key in its code marks as the page writes them, and reads: The ids, development.parallel, limits.started and the hours come from the record and the option; the rest is fixed text. The sample output of the section, at most 3 at once as development.parallel says, stays, and no other line of the page changes. The draft of haiku-u0159 of 2026-12-31 on a clone at 75a5e7f64: the check exits 1 on main and 0 with the sentence corrected; the 20 test files that read the page pass with it, the tests of the readme run alone, since under the load of other runs their setup timed out; the whole suite was not finished. Read only: src/flowgraph/goal/model.py. Out of bounds: docs/domain-model.md, which U-0158 corrects; the line fgraph goal prints."
 check = "tr -s '[:space:]' ' ' < docs/reference.md | grep -q -F 'ids, `development.parallel`, `limits.started` and the hours come from the record'"
 expected_output = "docs/reference.md says, in its section on fgraph goal, that the ids, development.parallel, limits.started and the hours come from the record and the option"
 created = 2026-12-31 07:29:18+00:00
 started = 2026-12-31 08:31:43+00:00
+completed = 2026-12-31 08:44:13+00:00
+commit = "09cc1c905c6f2bd742e47297c5cfebbd2af6e6a9"

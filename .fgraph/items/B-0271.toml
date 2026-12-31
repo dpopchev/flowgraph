@@ -15,6 +15,11 @@ completed = 2026-12-31 19:05:43+00:00
 agent = "sonnet-b0271"
 commit = "ea4d11012"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0271 on 2026-12-31 with the fgraph of main at ea4d11012, two runs of the steps of the Bug in throwaway repositories with a bare remote as origin and a Makefile whose install target appends one line to a log. Run 1, delivery.tag = close and delivery.install_at = release: the landing exited 0 and printed \"landed S-0001 at 0865dca\", its run line, \"pushed main to origin\", \"tagged v0.1.0 at 0865dca\", \"pushed v0.1.0 to origin\" and \"installed: make install passed\", its error output empty; the install log held no file before the landing and one line after it; fgraph show read tagged yes v0.1.0, pushed yes and installed yes; fgraph release --yes after it exited 2 with \"nothing is completed since v0.1.0: no release -- complete a work item first\", as the steps name, and the log still held one line. Run 2, delivery.tag = none and delivery.install_at = release: the landing exited 0 and printed landed, its run line and pushed main to origin, no installed line and no install log; show read tagged no and installed no; after a verify, fgraph release --yes exited 0 and printed \"pushed main to origin\", \"tagged v0.1.0 at 421b907\", \"pushed v0.1.0 to origin\" and \"installed: make install passed\", the log holding one line, and show read tagged yes v0.1.0 and installed yes. Logs under the scratch folder of the session, b0271/run."
+on = 2026-12-31 19:07:47+00:00
+
 [criterion]
 observed = "The landing of a standalone work item under delivery.tag = close and delivery.install_at = release runs the gate, tags main with v0.3.0 and does not run delivery.install. fgraph release --yes after it prints \"fgraph: error: nothing is completed since v0.3.0: no release -- complete a work item first\". fgraph show of the work item reads installed no, and no move of fgraph runs the install of that version."
 expected = "The landing that makes the tag ends by running delivery.install and prints \"installed: make install passed\", and fgraph show of the work item reads installed yes. Under delivery.tag = none and delivery.install_at = release a landing runs no install and fgraph release --yes runs it, as before."

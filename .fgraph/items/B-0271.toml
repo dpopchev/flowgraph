@@ -55,3 +55,14 @@ about = [
     "landing",
     "release",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "What the work of B-0271 left unproven, from the hand-back of lane sonnet-b0271 on 2026-12-31, landed at ea4d11012. No test runs a tag made after the carry whose push is refused: the code installs there, as B-0225#4 rules for a release, and the case was not listed in T-2363. At the tag made at the merge a refused push of the tag still raises before the completion, as before, so nothing is installed until fgraph land run again takes it up, and that rerun is not tested either. Red was seen for 7 of the 10 tests of tests/functional/test_land_tag_install.py and for 3 of the 4 of tests/functional/test_delivery_tagging_landing.py; the others say where no install runs and passed before the change. src/flowgraph/command/land.py is at 250 of the 250 lines the line check allows, so its next change needs a split of the module first. The four standing lines the landing named are kept: B-0219#2, S-0336#3 and B-0225#4 hold as written; S-0337#3 holds for what it rules, while its reason speaks of one carry that holds the note of the install, and the note of a tag made after the carry is outside that carry and waits on main for fgraph record push, as it does for a release. The lane ran make check before its last commit: 13774 passed, exit 0."
+noted = 2026-12-31 19:06:08+00:00
+side = "project"
+about = [
+    "delivery",
+    "landing",
+    "release",
+]

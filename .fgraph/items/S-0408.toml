@@ -1,5 +1,5 @@
 id = "S-0408"
-state = "started"
+state = "completed"
 title = "A landing that tags warns of the install and the push that are off, as a release does"
 description = "Found by the draft of S-0407 on 2026-12-31: S-0407 gives the warning of the install and of the push to fgraph release alone, so in a record where the landing itself makes the tag, under delivery.tag = close or feature-close, a version is tagged with nothing installed and nothing pushed and no line says it, and fgraph release after it has nothing to tag and says nothing either. A developer of such a record never meets the warnings F-0064 was agreed for. It waits for S-0407, whose warnings and their place on the error output it reuses. Under delivery.install_at = release the install of such a landing is B-0271. Left out: the gate warning of a landing, which is S-0407."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2026-12-31 15:25:31+00:00
 started = 2026-12-31 17:31:51+00:00
+completed = 2026-12-31 18:20:59+00:00
 agent = "haiku-s0408"
+commit = "49a6d3735"
 depends_on = [
     "S-0407",
 ]

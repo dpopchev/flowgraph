@@ -4470,6 +4470,14 @@ development too.
   record and git are those of a landing with a gate. The text is
   `unchecked_warning` of `src/flowgraph/across/delivery_moves.py`, added by
   `with_warnings` of `src/flowgraph/said_warnings.py`.
+- A release that makes its tag writes the same way `fgraph: warning: nothing
+  was installed: install: off -- fgraph config set delivery.install COMMAND`
+  with no `delivery.install`, then `fgraph: warning: main and the tag were
+  not pushed: push: off -- fgraph config set delivery.push true` with
+  `delivery.push` false, before any error line, with the development off too;
+  the plan, a refusal and a record-pull-request left open say neither
+  (S-0407). The text is `undelivered_warnings` of
+  `src/flowgraph/across/delivery_moves.py`.
 - `development.driver` names who drives the development, `developer` by default
   or `agent`: the enum `Driver` (`src/flowgraph/record/layers.py`), a value of the
   development and held as written with it off. `fgraph goal` (S-0117) and the

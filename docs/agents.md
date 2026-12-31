@@ -101,6 +101,12 @@ line `fgraph: warning: nothing was checked: gate: off -- fgraph config set devel
 COMMAND` in a second text of the result, the landing still ok (S-0407). A landing that exits
 non-zero is refused with its error line, not with this one.
 
+The tool release, of a release that makes its tag, answers the same way, in a second text of the
+result, `fgraph: warning: nothing was installed: install: off -- fgraph config set
+delivery.install COMMAND` where `delivery.install` is not set and `fgraph: warning: main and the
+tag were not pushed: push: off -- fgraph config set delivery.push true` where `delivery.push` is
+false (S-0407). The plan of a release says neither.
+
 ## Commands no tool serves
 
 Each command of fgraph that no tool serves is one line below, with the reason it stays on the

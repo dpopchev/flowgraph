@@ -5721,11 +5721,22 @@ fgraph release
 
 fgraph release --yes
 # tagged v0.2.0 at 3becb1b
+# fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND
+# fgraph: warning: main and the tag were not pushed: push: off -- fgraph config set delivery.push true
 
 git tag -n1
 # v0.1.0          release v0.1.0
 # v0.2.0          release v0.2.0
 ```
+
+A release that makes its tag says on the error output what it did not deliver,
+with the development on or off: where `delivery.install` is not set,
+`fgraph: warning: nothing was installed: install: off -- fgraph config set
+delivery.install COMMAND`, and where `delivery.push` is false, `fgraph:
+warning: main and the tag were not pushed: push: off -- fgraph config set
+delivery.push true`, in that order and before any error line of the run. The
+exit status, standard output and the tag are as with both set. The plan, a
+refusal and a release left waiting for its record-pull-request say neither.
 
 With two Stories completed since the last tag, the plan names both, in the plural of their kind:
 
@@ -5768,6 +5779,8 @@ fgraph release --yes
 
 fgraph release --yes --approved
 # tagged v0.2.0 at 3becb1b
+# fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND
+# fgraph: warning: main and the tag were not pushed: push: off -- fgraph config set delivery.push true
 ```
 
 A throwaway repository does not set the key, so a command written for it holds
@@ -5812,6 +5825,8 @@ answer is still yours to keep with `fgraph verify`, yes or no:
 fgraph release --version v0.1.0
 # tagged v0.1.0 at ff6066e
 # S-0001 is verified on the run of v0.1.0: keep the answer with fgraph verify S-0001 --yes TEXT or --no TEXT
+# fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND
+# fgraph: warning: main and the tag were not pushed: push: off -- fgraph config set delivery.push true
 ```
 
 A Story an earlier release let through that still holds no answer of
@@ -5855,6 +5870,7 @@ fgraph release --yes
 fgraph release
 # tagged v0.2.2 at 94959ae
 # pushed v0.2.2 to origin
+# fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND
 ```
 
 A version the project keeps in a file of its own, as `pyproject.toml`, is not
@@ -5902,6 +5918,8 @@ bump = "printf '%s\\n' {version} > VERSION"
 fgraph release --yes
 # bumped to 0.2.0 at 3becb1b
 # tagged v0.2.0 at 3becb1b
+# fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND
+# fgraph: warning: main and the tag were not pushed: push: off -- fgraph config set delivery.push true
 ```
 
 The tag a landing makes under `[delivery] tag` is not bumped: it bumps no
@@ -5953,6 +5971,7 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 fgraph release --yes
 # tagged v0.2.0 at 3becb1b
 # installed: make install passed
+# fgraph: warning: main and the tag were not pushed: push: off -- fgraph config set delivery.push true
 ```
 
 Under `pull-request` with `delivery.push = true`, a release that tags pushes
@@ -6030,6 +6049,7 @@ fgraph release --version v0.2.0
 # carried 2 commits of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 at 7c2e9f1
 # tagged v0.2.0 at 7c2e9f1
 # pushed v0.2.0 to origin
+# fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND
 ```
 
 Under `delivery.approver = "developer"` the release is run with `--approved`,

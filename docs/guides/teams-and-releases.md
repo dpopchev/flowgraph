@@ -182,6 +182,7 @@ fgraph release --yes
 # pushed main to origin
 # tagged v0.1.0 at <sha>
 # pushed v0.1.0 to origin
+# fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND
 git ls-remote --tags --refs origin | cut -f2
 # refs/tags/v0.1.0
 ```

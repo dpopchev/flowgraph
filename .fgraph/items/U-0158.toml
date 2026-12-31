@@ -19,16 +19,13 @@ then = "The line reads at most 3 at once as limits.started says, as before, and 
 
 [[tasks]]
 id = "T-2355"
-state = "blocked"
+state = "started"
 title = "Correct the section on fgraph goal of the domain model page"
 description = "Changes docs/domain-model.md alone, in its section on fgraph goal (near its line 1439 on main at 160cae029). The words that the coordinator hands work at most development.parallel at once, or as many as can start, limits.started holding, when development.parallel sets no limit, become: at most the smaller of development.parallel and limits.started at once, the key of the smaller named, or as many as can start when neither sets a limit; the two keys keep their code marks as the page writes them. The sentence on what comes from the record (near 1447), which names development.parallel alone, names limits.started beside it. No printed line changes and no other passage of the page. The draft of haiku-u0158 of 2026-12-30 on a clone at 160cae029: the whole suite passes with the page corrected, and no test reads this passage. Read only: src/flowgraph/goal/model.py. Out of bounds: docs/reference.md, whose section on fgraph goal is not part of this Task; the line fgraph goal prints."
 check = "tr -s '[:space:]' ' ' < docs/domain-model.md | grep -q -F 'at most the smaller of'"
 expected_output = "docs/domain-model.md says, in its section on fgraph goal, that the coordinator hands work at most the smaller of development.parallel and limits.started at once, the key of the smaller named, and that both limits come from the record"
 created = 2026-12-31 06:31:08+00:00
 started = 2026-12-31 06:32:32+00:00
-since = 2026-12-31 07:29:05+00:00
-reason = "The commit of the last open Task is refused by development.gate = \"make check\": two runs of the full gate, 2 failed and 9 errors, then 48 errors in setup of tests/functional/test_readme.py and test_quickstart.py (subprocess setup, under load of the lanes beside). Named failures rerun alone in WT pass: 11 of 11. The change is docs/domain-model.md alone, its check exits 0. Edit left uncommitted in WT, the gate output kept. Needs the coordinator to rerun the gate or check the suite load."
-waiting_on = "coordinator"
 
 [[knowledge]]
 kind = "finding"

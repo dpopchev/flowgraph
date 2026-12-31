@@ -41,3 +41,16 @@ about = [
     "goal",
     "limit",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Filed as U-0159: the omission of limits.started in the section on fgraph goal of docs/reference.md, which U-0158#1 left open, is the Upkeep U-0159 and is no longer open here; the coordinator read the passage at its lines 5499 to 5500 on 2026-12-31. Filed on the word of the developer of 2026-12-31 (both)."
+noted = 2026-12-31 08:30:29+00:00
+side = "project"
+about = [
+    "goal",
+    "limit",
+]
+supersedes = [
+    "U-0158#1",
+]

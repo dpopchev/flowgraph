@@ -1,5 +1,5 @@
 id = "B-0271"
-state = "backlog"
+state = "started"
 title = "Under delivery.tag = close and delivery.install_at = release the landing that tags runs the install"
 description = "Found by the rehearsal of F-0064 on 2026-12-31 (sonnet-cicd, its third work item, tagged v0.3.0), not run again by the coordinator; the steps are those of that run, where two work items had landed before under other settings. The reference page says that under release a landing runs no install until a release that holds its commit has run it (docs/reference.md, near its line 5882); where the landing itself makes the tag no later release holds that commit, so the install is never run. Not taken: letting fgraph release run the install of a tag a landing made, which leaves a version tagged and not installed until a second command. Agreed by the developer on 2026-12-31 (go)."
 about = [
@@ -10,6 +10,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-31 12:54:03+00:00
+started = 2026-12-31 18:33:02+00:00
+agent = "sonnet-b0271"
 
 [criterion]
 observed = "The landing of a standalone work item under delivery.tag = close and delivery.install_at = release runs the gate, tags main with v0.3.0 and does not run delivery.install. fgraph release --yes after it prints \"fgraph: error: nothing is completed since v0.3.0: no release -- complete a work item first\". fgraph show of the work item reads installed no, and no move of fgraph runs the install of that version."

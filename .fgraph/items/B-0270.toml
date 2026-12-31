@@ -29,3 +29,15 @@ about = [
     "release",
     "approver",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The tag of a landing and the tag of fgraph release differ in a second way: under delivery.tag = close a landing tagged a Story that no fgraph verify had answered, while fgraph release in a record with delivery.tag = none refused with \"S-0001 not verified: no release -- run fgraph verify on each first\". Seen by the rehearsal of F-0064 on fgraph 0.80.0 on 2026-12-31 (sonnet-cicd), not run again by the coordinator. Whether a landing that tags should wait for an answer, which it cannot have before it lands, is not decided; the developer decides it with B-0270."
+noted = 2026-12-31 12:54:58+00:00
+mark = "open"
+side = "project"
+about = [
+    "landing",
+    "release",
+    "delivery",
+]

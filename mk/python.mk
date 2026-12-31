@@ -99,10 +99,14 @@ typecheck: ## Pyright over the configured paths
 	$(call log_done,pyright clean)
 
 # pytest exits 5 when it collects nothing -- a fresh layer before its first test:
-# warned through _log_line, never failed. Every other non-zero exit breaks.
+# warned through _log_line, never failed; with K set the same exit means the
+# selector matched nothing: a FAIL line through _log_line, exit 5. Every other
+# non-zero exit breaks.
 define _pytest
 	@rc=0; $(RUN) pytest $(1) || rc=$$?; \
-	if [ $$rc -eq 5 ]; then \
+	if [ $$rc -eq 5 ] && [ -n "$(K)" ]; then \
+	  $(call _log_line,$(RED),FAIL,no test matched K=$(K)) exit 5; \
+	elif [ $$rc -eq 5 ]; then \
 	  $(call _log_line,$(YELLOW),WARN,pytest collected no tests -- write the first test) \
 	elif [ $$rc -ne 0 ]; then exit $$rc; fi
 endef
@@ -125,14 +129,17 @@ $(LAST_RUN):
 	@mkdir -p $@
 	$(call log_warn,created $@/ -- the reports of the last make test$(comma) removed by make clean)
 
+# K=<expression> is pytest's -k, the selector the check of a Task of fgraph names.
+K ?=
+
 .PHONY: test
 test: | $(LAST_RUN) ## Pytest with doctests, coverage and the 10 slowest
-	$(call _pytest,$(TEST_REPORTS) -n $(TEST_JOBS) --dist worksteal -m "not integration")
+	$(call _pytest,$(TEST_REPORTS) -n $(TEST_JOBS) --dist worksteal -m "not integration" $(if $(K),-k "$(K)"))
 	$(call log_done,tests passed -- reports in $(LAST_RUN)/)
 
 .PHONY: test-quick
 test-quick: ## Pytest stopping at the first failure
-	$(call _pytest,-x -q)
+	$(call _pytest,-x -q $(if $(K),-k "$(K)"))
 	$(call log_done,quick tests passed)
 
 # The most milliseconds make bench allows for the median of each of the five

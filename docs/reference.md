@@ -5680,7 +5680,8 @@ claude mcp add fgraph -- fgraph mcp
 and the command that sets a step that is off. It reads the configuration alone: it writes
 nothing, takes no lock and exits 0. Each move is one line of its steps in the order the move
 names them: the commit holds the gate; the landing the gate, the merge, the push, the tag of
-`delivery.tag` and, unless `delivery.install_at` is `release`, the install; the release the
+`delivery.tag` and the install, which under `delivery.install_at = release` ends with
+`, when it tags` with a tag set and is no step with `delivery.tag = none`; the release the
 bump, the tag it makes, the push and the install, and no gate. A step that is off reads
 `off`, two dashes and the command that sets it:
 
@@ -5933,7 +5934,8 @@ release once its tag is made and, under `push = true`, pushed. On a pass the
 output ends with `installed: COMMAND passed`. A command that exits with another
 status than 0 is said loudly, on the error output, and undoes nothing: the
 landing or the tag stands, the output keeps its lines, and the command exits 2.
-A landing that passes keeps the line `installed: COMMAND` as a progress line of
+Under the default `install_at`, a landing that passes keeps the line
+`installed: COMMAND` as a progress line of
 the landed work item, which `fgraph show` lists under Progress, and commits it
 as `fgraph: note the install of S-0001` before the last push of `main`, so that
 push carries it. A release that passes keeps the install once for its tag, in
@@ -5948,12 +5950,25 @@ The key holds a command, so it is the developer's to set: `config_set` of the
 tools refuses it, as it refuses `delivery.bump`.
 
 `[delivery] install_at` says when the install runs: `landing-and-release`, the
-default, as above, or `release`. Under `release` a landing runs no install,
-prints no `installed:` line and keeps no progress line, and `fgraph show` of its
-work item answers `installed no`, with no such line under Progress, until a
-release that holds its commit has run the install: then it answers `installed
-yes`. A line noted at an earlier landing is not read under `release`. Any other
-value is refused with exit 2, naming the two. `config_set` of the tools refuses it as the developer's to set.
+default, as above, or `release`. Under `release` a landing that makes no tag
+runs no install, prints no `installed:` line and keeps no progress line, and
+`fgraph show` of its work item answers `installed no`, with no such line under
+Progress, until a release that holds its commit has run the install, or a later
+landing that tags: then it answers `installed yes`. A line noted at an earlier
+landing is not read under `release`. Any other value is refused with exit 2,
+naming the two. `config_set` of the tools refuses it as the developer's to set.
+
+A landing that makes its tag under `release`, which `delivery.tag` asks of it,
+runs the install itself once the tag is made, since no later release holds its
+commit. It prints `installed: COMMAND passed` and keeps the install once for
+that tag, as a release does, so `fgraph show` of every work item the tag holds
+answers `installed yes`; no progress line is kept. The note is committed as
+`fgraph: note the install of TAG` and the last push of `main` carries it. Under
+`delivery.main = pull-request` with `delivery.push = true` the tag is made after
+the carry, and the install after it: the note waits on `main` for `fgraph record
+push`. A tag left unmade there installs nothing. A failing install exits 2 with
+`fgraph: error: delivery.install = "COMMAND" exited with status N -- the landing
+stands` and keeps nothing.
 
 ```toml
 [delivery]

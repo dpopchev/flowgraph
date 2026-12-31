@@ -14,8 +14,9 @@ is pushed, with nothing written; run again once main holds the branch, the landi
 `[development] gate` names one command a landing runs while that merge is held, once the work
 item is checked to complete: a gate that fails drops the merge, so main is where it was.
 `[delivery] install` ends a landing: its command is run once the work item is completed
-(`flowgraph.command.land_install`), before the last push of main, so that push carries the
-progress line a pass leaves on the work item. A failing install undoes nothing.
+(`flowgraph.command.land_install`), before the last push of main, so that push carries what a
+pass keeps; under `delivery.install_at` release only a tagged landing installs. A failing
+install undoes nothing.
 
 `[delivery] push` pushes main to the branch it tracks twice: right after the merge, before anything
 of the record is written, and again as the last step of the landing, to carry the write that
@@ -50,10 +51,9 @@ from flowgraph.command.land_checks import (
     check_not_closed,
     tag_asked,
     tag_made,
-    tagged_after_carry,
     without_branch,
 )
-from flowgraph.command.land_install import installed_at_end
+from flowgraph.command.land_install import installed_at_end, tagged_then_installed
 from flowgraph.command.react import react
 from flowgraph.criterion import Decision, run_line
 from flowgraph.development import delivery
@@ -145,12 +145,12 @@ def land_item(
     branch, it lands as one taken up.
     The install of the delivery, when it names one, is run through run_gate before the last push of
     main, once the work item is completed and its worktree removed: its line ends the output, a
-    failure leaves the landing whole with the status 2 and a warning. Under the delivery main
+    failure leaves the landing whole, status 2 and a warning. Under the delivery main
     pull-request main is pushed at neither step, and under the push of the delivery the landing
     ends, after the install, with the line of its record carried by a record-pull-request
     (`flowgraph.command.land_record`); a carry refused there leaves the landing whole with the
     status 2 and an error line, as a failed install does. The tag of the landing waits for that
-    carry, made on the head of main once the remote main holds it (`tagged_after_carry`).
+    carry (`tagged_after_carry`); under `delivery.install_at` release the install follows a tag.
     """
     item_id = parse_work_item_id_of_any_kind(item, HELD_KINDS)
     text = work_item_id_text(item_id)
@@ -229,7 +229,8 @@ def land_item(
     if written.branch is not None:
         said += branch_started(written.branch, work_tree)
     cut = land_remote.cut(way, text, branch, pull, work_tree)
-    installed = installed_at_end(text, work_tree, run_gate, store, now, record, config)
+    tagged_at = sha if tags and not after_carry else None
+    installed = installed_at_end(text, tagged_at, landing, run_gate, record, config)
     installed = replace(installed, warning=cut.warning + installed.warning)
     out = opened + said + cut.out + at_merge + installed.out
     if pushes:
@@ -242,7 +243,8 @@ def land_item(
         return replace(installed, out=out)
     held = (record, config, carrier, now, wait)
     carried, on_remote = land_record.carried_at_end(text, sha, work_tree, *held)
-    tagged = tagged_after_carry(item_id, sha, landing, config, after_carry, on_remote)
+    after = (item_id, sha, after_carry, on_remote, landing)
+    tagged = tagged_then_installed(*after, run_gate, record, config)
     status = max(installed.status, carried.status, tagged.status)
     warning = installed.warning + carried.warning + tagged.warning
     return Said(out + carried.out + tagged.out, warning, status)

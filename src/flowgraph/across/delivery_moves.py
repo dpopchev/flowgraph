@@ -98,6 +98,24 @@ def _install(config: Config) -> str:
             assert_never(unreachable)
 
 
+def _install_of_landing(config: Config) -> list[str]:
+    """The install step of a landing, none where it never installs.
+
+    Under install_at release a landing installs when it tags, so no step with no tag set.
+    """
+    if config.delivery.install_at is not InstallAt.RELEASE:
+        return [_install(config)]
+    if config.delivery.tag is TagAt.NONE:
+        return []
+    match config.delivery.install:
+        case InstalledBy():
+            return [f"{_install(config)}, when it tags"]
+        case NotInstalled():
+            return [_install(config)]
+        case _ as unreachable:
+            assert_never(unreachable)
+
+
 def _warning(nothing: str, off: str) -> str:
     """The warning of a step that is off: what did not happen, and the command that sets it."""
     return f"fgraph: warning: {nothing}: {off}\n"
@@ -145,8 +163,7 @@ def _landing_line(config: Config) -> str:
         _push(config),
         _tag_of_landing(config),
     ]
-    if config.delivery.install_at is not InstallAt.RELEASE:
-        steps.append(_install(config))
+    steps += _install_of_landing(config)
     return _move("landing", steps)
 
 

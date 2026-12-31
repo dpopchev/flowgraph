@@ -199,7 +199,8 @@ class InstallAt(Enum):
     """When `delivery.install` runs; each is its word in the file.
 
     `landing-and-release` runs it at each landing and each release, as before the key;
-    `release` runs it at a release alone, so a landing installs nothing.
+    `release` runs it at a release, and at a landing that makes its tag, so a landing that makes
+    no tag installs nothing.
     """
 
     LANDING_AND_RELEASE = "landing-and-release"

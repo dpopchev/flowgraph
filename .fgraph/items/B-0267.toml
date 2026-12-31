@@ -14,3 +14,12 @@ observed = "make check, run twice as the gate of the commit of T-2355 in the wor
 expected = "make check exits 0 for a change that breaks no test, whatever else runs on the machine: no test fails on the order of its sleeps, on the time a first frame of fgraph watch takes, or on a subprocess of its setup running out of time."
 steps = "No steps from an empty repository are written: the failure needs the load of several whole suites running at once on the machine, which a recipe of commands does not build the same way twice. It is met by running make check in this repository while two or more other runs of a whole suite are under way, and reading which tests fail."
 seen_on = "v0.80.0"
+
+[[knowledge]]
+kind = "finding"
+text = "The failures B-0267 reports follow the load of the machine: the same commit of T-2355, its edit of docs/domain-model.md unchanged, passed the gate make check on 2026-12-31 with the load average at 5.36 and no other suite running, after failing it twice with the load at about 36 on 14 cores and two or more other suites under way; the landing of U-0158 passed the gate again at 839e226a1 on the quiet machine. The errors as printed by the two failed runs are lost: lane haiku-u0158 kept no file of them and holds the names of the failing tests and their counts alone, as the observed of B-0267 gives them, so the assertion lines are read from a new failing run before B-0267 is worked. A third sighting the same day: the draft of U-0159 met 39 TimeoutExpired in the setup of tests/functional/test_readme.py under a load of about 37, all passing alone. Until B-0267 lands the coordinator runs one gate at a time and waits for a quiet machine. Noted by the coordinator on 2026-12-31."
+noted = 2026-12-31 08:30:19+00:00
+side = "process"
+about = [
+    "gate",
+]

@@ -23,6 +23,11 @@ WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 DEVELOPMENT = "[development]\nenabled = true\n"
 PULL = 'merge = "pull-request"\napprover = "developer"\n'
 BRANCH = "wi/S-0001-raise-the-stories-fgraph"
+# What a landing of a record with no development.gate writes on its error output.
+UNCHECKED_WARNING = (
+    "fgraph: warning: nothing was checked:"
+    " gate: off -- fgraph config set development.gate COMMAND\n"
+)
 LAND = ["land", "S-0001"]
 URL = "https://dev.azure.com/org/Proj/_git/project/pullrequest/1"
 OPENED = (

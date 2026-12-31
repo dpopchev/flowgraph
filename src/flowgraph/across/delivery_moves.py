@@ -98,6 +98,37 @@ def _install(config: Config) -> str:
             assert_never(unreachable)
 
 
+def _warning(nothing: str, off: str) -> str:
+    """The warning of a step that is off: what did not happen, and the command that sets it."""
+    return f"fgraph: warning: {nothing}: {off}\n"
+
+
+def unchecked_warning(config: Config) -> str:
+    """The warning that a landing of a record with no gate checked nothing; empty with one set."""
+    match config.development.gate:
+        case Gated():
+            return ""
+        case Ungated():
+            return _warning("nothing was checked", _gate(config))
+        case _ as unreachable:
+            assert_never(unreachable)
+
+
+def undelivered_warnings(config: Config) -> str:
+    """The warnings that a release installed nothing and pushed nothing, in that order; empty
+    with delivery.install set and delivery.push true."""
+    match config.delivery.install:
+        case InstalledBy():
+            uninstalled = ""
+        case NotInstalled():
+            uninstalled = _warning("nothing was installed", _install(config))
+        case _ as unreachable:
+            assert_never(unreachable)
+    if config.delivery.push:
+        return uninstalled
+    return uninstalled + _warning("main and the tag were not pushed", _push(config))
+
+
 def _move(name: str, steps: list[str]) -> str:
     """The line of a move: its name and its steps in the order they run."""
     return f"{name}: {'; '.join(steps)}"

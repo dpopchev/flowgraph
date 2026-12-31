@@ -562,6 +562,7 @@ lists its decision with the answer:
 fgraph land Q-0002 --message "feat: land Q-0002" \
   --decision "one file per item holds the record" --answer "one file per item"
 # landed Q-0002 at 4e1c9a2
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 The prefix `Q` is the developer's choice of 2026-11-21; until then a Spike
@@ -2466,6 +2467,7 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 # run: a Story is added -> fgraph status lists it under Backlog
 # started S-0003
 # branch wi/S-0003-raise-the-stories-fgraph in /src/project.worktrees/S-0003-raise-the-stories-fgraph
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 A next work item that cannot start stays in Backlog, and the completion
@@ -2565,6 +2567,7 @@ Story is completed on its branch. The message of the merge commit is yours:
 fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 # landed S-0001 at 677f9b0
 # run: a Story is added -> fgraph status lists it under Backlog
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 The lines after the first name the criterion of the Story, to run on `main` at
@@ -2594,6 +2597,7 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 # landed S-0001 at 3e9ae5c
 # run: a Story is added -> fgraph status lists it under Backlog
 # completed F-0001 at 3e9ae5c
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 The Feature is written on main, as the landing is. A work item completes on
@@ -2678,6 +2682,7 @@ message, and the Story is completed at the tip:
 fgraph land S-0001
 # landed S-0001 at 2c41d07
 # run: a Story is added -> fgraph status lists it under Backlog
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 The message goes with the commit a landing makes. A landing by `merge-commit`
@@ -2754,7 +2759,12 @@ pull request. Nothing is merged then: the Story stays started, with its branch a
 worktree, to be fixed there and landed again. A gate that passes lands as the
 landing is shown under fgraph land. The Tasks completed stay the first rule of a
 landing: a Story with a Task to complete is refused for it, and its gate is
-not run. The key has no default: left out, a landing runs no gate. It is a
+not run. The key has no default: left out, a landing runs no gate, and a
+landing that completes its work item says so with one line on the error output,
+`fgraph: warning: nothing was checked: gate: off -- fgraph config set
+development.gate COMMAND`, before any error line of the run, its exit status
+and standard output as with a gate. A pull request opened or still open and a
+refusal say no such line. It is a
 key of the development, so it gates nothing with the development off. An
 empty command line exits 2 naming the key, whatever the command:
 
@@ -2806,6 +2816,7 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 # landed S-0001 at 3e9ae5c
 # run: a Story is added -> fgraph status lists it under Backlog
 # pushed main to origin
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 With `push` `true`, a `main` that tracks no branch of a remote is refused
@@ -2866,6 +2877,7 @@ fgraph land S-0001
 # landed S-0001 at 2541b05
 # run: an action -> another
 # carried 1 commit of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/1 at 57099a8
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 If the Story has no counterpart in the tracker, the rerun stops before the
@@ -2883,6 +2895,7 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 # landed S-0001 at 3e9ae5c
 # run: an action -> another
 # pushed main to origin
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 # fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: fatal: Could not read from remote repository. -- S-0001 is landed at 3e9ae5c, main is not pushed -- run git push origin refs/heads/main:refs/heads/main
 ```
 
@@ -2896,6 +2909,7 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 # landed S-0001 at 3e9ae5c
 # pushed main to origin
 # installed: make install passed
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 # fgraph: error: git push --quiet origin refs/heads/main:refs/heads/main failed: remote: TF402455: Pushes to this branch require a pull request. -- S-0001 is landed at 3e9ae5c, main is not pushed
 # origin takes changes of main by pull request alone: set delivery.main = "pull-request", development.merge = "pull-request" and tracker.name with fgraph config set, then run fgraph record push
 ```
@@ -2927,6 +2941,7 @@ git pull --ff-only origin main
 fgraph land S-0001
 # landed S-0001 at 3e9ae5c
 # run: a Story is added -> fgraph status lists it under Backlog
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 With the tracker named (`[tracker] name = "azure-devops"`) and the work item
@@ -2978,6 +2993,7 @@ merge commit exits 2 naming it:
 fgraph land S-0001
 # landed S-0001 at 5d1c0b2
 # run: a Story is added -> fgraph status lists it under Backlog
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 A record whose `config.toml` names `[development] approver = "developer"` holds
@@ -2995,6 +3011,7 @@ fgraph land S-0001 --message "feat: land the first Story"
 fgraph land S-0001 --message "feat: land the first Story" --approved
 # landed S-0001 at 3e9ae5c
 # run: a Story is added -> fgraph status lists it under Backlog
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 Under `[development] merge = "pull-request"` with the tracker named
@@ -3016,6 +3033,7 @@ fgraph land S-0001
 # completed its pull request
 # landed S-0001 at 5d1c0b2
 # run: a Story is added -> fgraph status lists it under Backlog
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 Where a policy of the repository refuses the vote or the completion (a status
@@ -3090,6 +3108,7 @@ fgraph land S-0001
 # run: a Story is added -> fgraph status lists it under Backlog
 # deleted wi/S-0001-raise-the-stories-fgraph from origin
 # carried 1 commit of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 at 5d1e0a2
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 A landing through a pull request, with a tracker or without, cuts the branch it
@@ -3126,6 +3145,7 @@ nothing:
 fgraph land S-0001
 # landed S-0001 at 3e9ae5c
 # run: a Story is added -> fgraph status lists it under Backlog
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 # fgraph: error: git push --quiet origin refs/heads/main:refs/heads/fgraph/record failed: the remote refused it -- fgraph/record is not pushed and no record-pull-request is opened -- S-0001 is landed at 3e9ae5c, its record is not carried -- run fgraph record push
 ```
 
@@ -3141,6 +3161,7 @@ fgraph land S-0001
 # run: an action -> another
 # merge the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/2 with a merge commit: a squash or a rebase leaves main holding its commits, which the next record-pull-request carries again
 # the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/2 is open: 1 commit of the record waits for its merge -- run fgraph record push again once it is merged
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 #### fgraph land tag
@@ -3175,6 +3196,7 @@ fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 # pushed main to origin
 # tagged v0.1.0 at 3e9ae5c
 # pushed v0.1.0 to origin
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 A landing of the last Story of a Feature says the Feature completed after the
@@ -3203,6 +3225,7 @@ fgraph land S-0001
 # carried 1 commit of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 at 5d1e0a2
 # tagged v0.1.0 at 5d1e0a2
 # pushed v0.1.0 to origin
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 While the remote `main` lacks commits of `main` -- the record-pull-request left
@@ -3219,6 +3242,7 @@ fgraph land S-0001
 # run: a Story is added -> fgraph status lists it under Backlog
 # the record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/7 is open: 1 commit of the record waits for its merge -- run fgraph record push again once it is merged
 # v0.1.0 is not tagged: main holds commits its remote lacks -- run fgraph release --version v0.1.0
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 The work item is completed by the time the tag is made, so a refusal of it is
@@ -5687,6 +5711,7 @@ next patch, and `v0.1.0` when the repository holds no `v*` tag yet:
 fgraph land S-0002 --message "feat: land the Stories listed under InProgress"
 # landed S-0002 at 85c8d69
 # run: a second Story is added -> fgraph status lists both under Backlog
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 
 fgraph verify S-0002 --yes "make check: all checks passed"
 # verified S-0002
@@ -5696,11 +5721,22 @@ fgraph release
 
 fgraph release --yes
 # tagged v0.2.0 at 3becb1b
+# fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND
+# fgraph: warning: main and the tag were not pushed: push: off -- fgraph config set delivery.push true
 
 git tag -n1
 # v0.1.0          release v0.1.0
 # v0.2.0          release v0.2.0
 ```
+
+A release that makes its tag says on the error output what it did not deliver,
+with the development on or off: where `delivery.install` is not set,
+`fgraph: warning: nothing was installed: install: off -- fgraph config set
+delivery.install COMMAND`, and where `delivery.push` is false, `fgraph:
+warning: main and the tag were not pushed: push: off -- fgraph config set
+delivery.push true`, in that order and before any error line of the run. The
+exit status, standard output and the tag are as with both set. The plan, a
+refusal and a release left waiting for its record-pull-request say neither.
 
 With two Stories completed since the last tag, the plan names both, in the plural of their kind:
 
@@ -5743,6 +5779,8 @@ fgraph release --yes
 
 fgraph release --yes --approved
 # tagged v0.2.0 at 3becb1b
+# fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND
+# fgraph: warning: main and the tag were not pushed: push: off -- fgraph config set delivery.push true
 ```
 
 A throwaway repository does not set the key, so a command written for it holds
@@ -5787,6 +5825,8 @@ answer is still yours to keep with `fgraph verify`, yes or no:
 fgraph release --version v0.1.0
 # tagged v0.1.0 at ff6066e
 # S-0001 is verified on the run of v0.1.0: keep the answer with fgraph verify S-0001 --yes TEXT or --no TEXT
+# fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND
+# fgraph: warning: main and the tag were not pushed: push: off -- fgraph config set delivery.push true
 ```
 
 A Story an earlier release let through that still holds no answer of
@@ -5830,6 +5870,7 @@ fgraph release --yes
 fgraph release
 # tagged v0.2.2 at 94959ae
 # pushed v0.2.2 to origin
+# fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND
 ```
 
 A version the project keeps in a file of its own, as `pyproject.toml`, is not
@@ -5877,6 +5918,8 @@ bump = "printf '%s\\n' {version} > VERSION"
 fgraph release --yes
 # bumped to 0.2.0 at 3becb1b
 # tagged v0.2.0 at 3becb1b
+# fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND
+# fgraph: warning: main and the tag were not pushed: push: off -- fgraph config set delivery.push true
 ```
 
 The tag a landing makes under `[delivery] tag` is not bumped: it bumps no
@@ -5921,12 +5964,14 @@ install = "make install"
 fgraph land S-0001 --message "feat: land the Stories listed under Backlog"
 # landed S-0001 at 3becb1b2c8e4d0a7f1d9a3b5c7e9f1a2b4c6d8e0
 # installed: make install passed
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 ```
 
 ```sh
 fgraph release --yes
 # tagged v0.2.0 at 3becb1b
 # installed: make install passed
+# fgraph: warning: main and the tag were not pushed: push: off -- fgraph config set delivery.push true
 ```
 
 Under `pull-request` with `delivery.push = true`, a release that tags pushes
@@ -6004,6 +6049,7 @@ fgraph release --version v0.2.0
 # carried 2 commits of the record to main by its record-pull-request https://dev.azure.com/org/Proj/_git/project/pullrequest/8 at 7c2e9f1
 # tagged v0.2.0 at 7c2e9f1
 # pushed v0.2.0 to origin
+# fgraph: warning: nothing was installed: install: off -- fgraph config set delivery.install COMMAND
 ```
 
 Under `delivery.approver = "developer"` the release is run with `--approved`,

@@ -269,6 +269,7 @@ cd - > /dev/null
 fgraph land S-0001 --message "feat: menu.sh prints espresso 3"
 # landed S-0001 at <sha>
 # run: sh menu.sh runs -> it prints espresso 3
+# fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate COMMAND
 sh menu.sh
 # espresso 3
 fgraph verify S-0001 --yes "sh menu.sh printed espresso 3"

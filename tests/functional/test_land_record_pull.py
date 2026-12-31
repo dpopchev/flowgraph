@@ -21,7 +21,7 @@ from tests.functional.land_record_setup import (
     takes_pull_requests,
 )
 from tests.functional.land_setup import under_agent
-from tests.tracker.landing import BRANCH, CRITERION, LAND, fgraph, pushed
+from tests.tracker.landing import BRANCH, CRITERION, LAND, UNCHECKED_WARNING, fgraph, pushed
 from tests.tracker.pushed import FakeTracker
 
 pytestmark = pytest.mark.functional
@@ -55,7 +55,8 @@ def test_the_landing_completes_and_carries_its_completion_in_one_line(
 ) -> None:
     merge = repo.commits[repo.remote().heads["main"]]
     at = merge.parents[0][:7]
-    assert landed == Outcome(0, LANDED.format(at=at) + carried(1, 2, merge.sha[:7]), "")
+    said = LANDED.format(at=at) + carried(1, 2, merge.sha[:7])
+    assert landed == Outcome(0, said, UNCHECKED_WARNING)
 
 
 def test_no_push_of_main_is_made(landed: Outcome, repo: FakeGit) -> None:

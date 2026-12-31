@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from tests.functional.fake_git import FakeGit
+from tests.tracker.landing import UNCHECKED_WARNING
 from tests.tracker.pushed import MAPPING, Guarding, token_line
 from tests.tracker.test_move_steps import BLOCK, PUSH, record, run, started
 
@@ -48,4 +49,4 @@ def test_a_completion_steps_the_counterpart_from_in_review_to_the_state_of_compl
     done = repo.commit_all(worktree, "feat: do the work")
     run(["complete", "T-0001", "--commit", done], worktree, repo, pushed)
     landed = run(["land", "S-0001", "--message", "feat: land S-0001"], repo.checkout, repo, pushed)
-    assert (landed.err, pushed.held["AB#2"][0]) == ("", "Done")
+    assert (landed.err, pushed.held["AB#2"][0]) == (UNCHECKED_WARNING, "Done")

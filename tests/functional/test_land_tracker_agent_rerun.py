@@ -14,7 +14,7 @@ from flowgraph.cli import read_config
 from tests.functional.command import Outcome, fgraph_on_fake
 from tests.functional.fake_git import FakeGit
 from tests.functional.land_setup import AGENT, under_agent
-from tests.tracker.landing import BRANCH, LAND, URL, fgraph, pushed
+from tests.tracker.landing import BRANCH, LAND, UNCHECKED_WARNING, URL, fgraph, pushed
 from tests.tracker.pushed import FakeTracker
 
 pytestmark = pytest.mark.functional
@@ -53,7 +53,7 @@ def test_a_rerun_approves_completes_and_lands(
         0,
         f"approved its pull request\ncompleted its pull request\n"
         f"landed S-0001 at {at}\nrun: an action -> another\ndeleted {BRANCH} from origin\n",
-        "",
+        UNCHECKED_WARNING,
     )
 
 

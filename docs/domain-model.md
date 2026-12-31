@@ -4462,6 +4462,22 @@ development too.
   Then of the work item is neither run nor confirmed. It has no default: left out, a landing runs no gate. It is a
   key of the development, so it gates nothing with the development off,
   where it is held as written.
+- A landing that completes its work item with no gate set, one of a pull
+  request already merged among them, writes `fgraph: warning: nothing was
+  checked: gate: off -- fgraph config set development.gate COMMAND` on the
+  error output, before any error line, so the tool `land` of `fgraph mcp`
+  still refuses with the error (S-0407). The exit status, standard output, the
+  record and git are those of a landing with a gate. The text is
+  `unchecked_warning` of `src/flowgraph/across/delivery_moves.py`, added by
+  `with_warnings` of `src/flowgraph/said_warnings.py`.
+- A release that makes its tag writes the same way `fgraph: warning: nothing
+  was installed: install: off -- fgraph config set delivery.install COMMAND`
+  with no `delivery.install`, then `fgraph: warning: main and the tag were
+  not pushed: push: off -- fgraph config set delivery.push true` with
+  `delivery.push` false, before any error line, with the development off too;
+  the plan, a refusal and a record-pull-request left open say neither
+  (S-0407). The text is `undelivered_warnings` of
+  `src/flowgraph/across/delivery_moves.py`.
 - `development.driver` names who drives the development, `developer` by default
   or `agent`: the enum `Driver` (`src/flowgraph/record/layers.py`), a value of the
   development and held as written with it off. `fgraph goal` (S-0117) and the

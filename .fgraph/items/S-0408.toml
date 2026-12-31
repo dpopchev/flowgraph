@@ -1,0 +1,24 @@
+id = "S-0408"
+state = "backlog"
+title = "A landing that tags warns of the install and the push that are off, as a release does"
+description = "Found by the draft of S-0407 on 2026-12-31: S-0407 gives the warning of the install and of the push to fgraph release alone, so in a record where the landing itself makes the tag, under delivery.tag = close or feature-close, a version is tagged with nothing installed and nothing pushed and no line says it, and fgraph release after it has nothing to tag and says nothing either. A developer of such a record never meets the warnings F-0064 was agreed for. It waits for S-0407, whose warnings and their place on the error output it reuses. Under delivery.install_at = release the install of such a landing is B-0271. Left out: the gate warning of a landing, which is S-0407."
+about = [
+    "landing",
+    "release",
+    "delivery",
+]
+complexity = "low"
+created = 2026-12-31 15:25:31+00:00
+depends_on = [
+    "S-0407",
+]
+filed_during = "S-0407"
+
+[criterion]
+given = "A record with the development on, delivery.tag = close and neither delivery.install nor delivery.push set"
+when = "The developer lands a standalone work item"
+invariants = [
+    "The landing makes its tag and writes on its error output one warning that nothing was installed, naming delivery.install, and one that main and the tag were not pushed, naming delivery.push",
+    "With delivery.install and delivery.push set the landing that tags writes neither warning",
+    "Under delivery.tag = none a landing writes neither warning, as before",
+]

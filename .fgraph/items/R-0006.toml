@@ -1,0 +1,16 @@
+id = "R-0006"
+state = "backlog"
+title = "A session pushes to a shared tracker items the developer meant to keep local"
+description = "From the Risk line of the inbox note of the session of tech-base of 2026-12-30, as its sender wrote it."
+about = [
+    "tracker",
+    "counterpart",
+    "configuration",
+]
+created = 2026-12-31 06:52:15+00:00
+filed_during = "S-0404"
+
+[criterion]
+trigger = "Under tracker.approver = agent a session pushes a plan not yet agreed, and its counterparts appear in the tracker"
+impact = "The counterparts are seen by the team at once and are taken back only in the tracker, never by a git revert"
+response = "The key is developer by default and the developer alone sets it, the tool config_set of fgraph mcp refusing it; when a session pushes, before a landing alone or after each batch of adds, is open on S-0404"

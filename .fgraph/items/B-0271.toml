@@ -33,13 +33,15 @@ commit = "77af64c8eef07d54d0a63fd66fcba81de6fa2963"
 
 [[tasks]]
 id = "T-2364"
-state = "started"
+state = "completed"
 title = "Add the install of a landing that tags to fgraph delivery"
 description = "Under delivery.install_at = release with delivery.tag close or feature-close the line of the landing that fgraph delivery prints ends \"tag: close; install: make install, when it tags\", the command being that of delivery.install. With delivery.install not set it ends with the plain line of a step that is off, \"install: off -- fgraph config set delivery.install COMMAND\", so the command can be typed as printed. Under delivery.tag none the line holds no install, as now, which is the case the test of S-0406 sets. Changed: src/flowgraph/across/delivery_moves.py; docs/reference.md, in its section on fgraph delivery, where it says unless delivery.install_at is release; docs/domain-model.md, in its bullet on the read of the moves; the new tests/functional/test_delivery_tagging_landing.py, which holds the three cases above, each that changes behavior seen failing first. As the last Task of B-0271 it also names the files of its first Task, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/command/land_install.py, src/flowgraph/command/land.py, src/flowgraph/command/land_checks.py, src/flowgraph/development/release_install.py, src/flowgraph/record/layers.py, src/flowgraph/parser/land_command.py, tests/functional/test_land_tag_install.py. Read only: src/flowgraph/record/config_key.py, tests/functional/test_delivery.py. Out of bounds: the line of the release; what fgraph init prints; running a failed install again (B-0272)."
 check = "PYTEST_ADDOPTS=tests/functional/test_delivery_tagging_landing.py make test-quick"
 expected_output = "changed: src/flowgraph/across/delivery_moves.py, whose line of the landing under delivery.install_at = release with a tag set ends with the install"
 created = 2026-12-31 18:32:47+00:00
 started = 2026-12-31 18:43:42+00:00
+completed = 2026-12-31 18:58:41+00:00
+commit = "72e71ddfe97f40d50328998363cdcd2f91c2ba67"
 
 [[knowledge]]
 kind = "finding"

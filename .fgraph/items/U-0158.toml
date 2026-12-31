@@ -1,5 +1,5 @@
 id = "U-0158"
-state = "started"
+state = "completed"
 title = "The domain model page says the line of fgraph goal names the smaller of development.parallel and limits.started"
 description = "The page has said so since the line of fgraph goal took limits.started (S-0358): src/flowgraph/goal/model.py words the smaller of development.parallel and limits.started and names its key, while docs/domain-model.md, near its line 1439, says at most development.parallel at once, and near 1446 that development.parallel alone comes from the record. With the default of S-0403 the difference shows in every record whose development.parallel is above 3. Read by lane sonnet-s0403 and by the coordinator on 2026-12-30 on main at 160cae029, not run. The line itself stays as it is."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2026-12-30 21:22:08+00:00
 started = 2026-12-31 06:31:43+00:00
+completed = 2026-12-31 08:29:24+00:00
 agent = "haiku-u0158"
+commit = "839e226a1"
 filed_during = "S-0403"
 
 [criterion]

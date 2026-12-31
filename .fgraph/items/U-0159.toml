@@ -1,0 +1,16 @@
+id = "U-0159"
+state = "backlog"
+title = "The reference page says the line of fgraph goal reads limits.started beside development.parallel from the record"
+description = "The same omission U-0158 corrects in the domain model page: the section on fgraph goal of docs/reference.md, near its line 5499, names development.parallel alone, while src/flowgraph/goal/model.py words the smaller of development.parallel and limits.started. Its sample output, at most 3 at once as development.parallel says, is right for a record that holds 3 for both keys and stays. Read by drafter haiku-u0158 on 2026-12-30 and by the coordinator on 2026-12-31 on main at b55d3a6fe. Filed on the word of the developer of 2026-12-31 (both). The line itself stays as it is."
+about = [
+    "goal",
+    "limit",
+]
+complexity = "low"
+created = 2026-12-31 06:46:53+00:00
+filed_during = "U-0158"
+
+[criterion]
+given = "The page docs/reference.md, whose section on fgraph goal says the ids, development.parallel and the hours come from the record and the option"
+when = "The developer runs fgraph goal of a Feature in a record with development.parallel set to 5 and limits.started left out"
+then = "The line reads at most 3 at once as limits.started says, as before, and the section names limits.started beside development.parallel among what comes from the record"

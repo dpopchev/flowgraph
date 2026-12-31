@@ -1,3 +1,6 @@
 name = "approver"
 meaning = "Who approves a move of fgraph, the developer or an agent, set per move by a key of fgraph config."
 added = 2026-12-31 07:01:05.236978+00:00
+part_of = [
+    "configuration",
+]

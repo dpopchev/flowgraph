@@ -99,7 +99,10 @@ second text of the result, the add still ok (S-0215).
 The tool land, of a landing that completes its work item with no `development.gate`, answers the
 line `fgraph: warning: nothing was checked: gate: off -- fgraph config set development.gate
 COMMAND` in a second text of the result, the landing still ok (S-0407). A landing that exits
-non-zero is refused with its error line, not with this one.
+non-zero is refused with its error line, not with this one. Under `delivery.tag` close or
+feature-close, a landing that makes its tag answers after that line the two lines of the tool
+release, of the install and of the push, each where its step is off, before any error line
+(S-0408).
 
 The tool release, of a release that makes its tag, answers the same way, in a second text of the
 result, `fgraph: warning: nothing was installed: install: off -- fgraph config set

@@ -1,5 +1,6 @@
 """The warnings a command adds to its said, on stderr after its output: those of an add, of a
-start, of a landing with no gate and of a release with no install or no push."""
+start, of a landing with no gate, of a landing that makes its tag with no install or no push, and
+of a release with no install or no push."""
 
 import argparse
 from dataclasses import replace
@@ -33,10 +34,14 @@ def with_warnings(
 
     Those of a landing and of a release go before what the said already holds on the error
     output, so the last line of a run that exits non-zero stays its error, which fgraph mcp
-    answers as the refusal.
+    answers as the refusal. A landing that makes its tag answers the warnings of the install and
+    of the push after that of the gate, as a release does.
     """
-    if args.command == "land" and _says(said.out, "landed "):
-        said = replace(said, warning=unchecked_warning(config) + said.warning)
+    if args.command == "land":
+        head = unchecked_warning(config) if _says(said.out, "landed ") else ""
+        if _says(said.out, "tagged "):
+            head += undelivered_warnings(config)
+        said = replace(said, warning=head + said.warning)
     if args.command == "release" and _says(said.out, "tagged "):
         said = replace(said, warning=undelivered_warnings(config) + said.warning)
     if args.command == "add":

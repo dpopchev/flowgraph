@@ -1,0 +1,16 @@
+id = "B-0267"
+state = "backlog"
+title = "make check passes while other test suites run on the machine"
+description = "Filed as S-0225#3 rules, on a second sighting of tests/test_conftest.py failing under load: it failed again although it carries a rerun of one (U-0135#2), and two more kinds of failure stood beside it, the first frame of fgraph watch reaching a pipe late and the setup of the tests of the readme and of the quickstart running out of time; a draft of U-0159 met the same setup errors the same day, 39 of them, all passing alone. Reported by lane haiku-u0158 on 2026-12-31, which kept the output of the gate; the errors as printed are not yet in the record and are read from the lane before this Bug is started. A cause is not known: the lane and the coordinator read it as time limits and orderings that hold on a quiet machine alone."
+about = [
+    "gate",
+]
+complexity = "medium"
+created = 2026-12-31 07:30:54+00:00
+filed_during = "U-0158"
+
+[criterion]
+observed = "make check, run twice as the gate of the commit of T-2355 in the worktree of U-0158 on 2026-12-31, exits non-zero both times with a change to docs/domain-model.md alone. Run 1: 2 failed, tests/test_conftest.py::test_report_lists_the_slowest_first and tests/status/watch/test_pipe.py::test_the_first_frame_of_watch_reaches_a_pipe_before_the_second_is_due, and 9 errors in tests/functional/test_quickstart.py. Run 2: 13673 passed and 48 errors in the setup of tests/functional/test_readme.py and tests/functional/test_quickstart.py. The 11 named tests rerun alone in the worktree pass. The load average of the machine read 36 over 15 minutes just after, with other suites running: the suite of a draft of U-0159 and the gates of sessions of other repositories."
+expected = "make check exits 0 for a change that breaks no test, whatever else runs on the machine: no test fails on the order of its sleeps, on the time a first frame of fgraph watch takes, or on a subprocess of its setup running out of time."
+steps = "No steps from an empty repository are written: the failure needs the load of several whole suites running at once on the machine, which a recipe of commands does not build the same way twice. It is met by running make check in this repository while two or more other runs of a whole suite are under way, and reading which tests fail."
+seen_on = "v0.80.0"

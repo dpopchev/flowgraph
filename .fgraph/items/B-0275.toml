@@ -1,0 +1,17 @@
+id = "B-0275"
+state = "backlog"
+title = "A Task refused by development.lint shows every line its lint command printed"
+description = "A lane whose Task is refused by the lint cannot tell which file to correct when the line that names it is not among the last 10 the command printed: the lane of S-0404 saw only \"make: *** [mk/python.mk:60: lint] Error 1\" for an unformatted test file at T-2367 and had to run the lint itself. Reproduced by subagent haiku-s0404 on 2027-01-01 with the fgraph of main, version 0.81.0, in a throwaway repository with a lint script of marked lines: the two streams of the command are merged into one and its last 10 lines kept (src/flowgraph/development/task_lint.py, LAST_LINES = 10, read by the subagent and not by the coordinator); with the streams printed in the other order the 10 lines shown were OUT-31 to OUT-40, so the cut is on the merged output and no stream is dropped. Not reproduced: the make lint of flowgraph itself, so whether ruff named the file above the 10 lines in the lane's run is inferred, not seen. That fgraph commit takes a file the lint then refuses is as designed, the lint running at the completion, and is no part of this Bug. Left out: running the lint at the commit."
+about = [
+    "task",
+    "development",
+]
+complexity = "low"
+created = 2027-01-01 11:44:31+00:00
+filed_during = "S-0404"
+
+[criterion]
+observed = "fgraph complete T-0001 --commit SHA exits 2 with nothing on standard output; error output holds the usage line, the line \"T-0001 cannot complete: development.lint = COMMAND exited with status 1\" and then 10 lines alone, ERR-31 to ERR-40, the last 10 of the 80 the command printed on its two streams; no OUT line is shown, and no line says that 70 were left out."
+expected = "fgraph complete T-0001 --commit SHA exits 2 with the same refusal line and then the 80 lines the lint command printed, OUT-1 to OUT-40 and ERR-1 to ERR-40, in the order it printed them; nothing is written, as before."
+steps = "In an empty folder DIR: write DIR/lint.sh, a shell script that prints the 40 lines OUT-1 to OUT-40 on standard output, then the 40 lines ERR-1 to ERR-40 on error output, and exits 1. In a throwaway git repository DIR/repo with one commit: fgraph init; fgraph config set git.commit true; fgraph config set development.enabled true; fgraph config set development.lint \"sh DIR/lint.sh {files}\"; fgraph add story \"A probe module exists\" --given \"no module\" --when \"the work is done\" --then \"probe_mod.py exists\"; fgraph add task \"Write the probe module\" --parent S-0001 --output \"probe_mod.py written\" --check \"test -s probe_mod.py\" --description \"Writes probe_mod.py\"; fgraph start S-0001; in the worktree it made, with -d naming the record of that worktree: fgraph start T-0001; write probe_mod.py; fgraph commit T-0001 --message \"feat: write the probe module (S-0001, T-0001)\" (exit 0, it runs no lint); fgraph complete T-0001 --commit SHA, SHA being that commit (exit 2, the last 10 lines alone)."
+seen_on = "cf8651b5a"

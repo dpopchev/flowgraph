@@ -125,3 +125,11 @@ def test_writes_nothing(tmp_path: Path) -> None:
 
 def test_takes_no_lock() -> None:
     assert not takes_lock(build_command_line().parser.parse_args(["delivery"]))
+
+
+def test_the_command_list_says_each_command(tmp_path: Path) -> None:
+    listed = fgraph(["--help"], tmp_path, record=False).out
+    assert "delivery" in listed
+    assert "print what each command of the record runs" in listed
+    assert "move" not in delivery(tmp_path, "").out
+    assert "move" not in fgraph(["delivery", "--help"], tmp_path, record=False).out

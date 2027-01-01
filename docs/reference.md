@@ -43,7 +43,7 @@ Each command of fgraph has a heading of its own, with its name in it, and a part
   - [fgraph context](#fgraph-context) -- print the status, terms and standing lines a session starts from
   - [fgraph mcp](#fgraph-mcp) -- serve the record to an agent session as tools
 - [Teams and releases](#teams-and-releases)
-  - [fgraph delivery](#fgraph-delivery) -- print what each move of the record runs
+  - [fgraph delivery](#fgraph-delivery) -- print what each command of the record runs
   - [fgraph release](#fgraph-release) -- tag main with the next minor or patch version
   - [fgraph tracker](#fgraph-tracker) -- keep the items in step with a tracker: plan, push to it, drift and pull ([plan](#fgraph-tracker-plan), [push](#fgraph-tracker-push), [drift](#fgraph-tracker-drift), [pull](#fgraph-tracker-pull))
   - [fgraph record](#fgraph-record) -- carry the commits of the record to the remote of main ([push](#fgraph-record-push))

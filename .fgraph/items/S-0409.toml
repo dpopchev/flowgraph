@@ -38,3 +38,14 @@ description = "The tool amend of fgraph mcp takes external_name wherever the com
 check = "PYTEST_ADDOPTS=tests/mcp/tools/test_amend_external_name_tool.py make test-quick"
 expected_output = "changed: src/flowgraph/mcp/planning.py, whose tool amend lists the argument external_name"
 created = 2027-01-01 16:04:03+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The external name of a work item or a Feature is amended in every state, removed included, and through the tool amend of fgraph mcp wherever the command takes it. Why every state: the push steps every item that holds a name, so one wrong name on a started, completed or removed item, or on a Feature, refuses every push of the record (B-0276), and removing the item does not free it (B-0279); without this amend the only repair is an edit of the file by hand, as the coordinator made in the record of another repository on 2027-01-01 on the word of the developer. Why the tool: the add tools already let a session point an item at any counterpart, and the key tracker.approver already lets it push; a repair that needs the command line would leave a session stuck where it made the mistake. Known cost: an item pointed at another counterpart has no last-written entry for it, so the next push writes its state and tags over that counterpart with no drift asked (read from the source by the drafter, not run). The first invariant was reworded, fgraph tracker plan printing every item alike with no column for the name, a fourth was added for the other states and a Feature, and the third gained the name already held. At the landing the standing lines B-0268#4 and B-0274#2 are superseded, a completed item taking its terms and its external name and nothing else. Not taken: the command line alone for a started or completed item, the leaning of the coordinator before the draft. Decided by the coordinator from the draft of sonnet-b0276 on 2027-01-01, under the word of the developer of that day (fix this issue; ok go), who is told."
+noted = 2027-01-01 16:04:06+00:00
+side = "project"
+about = [
+    "tracker",
+    "counterpart",
+    "external-name",
+]

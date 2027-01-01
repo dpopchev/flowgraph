@@ -23,3 +23,12 @@ side = "process"
 about = [
     "gate",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A third sighting of the gate failing under load, with its printed output kept this time: on 2027-01-01 the gate of the last commit of B-0274 gave 1 failed and 13815 passed, the failure tests/status/watch/test_pipe.py::test_the_first_frame_of_watch_reaches_a_pipe_before_the_second_is_due, a timing test of the watch that the work item does not touch, while the gates of two other lanes of this session ran beside it; run again at load 3.8 with no other suite the same commit passed. So the load that fails a gate also comes from lanes of one session that start their gates together, not from other sessions alone, and a test that waits for a frame within a time is one kind that fails. The earlier sightings, of 2026-12-31 at U-0158, named tests/test_conftest.py and 48 setup errors and kept no output. The output of this run is under the scratch folder of the session, b0274, gate-run1. Reported by lane haiku-b0274, its output read by the coordinator for the failing id."
+noted = 2027-01-01 11:05:46+00:00
+side = "process"
+about = [
+    "gate",
+]

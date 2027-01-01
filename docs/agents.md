@@ -61,6 +61,7 @@ with a dash is given on the command line.
 - `mcp__fgraph__shortfall`: where the record falls short of its vocabulary, as `fgraph shortfall --format json` prints it, the files under the paths of `about.exclude` not read
 - `mcp__fgraph__tracker_plan`: what the counterpart of each Feature and work item would take, as `fgraph tracker plan` prints it; no call to the tracker, nothing written
 - `mcp__fgraph__tracker_drift`: each change made in the tracker since the last push, as `fgraph tracker drift` prints it; it reads the tracker and writes nothing
+- `mcp__fgraph__tracker_push`: create the counterparts of the record in its tracker, as `fgraph tracker push` does; under `tracker.approver = developer` it refuses, the developer running `fgraph tracker push` on the command line; it writes the tracker and the record
 - `mcp__fgraph__tracker_pull`: list the drifts asked as `fgraph tracker pull` prints them, and answer the items named in `ids` by the argument `answer`, `keep` or `take`; with no answer it follows `tracker.resolution-text`, which the developer alone sets, so with no argument it answers every item where that key is `record` or `tracker` and lists the drifts asked where it is `ask`; it writes the tracker or the record, and an answer with no id is refused
 - `mcp__fgraph__start`: start a work item or a Task
 - `mcp__fgraph__hand`: hand a started work item to an agent
@@ -125,7 +126,6 @@ commands of the parser and the tools of the server.
 - `fgraph delivery`: it prints a view for a person to read.
 - `fgraph mcp`: it is the server itself.
 - `fgraph record push`: it writes a remote, a main that takes pull requests.
-- `fgraph tracker push`: it writes the tracker of a team.
 
 The flags no tool takes stay on the command line as well:
 

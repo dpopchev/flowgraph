@@ -27,6 +27,8 @@ def tracker_command(
         "first, and bring each counterpart in step with its item; print one line per "
         "counterpart created: its id, then its external name",
     )
+    # The tool tracker_push gives it, so that the command refuses a session under developer.
+    push.add_argument("--by-session", action="store_true", help=argparse.SUPPRESS)
     drift = new_command(
         actions,
         "drift",

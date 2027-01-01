@@ -1,4 +1,4 @@
-"""The tools of fgraph mcp on the tracker: the reads, and the pull that writes."""
+"""The tools of fgraph mcp on the tracker: the reads, and the push and the pull that write."""
 
 from enum import StrEnum
 from typing import ClassVar
@@ -59,6 +59,19 @@ TRACKER_DRIFT = Tool(
 )
 
 TRACKER_READS = (TRACKER_PLAN, TRACKER_DRIFT)
+
+
+def _push(_: ToolArguments) -> list[str]:
+    return ["tracker", "push", "--by-session"]
+
+
+TRACKER_PUSH = Tool(
+    "tracker_push",
+    "Create the counterparts of the record in its tracker, refused under tracker.approver = "
+    "developer; writes the tracker and the record",
+    ToolArguments,
+    _push,
+)
 
 TRACKER_PULL = Tool(
     "tracker_pull",

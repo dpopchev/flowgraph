@@ -125,12 +125,13 @@ def amend_work_item(
     A parent named that is not the one it has is a move, checked through check_move before the
     save; a criterion named is checked through check_realizes after it, and for a started or
     blocked item through check_synced before. It is amended with its deviation, kept on it in the
-    same save. Raises
+    same save; a completed item takes its terms alone. Raises
     WorkItemNotFoundError when the record holds no such item, NoPartError when the
     amendment names no part, EmptyPartError when the title or a part of the criterion is blank,
     DeviationError when the deviation is missing or given for one in Backlog,
     StartedAlreadyError when a part of the Backlog alone is named for a started item,
-    CompletedAlreadyError when it is completed and the refusal of the check; nothing is saved.
+    CompletedAlreadyError when it is completed and more than its terms is named, and the refusal
+    of the check; nothing is saved.
     """
     was = load_work_item(item_id)
     amended = amended_work_item(was, amendment, deviation)

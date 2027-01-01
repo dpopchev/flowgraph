@@ -157,7 +157,8 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
         "--about",
         action="append",
         metavar="TERM",
-        help="a term it is about, once per term, in place of its own; none takes them away",
+        help="a term it is about, once per term, in place of its own; none takes them away; the"
+        " one part a completed work item takes",
     )
     amend.add_argument("--means", metavar="TEXT", help="the new meaning, of a term, in place")
     amend.add_argument(

@@ -81,7 +81,7 @@ with a dash is given on the command line.
 - `mcp__fgraph__add_risk`: add a Risk, with its trigger and impact
 - `mcp__fgraph__add_task`: add a Task of a work item
 - `mcp__fgraph__add_term`: add a term; of a term of the process its answer holds a second text, the warning that it cannot be removed or renamed, and it stays on the side of the process
-- `mcp__fgraph__amend`: rewrite parts of a work item, a Feature or a Task, or, with means, the meaning of a term, or, with name, the name of a term, or, with side, the side of a term, project or process
+- `mcp__fgraph__amend`: rewrite parts of a work item, a Feature or a Task, or, with about alone, the terms of a completed work item, or, with means, the meaning of a term, or, with name, the name of a term, or, with side, the side of a term, project or process
 - `mcp__fgraph__remove`: remove a work item, a Task, a Feature or a term (by its name), with its reason
 - `mcp__fgraph__reorder`: put a work item or a Feature of the Backlog before another
 - `mcp__fgraph__release`: print the next version of main with why; with yes, patch, minor (`--minor`) or version it tags; under delivery.approver = developer a release that tags is refused, since no tool takes --approved

@@ -83,8 +83,8 @@ reads as a path, with the development on, writes one line on stderr, exit 0, nam
 
 An item and a line of knowledge name the terms they are about, with `--about`
 once per term. `fgraph note`, `fgraph add` of a work item or a Feature and
-`fgraph amend` of one in Backlog take it; `fgraph amend S-0001 --about none` takes
-every term of the item away. A term the record holds none of exits 2, names `fgraph
+`fgraph amend` of one in Backlog and of a completed work item take it;
+`fgraph amend S-0001 --about none` takes every term of the item away. A term the record holds none of exits 2, names `fgraph
 add term` and writes nothing. On the branch of a work item the terms are those of
 `main`, a term added there after the branch was cut included. `fgraph show` of
 an item lists its terms and, after each line, the terms of the line; `fgraph show`
@@ -977,8 +977,18 @@ description, but amend refuses a Spike's description without
 its `falsified by:` and `budget:` lines, a blank one included: exit 2, nothing
 written, with the line `fgraph add spike` gives. An amend exits 2 and names
 why when it names no part, when the title or a part of the criterion is
-blank, when the work item is completed or removed already, or started and
-given no deviation, or when the record does not hold it.
+blank, when the work item is removed already, or completed and given anything
+but `--about`, or started and given no deviation, or when the record does not
+hold it.
+
+A completed work item takes `--about` alone, with no `--deviation`, so a term
+added after its landing still reaches it and `fgraph shortfall` lists it no
+longer. Every other part of it stays as it was:
+
+```sh
+fgraph amend S-0001 --about gate
+# amended S-0001
+```
 
 Once started, or blocked, a work item is amended with `--deviation TEXT`, the
 change to what it was agreed to do: the part is rewritten and the text kept as

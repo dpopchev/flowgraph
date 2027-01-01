@@ -121,7 +121,8 @@ PLANNING_TOOLS = (
     Tool(
         "amend",
         "Rewrite parts of a work item, a Feature or a Task, in Backlog or started with its"
-        " deviation; or the meaning of a term or the name of a term",
+        " deviation, or the terms of a completed work item; or the meaning of a term or the name"
+        " of a term",
         AmendArguments,
         _amend,
     ),

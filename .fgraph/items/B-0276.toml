@@ -1,0 +1,18 @@
+id = "B-0276"
+state = "backlog"
+title = "fgraph tracker push refuses, by its id, a work item whose external name is no counterpart of the tracker"
+description = "Met on 2027-01-01 in the record of another repository, where the developer asked the coordinator to try the tool tracker_push: three work items in Backlog held their own title as external name, and every push, typed or through the tool, died on the first of them, so no item of that record could be pushed and no landing through a pull request could go on. The push takes an item with any external name as having a counterpart and builds the address of the work item from the name. Reproduced from an empty repository by subagent haiku-s0404 on fgraph 0.82.0 with no real tracker; the check of the address fails before a connection is opened. As the subagent read the source, not checked by the coordinator: the push catches the refusal of the token and the errors of the tracker alone, and the error of the address is neither (src/flowgraph/tracker/__init__.py, src/flowgraph/tracker/azure.py, src/flowgraph/tracker/azure_send.py). Left out: the add that lets such a name in, and a command that takes a wrong name back, each an item of its own filed beside this one."
+about = [
+    "tracker",
+    "counterpart",
+    "external-name",
+]
+complexity = "low"
+created = 2027-01-01 14:43:23+00:00
+filed_during = "S-0404"
+
+[criterion]
+observed = "fgraph tracker push exits 1 with nothing on standard output and a Python traceback on error output that ends with \"http.client.InvalidURL: URL can't contain control characters. '/example-org-probe/example-project/_apis/wit/workitems/Some title with spaces?api-version=7.1' (found at least ' ')\"; no line names S-0001, no connection is opened and nothing is written. Through the tool tracker_push of fgraph mcp the same push answers that InvalidURL line as its error."
+expected = "fgraph tracker push exits 2 with one error line that names S-0001 and its external name \"Some title with spaces\" as no counterpart of azure-devops, which takes AB# and a number, and no traceback; it reaches no tracker, creates no counterpart and writes nothing."
+steps = "In a throwaway git repository, with a file TOKEN outside it that holds the one word x: fgraph init; fgraph config set tracker.name azure-devops; fgraph config set tracker.organization example-org-probe; fgraph config set tracker.project example-project; fgraph config set tracker.token-file TOKEN, by its absolute path; fgraph config set tracker.type-story \"User Story\"; fgraph config set tracker.state-backlog New; fgraph config set tracker.area example-project; fgraph config set tracker.iteration example-project; fgraph add story \"Some title with spaces\" --given \"a repository\" --when \"the user runs the tool\" --then \"it prints the result\" --external-name \"Some title with spaces\" (exit 0); fgraph tracker push (exit 1, the traceback)."
+seen_on = "0.82.0"

@@ -9,6 +9,7 @@ about = [
     "release",
     "gate",
     "delivery",
+    "step",
 ]
 complexity = "medium"
 created = 2026-12-31 12:53:47+00:00

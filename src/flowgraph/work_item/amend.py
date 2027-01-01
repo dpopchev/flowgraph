@@ -1,6 +1,7 @@
 """The amendment of a work item: its wording rewritten, part by part.
 
-One in Backlog is amended as it is; a started or blocked one with its deviation, kept on it.
+One in Backlog is amended as it is; a started or blocked one with its deviation, kept on it;
+a completed one takes its terms and no other part.
 It is not a move: the state of the work item stays, and so do its id, its Tasks and its place.
 Its parent is a part too: the Feature it is under, or standing alone.
 """
@@ -153,21 +154,34 @@ def _amended_started(
     return noted_work_item(amended, deviation)
 
 
+def _amended_completed(
+    item: CompletedWorkItem, amendment: Amendment, deviation: KnowledgeLine | None
+) -> CompletedWorkItem:
+    """The completed work item with its terms replaced, every other part as it was.
+
+    Raises CompletedAlreadyError unless the amendment names the terms alone, with no deviation.
+    """
+    about = amendment.about
+    if about is None or amendment != Amendment(about=about) or deviation is not None:
+        raise completed_already(work_item_id_text(item.id))
+    return replace(item, about=about)
+
+
 def amended_work_item(
     item: WorkItemState, amendment: Amendment, deviation: KnowledgeLine | None = None
-) -> OpenWorkItem:
+) -> OpenWorkItem | CompletedWorkItem:
     """The work item with the parts the amendment names rewritten, the rest as it was.
 
     One in Backlog is amended without a deviation; a started or blocked one with its deviation,
     kept on it after the lines it had, and its title, description, criterion, realizes and terms
-    alone.
+    alone; a completed one without a deviation, its terms alone.
     Raises NoPartError when it names none, NoSuchPartError when it names a part the criterion of
     the item does not have or a part of a Task, EmptyPartError when its title or a part of its
     criterion is blank, RelationError when it makes the item depend on itself, RealizesError when
     it names a criterion for an item standing alone, DeviationError when a started item has none
     or one in Backlog has one, StartedAlreadyError when a started item is given a complexity, a
-    parent or what it depends on, CompletedAlreadyError when it is completed and
-    RemovedAlreadyError when it is removed.
+    parent or what it depends on, CompletedAlreadyError when it is completed and the amendment
+    is not of its terms alone or has a deviation, and RemovedAlreadyError when it is removed.
     """
     named = work_item_id_text(item.id)
     match item:
@@ -202,7 +216,7 @@ def amended_work_item(
         case StartedWorkItem() | BlockedWorkItem():
             return _amended_started(item, amendment, deviation)
         case CompletedWorkItem():
-            raise completed_already(named)
+            return _amended_completed(item, amendment, deviation)
         case RemovedWorkItem():
             raise RemovedAlreadyError(item.id)
         case _ as unreachable:

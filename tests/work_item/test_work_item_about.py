@@ -7,8 +7,14 @@ from pathlib import Path
 import pytest
 
 from flowgraph.criterion import make_commit, make_scenario
-from flowgraph.knowledge import FINDING, make_knowledge_line
-from flowgraph.task import completed_task, make_task, make_task_id, started_task
+from flowgraph.knowledge import DEVIATION, FINDING, make_knowledge_line
+from flowgraph.task import (
+    CompletedAlreadyError,
+    completed_task,
+    make_task,
+    make_task_id,
+    started_task,
+)
 from flowgraph.work_item import (
     Amendment,
     WorkItem,
@@ -103,3 +109,26 @@ def test_an_amend_given_no_term_takes_them_all_away() -> None:
 
 def test_an_amend_of_another_part_leaves_the_terms() -> None:
     assert amended_work_item(ABOUT, Amendment(title="another")).about == ("gate", "lane")
+
+
+@pytest.mark.parametrize("about", [("lane",), ()], ids=["another-term", "none"])
+def test_a_completed_work_item_is_given_its_terms_and_nothing_else(
+    about: tuple[str, ...],
+) -> None:
+    assert amended_work_item(COMPLETED, Amendment(about=about)) == replace(COMPLETED, about=about)
+
+
+@pytest.mark.parametrize(
+    "amendment",
+    [Amendment(), Amendment(title="another"), Amendment(title="another", about=("lane",))],
+    ids=["no-part", "another-part", "another-part-beside-the-terms"],
+)
+def test_every_other_amend_of_a_completed_work_item_is_refused(amendment: Amendment) -> None:
+    with pytest.raises(CompletedAlreadyError, match="is completed already"):
+        amended_work_item(COMPLETED, amendment)
+
+
+def test_the_terms_of_a_completed_work_item_are_not_amended_with_a_deviation() -> None:
+    line = make_knowledge_line(DEVIATION, "a change", ON)
+    with pytest.raises(CompletedAlreadyError, match="is completed already"):
+        amended_work_item(COMPLETED, Amendment(about=("lane",)), line)

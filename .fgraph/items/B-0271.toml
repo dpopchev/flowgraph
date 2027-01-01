@@ -71,3 +71,14 @@ about = [
     "landing",
     "release",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The fix of B-0271 holds under delivery.tag = feature-close too, and the push of the tag is not lost: on the installed fgraph 0.81.0, with delivery.install_at = release, delivery.push true and a bare remote, the landing that closed a Feature under feature-close and the landing of a standalone Story under close each printed tagged v0.1.0, pushed v0.1.0 to origin and installed: COMMAND passed, the file of the install held one line written at the landing, the tag was on the remote, and fgraph release --yes was then refused as nothing is completed since v0.1.0, which is right once the install has run. Run by runner haiku-b0271 on 2027-01-01, two throwaway repositories, one pass each. It answers an inbox note of the session of the global instructions of 2026-12-31, which saw on fgraph 0.80.0 the install lost under both values and left open whether the push of the tag is lost; the note came after B-0271 was filed and before 0.81.0 was installed there, so no Bug is filed from it. Its second output wanted, refusing at fgraph config set the pairs whose install never runs, is not taken: since 0.81.0 no such pair is left. Logs under the scratch folder of the session, b0271/inbox-run."
+noted = 2027-01-01 11:19:18+00:00
+side = "project"
+about = [
+    "delivery",
+    "landing",
+    "release",
+]

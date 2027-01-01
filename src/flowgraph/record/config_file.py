@@ -101,6 +101,8 @@ class TrackerTable(_Table):
 
     # Not strict, so that the word of the file is read as the tracker it names.
     name: TrackerName | None = Field(default=None, strict=False)
+    # Not strict, so that the word of the file is read as the approver it names.
+    approver: Approver = Field(default=Approver.AGENT, strict=False)
     # A text that holds a character other than a blank: the type of the counterpart of a kind.
     type_feature: str | None = Field(default=None, alias="type-feature", pattern=r"\S")
     type_story: str | None = Field(default=None, alias="type-story", pattern=r"\S")

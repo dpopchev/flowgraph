@@ -32,6 +32,7 @@ from flowgraph.record.config import (
 )
 from flowgraph.record.config_key import (
     ABOUT_EXCLUDE,
+    TRACKER_APPROVER,
     TRACKER_AREA,
     TRACKER_ITERATION,
     TRACKER_NAME,
@@ -47,9 +48,10 @@ class HeldKey(StrEnum):
     """The keys of the configuration that hold a word of the developer, which no tool sets.
 
     They decide what reaches main, what leaves the machine, which commands run through the shell,
-    which file the token of the tracker is read from, how an edited text is resolved, and who
-    approves a release. The keys that name the tracker are held so that no session aims a read of
-    the tracker, or an answer of a drift, at another organization or project the token reaches.
+    which file the token of the tracker is read from, how an edited text is resolved, who
+    approves a release and who pushes to the tracker. The keys that name the tracker are held so
+    that no session aims a read of the tracker, or an answer of a drift, at another organization
+    or project the token reaches.
     """
 
     APPROVER = DEVELOPMENT_APPROVER
@@ -75,6 +77,7 @@ class HeldKey(StrEnum):
     EXCLUDE = ABOUT_EXCLUDE
     MAIN = DELIVERY_MAIN
     RELEASE_APPROVER = DELIVERY_APPROVER
+    PUSH_APPROVER = TRACKER_APPROVER
 
 
 HELD = "refused: {key} is the developer's to set; run `fgraph config set {key} VALUE` yourself"

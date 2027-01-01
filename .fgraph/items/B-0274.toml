@@ -58,3 +58,18 @@ about = [
     "feature",
     "completed",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A completed Feature takes an amend of its terms and of no other part, as a completed work item does (B-0268#4): fgraph amend F-nnnn --about TERM, or --about none, with no deviation, prints amended F-nnnn, changes its terms alone and is run on main; every other amend of a completed Feature, a title, a description, a criterion, another part beside the terms or a deviation, is refused with F-nnnn is completed already and nothing is written; a removed Feature is refused as removed already and a Feature in Backlog is amended as before. Why: a term is often decided after the close of the Feature it is about, and fgraph shortfall lists a Feature about no term, so the list must be cleared by a command fgraph takes (B-0268#2). The help of --about and the description of the tool amend of fgraph mcp still name a completed work item alone, the size of the listed tools being at its ceiling; the reference and the domain model name the Feature. Not taken: fgraph shortfall reading the lines of a completed Feature. B-0245#1, on the criteria of a Feature, holds unchanged. Noted by the coordinator at the landing of B-0274 on 2027-01-01."
+noted = 2027-01-01 11:16:10+00:00
+mark = "standing"
+side = "process"
+about = [
+    "feature",
+    "term",
+    "completed",
+]
+governs = [
+    "src/flowgraph/command/amend.py",
+]

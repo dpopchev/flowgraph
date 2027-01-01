@@ -1,5 +1,5 @@
 id = "S-0404"
-state = "backlog"
+state = "started"
 title = "A session pushes the record to the tracker where tracker.approver is agent, and nowhere else"
 description = "From the inbox note of the session of tech-base of 2026-12-30, forwarded from the inbox of the global instructions. A coordinator under development.approver = agent and delivery.approver = agent lands and tags by itself, and no key delegates fgraph tracker push: no key of who runs it, no tool of fgraph mcp. Under development.merge = pull-request with tracker.name set, fgraph land refuses a work item with no counterpart, so every item filed since the last push holds its landing until the developer types the push. Seen in tech-base on 2026-12-30 on fgraph 0.79.0: three work items ready to land held all three places of development.parallel = 3, nothing could start, and the whole flow waited on one push. Wanted: a key tracker.approver, agent or developer, beside development.approver and delivery.approver and agent by default as they are, on the word of the developer of 2026-12-31, where the note asked for developer by default; held by the tool config_set of fgraph mcp as the other tracker keys are (S-0378#1, S-0380#1), so the developer alone sets it; under agent a tool tracker_push of fgraph mcp pushes, under developer it refuses with the key named. A repository that sets nothing lets its session push; one that is to keep the push to the developer sets tracker.approver = developer. Left out: the words of the fgraph skill on who pushes, filed in the record of the global instructions as its S-0117, which waits for this key. The line Broken today of the note is kept here and is no Bug of its own, its expected being this Story; the example it marks kept is the third invariant and no Upkeep of its own. Examples: Landing of an item with no counterpart, under tracker.approver = agent; Same landing, under tracker.approver = developer."
 about = [
@@ -11,6 +11,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-31 06:51:43+00:00
+started = 2027-01-01 10:03:46+00:00
+agent = "sonnet-s0404"
 
 [criterion]
 given = "A record with tracker.name set, under development.merge = pull-request, that holds a work item with no counterpart in the tracker"

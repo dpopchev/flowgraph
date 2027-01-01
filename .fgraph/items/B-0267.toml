@@ -41,3 +41,12 @@ side = "process"
 about = [
     "gate",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A fifth sighting of the gate failing under load, and the first that names how: on 2027-01-01 the gate inside the last commit of S-0404 gave 31 errors and 13793 passed in 768 seconds, the errors subprocess timeouts of the fixtures of tests/functional/test_readme.py, which wait 120 seconds, at a load of about 23 while other suites ran; that file alone then gave 39 passed in 31 seconds, and the second run of the gate passed. With the fourth sighting, at U-0160, the same file failed in two gates of one day, so a fixture of that file that times out at 120 seconds is the place most often hit, beside the timing test of the watch of the third sighting. A fix may start there: a longer wait for that fixture, or fewer workers when the machine is loaded. Reported by lane sonnet-s0404; its summary of the failed run is under the scratch folder of the session, s0404, commit-gate-failed-2."
+noted = 2027-01-01 11:41:09+00:00
+side = "process"
+about = [
+    "gate",
+]

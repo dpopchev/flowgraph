@@ -19,13 +19,14 @@ seen_on = "v0.80.0"
 
 [[tasks]]
 id = "T-2377"
-state = "backlog"
+state = "started"
 title = "Time the runs of the slowest report by a clock their tests move"
 description = "The order of the rows of the slowest report rests today on real sleeps of a tenth and a twentieth of a second against a test with none, so under load a test that did not sleep was measured slowest. Changed: tests/test_conftest.py alone. The helper that runs the inner pytest wraps that run in a patch of the mock clock of pytest, and the throwaway test sources sleep by that clock, so the time a test takes is the time it asked for, whatever the machine does. The patch covers the inner run only: as an autouse fixture it spoiled the durations of the outer run in the draft. The mark that reruns the test once stays, since another test asserts it. The mock clock is private to pytest, which the comment beside it says with the version it was read on. Read only: tests/conftest.py, tests/test_flaky_rerun.py. Out of bounds: the source, the make files, the project file and the pages."
 check = "grep -q \"MockTiming().patch\" tests/test_conftest.py && PYTEST_ADDOPTS=tests/test_conftest.py make test-quick"
 guard = true
 expected_output = "changed: tests/test_conftest.py, whose throwaway runs are timed by the mock clock of pytest and no longer by real sleeps"
 created = 2027-01-01 16:01:39+00:00
+started = 2027-01-01 16:03:03+00:00
 
 [[tasks]]
 id = "T-2378"

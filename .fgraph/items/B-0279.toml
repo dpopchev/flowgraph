@@ -1,0 +1,18 @@
+id = "B-0279"
+state = "backlog"
+title = "A move of an item whose external name is no counterpart prints its line and a warning, with no traceback"
+description = "Found by drafter sonnet-b0276 on 2027-01-01 on the real command line of fgraph 0.82.0 while drafting B-0276: every move that steps the counterpart of an item dies the way the push does when the item holds a wrong external name, and removing the wrong item does not free the push, which steps removed items too. The step after a move catches the error of the configuration and that of the tracker alone (src/flowgraph/tracker/said.py, read by the drafter and not by the coordinator). Once B-0277 refuses such a name at the add and S-0409 lets it be amended, a record gets here only with a name it already holds, so this Bug is the last of the four and the smallest; the steps take a wrong name in through the add and are rewritten once B-0277 lands. The words of the warning follow the rule B-0276 introduces. Left out: the push, B-0276; the add, B-0277; the amend, S-0409."
+about = [
+    "tracker",
+    "counterpart",
+    "external-name",
+]
+complexity = "low"
+created = 2027-01-01 16:03:12+00:00
+filed_during = "S-0404"
+
+[criterion]
+observed = "fgraph remove S-0001 --reason x exits 1 with a Python traceback that ends with \"http.client.InvalidURL: URL can't contain control characters\" and the address built from the external name; the removal is committed all the same, and fgraph tracker push afterwards still ends with the same traceback."
+expected = "fgraph remove S-0001 --reason x prints its line of the removal, then one line [WARN] that names S-0001 and its external name as no counterpart of azure-devops, so its counterpart is not stepped, and exits 0 with no traceback; the removal is committed, as before."
+steps = "In a throwaway git repository, with a file TOKEN outside it that holds the one word x: fgraph init; fgraph config set tracker.name azure-devops; fgraph config set tracker.organization example-org-probe; fgraph config set tracker.project example-project; fgraph config set tracker.token-file TOKEN, by its absolute path; fgraph config set tracker.type-story \"User Story\"; fgraph config set tracker.state-backlog New; fgraph config set tracker.state-removed Removed; fgraph config set tracker.area example-project; fgraph config set tracker.iteration example-project; fgraph add story \"Some title with spaces\" --given \"a repository\" --when \"the user runs the tool\" --then \"it prints the result\" --external-name \"Some title with spaces\"; fgraph remove S-0001 --reason x (exit 1, the traceback)."
+seen_on = "0.82.0"

@@ -741,7 +741,8 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   realizes are refused naming it.
 - An amendment that names no part is refused.
 - Only a work item in Backlog is amended: a started or blocked one is amended
-  with its deviation, a completed or removed one refused.
+  with its deviation; a completed one takes its terms alone, with no deviation, and every
+  other amend of it is refused, as is any of a removed one (B-0268).
 - A started or blocked item is amended with `--deviation TEXT`, the change to
   what it was agreed to do (S-0145). The line is one knowledge line of kind
   deviation, built by the constructor `fgraph note --deviation` goes through,

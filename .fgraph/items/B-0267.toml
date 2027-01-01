@@ -1,5 +1,5 @@
 id = "B-0267"
-state = "backlog"
+state = "started"
 title = "make check passes while other test suites run on the machine"
 description = "Filed as S-0225#3 rules, on a second sighting of tests/test_conftest.py failing under load: it failed again although it carries a rerun of one (U-0135#2), and two more kinds of failure stood beside it, the first frame of fgraph watch reaching a pipe late and the setup of the tests of the readme and of the quickstart running out of time; a draft of U-0159 met the same setup errors the same day, 39 of them, all passing alone. Reported by lane haiku-u0158 on 2026-12-31, which kept the output of the gate; the errors as printed are not yet in the record and are read from the lane before this Bug is started. A cause is not known: the lane and the coordinator read it as time limits and orderings that hold on a quiet machine alone."
 about = [
@@ -7,6 +7,8 @@ about = [
 ]
 complexity = "medium"
 created = 2026-12-31 07:30:54+00:00
+started = 2027-01-01 16:02:11+00:00
+agent = "sonnet-b0267"
 filed_during = "U-0158"
 
 [criterion]

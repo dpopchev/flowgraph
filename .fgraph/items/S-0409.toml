@@ -15,7 +15,8 @@ filed_during = "S-0404"
 given = "A record with tracker.name = azure-devops that holds a Story in Backlog whose external name is not the counterpart it should name"
 when = "The developer runs fgraph amend of the Story with --external-name, then fgraph show of it"
 invariants = [
-    "With --external-name none the Story holds no external name, fgraph amend prints amended and its id, and fgraph tracker plan lists it as an item a push would create",
+    "With --external-name none the Story holds no external name, fgraph amend prints amended and its id, fgraph show lists no external name, and the next fgraph tracker push creates a counterpart for it and prints its id and the new name",
     "With --external-name AB#123 the Story holds that name and fgraph show reads it",
-    "A name that is no counterpart of the tracker, and a name another item holds, are each refused, exit 2, with nothing written",
+    "A name that is no counterpart of the tracker, and a name another item holds, are each refused, exit 2, with nothing written; the name the item already holds is taken",
+    "A work item that is started, blocked, completed or removed, and a Feature, takes --external-name too, and a push that was refused for its wrong name then passes",
 ]

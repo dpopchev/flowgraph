@@ -1,0 +1,18 @@
+id = "B-0277"
+state = "backlog"
+title = "fgraph add refuses an external name that is no counterpart of the tracker the record names"
+description = "How the three wrong names of B-0276 most likely got in: the add of a Story, a Bug, an Upkeep, a Spike and a Feature takes --external-name, whose help says as AB#123, and checks only that it is not blank and that no other item holds it; the tools add of fgraph mcp take the same argument, external_name, with no description in the list of tools, so a session that guesses its meaning can pass a title (the list of tools was read by the coordinator; src/flowgraph/mcp/adds.py, src/flowgraph/work_item/external_name.py and src/flowgraph/across/external_asked.py by subagent haiku-s0404, not by the coordinator). That a session did so in the other repository is inferred from its three items, not seen. The description of the argument in the tools belongs to this Bug: it says what the name is, a counterpart that exists in the tracker, as AB#123, and raises the ceiling of the listed tools by what it measures. Not known: what form a tracker other than azure-devops takes, and what the add does where no tracker is named, which the draft reads. Left out: the push that dies on such a name, B-0276, and a command that takes a wrong name back."
+about = [
+    "tracker",
+    "counterpart",
+    "external-name",
+]
+complexity = "low"
+created = 2027-01-01 14:44:25+00:00
+filed_during = "S-0404"
+
+[criterion]
+observed = "With tracker.name = azure-devops, fgraph add story \"Some title with spaces\" --given \"a repository\" --when \"the user runs the tool\" --then \"it prints the result\" --external-name \"Some title with spaces\" prints \"added S-0001\" and exits 0, and the file of S-0001 holds external_name = \"Some title with spaces\"."
+expected = "The same add exits 2 with one error line that names the external name \"Some title with spaces\" as no counterpart of azure-devops, which takes AB# and a number, and nothing is written; the same add with --external-name AB#123 prints \"added S-0001\" and exits 0, as before."
+steps = "In a throwaway git repository: fgraph init; fgraph config set tracker.name azure-devops; fgraph add story \"Some title with spaces\" --given \"a repository\" --when \"the user runs the tool\" --then \"it prints the result\" --external-name \"Some title with spaces\" (exit 0, added S-0001)."
+seen_on = "0.82.0"

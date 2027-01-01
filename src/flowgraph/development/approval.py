@@ -1,8 +1,10 @@
-"""Who approves a landing: `[development] approver` of the configuration.
+"""Who approves a command: the approver keys of the configuration.
 
-Under developer a landing waits for the developer, who tells fgraph by the flag --approved of
-fgraph land; the flag is the word, and nothing of it is written in the record. Under the merge
-pull-request with a tracker set, the merge of the pull request in the tracker is the word instead.
+Under `[development] approver = developer` a landing waits for the developer, who tells fgraph by
+the flag --approved of fgraph land; the flag is the word, and nothing of it is written in the
+record. Under the merge pull-request with a tracker set, the merge of the pull request in the
+tracker is the word instead. A release and a push of the tracker by a session are held by
+`[delivery] approver` and `[tracker] approver`.
 """
 
 from typing import assert_never
@@ -10,6 +12,7 @@ from typing import assert_never
 from flowgraph.item.id import parse_work_item_id_of_any_kind
 from flowgraph.record import Config
 from flowgraph.record.config import DELIVERY_APPROVER, DEVELOPMENT_APPROVER
+from flowgraph.record.config_key import TRACKER_APPROVER
 from flowgraph.record.layers import Approver, Merge, branched
 from flowgraph.store.store import HELD_KINDS
 from flowgraph.work_item import WorkItemIdError, work_item_id_text
@@ -80,3 +83,20 @@ def check_release_approved(approved: bool, tags: bool, config: Config) -> None:
         return
     if release_held(config):
         raise ApprovalError(HELD_RELEASE)
+
+
+# The refusal of a push of a session held for the developer.
+HELD_PUSH = (
+    "fgraph tracker push cannot push for a session: "
+    + TRACKER_APPROVER
+    + " = developer -- the developer runs fgraph tracker push on the command line"
+)
+
+
+def check_push_approved(by_session: bool, config: Config) -> None:
+    """Raise ApprovalError when a session pushes and tracker.approver is developer.
+
+    A push typed on the command line, by_session false, is never held.
+    """
+    if by_session and config.tracker.approver is Approver.DEVELOPER:
+        raise ApprovalError(HELD_PUSH)

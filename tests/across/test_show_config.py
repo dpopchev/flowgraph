@@ -61,6 +61,7 @@ def test_a_configuration_without_a_key_written_lists_every_key_at_its_default() 
         'watch.buckets = "backlog, in-progress, completed, removed"\n'
         "time.zone = none\n"
         "tracker.name = none\n"
+        'tracker.approver = "agent"\n'
         "tracker.type-feature = none\n"
         "tracker.type-story = none\n"
         "tracker.type-bug = none\n"
@@ -129,6 +130,7 @@ def test_a_configuration_with_every_key_written_lists_each_as_the_file_writes_it
         'watch.buckets = "backlog, completed"\n'
         "time.zone = none\n"
         "tracker.name = none\n"
+        'tracker.approver = "agent"\n'
         "tracker.type-feature = none\n"
         "tracker.type-story = none\n"
         "tracker.type-bug = none\n"

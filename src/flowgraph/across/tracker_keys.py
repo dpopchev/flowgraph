@@ -6,6 +6,7 @@ Split from `flowgraph.across.record_setting`, which lists them among every key.
 from collections.abc import Callable
 
 from flowgraph.record.config_key import (
+    TRACKER_APPROVER,
     TRACKER_AREA,
     TRACKER_BUCKETS,
     TRACKER_ITERATION,
@@ -31,6 +32,7 @@ Held = Callable[[Tracker], str | None]
 # Every tracker key in the order it is listed, with how it reads the tracker.
 TRACKER_SETTINGS: tuple[tuple[str, Held], ...] = (
     (TRACKER_NAME, lambda tracker: None if tracker.name is None else tracker.name.value),
+    (TRACKER_APPROVER, lambda tracker: tracker.approver.value),
     *((tracker_type(kind), lambda t, kind=kind: t.types.get(kind)) for kind in TRACKER_KINDS),
     *(
         (tracker_state(bucket), lambda t, bucket=bucket: t.states.get(bucket))

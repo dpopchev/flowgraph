@@ -48,6 +48,7 @@ _WORDS = {
     "development.approver": _one_of(Approver),
     "delivery.approver": _one_of(Approver),
     "tracker.name": _one_of(TrackerName),
+    "tracker.approver": _one_of(Approver),
     "tracker.resolution-text": _one_of(Resolution),
 }
 

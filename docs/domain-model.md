@@ -1951,7 +1951,7 @@ id, hours), `config_show` (directory) and `config_set` (directory, key, value). 
 as config_unset from S-0380. A release is refused as on the command line -- nothing completed since the last tag, a work
 item with no answer of `fgraph verify` (a Story whose When opens with the command that tags aside), a version tagged already or below the last tag -- its one line a tool error. No
 tool takes an approval: under `delivery.approver = developer` a release that tags is refused with
-the line that names `--approved` on the command line. config_set refuses development.approver, development.gate and delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration, development.enabled, development.merge, delivery.tag, delivery.install_at, development.mode, git.commit and about.exclude, the
+the line that names `--approved` on the command line. config_set refuses development.approver, development.gate and delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration, development.enabled, development.merge, delivery.tag, delivery.install_at, development.mode, git.commit, about.exclude and tracker.approver, the
 same way, the keys of `HeldKey` of `src/flowgraph/mcp/record.py`, a key added to that enum being one more
 member, and its one line is a tool error. The tools are `RECORD_TOOLS` of `src/flowgraph/mcp/record.py`.
 
@@ -4527,6 +4527,17 @@ development too.
   in its own words; the flag given under agent changes nothing. The model is
   `Approver` of `src/flowgraph/record/layers.py`, the hold `check_approved` of
   `src/flowgraph/development/approval.py`.
+- `[tracker] approver` names who pushes the record to the tracker: `agent` by
+  default, or `developer` (the same enum `Approver`), and the developer alone
+  sets it, a key of `HeldKey` (S-0404). The tool tracker_push of `fgraph mcp`
+  runs `fgraph tracker push` with a flag of hidden help, `--by-session`, since a
+  tool reads no configuration; under developer `check_push_approved` of
+  `src/flowgraph/development/approval.py` then refuses with exit 2, nothing
+  created, `fgraph tracker push cannot push for a session: tracker.approver =
+  developer -- the developer runs fgraph tracker push on the command line`.
+  The command typed with no flag pushes under either value, and `fgraph land`
+  pushes nothing of its own: it keeps refusing a work item with no
+  counterpart.
 - `fgraph land` runs the gate through the shell at the top of the work tree
   of `main`, once the work of the branch is merged there, the merge held
   uncommitted, and before the landing is committed or the work item
@@ -4657,7 +4668,7 @@ development too.
   `development.test_paths`, `development.shared_paths`, `development.lint`, `about.regions`, `about.exclude`,
   `delivery.push`, `delivery.tag`, `delivery.bump`, `delivery.install`, `delivery.install_at`, `delivery.main`, `delivery.approver`, `limits.started`, `limits.agent`, `archive.board`, `status.backlog`,
   `status.in-progress`, `status.completed`, `status.removed`, `status.risks`, `status.inbox`,
-  `status.outside`, `watch.buckets`, `time.zone`, `tracker.name` and the six `tracker.type-KIND`, the four `tracker.state-BUCKET`, `tracker.state-backlog-also`, `tracker.state-in-progress-also`, `tracker.state-completed-also` and `tracker.state-removed-also` (each none unless set: the further states read as that bucket), the six `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, `tracker.resolution-text` (by default `ask`), `tracker.team`, each named dotted, its
+  `status.outside`, `watch.buckets`, `time.zone`, `tracker.name`, `tracker.approver` (by default `agent`) and the six `tracker.type-KIND`, the four `tracker.state-BUCKET`, `tracker.state-backlog-also`, `tracker.state-in-progress-also`, `tracker.state-completed-also` and `tracker.state-removed-also` (each none unless set: the further states read as that bucket), the six `tracker.tag-KIND`, `tracker.tag-blocked` (by default `blocked`), `tracker.tag-new` (by default `fgraph`), `tracker.area`, `tracker.iteration`, `tracker.organization`, `tracker.project`, `tracker.token-file`, `tracker.resolution-text` (by default `ask`), `tracker.team`, each named dotted, its
   table and its key. The record of flowgraph holds
   `[development] enabled = true`, no `parallel`, no `merge` and no `gate`.
 - The configuration is shown and set through `fgraph config`, the reading of

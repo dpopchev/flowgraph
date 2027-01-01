@@ -50,6 +50,7 @@ PURPOSE: Mapping[str, str] = {
     "status.outside": "How many lines status lists of the outside items in progress, or all.",
     "watch.buckets": "The buckets a frame of watch shows, separated by commas.",
     "tracker.name": f"The tracker the record mirrors its items in: azure-devops{_UNSET}.",
+    "tracker.approver": "Who pushes to the tracker: agent, or developer (fgraph tracker push).",
     "tracker.type-feature": f"The type of the counterpart of a Feature{_UNSET}.",
     "tracker.type-story": f"The type of the counterpart of a Story{_UNSET}.",
     "tracker.type-bug": f"The type of the counterpart of a Bug{_UNSET}.",

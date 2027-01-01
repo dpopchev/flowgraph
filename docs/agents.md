@@ -61,6 +61,7 @@ with a dash is given on the command line.
 - `mcp__fgraph__shortfall`: where the record falls short of its vocabulary, as `fgraph shortfall --format json` prints it, the files under the paths of `about.exclude` not read
 - `mcp__fgraph__tracker_plan`: what the counterpart of each Feature and work item would take, as `fgraph tracker plan` prints it; no call to the tracker, nothing written
 - `mcp__fgraph__tracker_drift`: each change made in the tracker since the last push, as `fgraph tracker drift` prints it; it reads the tracker and writes nothing
+- `mcp__fgraph__tracker_push`: create the counterparts of the record in its tracker, as `fgraph tracker push` does; under `tracker.approver = developer` it refuses, the developer running `fgraph tracker push` on the command line; it writes the tracker and the record
 - `mcp__fgraph__tracker_pull`: list the drifts asked as `fgraph tracker pull` prints them, and answer the items named in `ids` by the argument `answer`, `keep` or `take`; with no answer it follows `tracker.resolution-text`, which the developer alone sets, so with no argument it answers every item where that key is `record` or `tracker` and lists the drifts asked where it is `ask`; it writes the tracker or the record, and an answer with no id is refused
 - `mcp__fgraph__start`: start a work item or a Task
 - `mcp__fgraph__hand`: hand a started work item to an agent
@@ -87,7 +88,7 @@ with a dash is given on the command line.
 - `mcp__fgraph__release`: print the next version of main with why; with yes, patch, minor (`--minor`) or version it tags; under delivery.approver = developer a release that tags is refused, since no tool takes --approved
 - `mcp__fgraph__goal`: print the /goal line of a Feature
 - `mcp__fgraph__config_show`: list every key of the configuration
-- `mcp__fgraph__config_set`: set one key of the configuration; it refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration, development.enabled, development.merge, delivery.tag, delivery.install_at, development.mode, git.commit and about.exclude, the developer's to set
+- `mcp__fgraph__config_set`: set one key of the configuration; it refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration, development.enabled, development.merge, delivery.tag, delivery.install_at, development.mode, git.commit, about.exclude and tracker.approver, the developer's to set
 - `mcp__fgraph__config_unset`: clear one key of the configuration to its default; it refuses the keys config_set refuses, the developer's to clear
 - `mcp__fgraph__terms`: list the terms of the record as one JSON list with their relations
 - `mcp__fgraph__relate`: relate a term to another, is-a, part-of or by a term of the category relation, or with remove take that relation back
@@ -125,7 +126,6 @@ commands of the parser and the tools of the server.
 - `fgraph delivery`: it prints a view for a person to read.
 - `fgraph mcp`: it is the server itself.
 - `fgraph record push`: it writes a remote, a main that takes pull requests.
-- `fgraph tracker push`: it writes the tracker of a team.
 
 The flags no tool takes stay on the command line as well:
 

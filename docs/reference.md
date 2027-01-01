@@ -5627,7 +5627,7 @@ record, and the status is 0 at the next line it reads or at the end of its input
 of fgraph mcp are
 status, brief, show, knowledge, about, context, shortfall, tracker_plan and tracker_drift, the six
 of the record but context given the JSON its command prints
-with `--format json`; the tools tracker_plan and tracker_drift take only the directory and answer what `fgraph tracker plan` and `fgraph tracker drift` print, a refusal of the command as an error of the tool; the commands no tool serves, `fgraph tracker push` among them, are listed with the reason of each in the section Commands no tool serves of [docs/agents.md](agents.md#commands-no-tool-serves), and the tool tracker_pull, a write and no read, answers `fgraph tracker pull`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
+with `--format json`; the tools tracker_plan and tracker_drift take only the directory and answer what `fgraph tracker plan` and `fgraph tracker drift` print, a refusal of the command as an error of the tool; the commands no tool serves are listed with the reason of each in the section Commands no tool serves of [docs/agents.md](agents.md#commands-no-tool-serves), the tool tracker_push, a write and no read, answers `fgraph tracker push` under `tracker.approver = agent` and refuses under `developer`, and the tool tracker_pull, a write and no read, answers `fgraph tracker pull`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
 kind, about, search, live,
 unreached, mark (standing or open), side (project or process) and unplaced, a boolean false by default that lists the lines placed on no side alone, so a session reads the live
 standing lines alone with live and mark; the tool status gives the short document of
@@ -5674,7 +5674,7 @@ A session closes and configures a record with no shell: release tags the head of
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration, config_set sets one key and config_unset clears one key to its default, each called on main.
 config_unset refuses the keys config_set refuses, and answers ``refused: KEY is the developer's to clear; run `fgraph config unset KEY` yourself``; the developer clears them with fgraph config unset (S-0380).
-config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration, development.enabled, development.merge, delivery.tag, delivery.install_at, development.mode, git.commit and about.exclude, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set. The six tracker keys are held so that no session aims a read of the tracker, or an answer of a drift, at another organization or project the token reaches. Known limit: the refusal binds a session that holds the tools alone, and a session with a shell can still type fgraph config set.
+config_set refuses development.approver, development.gate, delivery.push, delivery.bump, delivery.install, development.lint, tracker.token-file, tracker.resolution-text, delivery.main and delivery.approver, tracker.name, tracker.organization, tracker.project, tracker.area, tracker.team and tracker.iteration, development.enabled, development.merge, delivery.tag, delivery.install_at, development.mode, git.commit, about.exclude and tracker.approver, the keys that hold a word of the developer, and answers ``refused: KEY is the developer's to set; run `fgraph config set KEY VALUE` yourself``; the developer sets them with fgraph config set. The six tracker keys are held so that no session aims a read of the tracker, or an answer of a drift, at another organization or project the token reaches. Known limit: the refusal binds a session that holds the tools alone, and a session with a shell can still type fgraph config set.
 The tool complete refuses the answer accepted of a Risk (S-0323), the one answer the developer alone gives: it runs nothing and answers the tool error ``refused: the answer accepted is the developer's to give; run `fgraph complete R-0001 --answer accepted --decision TEXT` yourself``, and the developer types that command. It reads the id of the call, so an item that is no Risk keeps the word, since an option of a Spike may be named so. The other answers of a Risk, resolved, mitigated and occurred, the tool gives to the command with the decision.
 An agent reads and relates the terms of the record through the tools terms and relate: terms gives
 the JSON list fgraph terms --format json prints, and relate writes that one term is-a or part-of another, or is related to it by a term of the category relation, or with remove takes that relation back, on main
@@ -6221,6 +6221,15 @@ fgraph tracker push
 # F-0001	AB#1
 # S-0001	AB#2
 ```
+
+Who pushes is the key `tracker.approver`: under `agent`, its default, a session
+may push with the tool tracker_push of `fgraph mcp`, which runs this command and
+answers its lines; under `developer` the tool refuses with exit 2 and creates
+nothing, its one line `fgraph: error: fgraph tracker push cannot push for a
+session: tracker.approver = developer -- the developer runs fgraph tracker push
+on the command line`. The command typed on the command line pushes under either
+value. The developer alone sets the key, since the tools config_set and
+config_unset refuse it. `fgraph land` pushes nothing of its own.
 
 Each item created keeps that name as its external name, which `fgraph show`
 lists, and the push commits the files of those items in one commit of the
@@ -6926,6 +6935,7 @@ fgraph config show
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
 # tracker.name = none
+# tracker.approver = "agent"
 # tracker.type-feature = none
 # tracker.type-story = none
 # tracker.type-bug = none
@@ -7036,6 +7046,7 @@ fgraph config show
 # watch.buckets = "backlog, in-progress, completed, removed"
 # time.zone = none
 # tracker.name = none
+# tracker.approver = "agent"
 # tracker.type-feature = none
 # tracker.type-story = none
 # tracker.type-bug = none
@@ -7112,6 +7123,7 @@ so `fgraph config set development.gate true` names the command `true`:
 | `watch.buckets`        | the buckets to show, separated by commas                   | `fgraph config set watch.buckets "backlog, in-progress"` |
 | `time.zone`            | an IANA time zone name, as `Europe/Sofia`                  | `fgraph config set time.zone Europe/Sofia`        |
 | `tracker.name`         | `azure-devops`                                             | `fgraph config set tracker.name azure-devops`     |
+| `tracker.approver`     | `agent` or `developer`: who pushes to the tracker, `agent` unless set | `fgraph config set tracker.approver developer` |
 | `tracker.type-feature` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-feature Epic` |
 | `tracker.type-story` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-story Issue` |
 | `tracker.type-bug` | a type of the tracker, as `Epic` | `fgraph config set tracker.type-bug Issue` |

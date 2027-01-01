@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 
 from flowgraph.record.config_file import Resolution, TrackerName, TrackerTable
 from flowgraph.record.config_key import TRACKER_BUCKETS, tracker_state, tracker_state_also
+from flowgraph.record.layers import Approver
 from flowgraph.record.listing import Bucket
 from flowgraph.work_kind import WorkKind
 
@@ -29,6 +30,8 @@ class Tracker:
     tag_new: str = "fgraph"
     resolution_text: Resolution = Resolution.ASK
     team: str | None = None
+    # Who pushes the record to the tracker: a session, or the developer alone.
+    approver: Approver = Approver.AGENT
     # The further states read as each bucket; the state of `states` is the one written.
     states_also: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
 
@@ -130,5 +133,6 @@ def make_tracker(table: TrackerTable) -> Tracker:
         tag_new=table.tag_new,
         resolution_text=table.resolution_text,
         team=table.team,
+        approver=table.approver,
         states_also={bucket: named[tracker_state_also(bucket)] for bucket in TRACKER_BUCKETS},
     )

@@ -27,30 +27,39 @@ invariants = [
 
 [[tasks]]
 id = "T-2367"
-state = "backlog"
+state = "completed"
 title = "Add the key tracker.approver to the configuration"
 description = "The tracker table of the configuration gains the key approver, agent or developer, agent when left out, as the approver keys of the development and of the delivery are, placed right after the key name in the table and in the listed settings, so fgraph config show lists it after tracker.name and the template of the configuration writes it there with its line of purpose. fgraph config set of the key with developer or agent sets it on the command line, and any other word is refused with the two words it takes. The tools config_set and config_unset of fgraph mcp refuse the key as a key the developer holds, naming the command the developer runs (B-0085#4). No existing key changes its default. Changed: src/flowgraph/record/config_key.py; src/flowgraph/record/config_file.py; src/flowgraph/record/tracker.py; src/flowgraph/record/config_refusal.py; src/flowgraph/record/config_text.py; src/flowgraph/across/tracker_keys.py; src/flowgraph/mcp/record.py; docs/reference.md, in its two samples of fgraph config show, its table of keys and its sentence on the keys config_set refuses; docs/domain-model.md, in its list of keys and its sentence on the refused keys; docs/agents.md, in its sentence on what config_set refuses; the new tests/functional/test_tracker_approver.py, which holds the default shown, the set on the command line, the refused word and the refusals of config_set and config_unset, each seen failing first; and the tests that pin the listed keys, tests/across/test_show_config.py, tests/mcp/record/test_record_tools.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py. Read only: src/flowgraph/record/layers.py, src/flowgraph/across/record_setting.py, tests/across/test_keys_in_docs.py, tests/functional/test_held_keys_on_pages.py, tests/functional/test_pages_agree_with_program.py, tests/record/config/test_config_resolution.py, tests/functional/command.py. Out of bounds: the tool tracker_push, which is the next Task; the refusal of fgraph land; the default of any existing key."
 check = "PYTEST_ADDOPTS=tests/functional/test_tracker_approver.py make test-quick"
 expected_output = "changed: src/flowgraph/record/config_file.py, which holds the key tracker.approver, agent when left out, listed by fgraph config show and refused by the tool config_set"
 created = 2027-01-01 09:25:05+00:00
+started = 2027-01-01 10:04:55+00:00
+completed = 2027-01-01 10:14:38+00:00
+commit = "44904906ad1f1ebe57df8d5e05c2cd1e9555c33b"
 
 [[tasks]]
 id = "T-2368"
-state = "backlog"
+state = "completed"
 title = "Add the tool tracker_push to fgraph mcp"
 description = "fgraph mcp serves a tool tracker_push that runs what fgraph tracker push runs. Under tracker.approver agent, the key left out included, it creates the missing counterparts and answers the lines of the push, after which fgraph land of a work item that had no counterpart goes on and opens its pull request. Under tracker.approver developer it refuses with one error line that names the key and the command the developer runs on the command line, exit 2, and nothing is created; fgraph land then still refuses with its own words for a work item with no counterpart. A tool builds an argument list and reads no configuration, so the tool runs the push with a flag whose help is hidden, and the command refuses through a check of the approval beside the one of a release. fgraph tracker push typed with no flag pushes as before under either value of the key, which is the first invariant of S-0404. fgraph land pushes nothing of its own. Changed: src/flowgraph/mcp/tracker.py; src/flowgraph/mcp/stdio.py, where the tool is served beside the tool of the pull and not among the reads; src/flowgraph/parser/tracker.py, for the flag; src/flowgraph/command/tracker_pull.py, where the push is said; src/flowgraph/development/approval.py; docs/agents.md, with a line for the tool, and fgraph tracker push taken out of its list of commands no tool serves; tests/mcp/tools/test_listed_size.py, whose ceiling of the listed tools is raised by the measured size of the new tool, with its comment line; the new tests/functional/test_mcp_tracker_push.py, which holds on the fake tracker and the fake git three cases of the tool, the key left out, agent and developer, each calling the tool and then landing a Story that was never pushed through a pull request, and two cases of the command typed with no flag, under developer and under agent, each creating the counterpart as before; each case that changes behavior is seen failing first, and the two of the command typed pass before the change, as they say what stays. No real tracker, socket or token is used. Read only: tests/tracker/landing.py, tests/tracker/pushed.py, tests/functional/command.py, tests/functional/fake_git.py, tests/functional/test_mcp_risk.py, tests/functional/test_agents.py, tests/functional/test_agents_no_tool.py, src/flowgraph/tracker/said.py, src/flowgraph/command/land_pull.py. Out of bounds: a push by fgraph land; the words of the refusal of fgraph land; the moves that step counterparts; the pages other than the agents page, which are the next Task."
 check = "PYTEST_ADDOPTS=tests/functional/test_mcp_tracker_push.py make test-quick"
 expected_output = "changed: src/flowgraph/mcp/tracker.py, which serves the tool tracker_push that pushes under tracker.approver agent and refuses under developer"
 created = 2027-01-01 09:25:17+00:00
+started = 2027-01-01 10:14:41+00:00
+completed = 2027-01-01 10:21:18+00:00
+commit = "773ca47dbe5c758c1d3d20bac7bf68b82047d919"
 
 [[tasks]]
 id = "T-2369"
-state = "backlog"
+state = "completed"
 title = "Describe the tool tracker_push in the pages"
 description = "The pages say who pushes the record to the tracker under each value of tracker.approver and name the tool tracker_push with its refusal line: docs/reference.md, in its section on fgraph tracker push and in its paragraph on the tools, which still says no tool serves that command; docs/domain-model.md, with a bullet for the key beside the approver of the development, and the tool; docs/guides/teams-and-releases.md, in its section on Azure DevOps; README.md, in the prose of its section on Azure DevOps and not in its bash block, whose keys a test reads. The new tests/functional/test_tracker_push_pages.py asserts that each of the three pages under docs names tracker_push with tracker.approver, seen failing first. No behavior changes. As the last Task of S-0404 it also names the files of its earlier Tasks, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/record/config_key.py, src/flowgraph/record/config_file.py, src/flowgraph/record/tracker.py, src/flowgraph/record/config_refusal.py, src/flowgraph/record/config_text.py, src/flowgraph/across/tracker_keys.py, src/flowgraph/mcp/record.py, src/flowgraph/mcp/tracker.py, src/flowgraph/mcp/stdio.py, src/flowgraph/parser/tracker.py, src/flowgraph/command/tracker_pull.py, src/flowgraph/development/approval.py, docs/agents.md, tests/functional/test_tracker_approver.py, tests/functional/test_mcp_tracker_push.py, tests/across/test_show_config.py, tests/mcp/record/test_record_tools.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, tests/mcp/tools/test_listed_size.py. Read only: tests/functional/test_readme.py, tests/functional/test_guide_tracker_pull.py. Out of bounds: the words of the skill of the global instructions, which its own record holds; any change of behavior."
 check = "PYTEST_ADDOPTS=tests/functional/test_tracker_push_pages.py make test-quick"
 expected_output = "changed: docs/reference.md, which says who pushes to the tracker under each value of tracker.approver and names the tool tracker_push"
 created = 2027-01-01 09:25:28+00:00
+started = 2027-01-01 10:21:25+00:00
+completed = 2027-01-01 11:25:53+00:00
+commit = "f431235ed3523fefcacd2318e9f9fc305f9fa010"
 
 [[knowledge]]
 kind = "finding"

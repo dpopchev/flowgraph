@@ -48,6 +48,9 @@ ABOUT_EXCLUDE = "about.exclude"
 # The key that names the tracker the record mirrors its items in, as a refusal names it.
 TRACKER_NAME = "tracker.name"
 
+# The key that names who pushes the record to the tracker, as a refusal names it.
+TRACKER_APPROVER = "tracker.approver"
+
 # The kinds of item of the record the tracker holds a counterpart of, as a key names each.
 TRACKER_KINDS = tuple(WorkKind)
 

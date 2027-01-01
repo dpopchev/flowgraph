@@ -89,6 +89,7 @@ def test_a_config_set_runs_config_set_of_the_key_and_value() -> None:
         "tracker.resolution-text",
         "delivery.main",
         "delivery.approver",
+        "tracker.approver",
     ],
 )
 def test_a_config_set_of_a_held_key_is_refused(key: str) -> None:
@@ -142,6 +143,7 @@ def test_the_held_keys_are_those_of_development_delivery_and_tracker_then_main_t
         "about.exclude",
         "delivery.main",
         "delivery.approver",
+        "tracker.approver",
     ]
 
 

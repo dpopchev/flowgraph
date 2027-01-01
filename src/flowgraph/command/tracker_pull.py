@@ -16,6 +16,7 @@ from flowgraph.across.feature_item import is_feature_id
 from flowgraph.command.amend import amend_any_item
 from flowgraph.command.tracker_moved import blocked_in, put_back, removed_on_main
 from flowgraph.command.tracker_plan import plan_said
+from flowgraph.development.approval import check_push_approved
 from flowgraph.development.commit import OpenGit, Said, commit_written
 from flowgraph.development.git import GitError
 from flowgraph.development.on_main import check_on_main
@@ -234,6 +235,7 @@ def tracker_said(
     if args.action == "plan":
         return plan_said(store, config, open_tracker)
     if args.action == "push":
+        check_push_approved(args.by_session, config)
         return push_said(store, config, open_tracker, record, open_git)
     if args.action == "drift":
         return drift_said(store, config, open_tracker, record, open_git)

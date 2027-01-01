@@ -77,3 +77,12 @@ side = "process"
 about = [
     "gate",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of the Tasks of B-0267, by sonnet-b0267 on main at v0.82.0 on 2027-01-01, agreed by the coordinator: three Tasks, one work item, medium, each place a clock limit standing in for an event. The page tests run the whole page as one chain under 120 seconds, and worksteal runs a copy of the chain in several workers; the pipe test waits 10 seconds for a process to start; the slowest report is ordered by real sleeps. Reproduced with one test file at a time under 42 busy loops beside the work of other sessions, the load 45 to 76 and not controlled. Before: readme 3 failed of 3, quickstart 3 of 3, pipe 6 of 12, slowest report 1 of 12. After the sample: readme 0 of 3, its fixture taking up to 294 seconds, quickstart 0 of 3, pipe 0 of 14, slowest report 0 of 36. The whole gate with the sample on a falling load gave 13844 passed. Not run: the gate under the 28 processes of the new expected, which is what the run of the criterion shows; a load of 35 to 40 alone; memory or disk pressure. The expected and the steps were reworded by the coordinator to the draft's measure, 28 processes on 14 cores and 3 runs, since whatever else runs on the machine could be shown by no run; the developer had ordered the item (release then b267) and is told. One kept output was not a load failure: the first failed check of the lane of S-0404 was an assertion on a heading of the reference. Other limits stay, never seen failing and not run under load: 60 seconds in five tests of closed streams and readers, 120 in one, the joins of the relayed gate, the barrier waits of the stdio tests; and the fixtures of the page tests still run once in each worker. Logs and the sample under the scratch folder of the session, b0267."
+noted = 2027-01-01 16:01:44+00:00
+side = "process"
+about = [
+    "gate",
+]

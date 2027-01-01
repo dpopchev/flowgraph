@@ -171,3 +171,22 @@ about = [
     "approver",
     "counterpart",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The key tracker.approver says who pushes the record to the tracker: agent when left out, as development.approver and delivery.approver are, or developer. Under agent the tool tracker_push of fgraph mcp runs what fgraph tracker push runs and creates the missing counterparts; under developer the tool refuses with the key named and nothing is pushed. fgraph tracker push typed on the command line pushes under either value, since fgraph cannot tell the shell of a session from that of the developer, and fgraph land pushes nothing of its own: it still refuses a work item with no counterpart. The tools config_set and config_unset of fgraph mcp refuse tracker.approver, a member of the one list of held keys beside those of S-0402#5 and S-0378#1, which both hold unchanged; the command line sets it. A session pushes only when a landing is refused for a work item with no counterpart, never after a batch of adds, which is a rule of the session and of no code. Why: every item filed since the last push held its landing until the developer typed the push, which stalled three work items at once in another repository. Not taken: developer as the default, the words of the sender; a push by fgraph land of its one item. Gathers the Decisions of the developer of 2026-12-31 and 2027-01-01 on S-0404; noted by the coordinator at its landing at cf8651b5a."
+noted = 2027-01-01 11:41:06+00:00
+mark = "standing"
+side = "project"
+about = [
+    "approver",
+    "tracker",
+    "mcp-server",
+    "configuration",
+    "counterpart",
+]
+governs = [
+    "src/flowgraph/mcp/tracker.py",
+    "src/flowgraph/development/approval.py",
+    "src/flowgraph/mcp/record.py",
+]

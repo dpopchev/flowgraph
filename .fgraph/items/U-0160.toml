@@ -24,12 +24,13 @@ invariants = [
 
 [[tasks]]
 id = "T-2372"
-state = "backlog"
+state = "started"
 title = "Reword the last line of fgraph init"
 description = "The last line fgraph init prints reads \"fgraph delivery prints what each command of the record runs\", the word move replaced by command in the constant of that line and in its comment. Changed: src/flowgraph/parser/init.py; the tests that pin the line, tests/parser/test_init_record.py, tests/functional/test_init_record.py, tests/functional/test_init_refused.py, tests/functional/test_init_dir.py, tests/functional/test_init_gitignore.py, tests/functional/test_named_record.py and tests/functional/test_init_delivery.py, which also gains the new test test_the_last_line_says_each_command, run outside git as its neighbor is, asserting that the last line is the new one and that nothing fgraph init prints holds the word move, seen failing first; and the pages that show the line, so their tests stay passing: README.md, docs/quickstart.md, docs/agents.md, docs/reference.md in the three places that show the line of init, docs/domain-model.md in the prose that names the last line, docs/guides/in-sync-with-the-code.md, docs/guides/knowledge-and-decisions.md, docs/guides/plan-and-deliver.md, docs/guides/teams-and-releases.md, docs/guides/vocabulary-and-business-model.md, docs/guides/working-with-ai-agents.md. One test of the file of the init line carries the integration marker and pins the same constant; it is run with its marker once before the commit. Read only: tests/functional/test_quickstart.py, tests/functional/test_readme.py, tests/functional/test_guides.py, tests/functional/command.py. Out of bounds: every use of the word move in its recorded meaning, a pure function of a domain that returns a term in its next state, as in the pages on fgraph about and on the domain model; the name of the module of the delivery texts; the help and the prose of fgraph delivery, which are the next Tasks."
 check = "make test-quick K=the_last_line_says_each_command"
 expected_output = "changed: src/flowgraph/parser/init.py, whose last line of fgraph init reads fgraph delivery prints what each command of the record runs"
 created = 2027-01-01 09:33:39+00:00
+started = 2027-01-01 09:34:50+00:00
 
 [[tasks]]
 id = "T-2373"

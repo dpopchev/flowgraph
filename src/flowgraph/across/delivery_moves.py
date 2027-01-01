@@ -1,4 +1,4 @@
-"""The moves of a record that deliver, and what each runs: the lines of `fgraph delivery`.
+"""The commands that deliver a record, and what each runs: the lines of `fgraph delivery`.
 
 The commit of a last Task, a landing and a release, each one line of its steps, read from the
 configuration alone. A step that is off says the command that sets it. Pure: nothing is read,
@@ -148,7 +148,7 @@ def undelivered_warnings(config: Config) -> str:
 
 
 def _move(name: str, steps: list[str]) -> str:
-    """The line of a move: its name and its steps in the order they run."""
+    """The line of a command that delivers: its name and its steps in the order they run."""
     return f"{name}: {'; '.join(steps)}"
 
 
@@ -172,7 +172,7 @@ def _release_line(config: Config) -> str:
 
 
 def delivery_said(config: Config) -> str:
-    """What fgraph delivery prints under that configuration, one line a move.
+    """What fgraph delivery prints under that configuration, one line each.
 
     With the development off the release alone runs; under the trunk there is no landing.
     """

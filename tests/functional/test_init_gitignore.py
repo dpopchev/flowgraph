@@ -70,7 +70,7 @@ class TestARepositoryWithNoGitignore:
     def test_prints_the_line_it_added(self, outcome: Outcome, checkout: Path) -> None:
         assert outcome.out.splitlines()[1:] == [
             f"gitignore: added /local/ to {checkout / '.gitignore'}",
-            "fgraph delivery prints what each move of the record runs",
+            "fgraph delivery prints what each command of the record runs",
         ]
 
     def test_commits_it_with_the_record(self, outcome: Outcome, checkout: Path) -> None:
@@ -98,7 +98,7 @@ class TestAGitignoreThatIgnoresLocalAlready:
         assert (checkout / ".gitignore").read_bytes() == b"build/\nlocal\n"
 
     def test_prints_the_record_alone_and_no_warning(self, outcome: Outcome, checkout: Path) -> None:
-        last = "fgraph delivery prints what each move of the record runs\n"
+        last = "fgraph delivery prints what each command of the record runs\n"
         assert (outcome.out, outcome.err) == (f"record: {checkout / '.fgraph'}\n{last}", "")
 
 

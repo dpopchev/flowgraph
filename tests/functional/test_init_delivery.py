@@ -16,12 +16,19 @@ pytestmark = pytest.mark.functional
 
 MAKING: Effects = {"make_dir": Path.mkdir, "remove_dir": Path.rmdir, "load_config": read_config}
 
-LAST = "fgraph delivery prints what each move of the record runs"
+LAST = "fgraph delivery prints what each command of the record runs"
 
 
 def test_outside_git_the_line_follows_the_record(tmp_path: Path) -> None:
     outcome = fgraph(["init"], tmp_path, record=False, **MAKING)
     assert outcome.out.splitlines() == [f"record: {tmp_path / '.fgraph'}", LAST]
+
+
+def test_the_last_line_says_each_command(tmp_path: Path) -> None:
+    outcome = fgraph(["init"], tmp_path, record=False, **MAKING)
+    last = "fgraph delivery prints what each command of the record runs"
+    assert outcome.out.splitlines()[-1] == last
+    assert "move" not in outcome.out
 
 
 @pytest.mark.integration

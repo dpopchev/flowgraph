@@ -706,9 +706,9 @@ of work item. The developer said so on 2026-11-21.
   checkout of main. Nothing shows when it is absent or empty, and the JSON of
   status holds no such key. `fgraph init` keeps local/ out of git by a line of the
   `.gitignore` of the repository.
-- The read of the moves (S-0406): `fgraph delivery` reads the configuration, writes
+- The read of the delivery (S-0406): `fgraph delivery` reads the configuration, writes
   nothing and takes no lock. It prints what the commit of a last Task, a landing and a
-  release each run, one line a move; a step that is off says the command that sets it.
+  release each run, one line each; a step that is off says the command that sets it.
   Under `delivery.install_at = release` the line of the landing ends with
   `install: COMMAND, when it tags` where `delivery.tag` is set, since a landing that
   tags installs (B-0271), with the plain off step where no install is set, and holds no
@@ -3231,7 +3231,7 @@ and its merge tool.
   ignore file and `.git/info/exclude` do not count); committed in the same commit, typed
   `chore`, when that file held no change not committed and git tracks it, else left
   uncommitted and warned of. The last line init says names `fgraph delivery` (S-0406),
-  the read of what each move of the record runs. A directory that holds `.fgraph/`
+  the read of what each command of the record runs. A directory that holds `.fgraph/`
   or `fgraph/` is refused, exit 2, naming it, and nothing is written; init is
   the one command that runs with no record located.
 - S-0128, the decision of the developer of 2026-11-23 (a key of the git

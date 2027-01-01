@@ -87,7 +87,7 @@ class TestAnInitAfterOneGitRefused:
         assert second.status == 0
 
     def test_prints_the_record_it_made(self, second: Outcome, repository: Path) -> None:
-        last = "fgraph delivery prints what each move of the record runs\n"
+        last = "fgraph delivery prints what each command of the record runs\n"
         assert second.out == f"record: {repository / '.fgraph'}\n{last}"
 
     def test_commits_the_record_alone(self, second: Outcome, repo: FakeGit) -> None:

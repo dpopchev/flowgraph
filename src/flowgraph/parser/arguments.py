@@ -115,7 +115,7 @@ def build_command_line() -> CommandLine:
         commands, "sync", "merge main into the branch of a started work item, run in its worktree"
     )
     seed = seed_command(commands)
-    delivery = new_command(commands, "delivery", "print what each move of the record runs")
+    delivery = new_command(commands, "delivery", "print what each command of the record runs")
     tracker, tracker_actions = tracker_command(commands)
     record, record_actions = record_command(commands)
     mcp = new_command(

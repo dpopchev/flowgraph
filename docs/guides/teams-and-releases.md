@@ -92,7 +92,7 @@ git init -q -b main shop && cd shop
 fgraph init
 # record: <path>/.fgraph
 # gitignore: added /local/ to <path>/.gitignore
-# fgraph delivery prints what each move of the record runs
+# fgraph delivery prints what each command of the record runs
 fgraph config set development.enabled true
 # set development.enabled = true
 fgraph config set delivery.push true

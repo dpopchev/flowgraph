@@ -24,30 +24,39 @@ invariants = [
 
 [[tasks]]
 id = "T-2372"
-state = "backlog"
+state = "completed"
 title = "Reword the last line of fgraph init"
 description = "The last line fgraph init prints reads \"fgraph delivery prints what each command of the record runs\", the word move replaced by command in the constant of that line and in its comment. Changed: src/flowgraph/parser/init.py; the tests that pin the line, tests/parser/test_init_record.py, tests/functional/test_init_record.py, tests/functional/test_init_refused.py, tests/functional/test_init_dir.py, tests/functional/test_init_gitignore.py, tests/functional/test_named_record.py and tests/functional/test_init_delivery.py, which also gains the new test test_the_last_line_says_each_command, run outside git as its neighbor is, asserting that the last line is the new one and that nothing fgraph init prints holds the word move, seen failing first; and the pages that show the line, so their tests stay passing: README.md, docs/quickstart.md, docs/agents.md, docs/reference.md in the three places that show the line of init, docs/domain-model.md in the prose that names the last line, docs/guides/in-sync-with-the-code.md, docs/guides/knowledge-and-decisions.md, docs/guides/plan-and-deliver.md, docs/guides/teams-and-releases.md, docs/guides/vocabulary-and-business-model.md, docs/guides/working-with-ai-agents.md. One test of the file of the init line carries the integration marker and pins the same constant; it is run with its marker once before the commit. Read only: tests/functional/test_quickstart.py, tests/functional/test_readme.py, tests/functional/test_guides.py, tests/functional/command.py. Out of bounds: every use of the word move in its recorded meaning, a pure function of a domain that returns a term in its next state, as in the pages on fgraph about and on the domain model; the name of the module of the delivery texts; the help and the prose of fgraph delivery, which are the next Tasks."
 check = "make test-quick K=the_last_line_says_each_command"
 expected_output = "changed: src/flowgraph/parser/init.py, whose last line of fgraph init reads fgraph delivery prints what each command of the record runs"
 created = 2027-01-01 09:33:39+00:00
+started = 2027-01-01 09:34:50+00:00
+completed = 2027-01-01 09:54:37+00:00
+commit = "0183c4bb18fceb2bae531853ec2e70c5cda2a9de"
 
 [[tasks]]
 id = "T-2373"
-state = "backlog"
+state = "completed"
 title = "Reword the summary of fgraph delivery in the list of commands"
 description = "The summary of the command delivery that fgraph --help lists reads \"print what each command of the record runs\", the word move replaced by command, and the help of fgraph delivery itself holds no word move. Changed: src/flowgraph/parser/arguments.py; docs/reference.md, in the entry of delivery of its contents; tests/functional/test_delivery.py, which gains the new test test_the_command_list_says_each_command, asserting the new summary in fgraph --help and that fgraph delivery and fgraph delivery --help print no word move, seen failing first. The lines of fgraph delivery for the commit of a last Task, the landing and the release are not changed. Read only: tests/parser/test_help.py, tests/functional/command.py. Out of bounds: every use of the word move in its recorded meaning; the name of the module of the delivery texts; the prose of the pages, which is the next Task."
 check = "make test-quick K=the_command_list_says_each_command"
 expected_output = "changed: src/flowgraph/parser/arguments.py, whose summary of delivery in fgraph --help reads print what each command of the record runs"
 created = 2027-01-01 09:33:49+00:00
+started = 2027-01-01 09:54:44+00:00
+completed = 2027-01-01 09:58:35+00:00
+commit = "2fd14c863892d259808294c7183a51814c7bd21e"
 
 [[tasks]]
 id = "T-2374"
-state = "backlog"
+state = "completed"
 title = "Reword the prose on fgraph delivery in the pages and the docstrings"
 description = "The prose that describes fgraph delivery no longer says move for the commit of a last Task, a landing or a release; no printed line changes. Changed: docs/reference.md, in its section on fgraph delivery, where Each move is one line becomes a sentence on each of the three, in the order it names its steps; docs/domain-model.md, in its bullet on the read of the moves, which becomes the read of the delivery, and the sentence beside it that says one line a move; src/flowgraph/across/delivery_moves.py, in its module docstring and its two docstrings that say a move, which say a command that delivers; tests/functional/test_delivery.py, in its module docstring. The private name of the function that words a line and the variable named move in the test stay, as the name of the module does. As the last Task of U-0160 it also names the files of its earlier Tasks, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/parser/init.py, src/flowgraph/parser/arguments.py, tests/parser/test_init_record.py, tests/functional/test_init_record.py, tests/functional/test_init_refused.py, tests/functional/test_init_dir.py, tests/functional/test_init_gitignore.py, tests/functional/test_named_record.py, tests/functional/test_init_delivery.py, README.md, docs/quickstart.md, docs/agents.md, docs/guides/in-sync-with-the-code.md, docs/guides/knowledge-and-decisions.md, docs/guides/plan-and-deliver.md, docs/guides/teams-and-releases.md, docs/guides/vocabulary-and-business-model.md, docs/guides/working-with-ai-agents.md. Read only: tests/functional/test_delivery_tagging_landing.py. Out of bounds: every use of the word move in its recorded meaning, which the pages on fgraph about, on the tracker and on the domain model hold in many places; a rename of the module; the titles of completed items; a term command."
 check = "! grep -q -e 'one line a move' -e 'Each move is one line' -e 'read of the moves' -e 'The moves of a record that deliver' -e 'prints what each move of the record' -e 'The line of a move' docs/reference.md docs/domain-model.md src/flowgraph/across/delivery_moves.py tests/functional/test_delivery.py"
 expected_output = "changed: docs/reference.md, whose prose on fgraph delivery says command or the three, never move, for the commit of a last Task, a landing and a release"
 created = 2027-01-01 09:34:02+00:00
+started = 2027-01-01 09:58:45+00:00
+completed = 2027-01-01 11:06:48+00:00
+commit = "769b8784af498911167e6683e3f63b35ffc71a64"
 
 [[knowledge]]
 kind = "finding"

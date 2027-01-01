@@ -43,7 +43,7 @@ Each command of fgraph has a heading of its own, with its name in it, and a part
   - [fgraph context](#fgraph-context) -- print the status, terms and standing lines a session starts from
   - [fgraph mcp](#fgraph-mcp) -- serve the record to an agent session as tools
 - [Teams and releases](#teams-and-releases)
-  - [fgraph delivery](#fgraph-delivery) -- print what each move of the record runs
+  - [fgraph delivery](#fgraph-delivery) -- print what each command of the record runs
   - [fgraph release](#fgraph-release) -- tag main with the next minor or patch version
   - [fgraph tracker](#fgraph-tracker) -- keep the items in step with a tracker: plan, push to it, drift and pull ([plan](#fgraph-tracker-plan), [push](#fgraph-tracker-push), [drift](#fgraph-tracker-drift), [pull](#fgraph-tracker-pull))
   - [fgraph record](#fgraph-record) -- carry the commits of the record to the remote of main ([push](#fgraph-record-push))
@@ -5693,8 +5693,8 @@ claude mcp add fgraph -- fgraph mcp
 
 `fgraph delivery` prints what the commit of a last Task, a landing and a release each run,
 and the command that sets a step that is off. It reads the configuration alone: it writes
-nothing, takes no lock and exits 0. Each move is one line of its steps in the order the move
-names them: the commit holds the gate; the landing the gate, the merge, the push, the tag of
+nothing, takes no lock and exits 0. Each of the three is one line of its steps in the order
+it names them: the commit holds the gate; the landing the gate, the merge, the push, the tag of
 `delivery.tag` and the install, which under `delivery.install_at = release` ends with
 `, when it tags` with a tag set and is no step with `delivery.tag = none`; the release the
 bump, the tag it makes, the push and the install, and no gate. A step that is off reads
@@ -6741,11 +6741,11 @@ with no record:
 fgraph init
 # record: /path/to/project/.fgraph
 # gitignore: added /local/ to /path/to/project/.gitignore
-# fgraph delivery prints what each move of the record runs
+# fgraph delivery prints what each command of the record runs
 
 fgraph --dir path/to/record init
 # record: path/to/record
-# fgraph delivery prints what each move of the record runs
+# fgraph delivery prints what each command of the record runs
 ```
 
 A repository that holds a `.board/` of board 1 keeps it whole as an archive: it
@@ -7471,5 +7471,5 @@ echo ".dpopchev/" >> .git/info/exclude
 git config fgraph.record .dpopchev
 fgraph init
 # record: /path/to/project/.dpopchev
-# fgraph delivery prints what each move of the record runs
+# fgraph delivery prints what each command of the record runs
 ```

@@ -15,6 +15,15 @@ expected = "make check exits 0 for a change that breaks no test while 28 CPU-bou
 steps = "In a checkout of this repository on a machine of 14 cores: start 28 processes that each run an endless empty loop of the shell; run make check three times one after the other, reading the load of the machine at each; stop the 28 processes. No recipe from an empty repository is written, since the gate that fails is the one of this repository. Each place is also met alone under such load, by running its one test file through make test-quick: the page tests of the readme and of the quickstart, the pipe test of the watch, and the test of the slowest report."
 seen_on = "v0.80.0"
 
+[[tasks]]
+id = "T-2377"
+state = "backlog"
+title = "Time the runs of the slowest report by a clock their tests move"
+description = "The order of the rows of the slowest report rests today on real sleeps of a tenth and a twentieth of a second against a test with none, so under load a test that did not sleep was measured slowest. Changed: tests/test_conftest.py alone. The helper that runs the inner pytest wraps that run in a patch of the mock clock of pytest, and the throwaway test sources sleep by that clock, so the time a test takes is the time it asked for, whatever the machine does. The patch covers the inner run only: as an autouse fixture it spoiled the durations of the outer run in the draft. The mark that reruns the test once stays, since another test asserts it. The mock clock is private to pytest, which the comment beside it says with the version it was read on. Read only: tests/conftest.py, tests/test_flaky_rerun.py. Out of bounds: the source, the make files, the project file and the pages."
+check = "grep -q \"MockTiming().patch\" tests/test_conftest.py && PYTEST_ADDOPTS=tests/test_conftest.py make test-quick"
+expected_output = "changed: tests/test_conftest.py, whose throwaway runs are timed by the mock clock of pytest and no longer by real sleeps"
+created = 2027-01-01 16:01:39+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The failures B-0267 reports follow the load of the machine: the same commit of T-2355, its edit of docs/domain-model.md unchanged, passed the gate make check on 2026-12-31 with the load average at 5.36 and no other suite running, after failing it twice with the load at about 36 on 14 cores and two or more other suites under way; the landing of U-0158 passed the gate again at 839e226a1 on the quiet machine. The errors as printed by the two failed runs are lost: lane haiku-u0158 kept no file of them and holds the names of the failing tests and their counts alone, as the observed of B-0267 gives them, so the assertion lines are read from a new failing run before B-0267 is worked. A third sighting the same day: the draft of U-0159 met 39 TimeoutExpired in the setup of tests/functional/test_readme.py under a load of about 37, all passing alone. Until B-0267 lands the coordinator runs one gate at a time and waits for a quiet machine. Noted by the coordinator on 2026-12-31."

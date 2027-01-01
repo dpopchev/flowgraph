@@ -18,6 +18,11 @@ depends_on = [
 ]
 filed_during = "B-0268"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-b0274 on 2027-01-01 with the fgraph of main at 9f1683f0c, one throwaway repository built by the steps of the Bug up to the completed Feature F-0001 and the term widget, the Task of its Story given a check and an output as a completion needs. Before the amend fgraph shortfall printed item-about-no-term (2), F-0001 and S-0001 under completed. fgraph amend F-0001 --about widget printed \"amended F-0001\", exit 0, its error output empty; the file of F-0001 differed from its snapshot by the added lines of its terms alone. fgraph shortfall then printed item-about-no-term (1) with S-0001 alone, F-0001 listed nowhere. fgraph amend F-0001 --about widget --title \"another title\" exited 2 with \"fgraph: error: F-0001 is completed already\", the checksum of every file of the record and the head unchanged. A second Feature in Backlog amended with --about widget printed \"amended F-0002\", exit 0, as before. Logs under the scratch folder of the session, b0274/run."
+on = 2027-01-01 11:18:00+00:00
+
 [criterion]
 observed = "fgraph amend F-0001 --about widget on a completed Feature prints \"fgraph: error: F-0001 is completed already\" and exits 2, and fgraph shortfall lists F-0001 under item-about-no-term."
 expected = "fgraph amend F-0001 --about widget prints \"amended F-0001\" and exits 0, changing the terms of the completed Feature and no other part; fgraph shortfall lists F-0001 no longer. Every other amend of a completed Feature is refused with \"F-0001 is completed already\", as before."

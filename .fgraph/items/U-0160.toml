@@ -46,3 +46,13 @@ description = "The prose that describes fgraph delivery no longer says move for 
 check = "! grep -q -e 'one line a move' -e 'Each move is one line' -e 'read of the moves' -e 'The moves of a record that deliver' -e 'prints what each move of the record' -e 'The line of a move' docs/reference.md docs/domain-model.md src/flowgraph/across/delivery_moves.py tests/functional/test_delivery.py"
 expected_output = "changed: docs/reference.md, whose prose on fgraph delivery says command or the three, never move, for the commit of a last Task, a landing and a release"
 created = 2027-01-01 09:34:02+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of the Tasks of U-0160, by haiku-u0160 on main at 18a4ab163 on 2027-01-01, agreed by the coordinator: three Tasks, T-2372, T-2373 and T-2374, the Upkeep still low, text alone and no behavior. With the two printed lines reworded in a sample the whole suite gave 18 failed and 13756 passed in 10 files, every one a test that pins the line of fgraph init or a page that shows it, plus one test with the integration marker on the same constant: seven test files pin the line, six functional and one of the parser, and the tests of the quickstart, the README and six guides read it from their pages. The summary of delivery in fgraph --help holds the word too and is taken in as T-2373, though the criterion names the help of fgraph delivery and not the list of commands. The places where move keeps its recorded meaning, many in the reference and the domain model, on fgraph about, the tracker and the model, were listed by the draft and are left. The invariants 3 and 4 are held already by the tests of fgraph delivery, which passed with the sample. Not run: the new tests, the grep of T-2374 after the edit, the suite on untouched main. Log of the suite under the scratch folder of the session, u0160."
+noted = 2027-01-01 09:34:14+00:00
+side = "project"
+about = [
+    "delivery",
+    "move",
+]

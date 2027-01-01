@@ -29,3 +29,12 @@ description = "fgraph amend ID --external-name NAME replaces the external name o
 check = "PYTEST_ADDOPTS=tests/functional/test_amend_external_name.py make test-quick"
 expected_output = "changed: src/flowgraph/parser/amend.py, which takes --external-name with a counterpart name or none"
 created = 2027-01-01 16:03:58+00:00
+
+[[tasks]]
+id = "T-2383"
+state = "backlog"
+title = "Add the argument external_name to the tool amend of fgraph mcp"
+description = "The tool amend of fgraph mcp takes external_name wherever the command takes --external-name, with the same refusals, described as AB#123, or none. Changed: src/flowgraph/mcp/planning.py, with the field and its description; tests/mcp/tools/test_listed_size.py, whose ceiling of the listed tools is raised by the size measured, with its comment line naming S-0409 (B-0154#2; the draft measured 69 more); docs/reference.md, in the arguments of the tool; the new tests/mcp/tools/test_amend_external_name_tool.py, holding the argument listed with its description, a name replaced, a name taken back with none, and a wrong name refused with nothing written, each seen failing first. As the last Task of S-0409 it also names the files of its first Task, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/parser/amend.py, src/flowgraph/parser/command.py, src/flowgraph/parser/stated.py, src/flowgraph/parser/add.py, src/flowgraph/across/external_asked.py, src/flowgraph/work_item/amend.py, src/flowgraph/command/amend.py, docs/domain-model.md, tests/functional/test_amend_external_name.py, tests/functional/test_amend_completed_said.py, tests/functional/test_amend_completed_feature_said.py. Read only: src/flowgraph/record/tracker.py, src/flowgraph/mcp/adds.py, tests/functional/test_mcp_risk.py. Out of bounds: the push; the words of the tool that describe the amend as a whole, unless the ceiling is raised for them in the same change."
+check = "PYTEST_ADDOPTS=tests/mcp/tools/test_amend_external_name_tool.py make test-quick"
+expected_output = "changed: src/flowgraph/mcp/planning.py, whose tool amend lists the argument external_name"
+created = 2027-01-01 16:04:03+00:00

@@ -1,4 +1,4 @@
-"""The criterion of S-0406: `fgraph delivery` prints what each move of the record runs.
+"""The criterion of S-0406: `fgraph delivery` prints what each command of the record runs.
 
 Run end to end through `run` on the files of a record in tmp_path, its config.toml read from the
 disk; no git and no process is started, since the command reads the configuration alone.

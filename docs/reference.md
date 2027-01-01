@@ -5678,8 +5678,8 @@ claude mcp add fgraph -- fgraph mcp
 
 `fgraph delivery` prints what the commit of a last Task, a landing and a release each run,
 and the command that sets a step that is off. It reads the configuration alone: it writes
-nothing, takes no lock and exits 0. Each move is one line of its steps in the order the move
-names them: the commit holds the gate; the landing the gate, the merge, the push, the tag of
+nothing, takes no lock and exits 0. Each of the three is one line of its steps in the order
+it names them: the commit holds the gate; the landing the gate, the merge, the push, the tag of
 `delivery.tag` and the install, which under `delivery.install_at = release` ends with
 `, when it tags` with a tag set and is no step with `delivery.tag = none`; the release the
 bump, the tag it makes, the push and the install, and no gate. A step that is off reads

@@ -706,9 +706,9 @@ of work item. The developer said so on 2026-11-21.
   checkout of main. Nothing shows when it is absent or empty, and the JSON of
   status holds no such key. `fgraph init` keeps local/ out of git by a line of the
   `.gitignore` of the repository.
-- The read of the moves (S-0406): `fgraph delivery` reads the configuration, writes
+- The read of the delivery (S-0406): `fgraph delivery` reads the configuration, writes
   nothing and takes no lock. It prints what the commit of a last Task, a landing and a
-  release each run, one line a move; a step that is off says the command that sets it.
+  release each run, one line each; a step that is off says the command that sets it.
   Under `delivery.install_at = release` the line of the landing ends with
   `install: COMMAND, when it tags` where `delivery.tag` is set, since a landing that
   tags installs (B-0271), with the plain off step where no install is set, and holds no

@@ -32,3 +32,12 @@ side = "process"
 about = [
     "gate",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A fourth sighting of the gate failing under load, its output kept: on 2027-01-01 the gate of the last commit of U-0160 gave 34 errors at setup, all in tests/functional/test_readme.py, and 13742 passed in 752 seconds, while the gates and suites of two other lanes of this session ran beside it; the same file alone gave 39 passed and the one retry of the gate passed. It is another test than the one of the third sighting (the timing test of the watch, at B-0274), so what fails under load is not one test: a test that waits for a frame and the setup of a file that runs subprocesses both did. A run of 752 seconds against about 390 on a quiet machine is the measure of the load. The output is under the scratch folder of the session, u0160, gate-run-1. Reported by lane haiku-u0160; the file was copied out by the coordinator and not read line by line."
+noted = 2027-01-01 11:16:13+00:00
+side = "process"
+about = [
+    "gate",
+]

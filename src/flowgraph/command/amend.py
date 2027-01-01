@@ -86,17 +86,32 @@ def _rewritten[F: Feature | StartedFeature | BlockedFeature](
     )
 
 
+def _amended_completed(
+    feature: CompletedFeature, amendment: FeatureAmendment, deviation: KnowledgeLine | None
+) -> CompletedFeature:
+    """The completed Feature with its terms replaced, every other part as it was.
+
+    Raises CompletedAlreadyError unless the amendment names the terms alone, with no deviation.
+    """
+    about = amendment.about
+    if about is None or amendment != FeatureAmendment(about=about) or deviation is not None:
+        raise completed_already(feature_id_text(feature.id))
+    return replace(feature, about=about)
+
+
 def amended_feature(
     feature: FeatureState, amendment: FeatureAmendment, deviation: KnowledgeLine | None = None
-) -> Feature | StartedFeature | BlockedFeature:
+) -> Feature | StartedFeature | BlockedFeature | CompletedFeature:
     """The Feature with the parts the amendment names rewritten, the rest as it was.
 
     One in Backlog is amended without a deviation; a started or blocked one with it, kept on it
-    after the lines it had, in the state it had. Each part goes through the constructor of a
+    after the lines it had, in the state it had. A completed one takes its terms alone, with no
+    deviation, as a completed work item does. Each part goes through the constructor of a
     Feature. Raises NoPartError when it names none, EmptyPartError when its title or a criterion
     is blank, NoCriterionError when it gives no criterion in place of the ones it had,
     DeviationError when a started Feature has none or one in Backlog has one,
-    CompletedAlreadyError when it is completed and RemovedAlreadyError when it is removed.
+    CompletedAlreadyError when it is completed and the amendment is not of its terms alone or has
+    a deviation, and RemovedAlreadyError when it is removed.
     """
     named = feature_id_text(feature.id)
     match feature:
@@ -108,7 +123,7 @@ def amended_feature(
             amended = _rewritten(feature, amendment)
             return amended if deviation is None else noted_feature(amended, deviation)
         case CompletedFeature():
-            raise completed_already(named)
+            return _amended_completed(feature, amendment, deviation)
         case RemovedFeature():
             raise FeatureRemovedError(feature.id)
         case _ as unreachable:

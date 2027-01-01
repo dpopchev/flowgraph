@@ -83,7 +83,7 @@ reads as a path, with the development on, writes one line on stderr, exit 0, nam
 
 An item and a line of knowledge name the terms they are about, with `--about`
 once per term. `fgraph note`, `fgraph add` of a work item or a Feature and
-`fgraph amend` of one in Backlog and of a completed work item take it;
+`fgraph amend` of one in Backlog, of a completed work item and of a completed Feature take it;
 `fgraph amend S-0001 --about none` takes every term of the item away. A term the record holds none of exits 2, names `fgraph
 add term` and writes nothing. On the branch of a work item the terms are those of
 `main`, a term added there after the branch was cut included. `fgraph show` of
@@ -741,7 +741,8 @@ fgraph add story "Hold" --given a --when b --then c --parent F-0001 --realizes 3
 An add or an amend exits 2 and writes nothing for a work item that stands
 alone, for a number the Feature does not have, for `0`, for a word that is
 neither a number nor `none`, and for a Feature id: a Feature is amended by its
-title, its description, its criteria and its terms. A work item started already
+title, its description, its criteria and its terms. A completed Feature takes
+`--about` alone, as a completed work item does, with no `--deviation`. A work item started already
 is amended with its deviation. `fgraph amend F-0001 --criterion` rewrites the list and leaves
 the number a work item names as written, and `fgraph show` says `none of the
 criteria of F-0001` for a number past the end. An amend that would put another text at the place a completed work
@@ -989,6 +990,10 @@ longer. Every other part of it stays as it was:
 fgraph amend S-0001 --about gate
 # amended S-0001
 ```
+
+A completed Feature takes its terms the same way, `fgraph amend F-0001 --about gate`,
+and no other part: its file changes in its terms alone, and `fgraph shortfall` lists
+it no longer. Every other amend of it is refused, exit 2, with nothing written.
 
 Once started, or blocked, a work item is amended with `--deviation TEXT`, the
 change to what it was agreed to do: the part is rewritten and the text kept as

@@ -25,3 +25,14 @@ description = "fgraph add of a Story, a Bug, an Upkeep, a Spike and a Feature wi
 check = "PYTEST_ADDOPTS=tests/functional/test_add_external_name_form.py make test-quick"
 expected_output = "changed: src/flowgraph/across/external_asked.py, which refuses at the add an external name that is no counterpart of the tracker the record names"
 created = 2027-01-01 16:03:53+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of the Tasks of B-0276, B-0277 and S-0409, one draft in one clone by sonnet-b0276 on main at fgraph 0.82.0 on 2027-01-01, agreed by the coordinator: B-0276 one Task and low, B-0277 one Task and low, S-0409 two Tasks and medium, worked in that order, one after the other. B-0276 introduces the one rule of what a counterpart name is, in the module of the tracker of the configuration, which the push, the add and the amend all read; B-0277 and S-0409 both change the check of a name asked, the command of the parser and the ceiling of the listed tools, so they cannot be open together. The ceiling goes from 22419 to 22714 with the description of external_name on the five add tools, 59 each, and to 22783 with the argument of the tool amend. A bare number such as 12, which the address of the push takes today, is refused under the rule, since drift and pull match names as AB#12. One whole-suite run with the three samples together gave 13829 passed, 7 failed and 8 errors: 2 of the ceiling, 5 in one parser test from a changed signature that the Task of S-0409 avoids, and 8 timeouts of the readme under load, which passed alone (B-0267). Not run by the draft: make check with lint and types, the edits of the pages, the refusal of the tool tracker_push through a served fgraph mcp, a push on main after a name is amended in the worktree of a started item, and fgraph tracker pull on a wrong name. Two more defects found by it are filed as B-0278 and B-0279. Logs and the combined sample under the scratch folder of the session, b0276."
+noted = 2027-01-01 16:04:17+00:00
+side = "project"
+about = [
+    "tracker",
+    "counterpart",
+    "external-name",
+]

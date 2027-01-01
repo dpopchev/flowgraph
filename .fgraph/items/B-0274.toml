@@ -28,3 +28,12 @@ description = "The amend of a completed Feature takes an amendment whose only pa
 check = "PYTEST_ADDOPTS=tests/functional/test_amend_completed_feature.py make test-quick"
 expected_output = "changed: src/flowgraph/command/amend.py, which gives a completed Feature the terms of an amendment that names its terms alone"
 created = 2027-01-01 10:28:25+00:00
+
+[[tasks]]
+id = "T-2376"
+state = "backlog"
+title = "Document the amend of the terms of a completed Feature"
+description = "The pages say that a completed Feature takes its terms alone, with no deviation, as a completed work item does. Changed: docs/reference.md, in its paragraph on --about, which names a completed work item and gains a completed Feature, in the sentence of its section on fgraph amend on a Feature id, and with a short paragraph after the example of --about on a completed item; docs/domain-model.md, with a bullet after the one of B-0268 on the amendment, saying a completed Feature takes its terms alone and every other amend of it is refused, as is any of a removed one; tests/functional/test_amend_completed_said.py, whose pinned words of the paragraph on --about follow the new sentence; the new tests/functional/test_amend_completed_feature_said.py, which reads the two pages for those words, seen failing first. The help of --about, the description of the tool amend and the agents page stay as they are. As the last Task of B-0274 it also names the files of its first Task, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/command/amend.py, tests/functional/test_amend_completed_feature.py. Read only: docs/agents.md, src/flowgraph/parser/amend.py, src/flowgraph/mcp/planning.py, tests/mcp/tools/test_listed_size.py. Out of bounds: any change of behavior; the tool description and its ceiling."
+check = "PYTEST_ADDOPTS=tests/functional/test_amend_completed_feature_said.py make test-quick"
+expected_output = "changed: docs/reference.md, which says a completed Feature takes its terms by fgraph amend and no other part"
+created = 2027-01-01 10:28:40+00:00

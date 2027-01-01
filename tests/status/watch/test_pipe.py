@@ -1,7 +1,7 @@
 """The frames of fgraph watch written to a pipe: each one reaches it as it is written.
 
 Run as a process of its own, its stdout a pipe, since the buffer of a stream is what is under
-test; the second frame is a minute away, so a frame held in the buffer is not read in time.
+test; the second frame is an hour away, so a frame held in the buffer is not read in time.
 """
 
 import selectors
@@ -14,15 +14,18 @@ import pytest
 
 pytestmark = pytest.mark.edge
 
-# The seconds the first frame is waited for, well under the interval to the second.
-PATIENCE = 10
+# The seconds to the second frame, and those the first is waited for. The wait ends when the
+# frame arrives, so its limit only guards against a hang; under the interval, a frame held in the
+# buffer is still not read.
+INTERVAL = 3600
+PATIENCE = 600
 
 
 @pytest.fixture
 def watching(tmp_path: Path) -> Iterator[subprocess.Popen[str]]:
-    """fgraph watch of an empty record, every minute for two frames, its stdout a pipe."""
+    """fgraph watch of an empty record, two frames an hour apart, its stdout a pipe."""
     (tmp_path / ".fgraph").mkdir()
-    argv = [sys.executable, "-m", "flowgraph.cli", "watch", "-n", "60", "--count", "2"]
+    argv = [sys.executable, "-m", "flowgraph.cli", "watch", "-n", str(INTERVAL), "--count", "2"]
     process = subprocess.Popen(argv, cwd=tmp_path, stdout=subprocess.PIPE, text=True)
     yield process
     process.kill()

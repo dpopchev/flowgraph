@@ -99,3 +99,17 @@ about = [
 supersedes = [
     "S-0406#2",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The term move keeps its meaning, a pure function of a domain that returns a term in its next state, and the commit of a last Task, a landing and a release are each called a command in what fgraph prints, which settles S-0406#3. Why: F-0063#5 rules that a move changes nothing and that what changes state is the command over it, so widening the term to a landing or a release would undo that Decision. The lines fgraph init and fgraph delivery print are reworded by U-0160, which amends S-0406, and the meaning of the term approver was amended on main on 2027-01-01 to say a command of fgraph. Not taken: widening the meaning of move, which the coordinator had recommended at the close of F-0064 before reading the lines about the term, and took back. Decided by the developer on 2027-01-01 (reword)."
+noted = 2027-01-01 09:20:13+00:00
+side = "project"
+about = [
+    "move",
+    "delivery",
+    "approver",
+]
+supersedes = [
+    "S-0406#3",
+]

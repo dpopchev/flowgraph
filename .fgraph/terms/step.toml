@@ -1,3 +1,6 @@
 name = "step"
 meaning = "One thing a landing, a release or the commit of a last Task runs to deliver: the gate, the merge, the push, the tag, the bump or the install."
 added = 2027-01-01 09:12:44.097567+00:00
+part_of = [
+    "delivery",
+]

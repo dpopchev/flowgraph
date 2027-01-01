@@ -16,7 +16,7 @@ created = 2026-12-31 06:51:43+00:00
 given = "A record with tracker.name set, under development.merge = pull-request, that holds a work item with no counterpart in the tracker"
 when = "A session calls the tool tracker_push of fgraph mcp, then runs fgraph land of that work item"
 invariants = [
-    "under tracker.approver = developer no session runs fgraph tracker push",
+    "fgraph tracker push typed on the command line pushes as before, under either value of tracker.approver",
     "mcp__fgraph__config_set refuses tracker.approver",
     "Under tracker.approver = developer the tool refuses with the key named, nothing is pushed, and fgraph land exits 2 with ID cannot land through a pull request: it has no counterpart in the tracker -- run fgraph tracker push first, as before",
     "Under tracker.approver = agent, or with the key left out, the counterpart of the work item is created, then fgraph land prints pushed BRANCH to REMOTE and opens its pull request",

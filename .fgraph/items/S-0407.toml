@@ -91,3 +91,21 @@ about = [
     "gate",
     "delivery",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A landing that completes a pull request already merged on the remote takes the checks of that pull request on the remote as its gate: it runs no gate of its own and writes no warning that nothing was checked where development.gate is set, which settles S-0407#2. Why: fgraph cannot see whether the host ran a build on the pull request, so a warning there would be written at every such landing, also where the host checked it, and a warning that is always written is read by nobody. Where no gate is set that landing warns as every landing does (S-0407). Not taken: a warning that the gate did not run at every landing of a merged pull request. Taken up again when a record lands pull requests on a host with no build policy. Decided by the developer on 2027-01-01 (release then b268 and s404, the pick that settles the Findings of F-0064 as recommended)."
+noted = 2027-01-01 09:13:01+00:00
+mark = "standing"
+side = "project"
+about = [
+    "landing",
+    "gate",
+    "pull-request",
+]
+governs = [
+    "src/flowgraph/said_warnings.py",
+]
+supersedes = [
+    "S-0407#2",
+]

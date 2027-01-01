@@ -1,5 +1,5 @@
 id = "B-0274"
-state = "started"
+state = "completed"
 title = "A term added after the close of a Feature reaches the completed Feature it is about, and fgraph shortfall no longer lists it"
 description = "Found by the draft of B-0268 on 2027-01-01 (sonnet-b0268), which ran the steps: the same gap as B-0268 for a Feature, which is about terms as a work item is, and refused through another function than the one B-0268 changes. Kept out of B-0268 since the Decision B-0268#2 of the developer rules a work item alone. It waits for B-0268, whose rule and words it follows. Left out: any other amend of a completed Feature."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "low"
 created = 2027-01-01 09:31:01+00:00
 started = 2027-01-01 10:29:12+00:00
+completed = 2027-01-01 11:14:55+00:00
 agent = "haiku-b0274"
+commit = "9f1683f0c"
 depends_on = [
     "B-0268",
 ]

@@ -80,3 +80,23 @@ about = [
     "work-item",
     "completed",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A completed work item takes an amend of its terms and of no other part: fgraph amend ID --about TERM, or --about none, with no deviation, prints amended ID, changes its terms alone and is run on main; every other amend of a completed work item, no part, another part, another part beside the terms or a deviation, is refused with ID is completed already and nothing is written. The rest of B-0260#3 holds as it was: the criterion a work item realizes is amended once it is started or blocked too, with its deviation, in its worktree, fgraph amend ID --realizes N or none --deviation TEXT changing it and fgraph show reading it at once; a place past the criteria of its Feature is refused with the line of the Backlog, and a Risk is refused it started as in Backlog. An amend never prints amended and leaves a part it was given as it was. The parts of the Backlog alone stay the complexity, the parent and what it depends on. Why the exception: a term is often decided after the landing of the work item it is about, and the terms of an item are read from its tag alone by fgraph about and fgraph shortfall, so a shortfall the list names must be cleared by a command fgraph takes (B-0268#2, the developer, 2026-12-31). Not taken: fgraph shortfall reading the lines of a completed item. A completed Feature is not covered and is B-0274. Replaces B-0260#3, whose clause a completed work item is not amended no longer holds; noted by the coordinator at the landing of B-0268 on 2027-01-01."
+noted = 2027-01-01 10:03:33+00:00
+mark = "standing"
+side = "process"
+about = [
+    "work-item",
+    "criterion",
+    "feature",
+    "term",
+    "completed",
+]
+governs = [
+    "src/flowgraph/work_item/amend.py",
+]
+supersedes = [
+    "B-0260#3",
+]

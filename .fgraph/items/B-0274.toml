@@ -24,13 +24,15 @@ seen_on = "fgraph 0.81.0"
 
 [[tasks]]
 id = "T-2375"
-state = "started"
+state = "completed"
 title = "Amend the terms of a completed Feature"
 description = "The amend of a completed Feature takes an amendment whose only part is its terms, with no deviation, and returns the Feature with those terms, as B-0268 did for a completed work item: fgraph amend of its id with --about and a term prints amended and the id, exits 0 and changes the terms in the file of the Feature and nothing else; --about none clears them. Every other amendment of a completed Feature is refused with the words is completed already and nothing is written, as before: a title, a criterion, another part beside the terms, or a deviation. A removed Feature is refused as removed already and a Feature in Backlog is amended as before. Changed: src/flowgraph/command/amend.py, with a function for the completed case beside the amend of a Feature, in the shape of the one of the work item module, its return type and its docstring saying so; the new tests/functional/test_amend_completed_feature.py, run end to end, which holds the amend that prints amended, the file changing in the terms alone, fgraph shortfall no longer listing the Feature, --about none, the refusals with nothing written, a removed Feature and a Feature in Backlog, each that changes behavior seen failing first. Read only: src/flowgraph/work_item/amend.py, tests/functional/test_amend_completed.py, tests/functional/command.py. Out of bounds: the help of --about and the description of the tool amend of fgraph mcp, which stay as they are, so the ceiling of the listed tools is not touched; the pages, which are the next Task; the criteria of a Feature."
 check = "PYTEST_ADDOPTS=tests/functional/test_amend_completed_feature.py make test-quick"
 expected_output = "changed: src/flowgraph/command/amend.py, which gives a completed Feature the terms of an amendment that names its terms alone"
 created = 2027-01-01 10:28:25+00:00
 started = 2027-01-01 10:30:01+00:00
+completed = 2027-01-01 10:33:07+00:00
+commit = "5ba397f2b12ede13f43dfd8c9cab252530f2cacc"
 
 [[tasks]]
 id = "T-2376"

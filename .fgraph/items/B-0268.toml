@@ -14,6 +14,11 @@ completed = 2027-01-01 10:03:14+00:00
 agent = "sonnet-b0268"
 commit = "f1ce7009e"
 
+[verified]
+answer = "yes"
+text = "Run by runner sonnet-b0268 on 2027-01-01 with the fgraph of main at f1ce7009e, one throwaway repository built by the steps of the Bug up to the completed S-0001 and the term widget. Before the amend fgraph shortfall printed item-about-no-term (1) with S-0001 under completed and term-nothing-is-about (1) with widget. fgraph amend S-0001 --about widget printed \"amended S-0001\", exit 0, its error output empty; the record differed before and after in the file of S-0001 alone, by the three lines of its terms, in one commit fgraph: amend S-0001 in the record. fgraph shortfall then printed item-about-no-term (0) and term-nothing-is-about (0). fgraph amend S-0001 --about widget --title \"another title\" exited 2 with \"fgraph: error: S-0001 is completed already\", the record and the head unchanged. fgraph amend of a second Story in Backlog with --about widget printed \"amended S-0002\", exit 0, and show read it about widget, as before. The fix taken is the first of the two ways the expected names, the amend of the terms (B-0268#2). Beside the run, the coordinator tagged the completed S-0406 and S-0407 of this record with the term step by the same command on main. Logs under the scratch folder of the session, b0268/run."
+on = 2027-01-01 10:05:34+00:00
+
 [criterion]
 observed = "fgraph amend S-0001 --about widget on a completed work item prints \"fgraph: error: S-0001 is completed already\" and exits 2. After fgraph note S-0001 --decision \"widget is a term\" --about widget --side project, which exits 0, fgraph shortfall still lists S-0001 under item-about-no-term."
 expected = "One of the two: fgraph amend S-0001 --about widget prints \"amended S-0001\" and exits 0, changing the terms of the completed work item and no other part of it; or fgraph shortfall leaves out of item-about-no-term a completed work item that holds a live knowledge line about a term. Either way fgraph shortfall lists S-0001 no longer."

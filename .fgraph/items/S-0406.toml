@@ -86,3 +86,16 @@ about = [
     "move",
     "delivery",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The word step is a term of the record since 2027-01-01, part-of delivery, with the meaning the lane sonnet-s0406 proposed: one thing a landing, a release or the commit of a last Task runs to deliver, the gate, the merge, the push, the tag, the bump or the install. Added by the coordinator with no Spike, on the word of the developer of 2027-01-01 (release then b268 and s404, the pick that settles the Findings of F-0064 as recommended), which settles S-0406#2. Not done: S-0406 and S-0407 are not tagged with the term, since fgraph amend refuses the terms of a completed work item until B-0268 lands; they are tagged then."
+noted = 2027-01-01 09:12:54+00:00
+side = "project"
+about = [
+    "step",
+    "delivery",
+]
+supersedes = [
+    "S-0406#2",
+]

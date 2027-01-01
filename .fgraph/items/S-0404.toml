@@ -51,12 +51,13 @@ commit = "773ca47dbe5c758c1d3d20bac7bf68b82047d919"
 
 [[tasks]]
 id = "T-2369"
-state = "backlog"
+state = "started"
 title = "Describe the tool tracker_push in the pages"
 description = "The pages say who pushes the record to the tracker under each value of tracker.approver and name the tool tracker_push with its refusal line: docs/reference.md, in its section on fgraph tracker push and in its paragraph on the tools, which still says no tool serves that command; docs/domain-model.md, with a bullet for the key beside the approver of the development, and the tool; docs/guides/teams-and-releases.md, in its section on Azure DevOps; README.md, in the prose of its section on Azure DevOps and not in its bash block, whose keys a test reads. The new tests/functional/test_tracker_push_pages.py asserts that each of the three pages under docs names tracker_push with tracker.approver, seen failing first. No behavior changes. As the last Task of S-0404 it also names the files of its earlier Tasks, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/record/config_key.py, src/flowgraph/record/config_file.py, src/flowgraph/record/tracker.py, src/flowgraph/record/config_refusal.py, src/flowgraph/record/config_text.py, src/flowgraph/across/tracker_keys.py, src/flowgraph/mcp/record.py, src/flowgraph/mcp/tracker.py, src/flowgraph/mcp/stdio.py, src/flowgraph/parser/tracker.py, src/flowgraph/command/tracker_pull.py, src/flowgraph/development/approval.py, docs/agents.md, tests/functional/test_tracker_approver.py, tests/functional/test_mcp_tracker_push.py, tests/across/test_show_config.py, tests/mcp/record/test_record_tools.py, tests/functional/test_config_command.py, tests/functional/test_status_configured.py, tests/mcp/tools/test_listed_size.py. Read only: tests/functional/test_readme.py, tests/functional/test_guide_tracker_pull.py. Out of bounds: the words of the skill of the global instructions, which its own record holds; any change of behavior."
 check = "PYTEST_ADDOPTS=tests/functional/test_tracker_push_pages.py make test-quick"
 expected_output = "changed: docs/reference.md, which says who pushes to the tracker under each value of tracker.approver and names the tool tracker_push"
 created = 2027-01-01 09:25:28+00:00
+started = 2027-01-01 10:21:25+00:00
 
 [[knowledge]]
 kind = "finding"

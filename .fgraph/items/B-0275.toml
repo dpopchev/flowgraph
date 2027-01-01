@@ -15,3 +15,14 @@ observed = "fgraph complete T-0001 --commit SHA exits 2 with nothing on standard
 expected = "fgraph complete T-0001 --commit SHA exits 2 with the same refusal line and then the 80 lines the lint command printed, OUT-1 to OUT-40 and ERR-1 to ERR-40, in the order it printed them; nothing is written, as before."
 steps = "In an empty folder DIR: write DIR/lint.sh, a shell script that prints the 40 lines OUT-1 to OUT-40 on standard output, then the 40 lines ERR-1 to ERR-40 on error output, and exits 1. In a throwaway git repository DIR/repo with one commit: fgraph init; fgraph config set git.commit true; fgraph config set development.enabled true; fgraph config set development.lint \"sh DIR/lint.sh {files}\"; fgraph add story \"A probe module exists\" --given \"no module\" --when \"the work is done\" --then \"probe_mod.py exists\"; fgraph add task \"Write the probe module\" --parent S-0001 --output \"probe_mod.py written\" --check \"test -s probe_mod.py\" --description \"Writes probe_mod.py\"; fgraph start S-0001; in the worktree it made, with -d naming the record of that worktree: fgraph start T-0001; write probe_mod.py; fgraph commit T-0001 --message \"feat: write the probe module (S-0001, T-0001)\" (exit 0, it runs no lint); fgraph complete T-0001 --commit SHA, SHA being that commit (exit 2, the last 10 lines alone)."
 seen_on = "cf8651b5a"
+
+[[knowledge]]
+kind = "finding"
+text = "Not decided: how much of the output of a failed lint command fgraph complete shows. The expected of B-0275 is written for all of it, the simplest rule. The cut to the last 10 lines is written in the code as a constant, so it may have been chosen to keep a refusal short; the other way is to keep a cut and make it safe, showing the first lines and the last with one line that says how many were left out, since a linter names the file at the top and a make recipe puts its error at the bottom. Not checked: whether a standing line rules the 10 lines, which the drafter of B-0275 reads before a start. Decided by the developer when B-0275 is ordered, or by the coordinator from that standing line if there is one."
+noted = 2027-01-01 11:44:39+00:00
+mark = "open"
+side = "project"
+about = [
+    "task",
+    "development",
+]

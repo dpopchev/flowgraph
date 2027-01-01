@@ -6726,11 +6726,11 @@ with no record:
 fgraph init
 # record: /path/to/project/.fgraph
 # gitignore: added /local/ to /path/to/project/.gitignore
-# fgraph delivery prints what each move of the record runs
+# fgraph delivery prints what each command of the record runs
 
 fgraph --dir path/to/record init
 # record: path/to/record
-# fgraph delivery prints what each move of the record runs
+# fgraph delivery prints what each command of the record runs
 ```
 
 A repository that holds a `.board/` of board 1 keeps it whole as an archive: it
@@ -7456,5 +7456,5 @@ echo ".dpopchev/" >> .git/info/exclude
 git config fgraph.record .dpopchev
 fgraph init
 # record: /path/to/project/.dpopchev
-# fgraph delivery prints what each move of the record runs
+# fgraph delivery prints what each command of the record runs
 ```

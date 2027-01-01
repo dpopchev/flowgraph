@@ -37,7 +37,7 @@ class TestInADirectoryWithNoRecord:
         assert outcome.status == 0
 
     def test_prints_the_record_it_made(self, outcome: Outcome, tmp_path: Path) -> None:
-        last = "fgraph delivery prints what each move of the record runs\n"
+        last = "fgraph delivery prints what each command of the record runs\n"
         assert outcome.out == f"record: {tmp_path / '.fgraph'}\n{last}"
 
     def test_makes_the_dot_directory(self, outcome: Outcome, tmp_path: Path) -> None:

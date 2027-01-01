@@ -173,7 +173,7 @@ def test_passes_the_refusal_of_git_on_as_it_was() -> None:
         init(Effects(), inside_git=True, refuses="commit")
 
 
-LAST = "fgraph delivery prints what each move of the record runs\n"
+LAST = "fgraph delivery prints what each command of the record runs\n"
 
 
 def test_says_the_record_it_made() -> None:

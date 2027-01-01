@@ -82,7 +82,7 @@ git init -q -b main
 fgraph init
 # record: <path>/.fgraph
 # gitignore: added /local/ to <path>/.gitignore
-# fgraph delivery prints what each move of the record runs
+# fgraph delivery prints what each command of the record runs
 mkdir -p src/bakery
 printf 'LEAD_DAYS = 2\n' > src/bakery/cake.py
 git add src

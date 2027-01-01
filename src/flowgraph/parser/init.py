@@ -19,8 +19,8 @@ from flowgraph.store.store import OpenStore, Store
 # The folder beside the record that holds the inbox and the snapshot of the tracker.
 LOCAL = "local"
 
-# The last line init says: the read of what each move of the record it made runs.
-DELIVERY = "fgraph delivery prints what each move of the record runs\n"
+# The last line init says: the read of what each command of the record it made runs.
+DELIVERY = "fgraph delivery prints what each command of the record runs\n"
 
 
 def holding(store: Store, change: IgnoreChange | None) -> Store:

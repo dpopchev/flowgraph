@@ -36,12 +36,13 @@ commit = "0183c4bb18fceb2bae531853ec2e70c5cda2a9de"
 
 [[tasks]]
 id = "T-2373"
-state = "backlog"
+state = "started"
 title = "Reword the summary of fgraph delivery in the list of commands"
 description = "The summary of the command delivery that fgraph --help lists reads \"print what each command of the record runs\", the word move replaced by command, and the help of fgraph delivery itself holds no word move. Changed: src/flowgraph/parser/arguments.py; docs/reference.md, in the entry of delivery of its contents; tests/functional/test_delivery.py, which gains the new test test_the_command_list_says_each_command, asserting the new summary in fgraph --help and that fgraph delivery and fgraph delivery --help print no word move, seen failing first. The lines of fgraph delivery for the commit of a last Task, the landing and the release are not changed. Read only: tests/parser/test_help.py, tests/functional/command.py. Out of bounds: every use of the word move in its recorded meaning; the name of the module of the delivery texts; the prose of the pages, which is the next Task."
 check = "make test-quick K=the_command_list_says_each_command"
 expected_output = "changed: src/flowgraph/parser/arguments.py, whose summary of delivery in fgraph --help reads print what each command of the record runs"
 created = 2027-01-01 09:33:49+00:00
+started = 2027-01-01 09:54:44+00:00
 
 [[tasks]]
 id = "T-2374"

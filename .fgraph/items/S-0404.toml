@@ -135,3 +135,15 @@ about = [
     "tracker",
     "configuration",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of the Tasks of S-0404, by sonnet-s0404 on main at c78efccaf on 2027-01-01, filed by the coordinator as T-2367, T-2368 and T-2369, the Story still medium: the key, then the tool, then the pages. With the sample the whole suite gave 17 failed and 13764 passed; with the key placed right after tracker.name, as the Tasks say, 16 ids in 11 files fail, each answered by a named Task: the tests that pin the listed keys, the pages that must name every key, the ceiling of the size of the listed tools (22380 against 22106) and the agents page. A tool reads no configuration, so the tool runs the push with a flag whose help is hidden and the command refuses through a check of the approval; the refusal of the sample reads fgraph tracker push cannot push for a session: tracker.approver = developer -- the developer runs fgraph tracker push on the command line. The push is whole: it creates every missing counterpart, not that of one work item. Invariants 2 to 5 were run in the sample on the fake tracker and hold. Invariant 1, under tracker.approver = developer no session runs fgraph tracker push, cannot be observed by fgraph: it cannot tell the shell of a session from that of the developer, so only the refusal of the tool is seen, which invariant 3 holds already, and the rest is a rule of the session that the record of the global instructions holds. Not run: the lint, the types and the shortfall gate on the sample. Log of the suite under the scratch folder of the session, s0404."
+noted = 2027-01-01 09:25:38+00:00
+side = "project"
+about = [
+    "tracker",
+    "configuration",
+    "approver",
+    "mcp-server",
+]

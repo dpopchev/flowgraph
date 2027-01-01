@@ -1,5 +1,5 @@
 id = "U-0160"
-state = "started"
+state = "completed"
 title = "fgraph init and fgraph delivery say command, never move, for the commit of a last Task, a landing and a release"
 description = "S-0406 prints the word move for the commit of a last Task, a landing and a release, in the last line of fgraph init and in the help of fgraph delivery, while the term move means a pure function of a domain that returns a term in its next state, and the Decision F-0063#5 of the developer rules that what changes state is the command over it (S-0406#3). The wording came from the tree of the coordinator. The pages that repeat those lines follow them: the reference, the domain model, the agents page, the quickstart, the README and the guides, wherever they say move for one of the three. The meaning of the term approver, which said a move of fgraph, is amended on main by the coordinator beside this Upkeep and is no Task of it. Left out: the titles of F-0064 and S-0406, which are completed and keep the word as written; the name of the module of the delivery texts, whose rename is a work item of its own if wanted; every use of move in its recorded meaning, as in fgraph about TERM --domains and the names of functions; a term command, which the record does not hold and this Upkeep does not add. Agreed by the developer on 2027-01-01 (reword)."
 about = [
@@ -9,7 +9,9 @@ about = [
 complexity = "low"
 created = 2027-01-01 09:19:59+00:00
 started = 2027-01-01 09:34:18+00:00
+completed = 2027-01-01 11:32:50+00:00
 agent = "haiku-u0160"
+commit = "cd6644c7b"
 amends = "S-0406"
 
 [criterion]

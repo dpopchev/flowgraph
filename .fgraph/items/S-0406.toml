@@ -8,6 +8,7 @@ about = [
     "delivery",
     "gate",
     "configuration",
+    "step",
 ]
 complexity = "medium"
 created = 2026-12-31 12:53:31+00:00

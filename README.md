@@ -224,7 +224,9 @@ claude mcp add fgraph -- fgraph mcp
 
 This needs an Azure DevOps organization, so a test does not run it. `fgraph
 tracker plan` prints the counterpart each item would have in the tracker, and
-`fgraph tracker push` creates them. The plan needs the tracker name and the
+`fgraph tracker push` creates them. An agent session may push too, with the
+tool tracker_push of `fgraph mcp`, unless you set `tracker.approver` to
+`developer`. The plan needs the tracker name and the
 type and state of the items the record holds. The push needs the organization,
 the project, the area and iteration paths and the file holding your token too,
 which stays out of the record. Each exits 2, naming the first key it lacks.

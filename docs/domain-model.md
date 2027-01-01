@@ -4524,6 +4524,17 @@ development too.
   in its own words; the flag given under agent changes nothing. The model is
   `Approver` of `src/flowgraph/record/layers.py`, the hold `check_approved` of
   `src/flowgraph/development/approval.py`.
+- `[tracker] approver` names who pushes the record to the tracker: `agent` by
+  default, or `developer` (the same enum `Approver`), and the developer alone
+  sets it, a key of `HeldKey` (S-0404). The tool tracker_push of `fgraph mcp`
+  runs `fgraph tracker push` with a flag of hidden help, `--by-session`, since a
+  tool reads no configuration; under developer `check_push_approved` of
+  `src/flowgraph/development/approval.py` then refuses with exit 2, nothing
+  created, `fgraph tracker push cannot push for a session: tracker.approver =
+  developer -- the developer runs fgraph tracker push on the command line`.
+  The command typed with no flag pushes under either value, and `fgraph land`
+  pushes nothing of its own: it keeps refusing a work item with no
+  counterpart.
 - `fgraph land` runs the gate through the shell at the top of the work tree
   of `main`, once the work of the branch is merged there, the merge held
   uncommitted, and before the landing is committed or the work item

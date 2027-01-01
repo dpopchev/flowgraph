@@ -318,6 +318,12 @@ its two values, the record's between the lines `<<<<<<< record` and `=======` an
 between that and `>>>>>>> tracker`, and answered for one run by the command printed under it:
 `fgraph tracker pull ID --keep`, which puts the counterpart back, or `--take`, which takes its text.
 
+An agent session pushes with the tool tracker_push of `fgraph mcp` while `tracker.approver` is
+`agent`, its default, so a landing through a pull request does not wait for you to type the push.
+To keep the push to yourself, set `fgraph config set tracker.approver developer`: the tool then
+refuses, naming the key, and you run `fgraph tracker push` on the command line, which pushes under
+either value.
+
 fgraph never undoes a move of the record because the tracker was out of reach: the move stands, and
 the next push brings the counterpart in step. It never rewrites the title or the description of a
 counterpart once created. It never creates or completes a work item from the tracker: a counterpart

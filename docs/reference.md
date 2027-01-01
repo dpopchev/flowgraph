@@ -5622,7 +5622,7 @@ record, and the status is 0 at the next line it reads or at the end of its input
 of fgraph mcp are
 status, brief, show, knowledge, about, context, shortfall, tracker_plan and tracker_drift, the six
 of the record but context given the JSON its command prints
-with `--format json`; the tools tracker_plan and tracker_drift take only the directory and answer what `fgraph tracker plan` and `fgraph tracker drift` print, a refusal of the command as an error of the tool; the commands no tool serves, `fgraph tracker push` among them, are listed with the reason of each in the section Commands no tool serves of [docs/agents.md](agents.md#commands-no-tool-serves), and the tool tracker_pull, a write and no read, answers `fgraph tracker pull`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
+with `--format json`; the tools tracker_plan and tracker_drift take only the directory and answer what `fgraph tracker plan` and `fgraph tracker drift` print, a refusal of the command as an error of the tool; the commands no tool serves are listed with the reason of each in the section Commands no tool serves of [docs/agents.md](agents.md#commands-no-tool-serves), the tool tracker_push, a write and no read, answers `fgraph tracker push` under `tracker.approver = agent` and refuses under `developer`, and the tool tracker_pull, a write and no read, answers `fgraph tracker pull`; the tool shortfall takes only the directory and answers what `fgraph shortfall --format json` prints; the tool show takes the ref of a knowledge line too, as `S-0001#2`; the tool knowledge takes, each as the option of the command,
 kind, about, search, live,
 unreached, mark (standing or open), side (project or process) and unplaced, a boolean false by default that lists the lines placed on no side alone, so a session reads the live
 standing lines alone with live and mark; the tool status gives the short document of
@@ -6216,6 +6216,15 @@ fgraph tracker push
 # F-0001	AB#1
 # S-0001	AB#2
 ```
+
+Who pushes is the key `tracker.approver`: under `agent`, its default, a session
+may push with the tool tracker_push of `fgraph mcp`, which runs this command and
+answers its lines; under `developer` the tool refuses with exit 2 and creates
+nothing, its one line `fgraph: error: fgraph tracker push cannot push for a
+session: tracker.approver = developer -- the developer runs fgraph tracker push
+on the command line`. The command typed on the command line pushes under either
+value. The developer alone sets the key, since the tools config_set and
+config_unset refuse it. `fgraph land` pushes nothing of its own.
 
 Each item created keeps that name as its external name, which `fgraph show`
 lists, and the push commits the files of those items in one commit of the

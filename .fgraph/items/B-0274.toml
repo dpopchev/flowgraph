@@ -37,3 +37,14 @@ description = "The pages say that a completed Feature takes its terms alone, wit
 check = "PYTEST_ADDOPTS=tests/functional/test_amend_completed_feature_said.py make test-quick"
 expected_output = "changed: docs/reference.md, which says a completed Feature takes its terms by fgraph amend and no other part"
 created = 2027-01-01 10:28:40+00:00
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of the Tasks of B-0274, by haiku-b0274 on main at 11f94ad11 on 2027-01-01, agreed by the coordinator: two Tasks, T-2375 and T-2376, the Bug still low. Reproduced on fgraph 0.81.0: the amend of the completed F-0001 exits 2 with F-0001 is completed already and fgraph shortfall lists it. With the source change of the sample the whole suite gave 13798 passed and none failed; with the pages and the tests beside it 13814 passed and none failed. The new test file of T-2375 gave 4 failed and 8 passed against the unchanged source, the 8 being the refusals that hold already. The sample takes --about none, refuses --about beside a title, a criterion or a deviation with nothing written, leaves a removed Feature refused as removed already and a Feature in Backlog as before. The help of --about and the description of the tool amend of fgraph mcp are not changed: the measured size of the listed tools is exactly its ceiling of 22145, so one added character fails it, and S-0404, started, raises the same ceiling; naming a Feature in the tool description is a Task of its own after S-0404, if wanted. One existing test is changed, the pinned words of the paragraph on --about in the test of the pages of B-0268. The steps of the Bug leave out that the Task of the Story needs a check with the development on and a description that names its output file; a run adds both. At the landing a standing line for the Feature is noted, governing the changed module, beside the one of B-0268. Logs under the scratch folder of the session, b0274."
+noted = 2027-01-01 10:29:02+00:00
+side = "project"
+about = [
+    "term",
+    "feature",
+    "completed",
+]

@@ -147,3 +147,14 @@ about = [
     "approver",
     "mcp-server",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "The first invariant of S-0404 reads fgraph tracker push typed on the command line pushes as before, under either value of tracker.approver, in place of the words of its sender, under tracker.approver = developer no session runs fgraph tracker push. Why: fgraph cannot tell the shell of a session from that of the developer, so the sender's words could be answered by no run, while the refusal of the tool under developer is the third invariant already; what no invariant said is that the developer's own command keeps working, which a run shows. That no session types the command under developer is a rule of the session, held by the record of the global instructions. Not taken: keeping the sender's words and answering them by the refusal of the tool alone. Decided by the developer on 2027-01-01 (s404 reword it and continue), before the start of S-0404."
+noted = 2027-01-01 09:35:22+00:00
+side = "project"
+about = [
+    "tracker",
+    "approver",
+    "counterpart",
+]

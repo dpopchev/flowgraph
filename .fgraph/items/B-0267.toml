@@ -24,6 +24,15 @@ check = "grep -q \"MockTiming().patch\" tests/test_conftest.py && PYTEST_ADDOPTS
 expected_output = "changed: tests/test_conftest.py, whose throwaway runs are timed by the mock clock of pytest and no longer by real sleeps"
 created = 2027-01-01 16:01:39+00:00
 
+[[tasks]]
+id = "T-2378"
+state = "backlog"
+title = "Lengthen the wait for the first frame of fgraph watch"
+description = "The test waits 10 seconds for a fresh process of fgraph watch to start and write its first frame; under load the start alone takes longer and the test reads nothing. Changed: tests/status/watch/test_pipe.py alone. The interval passed to the watch becomes 3600 seconds and the patience of the wait 600: the wait returns as soon as the frame arrives, so a passing run is no slower, and a frame held in a buffer is still not read, 600 being under 3600. The docstrings that say a minute say an hour. Read only: src/flowgraph/status/watch.py. Out of bounds: the source and the pages."
+check = "grep -qx \"INTERVAL = 3600\" tests/status/watch/test_pipe.py && PYTEST_ADDOPTS=tests/status/watch/test_pipe.py make test-quick"
+expected_output = "changed: tests/status/watch/test_pipe.py, which waits for the first frame under a guard against a hang alone, the second frame due later than that guard"
+created = 2027-01-01 16:01:41+00:00
+
 [[knowledge]]
 kind = "finding"
 text = "The failures B-0267 reports follow the load of the machine: the same commit of T-2355, its edit of docs/domain-model.md unchanged, passed the gate make check on 2026-12-31 with the load average at 5.36 and no other suite running, after failing it twice with the load at about 36 on 14 cores and two or more other suites under way; the landing of U-0158 passed the gate again at 839e226a1 on the quiet machine. The errors as printed by the two failed runs are lost: lane haiku-u0158 kept no file of them and holds the names of the failing tests and their counts alone, as the observed of B-0267 gives them, so the assertion lines are read from a new failing run before B-0267 is worked. A third sighting the same day: the draft of U-0159 met 39 TimeoutExpired in the setup of tests/functional/test_readme.py under a load of about 37, all passing alone. Until B-0267 lands the coordinator runs one gate at a time and waits for a quiet machine. Noted by the coordinator on 2026-12-31."

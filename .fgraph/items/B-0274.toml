@@ -1,0 +1,21 @@
+id = "B-0274"
+state = "backlog"
+title = "A term added after the close of a Feature reaches the completed Feature it is about, and fgraph shortfall no longer lists it"
+description = "Found by the draft of B-0268 on 2027-01-01 (sonnet-b0268), which ran the steps: the same gap as B-0268 for a Feature, which is about terms as a work item is, and refused through another function than the one B-0268 changes. Kept out of B-0268 since the Decision B-0268#2 of the developer rules a work item alone. It waits for B-0268, whose rule and words it follows. Left out: any other amend of a completed Feature."
+about = [
+    "term",
+    "feature",
+    "completed",
+]
+complexity = "low"
+created = 2027-01-01 09:31:01+00:00
+depends_on = [
+    "B-0268",
+]
+filed_during = "B-0268"
+
+[criterion]
+observed = "fgraph amend F-0001 --about widget on a completed Feature prints \"fgraph: error: F-0001 is completed already\" and exits 2, and fgraph shortfall lists F-0001 under item-about-no-term."
+expected = "fgraph amend F-0001 --about widget prints \"amended F-0001\" and exits 0, changing the terms of the completed Feature and no other part; fgraph shortfall lists F-0001 no longer. Every other amend of a completed Feature is refused with \"F-0001 is completed already\", as before."
+steps = "In a throwaway git repository: fgraph init; fgraph config set git.commit true; fgraph config set development.enabled true; add a Feature with one criterion, then a Story under it with --realizes 1 and one Task; fgraph start F-0001; start the Task, commit its output and complete it with the sha; fgraph land S-0001 with a message, which prints completed F-0001; fgraph add term widget --means \"a thing\"; fgraph amend F-0001 --about widget (exit 2, F-0001 is completed already); fgraph shortfall (F-0001 under item-about-no-term)."
+seen_on = "fgraph 0.81.0"

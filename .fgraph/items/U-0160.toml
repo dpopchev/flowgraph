@@ -14,6 +14,11 @@ agent = "haiku-u0160"
 commit = "cd6644c7b"
 amends = "S-0406"
 
+[verified]
+answer = "yes"
+text = "Run by runner haiku-u0160 on 2027-01-01 with the fgraph of the checkout of main, two throwaway repositories, one for main and one for the installed fgraph 0.81.0 as the baseline, the same commands in each. 1: fgraph init of main ended with \"fgraph delivery prints what each command of the record runs\", where 0.81.0 ends with each move. 2: a search for the word move over what fgraph init, fgraph delivery, fgraph delivery --help and fgraph --help of main printed found nothing; the line of the list reads \"delivery      print what each command of the record runs\". 3: right after the init, the development off, fgraph delivery of both printed \"no landing exists and no gate runs until development.enabled is true\" and the line of the release, the two outputs identical by diff, as was fgraph delivery --help. 4: with development.enabled true, development.gate, delivery.push true, delivery.tag close and delivery.install set, fgraph delivery of both printed the same three lines, of the commit of a last Task, the landing and the release, identical by diff, error output empty. A caveat of the coordinator: the run was started as the landing of S-0404 began, so the checkout it ran held the merge of S-0404 beside cd6644c7b, and its first call failed once on an import of that merge in flight; every later call exited 0, and S-0404 changes no line this criterion reads. Logs under the scratch folder of the session, u0160/run."
+on = 2027-01-01 11:40:13+00:00
+
 [criterion]
 given = "A git repository with no record"
 when = "The developer runs fgraph init, then fgraph delivery and fgraph delivery --help"

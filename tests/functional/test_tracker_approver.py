@@ -65,9 +65,7 @@ def test_the_key_left_out_is_listed_after_the_name_as_agent() -> None:
 
 
 @pytest.mark.parametrize("word", ["developer", "agent"])
-def test_a_set_on_the_command_line_writes_the_word(
-    record: tuple[Path, FakeGit], word: str
-) -> None:
+def test_a_set_on_the_command_line_writes_the_word(record: tuple[Path, FakeGit], word: str) -> None:
     set_to(record, word)
     assert re.search(f'^approver = "{word}"$', written(record[0]), re.MULTILINE)
 

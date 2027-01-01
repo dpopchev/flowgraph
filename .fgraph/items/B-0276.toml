@@ -28,3 +28,18 @@ about = [
     "counterpart",
     "external-name",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A push that fails after it created counterparts leaves their names in the files of the items uncommitted, and a later push that passes does not commit them: it commits only the names it wrote in its own run. Seen on 2027-01-01 in the record of another repository on fgraph 0.82.0: a push died on a fourth item (B-0276) after creating three counterparts, whose item files stayed modified, each with a new AB# name and nothing else changed; once the wrong names were taken out by hand, the tool tracker_push created three more counterparts and committed those three item files and the snapshot of the tracker, in a commit fgraph: keep the external names of the counterparts pushed, while the three files of the earlier run stayed modified and were committed by the coordinator by hand, on the word of the developer. So the earlier line was wrong that a run again commits them. The cause is inferred from the source by subagent haiku-s0404 and not reproduced: each created counterpart is saved to its item before the loop that steps the states, and an error in that loop skips the commit of the names (src/flowgraph/tracker/__init__.py, src/flowgraph/tracker/said.py). Not decided: whether this is a Bug of its own, the push committing the names it wrote before it fails and a later push committing names it finds uncommitted, or is answered by B-0276 alone, whose refusal comes before any counterpart is created; an error of the tracker in the middle of a push would still leave the same state. Decided by the drafter of B-0276 from a run with the fakes, else by the developer."
+noted = 2027-01-01 14:54:22+00:00
+mark = "open"
+side = "project"
+about = [
+    "tracker",
+    "counterpart",
+    "external-name",
+]
+supersedes = [
+    "B-0276#1",
+]

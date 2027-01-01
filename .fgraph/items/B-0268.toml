@@ -32,12 +32,13 @@ commit = "6533f2913bfa1cfd85f36257eb57936973bae799"
 
 [[tasks]]
 id = "T-2371"
-state = "backlog"
+state = "started"
 title = "Document the amend of the terms of a completed work item"
 description = "The help and the pages say that a completed work item takes its terms and no other part. Changed: src/flowgraph/parser/amend.py, where the help of --about adds that it is the one part a completed work item takes; src/flowgraph/mcp/planning.py, where the description of the tool amend adds the terms of a completed work item; docs/reference.md, in its paragraph on --about, which says of one in Backlog, and in its section on fgraph amend, where the sentence on a completed or removed item says a completed work item takes --about alone, with an example; docs/domain-model.md, in its bullet that says a completed or removed one is refused; docs/agents.md, in its bullet on the tool amend; tests/mcp/tools/test_listed_size.py, whose ceiling of the listed tools is raised to the measured size, with its comment line naming B-0268 (B-0154#2); the new tests/functional/test_amend_completed_said.py, which reads the help and the pages for those words, seen failing first. The one sentence that describes fgraph amend in the listing of the commands stays as it is, and so does the lifecycle page, since an amend is no change of state. As the last Task of B-0268 it also names the files of its first Task, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/work_item/amend.py, src/flowgraph/work_item/commands.py, tests/functional/test_amend_completed.py, tests/work_item/test_work_item_about.py. Read only: docs/lifecycle.md, src/flowgraph/parser/said.py, tests/functional/test_mcp_risk.py, src/flowgraph/command/amend.py. Out of bounds: the amend of a completed Feature, filed apart; any change of behavior."
 check = "PYTEST_ADDOPTS=tests/functional/test_amend_completed_said.py make test-quick"
 expected_output = "changed: docs/reference.md, which says a completed work item takes its terms by fgraph amend and no other part"
 created = 2027-01-01 09:30:35+00:00
+started = 2027-01-01 09:36:53+00:00
 
 [[knowledge]]
 kind = "finding"

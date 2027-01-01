@@ -32,7 +32,7 @@ commit = "00cb9c8832d31958138e17dcfa0fe015bd71fbb0"
 
 [[tasks]]
 id = "T-2378"
-state = "started"
+state = "completed"
 title = "Lengthen the wait for the first frame of fgraph watch"
 description = "The test waits 10 seconds for a fresh process of fgraph watch to start and write its first frame; under load the start alone takes longer and the test reads nothing. Changed: tests/status/watch/test_pipe.py alone. The interval passed to the watch becomes 3600 seconds and the patience of the wait 600: the wait returns as soon as the frame arrives, so a passing run is no slower, and a frame held in a buffer is still not read, 600 being under 3600. The docstrings that say a minute say an hour. Read only: src/flowgraph/status/watch.py. Out of bounds: the source and the pages."
 check = "grep -qx \"INTERVAL = 3600\" tests/status/watch/test_pipe.py && PYTEST_ADDOPTS=tests/status/watch/test_pipe.py make test-quick"
@@ -40,6 +40,8 @@ guard = true
 expected_output = "changed: tests/status/watch/test_pipe.py, which waits for the first frame under a guard against a hang alone, the second frame due later than that guard"
 created = 2027-01-01 16:01:41+00:00
 started = 2027-01-01 16:04:01+00:00
+completed = 2027-01-01 16:05:24+00:00
+commit = "85f69892db6dc643490d55ca6318b4e57fd1a30e"
 
 [[tasks]]
 id = "T-2379"

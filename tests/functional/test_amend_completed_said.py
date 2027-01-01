@@ -31,7 +31,11 @@ def test_the_tool_amend_says_it_rewrites_the_terms_of_a_completed_work_item() ->
 @pytest.mark.parametrize(
     ("page", "words"),
     [
-        ("reference.md", "`fgraph amend` of one in Backlog and of a completed work item take it"),
+        (
+            "reference.md",
+            "`fgraph amend` of one in Backlog, of a completed work item and of a completed "
+            "Feature take it",
+        ),
         ("reference.md", "A completed work item takes `--about` alone"),
         ("reference.md", "fgraph amend S-0001 --about gate # amended S-0001"),
         ("domain-model.md", "a completed one takes its terms alone"),

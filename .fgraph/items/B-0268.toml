@@ -59,3 +59,14 @@ about = [
 supersedes = [
     "B-0268#1",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "The draft of the Tasks of B-0268, by sonnet-b0268 on main at c78efccaf on 2027-01-01, agreed by the coordinator: two Tasks, T-2370 and T-2371, the source change about five lines of one module. The Bug was reproduced from its steps on fgraph 0.81.0: the amend exits 2 with S-0001 is completed already, and fgraph shortfall still lists the item after the note. With the sample the whole suite gave 2 failed and 13772 passed, both from the longer description of the tool amend passing the ceiling of the listed tools, which T-2371 raises; the lint, the line check and the types exit 0. No existing test pins the refusal of --about on a completed item, and four tests that pin the refusal of other amends stay as they are. What the sample does case by case: a completed Story or Risk takes the terms and its file changes in them alone; --about none is taken, so a wrong tag can be removed where fgraph remove of the term is refused; the same terms again print amended and commit nothing; a removed work item and a Task are refused as before; run in the worktree of another item the amend is refused as not written here, so it is run on main. The standing line B-0260#3 governs the changed module and says a completed work item is not amended: it is superseded at the landing by a standing line that restates it with the exception of the terms. A completed Feature is refused the same way through another function and is filed apart. Not run: the gaps check, the integration tests, a push to a tracker after such an amend."
+noted = 2027-01-01 09:30:50+00:00
+side = "project"
+about = [
+    "term",
+    "work-item",
+    "completed",
+]

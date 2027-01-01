@@ -16,3 +16,15 @@ observed = "fgraph tracker push exits 1 with nothing on standard output and a Py
 expected = "fgraph tracker push exits 2 with one error line that names S-0001 and its external name \"Some title with spaces\" as no counterpart of azure-devops, which takes AB# and a number, and no traceback; it reaches no tracker, creates no counterpart and writes nothing."
 steps = "In a throwaway git repository, with a file TOKEN outside it that holds the one word x: fgraph init; fgraph config set tracker.name azure-devops; fgraph config set tracker.organization example-org-probe; fgraph config set tracker.project example-project; fgraph config set tracker.token-file TOKEN, by its absolute path; fgraph config set tracker.type-story \"User Story\"; fgraph config set tracker.state-backlog New; fgraph config set tracker.area example-project; fgraph config set tracker.iteration example-project; fgraph add story \"Some title with spaces\" --given \"a repository\" --when \"the user runs the tool\" --then \"it prints the result\" --external-name \"Some title with spaces\" (exit 0); fgraph tracker push (exit 1, the traceback)."
 seen_on = "0.82.0"
+
+[[knowledge]]
+kind = "finding"
+text = "A push that fails after it created counterparts leaves their names in the files of the items and commits nothing, so the record holds uncommitted changes and the tracker holds work items the committed record does not name. Seen on 2027-01-01 in the record of another repository: three item files modified and uncommitted, each with a new AB# name and nothing else changed, while the push died on a fourth item (B-0276). Inferred from the source by subagent haiku-s0404 and not reproduced: each created counterpart is saved to its item before the loop that steps the states, and an error in that loop skips the commit of the names (src/flowgraph/tracker/__init__.py, src/flowgraph/tracker/said.py). A run again creates none of them twice, the names being in the files, and commits them once it passes. Not decided: whether this is a Bug of its own, the push committing the names it wrote before it fails or checking every name before it creates any, or is answered by B-0276 alone, whose refusal comes before any counterpart is created. Decided by the drafter of B-0276 from a run with the fakes, else by the developer."
+noted = 2027-01-01 14:45:28+00:00
+mark = "open"
+side = "project"
+about = [
+    "tracker",
+    "counterpart",
+    "external-name",
+]

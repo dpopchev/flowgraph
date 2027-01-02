@@ -24,28 +24,37 @@ invariants = [
 
 [[tasks]]
 id = "T-2387"
-state = "backlog"
+state = "completed"
 title = "Name the tag on the head of main in the refusal of a release"
 description = "Where the tag of the last release is on the newest commit of main and nothing is completed since, the refusal of fgraph release reads main is already released as TAG: nothing is completed since; where main holds a commit since the tag it reads as today, nothing is completed since TAG: no release -- complete a work item first. The exit status stays 2 and no tag is made. Changed: src/flowgraph/development/release_since.py, which gains the function that words the refusal from the last tag and the count of commits since it, beside the one on unverified items; src/flowgraph/development/release.py, which stands at the limit of 250 lines, loses its own wording function and raises the new one, its imports kept in order for the lint; tests/development/release/test_release.py, whose expectations of a tag on the head of main take the new line (the draft found eight tests failing with the sample, all in this file) and which gains unit tests named with already_released_unit, seen failing first; docs/reference.md, in the section on a release with nothing completed, one example of the line for a tag on the head of main and one sentence. Read only: src/flowgraph/development/steps.py, src/flowgraph/development/tag_git.py, src/flowgraph/mcp/tools.py. Out of bounds: src/flowgraph/parser/, src/flowgraph/mcp/, docs/domain-model.md, tests/functional/; what a release tags, pushes, bumps or installs."
 check = "make test K=already_released_unit"
 expected_output = "changed: src/flowgraph/development/release_since.py, which words the refusal of a release by whether main holds a commit since its last tag"
 created = 2027-01-02 17:42:50+00:00
+started = 2027-01-02 17:44:10+00:00
+completed = 2027-01-02 18:15:29+00:00
+commit = "7a2d22c568fd2d8564353be6848b24081ae51c7d"
 
 [[tasks]]
 id = "T-2388"
-state = "backlog"
+state = "completed"
 title = "Pin the refusal of every flag of fgraph release on a tag of the head of main"
 description = "A guard on the command line, passing once the first Task of U-0161 is in: in a record whose last tag is on the newest commit of main with nothing completed since, the plain fgraph release and each of --yes, --minor, --patch and --version with a version above the tag exit 2, print main is already released as TAG: nothing is completed since on standard error and make no tag; with one commit on main since the tag, fgraph release --yes prints the line of today and exits 2. Changed: tests/functional/test_release.py, which gains the tests named already_released_cli. A version equal to the tag or below it is refused by its own line first and is no case here. Read only: tests/functional/fake_git.py, tests/functional/command.py, src/flowgraph/development/release.py, src/flowgraph/development/release_since.py. Out of bounds: src/, docs/, every other test file."
 check = "make test K=already_released_cli"
 guard = true
 expected_output = "added: tests named already_released_cli in tests/functional/test_release.py, one per flag of fgraph release"
 created = 2027-01-02 17:43:06+00:00
+started = 2027-01-02 18:15:42+00:00
+completed = 2027-01-02 18:22:12+00:00
+commit = "5e0334aef314f7fcd385a50b858ebf99750d0bd9"
 
 [[tasks]]
 id = "T-2389"
-state = "backlog"
+state = "completed"
 title = "Document the refusal of a release of a main already tagged in the domain model"
 description = "The domain model page says, in its rule on a release with nothing completed since the last tag, that a main whose newest commit holds that tag is refused as already released, by the name of the tag. Changed: docs/domain-model.md, with that sentence; the new tests/functional/test_already_released_page.py, which reads the page for the words main is already released as, as tests/functional/test_absolute_record_page.py reads it for its own, seen failing first. As the last Task of U-0161 it also names the files of its earlier Tasks, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/development/release.py, src/flowgraph/development/release_since.py, tests/development/release/test_release.py, tests/functional/test_release.py, docs/reference.md. Read only: tests/functional/test_absolute_record_page.py. Out of bounds: every other file of src/ and of tests/; what a release tags, pushes, bumps or installs."
 check = "make test K=already_released_page"
 expected_output = "changed: docs/domain-model.md, whose rule on a release with nothing completed holds the words main is already released as"
 created = 2027-01-02 17:43:21+00:00
+started = 2027-01-02 18:22:28+00:00
+completed = 2027-01-02 18:57:42+00:00
+commit = "b0514fbce8694c01585146f34e23b0dc5ed1e5b3"

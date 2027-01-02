@@ -204,20 +204,26 @@ def test_a_story_without_a_commit_completed_after_the_tag_is_completed_since() -
 
 def test_a_story_without_a_commit_completed_before_the_tag_is_released_already() -> None:
     rows = {"S": [row("S-0001", completed=BEFORE)]}
-    with pytest.raises(ReleaseError, match=r"^nothing is completed since v0\.1\.0: no release"):
+    with pytest.raises(
+        ReleaseError, match=r"^main is already released as v0\.1\.0: nothing is completed since$"
+    ):
         released(rows, work_tree([], ["v0.1.0"]))
 
 
 def test_a_story_whose_commit_git_does_not_know_is_taken_by_its_time() -> None:
     rows = {"S": [row("S-0001", "abc1234", completed=BEFORE)]}
-    with pytest.raises(ReleaseError, match=r"^nothing is completed since v0\.1\.0: no release"):
+    with pytest.raises(
+        ReleaseError, match=r"^main is already released as v0\.1\.0: nothing is completed since$"
+    ):
         released(rows, work_tree([], ["v0.1.0"]))
 
 
 @pytest.mark.parametrize("state", ["backlog", "started", "removed"])
 def test_a_work_item_that_is_not_completed_is_not_released(state: str) -> None:
     rows = {"S": [row("S-0001", "c0000a1", state=state)]}
-    with pytest.raises(ReleaseError, match=r"^nothing is completed since v0\.1\.0: no release"):
+    with pytest.raises(
+        ReleaseError, match=r"^main is already released as v0\.1\.0: nothing is completed since$"
+    ):
         released(rows, work_tree([], ["v0.1.0"]))
 
 
@@ -264,7 +270,10 @@ class TestNothingCompletedButCommitsSinceTheLastTag:
         assert steps == []
 
     def test_patch_with_no_commit_since_the_tag_is_refused(self, steps: list[object]) -> None:
-        with pytest.raises(ReleaseError, match=r"^nothing is completed since v0\.1\.0: no release"):
+        with pytest.raises(
+            ReleaseError,
+            match=r"^main is already released as v0\.1\.0: nothing is completed since$",
+        ):
             released_by({}, work_tree(steps, ["v0.1.0"], commits=0), bump_asked=Bump.PATCH)
         assert steps == []
 
@@ -287,9 +296,7 @@ class TestNothingCompletedSinceTheLastTag:
         return raised.value
 
     def test_it_is_refused_naming_the_last_tag(self, refused: ReleaseError) -> None:
-        assert str(refused) == (
-            "nothing is completed since v0.1.0: no release -- complete a work item first"
-        )
+        assert str(refused) == "main is already released as v0.1.0: nothing is completed since"
 
     def test_no_tag_is_made(self, refused: ReleaseError, steps: list[object]) -> None:
         assert steps == []
@@ -321,8 +328,26 @@ def test_a_version_asked_for_that_is_no_version_is_refused() -> None:
 
 
 def test_a_version_asked_for_with_nothing_completed_since_is_refused() -> None:
-    with pytest.raises(ReleaseError, match=r"^nothing is completed since v0\.1\.0: no release"):
+    with pytest.raises(
+        ReleaseError, match=r"^main is already released as v0\.1\.0: nothing is completed since$"
+    ):
         released({}, work_tree([], ["v0.1.0"]), "v1.0.0")
+
+
+def test_already_released_unit_names_the_tag_of_the_head_of_main() -> None:
+    rows = {"S": [row("S-0001", "c0000a1")]}
+    with pytest.raises(ReleaseError) as raised:
+        released(rows, work_tree([], ["v0.1.0"], held={"c0000a1"}))
+    assert str(raised.value) == "main is already released as v0.1.0: nothing is completed since"
+
+
+def test_already_released_unit_keeps_the_line_with_a_commit_since_the_tag() -> None:
+    rows = {"S": [row("S-0001", "c0000a1")]}
+    with pytest.raises(ReleaseError) as raised:
+        released(rows, work_tree([], ["v0.1.0"], held={"c0000a1"}, commits=1))
+    assert str(raised.value) == (
+        "nothing is completed since v0.1.0: no release -- complete a work item first"
+    )
 
 
 def test_a_version_asked_for_below_the_last_tag_is_refused_and_tags_nothing() -> None:

@@ -5261,6 +5261,11 @@ The git steps `fgraph` takes, decided by the developer on 2026-11-21:
   commit, as one completed with the development off, or a commit git does
   not know, is held when its completed time is at or before the time the tag
   was made. A Feature is no work item and counts for nothing.
+- A release of a main whose newest commit holds the last tag, with nothing
+  completed since it, is refused as already released: the line is
+  `main is already released as v0.1.0: nothing is completed since`. With a
+  commit on main since the tag, the line is the one of nothing completed since
+  the tag.
 - A tag is never moved or deleted. A release is refused, exiting 2 with no
   tag made, when the record is outside a git work tree, when the work tree it
   runs in is not on `main`, named as a start names it, when `--version` is

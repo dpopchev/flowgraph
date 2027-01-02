@@ -30,6 +30,8 @@ from flowgraph.spike.description import check_spike_description
 from flowgraph.spike.model import is_spike_id
 from flowgraph.store.store import Store
 from flowgraph.work_item import Amendment, make_complexity
+from flowgraph.work_item.amend import AmendedName, NameTakenBack
+from flowgraph.work_item.external_name import make_external_name
 from flowgraph.work_kind import WorkKind
 
 
@@ -134,4 +136,19 @@ def amendment_given(args: argparse.Namespace, amended: str | None, store: Store)
         realizes=realizes_asked(args.realizes),
         output=args.output,
         check=args.check,
+        external_name=_name_given(args.external_name),
     )
+
+
+def _name_given(text: str | None) -> AmendedName | None:
+    """The external name --external-name writes, none where it takes it back or is not given.
+
+    Raises ExternalNameError when the text is blank.
+    """
+    match text:
+        case None:
+            return None
+        case NameTakenBack.NONE:
+            return NameTakenBack.NONE
+        case _:
+            return make_external_name(text)

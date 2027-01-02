@@ -122,7 +122,8 @@ fgraph add story "Hold" --given a --when b --then c --complexity huge
 
 An item made by hand in the tracker takes its name at the add: `fgraph add story`,
 `upkeep`, `bug`, `spike` and `feature` take `--external-name NAME` (the tools of
-fgraph mcp the field `external_name`), once, at the add; `fgraph add task` and
+fgraph mcp the field `external_name`), at the add; `fgraph amend` replaces it or takes
+it back (below); `fgraph add task` and
 `fgraph add term` take none. A blank name exits 2 with `an external name is
 never blank`, and a name another work item or Feature holds, in any bucket, exits 2
 with `AB#7 is already the external name of S-0001`; nothing is added. Where the record
@@ -744,8 +745,8 @@ fgraph add story "Hold" --given a --when b --then c --parent F-0001 --realizes 3
 An add or an amend exits 2 and writes nothing for a work item that stands
 alone, for a number the Feature does not have, for `0`, for a word that is
 neither a number nor `none`, and for a Feature id: a Feature is amended by its
-title, its description, its criteria and its terms. A completed Feature takes
-`--about` alone, as a completed work item does, with no `--deviation`. A work item started already
+title, its description, its criteria, its terms and its external name. A completed Feature takes
+`--about` and `--external-name` alone, as a completed work item does, with no `--deviation`. A work item started already
 is amended with its deviation. `fgraph amend F-0001 --criterion` rewrites the list and leaves
 the number a work item names as written, and `fgraph show` says `none of the
 criteria of F-0001` for a number past the end. An amend that would put another text at the place a completed work
@@ -981,11 +982,12 @@ description, but amend refuses a Spike's description without
 its `falsified by:` and `budget:` lines, a blank one included: exit 2, nothing
 written, with the line `fgraph add spike` gives. An amend exits 2 and names
 why when it names no part, when the title or a part of the criterion is
-blank, when the work item is removed already, or completed and given anything
-but `--about`, or started and given no deviation, or when the record does not
+blank, when the work item is removed already and given anything but
+`--external-name`, or completed and given anything but `--about` and
+`--external-name`, or started and given no deviation, or when the record does not
 hold it.
 
-A completed work item takes `--about` alone, with no `--deviation`, so a term
+A completed work item takes `--about` and `--external-name` alone, with no `--deviation`, so a term
 added after its landing still reaches it and `fgraph shortfall` lists it no
 longer. Every other part of it stays as it was:
 
@@ -995,8 +997,22 @@ fgraph amend S-0001 --about gate
 ```
 
 A completed Feature takes its terms the same way, `fgraph amend F-0001 --about gate`,
-and no other part: its file changes in its terms alone, and `fgraph shortfall` lists
-it no longer. Every other amend of it is refused, exit 2, with nothing written.
+and its external name by `--external-name`, and no other part: its file changes in what is given
+alone, and `fgraph shortfall` lists it no longer once it has its term. Every other amend of it is refused, exit 2, with nothing written.
+
+`--external-name NAME` replaces the external name of a work item or a Feature, and
+`--external-name none` takes it back, so the next `fgraph tracker push` creates a new
+counterpart for it. Every state takes it: one in Backlog; a started or blocked one with
+`--deviation`; a completed or removed one with no `--deviation`. A blank name, a name that is
+no counterpart of the tracker the record names and a name another item holds are refused,
+exit 2, with nothing written, as at the add; the name the item already holds is taken. An item
+pointed at another counterpart has no last-written entry for it, so the next push writes its
+state and tags over that counterpart:
+
+```sh
+fgraph amend S-0001 --external-name AB#123   # amended S-0001
+fgraph amend S-0001 --external-name none     # amended S-0001
+```
 
 Once started, or blocked, a work item is amended with `--deviation TEXT`, the
 change to what it was agreed to do: the part is rewritten and the text kept as
@@ -4336,7 +4352,8 @@ fgraph show S-0001
 
 A work item that has a counterpart in the tracker keeps its external name, the
 name the tracker gave the counterpart, as the key `external_name` of its file,
-beside its id. Every move keeps it. `fgraph show` lists it after the bucket,
+beside its id. Every move keeps it, and `fgraph amend --external-name` alone replaces it
+or takes it back. `fgraph show` lists it after the bucket,
 only when there is one, and `fgraph show --format json` holds `external_name`,
 the name or `null`:
 

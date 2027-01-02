@@ -1,13 +1,15 @@
 """The amendment of a work item: its wording rewritten, part by part.
 
 One in Backlog is amended as it is; a started or blocked one with its deviation, kept on it;
-a completed one takes its terms and no other part.
+a completed one takes its terms and its external name, a removed one its external name, and no
+other part.
 It is not a move: the state of the work item stays, and so do its id, its Tasks and its place.
 Its parent is a part too: the Feature it is under, or standing alone.
 """
 
 from collections.abc import Callable
 from dataclasses import dataclass, replace
+from enum import StrEnum
 from typing import assert_never
 
 from flowgraph.criterion import Hazard, said
@@ -22,6 +24,7 @@ from flowgraph.work_item.amend_criterion import (
     listed,
 )
 from flowgraph.work_item.complexity import Complexity
+from flowgraph.work_item.external_name import ExternalName
 from flowgraph.work_item.id import WorkItemId, work_item_id_text
 from flowgraph.work_item.model import (
     BlockedWorkItem,
@@ -36,6 +39,27 @@ from flowgraph.work_item.model import (
 )
 
 
+class NameTakenBack(StrEnum):
+    """The external name of an amend that takes the one held away."""
+
+    NONE = "none"
+
+
+# The external name an amend gives: a new one, or none to take the one held away.
+AmendedName = ExternalName | NameTakenBack
+
+
+def amended_name(held: ExternalName | None, asked: AmendedName | None) -> ExternalName | None:
+    """The external name held after the amend: the one held where it names none."""
+    match asked:
+        case None:
+            return held
+        case NameTakenBack():
+            return None
+        case _:
+            return asked
+
+
 @dataclass(frozen=True)
 class Amendment:
     """The parts of a work item to rewrite: each its new text, or None where it stays as it was.
@@ -47,6 +71,8 @@ class Amendment:
     The criterion it realizes given replaces the one it had, NO_CRITERION takes it away and none
     given keeps it, unless the parent changes, which drops it. The output, the check and the
     guard are the parts of a Task, which fgraph amend takes too; a work item refuses them.
+    The external name given replaces the one it had, NameTakenBack.NONE takes it away and none
+    given keeps it.
     """
 
     title: str | None = None
@@ -75,6 +101,7 @@ class Amendment:
     realizes: Realizes | None = None
     output: str | None = None
     check: str | None = None
+    external_name: AmendedName | None = None
 
 
 # Check the move of the work item of that id from the parent it had to the one an amend names;
@@ -128,7 +155,8 @@ def _check_risk_parts(named: str, item: OpenWorkItem, amendment: Amendment) -> N
 def _amended_started(
     item: StartedWorkItem | BlockedWorkItem, amendment: Amendment, deviation: KnowledgeLine | None
 ) -> StartedWorkItem | BlockedWorkItem:
-    """The started or blocked work item with its title, description, criterion, realizes and terms.
+    """The started or blocked work item with its title, description, criterion, realizes, terms and
+    external name.
 
     The deviation is kept after the lines it had; its state, times, agent, block and Tasks stay.
     Raises the refusals of amended_work_item for a started item.
@@ -150,6 +178,7 @@ def _amended_started(
         realizes=realizes_under(kept(amendment.realizes, item.realizes), item.parent),
         description=kept(amendment.description, item.description),
         about=kept(amendment.about, item.about),
+        external_name=amended_name(item.external_name, amendment.external_name),
     )
     return noted_work_item(amended, deviation)
 
@@ -157,31 +186,53 @@ def _amended_started(
 def _amended_completed(
     item: CompletedWorkItem, amendment: Amendment, deviation: KnowledgeLine | None
 ) -> CompletedWorkItem:
-    """The completed work item with its terms replaced, every other part as it was.
+    """The completed work item with its terms and external name replaced, the rest as it was.
 
-    Raises CompletedAlreadyError unless the amendment names the terms alone, with no deviation.
+    Raises CompletedAlreadyError unless the amendment names one of them or both and nothing else,
+    with no deviation.
     """
-    about = amendment.about
-    if about is None or amendment != Amendment(about=about) or deviation is not None:
+    about, name = amendment.about, amendment.external_name
+    alone = amendment == Amendment(about=about, external_name=name)
+    if amendment == Amendment() or not alone or deviation is not None:
         raise completed_already(work_item_id_text(item.id))
-    return replace(item, about=about)
+    return replace(
+        item,
+        about=kept(about, item.about),
+        external_name=amended_name(item.external_name, name),
+    )
+
+
+def _amended_removed(
+    item: RemovedWorkItem, amendment: Amendment, deviation: KnowledgeLine | None
+) -> RemovedWorkItem:
+    """The removed work item with its external name replaced, every other part as it was.
+
+    Raises RemovedAlreadyError unless the amendment names the external name alone, with no
+    deviation.
+    """
+    name = amendment.external_name
+    if name is None or amendment != Amendment(external_name=name) or deviation is not None:
+        raise RemovedAlreadyError(item.id)
+    return replace(item, external_name=amended_name(item.external_name, name))
 
 
 def amended_work_item(
     item: WorkItemState, amendment: Amendment, deviation: KnowledgeLine | None = None
-) -> OpenWorkItem | CompletedWorkItem:
+) -> OpenWorkItem | CompletedWorkItem | RemovedWorkItem:
     """The work item with the parts the amendment names rewritten, the rest as it was.
 
     One in Backlog is amended without a deviation; a started or blocked one with its deviation,
-    kept on it after the lines it had, and its title, description, criterion, realizes and terms
-    alone; a completed one without a deviation, its terms alone.
+    kept on it after the lines it had, and its title, description, criterion, realizes, terms and
+    external name alone; a completed one without a deviation, its terms and external name alone; a
+    removed one without a deviation, its external name alone.
     Raises NoPartError when it names none, NoSuchPartError when it names a part the criterion of
     the item does not have or a part of a Task, EmptyPartError when its title or a part of its
     criterion is blank, RelationError when it makes the item depend on itself, RealizesError when
     it names a criterion for an item standing alone, DeviationError when a started item has none
     or one in Backlog has one, StartedAlreadyError when a started item is given a complexity, a
     parent or what it depends on, CompletedAlreadyError when it is completed and the amendment
-    is not of its terms alone or has a deviation, and RemovedAlreadyError when it is removed.
+    is not of its terms and external name alone or has a deviation, and RemovedAlreadyError when
+    it is removed and the amendment is not of its external name alone or has a deviation.
     """
     named = work_item_id_text(item.id)
     match item:
@@ -212,12 +263,13 @@ def amended_work_item(
                 relations=relations,
                 about=about,
                 complexity=complexity,
+                external_name=amended_name(item.external_name, amendment.external_name),
             )
         case StartedWorkItem() | BlockedWorkItem():
             return _amended_started(item, amendment, deviation)
         case CompletedWorkItem():
             return _amended_completed(item, amendment, deviation)
         case RemovedWorkItem():
-            raise RemovedAlreadyError(item.id)
+            return _amended_removed(item, amendment, deviation)
         case _ as unreachable:
             assert_never(unreachable)

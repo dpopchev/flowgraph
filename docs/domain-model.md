@@ -741,11 +741,15 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
   realizes are refused naming it.
 - An amendment that names no part is refused.
 - Only a work item in Backlog is amended: a started or blocked one is amended
-  with its deviation; a completed one takes its terms alone, with no deviation, and every
-  other amend of it is refused, as is any of a removed one (B-0268).
-- A completed Feature takes its terms alone, with no deviation, as a completed
-  work item does; every other amend of it is refused, as is any of a removed one
-  (B-0274).
+  with its deviation; a completed one takes its terms and its external name alone, with no
+  deviation, and every other amend of it is refused (B-0268, S-0409).
+- A completed Feature takes its terms and its external name alone, with no deviation, as a
+  completed work item does; every other amend of it is refused (B-0274, S-0409).
+- A removed work item or Feature takes its external name alone, with no deviation; every
+  other amend of it is refused (S-0409).
+- `--external-name NAME` replaces the external name and `--external-name none` takes it back,
+  in every state; a name is checked as at the add, the item itself not counted as its holder
+  (S-0409).
 - A started or blocked item is amended with `--deviation TEXT`, the change to
   what it was agreed to do (S-0145). The line is one knowledge line of kind
   deviation, built by the constructor `fgraph note --deviation` goes through,
@@ -1712,7 +1716,8 @@ and a refusal stay one line, never JSON (the decision of F-0018).
   `complexity`, `criterion`, `depends_on`, `description`, `done`,
   `external_name` (the name of its counterpart in the tracker, `null` before it has one;
   `fgraph add` takes it by `--external-name`, S-0287, and refuses a name that is no
-  counterpart of the tracker the record names, B-0277), `filed_during`, `filed_here`,
+  counterpart of the tracker the record names, B-0277; `fgraph amend --external-name`
+  replaces it or takes it back, S-0409), `filed_during`, `filed_here`,
   `id`, `kind`, `knowledge`, `parent`, `progress`, `realized`, `realizes`, `reason`,
   `state`, `superseded_by`, `supersedes`, `tasks`, `title`, `verified`, `waiting_on`.
   The `criterion` holds fourteen parts, `answer`, `decision`, `expected`, `given`,

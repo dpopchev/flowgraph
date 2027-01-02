@@ -1,0 +1,18 @@
+id = "B-0281"
+state = "backlog"
+title = "The refusal of an amend of a Feature and the description of the tool amend name the external name among what is amended"
+description = "Found by lane sonnet-s0409 on 2027-01-02 on the branch of S-0409, whose Tasks named neither text; not run by the coordinator. The first text is also quoted in docs/reference.md and docs/domain-model.md. The second costs characters of the ceiling of the listed tools (tests/mcp/tools/test_listed_size.py, B-0154#2), and tests/functional/test_amend_completed_said.py and docs/agents.md hold its words. The lane also reports that src/flowgraph/parser/command.py and src/flowgraph/work_item/amend.py stand at exactly 250 lines, the limit of a module, so a line added to either needs a split first. Left out: what an amend takes, unchanged."
+about = [
+    "external-name",
+    "feature",
+    "mcp-server",
+]
+complexity = "low"
+created = 2027-01-02 11:33:18+00:00
+filed_during = "S-0409"
+
+[criterion]
+observed = "fgraph amend F-0001 --given x exits 2 with a line that ends \"a Feature is amended by its title, its description, its criteria and its terms\", which leaves out the external name that fgraph amend F-0001 --external-name takes since S-0409. The tool amend of fgraph mcp is described as taking \"the terms of a completed work item\" alone, though it takes the external name of one too."
+expected = "fgraph amend F-0001 --given x exits 2 with a line that names the external name beside the title, the description, the criteria and the terms of a Feature, and the description of the tool amend of fgraph mcp names the external name of a completed work item beside its terms. What each amend takes is as before."
+steps = "In an empty throwaway git repository: fgraph init; fgraph add feature \"A\" --criterion \"c\"; fgraph amend F-0001 --given x (exit 2, the line that leaves out the external name)."
+seen_on = "49865d74c"

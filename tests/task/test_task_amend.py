@@ -166,10 +166,11 @@ def test_a_guard_given_to_a_task_in_backlog_makes_its_check_a_guard() -> None:
 
 def test_the_guard_of_a_started_task_makes_its_check_a_guard_of_the_same_command() -> None:
     begun = started_task(make_task(ID, "a task", "an output", "", CREATED, "make test"), ON)
-    assert amended_task(begun, TaskAmendment(guard=True)) == replace(begun, check=Guard("make test"))
+    amended = amended_task(begun, TaskAmendment(guard=True))
+    assert amended == replace(begun, check=Guard("make test"))
 
 
 def test_the_guard_of_a_started_task_with_no_check_is_refused_in_the_words_of_the_add() -> None:
     bare = started_task(make_task(ID, "a task", "an output", "", CREATED), ON)
-    with pytest.raises(GuardError, match="^a guard needs its check: --guard is given with"):
+    with pytest.raises(GuardError, match=r"^a guard needs its check: --guard is given with"):
         amended_task(bare, TaskAmendment(guard=True))

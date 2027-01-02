@@ -2,6 +2,7 @@
 
 import urllib.error
 import urllib.request
+from http.client import HTTPException
 
 from flowgraph.tracker.azure import (
     Answer,
@@ -43,7 +44,7 @@ def sender(token: str) -> Send:
         except urllib.error.HTTPError as error:
             reason = error.headers.get("X-TFS-ServiceError", "") or ""
             return Answer(error.code, error.read() if error.fp is not None else b"", reason)
-        except (urllib.error.URLError, TimeoutError) as error:
+        except (HTTPException, OSError) as error:
             raise TrackerError(f"{request.method} {request.url} got no answer") from error
 
     return send

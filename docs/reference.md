@@ -6379,6 +6379,9 @@ fgraph block S-0001 --reason stuck --waiting-on me
 # [WARN] S-0001 AB#3 left as it is: it is Removed in the tracker, the record implies Doing -- fgraph tracker pull resolves it
 ```
 
+A changed item whose external name is no counterpart of the tracker is not stepped: one
+line names it and why, the exit stays 0, and the other items of the move are stepped as before.
+
 A record with no `tracker.name` makes no call.
 
 #### fgraph tracker drift

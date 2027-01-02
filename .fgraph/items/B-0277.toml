@@ -21,13 +21,16 @@ seen_on = "0.82.0"
 
 [[tasks]]
 id = "T-2381"
-state = "started"
+state = "blocked"
 title = "Refuse a wrong external name at the add"
 description = "fgraph add of a Story, a Bug, an Upkeep, a Spike and a Feature with --external-name, and the add tools of fgraph mcp with external_name, refuse a name that is no counterpart of the tracker the record names, exit 2, in the words of the rule B-0276 put in src/flowgraph/record/tracker.py, with nothing written; a name such as AB#123 is added as before, and where no tracker is named any name that is not blank is added as before. The add calls no tracker, so it does not check that the counterpart exists. Changed: src/flowgraph/across/external_asked.py, which takes the name of the tracker and applies the rule after the check of a blank name and before that of a name another item holds; src/flowgraph/parser/added.py and src/flowgraph/parser/command.py, which pass the tracker of the configuration, for work items and Features; src/flowgraph/mcp/adds.py, whose two fields external_name gain the description a counterpart the tracker holds, as AB#123; tests/mcp/tools/test_listed_size.py, whose ceiling of the listed tools is raised by the size measured, with its comment line naming B-0277 (B-0154#2; the draft measured 22714 from 22419); docs/reference.md, in its paragraph on the external name of an add; docs/domain-model.md, in its sentence on the external name; the new tests/functional/test_add_external_name_form.py, holding the five kinds refused with nothing written, AB#123 added, a record with no tracker taking any name, the add tool refusing, and the description listed, each case that changes behavior seen failing first. Read only: src/flowgraph/record/tracker.py, src/flowgraph/work_item/external_name.py, tests/functional/test_mcp_risk.py, tests/functional/command.py. Out of bounds: the push, B-0276; the amend of an external name, S-0409; a lookup in the tracker; the loading of an item file."
 check = "PYTEST_ADDOPTS=tests/functional/test_add_external_name_form.py make test-quick"
 expected_output = "changed: src/flowgraph/across/external_asked.py, which refuses at the add an external name that is no counterpart of the tracker the record names"
 created = 2027-01-01 16:03:53+00:00
 started = 2027-01-02 06:57:04+00:00
+since = 2027-01-02 07:10:02+00:00
+reason = "The gate (make check, last Task) fails in tests/tracker/test_push_wrong_name.py: 9 failed of 13892, all of that file. Its fixture (ADD_WRONG, line 55) builds the wrong-named item with fgraph add of \"Some title with spaces\", which the Task now refuses with exit 2, so the record holds no wrong name and the push exits 0. The file is not named by the brief of T-2381 (Read only and Out of bounds do not list it), so the lane changed nothing there. The Task's own check passes (22 passed) and the changes are uncommitted in the worktree. To go on: the coordinator decides how the fixture writes the wrong name without the add (a Task of its own on that test file, named in the brief), then the commit of T-2381 is made again."
+waiting_on = "coordinator"
 
 [[knowledge]]
 kind = "finding"

@@ -44,7 +44,7 @@ reason = "Filed without the guard mark, which a started Task cannot take: its wo
 
 [[tasks]]
 id = "T-2385"
-state = "started"
+state = "completed"
 title = "Guard the push test that builds its wrong name before the tracker is named"
 description = "A guard in place of the removed T-2384: the fixture of the tests of the push of a wrong external name was changed at 374457f70 to add its item with that name while the record names no tracker and to name the tracker after, and the gate passed on that commit. This Task changes no file; its check keeps the 26 tests of that file passing, and it is completed at a commit of the record. Read only: tests/tracker/test_push_wrong_name.py, src/flowgraph/record/tracker.py, src/flowgraph/tracker/push.py. Out of bounds: every file of the repository."
 check = "PYTEST_ADDOPTS=tests/tracker/test_push_wrong_name.py make test-quick"
@@ -52,6 +52,8 @@ guard = true
 expected_output = "kept: the tests of the push of a wrong external name passing, with their fixture as the removed Task committed it"
 created = 2027-01-02 08:17:49+00:00
 started = 2027-01-02 08:17:56+00:00
+completed = 2027-01-02 08:18:52+00:00
+commit = "649ea2192"
 
 [[knowledge]]
 kind = "finding"

@@ -16,3 +16,12 @@ observed = "fgraph amend F-0001 --given x exits 2 with a line that ends \"a Feat
 expected = "fgraph amend F-0001 --given x exits 2 with a line that names the external name beside the title, the description, the criteria and the terms of a Feature, and the description of the tool amend of fgraph mcp names the external name of a completed work item beside its terms. What each amend takes is as before."
 steps = "In an empty throwaway git repository: fgraph init; fgraph add feature \"A\" --criterion \"c\"; fgraph amend F-0001 --given x (exit 2, the line that leaves out the external name)."
 seen_on = "49865d74c"
+
+[[tasks]]
+id = "T-2392"
+state = "backlog"
+title = "Add the external name to the refusal of an amend of a Feature"
+description = "The refusal of a part a Feature does not take ends: a Feature is amended by its title, its description, its criteria, its terms and its external name. Changed: src/flowgraph/command/amend.py, the line of the refusal, kept under 100 columns; tests/command/test_feature_amend.py, tests/functional/test_amend_feature.py, tests/functional/test_amend_feature_refusal_parts.py, tests/functional/test_amend_task.py and tests/functional/test_realizes.py, each of which pins the old line (the draft found 18 failing with the sample) and takes the new one, tests/functional/test_amend_feature_refusal_parts.py gaining a test named with names_its_external_name that refuses a given on a Feature and reads the line, seen failing first; docs/reference.md and docs/domain-model.md, wherever they print the line or list the parts a Feature takes, the sentence of docs/reference.md on what a completed Feature takes included, so the pages agree with S-0409#2. Read only: src/flowgraph/work_item/amend.py, src/flowgraph/parser/command.py. Out of bounds: src/flowgraph/mcp/planning.py and the description of the tool amend, which is the next Task; what an amend of a Feature takes, which stays as it is."
+check = "make test K=names_its_external_name"
+expected_output = "changed: src/flowgraph/command/amend.py, whose refusal of a part a Feature does not take names the external name beside its title, description, criteria and terms"
+created = 2027-01-02 18:19:01+00:00

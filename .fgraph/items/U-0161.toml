@@ -24,12 +24,13 @@ invariants = [
 
 [[tasks]]
 id = "T-2387"
-state = "backlog"
+state = "started"
 title = "Name the tag on the head of main in the refusal of a release"
 description = "Where the tag of the last release is on the newest commit of main and nothing is completed since, the refusal of fgraph release reads main is already released as TAG: nothing is completed since; where main holds a commit since the tag it reads as today, nothing is completed since TAG: no release -- complete a work item first. The exit status stays 2 and no tag is made. Changed: src/flowgraph/development/release_since.py, which gains the function that words the refusal from the last tag and the count of commits since it, beside the one on unverified items; src/flowgraph/development/release.py, which stands at the limit of 250 lines, loses its own wording function and raises the new one, its imports kept in order for the lint; tests/development/release/test_release.py, whose expectations of a tag on the head of main take the new line (the draft found eight tests failing with the sample, all in this file) and which gains unit tests named with already_released_unit, seen failing first; docs/reference.md, in the section on a release with nothing completed, one example of the line for a tag on the head of main and one sentence. Read only: src/flowgraph/development/steps.py, src/flowgraph/development/tag_git.py, src/flowgraph/mcp/tools.py. Out of bounds: src/flowgraph/parser/, src/flowgraph/mcp/, docs/domain-model.md, tests/functional/; what a release tags, pushes, bumps or installs."
 check = "make test K=already_released_unit"
 expected_output = "changed: src/flowgraph/development/release_since.py, which words the refusal of a release by whether main holds a commit since its last tag"
 created = 2027-01-02 17:42:50+00:00
+started = 2027-01-02 17:44:10+00:00
 
 [[tasks]]
 id = "T-2388"

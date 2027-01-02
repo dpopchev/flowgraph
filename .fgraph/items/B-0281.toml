@@ -25,3 +25,12 @@ description = "The refusal of a part a Feature does not take ends: a Feature is 
 check = "make test K=names_its_external_name"
 expected_output = "changed: src/flowgraph/command/amend.py, whose refusal of a part a Feature does not take names the external name beside its title, description, criteria and terms"
 created = 2027-01-02 18:19:01+00:00
+
+[[tasks]]
+id = "T-2393"
+state = "backlog"
+title = "Add the external name to the description of the tool amend of fgraph mcp"
+description = "The description of the tool amend reads: Rewrite parts of a work item, a Feature or a Task, in Backlog or started with its deviation, or the terms and the external name of a completed work item; or the meaning of a term or the name of a term. Changed: src/flowgraph/mcp/planning.py, that description; tests/mcp/tools/test_listed_size.py, whose ceiling is raised to the size measured with the change, by about 22 characters, with its comment line naming B-0281 (B-0154#2: raised by the size measured, never rounded up), the size read on the branch as it stands, since B-0280 changes another description of that file; tests/functional/test_amend_completed_said.py, whose test of the words of the tool is renamed to carry rewrites_the_external_name_of_a_completed and pins the new words of the tool and of the agents page, seen failing first; docs/agents.md, in its sentence on the tool amend: or, with about or external_name alone, the terms or the external name of a completed work item. As the last Task of B-0281 it also names the files of its first Task, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/command/amend.py, tests/command/test_feature_amend.py, tests/functional/test_amend_feature.py, tests/functional/test_amend_feature_refusal_parts.py, tests/functional/test_amend_task.py, tests/functional/test_realizes.py, docs/reference.md, docs/domain-model.md. Read only: tests/functional/test_mcp_risk.py, which imports the ceiling. Out of bounds: src/flowgraph/parser/command.py and src/flowgraph/work_item/amend.py, both at the limit of 250 lines; the other words of the tool; a removed item, which the description does not list."
+check = "make test K=rewrites_the_external_name_of_a_completed"
+expected_output = "changed: src/flowgraph/mcp/planning.py, whose tool amend describes the external name of a completed work item beside its terms"
+created = 2027-01-02 18:19:21+00:00

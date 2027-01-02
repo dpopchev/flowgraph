@@ -1,5 +1,5 @@
 id = "B-0280"
-state = "started"
+state = "completed"
 title = "A Task whose own work changes a test file alone is completed, whatever other files its description names"
 description = "Met by the coordinator on 2027-01-02 on T-2384 of B-0277: the first Task of B-0277 made the add refuse a wrong external name, which broke the fixture of tests/tracker/test_push_wrong_name.py; T-2384 was filed on the started item to correct the fixture, named the source files of the first Task as a last Task does (B-0166#3), and so got no warning at its add; its commit 374457f70 passed the gate, and fgraph complete refused it, since the red proof takes the files under development.test_paths from the commit given and the rest from before it, and a changed fixture passes against either source. Open: which of the two ways; and whether the warning at the add can tell the files a Task changes itself from those it names for the gate, both standing unmarked in its description. The way out taken for T-2384 is the developer's: its removal, with a guard Task in its place completed at a commit of the record."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2027-01-02 07:19:48+00:00
 started = 2027-01-02 17:59:29+00:00
+completed = 2027-01-02 19:58:29+00:00
 agent = "sonnet-b0280"
+commit = "42cc8e8ef"
 filed_during = "B-0277"
 
 [criterion]

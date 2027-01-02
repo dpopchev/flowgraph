@@ -28,3 +28,13 @@ description = "Where the tag of the last release is on the newest commit of main
 check = "make test K=already_released_unit"
 expected_output = "changed: src/flowgraph/development/release_since.py, which words the refusal of a release by whether main holds a commit since its last tag"
 created = 2027-01-02 17:42:50+00:00
+
+[[tasks]]
+id = "T-2388"
+state = "backlog"
+title = "Pin the refusal of every flag of fgraph release on a tag of the head of main"
+description = "A guard on the command line, passing once the first Task of U-0161 is in: in a record whose last tag is on the newest commit of main with nothing completed since, the plain fgraph release and each of --yes, --minor, --patch and --version with a version above the tag exit 2, print main is already released as TAG: nothing is completed since on standard error and make no tag; with one commit on main since the tag, fgraph release --yes prints the line of today and exits 2. Changed: tests/functional/test_release.py, which gains the tests named already_released_cli. A version equal to the tag or below it is refused by its own line first and is no case here. Read only: tests/functional/fake_git.py, tests/functional/command.py, src/flowgraph/development/release.py, src/flowgraph/development/release_since.py. Out of bounds: src/, docs/, every other test file."
+check = "make test K=already_released_cli"
+guard = true
+expected_output = "added: tests named already_released_cli in tests/functional/test_release.py, one per flag of fgraph release"
+created = 2027-01-02 17:43:06+00:00

@@ -19,3 +19,15 @@ invariants = [
     "fgraph show of the Story run in its worktree lists T-0767 under its Tasks, completed at its commit, as before",
     "fgraph show T-767 on main, a board id that no branch holds, exits 2 with the error that names the archive and the file of the item, as before",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "Not decided and not known, from the inbox note of the session of the global instructions of 2027-01-02. Not decided: whether fgraph show of such a Task on main prints a line that says where it is written, as ID is not written here does for an amend, or shows the Task itself; the second invariant of S-0410 holds either way. Not known: whether the command line of fgraph 0.83.0 answers as the tool of 0.82.0 did; whether a Task added on main and started on the branch, which main holds, is affected; and whether a repository with no archive.board prints another error for the same Task. Decided by the developer when S-0410 is ordered; the three unknowns are read by its drafter first."
+noted = 2027-01-02 16:35:31+00:00
+mark = "open"
+side = "project"
+about = [
+    "task",
+    "worktree",
+    "record",
+]

@@ -78,6 +78,17 @@ def not_verified(ids: list[str], last: Version | None) -> str:
     return f"{', '.join(ids)} not verified{since}: no release -- run fgraph verify on each first"
 
 
+def nothing_since(last: Version | None, steps: ReleaseSteps) -> str:
+    """What a release says with nothing completed since the last tag: the tag named as released
+    already when main holds no commit since it."""
+    if last is None:
+        return "nothing is completed: no release -- complete a work item first"
+    tag = version_text(last)
+    if steps.commits_since(tag) == 0:
+        return f"main is already released as {tag}: nothing is completed since"
+    return f"nothing is completed since {tag}: no release -- complete a work item first"
+
+
 # What a When opens with when its Story is a release: the command alone, with or without `runs`,
 # or the command with --yes, --patch, --minor or --version X, whatever words follow.
 RELEASE_WHEN = re.compile(

@@ -55,6 +55,7 @@ from flowgraph.development.release_since import (
     completed_since,
     earlier_said,
     not_verified,
+    nothing_since,
     plan,
     release_stories,
     unverified_ids,
@@ -84,12 +85,6 @@ class ReleaseError(Exception):
 
 class UnverifiedError(ReleaseError):
     """A release refused while a work item completed since the last tag holds no answer."""
-
-
-def _nothing_since(last: Version | None) -> str:
-    """What a release with nothing completed since the last tag says."""
-    since = "" if last is None else f" since {version_text(last)}"
-    return f"nothing is completed{since}: no release -- complete a work item first"
 
 
 def _below(named: Version, last: Version) -> str:
@@ -237,7 +232,7 @@ def release_trunk(
     bump = bump_of([kind for kind, _ in since])
     if bump is None:
         if not _commits_alone(last, named, bump_asked, steps):
-            raise ReleaseError(_nothing_since(last))
+            raise ReleaseError(nothing_since(last, steps))
         bump = Bump.PATCH
     by_release = release_stories(since, store)
     if unverified := unverified_ids(since, by_release):

@@ -15,6 +15,11 @@ agent = "haiku-b0279"
 commit = "32cb1a40b"
 filed_during = "S-0404"
 
+[verified]
+answer = "yes"
+text = "Run on main at 32cb1a40b by runner haiku-b0279 on 2027-01-02, in throwaway repositories under the session scratchpad, the steps of the Bug as written, no real tracker and a dummy token. Run 1, fgraph remove S-0001 --reason x with S-0001 holding the external name \"Some title with spaces\" under azure-devops: exit 0; printed removed S-0001, then [WARN] S-0001: external name \"Some title with spaces\" is no counterpart of azure-devops, which takes AB# and a number, so its counterpart is not stepped; no traceback; the removal committed as fgraph: remove S-0001 in the record. Run 2, the same record with a second Story with no external name, fgraph remove S-0002 --reason x: exit 0; printed removed S-0002 alone, no warning for S-0001, no traceback; the removal committed. Both CONFIRM. Not run: another move than a removal (a start, a completion), and a real tracker."
+on = 2027-01-02 18:43:39+00:00
+
 [criterion]
 observed = "fgraph remove S-0001 --reason x exits 1 with a Python traceback that ends with \"http.client.InvalidURL: URL can't contain control characters\" and the address built from the external name; its line removed S-0001 is not printed, and the removal is committed all the same."
 expected = "fgraph remove S-0001 --reason x prints removed S-0001, then one line [WARN] S-0001: external name \"Some title with spaces\" is no counterpart of azure-devops, which takes AB# and a number, so its counterpart is not stepped, and exits 0 with no traceback; the removal is committed, as before."

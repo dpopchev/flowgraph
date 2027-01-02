@@ -1,5 +1,5 @@
 id = "S-0409"
-state = "started"
+state = "completed"
 title = "fgraph amend replaces or takes back the external name of a work item"
 description = "A developer whose record holds a wrong external name has no command that corrects it: fgraph amend takes no external name and fgraph tracker pull reads the title, the description, the state and the tags alone, so the only way today is to edit the file of the item by hand, which the record forbids. Met on 2027-01-01 in the record of another repository, where three items held their title as external name and every push died on them (B-0276). Not decided, and read by the draft: whether a completed or a started work item and a Feature take the same amend, whether the tool amend of fgraph mcp takes it or the command line alone, since a session that points an item at a work item of the tracker changes what the next push and pull write there, and what fgraph tracker plan prints today for an item with no name. Left out: the refusal at the add, and the push that dies on such a name, B-0276."
 about = [
@@ -10,7 +10,9 @@ about = [
 complexity = "medium"
 created = 2027-01-01 14:44:51+00:00
 started = 2027-01-02 09:10:12+00:00
+completed = 2027-01-02 11:37:10+00:00
 agent = "sonnet-s0409"
+commit = "04f8cba31"
 filed_during = "S-0404"
 
 [criterion]

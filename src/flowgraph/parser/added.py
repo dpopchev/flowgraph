@@ -10,6 +10,7 @@ from flowgraph.item.commands import Written, add_item, kind_named
 from flowgraph.parent import NO_CRITERION, realizes_asked
 from flowgraph.parser.stated import criterion_added
 from flowgraph.record import Now
+from flowgraph.record.config_file import TrackerName
 from flowgraph.spike.description import check_spike_description
 from flowgraph.store.store import Store
 from flowgraph.work_item import Complexity, make_complexity
@@ -24,7 +25,9 @@ def _complexity_asked(word: str | None) -> Complexity | None:
     return None if word is None else make_complexity(word)
 
 
-def item_added(args: argparse.Namespace, store: Store, now: Now) -> Written:
+def item_added(
+    args: argparse.Namespace, store: Store, now: Now, tracker: TrackerName | None
+) -> Written:
     """Add the work item of the kind the arguments name, with its relations; what it says.
 
     A Spike whose description lacks a line falsified by: or budget: is refused first. Raises the
@@ -53,5 +56,5 @@ def item_added(args: argparse.Namespace, store: Store, now: Now) -> Written:
         about,
         _complexity_asked(args.complexity),
         realizes_asked(args.realizes) or NO_CRITERION,
-        external_name_asked(args.external_name, store),
+        external_name_asked(args.external_name, store, tracker),
     )

@@ -40,7 +40,9 @@ class _Piece(_Item):
     filed_during: str | None = None
     amends: str | None = Field(default=None, description="the completed work item it changes")
     about: list[str] = Field(default_factory=list, description="a term it is about")
-    external_name: str | None = None
+    external_name: str | None = Field(
+        default=None, description="a counterpart the tracker holds, as AB#123"
+    )
 
 
 class _Scenario(_Piece):
@@ -112,7 +114,9 @@ class FeatureArguments(_Item):
     )
     description: str | None = None
     about: list[str] = Field(default_factory=list, description="a term it is about")
-    external_name: str | None = None
+    external_name: str | None = Field(
+        default=None, description="a counterpart the tracker holds, as AB#123"
+    )
 
 
 class TaskArguments(_Item):

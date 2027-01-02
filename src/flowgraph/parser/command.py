@@ -98,11 +98,11 @@ def _written(
             return relate_term_item(args.first, args.kind, args.second, store, args.remove)
         case "add" if args.kind == WorkKind.FEATURE:
             about = about_asked(args.about, store) or ()
-            named = external_name_asked(args.external_name, store)
+            named = external_name_asked(args.external_name, store, config.tracker.name)
             made = (args.title, args.criterion, args.description, store, now, about, named)
             return add_feature_item(*made)
         case "add":
-            return item_added(args, store, now)
+            return item_added(args, store, now, config.tracker.name)
         case "amend" if is_term_id(args.id):
             side = None if args.side is None else TermOf(args.side)
             beside = means_beside(args)

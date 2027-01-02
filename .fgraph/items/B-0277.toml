@@ -21,12 +21,39 @@ seen_on = "0.82.0"
 
 [[tasks]]
 id = "T-2381"
-state = "backlog"
+state = "completed"
 title = "Refuse a wrong external name at the add"
 description = "fgraph add of a Story, a Bug, an Upkeep, a Spike and a Feature with --external-name, and the add tools of fgraph mcp with external_name, refuse a name that is no counterpart of the tracker the record names, exit 2, in the words of the rule B-0276 put in src/flowgraph/record/tracker.py, with nothing written; a name such as AB#123 is added as before, and where no tracker is named any name that is not blank is added as before. The add calls no tracker, so it does not check that the counterpart exists. Changed: src/flowgraph/across/external_asked.py, which takes the name of the tracker and applies the rule after the check of a blank name and before that of a name another item holds; src/flowgraph/parser/added.py and src/flowgraph/parser/command.py, which pass the tracker of the configuration, for work items and Features; src/flowgraph/mcp/adds.py, whose two fields external_name gain the description a counterpart the tracker holds, as AB#123; tests/mcp/tools/test_listed_size.py, whose ceiling of the listed tools is raised by the size measured, with its comment line naming B-0277 (B-0154#2; the draft measured 22714 from 22419); docs/reference.md, in its paragraph on the external name of an add; docs/domain-model.md, in its sentence on the external name; the new tests/functional/test_add_external_name_form.py, holding the five kinds refused with nothing written, AB#123 added, a record with no tracker taking any name, the add tool refusing, and the description listed, each case that changes behavior seen failing first. Read only: src/flowgraph/record/tracker.py, src/flowgraph/work_item/external_name.py, tests/functional/test_mcp_risk.py, tests/functional/command.py. Out of bounds: the push, B-0276; the amend of an external name, S-0409; a lookup in the tracker; the loading of an item file."
 check = "PYTEST_ADDOPTS=tests/functional/test_add_external_name_form.py make test-quick"
 expected_output = "changed: src/flowgraph/across/external_asked.py, which refuses at the add an external name that is no counterpart of the tracker the record names"
 created = 2027-01-01 16:03:53+00:00
+started = 2027-01-02 06:57:04+00:00
+completed = 2027-01-02 07:11:21+00:00
+commit = "a21080a02b165fe03b203ccffefcb6128c023bac"
+
+[[tasks]]
+id = "T-2384"
+state = "removed"
+title = "Build the wrong name of the push test without an add the tracker refuses"
+description = "The tests of the push of B-0276 build their record by adding an item with a title as its external name after the tracker is named, which the add refuses since the first Task of B-0277, so 9 of them fail at the gate. Changed: tests/tracker/test_push_wrong_name.py, whose fixture adds the item with its wrong name while the record names no tracker and names the tracker after, the way a record of before B-0277 came to hold such a name; where that order cannot be had in the fixture, the name is written into the item file by the test. No test of the file is removed or weakened, and what each asserts of the push stays as it is. As the last Task of B-0277 it also names the files of its first Task, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/across/external_asked.py, src/flowgraph/parser/added.py, src/flowgraph/parser/command.py, src/flowgraph/mcp/adds.py, tests/mcp/tools/test_listed_size.py, tests/functional/test_add_external_name_form.py, docs/reference.md, docs/domain-model.md. Read only: src/flowgraph/record/tracker.py, src/flowgraph/tracker/push.py, tests/functional/command.py. Out of bounds: the push itself; the rule of a counterpart name; the steps of a Bug in the record."
+check = "PYTEST_ADDOPTS=tests/tracker/test_push_wrong_name.py make test-quick"
+expected_output = "changed: tests/tracker/test_push_wrong_name.py, whose fixture gives its item a wrong external name by an add made before the tracker is named"
+created = 2027-01-02 07:10:38+00:00
+removed = 2027-01-02 08:17:36+00:00
+reason = "Filed without the guard mark, which a started Task cannot take: its work, the fixture of tests/tracker/test_push_wrong_name.py adding its wrong name before the tracker is named, stands committed at 374457f70 with the gate passed, and fgraph complete refuses it, since a changed fixture passes against the source before the commit as after it (B-0280). A guard Task with the same check takes its place and is completed on that work. Not taken: leaving B-0277 unlanded. Removed on the word of the developer of 2027-01-02 (replace)."
+
+[[tasks]]
+id = "T-2385"
+state = "completed"
+title = "Guard the push test that builds its wrong name before the tracker is named"
+description = "A guard in place of the removed T-2384: the fixture of the tests of the push of a wrong external name was changed at 374457f70 to add its item with that name while the record names no tracker and to name the tracker after, and the gate passed on that commit. This Task changes no file; its check keeps the 26 tests of that file passing, and it is completed at a commit of the record. Read only: tests/tracker/test_push_wrong_name.py, src/flowgraph/record/tracker.py, src/flowgraph/tracker/push.py. Out of bounds: every file of the repository."
+check = "PYTEST_ADDOPTS=tests/tracker/test_push_wrong_name.py make test-quick"
+guard = true
+expected_output = "kept: the tests of the push of a wrong external name passing, with their fixture as the removed Task committed it"
+created = 2027-01-02 08:17:49+00:00
+started = 2027-01-02 08:17:56+00:00
+completed = 2027-01-02 08:18:52+00:00
+commit = "649ea2192"
 
 [[knowledge]]
 kind = "finding"
@@ -38,3 +65,8 @@ about = [
     "counterpart",
     "external-name",
 ]
+
+[[knowledge]]
+kind = "deviation"
+text = "The expected output and the description of T-2385 name no file as changed: the guard changes none, and fgraph complete read the path in its output as a file its commit must change. The path stands after Read only alone. Corrected by the coordinator on 2027-01-02, before its completion."
+noted = 2027-01-02 08:18:31+00:00

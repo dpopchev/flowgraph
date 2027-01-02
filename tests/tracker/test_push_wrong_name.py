@@ -48,11 +48,11 @@ def repo(tmp_path: Path) -> FakeGit:
     made = FakeGit(tmp_path / "project")
     for argv in SETUP:
         run(argv, made, FakeTracker())
+    run(ADD_WRONG, made, FakeTracker())
     (made.checkout / ".fgraph" / "config.toml").write_text(
         MAPPING + token_line(made.checkout), encoding="utf-8"
     )
     made.commit_all(made.checkout, "chore: map the tracker")
-    run(ADD_WRONG, made, FakeTracker())
     return made
 
 

@@ -48,8 +48,7 @@ HISTORY = [
 ]
 REFUSED = (
     r'^T-0001 cannot complete: its check "make test" exits 0 before its first work commit b2 '
-    r"-- nothing is written; if it is a guard, remove T-0001 and add it again with fgraph add "
-    r"task --guard$"
+    r"-- nothing is written; if it is a guard, fgraph amend T-0001 --guard --deviation TEXT$"
 )
 FELL_BACK = REFUSED.replace("b2", AT)
 
@@ -143,6 +142,13 @@ def test_a_merge_of_main_is_no_work_commit() -> None:
 
 def test_a_check_that_exits_0_at_the_parent_is_refused_naming_the_commit() -> None:
     with pytest.raises(TaskCheckError, match=REFUSED):
+        proved(0)
+
+
+def test_the_refusal_of_a_held_check_names_the_amend_as_the_way_out() -> None:
+    with pytest.raises(
+        TaskCheckError, match=r"if it is a guard, fgraph amend T-0001 --guard --deviation TEXT$"
+    ):
         proved(0)
 
 

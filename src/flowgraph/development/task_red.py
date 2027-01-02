@@ -39,8 +39,7 @@ from flowgraph.work_item import BlockedWorkItem, WorkItemId, work_item_id_text
 # The refusal of a Task whose check held at the parent of its first work commit.
 ALREADY = (
     '{task} cannot complete: its check "{check}" exits 0 before its first work commit {sha} -- '
-    "nothing is written; if it is a guard, remove {task} and add it again with fgraph add task "
-    "--guard"
+    "nothing is written; if it is a guard, fgraph amend {task} --guard --deviation TEXT"
 )
 
 

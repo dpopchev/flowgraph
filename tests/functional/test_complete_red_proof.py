@@ -4,7 +4,8 @@ Run end to end through `run` on the fake of the port of git, tests/functional/fa
 process is started (F-0047#1). The Task is started, worked on through fgraph commit and completed
 in the worktree of its Story. Before is the parent of the first commit on the branch whose subject
 cites the Task, so record commits and merges of main do not move it; where no commit cites the
-Task, before is the parent of the commit given. A Task added with --guard is the way out.
+Task, before is the parent of the commit given. The way out is to make the Task a guard: by
+fgraph amend --guard once started (B-0280), or added with --guard.
 """
 
 from collections.abc import Sequence
@@ -29,7 +30,7 @@ TITLE = "Raise the Stories fgraph lists from 0 to 1"
 ADD_STORY = ["add", "story", TITLE, *CRITERION]
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 ON = "[development]\nenabled = true\n"
-WAY_OUT = "if it is a guard, remove T-0001 and add it again with fgraph add task --guard"
+WAY_OUT = "if it is a guard, fgraph amend T-0001 --guard --deviation TEXT"
 
 
 @dataclass(frozen=True)
@@ -119,6 +120,70 @@ def test_the_way_out_completes(repo: FakeGit) -> None:
     fgraph([*add_guard, "--check", "true", "--guard"], worktree, repo, **GATED)
     fgraph(["start", "T-0002"], worktree, repo, **GATED)
     assert complete(worktree, repo, "T-0002", first).status == 0
+
+
+@dataclass(frozen=True)
+class Amended:
+    """The recipe of B-0280 on T-0002: the commit given, the refusal, the amend and the complete."""
+
+    worktree: Path
+    sha: str
+    refused: Outcome
+    amended: Outcome
+    done: Outcome
+
+
+class TestTheGuardOfAStartedTaskThatChangesATestFileAlone:
+    @pytest.fixture
+    def amended(self, repo: FakeGit) -> Amended:
+        checkout = repo.checkout
+        gate = "cmp src/answer.txt tests/expected.txt"
+        for name, text in (
+            ("src/answer.txt", "one\n"),
+            ("tests/expected.txt", "one\n"),
+            (".fgraph/config.toml", f'{ON}gate = "{gate}"\n'),
+        ):
+            path = checkout / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        repo.commit_all(checkout, "chore: a source file and the test file that reads it")
+        add = ["add", "task", "a title", "--parent", "S-0001", "--output"]
+        source = [*add, "src/answer.txt says two", "--check", "grep -q two src/answer.txt"]
+        source += ["--description", "changes src/answer.txt"]
+        test = [*add, "tests/expected.txt holds the answer", "--check", gate]
+        test += ["--description", "changes tests/expected.txt; the gate may need src/answer.txt"]
+        for argv in (ADD_STORY, source, test, ["start", "S-0001"]):
+            fgraph(argv, checkout, repo, **GATED)
+        worktree = checkout.parent / WORKTREE
+        fgraph(["start", "T-0001"], worktree, repo, **GATED)
+        (worktree / "src/answer.txt").write_text("two\n", encoding="utf-8")
+        fgraph(["commit", "T-0001", "--message", "feat: two"], worktree, repo, **GATED)
+        complete(worktree, repo, "T-0001", repo.head(worktree).sha)
+        fgraph(["start", "T-0002"], worktree, repo, **GATED)
+        (worktree / "tests/expected.txt").write_text("two\n", encoding="utf-8")
+        fgraph(["commit", "T-0002", "--message", "test: two"], worktree, repo, **GATED)
+        sha = repo.head(worktree).sha
+        refused = complete(worktree, repo, "T-0002", sha)
+        amend = ["amend", "T-0002", "--guard", "--deviation", "its check cannot show red"]
+        said = fgraph(amend, worktree, repo, **GATED)
+        return Amended(worktree, sha, refused, said, complete(worktree, repo, "T-0002", sha))
+
+    def test_guard_of_a_started_task_completes_once_amended(self, amended: Amended) -> None:
+        assert (amended.refused.status, amended.amended.out, amended.done.out) == (
+            2,
+            "amended T-0002 of S-0001\n",
+            f"completed T-0002 of S-0001 at {amended.sha}\n",
+        )
+
+    def test_guard_of_a_started_task_is_listed_with_its_deviation(
+        self, amended: Amended, repo: FakeGit
+    ) -> None:
+        task = fgraph(["show", "T-0002"], amended.worktree, repo, **GATED).out
+        story = fgraph(["show", "S-0001"], amended.worktree, repo, **GATED).out
+        assert (
+            ["guard", "yes"] in [line.split() for line in task.splitlines()],
+            "its check cannot show red" in story,
+        ) == (True, True)
 
 
 def test_a_guard_whose_check_held_completes(repo: FakeGit) -> None:

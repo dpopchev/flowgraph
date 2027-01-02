@@ -21,21 +21,27 @@ seen_on = "0.83.0"
 
 [[tasks]]
 id = "T-2390"
-state = "backlog"
+state = "completed"
 title = "Take the guard mark on a started Task"
 description = "fgraph amend T-nnnn --guard --deviation TEXT is taken for a started Task: its check becomes a guard with the same command, the deviation is kept on the work item, and fgraph complete then completes it at its commit. A started Task with no check is refused in the words of the add, a guard needs its check. The title and the check command of a started Task stay refused, and a blocked Task still takes its description alone. Changed: src/flowgraph/task/amend.py, the started case with the docstrings of the module and of the function; src/flowgraph/parser/amend.py, where the help of --guard says in Backlog or started; src/flowgraph/mcp/planning.py, where the description of guard drops the words in Backlog and must not grow, the size of the listed tools being pinned by tests/mcp/tools/test_listed_size.py; tests/task/test_task_amend.py, tests/functional/test_amend_started_task.py and tests/functional/test_complete_red_proof.py, which gain tests named with guard_of_a_started_task, one of them the Bug end to end, a complete refused, the amend, the complete taken, each seen failing first; docs/reference.md, in the sentence on --guard, the section on the amend of a Task and the sentence on the tool amend; docs/domain-model.md, where it says what a started Task takes. Read only: src/flowgraph/task/check.py, src/flowgraph/work_item/tasks.py, tests/functional/command.py, tests/functional/fake_git.py, tests/mcp/tools/test_listed_size.py. Out of bounds: src/flowgraph/work_item/amend.py and src/flowgraph/parser/command.py, both at the limit of 250 lines; src/flowgraph/development/; the two refusals that say amended in Backlog alone, for the title and the check."
 check = "make test K=guard_of_a_started_task"
 expected_output = "changed: src/flowgraph/task/amend.py, where the amend of a started Task takes the guard mark"
 created = 2027-01-02 17:58:24+00:00
+started = 2027-01-02 18:02:29+00:00
+completed = 2027-01-02 18:47:25+00:00
+commit = "82acc0fa072611e0399ba5f06b2e23146125b6b8"
 
 [[tasks]]
 id = "T-2391"
-state = "backlog"
+state = "completed"
 title = "Name the amend in the two lines that send a started Task to the guard mark"
 description = "The refusal of fgraph complete for a check that passes before the first work commit ends: if it is a guard, fgraph amend T-nnnn --guard --deviation TEXT; the warning of fgraph start of a Task whose check passes ends: if the check is meant to pass on its first run, fgraph amend T-nnnn --guard --deviation TEXT. Neither sends the reader to a removal and a second add any longer. Changed: src/flowgraph/development/task_red.py and src/flowgraph/development/task_started.py, the two lines; tests/development/task_red/test_task_red.py, tests/functional/test_complete_red_proof.py and tests/functional/test_start_warns_passing_check.py, whose assertions of the old words are corrected (the draft found five failing with the sample) and which gain one test of each line named with amend_as_the_way_out, seen failing first; docs/reference.md and docs/domain-model.md, wherever they quote either line. As the last Task of B-0280 it also names the files of its first Task, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/task/amend.py, src/flowgraph/parser/amend.py, src/flowgraph/mcp/planning.py, tests/task/test_task_amend.py, tests/functional/test_amend_started_task.py. Read only: tests/functional/command.py, tests/functional/fake_git.py. Out of bounds: src/flowgraph/work_item/amend.py, src/flowgraph/parser/command.py, src/flowgraph/parser/unguarded.py, whose warning at the add already names the amend of a Task in Backlog."
 check = "make test K=amend_as_the_way_out"
 expected_output = "changed: src/flowgraph/development/task_red.py and src/flowgraph/development/task_started.py, whose lines name fgraph amend with --guard"
 created = 2027-01-02 17:58:41+00:00
+started = 2027-01-02 18:47:39+00:00
+completed = 2027-01-02 19:25:52+00:00
+commit = "d5b46740bfa63f0e90e7363862105a640e87b212"
 
 [[knowledge]]
 kind = "decision"

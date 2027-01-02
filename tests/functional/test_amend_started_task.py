@@ -151,6 +151,16 @@ def test_a_completed_task_is_refused(tmp_path: Path) -> None:
     )
 
 
+def test_the_guard_of_a_started_task_with_no_check_is_refused_on_the_command_line(
+    tmp_path: Path,
+) -> None:
+    amend = ["amend", "T-0001", "--guard", "--deviation", D]
+    assert refusal(runs(tmp_path, *STARTED, amend, **CONFIGURED)) == (
+        2,
+        ["fgraph: error: a guard needs its check: --guard is given with --check COMMAND"],
+    )
+
+
 def test_a_refused_amend_leaves_the_work_item_as_it_was(tmp_path: Path) -> None:
     before = runs(tmp_path, *STARTED, ["show", "S-0001"], **CONFIGURED).out
     amend = ["amend", "T-0001", "--title", "x", "--deviation", D]

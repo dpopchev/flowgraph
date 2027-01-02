@@ -34,7 +34,7 @@ WARNING = (
     "fgraph: warning: T-0001 starts with its check already passing: make test exits 0 before any "
     "work, so fgraph complete refuses it when its commit changes no file under "
     "development.test_paths; if the check is meant to pass on its first run, "
-    "remove T-0001 and add it again with fgraph add task --guard\n"
+    "fgraph amend T-0001 --guard --deviation TEXT\n"
 )
 
 
@@ -90,6 +90,13 @@ class TestAStartOfATaskWhoseCheckPasses:
 
     def test_the_stdout_line_is_unchanged(self, started: Outcome) -> None:
         assert started.out == "started T-0001 of S-0001\n"
+
+
+def test_the_warning_names_the_amend_as_the_way_out(repo: FakeGit) -> None:
+    worktree = worktree_with_task(repo, "make test")
+    assert fgraph(["start", "T-0001"], worktree, repo).err.endswith(
+        "on its first run, fgraph amend T-0001 --guard --deviation TEXT\n"
+    )
 
 
 def test_a_start_of_a_task_whose_check_fails_prints_no_warning(repo: FakeGit) -> None:

@@ -1,7 +1,8 @@
 """The amend of a Task, part by part: it is no move, the Task stays in its state.
 
-A Task in Backlog takes every part; a started one takes its description and its output, its
-title and its check being amended in Backlog alone; a blocked one takes its description alone.
+A Task in Backlog takes every part; a started one takes its description, its output and the guard
+mark, its title and its check command being amended in Backlog alone; a blocked one takes its
+description alone.
 """
 
 from dataclasses import dataclass, replace
@@ -9,7 +10,7 @@ from enum import StrEnum
 from typing import assert_never
 
 from flowgraph.criterion import said
-from flowgraph.task.check import check_command, is_guard
+from flowgraph.task.check import check_command, is_guard, make_check
 from flowgraph.task.id import task_id_text
 from flowgraph.task.model import (
     BlockedTask,
@@ -69,9 +70,10 @@ def _backlog_alone(amendment: TaskAmendment) -> bool:
 def amended_task(task: TaskState, amendment: TaskAmendment) -> Task | StartedTask | BlockedTask:
     """The Task rebuilt in its own state with the parts given, each other part as it was.
 
-    A blank description clears it. A started Task takes its description and its output, a blocked
-    one its description alone. Raises
-    EmptyPartError when a title, an output or a check given is blank, StartedAlreadyError when a
+    A blank description clears it. A started Task takes its description, its output and the guard
+    mark, its check command kept, a blocked one its description alone. Raises
+    EmptyPartError when a title, an output or a check given is blank, GuardError when a guard is
+    given to a Task with no check, StartedAlreadyError when a
     started Task is given another part, BlockedError when a blocked one is, CompletedAlreadyError
     when it is completed and TaskRemovedError when it is removed.
     """
@@ -88,14 +90,16 @@ def amended_task(task: TaskState, amendment: TaskAmendment) -> Task | StartedTas
                 is_guard(task.check) if amendment.guard is None else amendment.guard,
             )
         case StartedTask():
-            if _backlog_alone(replace(amendment, expected_output=None)):
+            if _backlog_alone(replace(amendment, expected_output=None, guard=None)):
                 raise StartedAlreadyError(f"{named} is started: {STARTED_ALONE}")
+            guard = _given(amendment.guard, is_guard(task.check))
             return replace(
                 task,
                 expected_output=said(
                     "output", _given(amendment.expected_output, task.expected_output)
                 ),
                 description=_description(amendment, task.description),
+                check=make_check(check_command(task.check), guard),
             )
         case BlockedTask():
             if _backlog_alone(amendment):

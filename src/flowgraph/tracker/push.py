@@ -18,9 +18,10 @@ from flowgraph.record.config_key import (
     TRACKER_PROJECT,
     TRACKER_TOKEN_FILE,
 )
-from flowgraph.record.tracker import Tracker
+from flowgraph.record.tracker import Tracker, no_counterpart
 from flowgraph.tracker.plan import PlanRow, plan_text
 from flowgraph.tracker.port import Counterpart, ExternalName, TokenRefusedError, TrackerAccess
+from flowgraph.work_item.external_name import ExternalNameError
 from flowgraph.work_kind import WorkKind
 
 # Read the token the file holds; raises TrackerError naming the file when it holds none.
@@ -112,6 +113,18 @@ def token_refused(refused: TokenRefusedError, tracker: Tracker) -> TokenRefusedE
 def names_held(rows: Iterable[PushRow]) -> dict[str, ExternalName]:
     """The external name of each item that has one, under its id."""
     return {row.id: ExternalName(row.external_name) for row in rows if row.external_name}
+
+
+def check_names(rows: Iterable[PushRow], tracker: Tracker) -> None:
+    """Raise ExternalNameError naming every item whose external name is no counterpart."""
+    wrong = [
+        f"{row.id}: {said}"
+        for row in sorted(rows, key=lambda row: (row.kind != WorkKind.FEATURE, row.id))
+        if row.external_name is not None
+        and (said := no_counterpart(row.external_name, tracker.name)) is not None
+    ]
+    if wrong:
+        raise ExternalNameError("; ".join(wrong))
 
 
 def to_create(rows: Iterable[PushRow], tracker: Tracker) -> list[ToCreate]:

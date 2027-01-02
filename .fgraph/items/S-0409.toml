@@ -15,6 +15,11 @@ agent = "sonnet-s0409"
 commit = "04f8cba31"
 filed_during = "S-0404"
 
+[verified]
+answer = "yes"
+text = "Run on main at 04f8cba31 by runner sonnet-s0409 on 2027-01-02, in throwaway repositories, a wrong name given by an add made before the tracker was named; every push ran on the fake tracker of tests/tracker/pushed.py through a driver on the real command line, no real tracker being used. Invariant 1: the push before was refused, exit 2, naming S-0001 and its name as no counterpart; fgraph amend S-0001 --external-name none printed amended S-0001; fgraph show listed no external name; the next push printed S-0001 and AB#1, the fake having created one counterpart; fgraph show then read external name AB#1. Invariant 2: --external-name AB#123 printed amended S-0001 and fgraph show read external name AB#123. Invariant 3: \"Some title with spaces\" and \"Other words\" were each refused, exit 2, as no counterpart of azure-devops, which takes AB# and a number; AB#8, held by S-0002, was refused with AB#8 is already the external name of S-0002; a blank name was refused; after each the record and HEAD were unchanged and git status empty; AB#9 given twice printed amended S-0001 both times. Invariant 4: for a Story started (with its deviation), blocked, completed and removed, and a Feature in Backlog, started, completed and removed, the push before was refused, exit 2, naming the item; the amend to AB#5 printed amended and its id; fgraph show read external name AB#5 with its bucket; the push after exited 0 and stepped AB#5. Not tried: a blocked Feature. Files of the run kept under the scratch folder of the session, s0409, run-main."
+on = 2027-01-02 11:45:44+00:00
+
 [criterion]
 given = "A record with tracker.name = azure-devops that holds a Story in Backlog whose external name is not the counterpart it should name"
 when = "The developer runs fgraph amend of the Story with --external-name, then fgraph show of it"

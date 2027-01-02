@@ -37,3 +37,20 @@ commit = "de5d8733810de23a35752114eeebfb527622a73a"
 kind = "deviation"
 text = "T-2386 names a new module, src/flowgraph/tracker/wrong_name.py, for the pure part of its change: the gate refused the commit with src/flowgraph/tracker/said.py at 265 lines, above the 250 a module may hold, the file standing at 247 before the change, which the draft had not measured. Its check, its title and what it delivers are unchanged. Amended by the coordinator on 2027-01-02 from the hand-back of lane haiku-b0279."
 noted = 2027-01-02 17:46:52+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "A move that changes an item whose external name is no counterpart of the tracker stands: it prints its own line, then one [WARN] line naming the item and its name, steps no counterpart of that item, and exits 0; a push of such a record is refused (B-0276#3), a move is not. Why: the move is committed before the step, so a refusal or a traceback at the step would report a failure of a change that is already made. The warning is printed for the items the move changed alone, never for every wrong item of the record, and reads the one rule of src/flowgraph/record/tracker.py. B-0241#1, S-0368#1 and B-0162#3, which govern src/flowgraph/tracker/said.py, are kept. Not taken: refusing the move before it is written, which would keep an item with a wrong name from being removed, the move that takes it out of the way. Decided by the coordinator at the landing of B-0279 at 32cb1a40b on 2027-01-02, under the word of the developer of that day (batch as recommended)."
+noted = 2027-01-02 18:40:53+00:00
+mark = "standing"
+side = "project"
+about = [
+    "external-name",
+    "tracker",
+    "counterpart",
+    "move",
+]
+governs = [
+    "src/flowgraph/tracker/said.py",
+    "src/flowgraph/tracker/wrong_name.py",
+]

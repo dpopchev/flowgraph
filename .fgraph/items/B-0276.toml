@@ -59,3 +59,19 @@ about = [
 supersedes = [
     "B-0276#1",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "An external name is a counterpart of azure-devops only as AB# and a number with no leading zero, and one rule says so, in src/flowgraph/record/tracker.py: every command that takes or uses an external name reads that rule and writes no second one. fgraph tracker push checks every item of the record by it before it opens the tracker, and refuses the whole push, exit 2, with one line per the first wrong item, its id and its name, creating and writing nothing. Why: a title given as an external name was taken for a counterpart and made into an address, which ended the push with a traceback and left the names of counterparts it had created uncommitted, as met in the record of another repository on 2027-01-01. A record that holds a wrong name still loads, so it can be shown and repaired. Not taken: skipping the wrong item with a warning and pushing the rest, which would hide a name that refuses every later move of that item (B-0279); a bare number as a name, which drift and pull do not match. Decided by the coordinator from the draft of sonnet-b0276 at the landing of B-0276 on 2027-01-02, under the word of the developer of 2027-01-01 (fix this issue)."
+noted = 2027-01-02 06:57:09+00:00
+mark = "standing"
+side = "project"
+about = [
+    "external-name",
+    "tracker",
+    "counterpart",
+]
+governs = [
+    "src/flowgraph/record/tracker.py",
+    "src/flowgraph/tracker/push.py",
+]

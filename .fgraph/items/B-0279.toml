@@ -21,13 +21,10 @@ seen_on = "0.83.0"
 
 [[tasks]]
 id = "T-2386"
-state = "blocked"
+state = "started"
 title = "Warn for a counterpart whose name is wrong at the step after a move"
 description = "A move that changes an item whose external name is no counterpart of the tracker, by the one rule of src/flowgraph/record/tracker.py (B-0276#3), prints its own line, then one line [WARN] ID: external name \"NAME\" is no counterpart of azure-devops, which takes AB# and a number, so its counterpart is not stepped, steps no counterpart of that item, and exits 0 with no traceback; the move is committed as before. The warning is printed for the items the move changed alone, never for every wrong item of the record on every move. Changed: src/flowgraph/tracker/said.py, where the step after a move leaves out each changed item whose name the rule refuses, prints its warning, and steps and counts the others alone; the new tests/tracker/test_move_wrong_name.py, on the fakes of the tracker tests, holding a remove of a Story with a wrong name that prints removed and the warning, exits 0, prints no traceback and steps nothing, and a remove of a sibling named AB#7 that steps AB#7 with no warning, each seen failing first; docs/reference.md, in the paragraph on a move of a work item that shows the warning of a tracker not reached, one sentence on a counterpart whose external name is wrong. A test gives its item a wrong name by an add made before the tracker is named. No real tracker, network or token. Read only: src/flowgraph/record/tracker.py, tests/tracker/pushed.py, tests/tracker/test_push_wrong_name.py, tests/functional/command.py, tests/functional/fake_git.py. Out of bounds: src/flowgraph/tracker/step.py, src/flowgraph/tracker/push.py, src/flowgraph/across/external_asked.py, src/flowgraph/tracker/azure_send.py, tests/tracker/test_move_steps.py; the add and the amend of an external name."
 check = "PYTEST_ADDOPTS=tests/tracker/test_move_wrong_name.py make test-quick"
 expected_output = "changed: src/flowgraph/tracker/said.py, whose step after a move warns for an item with a wrong external name and steps the others"
 created = 2027-01-02 17:39:05+00:00
 started = 2027-01-02 17:40:26+00:00
-since = 2027-01-02 17:46:14+00:00
-reason = "The gate of the last Task refuses the commit: src/flowgraph/tracker/said.py is 265 lines, above the 250 of mk/python.mk MAX_LINES; HEAD holds 247, so the change has 3 lines of room and its refusal logic needs about 7 more than that even when written tightly. Fitting it means either cramped code or a new module of the move step (say src/flowgraph/tracker/moved.py), which the brief does not name. The check passes (7 passed in tests/tracker/test_move_wrong_name.py). The edits are left uncommitted in the worktree: said.py, tests/tracker/test_move_wrong_name.py and docs/reference.md."
-waiting_on = "coordinator"

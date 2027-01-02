@@ -17,7 +17,15 @@ from typing import Any
 import pytest
 
 from tests.functional.command import Outcome
-from tests.functional.page_commands import Command, blocks, commands, script, shown, split
+from tests.functional.page_commands import (
+    HANG_GUARD,
+    Command,
+    blocks,
+    commands,
+    script,
+    shown,
+    split,
+)
 
 pytestmark = pytest.mark.functional
 
@@ -48,7 +56,7 @@ class Ran:
             env=self.environ,
             capture_output=True,
             text=True,
-            timeout=60,
+            timeout=HANG_GUARD,
         )
         return Outcome(done.returncode, done.stdout, done.stderr)
 
@@ -85,7 +93,7 @@ def ran(tmp_path_factory: pytest.TempPathFactory) -> Ran:
         env=environ,
         capture_output=True,
         text=True,
-        timeout=120,
+        timeout=HANG_GUARD,
     )
     outcomes = [Outcome(status, out, "") for status, out in split(done.stdout)]
     return Ran(path, environ, page, list(zip(found, outcomes, strict=False)))

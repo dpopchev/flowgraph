@@ -6,6 +6,9 @@ from dataclasses import dataclass
 
 MARKER = "@@page-command"
 FENCE = "```"
+# The seconds a process of a page is waited for. The wait ends when the process does, so the limit
+# only guards against a hang: it is far above what a loaded machine takes.
+HANG_GUARD = 900
 
 
 @dataclass(frozen=True)

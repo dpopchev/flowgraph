@@ -77,3 +77,14 @@ about = [
 kind = "deviation"
 text = "The expected output and the description of T-2385 name no file as changed: the guard changes none, and fgraph complete read the path in its output as a file its commit must change. The path stands after Read only alone. Corrected by the coordinator on 2027-01-02, before its completion."
 noted = 2027-01-02 08:18:31+00:00
+
+[[knowledge]]
+kind = "decision"
+text = "The term stays external-name and is not renamed external-id: the option --external-name, the argument external_name of the tools and the key external_name of the item files keep their word. Why: since B-0277 the add refuses a name that is no counterpart of the tracker and the tools describe the argument, so a title can no longer be filed there silently, while a rename changes five add commands, the tools, the printed lines, the pages and the key of the item files of every record that exists. The value is an identifier the tracker assigns, as AB#123, beside the id fgraph assigns, and the record holds no reason why it was called a name (F-0051#1 says only that an item holds its external name as a new attribute). Not taken: the rename to external-id, which the coordinator recommended. Filed again if a session or a person fills it wrongly in spite of the refusal. Decided by the developer on 2027-01-02 (keep)."
+noted = 2027-01-02 11:10:32+00:00
+side = "project"
+about = [
+    "external-name",
+    "tracker",
+    "counterpart",
+]

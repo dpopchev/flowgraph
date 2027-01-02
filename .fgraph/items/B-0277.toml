@@ -15,6 +15,11 @@ agent = "haiku-b0277"
 commit = "ac93bec40"
 filed_during = "S-0404"
 
+[verified]
+answer = "yes"
+text = "Run on main at ac93bec40 by runner haiku-b0277 on 2027-01-02, in two empty throwaway repositories with no real tracker. In the first, after fgraph init and fgraph config set tracker.name azure-devops, fgraph add story \"Some title with spaces\" with --external-name \"Some title with spaces\" exited 2 with nothing on standard output and on standard error the usage line, then: fgraph: error: external name \"Some title with spaces\" is no counterpart of azure-devops, which takes AB# and a number. git status, git log and the list of files of the record were the same before and after, and no item file was written. The same add with --external-name AB#123 exited 0, printed added S-0001, and its item file holds external_name = \"AB#123\". In the second repository, which names no tracker, the add with the title as external name exited 0, printed added S-0001, and its item file holds that name, as before. Not run here: the add tools of a served fgraph mcp, which the tests of the Task cover (22 passed, as the lane reported). Files of the run kept under the scratch folder of the session, b0277, run-main."
+on = 2027-01-02 09:21:02+00:00
+
 [criterion]
 observed = "With tracker.name = azure-devops, fgraph add story \"Some title with spaces\" --given \"a repository\" --when \"the user runs the tool\" --then \"it prints the result\" --external-name \"Some title with spaces\" prints \"added S-0001\" and exits 0, and the file of S-0001 holds external_name = \"Some title with spaces\"."
 expected = "The same add exits 2 with one error line that names the external name \"Some title with spaces\" as no counterpart of azure-devops, which takes AB# and a number, and nothing is written; the same add with --external-name AB#123 prints \"added S-0001\" and exits 0, as before."

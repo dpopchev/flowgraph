@@ -33,13 +33,15 @@ commit = "82acc0fa072611e0399ba5f06b2e23146125b6b8"
 
 [[tasks]]
 id = "T-2391"
-state = "started"
+state = "completed"
 title = "Name the amend in the two lines that send a started Task to the guard mark"
 description = "The refusal of fgraph complete for a check that passes before the first work commit ends: if it is a guard, fgraph amend T-nnnn --guard --deviation TEXT; the warning of fgraph start of a Task whose check passes ends: if the check is meant to pass on its first run, fgraph amend T-nnnn --guard --deviation TEXT. Neither sends the reader to a removal and a second add any longer. Changed: src/flowgraph/development/task_red.py and src/flowgraph/development/task_started.py, the two lines; tests/development/task_red/test_task_red.py, tests/functional/test_complete_red_proof.py and tests/functional/test_start_warns_passing_check.py, whose assertions of the old words are corrected (the draft found five failing with the sample) and which gain one test of each line named with amend_as_the_way_out, seen failing first; docs/reference.md and docs/domain-model.md, wherever they quote either line. As the last Task of B-0280 it also names the files of its first Task, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/task/amend.py, src/flowgraph/parser/amend.py, src/flowgraph/mcp/planning.py, tests/task/test_task_amend.py, tests/functional/test_amend_started_task.py. Read only: tests/functional/command.py, tests/functional/fake_git.py. Out of bounds: src/flowgraph/work_item/amend.py, src/flowgraph/parser/command.py, src/flowgraph/parser/unguarded.py, whose warning at the add already names the amend of a Task in Backlog."
 check = "make test K=amend_as_the_way_out"
 expected_output = "changed: src/flowgraph/development/task_red.py and src/flowgraph/development/task_started.py, whose lines name fgraph amend with --guard"
 created = 2027-01-02 17:58:41+00:00
 started = 2027-01-02 18:47:39+00:00
+completed = 2027-01-02 19:25:52+00:00
+commit = "d5b46740bfa63f0e90e7363862105a640e87b212"
 
 [[knowledge]]
 kind = "decision"

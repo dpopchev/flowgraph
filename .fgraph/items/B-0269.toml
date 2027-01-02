@@ -26,3 +26,16 @@ about = [
     "mcp-server",
     "check",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "B-0269 is fixed by the refusal of a commit leaving out the files .gitignore ignores, which settles B-0269#1. Why: a file git ignores is never committed, so refusing a commit for it protects nothing, and the rule holds for the residue of every language and tool, not of python alone. Not taken: PYTHONDONTWRITEBYTECODE=1 set for every check that fgraph mcp runs, which names one language in a tool that knows none; a key of the configuration for the environment of a check, as development.check-env, which every repository would have to set. Decided by the developer on 2027-01-02 (batch as recommended), on the recommendation of the coordinator."
+noted = 2027-01-02 17:14:58+00:00
+side = "project"
+about = [
+    "mcp-server",
+    "check",
+]
+supersedes = [
+    "B-0269#1",
+]

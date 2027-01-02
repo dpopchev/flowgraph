@@ -38,3 +38,12 @@ check = "make test K=already_released_cli"
 guard = true
 expected_output = "added: tests named already_released_cli in tests/functional/test_release.py, one per flag of fgraph release"
 created = 2027-01-02 17:43:06+00:00
+
+[[tasks]]
+id = "T-2389"
+state = "backlog"
+title = "Document the refusal of a release of a main already tagged in the domain model"
+description = "The domain model page says, in its rule on a release with nothing completed since the last tag, that a main whose newest commit holds that tag is refused as already released, by the name of the tag. Changed: docs/domain-model.md, with that sentence; the new tests/functional/test_already_released_page.py, which reads the page for the words main is already released as, as tests/functional/test_absolute_record_page.py reads it for its own, seen failing first. As the last Task of U-0161 it also names the files of its earlier Tasks, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/development/release.py, src/flowgraph/development/release_since.py, tests/development/release/test_release.py, tests/functional/test_release.py, docs/reference.md. Read only: tests/functional/test_absolute_record_page.py. Out of bounds: every other file of src/ and of tests/; what a release tags, pushes, bumps or installs."
+check = "make test K=already_released_page"
+expected_output = "changed: docs/domain-model.md, whose rule on a release with nothing completed holds the words main is already released as"
+created = 2027-01-02 17:43:21+00:00

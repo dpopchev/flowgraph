@@ -59,3 +59,25 @@ about = [
     "counterpart",
     "external-name",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A completed work item and a completed Feature take an amend of their terms and of their external name, and of no other part; a removed one takes its external name alone. fgraph amend ID --about TERM, or --about none, and fgraph amend ID --external-name NAME, or --external-name none, each with no deviation, print amended ID and change that part alone, run on main; every other part of a completed or removed item stays refused with the words it had. The external name is amended in every other state too, with the deviation a started item takes, and through the tool amend of fgraph mcp wherever the command takes it; a name that is no counterpart of the tracker the record names (B-0276#3) and a name another item holds are refused, exit 2, with nothing written, and the name the item already holds is taken. Why the terms: a term is often decided after the landing of the item it is about (B-0268, B-0274). Why the external name: the push steps every item that holds a name, so one wrong name on an item in any state refuses every push of the record, and without this amend the repair is an edit of the file by hand. In place of B-0268#4 and B-0274#2, whose rule on the terms it keeps. Noted by the coordinator at the landing of S-0409 at 04f8cba31 on 2027-01-02, from S-0409#1."
+noted = 2027-01-02 11:37:45+00:00
+mark = "standing"
+side = "project"
+about = [
+    "external-name",
+    "work-item",
+    "feature",
+    "completed",
+    "term",
+]
+governs = [
+    "src/flowgraph/work_item/amend.py",
+    "src/flowgraph/command/amend.py",
+]
+supersedes = [
+    "B-0268#4",
+    "B-0274#2",
+]

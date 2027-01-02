@@ -37,6 +37,7 @@ from flowgraph.tracker.step import steps_of
 from flowgraph.tracker.stepping import gone_lines
 from flowgraph.tracker.team import area_under
 from flowgraph.tracker.token import read_token
+from flowgraph.tracker.wrong_name import told_apart
 from flowgraph.work_kind import WorkKind
 
 # The exit status of a push a failure ended after it named counterparts left or gone.
@@ -213,7 +214,8 @@ def followed(
     """The said of a move, once its record is committed, with its counterparts brought in step.
 
     The items whose bucket or blocked flag the move changed are stepped through the tracker
-    open_tracker opens. A failure, of the token, the mapping or the tracker, leaves the move as
+    open_tracker opens, except one whose external name the rule refuses: it is named by a [WARN]
+    line and not stepped. A failure, of the token, the mapping or the tracker, leaves the move as
     it stands, its status as it is, and adds one [WARN] line naming the items left behind.
     A counterpart whose state is neither the one its item implies, the last-written one nor the
     one its item implied before the move, nor one the list of either bucket holds, is left as it
@@ -223,16 +225,12 @@ def followed(
         return said
     after = push_rows(store)
     ids = {str(row.external_name): row.id for row in after if row.external_name}
-    held = {row.id: (row.bucket, row.blocked) for row in before.rows}
-    left = sorted(
-        row.id
-        for row in after
-        if row.external_name and held.get(row.id) != (row.bucket, row.blocked)
-    )
+    left, warned = told_apart(before.rows, after, tracker.name)
     earlier = {row.id: _states_of(tracker, row.bucket) for row in before.rows}
     kept: list[Left] = []
     try:
         steps = steps_of(before.rows, after, tracker, before.last)
+        steps = [each for each in steps if ids[each.name] in left]
         if steps:
             port = open_tracker(access_of(tracker, read_token))
             for step in steps:
@@ -242,6 +240,6 @@ def followed(
                 if held is not None:
                     kept.append(Left(ids[step.name], step.name, held, step.state))
     except (ConfigError, TrackerError) as failure:
-        warning = said.warning + left_lines(kept) + _not_reached(left, failure)
+        warning = said.warning + warned + left_lines(kept) + _not_reached(left, failure)
         return replace(said, warning=warning)
-    return replace(said, warning=said.warning + left_lines(kept))
+    return replace(said, warning=said.warning + warned + left_lines(kept))

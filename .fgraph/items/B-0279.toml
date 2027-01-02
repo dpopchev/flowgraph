@@ -12,7 +12,7 @@ created = 2027-01-01 16:03:12+00:00
 filed_during = "S-0404"
 
 [criterion]
-observed = "fgraph remove S-0001 --reason x exits 1 with a Python traceback that ends with \"http.client.InvalidURL: URL can't contain control characters\" and the address built from the external name; the removal is committed all the same, and fgraph tracker push afterwards still ends with the same traceback."
-expected = "fgraph remove S-0001 --reason x prints its line of the removal, then one line [WARN] that names S-0001 and its external name as no counterpart of azure-devops, so its counterpart is not stepped, and exits 0 with no traceback; the removal is committed, as before."
+observed = "fgraph remove S-0001 --reason x exits 1 with a Python traceback that ends with \"http.client.InvalidURL: URL can't contain control characters\" and the address built from the external name; its line removed S-0001 is not printed, and the removal is committed all the same."
+expected = "fgraph remove S-0001 --reason x prints removed S-0001, then one line [WARN] S-0001: external name \"Some title with spaces\" is no counterpart of azure-devops, which takes AB# and a number, so its counterpart is not stepped, and exits 0 with no traceback; the removal is committed, as before."
 steps = "In a throwaway git repository, with a file TOKEN outside it that holds the one word x: fgraph init; fgraph add story \"Some title with spaces\" --given \"a repository\" --when \"the user runs the tool\" --then \"it prints the result\" --external-name \"Some title with spaces\", made while the record names no tracker, where any name is taken; fgraph config set tracker.name azure-devops; fgraph config set tracker.organization example-org-probe; fgraph config set tracker.project example-project; fgraph config set tracker.token-file TOKEN, by its absolute path; fgraph config set tracker.type-story \"User Story\"; fgraph config set tracker.state-backlog New; fgraph config set tracker.state-removed Removed; fgraph config set tracker.area example-project; fgraph config set tracker.iteration example-project; fgraph remove S-0001 --reason x (exit 1, the traceback)."
-seen_on = "0.82.0"
+seen_on = "0.83.0"

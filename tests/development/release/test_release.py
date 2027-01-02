@@ -271,7 +271,8 @@ class TestNothingCompletedButCommitsSinceTheLastTag:
 
     def test_patch_with_no_commit_since_the_tag_is_refused(self, steps: list[object]) -> None:
         with pytest.raises(
-            ReleaseError, match=r"^main is already released as v0\.1\.0: nothing is completed since$"
+            ReleaseError,
+            match=r"^main is already released as v0\.1\.0: nothing is completed since$",
         ):
             released_by({}, work_tree(steps, ["v0.1.0"], commits=0), bump_asked=Bump.PATCH)
         assert steps == []

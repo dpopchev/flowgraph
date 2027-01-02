@@ -31,3 +31,17 @@ about = [
     "worktree",
     "record",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "fgraph show of a Task that main does not hold and a branch of a started work item does prints a line that says where it is written, its work item and the branch or worktree, as ID is not written here does for an amend; it does not show the Task itself. That settles the choice of S-0410#1. Why: it is the smaller change, it mirrors a refusal the reader already knows, and the Task is shown whole by fgraph show of its work item in the worktree. Not taken: reading the Task from the branch and showing it on main. Still not known, for the drafter of S-0410 to read first: whether the command line of fgraph 0.83.0 answers as the tool of 0.82.0 did; whether a Task added on main and started on the branch is affected; whether a repository with no archive.board prints another error for the same Task. Decided by the developer on 2027-01-02 (batch as recommended), on the recommendation of the coordinator."
+noted = 2027-01-02 17:15:14+00:00
+side = "process"
+about = [
+    "task",
+    "worktree",
+    "record",
+]
+supersedes = [
+    "S-0410#1",
+]

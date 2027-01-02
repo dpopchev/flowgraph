@@ -1,5 +1,5 @@
 id = "B-0279"
-state = "backlog"
+state = "started"
 title = "A move of an item whose external name is no counterpart prints its line and a warning, with no traceback"
 description = "Found by drafter sonnet-b0276 on 2027-01-01 on the real command line of fgraph 0.82.0 while drafting B-0276: every move that steps the counterpart of an item dies the way the push does when the item holds a wrong external name, and removing the wrong item does not free the push, which steps removed items too. The step after a move catches the error of the configuration and that of the tracker alone (src/flowgraph/tracker/said.py, read by the drafter and not by the coordinator). Once B-0277 refuses such a name at the add and S-0409 lets it be amended, a record gets here only with a name it already holds, so this Bug is the last of the four and the smallest; the steps take a wrong name in through the add and are rewritten once B-0277 lands. The words of the warning follow the rule B-0276 introduces. Left out: the push, B-0276; the add, B-0277; the amend, S-0409."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2027-01-01 16:03:12+00:00
+started = 2027-01-02 17:39:22+00:00
+agent = "haiku-b0279"
 filed_during = "S-0404"
 
 [criterion]

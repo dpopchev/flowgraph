@@ -15,6 +15,11 @@ agent = "haiku-b0276"
 commit = "8ef08e13f"
 filed_during = "S-0404"
 
+[verified]
+answer = "yes"
+text = "Run on main at 8ef08e13f by runner haiku-b0276 on 2027-01-02, the steps of the Bug as written in an empty throwaway repository with a token file holding the word x and no real tracker: fgraph init, the nine config sets, fgraph add story \"Some title with spaces\" with --external-name \"Some title with spaces\" (printed added S-0001), then fgraph tracker push. The push exited 2 with nothing on standard output and on standard error the usage line of fgraph, then the one error line: fgraph: error: S-0001: external name \"Some title with spaces\" is no counterpart of azure-devops, which takes AB# and a number. No traceback. git status --short was empty before and after, git log --oneline the same before and after, and the item file of S-0001 unchanged. The usage line before the error line is how every refusal of fgraph prints and is not counted against the one error line. Files of the run kept under the scratch folder of the session, b0276, run-main."
+on = 2027-01-02 06:57:40+00:00
+
 [criterion]
 observed = "fgraph tracker push exits 1 with nothing on standard output and a Python traceback on error output that ends with \"http.client.InvalidURL: URL can't contain control characters. '/example-org-probe/example-project/_apis/wit/workitems/Some title with spaces?api-version=7.1' (found at least ' ')\"; no line names S-0001, no connection is opened and nothing is written. Through the tool tracker_push of fgraph mcp the same push answers that InvalidURL line as its error."
 expected = "fgraph tracker push exits 2 with one error line that names S-0001 and its external name \"Some title with spaces\" as no counterpart of azure-devops, which takes AB# and a number, and no traceback; it reaches no tracker, creates no counterpart and writes nothing."

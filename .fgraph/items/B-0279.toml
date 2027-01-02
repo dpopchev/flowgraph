@@ -21,13 +21,15 @@ seen_on = "0.83.0"
 
 [[tasks]]
 id = "T-2386"
-state = "started"
+state = "completed"
 title = "Warn for a counterpart whose name is wrong at the step after a move"
 description = "A move that changes an item whose external name is no counterpart of the tracker, by the one rule of src/flowgraph/record/tracker.py (B-0276#3), prints its own line, then one line [WARN] ID: external name \"NAME\" is no counterpart of azure-devops, which takes AB# and a number, so its counterpart is not stepped, steps no counterpart of that item, and exits 0 with no traceback; the move is committed as before. The warning is printed for the items the move changed alone, never for every wrong item of the record on every move. Changed: the new src/flowgraph/tracker/wrong_name.py, which holds the pure part, the changed items told apart into those to step and those whose name the rule refuses, with the warning line of each; src/flowgraph/tracker/said.py, which stood at 247 of the 250 lines a module may hold, where the step after a move calls that module, prints its warnings, and steps and counts the others alone, and which stays at or under 250 lines; the new tests/tracker/test_move_wrong_name.py, on the fakes of the tracker tests, holding a remove of a Story with a wrong name that prints removed and the warning, exits 0, prints no traceback and steps nothing, and a remove of a sibling named AB#7 that steps AB#7 with no warning, each seen failing first; docs/reference.md, in the paragraph on a move of a work item that shows the warning of a tracker not reached, one sentence on a counterpart whose external name is wrong. A test gives its item a wrong name by an add made before the tracker is named. No real tracker, network or token. Read only: src/flowgraph/record/tracker.py, tests/tracker/pushed.py, tests/tracker/test_push_wrong_name.py, tests/functional/command.py, tests/functional/fake_git.py. Out of bounds: src/flowgraph/tracker/step.py, src/flowgraph/tracker/push.py, src/flowgraph/across/external_asked.py, src/flowgraph/tracker/azure_send.py, tests/tracker/test_move_steps.py; the add and the amend of an external name."
 check = "PYTEST_ADDOPTS=tests/tracker/test_move_wrong_name.py make test-quick"
 expected_output = "changed: src/flowgraph/tracker/said.py, whose step after a move warns for an item with a wrong external name and steps the others"
 created = 2027-01-02 17:39:05+00:00
 started = 2027-01-02 17:40:26+00:00
+completed = 2027-01-02 18:17:35+00:00
+commit = "de5d8733810de23a35752114eeebfb527622a73a"
 
 [[knowledge]]
 kind = "deviation"

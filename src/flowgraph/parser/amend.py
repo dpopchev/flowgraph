@@ -74,7 +74,7 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
         action="store_const",
         const=True,
         default=None,
-        help="the check is meant to pass on its first run, of a Task in Backlog",
+        help="the check is meant to pass on its first run, of a Task in Backlog or started",
     )
     amend.add_argument("--complexity", metavar="WORD", help="low, medium or high, in Backlog alone")
     amend.add_argument(

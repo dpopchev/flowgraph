@@ -186,7 +186,8 @@ red at `fgraph complete` (`src/flowgraph/parser/unguarded.py`). Every move carri
 of the check, and an amend keeps it. `fgraph show` lists `guard yes` under a guard, and its JSON and
 the JSON of the brief give `guard`. A Task in Backlog is made a guard with
 `fgraph amend T-nnnn --guard` (B-0156), or with the tool amend of fgraph mcp
-given `guard` true (S-0288); its check is needed, and an amend keeps the kind of
+given `guard` true (S-0288), and a started Task takes it the same way with its
+deviation (B-0280); its check is needed, and an amend keeps the kind of
 the check it holds. There is no way yet to make a guard a plain Task again:
 the Task is removed and added anew.
 
@@ -860,7 +861,9 @@ Backlog is amended through `fgraph`. Agreed by the developer on 2026-11-21.
 - The work items that take it are those that take a new Task: one in Backlog,
   started or blocked; a completed or a removed one refuses. A started or
   blocked Task takes `--description` with its deviation (B-0052); a started one
-  takes `--output` with its deviation too (B-0183) and refuses its title and its check, as
+  takes `--output` with its deviation too (B-0183), and `--guard` with its deviation, its
+  check command kept as a guard (B-0280; with no check it is refused, `a guard needs its check`),
+  and refuses its title and its check, as
   `T-0001 is started: its title and its check are amended in Backlog alone`; a blocked one
   refuses its title, its output and its check, as
   `T-0001 is blocked: its title, its output and its check are amended in Backlog alone`;

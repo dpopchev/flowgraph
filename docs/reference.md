@@ -905,7 +905,7 @@ that form is left as it is, read and run as before. With the development off, `-
 to pass on its first run, so `fgraph complete` asks no red of it, and `fgraph
 show` lists `guard yes` under it: `fgraph add task "Keep make check green"
 --parent S-0001 --output "..." --check "make check" --guard`; `--guard` with no
-check is refused. `fgraph amend T-0001 --guard` makes the check of a Task in Backlog a guard, and left out the kind of its check is kept. An add of a Task with no `--guard` whose title, output and description
+check is refused. `fgraph amend T-0001 --guard` makes the check of a Task in Backlog a guard, and that of a started Task with `--deviation` (B-0280), and left out the kind of its check is kept. An add of a Task with no `--guard` whose title, output and description
 name only files under `development.test_paths` (`tests/` by default) warns on stderr and names `fgraph amend T-0001 --guard`: the red proof takes those files from the commit given, so the check cannot
 show red at `fgraph complete`. A Task added before holds no check and is read, started
 and completed as it was. `fgraph complete` of a Task that holds a check runs it,
@@ -1216,8 +1216,12 @@ option stays, and so do its id and its place among the Tasks. The Task of a
 work item in Backlog, started or blocked is taken; a Task that is started or
 blocked, of a started or blocked work item, takes `--description` with
 `--deviation`, the deviation kept on the work item that holds it (B-0052), and a
-started one takes `--output` with `--deviation` the same way (B-0183);
-a started Task given its title or its check is refused, since
+started one takes `--output` with `--deviation` the same way (B-0183), and
+`--guard` with `--deviation`, which makes its check a guard of the same command,
+the deviation kept on the work item, so `fgraph complete` asks no red of it
+(B-0280); a started Task with no check is refused with `a guard needs its
+check: --guard is given with --check COMMAND`, and a started Task given its
+title or its check is refused, since
 its title and its check are amended in Backlog alone, and a blocked one given its
 title, its output or its check, since its title, its output and its check are
 amended in Backlog alone. A completed
@@ -5687,7 +5691,7 @@ The tool add_task takes guard, true for a Task whose check is meant to pass on i
 The tool add_task follows the add of a Task as it is: its check is left out for a Spike, whose one Task
 fgraph makes a guard with its built check, and a second Task of a Spike is refused (S-0311).
 The tool add_task refuses a check given to the Task of a Spike as fgraph add task does: the same line, and no Task written.
-The tool amend takes guard too, true to make the check of a Task in Backlog a guard, as fgraph amend --guard does (S-0288).
+The tool amend takes guard too, true to make the check of a Task in Backlog or started a guard, as fgraph amend --guard does (S-0288, B-0280).
 The tool amend refuses a check given to the Task of a Spike as fgraph amend does: the same line, and nothing written.
 The tool amend takes trigger, impact and response of a Risk as fgraph amend does (B-0204): a blank response clears it, and a Story refuses each with the text of the command.
 The tool amend takes external_name too, AB#123 or none, as fgraph amend --external-name does (S-0409): in every state, of a work item or a Feature, with the same refusals and nothing written.

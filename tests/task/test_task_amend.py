@@ -10,6 +10,7 @@ from flowgraph.task import (
     BlockedError,
     CompletedAlreadyError,
     Guard,
+    GuardError,
     RedFirst,
     StartedAlreadyError,
     TaskAmendment,
@@ -161,3 +162,14 @@ def test_an_output_given_to_a_blocked_task_is_refused() -> None:
 def test_a_guard_given_to_a_task_in_backlog_makes_its_check_a_guard() -> None:
     task = make_task(ID, "a task", "an output", "", CREATED, "make test")
     assert amended_task(task, TaskAmendment(guard=True)).check == Guard("make test")
+
+
+def test_the_guard_of_a_started_task_makes_its_check_a_guard_of_the_same_command() -> None:
+    begun = started_task(make_task(ID, "a task", "an output", "", CREATED, "make test"), ON)
+    assert amended_task(begun, TaskAmendment(guard=True)) == replace(begun, check=Guard("make test"))
+
+
+def test_the_guard_of_a_started_task_with_no_check_is_refused_in_the_words_of_the_add() -> None:
+    bare = started_task(make_task(ID, "a task", "an output", "", CREATED), ON)
+    with pytest.raises(GuardError, match="^a guard needs its check: --guard is given with"):
+        amended_task(bare, TaskAmendment(guard=True))

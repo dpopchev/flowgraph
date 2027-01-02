@@ -45,19 +45,12 @@ class NameTakenBack(StrEnum):
     NONE = "none"
 
 
-# The external name an amend gives: a new one, or none to take the one held away.
 AmendedName = ExternalName | NameTakenBack
 
 
 def amended_name(held: ExternalName | None, asked: AmendedName | None) -> ExternalName | None:
     """The external name held after the amend: the one held where it names none."""
-    match asked:
-        case None:
-            return held
-        case NameTakenBack():
-            return None
-        case _:
-            return asked
+    return None if isinstance(asked, NameTakenBack) else kept(asked, held)
 
 
 @dataclass(frozen=True)
@@ -155,8 +148,7 @@ def _check_risk_parts(named: str, item: OpenWorkItem, amendment: Amendment) -> N
 def _amended_started(
     item: StartedWorkItem | BlockedWorkItem, amendment: Amendment, deviation: KnowledgeLine | None
 ) -> StartedWorkItem | BlockedWorkItem:
-    """The started or blocked work item with its title, description, criterion, realizes, terms and
-    external name.
+    """The started or blocked work item with the parts an amend of it takes rewritten.
 
     The deviation is kept after the lines it had; its state, times, agent, block and Tasks stay.
     Raises the refusals of amended_work_item for a started item.
@@ -183,37 +175,22 @@ def _amended_started(
     return noted_work_item(amended, deviation)
 
 
-def _amended_completed(
-    item: CompletedWorkItem, amendment: Amendment, deviation: KnowledgeLine | None
-) -> CompletedWorkItem:
-    """The completed work item with its terms and external name replaced, the rest as it was.
+def _amended_ended[W: CompletedWorkItem | RemovedWorkItem](
+    item: W, amendment: Amendment, deviation: KnowledgeLine | None
+) -> W:
+    """The completed or removed work item with its external name, and a completed one its terms.
 
-    Raises CompletedAlreadyError unless the amendment names one of them or both and nothing else,
-    with no deviation.
+    Raises CompletedAlreadyError or RemovedAlreadyError, by its state, unless the amendment names
+    those alone, with no deviation.
     """
-    about, name = amendment.about, amendment.external_name
-    alone = amendment == Amendment(about=about, external_name=name)
-    if amendment == Amendment() or not alone or deviation is not None:
+    about = None if isinstance(item, RemovedWorkItem) else amendment.about
+    taken = Amendment(about=about, external_name=amendment.external_name)
+    if amendment == Amendment() or amendment != taken or deviation is not None:
+        if isinstance(item, RemovedWorkItem):
+            raise RemovedAlreadyError(item.id)
         raise completed_already(work_item_id_text(item.id))
-    return replace(
-        item,
-        about=kept(about, item.about),
-        external_name=amended_name(item.external_name, name),
-    )
-
-
-def _amended_removed(
-    item: RemovedWorkItem, amendment: Amendment, deviation: KnowledgeLine | None
-) -> RemovedWorkItem:
-    """The removed work item with its external name replaced, every other part as it was.
-
-    Raises RemovedAlreadyError unless the amendment names the external name alone, with no
-    deviation.
-    """
-    name = amendment.external_name
-    if name is None or amendment != Amendment(external_name=name) or deviation is not None:
-        raise RemovedAlreadyError(item.id)
-    return replace(item, external_name=amended_name(item.external_name, name))
+    name = amended_name(item.external_name, amendment.external_name)
+    return replace(item, about=kept(about, item.about), external_name=name)
 
 
 def amended_work_item(
@@ -267,9 +244,7 @@ def amended_work_item(
             )
         case StartedWorkItem() | BlockedWorkItem():
             return _amended_started(item, amendment, deviation)
-        case CompletedWorkItem():
-            return _amended_completed(item, amendment, deviation)
-        case RemovedWorkItem():
-            return _amended_removed(item, amendment, deviation)
+        case CompletedWorkItem() | RemovedWorkItem():
+            return _amended_ended(item, amendment, deviation)
         case _ as unreachable:
             assert_never(unreachable)

@@ -5690,6 +5690,7 @@ The tool add_task refuses a check given to the Task of a Spike as fgraph add tas
 The tool amend takes guard too, true to make the check of a Task in Backlog a guard, as fgraph amend --guard does (S-0288).
 The tool amend refuses a check given to the Task of a Spike as fgraph amend does: the same line, and nothing written.
 The tool amend takes trigger, impact and response of a Risk as fgraph amend does (B-0204): a blank response clears it, and a Story refuses each with the text of the command.
+The tool amend takes external_name too, AB#123 or none, as fgraph amend --external-name does (S-0409): in every state, of a work item or a Feature, with the same refusals and nothing written.
 A session closes and configures a record with no shell: release tags the head of main with its next
 version, or the one it is given, goal prints the /goal line of a Feature, config_show lists the
 configuration, config_set sets one key and config_unset clears one key to its default, each called on main.

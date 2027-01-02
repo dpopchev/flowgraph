@@ -68,7 +68,6 @@ from flowgraph.store.store import Store
 from flowgraph.term.process import TermOf
 from flowgraph.tracker.port import OpenTracker
 from flowgraph.tracker.said import before_move, followed
-from flowgraph.work_item.amend import NameTakenBack
 from flowgraph.work_kind import WorkKind
 
 
@@ -106,16 +105,14 @@ def _written(
             return item_added(args, store, now, config.tracker.name)
         case "amend" if is_term_id(args.id):
             side = None if args.side is None else TermOf(args.side)
-            beside = means_beside(args)
             return amend_term_item(
-                args.id, args.means, beside, store, args.name, side, args.category
+                args.id, args.means, means_beside(args), store, args.name, side, args.category
             )
         case "amend":
             amend_description_checked(args)
             amended = None if is_feature_id(args.id) else args.id
             parts = amendment_given(args, amended, store)
-            if parts.external_name not in (None, NameTakenBack.NONE):
-                external_name_asked(args.external_name, store, config.tracker.name, args.id)
+            external_name_asked(args.external_name, store, config.tracker.name, args.id)
             return amend_any_item(args.id, parts, args.criterion, store, deviation_given(args, now))
         case "complete" if is_feature_id(args.id):
             return complete_feature(args.id, args.commit, store, now)

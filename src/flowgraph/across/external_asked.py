@@ -6,6 +6,7 @@ from flowgraph.record.config_file import TrackerName
 from flowgraph.record.tracker import no_counterpart
 from flowgraph.status import rows_by_id
 from flowgraph.store.store import Store
+from flowgraph.work_item.amend import NameTakenBack
 from flowgraph.work_item.external_name import (
     ExternalName,
     ExternalNameError,
@@ -20,13 +21,13 @@ class ExternalNameHeldError(ValueError):
 def external_name_asked(
     text: str | None, store: Store, tracker: TrackerName | None, amended: str | None = None
 ) -> ExternalName | None:
-    """The external name the option writes; None when it is not given.
+    """The external name the option writes; None when it is not given, or an amend takes it back.
 
     Raises ExternalNameError when the text is blank or is no counterpart of the tracker, and
     ExternalNameHeldError, naming the holder, when a work item or a Feature in any bucket holds
     it; amended, the id of the item an amend rewrites, is not counted as a holder.
     """
-    if text is None:
+    if text is None or (amended is not None and text == NameTakenBack.NONE):
         return None
     name = make_external_name(text)
     if (said := no_counterpart(text, tracker)) is not None:

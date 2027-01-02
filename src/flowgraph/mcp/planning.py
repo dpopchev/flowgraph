@@ -71,6 +71,7 @@ class AmendArguments(ItemArguments):
         description="the change to what a started item was agreed to do; needed once started",
     )
     guard: bool = Field(default=False, description="the Task is a guard, in Backlog")
+    external_name: str | None = Field(default=None, description="AB#123, or none")
 
 
 class RemoveArguments(ItemArguments):

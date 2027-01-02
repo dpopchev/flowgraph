@@ -1,5 +1,5 @@
 id = "B-0278"
-state = "backlog"
+state = "started"
 title = "fgraph tracker push commits the names it wrote when the connection to the tracker drops"
 description = "Found by drafter sonnet-b0276 on 2027-01-01 while drafting B-0276, whose open Finding it corrects: an error of the tracker in the middle of a push does commit the names written so far (tests/tracker/test_push_partial.py shows it), and the names are lost only when another exception escapes, as the error of the address did in the record of another repository, where three item files were left modified with new AB# names (B-0276). B-0276 takes that one way out; this Bug is the others. Shown by the drafter with the fake, a RuntimeError or a closed connection at the third create giving no commit and the next push committing its own item alone, and with a patched connection the real sender letting the closed connection out, since it catches a URL error and a timeout alone. The exit status 1 is inferred from the traceback. Likely place, read by the drafter and not by the coordinator: src/flowgraph/tracker/azure_send.py turning every error of the connection into the error of the tracker. Left out: a later push committing names it finds uncommitted, which the drafter does not recommend, an interrupt of the keyboard still leaving them."
 about = [
@@ -9,6 +9,8 @@ about = [
 ]
 complexity = "low"
 created = 2027-01-01 16:03:10+00:00
+started = 2027-01-02 18:41:12+00:00
+agent = "haiku-b0278"
 filed_during = "S-0404"
 
 [criterion]

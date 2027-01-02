@@ -14,6 +14,11 @@ agent = "haiku-u0161"
 commit = "ea798702e"
 amends = "S-0091"
 
+[verified]
+answer = "yes"
+text = "Run on main by runner haiku-u0161 on 2027-01-02 in a throwaway record under the session scratchpad, development on, push and install off, its tag v0.1.0 on the newest commit of main. The run started after the landing of U-0161 at ea798702e and overlapped the landing of B-0278 in the same checkout, which changes one file of the tracker and nothing of the release. Invariant 1, fgraph release --yes: exit 2, fgraph: error: main is already released as v0.1.0: nothing is completed since; git tag lists v0.1.0 alone before and after. Invariant 2, the plain fgraph release, --minor, --patch and --version v0.2.0: the same line and exit 2, each; no tag made. Invariant 3, after one plain git commit on main with nothing completed, fgraph release --yes: exit 2, fgraph: error: nothing is completed since v0.1.0: no release -- complete a work item first. Invariant 4, after a second Story landed and verified, fgraph release --yes: exit 0, tagged v0.2.0, with the warnings of install off and push off. All four CONFIRM. Not run: the tool release of fgraph mcp in that state, which the draft read as passing the same last line on."
+on = 2027-01-02 19:35:46+00:00
+
 [criterion]
 given = "A record whose newest commit of main holds the tag of its last release, as v0.5.0, with no work item completed since"
 when = "The developer runs fgraph release --yes"

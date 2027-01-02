@@ -21,9 +21,10 @@ seen_on = "0.82.0"
 
 [[tasks]]
 id = "T-2394"
-state = "backlog"
+state = "started"
 title = "Turn a connection the tracker closes into the error of its request"
 description = "A request the tracker closes with no answer, as http.client.RemoteDisconnected, which is no URL error, raises the error of the tracker worded METHOD URL got no answer, so a push that had created counterparts writes their names, prints one error line and exits 2 with no traceback, as it does for an answer of 503. Changed: src/flowgraph/tracker/azure_send.py, where the sender catches the errors of http.client and of the operating system beside the URL error and the timeout, its imports in the order the lint asks (the import from http.client in the group of the standard library, no blank line inside it); the new tests/tracker/test_azure_closed.py, on a patched urlopen and no network, holding test_a_closed_connection_raises_tracker_error for the sender and, where the fakes of the tracker tests allow it with the real sender, test_a_closed_connection_keeps_the_names_of_a_push: a push whose second request is closed keeps the external name of the first item in its file and in a commit, exits 2 and prints no traceback; each seen failing first. If the second test cannot be built on the real sender without a file this Task does not name, it is left out and said in the hand-back. Read only: src/flowgraph/tracker/azure.py, src/flowgraph/tracker/port.py, src/flowgraph/tracker/__init__.py, src/flowgraph/tracker/push.py, tests/tracker/test_push_partial.py, tests/tracker/pushed.py. Out of bounds: docs/reference.md, which shows the line of a 503 and not this one; every other file of src/flowgraph/tracker/."
 check = "make test K=test_a_closed_connection"
 expected_output = "changed: src/flowgraph/tracker/azure_send.py, whose sender raises the error of the tracker for a connection that is closed with no answer"
 created = 2027-01-02 18:40:46+00:00
+started = 2027-01-02 18:41:59+00:00

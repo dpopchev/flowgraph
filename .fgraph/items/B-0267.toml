@@ -19,33 +19,42 @@ seen_on = "v0.80.0"
 
 [[tasks]]
 id = "T-2377"
-state = "backlog"
+state = "completed"
 title = "Time the runs of the slowest report by a clock their tests move"
 description = "The order of the rows of the slowest report rests today on real sleeps of a tenth and a twentieth of a second against a test with none, so under load a test that did not sleep was measured slowest. Changed: tests/test_conftest.py alone. The helper that runs the inner pytest wraps that run in a patch of the mock clock of pytest, and the throwaway test sources sleep by that clock, so the time a test takes is the time it asked for, whatever the machine does. The patch covers the inner run only: as an autouse fixture it spoiled the durations of the outer run in the draft. The mark that reruns the test once stays, since another test asserts it. The mock clock is private to pytest, which the comment beside it says with the version it was read on. Read only: tests/conftest.py, tests/test_flaky_rerun.py. Out of bounds: the source, the make files, the project file and the pages."
 check = "grep -q \"MockTiming().patch\" tests/test_conftest.py && PYTEST_ADDOPTS=tests/test_conftest.py make test-quick"
 guard = true
 expected_output = "changed: tests/test_conftest.py, whose throwaway runs are timed by the mock clock of pytest and no longer by real sleeps"
 created = 2027-01-01 16:01:39+00:00
+started = 2027-01-01 16:03:03+00:00
+completed = 2027-01-01 16:03:53+00:00
+commit = "00cb9c8832d31958138e17dcfa0fe015bd71fbb0"
 
 [[tasks]]
 id = "T-2378"
-state = "backlog"
+state = "completed"
 title = "Lengthen the wait for the first frame of fgraph watch"
 description = "The test waits 10 seconds for a fresh process of fgraph watch to start and write its first frame; under load the start alone takes longer and the test reads nothing. Changed: tests/status/watch/test_pipe.py alone. The interval passed to the watch becomes 3600 seconds and the patience of the wait 600: the wait returns as soon as the frame arrives, so a passing run is no slower, and a frame held in a buffer is still not read, 600 being under 3600. The docstrings that say a minute say an hour. Read only: src/flowgraph/status/watch.py. Out of bounds: the source and the pages."
 check = "grep -qx \"INTERVAL = 3600\" tests/status/watch/test_pipe.py && PYTEST_ADDOPTS=tests/status/watch/test_pipe.py make test-quick"
 guard = true
 expected_output = "changed: tests/status/watch/test_pipe.py, which waits for the first frame under a guard against a hang alone, the second frame due later than that guard"
 created = 2027-01-01 16:01:41+00:00
+started = 2027-01-01 16:04:01+00:00
+completed = 2027-01-01 16:05:24+00:00
+commit = "85f69892db6dc643490d55ca6318b4e57fd1a30e"
 
 [[tasks]]
 id = "T-2379"
-state = "backlog"
+state = "completed"
 title = "Lift the hang limit of the processes of the page tests"
 description = "Each page test runs the commands of its page as one chain in a subprocess under a limit of 60, 120 or 300 seconds; under load one fgraph start takes seconds and the chain of the readme, about 35 commands, outgrows 120, which is the place the gate failed most often. The wait already ends when the process does, so the number is only a guard against a hang. Changed: tests/functional/page_commands.py, which gains the constant HANG_GUARD = 900 with one line saying why; tests/functional/test_readme.py, tests/functional/test_quickstart.py, tests/functional/test_agents.py and tests/functional/test_guides.py, whose six limits become that constant. The agents and guides pages were not seen failing; the agents setup reached 91 of its 120 seconds under load in the draft, so they take the same guard. As the last Task of B-0267 it also names the files of its earlier Tasks, so a failure of the gate that they cause is corrected here (B-0166#3): tests/test_conftest.py, tests/status/watch/test_pipe.py. Read only: tests/functional/command.py, README.md, docs/quickstart.md, docs/agents.md. Out of bounds: the source, the make files and the project file; the number of workers of the suite; the other limits of the suite that were never seen failing."
 check = "test \"$(cat tests/functional/test_readme.py tests/functional/test_quickstart.py tests/functional/test_agents.py tests/functional/test_guides.py | grep -c \"timeout=HANG_GUARD\")\" -eq 6 && PYTEST_ADDOPTS=\"-n 8 tests/functional/test_readme.py tests/functional/test_quickstart.py tests/functional/test_agents.py tests/functional/test_guides.py\" make test-quick"
 guard = true
 expected_output = "changed: tests/functional/page_commands.py, which holds the one guard against a hang, 900 seconds, that the six waits of the four page test files use"
 created = 2027-01-01 16:01:42+00:00
+started = 2027-01-01 16:05:37+00:00
+completed = 2027-01-02 06:46:43+00:00
+commit = "14c702cee89c87b1de2e789c26b515a75978c8da"
 
 [[knowledge]]
 kind = "finding"

@@ -16,7 +16,15 @@ from pathlib import Path
 import pytest
 
 from tests.functional.command import Outcome
-from tests.functional.page_commands import Command, blocks, commands, script, shown, split
+from tests.functional.page_commands import (
+    HANG_GUARD,
+    Command,
+    blocks,
+    commands,
+    script,
+    shown,
+    split,
+)
 from tests.functional.test_quickstart import environment
 
 pytestmark = pytest.mark.functional
@@ -77,7 +85,7 @@ def run(page: str, base: Path, environ: dict[str, str]) -> list[tuple[Command, O
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
-        timeout=300,
+        timeout=HANG_GUARD,
     )
     outcomes = [Outcome(status, out, "") for status, out in split(done.stdout)]
     return list(zip(held, outcomes, strict=False))

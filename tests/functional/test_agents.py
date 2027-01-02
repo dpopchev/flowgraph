@@ -17,7 +17,7 @@ from typing import Any
 import pytest
 
 from tests.functional.command import Outcome
-from tests.functional.page_commands import blocks, commands, script, split
+from tests.functional.page_commands import HANG_GUARD, blocks, commands, script, split
 
 pytestmark = pytest.mark.functional
 
@@ -73,7 +73,7 @@ def session(tmp_path_factory: pytest.TempPathFactory) -> Session:
                 env=environ,
                 capture_output=True,
                 text=True,
-                timeout=120,
+                timeout=HANG_GUARD,
             )
             statuses += [status for status, _ in split(done.stdout)]
         elif block.fence == "json":
@@ -85,7 +85,7 @@ def session(tmp_path_factory: pytest.TempPathFactory) -> Session:
         input=stdin,
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=HANG_GUARD,
     )
     served = Outcome(done.returncode, done.stdout, done.stderr)
     return Session(page, statuses, served)

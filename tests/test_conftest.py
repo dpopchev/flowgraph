@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 import pytest
+from _pytest.timing import MockTiming
 
 pytestmark = pytest.mark.edge  # each test drives the conftest against a throwaway project
 
@@ -13,31 +14,31 @@ REPORT = "last-run/slowest.md"
 TWELVE = "\n".join(f"def test_{n:02}():\n    pass\n" for n in range(12))
 
 RANKED = """
-import time
+from _pytest import timing
 
 def test_fast():
     pass
 
 def test_slow():
-    time.sleep(0.1)
+    timing.sleep(0.1)
 
 def test_middle():
-    time.sleep(0.05)
+    timing.sleep(0.05)
 """
 
 SLOW_SETUP = """
-import time
 import pytest
+from _pytest import timing
 
 @pytest.fixture
 def slow_fixture():
-    time.sleep(0.1)
+    timing.sleep(0.1)
 
 def test_slow_setup(slow_fixture):
     pass
 
 def test_slow_body():
-    time.sleep(0.05)
+    timing.sleep(0.05)
 """
 
 IN_A_CLASS = """
@@ -51,7 +52,11 @@ def run(pytester: pytest.Pytester, source: str, *args: str) -> pytest.RunResult:
     pytester.makeini("[pytest]\n")
     pytester.makeconftest(CONFTEST)
     pytester.makepyfile(test_sample=source)
-    return pytester.runpytest(*args)
+    # The mock clock of pytest, private to it (read on pytest 9.2.0): only timing.sleep of the
+    # throwaway tests moves it, so the load of the machine does not change their durations.
+    with pytest.MonkeyPatch.context() as patch:
+        MockTiming().patch(patch)
+        return pytester.runpytest(*args)
 
 
 def rows(pytester: pytest.Pytester, source: str) -> list[list[str]]:

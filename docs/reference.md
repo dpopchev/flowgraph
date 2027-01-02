@@ -6222,6 +6222,8 @@ fgraph tracker push
 # S-0001	AB#2
 ```
 
+A record holding an external name that is no counterpart of its tracker is refused before the tracker is opened: exit 2, one line naming each such item with its name, the Features first, for azure-devops `S-0002: external name "Some title" is no counterpart of azure-devops, which takes AB# and a number`, and nothing is created, written or committed.
+
 Who pushes is the key `tracker.approver`: under `agent`, its default, a session
 may push with the tool tracker_push of `fgraph mcp`, which runs this command and
 answers its lines; under `developer` the tool refuses with exit 2 and creates

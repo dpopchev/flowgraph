@@ -21,12 +21,15 @@ seen_on = "0.82.0"
 
 [[tasks]]
 id = "T-2380"
-state = "backlog"
+state = "completed"
 title = "Refuse the push of a record that holds a wrong external name"
 description = "fgraph tracker push, typed and through the tool tracker_push of fgraph mcp, is refused with exit 2 and no traceback when an item of the record holds an external name that is no counterpart of the tracker the record names: one error line names every such item with its name, the Features first, whatever its bucket, removed included, as ID: external name \"TEXT\" is no counterpart of azure-devops, which takes AB# and a number, joined by a semicolon. The refusal comes before the token is read and before the tracker is opened, so no counterpart is created and nothing is written or committed. A record whose names are all counterparts pushes as before. Changed: src/flowgraph/record/tracker.py, which gains the one rule of what a counterpart name of a tracker is, a function that returns the words of the refusal or none, for azure-devops AB# and a number with no leading zero, the name written so a newline stays on one line, and any name that is not blank where no tracker is named; src/flowgraph/tracker/azure.py, whose prefix comes from that rule; src/flowgraph/tracker/push.py, with the check of the names of the rows, raising the error of an external name that the command line already answers with exit 2; src/flowgraph/tracker/__init__.py, where the push calls the check right after its plan and before the token, the team and the port; docs/reference.md, whose section on fgraph tracker push shows the line, placed so the section still opens as its heading test asks; the new tests/tracker/test_push_wrong_name.py, on the fakes of the tests, holding several wrong names all named, exit 2 and no traceback, the tracker never opened and nothing created, written or committed, through the command and through the tool, and a record of right names pushing as before, each case that changes behavior seen failing first. No real tracker, network or token. Read only: src/flowgraph/work_item/external_name.py, src/flowgraph/parser/refusals.py, tests/tracker/pushed.py, tests/tracker/landing.py, tests/functional/test_mcp_tracker_push.py. Out of bounds: the add and the amend of an external name, which are B-0277 and S-0409; src/flowgraph/tracker/said.py and src/flowgraph/tracker/azure_send.py, whose defects are Bugs of their own; the loading of an item file, which still takes a wrong name so a record that holds one can be read and repaired."
 check = "PYTEST_ADDOPTS=tests/tracker/test_push_wrong_name.py make test-quick"
 expected_output = "changed: src/flowgraph/tracker/push.py, which refuses the push before the tracker is opened, naming every item whose external name is no counterpart of the tracker"
 created = 2027-01-01 16:02:02+00:00
+started = 2027-01-01 16:02:54+00:00
+completed = 2027-01-02 06:50:03+00:00
+commit = "3bcc233433e41081d8f4eff70c3eefe15f33233d"
 
 [[knowledge]]
 kind = "finding"

@@ -3,6 +3,8 @@
 Split from `flowgraph.record.config`, which builds the configuration and holds it as `tracker`.
 """
 
+import json
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
@@ -11,6 +13,23 @@ from flowgraph.record.config_key import TRACKER_BUCKETS, tracker_state, tracker_
 from flowgraph.record.layers import Approver
 from flowgraph.record.listing import Bucket
 from flowgraph.work_kind import WorkKind
+
+# What the id of a work item of Azure DevOps is said as, in the record: AB#12.
+AZURE_PREFIX = "AB#"
+
+
+def no_counterpart(name: str, tracker: TrackerName | None) -> str | None:
+    """The words that say the name is no counterpart of the tracker; None where it is one,
+    and where no tracker is named."""
+    match tracker:
+        case None:
+            return None
+        case TrackerName.AZURE_DEVOPS:
+            if re.fullmatch(f"{AZURE_PREFIX}[1-9][0-9]*", name):
+                return None
+            said = json.dumps(name, ensure_ascii=False)
+            takes = f"which takes {AZURE_PREFIX} and a number"
+            return f"external name {said} is no counterpart of {tracker.value}, {takes}"
 
 
 @dataclass(frozen=True)

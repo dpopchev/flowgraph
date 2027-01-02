@@ -11,6 +11,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from urllib.parse import unquote
 
+from flowgraph.record.tracker import AZURE_PREFIX
 from flowgraph.tracker.port import (
     Counterpart,
     CreateCounterpart,
@@ -25,7 +26,7 @@ API = "api-version=7.1"
 # The link from a child to its parent in Azure DevOps.
 PARENT = "System.LinkTypes.Hierarchy-Reverse"
 # What the id of a work item is said as, in the record: AB#12.
-PREFIX = "AB#"
+PREFIX = AZURE_PREFIX
 # The answers that mean the token was refused: 401, and the sign-in page Azure DevOps gives as 203.
 REFUSED = frozenset({401, 203})
 

@@ -27,6 +27,7 @@ from flowgraph.tracker.push import (
     PushRow,
     ToCreate,
     access_of,
+    check_names,
     named_under,
     names_held,
     to_create,
@@ -190,6 +191,7 @@ def push_written(
     """
     rows = push_rows(store)
     plan_text((PlanRow(row.id, row.kind, row.bucket) for row in rows), tracker)
+    check_names(rows, tracker)
     opened: list[Port] = []
 
     def port_of() -> Port:

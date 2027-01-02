@@ -1,0 +1,21 @@
+id = "S-0410"
+state = "backlog"
+title = "fgraph show of a Task written on the branch of a started work item says where it is written, and names no item of the board archive"
+description = "From the inbox note of the coordinator session of the global instructions of 2027-01-02, filed as its sender wrote it; nothing there waits for it. A Task added to a started work item is written in the worktree of that item, so main does not hold it until the landing, and a coordinator checks a hand-back from main with fgraph show of the Task. In a repository that keeps a board archive the answer reads the id as one of board 1, drops the leading zero and names an item of the archive that has nothing to do with the Task; printed there: \"fgraph: error: T-767 is in the archive of board 1 at PATH -- read its file: PATH/items/T-767.md\". The Task is shown only by fgraph show of its work item run in the worktree. Seen through the tool show of fgraph mcp 0.82.0 while fgraph 0.83.0 was installed; the command line of 0.83.0 was not tried. One Story in place of a Bug beside it: the Broken today line of the note asks for what its new example delivers, and its two kept examples are invariants here. Examples: A Task added in the worktree of a started work item, shown on main; The same Task shown through its work item in the worktree; A board id that no branch holds. Left out: fgraph show of an item of the archive, unchanged."
+about = [
+    "task",
+    "worktree",
+    "record",
+]
+complexity = "medium"
+created = 2027-01-02 16:35:22+00:00
+
+[criterion]
+given = "A repository with archive.board = \".board\" whose archive holds an item of the number of a Task, as T-767, and a started Story whose Task of that number, as T-0767, was added in its worktree after its start, then started, committed and completed there"
+when = "The developer runs fgraph show of that Task on main"
+invariants = [
+    "fgraph show never names an item of the board archive for an id that a branch of the record holds",
+    "fgraph show T-0767 on main prints a line that says T-0767 is written on the branch of its work item, or the Task itself",
+    "fgraph show of the Story run in its worktree lists T-0767 under its Tasks, completed at its commit, as before",
+    "fgraph show T-767 on main, a board id that no branch holds, exits 2 with the error that names the archive and the file of the item, as before",
+]

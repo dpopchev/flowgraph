@@ -26,3 +26,16 @@ about = [
     "task",
     "development",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "A Task refused by development.lint shows every line its lint command printed, not the last ten, which settles B-0275#1. Why: the last ten lines of a lint run are often its summary, so the file and the line that refuse the Task are cut off, as a lane met on S-0404, and the reader then runs the lint again by hand. Not taken: a longer tail, which cuts at another number; the first lines alone. Decided by the developer on 2027-01-02 (batch as recommended), on the recommendation of the coordinator."
+noted = 2027-01-02 17:15:10+00:00
+side = "project"
+about = [
+    "check",
+    "task",
+]
+supersedes = [
+    "B-0275#1",
+]

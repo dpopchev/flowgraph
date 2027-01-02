@@ -33,16 +33,13 @@ commit = "a21080a02b165fe03b203ccffefcb6128c023bac"
 
 [[tasks]]
 id = "T-2384"
-state = "blocked"
+state = "started"
 title = "Build the wrong name of the push test without an add the tracker refuses"
 description = "The tests of the push of B-0276 build their record by adding an item with a title as its external name after the tracker is named, which the add refuses since the first Task of B-0277, so 9 of them fail at the gate. Changed: tests/tracker/test_push_wrong_name.py, whose fixture adds the item with its wrong name while the record names no tracker and names the tracker after, the way a record of before B-0277 came to hold such a name; where that order cannot be had in the fixture, the name is written into the item file by the test. No test of the file is removed or weakened, and what each asserts of the push stays as it is. As the last Task of B-0277 it also names the files of its first Task, so a failure of the gate that they cause is corrected here (B-0166#3): src/flowgraph/across/external_asked.py, src/flowgraph/parser/added.py, src/flowgraph/parser/command.py, src/flowgraph/mcp/adds.py, tests/mcp/tools/test_listed_size.py, tests/functional/test_add_external_name_form.py, docs/reference.md, docs/domain-model.md. Read only: src/flowgraph/record/tracker.py, src/flowgraph/tracker/push.py, tests/functional/command.py. Out of bounds: the push itself; the rule of a counterpart name; the steps of a Bug in the record."
 check = "PYTEST_ADDOPTS=tests/tracker/test_push_wrong_name.py make test-quick"
 expected_output = "changed: tests/tracker/test_push_wrong_name.py, whose fixture gives its item a wrong external name by an add made before the tracker is named"
 created = 2027-01-02 07:10:38+00:00
 started = 2027-01-02 07:12:00+00:00
-since = 2027-01-02 07:17:02+00:00
-reason = "The commit 374457f70 of T-2384 is made (the gate passed on it, as the commit ran it), but mcp__fgraph__complete refuses: its check PYTEST_ADDOPTS=tests/tracker/test_push_wrong_name.py make test-quick exits 0 before its first work commit 374457f70, so nothing is written. Before the change the same check failed on its assertion (test_a_push_of_a_wrong_name_exits_2: assert 0 == 2, 1 failed), and after it, 26 passed. The change is a move of one line of the fixture (run(ADD_WRONG) before the config write) in tests/tracker/test_push_wrong_name.py. The parent of the commit is the start record commit 131a20d9f, where the file still holds the old fixture. Needs the coordinator to read why complete takes the check as green at the parent of the first work commit."
-waiting_on = "coordinator"
 
 [[knowledge]]
 kind = "finding"

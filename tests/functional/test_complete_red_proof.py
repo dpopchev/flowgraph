@@ -4,7 +4,8 @@ Run end to end through `run` on the fake of the port of git, tests/functional/fa
 process is started (F-0047#1). The Task is started, worked on through fgraph commit and completed
 in the worktree of its Story. Before is the parent of the first commit on the branch whose subject
 cites the Task, so record commits and merges of main do not move it; where no commit cites the
-Task, before is the parent of the commit given. A Task added with --guard is the way out.
+Task, before is the parent of the commit given. The way out is to make the Task a guard: by
+fgraph amend --guard once started (B-0280), or added with --guard.
 """
 
 from collections.abc import Sequence
@@ -29,7 +30,7 @@ TITLE = "Raise the Stories fgraph lists from 0 to 1"
 ADD_STORY = ["add", "story", TITLE, *CRITERION]
 WORKTREE = Path("project.worktrees") / "S-0001-raise-the-stories-fgraph"
 ON = "[development]\nenabled = true\n"
-WAY_OUT = "if it is a guard, remove T-0001 and add it again with fgraph add task --guard"
+WAY_OUT = "if it is a guard, fgraph amend T-0001 --guard --deviation TEXT"
 
 
 @dataclass(frozen=True)

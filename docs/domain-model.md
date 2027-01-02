@@ -4621,8 +4621,8 @@ development too.
   not of the parent (B-0122). Where the check
   exits 0 there the complete is refused with exit 2 and one line,
   `T-0001 cannot complete: its check "make test" exits 0 before its first
-  work commit SHA -- nothing is written; if it is a guard, remove T-0001 and
-  add it again with fgraph add task --guard`, naming the way out; nothing is
+  work commit SHA -- nothing is written; if it is a guard, fgraph amend T-0001
+  --guard --deviation TEXT`, naming the way out (B-0280); nothing is
   written and the Task stays started. Its check exits 0 before its first work commit
   is the one case refused: a check that fails at the parent for any reason
   counts as red. Before is that parent, so a record commit (`fgraph: ... in

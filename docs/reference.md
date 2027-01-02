@@ -922,8 +922,8 @@ shows only the run on the worktree. The files under `development.test_paths` (`t
 commit given, not of the parent, so a Task whose one commit edits a test and the
 source it tests is red there. Where the check exits 0 there, the check could not fail, so the complete is refused
 with exit 2 and nothing is written, the line saying its check
-exits 0 before its first work commit and naming the way out: remove the Task
-and add it again with `fgraph add task --guard`. A Task added with `--guard`
+exits 0 before its first work commit and naming the way out: `fgraph amend
+T-nnnn --guard --deviation TEXT`, which makes the started Task a guard (B-0280). A Task added with `--guard`
 asks no such proof, and neither does a Task with no check, a complete with no
 commit or work that no commit subject cites. Last, where `development.lint` is set, the complete runs it
 through the shell in the top of the work tree, with the files the commit changed outside the record, and that
@@ -943,7 +943,7 @@ fgraph add task "Add the show command" --parent S-0001 \
 fgraph complete T-0001 --commit 677f9b0
 # fgraph: error: T-0001 cannot complete: its check "make test" exited with status 2
 fgraph complete T-0001 --commit 8c1d2e4
-# fgraph: error: T-0001 cannot complete: its check "make test" exits 0 before its first work commit 8c1d2e4 -- nothing is written; if it is a guard, remove T-0001 and add it again with fgraph add task --guard
+# fgraph: error: T-0001 cannot complete: its check "make test" exits 0 before its first work commit 8c1d2e4 -- nothing is written; if it is a guard, fgraph amend T-0001 --guard --deviation TEXT
 ```
 
 #### fgraph add term
@@ -1710,7 +1710,7 @@ fgraph status
 
 `fgraph start T-nnnn` of a Task whose check already passes before any work starts it and
 says so on stderr, as a warning, the stdout line unchanged and the exit status 0:
-`fgraph: warning: T-0001 starts with its check already passing: make test exits 0 before any work, so fgraph complete refuses it when its commit changes no file under development.test_paths; if the check is meant to pass on its first run, remove T-0001 and add it again with fgraph add task --guard`.
+`fgraph: warning: T-0001 starts with its check already passing: make test exits 0 before any work, so fgraph complete refuses it when its commit changes no file under development.test_paths; if the check is meant to pass on its first run, fgraph amend T-0001 --guard --deviation TEXT`.
 The check runs once, silently, through the red runner before the start, in the worktree of the
 work item, else the folder of the command. A guard, a Task with no check and a Task whose check
 fails print no warning; the tool start of `fgraph mcp` gives the same warning on stderr.
@@ -1921,7 +1921,7 @@ no file of the Story leaves both to read it from the record of main:
 cd /src/project.worktrees/S-0001-raise-the-stories-fgraph
 fgraph start T-0001
 # started T-0001 of S-0001
-# fgraph: warning: T-0001 starts with its check already passing: make test exits 0 before any work, so fgraph complete refuses it when its commit changes no file under development.test_paths; if the check is meant to pass on its first run, remove T-0001 and add it again with fgraph add task --guard
+# fgraph: warning: T-0001 starts with its check already passing: make test exits 0 before any work, so fgraph complete refuses it when its commit changes no file under development.test_paths; if the check is meant to pass on its first run, fgraph amend T-0001 --guard --deviation TEXT
 
 cd /src/project
 fgraph status

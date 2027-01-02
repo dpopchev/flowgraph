@@ -41,3 +41,17 @@ about = [
     "release",
     "delivery",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Under delivery.approver = developer the landing that closes a root asks for --approved before it tags, as fgraph release does, which settles B-0270#1. Why: the key then means one thing, who approves a tag, whichever command makes it; a developer who set it to developer is not passed by a landing. Under delivery.approver = agent, the default, a landing tags as it does. Not taken: the code as it is with the help saying that delivery.tag alone decides the tag of a landing. B-0270#2, a landing tagging a Story no fgraph verify has answered, stays open beside it. Decided by the developer on 2027-01-02 (batch as recommended), on the recommendation of the coordinator."
+noted = 2027-01-02 17:15:02+00:00
+side = "project"
+about = [
+    "landing",
+    "release",
+    "approver",
+]
+supersedes = [
+    "B-0270#1",
+]

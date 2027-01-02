@@ -5831,10 +5831,15 @@ With no such commit every flag is refused. One while a Story, a Bug or an Upkeep
 completed since the last tag holds no answer of `fgraph verify`, yes or no, is refused
 too, each one named, a Story whose criterion is the release aside (below). Each exits 2
 and tags nothing, and so does a release run off the checkout of `main`, as a
-start is:
+start is. With the tag of the last release on the newest commit of main, the line names
+the tag:
 
 ```sh
 fgraph release --yes
+# fgraph: error: main is already released as v0.2.1: nothing is completed since
+
+fgraph release --yes
+# with a commit on main since the tag
 # fgraph: error: nothing is completed since v0.2.1: no release -- complete a work item first
 
 fgraph release --version v0.2.1

@@ -23,10 +23,14 @@ def said(text: str) -> str:
         ),
         (
             "reference.md",
-            "A completed Feature takes `--about` alone, as a completed work item does",
+            "A completed Feature takes `--about` and `--external-name` alone, as a completed work "
+            "item does",
         ),
         ("reference.md", "A completed Feature takes its terms the same way"),
-        ("domain-model.md", "A completed Feature takes its terms alone, with no deviation"),
+        (
+            "domain-model.md",
+            "A completed Feature takes its terms and its external name alone, with no deviation",
+        ),
     ],
     ids=["the-terms", "the-amend", "the-example", "the-model"],
 )

@@ -41,6 +41,7 @@ from flowgraph.work_item import (
     check_deviation,
     work_item_id_text,
 )
+from flowgraph.work_item.amend import AmendedName, amended_name
 from flowgraph.work_item.amend_criterion import listed
 
 
@@ -49,13 +50,14 @@ class FeatureAmendment:
     """The parts of a Feature to rewrite: each its new text, or None where it stays as it was.
 
     Its criteria are rewritten whole: the ones given replace the ones it had, and so are the
-    terms it is about.
+    terms it is about. The external name is replaced, or taken away, where one is given.
     """
 
     title: str | None = None
     description: str | None = None
     criteria: tuple[str, ...] | None = None
     about: tuple[str, ...] | None = None
+    external_name: AmendedName | None = None
 
 
 def _rewritten[F: Feature | StartedFeature | BlockedFeature](
@@ -83,35 +85,59 @@ def _rewritten[F: Feature | StartedFeature | BlockedFeature](
         description=checked.description,
         criteria=checked.criteria,
         about=about,
+        external_name=amended_name(feature.external_name, amendment.external_name),
     )
 
 
 def _amended_completed(
     feature: CompletedFeature, amendment: FeatureAmendment, deviation: KnowledgeLine | None
 ) -> CompletedFeature:
-    """The completed Feature with its terms replaced, every other part as it was.
+    """The completed Feature with its terms and external name replaced, the rest as it was.
 
-    Raises CompletedAlreadyError unless the amendment names the terms alone, with no deviation.
+    Raises CompletedAlreadyError unless the amendment names one of them or both and nothing else,
+    with no deviation.
     """
-    about = amendment.about
-    if about is None or amendment != FeatureAmendment(about=about) or deviation is not None:
+    about, name = amendment.about, amendment.external_name
+    alone = amendment == FeatureAmendment(about=about, external_name=name)
+    if amendment == FeatureAmendment() or not alone or deviation is not None:
         raise completed_already(feature_id_text(feature.id))
-    return replace(feature, about=about)
+    return replace(
+        feature,
+        about=feature.about if about is None else about,
+        external_name=amended_name(feature.external_name, name),
+    )
+
+
+def _amended_removed(
+    feature: RemovedFeature, amendment: FeatureAmendment, deviation: KnowledgeLine | None
+) -> RemovedFeature:
+    """The removed Feature with its external name replaced, every other part as it was.
+
+    Raises FeatureRemovedError unless the amendment names the external name alone, with no
+    deviation.
+    """
+    name = amendment.external_name
+    alone = amendment == FeatureAmendment(external_name=name)
+    if name is None or not alone or deviation is not None:
+        raise FeatureRemovedError(feature.id)
+    return replace(feature, external_name=amended_name(feature.external_name, name))
 
 
 def amended_feature(
     feature: FeatureState, amendment: FeatureAmendment, deviation: KnowledgeLine | None = None
-) -> Feature | StartedFeature | BlockedFeature | CompletedFeature:
+) -> FeatureState:
     """The Feature with the parts the amendment names rewritten, the rest as it was.
 
     One in Backlog is amended without a deviation; a started or blocked one with it, kept on it
-    after the lines it had, in the state it had. A completed one takes its terms alone, with no
-    deviation, as a completed work item does. Each part goes through the constructor of a
+    after the lines it had, in the state it had. A completed one takes its terms and external name
+    alone and a removed one its external name alone, each with no deviation, as a completed and a
+    removed work item do. Each part goes through the constructor of a
     Feature. Raises NoPartError when it names none, EmptyPartError when its title or a criterion
     is blank, NoCriterionError when it gives no criterion in place of the ones it had,
     DeviationError when a started Feature has none or one in Backlog has one,
-    CompletedAlreadyError when it is completed and the amendment is not of its terms alone or has
-    a deviation, and RemovedAlreadyError when it is removed.
+    CompletedAlreadyError when it is completed and the amendment is not of its terms and external
+    name alone or has a deviation, and FeatureRemovedError when it is removed and the amendment
+    is not of its external name alone or has a deviation.
     """
     named = feature_id_text(feature.id)
     match feature:
@@ -125,7 +151,7 @@ def amended_feature(
         case CompletedFeature():
             return _amended_completed(feature, amendment, deviation)
         case RemovedFeature():
-            raise FeatureRemovedError(feature.id)
+            return _amended_removed(feature, amendment, deviation)
         case _ as unreachable:
             assert_never(unreachable)
 
@@ -133,8 +159,9 @@ def amended_feature(
 def _of_feature(named: str, parts: Amendment, criteria: Sequence[str] | None) -> FeatureAmendment:
     """The amendment of the Feature of that name the parts of an amend and its criteria state.
 
-    Every part of an amend but its title, its description and its terms is one of a work
-    item; the criteria are given beside the parts. Raises NoSuchPartError naming the ones given.
+    Every part of an amend but its title, its description, its terms and its external name is one
+    of a work item; the criteria are given beside the parts. Raises NoSuchPartError naming the
+    ones given.
     """
     taken = {part.name for part in fields(FeatureAmendment)}
     foreign = [
@@ -146,7 +173,9 @@ def _of_feature(named: str, parts: Amendment, criteria: Sequence[str] | None) ->
         only = "a Feature is amended by its title, its description, its criteria and its terms"
         raise NoSuchPartError(f"{named} has no {listed(tuple(foreign))}: {only}")
     stated = None if criteria is None else tuple(criteria)
-    return FeatureAmendment(parts.title, parts.description, stated, parts.about)
+    return FeatureAmendment(
+        parts.title, parts.description, stated, parts.about, parts.external_name
+    )
 
 
 def amend_any_item(

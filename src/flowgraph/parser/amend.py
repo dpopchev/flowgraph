@@ -37,6 +37,7 @@ BESIDE_MEANS = (
     "deviation",
     "name",
     "category",
+    "external_name",
 )
 
 
@@ -157,8 +158,14 @@ def amend_command(commands: Commands) -> argparse.ArgumentParser:
         "--about",
         action="append",
         metavar="TERM",
-        help="a term it is about, once per term, in place of its own; none takes them away; the"
-        " one part a completed work item takes",
+        help="a term it is about, once per term, in place of its own; none takes them away; with"
+        " --external-name, the parts a completed work item takes",
+    )
+    amend.add_argument(
+        "--external-name",
+        metavar="NAME",
+        help="the name its counterpart in the tracker has, as AB#123, in place of its own; none"
+        " takes it away; in every state, of a work item or a Feature",
     )
     amend.add_argument("--means", metavar="TEXT", help="the new meaning, of a term, in place")
     amend.add_argument(

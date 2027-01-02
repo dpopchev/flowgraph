@@ -18,9 +18,9 @@ def said(text: str) -> str:
     return " ".join(text.split())
 
 
-def test_the_help_of_about_says_it_is_the_one_part_a_completed_work_item_takes() -> None:
+def test_the_help_of_about_names_the_parts_a_completed_work_item_takes() -> None:
     helped = fgraph(["amend", "--help"], Path("/work"), record=False, is_dir=lambda _: False)
-    assert "the one part a completed work item takes" in said(helped.out)
+    assert "with --external-name, the parts a completed work item takes" in said(helped.out)
 
 
 def test_the_tool_amend_says_it_rewrites_the_terms_of_a_completed_work_item() -> None:
@@ -36,9 +36,9 @@ def test_the_tool_amend_says_it_rewrites_the_terms_of_a_completed_work_item() ->
             "`fgraph amend` of one in Backlog, of a completed work item and of a completed "
             "Feature take it",
         ),
-        ("reference.md", "A completed work item takes `--about` alone"),
+        ("reference.md", "A completed work item takes `--about` and `--external-name` alone"),
         ("reference.md", "fgraph amend S-0001 --about gate # amended S-0001"),
-        ("domain-model.md", "a completed one takes its terms alone"),
+        ("domain-model.md", "a completed one takes its terms and its external name alone"),
         ("agents.md", "the terms of a completed work item"),
     ],
     ids=["the-terms", "the-amend", "the-example", "the-model", "the-agents"],

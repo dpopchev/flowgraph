@@ -220,7 +220,8 @@ def add_kinds(kinds: Commands) -> dict[str, argparse.ArgumentParser]:
             kind.add_argument(
                 "--external-name",
                 metavar="NAME",
-                help="the name its counterpart in the tracker has, as AB#123; once, at the add",
+                help="the name its counterpart in the tracker has, as AB#123; fgraph amend "
+                "replaces it",
             )
         kind.add_argument(
             "--about", action="append", metavar="TERM", help="a term it is about; once per term"

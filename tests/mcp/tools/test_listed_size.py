@@ -39,7 +39,9 @@ pytestmark = pytest.mark.view
 # 22106 with the shapes of the argument domains of the tool about, S-0398 (raised by 63, B-0154#2)
 # 22145 with the terms of a completed work item in the tool amend, B-0268 (raised by 39, B-0154#2)
 # 22419 with the tool tracker_push, S-0404 (raised by 274, B-0154#2)
-CEILING = 22419
+# 22714 with the description of external_name in the tools add_story, add_upkeep, add_bug,
+# add_spike and add_feature, B-0277 (raised by 295, B-0154#2)
+CEILING = 22714
 
 
 def test_the_compact_tools_array_is_within_its_ceiling() -> None:

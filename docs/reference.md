@@ -125,7 +125,10 @@ An item made by hand in the tracker takes its name at the add: `fgraph add story
 fgraph mcp the field `external_name`), once, at the add; `fgraph add task` and
 `fgraph add term` take none. A blank name exits 2 with `an external name is
 never blank`, and a name another work item or Feature holds, in any bucket, exits 2
-with `AB#7 is already the external name of S-0001`; nothing is added:
+with `AB#7 is already the external name of S-0001`; nothing is added. Where the record
+names a tracker, a name that is no counterpart of it exits 2 the same way, with `external
+name "X" is no counterpart of azure-devops, which takes AB# and a number` (B-0277); with no
+tracker named, any name that is not blank is kept. Nothing is added:
 
 ```sh
 fgraph add story "Made by hand" --given a --when b --then c --external-name AB#7

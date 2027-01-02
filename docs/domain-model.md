@@ -1711,7 +1711,8 @@ and a refusal stay one line, never JSON (the decision of F-0018).
 - Work item (29 keys): `about`, `agent`, `amended_by`, `amends`, `bucket`, `commit`,
   `complexity`, `criterion`, `depends_on`, `description`, `done`,
   `external_name` (the name of its counterpart in the tracker, `null` before it has one;
-  `fgraph add` takes it by `--external-name`, S-0287), `filed_during`, `filed_here`,
+  `fgraph add` takes it by `--external-name`, S-0287, and refuses a name that is no
+  counterpart of the tracker the record names, B-0277), `filed_during`, `filed_here`,
   `id`, `kind`, `knowledge`, `parent`, `progress`, `realized`, `realizes`, `reason`,
   `state`, `superseded_by`, `supersedes`, `tasks`, `title`, `verified`, `waiting_on`.
   The `criterion` holds fourteen parts, `answer`, `decision`, `expected`, `given`,

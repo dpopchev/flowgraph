@@ -16,3 +16,14 @@ observed = "fgraph add task of a last Task whose description names one test file
 expected = "One of two: fgraph add task prints the warning it prints for a Task that names test files alone, \"cannot show red at fgraph complete\", whenever the files the Task itself changes are all under development.test_paths; or fgraph amend T --guard with a deviation is taken for a started Task whose work commits change files under development.test_paths alone, and fgraph complete then completes it at its commit. Either way a Task is never left with no command that completes it."
 steps = "Not written as a recipe: it was met in the worktree of a started work item and no run from an empty repository was made. In words: a record with the development on and a gate; a work item with two Tasks, the first changing a source file so that a test of an existing test file fails, the second, the last, naming that test file as changed and the source files of the first after the words of the rule of a last Task; the first committed and completed; the second started, its check seen failing, the test file changed and committed; fgraph complete of the second at that commit. A drafter writes the recipe before a start."
 seen_on = "1d35f0b67"
+
+[[knowledge]]
+kind = "decision"
+text = "B-0280 is fixed by the second of its two ways: a started Task takes the guard mark, by fgraph amend T --guard with a deviation, and fgraph complete then completes it at its commit. Why: it is the way out at the place the Task is stuck, whatever its description names, while a warning at the add cannot tell the files a Task changes itself from those it names for the gate, both standing unmarked in its description. Not taken: the warning at the add alone. Whether the amend is taken for every started Task or only for one whose work commits change files under development.test_paths alone is read by the drafter, the narrower one preferred if it costs no more. Decided by the developer on 2027-01-02 (batch as recommended), on the recommendation of the coordinator."
+noted = 2027-01-02 17:15:18+00:00
+side = "project"
+about = [
+    "task",
+    "guard",
+    "check",
+]

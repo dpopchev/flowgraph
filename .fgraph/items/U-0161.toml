@@ -1,0 +1,21 @@
+id = "U-0161"
+state = "backlog"
+title = "fgraph release of a main that is already tagged says main is already released, by the name of its tag"
+description = "A developer who runs fgraph release --yes a second time, right after a run that tagged, reads \"nothing is completed since v0.5.0: no release -- complete a work item first\" and takes the release for failed, where main is released and nothing is lost: met by the developer on 2027-01-02 in another repository, whose configuration turns the push, the bump and the install off, so the run that tagged printed one tagged line and two warnings and left nothing else to see. The refusal stays, exit 2; where the tag of the last release is on the newest commit of main its words say so by the name of the tag, and where main holds commits since the tag it reads as it does. Shown on fgraph 0.83.0 by subagent haiku-b0270 on 2027-01-02 in a throwaway repository: the first run printed tagged v0.2.0 and exited 0, the second printed the refusal and exited 2 with no tag made. The refusal is raised in src/flowgraph/development/release.py before any flag is read (S-0316#4, read and not checked again); S-0341#3 and B-0197#2 govern that file and say nothing of these words; under S-0316#2 --patch and --version tag a main with a commit since the tag, which this leaves as it is. Left out: what a release tags, pushes, bumps or installs; the tool release of fgraph mcp beyond the same line. Agreed by the developer on 2027-01-02 (reword)."
+about = [
+    "release",
+    "delivery",
+]
+complexity = "low"
+created = 2027-01-02 16:41:16+00:00
+amends = "S-0091"
+
+[criterion]
+given = "A record whose newest commit of main holds the tag of its last release, as v0.5.0, with no work item completed since"
+when = "The developer runs fgraph release --yes"
+invariants = [
+    "The release is refused, exit 2, with the line main is already released as v0.5.0: nothing is completed since, and no tag is made",
+    "The plain fgraph release and each of --minor, --patch and --version are refused with the same line while no commit is on main since the tag",
+    "With a commit on main since the tag and no work item completed since, fgraph release --yes is refused with nothing is completed since v0.5.0: no release -- complete a work item first, as before",
+    "With a work item completed and verified since the tag, fgraph release --yes tags the next version, as before",
+]

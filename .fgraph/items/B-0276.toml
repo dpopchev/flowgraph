@@ -94,3 +94,14 @@ about = [
 supersedes = [
     "B-0276#2",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A push that had nothing to create took more than five minutes, seen once: fgraph tracker push on fgraph 0.83.0 in the record of another repository on 2027-01-02, run by the coordinator right after a push of a session of that repository had passed, printed its one warning line and exited 0 only after the 300 seconds the call waited, where the pushes of 2027-01-01 there answered within the wait of a tool call. The cause is not known and nothing was measured: the push reads every counterpart the record names, one request each, the machine ran suites of other sessions at the time, and the other session held the lock of the record shortly before. Not decided: whether it is a defect of fgraph. Measured first, by the time of one push on a quiet machine with the count of its requests, if it is seen again."
+noted = 2027-01-02 13:41:28+00:00
+mark = "open"
+side = "project"
+about = [
+    "tracker",
+    "counterpart",
+]

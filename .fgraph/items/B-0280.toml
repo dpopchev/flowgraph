@@ -27,3 +27,14 @@ about = [
     "guard",
     "check",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "Every started Task takes the guard mark by fgraph amend T --guard with a deviation, not only one whose work commits change test files alone; B-0280 is worked as two Tasks from the draft of sonnet-b0280 on main at 5aee92b31 on 2027-01-02. Why the broad one: it is about five lines in the amend of a Task, while the narrow one needs the work commits that cite the Task, their changed files and development.test_paths, a new check of the development and fake-git tests, and would refuse the amend before the first work commit; the draft did not build the narrow one. The cost, known and taken: whoever amends can drop the red proof of any started Task, which until now took a removal, the developer's, and a second add; the deviation is kept on the work item, so it is seen at the check of a hand-back, and the session rule that a lane never sets the mark itself is passed on to the global instructions. The second Task makes the refusal of fgraph complete and the warning of fgraph start name the amend in place of a removal and a second add. The expected, the observed and the steps of the Bug were rewritten from the recipe the draft ran on fgraph 0.83.0. With the source edits of both Tasks the whole suite gave 13925 passed and 5 failed, the five that pin the two lines; lint, lines and types were clean on the sample. Not run by the draft: make check whole, the new tests, the page edits, the amend through the tool, a started Task with no check. Not taken: the narrow amend. Decided by the coordinator under the word of the developer of 2027-01-02 (batch as recommended), who is told of the cost."
+noted = 2027-01-02 17:58:10+00:00
+side = "project"
+about = [
+    "task",
+    "guard",
+    "check",
+]

@@ -80,3 +80,17 @@ governs = [
     "src/flowgraph/record/tracker.py",
     "src/flowgraph/tracker/push.py",
 ]
+
+[[knowledge]]
+kind = "finding"
+text = "A push that fails on an error of the tracker, such as a 503, commits the names of the counterparts it created before the failure; the names are left uncommitted only when another kind of error ends the push, as the error of an address did before B-0276 and as a dropped connection still does. This corrects B-0276#2, which said every failed push leaves them: the drafter sonnet-b0276 showed the first case by tests/tracker/test_push_partial.py and the second with the fake tracker on 2027-01-01. What is left of it is filed as B-0278; a later push that passes still commits the names of its own run alone."
+noted = 2027-01-02 09:13:39+00:00
+side = "project"
+about = [
+    "tracker",
+    "counterpart",
+    "external-name",
+]
+supersedes = [
+    "B-0276#2",
+]

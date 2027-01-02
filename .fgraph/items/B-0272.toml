@@ -26,3 +26,16 @@ about = [
     "delivery",
     "release",
 ]
+
+[[knowledge]]
+kind = "decision"
+text = "An install that failed after its tag is run again by fgraph release itself: run again, it finds the latest tag with no install kept, runs the install and tags nothing, which settles B-0272#1. Why: it is the command the developer types again after a failure, it needs no new flag or command, and a tag is never made twice. Where the install of the latest tag is kept, or delivery.install is off, a release of a main already tagged is refused as already released (U-0161). Not taken: a flag of fgraph release, as --install; a command of its own. B-0225#1, whether the install should wait for the tag, stays open. Decided by the developer on 2027-01-02 (batch as recommended), on the recommendation of the coordinator."
+noted = 2027-01-02 17:15:06+00:00
+side = "project"
+about = [
+    "delivery",
+    "release",
+]
+supersedes = [
+    "B-0272#1",
+]

@@ -134,6 +134,38 @@ class TestACommitAfterTheTagWithNothingCompleted:
         assert (refused.status, version_tags(tagged)) == (2, ["v0.1.0"])
 
 
+ALREADY_RELEASED = "main is already released as v0.1.0: nothing is completed since"
+
+
+@pytest.mark.parametrize(
+    "flags",
+    [[], ["--yes"], ["--minor"], ["--patch"], ["--version", "v0.2.0"]],
+    ids=["plain", "yes", "minor", "patch", "version"],
+)
+def test_already_released_cli_every_flag_is_refused_naming_the_tag_and_tags_nothing(
+    tagged: FakeGit, flags: list[str]
+) -> None:
+    refused = fgraph(["release", *flags], tagged.checkout, tagged)
+    assert (refused.status, ALREADY_RELEASED in refused.err, version_tags(tagged)) == (
+        2,
+        True,
+        ["v0.1.0"],
+    )
+
+
+def test_already_released_cli_a_commit_since_the_tag_keeps_the_line_of_nothing_completed(
+    tagged: FakeGit,
+) -> None:
+    tagged.commit_all(tagged.checkout, "docs: a commit on main after the tag")
+    refused = fgraph(["release", "--yes"], tagged.checkout, tagged)
+    line = "nothing is completed since v0.1.0: no release -- complete a work item first"
+    assert (refused.status, line in refused.err, ALREADY_RELEASED in refused.err) == (
+        2,
+        True,
+        False,
+    )
+
+
 class TestAVersionBelowTheLastTag:
     @pytest.fixture
     def refused(self, tagged: FakeGit) -> Outcome:
